@@ -18,8 +18,17 @@ These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-deco
 - Adapted on 2026-12-23 for the code of Ape Escape 2: `src/lib_vu0/libvu0.c`, from `src/vu0/0040/vu_transform.c`,
   `vu_vector.c`, `vu_matrix_ops.c`, `vu_axis_rotation.c`, `vu_screen_clip.c`, `sceVu0ClampVector.c` and
   `sceVu0InterVectorXYZ.c`, `src/lib/sdk/991111/vu_matrices.c` and `src/lib/sdk/991111-01/vu_projection_matrices.c`.
+- Unchanged, added on 2026-12-23: `include/libc/` (small headers of the C library), except `stdio.h`, which has the start of
+  `FILE` and `feof` as a macro.
 - `README.md`, `LEGAL.md`, `src/README.md`, `baserom/README.md`, `toolchain/README.md` and this file are adapted from the
   files of the same name. The configuration that `tools/describe_elf.py` writes follows `config/SCUS_975.01.yaml`.
+
+## Third-party source code
+
+- **[Lua](https://www.lua.org) 4.0**, Copyright (C) 1994-2000 TeCGraf, PUC-Rio, in `src/lib/lua-4.0/`: may be used, changed and
+  distributed freely if its notice is kept, see [COPYRIGHT](src/lib/lua-4.0/COPYRIGHT) there. The core sources, altered in
+  `llimits.h`, `lmem.c`, `ldo.c` and `lstate.c` as in the game's build. Each change is marked `ae2-decomp:` and listed in the
+  [README](src/lib/lua-4.0/README.md) of the folder.
 
 ## Files that come from tools
 

@@ -36,7 +36,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **Double**: the EE has no instructions for it. Calls of `dpadd`, `dpsub`, `dpmul`, `dpdiv`, `dpcmp`, `litodp`, `dptoli`,
   `dptofp`, `dptoul` and `fptodp` (named in `config/symbol_addrs.txt`) are `+ - * /`, comparisons and casts with `f64`.
   `func_001347C8`, `func_00190DE8`
-- **Lua 4.0** is part of the game (its notice is at `D_0052B4D0` or close to it). Functions that take one pointer and return 0 or 1 are
+- **Lua 4.0** is part of the game ([src/lib/lua-4.0](../src/lib/lua-4.0/README.md)). Functions that take one pointer and return 0 or 1 are
   often commands for scripts; numbers go to Lua as `f64`. A call of `fptodp` in a draft is a cast, and the function that gets
   its result takes an `f64`; with `s32` the arguments are set in the other order. `func_00134A30`, `func_00135310`
 - **Copies of structures**: 8 bytes aligned to 4 give `ldl/ldr/sdl/sdr` (`func_00346F38`), two `s64` give `ld/ld/sd/sd`
