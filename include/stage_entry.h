@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "mmi.h"
+#include "script_stack.h"
 #include "settings.h"
 
 typedef struct {
@@ -33,20 +34,8 @@ typedef struct {
     s32 unk12C;
 } StageEntry;
 
-typedef struct {
-    u8 unk0[0x7C];
-    s32 unk7C;
-} T003B20A0;
-
-/* A name; the parts are not used here, but the compiler has to assume that writing to an s32 can change it */
-typedef union {
-    s128 q;
-    s32 w[4];
-} SettingName;
-
-extern T003B20A0 D_003B20A0;
 extern s128 D_004D68B0[];
-extern SettingName D_004D6950[16];
+extern ScriptValue D_004D6950[16];
 extern char D_00521E50[];
 extern char D_00521E60[];
 extern char D_00521E70[];

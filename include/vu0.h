@@ -110,7 +110,7 @@ static inline void mat_mul(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) a)[0]), "m"(((s128 *) a)[1]), "m"(((s128 *) a)[2]), "m"(((s128 *) a)[3]));
     __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,%1\n\tlqc2 $vf7,%2\n\tlqc2 $vf8,%3" : : "m"(((s128 *) b)[0]), "m"(((s128 *) b)[1]), "m"(((s128 *) b)[2]), "m"(((s128 *) b)[3]));
     __asm__ volatile("vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf5,$vf4,$vf5w\n\tvmulax.xyzw ACC,$vf1,$vf6x\n\tvmadday.xyzw ACC,$vf2,$vf6y\n\tvmaddaz.xyzw ACC,$vf3,$vf6z\n\tvmaddw.xyzw $vf6,$vf4,$vf6w\n\tvmulax.xyzw ACC,$vf1,$vf7x\n\tvmadday.xyzw ACC,$vf2,$vf7y\n\tvmaddaz.xyzw ACC,$vf3,$vf7z\n\tvmaddw.xyzw $vf7,$vf4,$vf7w\n\tvmulax.xyzw ACC,$vf1,$vf8x\n\tvmadday.xyzw ACC,$vf2,$vf8y\n\tvmaddaz.xyzw ACC,$vf3,$vf8z\n\tvmaddw.xyzw $vf8,$vf4,$vf8w" );
-    __asm__ volatile("sqc2 $vf5,0(%0)\n\tsqc2 $vf6,16(%0)\n\tsqc2 $vf7,32(%0)\n\tsqc2 $vf8,48(%0)" : : "r"(d));
+    __asm__ volatile("sqc2 $vf5,%0\n\tsqc2 $vf6,%1\n\tsqc2 $vf7,%2\n\tsqc2 $vf8,%3" : "=m"(((s128 *) d)[0]), "=m"(((s128 *) d)[1]), "=m"(((s128 *) d)[2]), "=m"(((s128 *) d)[3]));
 }
 #define mat_mul2(d, a, b) __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,16+%0\n\tlqc2 $vf7,32+%0\n\tlqc2 $vf8,48+%0\n\tlqc2 $vf1,0(%1)\n\tlqc2 $vf2,16(%1)\n\tlqc2 $vf3,32(%1)\n\tlqc2 $vf4,48(%1)\n\tvmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w\n\tvmulax.xyzw ACC,$vf5,$vf2x\n\tvmadday.xyzw ACC,$vf6,$vf2y\n\tvmaddaz.xyzw ACC,$vf7,$vf2z\n\tvmaddw.xyzw $vf2,$vf8,$vf2w\n\tvmulax.xyzw ACC,$vf5,$vf3x\n\tvmadday.xyzw ACC,$vf6,$vf3y\n\tvmaddaz.xyzw ACC,$vf7,$vf3z\n\tvmaddw.xyzw $vf3,$vf8,$vf3w\n\tvmulax.xyzw ACC,$vf5,$vf4x\n\tvmadday.xyzw ACC,$vf6,$vf4y\n\tvmaddaz.xyzw ACC,$vf7,$vf4z\n\tvmaddw.xyzw $vf4,$vf8,$vf4w\n\tsqc2 $vf1,0(%2)\n\tsqc2 $vf2,16(%2)\n\tsqc2 $vf3,32(%2)\n\tsqc2 $vf4,48(%2)" :  : "m"(*(s128 *)(a)), "r"(b), "r"(d) : "memory")
 #define mat_copy(d, a) __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,16+%0\n\tlqc2 $vf3,32+%0\n\tlqc2 $vf4,48+%0\n\tsqc2 $vf1,0(%1)\n\tsqc2 $vf2,16(%1)\n\tsqc2 $vf3,32(%1)\n\tsqc2 $vf4,48(%1)" :  : "m"(*(s128 *)(a)), "r"(d) : "memory")
@@ -248,7 +248,7 @@ static inline void mat_scale(void *to, void *from, s128 a) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
     __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
-    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
+    __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : : "m"(((s128 *) to)[0]), "m"(((s128 *) to)[1]), "m"(((s128 *) to)[2]), "m"(((s128 *) to)[3]));
 }
 
 /* A matrix that scales by s in all three directions. In all 37 functions that have it the seven instructions stand together, in this

@@ -16,7 +16,9 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x50];
     s128 random;           /* 0x50  state of the VU0's random number generator, see vu0.h */
-    u8 pad_60[0x40];
+    u8 pad_60[0x1C];
+    s32 unk7C;
+    u8 pad_80[0x20];
     ScriptStack *script;   /* 0xA0 */
     u8 pad_A4[0x2C];
     s32 flags;             /* 0xD0 */
