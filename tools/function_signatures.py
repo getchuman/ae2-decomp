@@ -45,7 +45,8 @@ V0, F0 = bit("v0"), bit("f0")
 NO_RESULT = re.compile(
     r"^(s[bhwdq]|s[wd][lr]|swc1|sqc2|b\w*|j|jr|jalr|jal|multu?1?|divu?1?|mt\w+|c\..*|ctc\w+(\..*)?|qmtc2.*|cache|sync.*|nop|"
     r"pref|t(eq|ge|lt|ne)\w*|pmt\w+|adda\.s|mula\.s|madda\.s|msuba\.s|suba\.s|v\w+(\..*)?|break|syscall|ei|di|tlb\w+|eret)$")
-KEEPS_OLD = {"lwl", "lwr", "ldl", "ldr", "movz", "movn"}  # the old value of the first register counts too
+# The old value of the first register counts too. Not for lwl, lwr, ldl and ldr: they come in pairs that set all of it.
+KEEPS_OLD = {"movz", "movn"}
 READS_128 = re.compile(r"^(sq|p[a-z0-9]+|qmtc2.*|qfsrv)$")
 WRITES_128 = re.compile(r"^(lq|p[a-z0-9]+|qmfc2.*|qfsrv)$")
 LOW_WORD = re.compile(r",\s*(0x)?0$")
@@ -157,6 +158,19 @@ def liveness(f, parameters, at_return=0):
     return before, after
 
 
+def not_parameters(f):
+    """Registers far behind the last parameter that a function without calls seems to read: a variable that is set on some
+    paths only. func_0038F000 has two parameters and appears to read $t3."""
+    if any(f.calls):
+        return 0
+    live = liveness(f, {})[0][0]
+    found = [i for i, r in enumerate(ARGUMENTS) if live & bit(r)]
+    for previous, i in zip(found, found[1:]):
+        if i > 4 and i - previous > 3:
+            return sum(bit(r) for r in ARGUMENTS[i:])
+    return 0
+
+
 def drop_variadic_saves(f):
     """A function with `...` stores all remaining argument registers on the stack first; these are not real reads."""
     saves = [(i, line) for i, line in enumerate(f.code[:40]) if line[0] in ("sd", "sq", "swc1") and "($sp)" in line[1]
@@ -210,7 +224,7 @@ def follow_parameters(functions, callers, parameters, after_call, ignored, todo)
         again = set()
         for name in todo:
             before, after_call[name] = liveness(functions[name], parameters)
-            found = before[0] & ARGUMENT_MASK | ignored[name]
+            found = before[0] & ARGUMENT_MASK & ~functions[name].unset | ignored[name]
             if found != parameters[name]:
                 parameters[name] = found
                 again |= callers[name]
@@ -301,6 +315,7 @@ def main():
     for name, f in functions.items():
         f.variadic = drop_variadic_saves(f)
         f.successors, f.calls = flow(f)
+        f.unset = not_parameters(f)
         for called in f.calls:
             callers[called].add(name)
     parameters, after_call, ignored = dict.fromkeys(functions, 0), {}, collections.Counter()
