@@ -35,6 +35,7 @@ DEFINITION = re.compile(rf"(?m)^\w[^;{{}}()]*\b({FUNCTION})\([^;{{}}]*\)\s*\{{")
 NAME = re.compile(r"\b(?:func|D|jtbl)_[0-9A-Fa-f]{6,8}\b")
 PLACEHOLDER = re.compile(r"M2C_ERROR|unset register|saved_reg_|subroutine_arg|\bunksp|"
                          r"\bM2C_(?!FIELD|BITWISE|UNK)\w+|\bD?MULT\w*_HI|\bCLZ\(")
+INLINE_COMMENT = "/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */"
 signatures = {}
 
 
@@ -61,14 +62,20 @@ def tidy(text, name):
     head, body = text[:start.start()], text[start.start():]
     if PLACEHOLDER.search(body):
         return None, "placeholder or unset register"
-    for called, arguments in calls(text[start.end():]):
+    inline = {m[1]: m[0] for m in re.finditer(r"(?m)^static inline .*?\b(\w+)\(.*\}$", head)}
+    inline = {n: line for n, line in inline.items() if re.search(rf"\b{n}\(", body)}
+    for called, arguments in calls("\n".join(line.split("{", 1)[1] for line in inline.values()) + text[start.end():]):
         s = signatures.get(called)
         if s and not s["va"] and len(arguments) < len(s["int"]) + s["fp"]:
             return None, "call with missing arguments"
     body = re.sub(r" ?/\* (?:extra\?|irregular|extern) \*/ ?", "", body)
     body = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", body)).rstrip() + "\n"
-    used, declarations = set(re.findall(r"\w+", body)), []
+    used, declarations = set(re.findall(r"\w+", body + "".join(inline.values()))), []
     for line in head.splitlines():
+        if line.startswith("static inline"):
+            if line in inline.values():
+                declarations += [INLINE_COMMENT] * (INLINE_COMMENT not in declarations) + [line]
+            continue
         names = NAME.findall(line)
         structure = re.match(r"typedef struct \{.*\} (\w+);", line)
         if line.strip() and not line.startswith("#") and not (names and names[0] not in used) \
