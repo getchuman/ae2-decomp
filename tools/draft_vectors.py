@@ -837,11 +837,11 @@ headers = {}
 
 
 def helper_headers(text):
-    """The headers of include/ whose helpers a source uses"""
+    """The headers of include/ whose helpers or structures a source uses"""
     if not headers:
         for name in ("float_minmax.h", "mmi.h", "vu0.h", "script_stack.h", "matrix_stack.h"):
             source = (ROOT / "include" / name).read_text(encoding="utf-8")
-            headers[name] = (set(re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(", source)),
+            headers[name] = ({a or b for a, b in re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(|^\} (\w+);", source)},
                              re.findall(r"(?m)^extern [^;]*?\b(\w+)(?:\[\])?;", source))
     words = set(re.findall(r"\w+", text))
     return [name for name, (helpers, _) in headers.items() if words & helpers]
