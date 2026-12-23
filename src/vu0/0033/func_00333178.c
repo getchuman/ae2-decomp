@@ -1,0 +1,26 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+
+s128 func_0020BE98(s128, s128, s128);
+void func_00332628(s32, s32, s128, s128, f32, f32);
+extern M2C_UNK D_00525C60[];
+extern M2C_UNK D_00525C70[];
+extern M2C_UNK D_00525C80[];
+extern M2C_UNK D_00525C90[];
+
+void func_00333178(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
+    VecUnion sp0;
+    VecUnion sp10;
+    sp0.v = func_0020BE98(M2C_FIELD((void *)D_00525C60, s128 *, 0), M2C_FIELD((void *)D_00525C70, s128 *, 0), vec_set(0.5f, 0.5f, 1.0f, 1.0f));
+    sp10.v = func_0020BE98(M2C_FIELD((void *)D_00525C80, s128 *, 0), M2C_FIELD((void *)D_00525C90, s128 *, 0), vec_set(0.5f, 0.5f, 1.0f, 1.0f));
+    if (arg0 & 0x40) {
+        func_00332628(0x40, 0x1E, vec_set(sp0.f[2], sp0.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f), sp0.f[0], sp0.f[1]);
+    }
+    if (arg0 & 4) {
+        func_00332628(4, 0x1E, vec_set(sp10.f[2], sp10.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f), sp10.f[0], sp10.f[1]);
+    }
+    if (arg0 & 0x12) {
+        func_00332628((arg0 & 0x10) ? 0x10 : 2, 0x1E, vec_set(sp0.f[2], sp0.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f), sp0.f[0], sp0.f[1]);
+    }
+}
