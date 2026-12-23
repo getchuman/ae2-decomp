@@ -93,9 +93,25 @@ static inline s128 vec_clamp(s128 a, f32 low, f32 high) {
 }
 /* A matrix times a vector. The game shows two forms: with the offset of the matrix inside the loads (48 of 381 places), and
    through a pointer, where the result can take over the register of the pointer (78 places). */
-static inline s128 mat_apply(void *m, s128 a) { s128 r_; __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,16+%0\n\tlqc2 $vf7,32+%0\n\tlqc2 $vf8,48+%0" : : "m"(*(s128 *)(m))); __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
+/* Each row of the matrix is an operand of its own, as in mat_mul. func_0024F5C8, func_001D1C50 */
+static inline s128 mat_apply(void *m, s128 a) {
+    s128 r_;
+
+    __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,%1\n\tlqc2 $vf7,%2\n\tlqc2 $vf8,%3" : : "m"(((s128 *) m)[0]), "m"(((s128 *) m)[1]), "m"(((s128 *) m)[2]), "m"(((s128 *) m)[3]));
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w" );
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_));
+    return r_;
+}
 static inline s128 mat_apply_ptr(void *m, s128 a) { s128 r_; __asm__ volatile("lqc2 $vf5,0(%0)\n\tlqc2 $vf6,16(%0)\n\tlqc2 $vf7,32(%0)\n\tlqc2 $vf8,48(%0)" : : "r"(m)); __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
-#define mat_mul(d, a, b) __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,16+%0\n\tlqc2 $vf3,32+%0\n\tlqc2 $vf4,48+%0\n\tlqc2 $vf5,0(%1)\n\tlqc2 $vf6,16(%1)\n\tlqc2 $vf7,32(%1)\n\tlqc2 $vf8,48(%1)\n\tvmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf5,$vf4,$vf5w\n\tvmulax.xyzw ACC,$vf1,$vf6x\n\tvmadday.xyzw ACC,$vf2,$vf6y\n\tvmaddaz.xyzw ACC,$vf3,$vf6z\n\tvmaddw.xyzw $vf6,$vf4,$vf6w\n\tvmulax.xyzw ACC,$vf1,$vf7x\n\tvmadday.xyzw ACC,$vf2,$vf7y\n\tvmaddaz.xyzw ACC,$vf3,$vf7z\n\tvmaddw.xyzw $vf7,$vf4,$vf7w\n\tvmulax.xyzw ACC,$vf1,$vf8x\n\tvmadday.xyzw ACC,$vf2,$vf8y\n\tvmaddaz.xyzw ACC,$vf3,$vf8z\n\tvmaddw.xyzw $vf8,$vf4,$vf8w\n\tsqc2 $vf5,0(%2)\n\tsqc2 $vf6,16(%2)\n\tsqc2 $vf7,32(%2)\n\tsqc2 $vf8,48(%2)" :  : "m"(*(s128 *)(a)), "r"(b), "r"(d) : "memory")
+/* d = a * b, in four statements: load a, load b, multiply, store. Each row is an operand of its own, so the sources need no register
+   for their address, and without a clobber list the compiler forgets all addresses, as in the game. func_001C93B8, func_0017F348 */
+static inline void mat_mul(void *d, void *a, void *b) {
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) a)[0]), "m"(((s128 *) a)[1]), "m"(((s128 *) a)[2]), "m"(((s128 *) a)[3]));
+    __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,%1\n\tlqc2 $vf7,%2\n\tlqc2 $vf8,%3" : : "m"(((s128 *) b)[0]), "m"(((s128 *) b)[1]), "m"(((s128 *) b)[2]), "m"(((s128 *) b)[3]));
+    __asm__ volatile("vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf5,$vf4,$vf5w\n\tvmulax.xyzw ACC,$vf1,$vf6x\n\tvmadday.xyzw ACC,$vf2,$vf6y\n\tvmaddaz.xyzw ACC,$vf3,$vf6z\n\tvmaddw.xyzw $vf6,$vf4,$vf6w\n\tvmulax.xyzw ACC,$vf1,$vf7x\n\tvmadday.xyzw ACC,$vf2,$vf7y\n\tvmaddaz.xyzw ACC,$vf3,$vf7z\n\tvmaddw.xyzw $vf7,$vf4,$vf7w\n\tvmulax.xyzw ACC,$vf1,$vf8x\n\tvmadday.xyzw ACC,$vf2,$vf8y\n\tvmaddaz.xyzw ACC,$vf3,$vf8z\n\tvmaddw.xyzw $vf8,$vf4,$vf8w" );
+    __asm__ volatile("sqc2 $vf5,0(%0)\n\tsqc2 $vf6,16(%0)\n\tsqc2 $vf7,32(%0)\n\tsqc2 $vf8,48(%0)" : : "r"(d));
+}
 #define mat_mul2(d, a, b) __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,16+%0\n\tlqc2 $vf7,32+%0\n\tlqc2 $vf8,48+%0\n\tlqc2 $vf1,0(%1)\n\tlqc2 $vf2,16(%1)\n\tlqc2 $vf3,32(%1)\n\tlqc2 $vf4,48(%1)\n\tvmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w\n\tvmulax.xyzw ACC,$vf5,$vf2x\n\tvmadday.xyzw ACC,$vf6,$vf2y\n\tvmaddaz.xyzw ACC,$vf7,$vf2z\n\tvmaddw.xyzw $vf2,$vf8,$vf2w\n\tvmulax.xyzw ACC,$vf5,$vf3x\n\tvmadday.xyzw ACC,$vf6,$vf3y\n\tvmaddaz.xyzw ACC,$vf7,$vf3z\n\tvmaddw.xyzw $vf3,$vf8,$vf3w\n\tvmulax.xyzw ACC,$vf5,$vf4x\n\tvmadday.xyzw ACC,$vf6,$vf4y\n\tvmaddaz.xyzw ACC,$vf7,$vf4z\n\tvmaddw.xyzw $vf4,$vf8,$vf4w\n\tsqc2 $vf1,0(%2)\n\tsqc2 $vf2,16(%2)\n\tsqc2 $vf3,32(%2)\n\tsqc2 $vf4,48(%2)" :  : "m"(*(s128 *)(a)), "r"(b), "r"(d) : "memory")
 #define mat_copy(d, a) __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,16+%0\n\tlqc2 $vf3,32+%0\n\tlqc2 $vf4,48+%0\n\tsqc2 $vf1,0(%1)\n\tsqc2 $vf2,16(%1)\n\tsqc2 $vf3,32(%1)\n\tsqc2 $vf4,48(%1)" :  : "m"(*(s128 *)(a)), "r"(d) : "memory")
 /* The same with each row an operand of its own: the source needs no register for its address. The game has both. */
@@ -193,21 +209,21 @@ static inline s32 random_below(s32 n) {
 /* The matrix that moves by *v */
 static inline void mat_translation(void *result, void *v) {
     s128 *m = result;
-    s128 row, last;
+    s128 x, y, z, w;
 
     __asm__ volatile("vmr32.xyzw $vf1,$vf0");
     __asm__ volatile("lqc2 $vf2,%0" : : "m"(*(s128 *) v));
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(row));
-    m[2] = row;
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(z));
+    m[2] = z;
     __asm__ volatile("vmove.w $vf2,$vf0");
     __asm__ volatile("vmr32.xyzw $vf1,$vf1");
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(row));
-    m[1] = row;
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(y));
+    m[1] = y;
     __asm__ volatile("vmr32.xyzw $vf1,$vf1");
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(row));
-    m[0] = row;
-    __asm__ volatile("qmfc2 %0,$vf2" : "=r"(last));
-    m[3] = last;
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(x));
+    m[0] = x;
+    __asm__ volatile("qmfc2 %0,$vf2" : "=r"(w));
+    m[3] = w;
 }
 
 /* A random vector with x, y and z from -1 to 1 */
@@ -229,24 +245,17 @@ static inline s128 vec_random_box(void) {
 
 /* The first three rows of a matrix times x, y and z of a vector */
 static inline void mat_scale(void *to, void *from, s128 a) {
-    __asm__ volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,16(%0)\n\tlqc2 $vf3,32(%0)\n\tlqc2 $vf4,48(%0)" : : "r"(from));
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
     __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
     __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
 }
 
-/* A matrix that scales by s in all three directions. The zeros are stored from register 0, which the compiler does not do by
-   itself: 77 functions show it. */
+/* A matrix that scales by s in all three directions. In all 37 functions that have it the seven instructions stand together, in this
+   order and from one register, so the original has them as one block of assembly. func_0028AE08 */
 static inline void mat_set_scale(void *to, f32 s) {
-    s128 *row = to;
-
-    __asm__ volatile("sqc2 $vf0,%0" : "=m"(row[3]));
-    __asm__ volatile("sq $0,%0" : "=m"(row[0]));
-    __asm__ volatile("sq $0,%0" : "=m"(row[1]));
-    __asm__ volatile("sq $0,%0" : "=m"(row[2]));
-    ((f32 *) row)[0] = s;
-    ((f32 *) row)[5] = s;
-    ((f32 *) row)[10] = s;
+    __asm__ volatile("sqc2 $vf0,48+%0\n\tsq $0,%0\n\tsq $0,16+%0\n\tsq $0,32+%0\n\t"
+                     "swc1 %1,%0\n\tswc1 %1,20+%0\n\tswc1 %1,40+%0" : "=m"(*(s128 *) to) : "f"(s));
 }
 
 /* Stores the rotation that a function such as func_001B2B10 leaves in the VU0 registers 6 to 8, with no translation */
