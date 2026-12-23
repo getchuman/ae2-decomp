@@ -221,6 +221,15 @@ static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
     return low;
 }
 
+/* The same number four times. */
+static inline s128 vec_splat(f32 x) {
+    s128 r;
+
+    __asm__("ppacw %0,%1,%1" : "=r"(r) : "r"(x));
+    __asm__("ppacw %0,%1,%1" : "=r"(r) : "r"(r));
+    return r;
+}
+
 /* The same with four integers. */
 static inline s128 vec_words(s32 x, s32 y, s32 z, s32 w) {
     s128 low, high;

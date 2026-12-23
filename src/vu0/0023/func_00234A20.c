@@ -1,0 +1,36 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+
+void func_00248FD8(s32, s128);
+void func_00249030(s32, s128);
+void func_00249078(s32, s32);
+void func_00249108(s32, s32);
+void func_002492D0(s32, s128);
+void func_00249950(s32, s32);
+void func_002499A8(s32, s128);
+extern M2C_UNK D_00518C70[];
+extern M2C_UNK D_00518C80[];
+extern M2C_UNK D_00518C90[];
+extern M2C_UNK D_00518CA0[];
+extern s32 D_005354C8;
+typedef struct { s64 a, b; } Pair64;
+Pair64 func_00248AC0(s128);
+
+void func_00234A20(s32 arg0) {
+
+    {
+    Pair64 h = func_00248AC0(M2C_FIELD((void *)D_00518C70, s128 *, 0));
+    s64 a = h.a, b = h.b;
+    M2C_FIELD(arg0, Pair64 *, 0x26F0).a = a;
+    M2C_FIELD(arg0, Pair64 *, 0x26F0).b = b;
+    }
+    func_00249950((arg0 + 0x26F0), 1);
+    func_00249108((arg0 + 0x26F0), D_005354C8);
+    func_002492D0((arg0 + 0x26F0), M2C_FIELD((void *)D_00518C80, s128 *, 0));
+    func_002492D0((arg0 + 0x26F0), M2C_FIELD((void *)D_00518C90, s128 *, 0));
+    func_00248FD8((arg0 + 0x26F0), vec_set(0.07f, 0.015f, 0.085f, 0.0f));
+    func_00249030((arg0 + 0x26F0), vec_set(0.14f, 0.53f, 0.77272f, 0.402767f));
+    func_00249078((arg0 + 0x26F0), 1);
+    func_002499A8((arg0 + 0x26F0), M2C_FIELD((void *)D_00518CA0, s128 *, 0));
+}

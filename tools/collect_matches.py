@@ -72,9 +72,12 @@ def tidy(text, name):
         return None, "placeholder or unset register"
     inline = {m[1]: m[0] for m in re.finditer(r"(?m)^static inline .*?\b(\w+)\(.*\}$", head)}
     inline = {n: line for n, line in inline.items() if re.search(rf"\b{n}\(", body)}
+    structs = "|".join(re.findall(r"(?m)^typedef struct \{.*\} (\w+);$", head) + ["Handle"])
     for called, arguments in calls("\n".join(line.split("{", 1)[1] for line in inline.values()) + text[start.end():]):
         s = signatures.get(called)
-        if s and not s["va"] and len(arguments) < len(s["int"]) + s["fp"]:
+        # a struct returned by value: its address is the first argument, which the call in C does not show
+        hidden = bool(re.search(rf"(?m)^(?:{structs}) {called}\(", head))
+        if s and not s["va"] and len(arguments) + hidden < len(s["int"]) + s["fp"]:
             return None, "call with missing arguments"
     body = re.sub(r" ?/\* (?:extra\?|irregular|extern) \*/ ?", "", body)
     body = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", body)).rstrip() + "\n"
