@@ -4,7 +4,8 @@ usage: python3 tools/progress.py [--markdown] [--largest-unmatched N] [--complet
 
 Counts the functions that the split found in .text (asm/*.s, from `splat split`) and the matched ones: those that
 tools/build.sh reported as OK with no unresolved field (build/matched.txt). For another version, named in VERSION, both
-are read from build/<version>/. Prints counts and the share of code bytes. Run tools/build.sh first so that the list
+are read from build/<version>/. Prints counts and the share of code bytes, and how many
+of the matched functions are kernel call stubs (config/original_asm.txt), which are C only around one instruction. Run tools/build.sh first so that the list
 of matches is current.
 --complete fails, and lists what is missing, unless every function of the executable's .text is matched and nothing but
 padding lies outside the functions.
@@ -17,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from compare_obj import Retail  # noqa: E402
 from game import VERSIONS  # noqa: E402
-from symbols import ASM_DIR, BASEROM, BUILD_DIR, VERSION, address_of, function_sizes  # noqa: E402
+from symbols import ASM_DIR, BASEROM, BUILD_DIR, VERSION, address_of, function_sizes, original_asm  # noqa: E402
 
 LABELS = {name: version["label"] for name, version in VERSIONS.items()}
 
@@ -68,6 +69,7 @@ def main():
     done = matched() & set(sizes)
     total_bytes = sum(sizes.values())
     done_bytes = sum(sizes[address] for address in done)
+    stubs = {address for address, kind in original_asm().items() if kind == "syscall"} & done
     if args.markdown:
         print("| | Matched | Total | Share |")
         print("|---|---|---|---|")
@@ -76,6 +78,7 @@ def main():
     else:
         print(f"functions: {len(done)} / {len(sizes)} matched ({100.0 * len(done) / max(1, len(sizes)):.2f} %)")
         print(f"code:      {done_bytes} / {total_bytes} bytes ({100.0 * done_bytes / max(1, total_bytes):.2f} %)")
+        print(f"of these, {len(stubs)} functions ({sum(sizes[a] for a in stubs)} bytes) are kernel call stubs: C around one syscall")
     if args.complete:
         missing = sorted(sizes.keys() - done)
         for address in missing:

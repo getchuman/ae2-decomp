@@ -29,4 +29,41 @@
     __asm__ volatile ("syscall" : "+r"(service) : args : "$2", "memory"); \
 } while (0)
 
+/* Single instructions that C cannot express, added for this project. */
+#define STATUS_EIE 0x10000 /* interrupts are allowed */
+
+static inline unsigned int ee_status(void) /* reads the status register of coprocessor 0 */
+{
+    unsigned int status;
+    __asm__ volatile ("mfc0 %0,$12" : "=r"(status));
+    return status;
+}
+
+static inline void ee_sync(void)
+{
+    __asm__ volatile ("sync.l");
+}
+
+static inline void ee_di(void) /* forbids interrupts */
+{
+    __asm__ volatile ("di");
+}
+
+static inline void ee_ei(void) /* allows interrupts */
+{
+    __asm__ volatile ("ei");
+}
+
+/* The end of every interrupt handler. One statement, because the compiler moves nothing in between; the SDK has the
+   same pair as a macro. */
+static inline void ee_exit_handler(void)
+{
+    __asm__ volatile ("sync.l\n\tei");
+}
+
+static inline void ee_sync_p(void)
+{
+    __asm__ volatile ("sync.p");
+}
+
 #endif

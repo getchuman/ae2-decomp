@@ -1,1 +1,1 @@
--O2 -G0 -I{include}/newlib
+-O2 -G0 -I{include}/newlib -I{include}/gcc
