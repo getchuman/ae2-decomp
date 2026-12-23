@@ -2,7 +2,6 @@
 #include "m2c_macros.h"
 
 s128 func_001B79C0(s32);
-extern f32 D_0052F590;
 
 void func_00268098(s32 arg0) {
     f32 temp_f1;
@@ -18,5 +17,5 @@ void func_00268098(s32 arg0) {
         func_001B79C0(0x1C6);
     }
     temp_f1 = M2C_FIELD(arg0, f32 *, 0x2C4);
-    M2C_FIELD(arg0, f32 *, 0x2C4) = (f32) (temp_f1 - (temp_f1 * D_0052F590));
+    M2C_FIELD(arg0, f32 *, 0x2C4) = (f32) (temp_f1 - (temp_f1 * 0.33333332f));
 }

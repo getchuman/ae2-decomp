@@ -79,7 +79,7 @@ def main():
             sys.exit(f'"{setup}" is not of the form <compiler>|<options>')
         compiler_command(toolchain(setup.split("|")[0]), "")
     function_sizes()  # fills its cache before the processes start
-    names = sorted(p.stem for p in source.glob("func_*.c"))
+    names = sorted(p.stem for p in source.glob("*.c"))
     results, counts = collections.defaultdict(dict), collections.defaultdict(collections.Counter)
     with tempfile.TemporaryDirectory() as stage:
         shutil.copytree(ROOT / "include", f"{stage}/include")

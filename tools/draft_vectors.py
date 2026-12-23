@@ -107,6 +107,14 @@ def define_blocks():
         block(name, four("lqc2", matrix, "o", "P") + four("lqc2", other, "q", "Q") + product + four("sqc2", other, "w", "W"),
               "wpq", True)
     block("mat_copy", four("lqc2", 1, "o", "P") + four("sqc2", 1, "w", "W"), "wp", True)
+    turn = exactly("vmr32.xyzw $vf1, $vf1")
+    block("mat_translation", [*exactly("vmr32.xyzw $vf1, $vf0"), rf"lqc2 \$vf2, (?P<o0>{NUMBER})\({register('P')}\)",
+                              from_vu0(), rf"sq (?P=D), (?P<w2>{NUMBER})\({register('W')}\)", *exactly("vmove.w $vf2, $vf0"), *turn,
+                              r"qmfc2\.ni (?P=D), \$vf1", rf"sq (?P=D), (?P<w1>{NUMBER})\((?P=W)\)", *turn,
+                              r"qmfc2\.ni (?P=D), \$vf1", rf"sq (?P=D), (?P<w0>{NUMBER})\((?P=W)\)",
+                              rf"qmfc2\.ni {register('E')}, \$vf2", rf"sq (?P=E), (?P<w3>{NUMBER})\((?P=W)\)"], "wr", True)
+    block("vec_from_byte", [rf"mtsab {register('B')}, (?:0x)?0", rf"qfsrv {register('D')}, \$zero, {register('A')}",
+                            r"or (?P=D), \$zero, (?P=D)"], "DAB")
     block("vec_unit_w", [from_vu0(0)], "D")
     draw = [rf"lqc2 \$vf13, 0x50\({register('P')}\)", *exactly("vrinit $R, $vf13x", *["vrnext.x $vf1, $R"] * 3)]
     block("random_unit", draw + [*exactly("vsubw.x $vf1, $vf1, $vf0w"), from_vu0()], "DP")
@@ -122,7 +130,7 @@ def define_blocks():
 define_blocks()
 
 # --- Before m2c ---
-VECTOR = re.compile(r"(v[a-z0-9]+(\.\w+)?|qm[ft]c2\S*|[sl]qc2|c[tf]c2\S*|" + "|".join(ONE_OPERAND + TWO_OPERANDS) + r")\b")
+VECTOR = re.compile(r"(v[a-z0-9]+(\.\w+)?|qm[ft]c2\S*|[sl]qc2|c[tf]c2\S*|" + "|".join(ONE_OPERAND + TWO_OPERANDS) + r"|mtsab)\b")
 # An access without an offset gets a marked one, so that m2c shows its type; `finish` takes the mark away.
 MARK = "0x7F00"
 NO_OFFSET = re.compile(r"(\*/\s+(?:[sl][bhwdq]u?|[sl]wc1|lwu)\s+\$\w+, )0x0\((\$(?!sp)\w+)\)")
@@ -190,6 +198,8 @@ def block_operands(operands, found, vu0, spare):
             result.append(vu0)
         elif operand == "m":
             address(found["W"], int(found["w0"], 16), spare[2])
+        elif operand == "r":
+            address(found["P"], int(found["o0"], 16), spare[0])
         elif operand in "pqw":
             group, letter, temporary = {"p": ("P", "o", spare[0]), "q": ("Q", "q", spare[1]), "w": ("W", "w", spare[2])}[operand]
             offsets = [int(found[f"{letter}{i}"], 16) for i in range(4)]
@@ -201,11 +211,25 @@ def block_operands(operands, found, vu0, spare):
     return before, result
 
 
+def name_masks(lines):
+    """`and` with 0xFFFFFFFF is the only operation of the game on half a vector: it clears y."""
+    masks = set()
+    codes = [line.code or "" for line in lines]
+    for i, code in enumerate(codes):
+        m = re.fullmatch(r"dsrl32 (\$\w+), (\$\w+), (?:0x)?0", code)
+        if m and any(re.fullmatch(rf"lui {re.escape(m[2])}, \(0xFFFF0000 >> 16\)", c) for c in codes[max(0, i - 12):i]):
+            masks.add(m[1])
+        m = re.fullmatch(r"and (\$\w+), (\$\w+), (\$\w+)", code)
+        if m and m[3] in masks:
+            lines[i].code = f"vec_drop_y {m[1]}, {m[2]}"
+
+
 def replace_blocks(body):
     lines = [Line(text) for text in body.split("\n")]
     if not any(line.code and VECTOR.match(line.code) for line in lines):
         return None
     leave_delay_slots(lines)
+    name_masks(lines)
     free = [r for r in ("$t9", "$t8", "$k1", "$k0") if r not in body]
     vu0, spare = (free or ["$k1"])[0], (free[1:] + ["$k0", "$k1", "$k0"])[:3]
     uses_vectors = re.search(r"(ppac|pcpy|pext|v(add|mul|sub)|qmtc2)", body)
@@ -314,9 +338,315 @@ def join_halves(body):
     return "\n".join(line for line in lines if line is not None)
 
 
+# --- Steps on the matrix stack and other blocks that keep the VU0 registers they use (include/matrix_stack.h) ---
+TOP = "(0x70003090"
+SAVED = {
+    "matrix_translate": (8, "vmr32.xyzw $vf3, $vf0|qmtc2.ni A, $vf4|vmr32.xyzw $vf2, $vf3|vmove.w $vf4, $vf0|"
+                            "vmr32.xyzw $vf1, $vf2", 4),
+    "matrix_scale": (8, "ctc2.ni A, $vi21|vsub.xyzw $vf1, $vf0, $vf0|vsub.xyzw $vf2, $vf0, $vf0|vsub.xyzw $vf3, $vf0, $vf0|"
+                        "vaddi.x $vf1, $vf1, $I|vaddi.y $vf2, $vf2, $I|vaddi.z $vf3, $vf3, $I", 0),
+    "matrix_scale_vec": (8, "qmtc2.ni A, $vf4|vsub.xyzw $vf1, $vf0, $vf0|vsub.xyzw $vf2, $vf0, $vf0|"
+                            "vsub.xyzw $vf3, $vf0, $vf0|vmulw.x $vf1, $vf4, $vf0w|vmulw.y $vf2, $vf4, $vf0w|"
+                            "vmulw.z $vf3, $vf4, $vf0w", 0),
+    "matrix_multiply": (8, "|".join(f"lqc2 $vf{i + 1}, {hex(16 * i) if i else '0x0'}(A)" for i in range(4)), 4),
+    "quat_mul": (4, "qmtc2.ni A, $vf1|qmtc2.ni B, $vf2|vopmula.xyz $ACC, $vf1, $vf2|vopmsub.xyz $vf3, $vf2, $vf1|"
+                    "vmul.xyzw $vf4, $vf1, $vf2|vmulaw.xyz $ACC, $vf1, $vf2w|vmaddaw.xyz $ACC, $vf2, $vf1w|"
+                    "vmaddw.xyz $vf1, $vf3, $vf0w|vsubaz.w $ACC, $vf4, $vf4z|vmsubay.w $ACC, $vf0, $vf4y|"
+                    "vmsubx.w $vf1, $vf0, $vf4x|qmfc2.ni D, $vf1", None),
+    "quat_normalize": (2, "qmtc2.ni A, $vf1|vmul.xyzw $vf2, $vf1, $vf1|vmulax.w $ACC, $vf0, $vf2x|vmadday.w $ACC, $vf0, $vf2y|"
+                          "vmaddaz.w $ACC, $vf0, $vf2z|vmaddw.w $vf2, $vf0, $vf2w|vrsqrt $Q, $vf0w, $vf2w|vwaitq|"
+                          "vmulq.xyzw $vf1, $vf1, $Q|qmfc2.ni D, $vf1", None),
+    "set_colors": (1, "qmtc2.ni A, $vf1|vftoi0.xyzw $vf1, $vf1|qmfc2.ni D, $vf1|ppach D, $zero, D|ppacb D, $zero, D|"
+                      "por E, $zero, D|dsll32 F, E, 0|dsra32 F, F, 0|sw F, 0x6C(P)|sw F, 0x60(P)|sw F, 0x64(P)|sw F, 0x68(P)",
+                   None),
+}
+
+
+ROTATIONS = {"func_001C90C8": "matrix_rotate_x", "func_001C9140": "matrix_rotate_y", "func_001C91B0": "matrix_rotate_z"}
+SCRATCH = "0x70003000"
+
+
+def multiply_steps(count, last):
+    """Loads the top matrix, multiplies, stores, and takes the registers back"""
+    steps = [f"lqc2 $vf{5 + i}, {hex(16 * i)}(P)" for i in range(4)]
+    for i in (1, 2, 3, last):
+        row = 4 if i == last else i
+        steps += [f"vmulax.xyzw $ACC, $vf5, $vf{i}x", f"vmadday.xyzw $ACC, $vf6, $vf{i}y",
+                  f"vmaddaz.xyzw $ACC, $vf7, $vf{i}z", f"vmaddw.xyzw $vf{row}, $vf8, $vf{i}w"]
+    steps += [f"sqc2 $vf{i + 1}, {hex(16 * i)}(Q)" for i in range(4)]
+    return steps + [f"vlqi.xyzw $vf{i}, ($vi14++)" for i in range(count, 0, -1)]
+
+
+def without_shared_base(body):
+    """Functions with several steps keep 0x70003000 in a register; writes the full addresses again, as the other functions have"""
+    lines = body.split("\n")
+    codes = [re.sub(r"\s+", " ", instruction(line)) if "*/" in line else "" for line in lines]
+    bases, indexed, out = set(), {}, []
+    for line, code in zip(lines, codes):
+        start = line.split("*/")[0] + "*/  "
+        added = None
+        for base in bases:
+            name = re.escape(base)
+            if m := re.fullmatch(rf"lw (\$\w+), 0x80\({name}\)", code):
+                added = [f"lui {m[1]}, (0x70003080 >> 16)", f"lw {m[1]}, (0x70003080 & 0xFFFF)({m[1]})"]
+            elif m := re.fullmatch(rf"sw (\$\w+), 0x80\({name}\)", code):
+                added = ["lui $at, (0x70003080 >> 16)", f"sw {m[1]}, (0x70003080 & 0xFFFF)($at)"]
+            elif m := re.fullmatch(rf"addu (\$\w+), (?:\1, {name}|{name}, \1)", code):
+                added = ["lui $at, (0x70003090 >> 16)", "ori $at, $at, (0x70003090 & 0xFFFF)", f"addu {m[1]}, $at, {m[1]}"]
+                indexed[m[1]] = 0x90
+        if m := re.fullmatch(rf"ori (\$\w+), \1, \({SCRATCH} & 0xFFFF\)", code):
+            bases.add(m[1])
+        elif m := re.match(r"(?!s[bhwdq] |sqc2|swc1|b)\S+ (\$\w+)(,|$)", code):
+            bases.discard(m[1])
+        if added:
+            out += [start + text for text in added]
+            continue
+        m = re.fullmatch(r"(\S+ \$\w+, )(0x[0-9A-F]+)\((\$\w+)\)", code)
+        if m and indexed.get(m[3]) and int(m[2], 16) >= 0x90:
+            line = f"{start}{m[1]}0x{int(m[2], 16) - 0x90:X}({m[3]})"
+        written = re.match(r"(?!s[bhwdq] |sqc2|swc1|b)\S+ (\$\w+)(,|$)", code)
+        if written:
+            indexed.pop(written[1], None)
+        out.append(line)
+    return "\n".join(out)
+
+
+# The first four are regular expressions: the comparison of a component with 0.9 chooses the axis that the matrix starts from.
+ALIGN = [r"~low_word \$\w+, \$\w+|sll \$\w+, \$\w+, 0(x0)?", r"~abs\.s \$f\d+, \$f\d+", r"~c\.lt\.s \$f\d+, \$f\d+", r"~bc1f \.\w+",
+         "vsub.xzw $vf1, $vf0, $vf0", "vsub.w $vf3, $vf0, $vf0", r"~b \.\w+", "vaddw.y $vf1, $vf0, $vf0w",
+         "vsub.yzw $vf1, $vf0, $vf0", "vsub.w $vf3, $vf0, $vf0", "vaddw.x $vf1, $vf0, $vf0w",
+         "vopmula.xyz $ACC, $vf1, $vf3", "vopmsub.xyz $vf1, $vf3, $vf1", "vsub.w $vf1, $vf0, $vf0", "vmul.xyz $vf13, $vf1, $vf1",
+         "vaddy.x $vf13, $vf13, $vf13y", "vaddz.x $vf13, $vf13, $vf13z", "vrsqrt $Q, $vf0w, $vf13x", "vaddx.w $vf1, $vf1, $vf0x",
+         "vwaitq", "vmulq.xyz $vf1, $vf1, $Q", "vopmula.xyz $ACC, $vf3, $vf1", "vopmsub.xyz $vf2, $vf1, $vf3",
+         "vsub.w $vf2, $vf0, $vf0"]
+
+
+def join_align(lines, codes, start, replace):
+    steps = [f"vsqd.xyzw $vf{i + 1}, (--$vi14)" for i in range(8)] + ["qmtc2.ni A, $vf3"] + ALIGN + multiply_steps(8, 0)
+    result = follow(codes, start, steps)
+    if result:
+        places, found = result
+        for group, step in (("P", "lqc2 $vf5, "), ("Q", "sqc2 $vf1, ")):
+            end = next(p for p in places if codes[p].startswith(step))
+            places = places + (top_address(codes, end, found[group]) or [])
+        replace(places, f"matrix_align {found['A']}", next(p for p in places if codes[p].startswith("qmtc2")))
+
+
+def join_direction(lines, codes, start, replace):
+    """A random vector of length 1, in three dimensions or with y = 0"""
+    for name, axes, sums in (("vec_random", "xyz", "yz"), ("vec_random_xz", "xz", "z")):
+        temp = "$vf13" if len(axes) == 3 else "$vf2"
+        steps = ["lqc2 $vf13, 0x50(P)", "vrinit $R, $vf13x"] + [f"vrnext.{a} $vf1, $R" for a in axes for _ in range(3)]
+        steps += [f"vaddi.{axes} $vf1, $vf1, $I", f"vmul.{axes} {temp}, $vf1, $vf1"]
+        steps += [f"vadd{a}.x {temp}, {temp}, {temp}{a}" for a in sums]
+        steps += [f"vrsqrt $Q, $vf0w, {temp}x", "vsub.w $vf1, $vf0, $vf0" if len(axes) == 3 else "vsub.yw $vf1, $vf0, $vf0",
+                  "vwaitq", f"vmulq.{axes} $vf1, $vf1, $Q"]
+        result = follow(codes, start, steps)
+        after = result and follow(codes, result[0][-1] + 1, ["vrget.x $vf13, $R", "sqc2 $vf13, 0x50(Q)"])
+        if not after:
+            continue
+        places = result[0] + after[0]
+        got = [j for j in range(places[-3], places[-1] + 12) if j < len(codes) and codes[j]
+               and re.fullmatch(r"qmfc2\.ni \$\w+, \$vf1", codes[j])]
+        scale = [j for j in range(start, places[-1]) if codes[j] and re.fullmatch(r"ctc2\.ni \$\w+, \$vi21", codes[j])]
+        if got and scale:
+            replace(places + scale + got[:1], f"{name} {codes[got[0]].split()[1].rstrip(',')}", got[0])
+            return
+
+
+def saved_steps(name):
+    count, body, last = SAVED[name]
+    steps = [f"vsqd.xyzw $vf{i + 1}, (--$vi14)" for i in range(count)] + body.split("|")
+    if last is not None:
+        return steps + multiply_steps(count, last)
+    return steps + [f"vlqi.xyzw $vf{i}, ($vi14++)" for i in range(count, 0, -1)]
+
+
+def as_pattern(step):
+    escaped = re.escape(step)
+    return re.sub(r"(?<![\w$])([ABDEFPQ])(?!\w)", lambda m: f"(?P<{m[1]}>{REGISTER})", escaped)
+
+
+def follow(codes, start, steps, reach=14):
+    """The lines of the steps, which can have other instructions in between: ({line: step}, registers), or None"""
+    places, found, i = [], {}, start
+    for step in steps:
+        for j in range(i, min(i + reach, len(codes))):
+            pattern = step[1:] if step.startswith("~") else as_pattern(step)
+            for group in "ABDEFPQ":
+                name = f"(?P<{group}>{REGISTER})"
+                if group in found:
+                    pattern = pattern.replace(name, re.escape(found[group]))
+                elif name in pattern:  # the first one names the register, the others repeat it
+                    first = pattern.index(name) + len(name)
+                    pattern = pattern[:first] + pattern[first:].replace(name, f"(?P={group})")
+            m = codes[j] and re.fullmatch(pattern, codes[j])
+            if m:
+                found.update(m.groupdict())
+                places.append(j)
+                i = j + 1
+                break
+        else:
+            return None
+    return places, found
+
+
+def top_address(codes, end, register):
+    """The lines that calculate the address of the top matrix into the register, backwards from `end`; whether they read the
+    depth from memory; None if there is no such calculation"""
+    reg, lines, i = re.escape(register), [], end
+    steps = [rf"addu {reg}, \$at, {reg}", r"ori \$at, \$at, \(0x70003090 & 0xFFFF\)", r"lui \$at, \(0x70003090 >> 16\)",
+             rf"sll {reg}, (\$\w+), (?:0x)?6"]
+    source = None
+    for step in steps:
+        for j in range(i, max(i - 16, -1), -1):
+            m = codes[j] and re.fullmatch(step, codes[j])
+            if m:
+                lines.append(j)
+                i, source = j - 1, m[1] if m.groups() else source
+                break
+        else:
+            return None
+    if source == register:
+        for step in (rf"lw {reg}, \(0x70003080 & 0xFFFF\)\({reg}\)", rf"lui {reg}, \(0x70003080 >> 16\)"):
+            for j in range(i, max(i - 16, -1), -1):
+                if codes[j] and re.fullmatch(step, codes[j]):
+                    lines.append(j)
+                    i = j - 1
+                    break
+            else:
+                return None
+    return lines
+
+
+def join_call(lines, codes, start, replace):
+    """A step that calls one of the functions which leave their result in VU0 registers"""
+    call = next((j for j in range(start, min(start + 40, len(codes))) if codes[j] and codes[j].startswith("jal ")), None)
+    if call is None:
+        return
+    target, delay = codes[call].split()[1], [codes[call + 1]] if codes[call + 1] else [codes[call + 2]]
+    count = 12 if target in ROTATIONS else 2
+    saves = [j for j in range(start, call + 3) if codes[j] and codes[j].startswith("vsqd.xyzw $vf")]
+    if [codes[j] for j in saves] != [f"vsqd.xyzw $vf{i + 1}, (--$vi14)" for i in range(count)]:
+        return
+    if target in ROTATIONS:
+        result = follow(codes, call + 1, multiply_steps(12, 4))
+        if result:
+            places, found = result
+            for group, step in (("P", "lqc2 $vf5, "), ("Q", "sqc2 $vf1, ")):
+                end = next(p for p in places if codes[p].startswith(step))
+                places = places + (top_address(codes, end, found[group]) or [])
+            replace(saves + [call] + places, f"{ROTATIONS[target]} $f12", result[0][0])
+    elif target == "func_001C9060":
+        result = follow(codes, call + 1, ["qmtc2.ni A, $vf2", "vmuly.xyz $vf1, $vf2, $vf1y", "qmfc2.ni D, $vf1",
+                                          "vlqi.xyzw $vf2, ($vi14++)", "vlqi.xyzw $vf1, ($vi14++)"])
+        if result:
+            places, found = result
+            replace(saves + [call] + places, f"quat_axis_angle {found['D']}, {found['A']}, $f12", places[2])
+
+
+def join_matrix_steps(body):
+    """Writes each step on the matrix stack, and each other block that keeps its registers, as one made-up instruction."""
+    if "0x70003080" not in body and "$vi14" not in body and "vrnext.z" not in body:
+        return body
+    lines = without_shared_base(body).split("\n")
+    before_steps = list(lines)
+
+    known = {}
+
+    def codes_now():
+        for line in set(lines) - known.keys():
+            known[line] = re.sub(r"\s+", " ", instruction(line)) if "*/" in line else None
+        return [known[line] for line in lines]
+
+    def replace(places, code, at):
+        for place in places:
+            put(lines, place, "nop")
+        put(lines, at, code)
+    for i in range(len(lines)):
+        if not re.search(r"\b(vsqd\.xyzw|ld|lqc2|qmfc2\.ni)\s", lines[i]):
+            continue  # no step starts here
+        codes = codes_now()
+        if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
+            join_call(lines, codes, i, replace)
+            codes = codes_now()
+        if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
+            join_align(lines, codes, i, replace)
+            codes = codes_now()
+        if codes[i] and codes[i].startswith("lqc2 $vf13, 0x50("):
+            join_direction(lines, codes, i, replace)
+            codes = codes_now()
+        if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
+            for name in SAVED:
+                steps, offset = saved_steps(name), 0
+                if name == "matrix_multiply":  # the matrix can lie inside a structure
+                    first = next((c for c in codes[i:i + 24] if c and c.startswith("lqc2 $vf1, ")), None)
+                    m = first and re.fullmatch(r"lqc2 \$vf1, 0x([0-9A-F]+)\(\$\w+\)", first)
+                    if m:
+                        offset = int(m[1], 16)
+                        steps[8:12] = [f"lqc2 $vf{k + 1}, 0x{offset + 16 * k:X}(A)" for k in range(4)]
+                result = follow(codes, i, steps)
+                if not result:
+                    continue
+                places, found = result
+                if "Q" in found:
+                    for group, step in (("P", "lqc2 $vf5, "), ("Q", "sqc2 $vf1, ")):
+                        end = next(p for p in places if codes[p].startswith(step))
+                        places = places + (top_address(codes, end, found[group]) or [])
+                at = next(p for p in sorted(places) if "D" in found and codes[p].startswith("qmfc2")
+                          or "D" not in found and found["A"] in codes[p] and not codes[p].startswith("vsqd"))
+                operands = [found[g] for g in "DAB" if g in found]
+                if name == "set_colors":  # a statement, at the place of the first store
+                    operands, at = [found["P"], found["A"]], next(p for p in places if codes[p].startswith("sw "))
+                if offset:
+                    operands = ["$k1"]
+                replace(places, f"{name} {', '.join(operands)}", at)
+                if offset:
+                    put(lines, max(p for p in places if p < at), f"addiu $k1, {found['A']}, 0x{offset:X}")
+                break
+        codes = codes_now()
+        if codes[i] and re.fullmatch(r"ld \$\w+, 0x0\(\$\w+\)", codes[i]):
+            steps, base = [], re.fullmatch(r"ld \$\w+, 0x0\((\$\w+)\)", codes[i])[1]
+            places = [j for j in range(i, min(i + 30, len(lines)))
+                      if codes[j] and re.fullmatch(r"[ls]d \$\w+, 0x[0-3]?[08]\(\$\w+\)", codes[j])][:16]
+            if len(places) == 16 and "0x38(" in codes[places[15]] and any(c and "0x700030D0 & 0xFFFF" in c
+                                                                          for c in codes[max(0, i - 8):i]):
+                before = [j for j in range(max(0, i - 16), i) if codes[j] and (
+                    "0x7000308" in codes[j] or "0x7000309" in codes[j] or "0x700030D0" in codes[j]
+                    or re.fullmatch(r"sll \$\w+, \$\w+, (0x)?6", codes[j]) or re.fullmatch(r"addu (\$\w+), (\$at|\1), \$\w+", codes[j]))]
+                after = []
+                for j in range(places[15] + 1, min(places[15] + 14, len(lines))):
+                    if codes[j] and re.fullmatch(r"lui (\$at|\$\w+), \(0x70003080 >> 16\)|lw \$\w+, \(0x70003080 .*|addiu (\$\w+), \2, 0x1", codes[j]):
+                        after.append(j)
+                    elif codes[j] and re.match(r"sw \$\w+, \(0x70003080 ", codes[j]):
+                        after.append(j)
+                        break
+                counted = [codes[j].split()[1].rstrip(",") for j in after if codes[j].startswith("addiu")]
+                if counted and codes[after[-1]].startswith("sw "):
+                    replace(before + places + after, "matrix_push", places[0])
+                    # The new depth stays in a register and the identity uses it.
+                    put(lines, after[-1], f"matrix_depth {counted[0]}")
+        codes = codes_now()
+        if codes[i] and codes[i].startswith("qmfc2.ni") and codes[i].endswith("$vf0"):
+            result = follow(codes, i, ["qmfc2.ni D, $vf0", "prot3w D, D", "pcpyud D, $zero, D", "sq D, 0x30(P)", "pcpyud D, D, $zero",
+                                       "sq D, 0x10(P)", "prot3w D, D", "sq D, 0x0(P)", "prot3w D, D", "sq D, 0x20(P)"], 4)
+            address = result and top_address(codes, i, result[1]["P"])
+            if address:
+                replace(result[0] + address, "matrix_identity", i)
+    codes = codes_now()
+    for i, code in enumerate(codes):
+        m = code and re.fullmatch(r"addu (\$\w+), \$at, \1", code)
+        address = m and top_address(codes, i, m[1])
+        if address and len(address) == 6:
+            replace(address, f"matrix_top {m[1]}", i)
+            codes = codes_now()
+    return "\n".join(line for line in lines if not ("*/" in line and instruction(line) == "nop"
+                                                    and line not in before_steps))
+
+
 def prepare(body):
     """The assembly of a function as m2c can read it"""
-    body = NO_OFFSET.sub(lambda m: f"{m[1]}{MARK}({m[2]})", join_halves(body))
+    body = NO_OFFSET.sub(lambda m: f"{m[1]}{MARK}({m[2]})", join_halves(join_matrix_steps(body)))
     replaced = replace_blocks(body)
     if replaced is not None:  # only here can the bits of a float in a vector be meant
         body = re.sub(r"(\*/\s+)mfc1\b", r"\1float_bits", replaced)
@@ -325,8 +655,26 @@ def prepare(body):
     return re.sub(r"\$(t[0-7])\b", lambda m: "$" + M2C_NAMES[m[1]], body)
 
 
+def know_moved_stack_pointers():
+    """m2c takes what is stored at the start of the stack for arguments, unless an addiu calculates an address there. GCC writes
+    `move $a0, $sp` for the first local variable, which m2c does not look at."""
+    from m2c import translate
+    original = translate.get_stack_info
+
+    def get_stack_info(function, persistent_state, global_info, flow_graph):
+        info = original(function, persistent_state, global_info, flow_graph)
+        for node in flow_graph.nodes:
+            for inst in node.block.instructions:
+                if inst.mnemonic == "move" and info.is_stack_reg(inst.args[1]) and not info.is_stack_reg(inst.args[0]):
+                    info.subroutine_arg_top = 0
+        return info
+    if original.__name__ == "get_stack_info" and original.__module__ == "m2c.translate":
+        translate.get_stack_info = get_stack_info
+
+
 def install():
     """Teaches m2c (which has to be importable) the made-up instructions."""
+    know_moved_stack_pointers()
     from m2c.arch_mips import MipsArch
     from m2c.evaluate import as_type, fn_op, void_fn_op
     from m2c.types import Type
@@ -356,6 +704,19 @@ def install():
             add_statement(helper, len(operands))
         else:
             add(helper, len(operands) - 1)
+    for name in ("matrix_translate", "matrix_scale", "matrix_scale_vec", "matrix_multiply"):
+        add_statement(name, 1)
+    add_statement("set_colors", 2)
+    for name in [*ROTATIONS.values(), "matrix_align"]:
+        add_statement(name, 1)
+    add("vec_random", 0)
+    add("vec_random_xz", 0)
+    add("quat_axis_angle", 2)
+    for name in ("matrix_push", "matrix_identity"):
+        add_statement(name, 0)
+    for name, count, kind in (("matrix_depth", 0, Type.s32), ("matrix_top", 0, Type.ptr), ("quat_mul", 2, Type.reg128),
+                              ("quat_normalize", 1, Type.reg128)):
+        add(name, count, kind)
     for name, count, kind in (("random_unit", 0, Type.f32), ("random_below", 1, Type.s32), ("random_bits", 1, Type.u32),
                               ("vec_zero", 0, Type.reg128), ("vec_equal", 2, Type.s32), ("low_word", 1, integer32),
                               ("float_min", 2, Type.f32), ("float_max", 2, Type.f32)):
@@ -452,28 +813,159 @@ def separate_types(text):
     return head + body
 
 
+def join_components(text):
+    """A vector on the stack that is written or read by component: a VecUnion"""
+    at = text.find("{")
+    head, body = text[:at], text[at:]
+    floats = "|".join(re.findall(r"(?m)^f32 (func_\w+)\(", head)) or "-"
+    a_float = rf"(?:{GIVES_FLOAT}|var_f\d+|fparg|(?:{floats})\(|\(\*\(f32 \*\)|{IN_FIELD}f32 \*)"
+    slots = dict((int(m[2], 16), m[1]) for m in re.finditer(r"(?m)^    (\w+) sp([0-9A-F]+);", body))
+    for start, kind in slots.items():
+        name = f"sp{start:X}"
+        if start % 16 or kind not in ("s128", "f32"):
+            continue
+        parts = {k: (kind_k, prefix) for k in (1, 2, 3) for kind_k, prefix in ((slots.get(start + 4 * k), "sp"), (
+            "f32" if re.search(rf"\bunksp{start + 4 * k:X}\b", body) else None, "unksp")) if kind_k}
+        as_vector = rf"M2C_BITWISE\(s128, {name}\)|\(s128\) {name}\b"
+        if kind == "f32" and not re.search(as_vector, body):
+            continue
+        if not parts and not re.search(rf"(?m)^\s*{name} = {a_float}", body):
+            continue
+        if any(kind_k not in ("f32", "s32", "M2C_UNK") for kind_k, _ in parts.values()):
+            continue
+        first = f"{name}\0f[0]"
+        new = re.sub(rf"(?m)^    \w+ {name};", f"    VecUnion {name}\0;", body)
+        new = re.sub(as_vector, f"{name}\0v", new)
+        new = new.replace(f"(*(f32 *)&{name})", first)
+        new = re.sub(rf"(?m)^(\s*){name}( = {a_float})", lambda m: m[1] + first + m[2], new)
+        new = re.sub(rf"\b{name}\b(?!\0)", f"{name}\0v" if kind == "s128" else first, new)
+        new = re.sub(rf"M2C_BITWISE\(f32, {name}\0v\)|\(f32\) {name}\0v", first, new)
+        new = re.sub(rf"(?m)^(\s*){name}\0f\[0\]( = (?:{GIVES_VECTOR}))", rf"\1{name}\0v\2", new)
+        new = re.sub(rf"(?m)^(\s*){name}\0v( = \(?(?:{first.replace('[', chr(92) + '[')}|{a_float}))", lambda m: m[1] + first + m[2], new)
+        for k, (kind_k, prefix) in parts.items():
+            other = f"{prefix}{start + 4 * k:X}"
+            new = re.sub(rf"(?m)^    \w+ {other};.*\n", "", new)
+            part = f"{name}\0f[{k}]"
+            new = re.sub(rf"\b{other}\b", part if kind_k != "s32" else f"(*(s32 *)&{part})", new)
+        body = new.replace(f"VecUnion {name}\0;", f"VecUnion {name};").replace("\0", ".")
+    return head + body
+
+
 headers = {}
 
 
 def helper_headers(text):
-    """The headers of include/ whose helpers a source uses"""
+    """The headers of include/ whose helpers or structures a source uses"""
     if not headers:
-        for name in ("float_minmax.h", "mmi.h", "vu0.h"):
+        for name in ("float_minmax.h", "mmi.h", "vu0.h", "script_stack.h", "matrix_stack.h"):
             source = (ROOT / "include" / name).read_text(encoding="utf-8")
-            headers[name] = (set(re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(", source)),
+            headers[name] = ({a or b for a, b in re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(|^\} (\w+);", source)},
                              re.findall(r"(?m)^extern [^;]*?\b(\w+)(?:\[\])?;", source))
     words = set(re.findall(r"\w+", text))
     return [name for name, (helpers, _) in headers.items() if words & helpers]
 
 
+def tidy_matrix_steps(text):
+    """The depth taken down by one, floats passed as such, and doublewords passed to a function that takes them"""
+    text = re.sub(r"\*\((?:void|s32) \*\)0x70003080 = (?:\(s32\) )?\(\*\(s32 \*\)0x70003080 - 1\);", "matrix_pop();", text)
+    text = re.sub(r"\b(\w+) = \*\(s32 \*\)0x70003080 - 1;(.*?)\*\(\w+ \*\)0x70003080 = \1;", r"\2matrix_pop();", text, flags=re.S)
+    text = re.sub(r"matrix_scale\(M2C_BITWISE\(s32, (.*)\)\);", r"matrix_scale(\1);", text)
+    return re.sub(r"^ *matrix_depth\(\);\n", "", text, flags=re.M)
+
+
+def fix_calls(text):
+    """The number of arguments of a call through a pointer, and of a call with more than the prototype has"""
+    at = 0
+    while (m := re.compile(r"\(\*\*\)\(([^()]*)\)(, [^(),]+\))\(").search(text, at)):
+        end = closing(text, m.end() - 1)
+        given = len(split_arguments(text[m.end():end])) if end > 0 else 0
+        types = m[1].split(", ")
+        at = m.end()
+        if 0 < given < len(types):
+            text = text[:m.start(1)] + ", ".join(types[:given]) + text[m.end(1):]
+    while (m := re.search(r", /\* extra\? \*/ ", text)):
+        depth, i = 0, m.end()
+        while depth >= 0 and i < len(text):
+            depth += (text[i] == "(") - (text[i] == ")")
+            i += 1
+        text = text[:m.start()] + text[i - 1:]
+    return text
+
+
+def split_arguments(text):
+    parts, depth, start = [], 0, 0
+    for i, c in enumerate(text):
+        depth += (c in "([") - (c in ")]")
+        if c == "," and depth == 0:
+            parts.append(text[start:i])
+            start = i + 1
+    return parts + [text[start:]] if text.strip() else parts
+
+
+SCRIPT_VALUE = re.compile(r"(?:M2C_FIELD\(|\*\(s128 \*\) ?)\((?P<base>D_003B2140(?:\[0\])?) \+ \(\((?P<index>.{1,80}?) \+ M2C_FIELD\(\(\(M2C_FIELD\("
+                          r"(?P=base), s32 \*, 0x884\) \* 4\) \+ (?P=base)\), s32 \*, 0x800\)\) (?:\* 0x10|<< 4)\)\)(?:, \w+ \*, (?:0|0x7F00)\))?")
+
+
+def one_buffer(text):
+    """Locals that lie inside the stack buffer are fields of it."""
+    size = re.search(r"(?m)^    u8 sp\[(0x[0-9A-F]+)\];", text)
+    for m in list(re.finditer(r"(?m)^    (\w+|void \*) ?(sp([0-9A-F]+));.*\n", text)) if size else ():
+        kind, name, offset = m[1], m[2], int(m[3], 16)
+        if offset >= int(size[1], 16) or kind == "VecUnion":
+            continue
+        text = re.sub(rf"&{name}\b", f"(sp + 0x{offset:X})", text.replace(m[0], ""))
+        field = f"M2C_FIELD(sp, {'s32' if kind == 'M2C_UNK' else kind} *, 0x{offset:X})"
+        text = re.sub(rf"M2C_BITWISE\((\w+), {name}\)", rf"M2C_FIELD(sp, \1 *, 0x{offset:X})", text)
+        text = re.sub(rf"\b{name}\b", field, text)
+    return text
+
+
+def fix_forms(text):
+    """Forms of m2c that are not C: a value read through void *, a call through a table, `default:` outside its switch"""
+    text = re.sub(rf"(?m)^(\s*{IN_FIELD})s128 (\*, [^(),]+\) = \()(s32|s64|s16|s8)(\) )", r"\1\3 \2\3\4", text)
+    text = re.sub(r"\((0x[0-9A-F]+) << 0x10\)", lambda m: f"0x{int(m[1], 16) << 16:X}ULL" if int(m[1], 16) >= 0x8000 else m[0], text)
+    at = 0
+    while (m := re.compile(r"(?<![\w)*])(\(f32\) )?\*\((?=\(|\w)").search(text, at)):
+        at = m.end()
+        end = closing(text, m.end() - 1)
+        inside = text[m.end():end]
+        if end < 0 or re.fullmatch(r"[\w ]+\*+", inside) or re.match(r"(s32|f32|M2C_UNK|void) \(", inside):
+            continue
+        if text[end + 1:end + 2] == "(":
+            text = text[:m.start()] + f"(*(s32 (**)()) ({inside}))" + text[end + 1:]
+        else:
+            line = text[text.rfind("\n", 0, m.start()) + 1:m.start()]
+            kind = "f32" if m[1] or re.search(r"(temp|var)_f\d+(_\d+)? = $|f32 \*, [^(),]+\) = $", line) else "s32"
+            text = text[:m.start()] + f"*({kind} *) ({inside})" + text[end + 1:]
+    for count in range(8):
+        m = re.search(r"(?m)^( +)( {4})\}\n\1\} else \{\n\1(default:\n)((?:block_\w+:\n)?)((?:\1 .*\n|\n)*)\1\}\n", text)
+        if not m:
+            break
+        label = m[4] or f"default_{count}:\n"
+        inside = "".join("    " + line + "\n" for line in m[5].rstrip("\n").split("\n"))
+        text = (text[:m.start()] + f"{m[1]}    default:\n{label}{inside}{m[1]}    }}\n{m[1]}}} else {{\n{m[1]}    goto {label[:-2]};\n"
+                + f"{m[1]}}}\n" + text[m.end():])
+    text = one_buffer(text)
+    size = re.search(r"(?m)^    u8 sp\[(0x[0-9A-F]+)\];", text)
+    if size:
+        def on_stack(m):
+            return m[0] if int(m[2], 16) >= int(size[1], 16) else f"(sp + 0x{m[2]})" if m[1] else f"M2C_FIELD(sp, f32 *, 0x{m[2]})"
+        text = re.sub(r"(&?)\bunksp([0-9A-F]+)\b", on_stack, text)
+    return fix_calls(text)
+
+
 def finish(text):
     """A draft of m2c with the types, names and headers for the helpers. A draft without them stays as it is."""
+    text = SCRIPT_VALUE.sub(r"script_arg(\g<index>)", tidy_matrix_steps(text))
     text = tidy_calls(text)
     used = helper_headers(text)
-    if not used:
-        return text
-    text = separate_types(text)
+    if not used and "M2C_BITWISE(s128, sp" not in text:
+        return fix_forms(text)
+    text = join_components(separate_types(text))
+    if "VecUnion" in text and "mmi.h" not in used:
+        used.append("mmi.h")
     for datum in {d for name in used for d in headers[name][1]}:  # the header declares it
         text = re.sub(rf"(?m)^extern [^;]*\b{datum}(\[\])?;.*\n", "", text)
     include = '#include "m2c_macros.h"\n'
+    text = fix_forms(text)
     return text.replace(include, include + "".join(f'#include "{name}"\n' for name in used), 1)

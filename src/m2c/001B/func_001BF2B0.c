@@ -8,14 +8,13 @@ void func_001BE780(s32, s32, s32, f32, f32);
 s32 func_001C7758(void);
 extern s32 D_003E01C4[];
 extern M2C_UNK D_003EC300[];
-extern f32 D_0052DE3C;
 extern M2C_UNK D_0054A900[];
 
 void func_001BF2B0(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_001BE780((s32) (void *)D_0054A900, (s32) (void *)D_003EC300, 3, 0.5f, D_0052DE3C);
+    func_001BE780((s32) (void *)D_0054A900, (s32) (void *)D_003EC300, 3, 0.5f, 0.46874998f);
     if (D_003E01C4[0] & 0x9000) {
         var_s0 = 1;
         func_001B79C0(5);

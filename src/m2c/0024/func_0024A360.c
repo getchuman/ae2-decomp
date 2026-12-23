@@ -1,0 +1,36 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
+static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
+s32 func_00249FA0(s32, s32, s32, s32);
+void func_0024A138(s32);
+void func_0024B1B0(s32);
+s32 func_0024B240(s32, s128, s32, s128);
+extern M2C_UNK D_0051A7F8[];
+extern M2C_UNK D_005355F0[];
+
+void func_0024A360(s32 arg0, s32 arg1) {
+    u8 sp[0x10];
+    u8 temp_v0;
+
+    copy_pair(sp, arg0);
+    temp_v0 = M2C_FIELD(func_00249FA0((s32) sp, (s32) (void *)D_005355F0, 0x150, (s32) (void *)D_0051A7F8), u8 *, 0x13C);
+    if (temp_v0 != 0) {
+        goto block_2;
+    }
+    func_0024B240((s32) sp, M2C_FIELD(arg1, s128 *, 0), M2C_FIELD(arg1, s32 *, 0x10), M2C_FIELD(arg1, s128 *, 0x20));
+    return;
+block_2:
+    if (temp_v0 != 1) {
+        goto block_5;
+    }
+    if (M2C_FIELD(arg1, s32 *, 0x10) != 0) {
+        goto block_5;
+    }
+    func_0024B240((s32) sp, M2C_FIELD(arg1, s128 *, 0), 2, 0);
+    func_0024B1B0((s32) sp);
+    func_0024A138((s32) sp);
+block_5:
+    return;
+}

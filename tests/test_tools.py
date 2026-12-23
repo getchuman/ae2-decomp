@@ -105,6 +105,19 @@ class Tools(unittest.TestCase):
         self.assertEqual(self.prepared(*block), ["vec_add $v0, $a0, $a1"])
         self.assertIn("vadd.xyzw $vf1, $vf1, $vf3", self.prepared(*block[:2], "vadd.xyzw $vf1, $vf1, $vf3", block[3]))
 
+    def test_matrix_stack_becomes_a_helper(self):
+        top = ["lui $a2, (0x70003080 >> 16)", "lw $a2, (0x70003080 & 0xFFFF)($a2)", "sll $a2, $a2, 6",
+               "lui $at, (0x70003090 >> 16)", "ori $at, $at, (0x70003090 & 0xFFFF)", "addu $a2, $at, $a2"]
+        self.assertEqual(self.prepared(*top), ["matrix_top $a2"])
+        self.assertEqual(self.prepared(*top[:2], "addiu $a3, $zero, 0x20", *top[2:]), ["addiu $a3, $zero, 0x20", "matrix_top $a2"])
+
+    def test_named_functions_are_recognised(self):
+        (self.root / "config" / "symbol_addrs.txt").write_text(
+            "dpadd = 0x0038FAB8; // type:func size:0x54\nsome_data = 0x00500000; // type:s32\n")
+        script = ("import re, symbols; name = symbols.function_name(); "
+                  "print([bool(re.fullmatch(name, n)) for n in ('dpadd', 'func_0038FAB8', 'some_data')])")
+        self.assertEqual(self.run_python("-c", script).stdout.strip(), "[True, True, False]")
+
     def test_low_word_and_halves(self):
         self.assertEqual(self.prepared("sll $v0, $v1, 0", "sll $v0, $v1, 4"), ["low_word $v0, $v1", "sll $v0, $v1, 4"])
         self.assertEqual(self.prepared("ldl $v0, 0xF($sp)", "ldr $v0, 0x8($sp)"), ["ld $v0, 0x8($sp)"])
@@ -114,6 +127,23 @@ class Tools(unittest.TestCase):
                   "    M2C_FIELD(arg0, s64 *, 8) = M2C_FIELD(arg1, s64 *, 0);\\n"
                   "    M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg1, s32 *, 8);'))")
         self.assertIn("*(Words3 *)((s8 *)(arg0) + 0x8) = *(Words3 *)(arg1);", self.run_python("-c", script).stdout)
+
+    def changed(self, module, function, text):
+        script = f"import sys, {module}; print({module}.{function}(sys.argv[1]))"
+        return self.run_python("-c", script, text).stdout.rstrip("\n")
+
+    def test_calls_get_the_right_number_of_arguments(self):
+        self.assertEqual(self.changed("draft_vectors", "fix_calls", "M2C_FIELD(a, s32 (**)(s32, s32), 8)(a);"),
+                         "M2C_FIELD(a, s32 (**)(s32), 8)(a);")
+        self.assertEqual(self.changed("draft_vectors", "fix_calls", "f(a, /* extra? */ b, g(c));"), "f(a);")
+
+    def test_locals_inside_the_stack_buffer(self):
+        text = self.changed("draft_vectors", "one_buffer", "    u8 sp[0x20];\n    s32 sp10;\n    f(&sp10, sp10);")
+        self.assertEqual(text, "    u8 sp[0x20];\n    f((sp + 0x10), M2C_FIELD(sp, s32 *, 0x10));")
+
+    def test_one_type_for_a_statement(self):
+        self.assertEqual(self.changed("repair_drafts", "one_type", "    x = M2C_BITWISE(f32, M2C_FIELD(arg0, s128 *, 0x10));"),
+                         "    x = M2C_FIELD(arg0, f32 *, 0x10);")
 
     def test_ignored_parameter(self):
         code = {"func_00200000": ["addiu $a0, $zero, 0x1", "jal func_00200020", "addiu $a1, $zero, 0x2", "jr $ra", "nop"],

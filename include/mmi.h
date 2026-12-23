@@ -37,7 +37,7 @@
 #define pmaxh(a, b) ({ s128 r_; __asm__("pmaxh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define pinteh(a, b) ({ s128 r_; __asm__("pinteh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define qfsrv(a, b) ({ s128 r_; __asm__("qfsrv %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
-#define ppacwn(a, b) ({ s128 r_; __asm__("nop\n\tppacw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
+#define ppacwn(a, b) ({ s128 r_; __asm__ volatile("nop"); __asm__("ppacw %0,%2,%1" : "=r"(r_) : "r"(b), "r"(a)); r_; })
 #define pextlw_0b(b) ({ s128 r_; __asm__("pextlw %0,$0,%1" : "=r"(r_) : "r"(b)); r_; })
 #define pextlw_a0(a) ({ s128 r_; __asm__("pextlw %0,%1,$0" : "=r"(r_) : "r"(a)); r_; })
 #define pextlw_00() ({ s128 r_; __asm__("pextlw %0,$0,$0" : "=r"(r_)); r_; })
@@ -174,6 +174,140 @@ static inline s32 vec_equal(s128 a, s128 b) {
     s64 p;
     __asm__ volatile("pceqw %0,%1,%2\n\tppach %0,$0,%0" : "=r"(p) : "r"(a), "r"(b));
     return ~p == 0;
+}
+
+/* A vector of which only y is not 0. */
+static inline s128 vec_only_y(f32 y) {
+    s128 r;
+
+    __asm__("pextlw %0,%1,$0" : "=r"(r) : "r"(y));
+    __asm__("pcpyld %0,$0,%1" : "=r"(r) : "r"(r));
+    return r;
+}
+
+/* A color from four floats, as vec_set below. A function of its own is an inference: the last instruction has its operands in the other order there. */
+static inline s128 color_set(f32 r, f32 g, f32 b, f32 a) {
+    s128 low, high;
+
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(r), "r"(g));
+    __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(b), "r"(a));
+    __asm__ volatile("nop");
+    __asm__("ppacw %0,%1,%2" : "=r"(low) : "r"(high), "r"(low));
+    return low;
+}
+
+/* A vector of four floats. An inline function: the game packs x and y first, then z and w. */
+static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
+    s128 low, high;
+
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(x), "r"(y));
+    __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(z), "r"(w));
+    __asm__ volatile("nop");
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(low), "r"(high));
+    return low;
+}
+
+/*
+ * A vector with one component replaced; which one is x, y, z or w follows from the position in the register.
+ * The _word_ forms take 32 bits that are no float.
+ */
+static inline s128 vec_with_x(s128 v, f32 x) {
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
+    low = prot3w(low);
+    high = pcpyud(v, v);
+    return pcpyld(high, low);
+}
+
+static inline s128 vec_with_y(s128 v, f32 y) {
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(y));
+    high = pcpyud(v, v);
+    return pcpyld(high, low);
+}
+
+static inline s128 vec_with_z(s128 v, f32 z) {
+    s128 high = pcpyud(v, v);
+    high = prot3w(pextlw(z, high));
+    return pcpyld(high, v);
+}
+
+static inline s128 vec_with_w(s128 v, f32 w) {
+    s128 high = prot3w(ppacw(w, v));
+    return pcpyld(high, v);
+}
+
+static inline s128 vec_with_word_x(s128 v, s32 x) {
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
+    low = prot3w(low);
+    high = pcpyud(v, v);
+    return pcpyld(high, low);
+}
+
+static inline s128 vec_with_word_y(s128 v, s32 y) {
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(y));
+    high = pcpyud(v, v);
+    return pcpyld(high, low);
+}
+
+static inline s128 vec_with_word_z(s128 v, s32 z) {
+    s128 high = pcpyud(v, v);
+    high = prot3w(pextlw(z, high));
+    return pcpyld(high, v);
+}
+
+static inline s128 vec_with_word_w(s128 v, s32 w) {
+    s128 high = prot3w(ppacw(w, v));
+    return pcpyld(high, v);
+}
+
+/* One component of a vector as a float, read through memory: sq to the stack, then lwc1. */
+typedef union {
+    s128 v;
+    f32 f[4];
+} VecUnion;
+
+static inline f32 vec_x(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[0];
+}
+
+static inline f32 vec_y(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[1];
+}
+
+static inline f32 vec_z(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[2];
+}
+
+static inline f32 vec_w(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[3];
+}
+
+/* The vector with y = 0: flat on the ground. On a 128-bit register `and` leaves the upper half alone, and the compiler has
+   no operation of its own for that ("unsupported wide integer operation"); through a union it goes to the stack. */
+static inline s128 vec_drop_y(s128 v) {
+    __asm__("and %0,%1,%2" : "=r"(v) : "r"(v), "r"(0xFFFFFFFFULL));
+    return v;
+}
+
+/* The bytes of v from byte i on, as text is read: (s8) vec_from_byte(v, i) is the character */
+static inline s64 vec_from_byte(s128 v, s32 i) {
+    s64 result;
+
+    __asm__ volatile("mtsab %0,0" : : "r"(i));
+    __asm__ volatile("qfsrv %0,$0,%1" : "=r"(v) : "r"(v));
+    __asm__("or %0,$0,%1" : "=r"(result) : "r"(v));
+    return result;
 }
 
 #endif

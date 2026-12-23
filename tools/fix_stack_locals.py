@@ -11,8 +11,10 @@ import pathlib
 import re
 import sys
 
+from symbols import function_name
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GLABEL = re.compile(r"^glabel (func_[0-9A-F]{8})")
+GLABEL = re.compile(rf"^glabel ({function_name()})\b")
 INSN = re.compile(r"^\s*/\* [0-9A-F]+ [0-9A-F]{8} [0-9A-F]{8} \*/\s+(\S+)\s*(.*)$")
 STACK_OFFSET = re.compile(r"^(-?0x[0-9A-Fa-f]+|-?\d+)\(\$sp\)$")
 

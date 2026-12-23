@@ -2,12 +2,13 @@
 
 usage: python3 tools/repair_drafts.py <draft dir> <output dir>
 
-Each draft is compiled up to 12 times; after an error, the one general repair that fits it is applied:
+Each draft is compiled up to 20 times; after an error, the one general repair that fits it is applied:
 
 - a stack slot that m2c names but does not declare (sp10) becomes a field of the function's stack buffer
 - `x << 0` on a 128-bit value (`sll rd, rs, 0` in the game) becomes a cast to s32, and so does low_word of a narrower value
 - a dereference of something that is no pointer reads a word, unless a cast around it names another type
 - a 128-bit result that is only used as 32 bits is declared as such
+- where C has no operation on 128 bits, one value of that line gets a narrower type: the choice that gets the compiler furthest
 
 Drafts that compile are copied. Where a dereferenced type had to be guessed, the word version goes to <output dir>, and
 versions with the other types go to <output dir>_u8, <output dir>_f32 and so on. Drafts that still fail are left out.
@@ -18,14 +19,18 @@ import multiprocessing
 import os
 import pathlib
 import re
+import struct
 import subprocess
 import sys
 import tempfile
 
+import draft_vectors
 import fix_stack_locals
 from compare_drafts import compiler_command, toolchain
 from game import setting
-from symbols import ASM_DIR, ROOT
+from symbols import ASM_DIR, ROOT, function_name
+
+FUNCTION = function_name()
 
 fix_stack_locals.ROOT = ASM_DIR.parent
 GUESS = "GUESSED_TYPE"
@@ -109,6 +114,56 @@ def name_stack_slot(text, name, prefix, offset, size):
     return text
 
 
+def one_type(line):
+    """A vector and its first float in one statement: the type that the statement needs"""
+    field = r"M2C_FIELD\((?:[^(),]|\((?:[^()]|\([^()]*\))*\))+, "
+    line = re.sub(rf"\(s128\) ({field})f32 (\*, )", r"\1s128 \2", line)
+    line = re.sub(rf"M2C_BITWISE\(s128, ({field})f32 (\*, [^(),]+\))\)", r"\1s128 \2", line)
+    line = re.sub(rf"M2C_BITWISE\(f32, ({field})s128 (\*, [^(),]+\))\)", r"\1f32 \2", line)
+    line = re.sub(rf"^(\s*{field})f32 (\*, [^(),]+\) = )\(s128\) ", r"\1s128 \2", line)
+    line = re.sub(rf"^(\s*{field})s128 (\*, [^(),]+\) = \(?\(f32\))", r"\1f32 \2", line)
+    line = re.sub(rf"^(\s*{field})f32 (\*, [^(),]+\) = \w+)\.v;", r"\1f32 \2.f[0];", line)
+    line = re.sub(r"\b(sp[0-9A-F]+)\.v(?= (?:[-+*/]?=|[-+*/<>]=?) .*(?:\d\.\d+f|_f\d|\.f\[|f32|D_))", r"\1.f[0]", line)
+    line = re.sub(r"(?<=[-+*/<>] )(sp[0-9A-F]+)\.v\b", r"\1.f[0]", line)
+    line = re.sub(r"^(\s*sp[0-9A-F]+\.v = sp[0-9A-F]+)\.f\[0\];", r"\1.v;", line)
+    return re.sub(r"\bfloat_(min|max)\((.*), 0x([0-9A-F]{8})\)", lambda m: f"float_{m[1]}({m[2]}, {struct.unpack('>f', bytes.fromhex(m[3]))[0]}f)", line)
+
+
+def narrower(text, number, line):
+    """Versions of a draft with one 128-bit variable, field or parameter of a line 32 or 64 bits wide"""
+    lines = text.split("\n")
+
+    def with_line(new):
+        return "\n".join(lines[:number - 1] + [new] + lines[number:])
+    names = [n for n in dict.fromkeys(re.findall(r"\b[a-z]\w*\b", line)) if re.search(rf"\bs128 {n}\b[;,)]", text)]
+    for n in names:
+        if re.search(rf"(?m)^    s128 {n};", text):
+            for kind in ("s32", "s64", "f32"):
+                yield re.sub(rf"(?m)^    s128 {n};", f"    {kind} {n};", text)
+        for m in re.finditer(rf"(?<![\w&]){n}\b(?! =[^=])", line):
+            yield with_line(f"{line[:m.start()]}low_word({n}){line[m.end():]}")
+    for m in re.finditer(r"\bs128 \*, ", line):
+        for kind in ("s32", "s64", "f32"):
+            yield with_line(f"{line[:m.start()]}{kind} *, {line[m.end():]}")
+    for m in re.finditer(r"\(s128\) (?=[\w(])", line):
+        yield with_line(line[:m.start()] + line[m.end():])
+
+
+def narrow(text, error, folder):
+    """The version that gets furthest"""
+    lines, best, far = text.split("\n"), None, error[0]
+    for number in (error[0], error[0] - 1, error[0] + 1):
+        for changed in narrower(text, number, lines[number - 1]) if 0 < number <= len(lines) else ():
+            left = first_error(changed, folder)
+            if left is None:
+                return changed, "narrower value"
+            if left[0] > far:
+                best, far = changed, left[0]
+        if best:
+            break
+    return best, "narrower value"
+
+
 def repair(text, error, name, size):
     """(repaired text, kind of repair), or (None, None) if no repair fits"""
     number, message = error
@@ -126,8 +181,14 @@ def repair(text, error, name, size):
     if re.search(r"invalid type argument of `unary \*'|void value not ignored|invalid use of void", message) and "*" in line:
         lines[number - 1] = type_dereferences(line)
         return "\n".join(lines), "dereference"
+    if message.startswith("invalid operands to binary -"):
+        lines[number - 1] = re.sub(r"(?<![\w)])(\((?:[us]\d+|void) \*\) ?)?(\w+) - (\((?:void|[us]\d+) \*\) ?)?(\w+)(?![\w(])", r"(s32) \2 - (s32) \4", line)
+        return "\n".join(lines), "difference of pointers"
     if "wide integer" in message:
-        wide = [n for n in re.findall(r"\b(func_[0-9A-F]{8})\(", line) if re.search(rf"(?m)^s128 {n}\(.*;", text)]
+        changed = "\n".join(one_type(each) if abs(i + 1 - number) < 2 else each for i, each in enumerate(lines))
+        if changed != text:
+            return changed, "a vector and a float in one place"
+        wide = [n for n in re.findall(rf"\b({FUNCTION})\(", line) if re.search(rf"(?m)^s128 {n}\(.*;", text)]
         for called in wide:
             text = re.sub(rf"(?m)^s128 ({called}\(.*;)", r"s32 \1", text)
         if wide:
@@ -137,8 +198,8 @@ def repair(text, error, name, size):
 
 def one(job):
     path, out, size, folder = job
-    text, kinds = path.read_text(encoding="utf-8"), set()
-    for _ in range(12):
+    text, kinds = draft_vectors.fix_forms(path.read_text(encoding="utf-8")), set()
+    for _ in range(20):
         try:
             error = first_error(text, folder)
         except subprocess.TimeoutExpired:
@@ -146,6 +207,8 @@ def one(job):
         if error is None:
             break
         changed, kind = repair(text, error, path.stem, size)
+        if changed is None and "wide integer" in error[1]:
+            changed, kind = narrow(text, error, folder)
         if changed is None or changed == text:
             return re.sub(r"`[^']*'", "X", error[1])[:60], kinds
         text = changed
@@ -165,7 +228,7 @@ def main():
         sys.exit(__doc__)
     source, out = map(pathlib.Path, sys.argv[1:])
     out.mkdir(parents=True, exist_ok=True)
-    paths = sorted(source.glob("func_*.c"))
+    paths = sorted(source.glob("*.c"))
     prologues = fix_stack_locals.prologues({p.stem for p in paths})
     with tempfile.TemporaryDirectory() as folder:
         jobs = [(p, out, fix_stack_locals.local_area(prologues.get(p.stem, [])), folder) for p in paths]

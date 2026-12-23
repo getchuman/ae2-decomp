@@ -27,17 +27,21 @@ import sys
 from compare_drafts import compiler_command, is_match, toolchain
 from draft_vectors import helper_headers
 from game import setting
-from symbols import BUILD_DIR, ROOT, function_sizes
+from symbols import BUILD_DIR, ROOT, address_of, function_name, function_sizes
+
+FUNCTION = function_name()
+DEFINITION = re.compile(rf"(?m)^\w[^;{{}}()]*\b({FUNCTION})\([^;{{}}]*\)\s*\{{")
 
 NAME = re.compile(r"\b(?:func|D|jtbl)_[0-9A-Fa-f]{6,8}\b")
 PLACEHOLDER = re.compile(r"M2C_ERROR|unset register|saved_reg_|subroutine_arg|\bunksp|"
-                         r"\bM2C_(?!FIELD|BITWISE|UNK)\w+|\bD?MULT\w*_HI|\bCLZ\(")
+                         r"\bM2C_(?!FIELD|MEMBER|BITWISE|UNK)\w+|\bD?MULT\w*_HI|\bCLZ\(")
+INLINE_COMMENT = "/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */"
 signatures = {}
 
 
 def calls(text):
     """(function, arguments) of each call"""
-    for m in re.finditer(r"\b(func_[0-9A-F]{8})\(", text):
+    for m in re.finditer(rf"\b({FUNCTION})\(", text):
         at, depth, arguments = m.end(), 1, [""]
         while depth and at < len(text):
             c = text[at]
@@ -58,14 +62,23 @@ def tidy(text, name):
     head, body = text[:start.start()], text[start.start():]
     if PLACEHOLDER.search(body):
         return None, "placeholder or unset register"
-    for called, arguments in calls(text[start.end():]):
+    inline = {m[1]: m[0] for m in re.finditer(r"(?m)^static inline .*?\b(\w+)\(.*\}$", head)}
+    inline = {n: line for n, line in inline.items() if re.search(rf"\b{n}\(", body)}
+    for called, arguments in calls("\n".join(line.split("{", 1)[1] for line in inline.values()) + text[start.end():]):
         s = signatures.get(called)
         if s and not s["va"] and len(arguments) < len(s["int"]) + s["fp"]:
             return None, "call with missing arguments"
     body = re.sub(r" ?/\* (?:extra\?|irregular|extern) \*/ ?", "", body)
     body = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", body)).rstrip() + "\n"
-    used, declarations = set(re.findall(r"\w+", body)), []
+    used, declarations = set(re.findall(r"\w+", body + "".join(inline.values()))), []
+    for line in head.splitlines():  # the type of a variable that is used
+        if line.startswith("extern") and used & set(NAME.findall(line)):
+            used |= set(re.findall(r"\w+", line))
     for line in head.splitlines():
+        if line.startswith("static inline"):
+            if line in inline.values():
+                declarations += [INLINE_COMMENT] * (INLINE_COMMENT not in declarations) + [line]
+            continue
         names = NAME.findall(line)
         structure = re.match(r"typedef struct \{.*\} (\w+);", line)
         if line.strip() and not line.startswith("#") and not (names and names[0] not in used) \
@@ -112,8 +125,18 @@ def main():
     target = pathlib.Path(sys.argv[1])
     work = pathlib.Path(sys.argv[2]) if len(sys.argv) == 3 else BUILD_DIR / "drafting"
     signatures.update(json.loads((BUILD_DIR / "drafting" / "signatures.json").read_text(encoding="utf-8")))
+    # The definition in a source that matches says more than the scan of the code, which counts the registers of a
+    # variadic function (sprintf) that the callee passes on.
+    for path in target.rglob("func_*.c"):
+        definition = re.search(rf"(?m)^\w[^;\n]*\b{path.stem}\(([^\n]*)\)\s*\{{", path.read_text(encoding="utf-8"))
+        if definition and "(" not in definition[1] and "..." not in definition[1]:
+            kinds = [p.split() for p in definition[1].split(",") if p.strip() not in ("", "void")]
+            floats = sum(k[0] in ("f32", "float") and "*" not in "".join(k) for k in kinds)
+            signatures[path.stem] = {"int": [0] * (len(kinds) - floats), "fp": floats, "va": False}
     default = f"{setting('compiler')}|{setting('cflags')}"
     present = {p.stem for p in target.rglob("func_*.c")}
+    present |= {f"func_{address_of(n):08X}" for p in target.rglob("*.c") if not p.name.startswith("func_")
+                for n in DEFINITION.findall(p.read_text(encoding="utf-8"))}
     candidates = collections.defaultdict(list)
     for results in sorted(work.rglob("*.json")):
         if results.with_suffix("").is_dir():
