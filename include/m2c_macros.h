@@ -36,7 +36,7 @@ typedef s128 M2C_UNK128;
 /* Unhandled instructions */
 #define M2C_TRAP_IF(cond) (0)
 #define M2C_BREAK() (0)
-#define M2C_SYNC() (0)
+#define M2C_SYNC() __asm__ volatile("sync") /* no C gives this instruction */
 #define M2C_DCACHE_CLEAN(addr) (0)
 #define M2C_DCACHE_INVALIDATE(addr) (0)
 #define M2C_DCACHE_CLEAN_INVALIDATE(addr) (0)
