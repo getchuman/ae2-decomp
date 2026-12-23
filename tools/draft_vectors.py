@@ -655,8 +655,26 @@ def prepare(body):
     return re.sub(r"\$(t[0-7])\b", lambda m: "$" + M2C_NAMES[m[1]], body)
 
 
+def know_moved_stack_pointers():
+    """m2c takes what is stored at the start of the stack for arguments, unless an addiu calculates an address there. GCC writes
+    `move $a0, $sp` for the first local variable, which m2c does not look at."""
+    from m2c import translate
+    original = translate.get_stack_info
+
+    def get_stack_info(function, persistent_state, global_info, flow_graph):
+        info = original(function, persistent_state, global_info, flow_graph)
+        for node in flow_graph.nodes:
+            for inst in node.block.instructions:
+                if inst.mnemonic == "move" and info.is_stack_reg(inst.args[1]) and not info.is_stack_reg(inst.args[0]):
+                    info.subroutine_arg_top = 0
+        return info
+    if original.__name__ == "get_stack_info" and original.__module__ == "m2c.translate":
+        translate.get_stack_info = get_stack_info
+
+
 def install():
     """Teaches m2c (which has to be importable) the made-up instructions."""
+    know_moved_stack_pointers()
     from m2c.arch_mips import MipsArch
     from m2c.evaluate import as_type, fn_op, void_fn_op
     from m2c.types import Type
@@ -884,9 +902,28 @@ def split_arguments(text):
     return parts + [text[start:]] if text.strip() else parts
 
 
+SCRIPT_VALUE = re.compile(r"(?:M2C_FIELD\(|\*\(s128 \*\) ?)\((?P<base>D_003B2140(?:\[0\])?) \+ \(\((?P<index>.{1,80}?) \+ M2C_FIELD\(\(\(M2C_FIELD\("
+                          r"(?P=base), s32 \*, 0x884\) \* 4\) \+ (?P=base)\), s32 \*, 0x800\)\) (?:\* 0x10|<< 4)\)\)(?:, \w+ \*, (?:0|0x7F00)\))?")
+
+
+def one_buffer(text):
+    """Locals that lie inside the stack buffer are fields of it."""
+    size = re.search(r"(?m)^    u8 sp\[(0x[0-9A-F]+)\];", text)
+    for m in list(re.finditer(r"(?m)^    (\w+|void \*) ?(sp([0-9A-F]+));.*\n", text)) if size else ():
+        kind, name, offset = m[1], m[2], int(m[3], 16)
+        if offset >= int(size[1], 16) or kind == "VecUnion":
+            continue
+        text = re.sub(rf"&{name}\b", f"(sp + 0x{offset:X})", text.replace(m[0], ""))
+        field = f"M2C_FIELD(sp, {'s32' if kind == 'M2C_UNK' else kind} *, 0x{offset:X})"
+        text = re.sub(rf"M2C_BITWISE\((\w+), {name}\)", rf"M2C_FIELD(sp, \1 *, 0x{offset:X})", text)
+        text = re.sub(rf"\b{name}\b", field, text)
+    return text
+
+
 def fix_forms(text):
     """Forms of m2c that are not C: a value read through void *, a call through a table, `default:` outside its switch"""
     text = re.sub(rf"(?m)^(\s*{IN_FIELD})s128 (\*, [^(),]+\) = \()(s32|s64|s16|s8)(\) )", r"\1\3 \2\3\4", text)
+    text = re.sub(r"\((0x[0-9A-F]+) << 0x10\)", lambda m: f"0x{int(m[1], 16) << 16:X}ULL" if int(m[1], 16) >= 0x8000 else m[0], text)
     at = 0
     while (m := re.compile(r"(?<![\w)*])(\(f32\) )?\*\((?=\(|\w)").search(text, at)):
         at = m.end()
@@ -908,6 +945,7 @@ def fix_forms(text):
         inside = "".join("    " + line + "\n" for line in m[5].rstrip("\n").split("\n"))
         text = (text[:m.start()] + f"{m[1]}    default:\n{label}{inside}{m[1]}    }}\n{m[1]}}} else {{\n{m[1]}    goto {label[:-2]};\n"
                 + f"{m[1]}}}\n" + text[m.end():])
+    text = one_buffer(text)
     size = re.search(r"(?m)^    u8 sp\[(0x[0-9A-F]+)\];", text)
     if size:
         def on_stack(m):
@@ -918,7 +956,7 @@ def fix_forms(text):
 
 def finish(text):
     """A draft of m2c with the types, names and headers for the helpers. A draft without them stays as it is."""
-    text = tidy_matrix_steps(text)
+    text = SCRIPT_VALUE.sub(r"script_arg(\g<index>)", tidy_matrix_steps(text))
     text = tidy_calls(text)
     used = helper_headers(text)
     if not used and "M2C_BITWISE(s128, sp" not in text:

@@ -16,7 +16,7 @@ extern ScriptStack *D_003B2140[]; /* one pointer; as an array, so that GCC does 
 /* An inline function in the original too: the game adds i to the index before it scales it, which GCC 2.96 folds into the
    offset of the load when the same is written in place. */
 static inline s128 script_arg(s32 i) {
-    return D_003B2140[0]->stack[D_003B2140[0]->frame[D_003B2140[0]->depth] + i];
+    return D_003B2140[0]->stack[i + D_003B2140[0]->frame[D_003B2140[0]->depth]];
 }
 
 #endif
