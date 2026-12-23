@@ -90,6 +90,40 @@ class Tools(unittest.TestCase):
         (self.root / "build" / "matched.txt").write_text("func_00200000\n")
         self.assertIn("functions: 1 / 2 matched (50.00 %)", self.run_python("progress.py").stdout)
 
+    def prepared(self, *code):
+        lines = [f"    /* 80 00200000 00000000 */  {line}" for line in code]
+        script = "import sys, draft_vectors; print(draft_vectors.prepare(sys.argv[1]))"
+        text = self.run_python("-c", script, "\n".join(lines)).stdout
+        return [" ".join(line.split("*/")[1].split()) for line in text.splitlines()]
+
+    def test_registers_get_the_names_of_m2c(self):
+        self.assertEqual(self.prepared("addiu $t0, $zero, 0x1", "addiu $t5, $a3, 0x2"),
+                         ["addiu $a4, $zero, 0x1", "addiu $t1, $a3, 0x2"])
+
+    def test_vector_block_becomes_a_helper(self):
+        block = ["qmtc2.ni $a0, $vf1", "qmtc2.ni $a1, $vf2", "vadd.xyzw $vf1, $vf1, $vf2", "qmfc2.ni $v0, $vf1"]
+        self.assertEqual(self.prepared(*block), ["vec_add $v0, $a0, $a1"])
+        self.assertIn("vadd.xyzw $vf1, $vf1, $vf3", self.prepared(*block[:2], "vadd.xyzw $vf1, $vf1, $vf3", block[3]))
+
+    def test_low_word_and_halves(self):
+        self.assertEqual(self.prepared("sll $v0, $v1, 0", "sll $v0, $v1, 4"), ["low_word $v0, $v1", "sll $v0, $v1, 4"])
+        self.assertEqual(self.prepared("ldl $v0, 0xF($sp)", "ldr $v0, 0x8($sp)"), ["ld $v0, 0x8($sp)"])
+
+    def test_copies_of_words(self):
+        script = ("import shape_drafts as s; print(s.write_word_copies('#include \"common.h\"\\n"
+                  "    M2C_FIELD(arg0, s64 *, 8) = M2C_FIELD(arg1, s64 *, 0);\\n"
+                  "    M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg1, s32 *, 8);'))")
+        self.assertIn("*(Words3 *)((s8 *)(arg0) + 0x8) = *(Words3 *)(arg1);", self.run_python("-c", script).stdout)
+
+    def test_ignored_parameter(self):
+        code = {"func_00200000": ["addiu $a0, $zero, 0x1", "jal func_00200020", "addiu $a1, $zero, 0x2", "jr $ra", "nop"],
+                "func_00200020": ["jr $ra", "addu $v0, $a0, $zero"]}
+        (self.root / "asm" / "80.s").write_text("".join(
+            f"glabel {name}\n" + "".join(f"    /* 80 00200000 00000000 */  {line}\n" for line in lines) + f"endlabel {name}\n"
+            for name, lines in code.items()))
+        self.run_python("function_signatures.py", self.root / "out.json")
+        self.assertEqual(json.loads((self.root / "out.json").read_text())["func_00200020"]["int"], [32, 32])
+
 
 if __name__ == "__main__":
     unittest.main()

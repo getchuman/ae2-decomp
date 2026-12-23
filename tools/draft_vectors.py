@@ -1,0 +1,479 @@
+"""Prepares functions for m2c that it cannot read as they are: vector blocks, 128-bit values and copies in two halves.
+
+A module of tools/draft_functions.py, not a program. m2c knows neither the VU0 nor the multimedia instructions of the EE.
+
+Before m2c, `prepare` changes the assembly of a function:
+- The registers $8-$15 get the names that m2c expects. The split calls them $t0-$t7, m2c's EE target calls them $a4-$a7 and
+  $t0-$t3. Without this, a call with more than four arguments loses some of them.
+- Every known block of vector instructions becomes one made-up instruction with the name of a helper in include/vu0.h or
+  include/mmi.h (BLOCKS below), which m2c then prints as a call. An unknown block stays, and m2c reports an error.
+- `sll rd, rs, 0`, which takes the low word of a 128-bit value, becomes low_word; min.s and max.s become float_min and
+  float_max (include/float_minmax.h).
+- ldl + ldr and sdl + sdr, which copy 8 bytes that are aligned to 4, become ld and sd. tools/shape_drafts.py writes them as
+  copies of a structure.
+
+After m2c, `finish` gives floats and vectors that share a place in memory their own types and includes the headers.
+"""
+import re
+
+from symbols import ROOT
+
+TWO_OPERANDS = """pextlw pextuw pextlh pextuh pextlb pextub ppacw ppach ppacb pcpyld pcpyud pceqw pceqh pceqb pcgtw pcgth pand por
+pxor pnor paddw paddh paddb psubw psubh psubb pminw pmaxw pminh pmaxh pinteh qfsrv""".split()
+ONE_OPERAND = "prot3w pexew pexcw pexch pexeh prevh pcpyh pabsw".split()
+REGISTER = r"\$(?:zero|at|v[01]|a[0-7]|t\d|s\d|k[01]|gp|sp|fp|s8|ra)"
+NUMBER = r"-?0x[0-9A-F]+"
+M2C_NAMES = {f"t{i}": f"a{i + 4}" for i in range(4)} | {f"t{i}": f"t{i - 4}" for i in range(4, 8)}
+
+# --- The blocks: (helper, patterns of the instructions, operands, whether it only writes memory) ---
+# An operand is a group of the patterns: D result, A and B values, P, Q and W addresses. p, q and w are the addresses of four
+# vectors that follow each other, m is W plus an offset, and X stands for the VU0 register that a block leaves its result in.
+BLOCKS = []
+
+
+def register(group):
+    return f"(?P<{group}>{REGISTER})"
+
+
+def to_vu0(group, number=1):
+    return rf"qmtc2\.ni {register(group)}, \$vf{number}"
+
+
+def from_vu0(number=1):
+    return rf"qmfc2\.ni {register('D')}, \$vf{number}"
+
+
+def block(helper, patterns, operands, only_memory=False):
+    BLOCKS.append((helper, patterns, operands, only_memory))
+
+
+def exactly(*lines):
+    return [re.escape(line) for line in lines]
+
+
+def squared_length(result, vector):
+    return exactly(f"vmul.xyz ${result}, ${vector}, ${vector}", f"vaddy.x ${result}, ${result}, ${result}y",
+                   f"vaddz.x ${result}, ${result}, ${result}z")
+
+
+def transform(result, vector, matrix=5):
+    """A vector times the matrix in four registers"""
+    return exactly(f"vmulax.xyzw $ACC, $vf{matrix}, $vf{vector}x", f"vmadday.xyzw $ACC, $vf{matrix + 1}, $vf{vector}y",
+                   f"vmaddaz.xyzw $ACC, $vf{matrix + 2}, $vf{vector}z",
+                   f"vmaddw.xyzw $vf{result}, $vf{matrix + 3}, $vf{vector}w")
+
+
+def four(op, first, offset, address):
+    """Loads or stores four vectors; the first line names the address, the others repeat it."""
+    return [rf"{op} \$vf{first + i}, (?P<{offset}{i}>{NUMBER})\({register(address) if i == 0 else f'(?P={address})'}\)"
+            for i in range(4)]
+
+
+def define_blocks():
+    for part in ("xyzw", "xyz", "xz", "xy", "x", "y", "z", "w"):
+        suffix = "" if part == "xyzw" else "_" + part
+        for op in ("add", "sub", "mul"):
+            block(f"vec_{op}{suffix}", [to_vu0("A", 1), to_vu0("B", 2), *exactly(f"v{op}.{part} $vf1, $vf1, $vf2"),
+                                        from_vu0()], "DAB")
+        scale = [rf"ctc2\.ni {register('B')}, \$vi21", "vnop", *exactly(f"vmuli.{part} $vf1, $vf1, $I")]
+        block(f"vec_scale{suffix}", scale + [from_vu0()], "DXB")
+        block(f"vec_scale_vf{suffix}", scale, "XXB")  # no helper yet: the result stays in the VU0
+    normalize = [to_vu0("A"), *squared_length("vf13", "vf1"), *exactly("vrsqrt $Q, $vf0w, $vf13x", "vaddx.w $vf1, $vf1, $vf0x"),
+                 "vwaitq", *exactly("vmulq.xyz $vf1, $vf1, $Q")]
+    block("vec_normalize", normalize + [from_vu0()], "DA")
+    block("vec_normalize_vf", normalize, "XA")  # no helper yet
+    length = exactly("vmul.xyzw $vf1, $vf1, $vf1", "vmulax.w $ACC, $vf0, $vf1x", "vmadday.w $ACC, $vf0, $vf1y",
+                     "vmaddz.w $vf1, $vf0, $vf1z", "vsqrt $Q, $vf1w", "vwaitq", "vaddq.x $vf1, $vf0, $Q")
+    block("vec_length", [to_vu0("A"), *length, from_vu0()], "DA")
+    block("vec_distance", [to_vu0("A", 1), to_vu0("B", 2), *exactly("vsub.xyzw $vf1, $vf1, $vf2"), *length, from_vu0()], "DAB")
+    block("vec_dot", [to_vu0("A", 1), to_vu0("B", 2),
+                      *exactly("vmul.xyz $vf1, $vf1, $vf2", "vaddy.x $vf1, $vf1, $vf1y", "vaddz.x $vf1, $vf1, $vf1z"),
+                      from_vu0()], "DAB")
+    block("vec_cross", [to_vu0("A", 1), to_vu0("B", 2),
+                        *exactly("vopmula.xyz $ACC, $vf1, $vf2", "vopmsub.xyz $vf1, $vf2, $vf1", "vsub.w $vf1, $vf0, $vf0"),
+                        from_vu0()], "DAB")
+    block("vec_normalize_xz", [to_vu0("A", 13), *exactly("vmul.xz $vf14, $vf13, $vf13", "vaddz.x $vf14, $vf14, $vf14z",
+                                                        "vrsqrt $Q, $vf0w, $vf14x", "vsub.yw $vf13, $vf0, $vf0", "vwaitq",
+                                                        "vmulq.xz $vf13, $vf13, $Q"), from_vu0(13)], "DA")
+    block("vec_distance_xz", [to_vu0("A", 13), to_vu0("B", 14),
+                              *exactly("vsub.xyzw $vf13, $vf14, $vf13", "vmul.xyzw $vf13, $vf13, $vf13",
+                                       "vaddz.x $vf13, $vf13, $vf13z", "vsqrt $Q, $vf13x", "vwaitq",
+                                       "vaddq.x $vf13, $vf0, $Q"), from_vu0(13)], "DAB")
+    for name, op in (("to_int", "vftoi0"), ("to_fixed4", "vftoi4"), ("from_int", "vitof0"), ("from_fixed4", "vitof4")):
+        block(f"vec_{name}", [to_vu0("A"), *exactly(f"{op}.xyzw $vf1, $vf1"), from_vu0()], "DA")
+    block("mat_apply", four("lqc2", 5, "o", "P") + [to_vu0("A"), *transform(1, 1), from_vu0()], "DpA")
+    for name, matrix, other in (("mat_mul", 1, 5), ("mat_mul2", 5, 1)):
+        product = [line for i in range(4) for line in transform(other + i, other + i, matrix)]
+        block(name, four("lqc2", matrix, "o", "P") + four("lqc2", other, "q", "Q") + product + four("sqc2", other, "w", "W"),
+              "wpq", True)
+    block("mat_copy", four("lqc2", 1, "o", "P") + four("sqc2", 1, "w", "W"), "wp", True)
+    block("vec_unit_w", [from_vu0(0)], "D")
+    draw = [rf"lqc2 \$vf13, 0x50\({register('P')}\)", *exactly("vrinit $R, $vf13x", *["vrnext.x $vf1, $R"] * 3)]
+    block("random_unit", draw + [*exactly("vsubw.x $vf1, $vf1, $vf0w"), from_vu0()], "DP")
+    block("random_bits", draw + [rf"cfc2\.ni {register('D')}, \$vi20"], "DP")
+    block("random_save", [*exactly("vrget.x $vf13, $R"), rf"sqc2 \$vf13, 0x50\({register('P')}\)"], "P", True)
+    block("vec_equal", [f"pceqw {register('D')}, {register('A')}, {register('B')}", r"ppach (?P=D), \$zero, (?P=D)",
+                        r"nor (?P=D), \$zero, (?P=D)", r"sltiu (?P=D), (?P=D), (?:0x)?1"], "DAB")
+    block("vec_store_unit_w", [rf"sqc2 \$vf0, (?P<w0>{NUMBER})\({register('W')}\)"], "m", True)
+    block("vf_set", [to_vu0("A")], "XA")
+    block("vf_get", [from_vu0()], "DX")
+
+
+define_blocks()
+
+# --- Before m2c ---
+VECTOR = re.compile(r"(v[a-z0-9]+(\.\w+)?|qm[ft]c2\S*|[sl]qc2|c[tf]c2\S*|" + "|".join(ONE_OPERAND + TWO_OPERANDS) + r")\b")
+# An access without an offset gets a marked one, so that m2c shows its type; `finish` takes the mark away.
+MARK = "0x7F00"
+NO_OFFSET = re.compile(r"(\*/\s+(?:[sl][bhwdq]u?|[sl]wc1|lwu)\s+\$\w+, )0x0\((\$(?!sp)\w+)\)")
+JUMPS = ("j", "jal", "jr", "jalr", "b")
+
+
+class Line:
+    """An instruction, or (without code) another line of the split"""
+    def __init__(self, text):
+        m = re.match(r"(\s*/\*.*?\*/)\s+(\S.*)$", text)
+        self.comment, self.code, self.text, self.from_slot = m[1] if m else None, None, text, False
+        if m:
+            code = re.sub(r"\s+", " ", m[2])
+            # Instructions that the splitter does not know are a .word with the instruction in a comment.
+            known = not (code.startswith(".word") and " # " in code)
+            self.code = re.sub(r"\s+", " ", code.split(" # ")[0 if known else 1].strip())
+
+
+def leave_delay_slots(lines):
+    """Moves vector instructions out of delay slots, where the assembler put them."""
+    places = [i for i, line in enumerate(lines) if line.code]
+    for a, b in zip(places, places[1:]):
+        jump, slot = lines[a], lines[b]
+        op = jump.code.split()[0]
+        branch = op[0] == "b" and not op.endswith("l") and op != "break"
+        if b == a + 1 and VECTOR.match(slot.code) and (op in JUMPS or branch):
+            written = (re.findall(r"\$\w+", slot.code) + ["-"])[0]
+            if op in JUMPS and written != "$ra" or written not in jump.code:
+                lines[a], lines[b] = slot, jump
+                jump.from_slot = True
+
+
+def match_block(lines, start, patterns):
+    """The registers and offsets of the block at `start`, or None"""
+    if start + len(patterns) > len(lines):
+        return None
+    found = {}
+    for i, pattern in enumerate(patterns):
+        line = lines[start + i]
+        if not line.code or line.from_slot and i < len(patterns) - 1:
+            return None
+        for group, value in found.items():
+            pattern = pattern.replace(f"(?P={group})", re.escape(value))
+        m = re.fullmatch(pattern, line.code)
+        if not m:
+            return None
+        found.update(m.groupdict())
+    return found
+
+
+def signed_hex(value):
+    return hex(value) if value >= 0 else "-" + hex(-value)
+
+
+def block_operands(operands, found, vu0, spare):
+    """(instructions that calculate addresses, operands of the made-up instruction), or None if the vectors are not in a row"""
+    before, result = [], []
+
+    def address(base, offset, temporary):
+        if offset:
+            before.append(f"addiu {temporary}, {base}, {signed_hex(offset)}")
+        result.append(temporary if offset else base)
+    for operand in operands:
+        if operand == "X":
+            result.append(vu0)
+        elif operand == "m":
+            address(found["W"], int(found["w0"], 16), spare[2])
+        elif operand in "pqw":
+            group, letter, temporary = {"p": ("P", "o", spare[0]), "q": ("Q", "q", spare[1]), "w": ("W", "w", spare[2])}[operand]
+            offsets = [int(found[f"{letter}{i}"], 16) for i in range(4)]
+            if [o - offsets[0] for o in offsets] != [0, 16, 32, 48]:
+                return None
+            address(found[group], offsets[0], temporary)
+        else:
+            result.append(found[operand])
+    return before, result
+
+
+def replace_blocks(body):
+    lines = [Line(text) for text in body.split("\n")]
+    if not any(line.code and VECTOR.match(line.code) for line in lines):
+        return None
+    leave_delay_slots(lines)
+    free = [r for r in ("$t9", "$t8", "$k1", "$k0") if r not in body]
+    vu0, spare = (free or ["$k1"])[0], (free[1:] + ["$k0", "$k1", "$k0"])[:3]
+    uses_vectors = re.search(r"(ppac|pcpy|pext|v(add|mul|sub)|qmtc2)", body)
+    out, i = [], 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.code:
+            out.append(line.text)
+            i += 1
+            continue
+        for helper, patterns, operands, _ in BLOCKS if VECTOR.match(line.code) else ():
+            found = match_block(lines, i, patterns)
+            result = block_operands(operands, found, vu0, spare) if found is not None else None
+            if result:
+                before, registers = result
+                out += [f"{line.comment}  {code}" for code in before]
+                out.append(f"{line.comment}  {'move' if helper in ('vf_set', 'vf_get') else helper} {', '.join(registers)}")
+                i += len(patterns)
+                break
+        else:
+            code = line.code
+            m = re.fullmatch(r"(\w+) (\$\w+), (\$\w+), (\$\w+)", code)
+            if m and m[1] in TWO_OPERANDS and m[1] != "por" and "$zero" in (m[3], m[4]):
+                code = (f"{m[1]}_00 {m[2]}" if m[3] == m[4] else f"{m[1]}_0b {m[2]}, {m[4]}" if m[3] == "$zero"
+                        else f"{m[1]}_a0 {m[2]}, {m[3]}")
+            m = re.fullmatch(r"por (\$\w+), \$zero, \$zero", code)
+            if m and uses_vectors:
+                code = f"vec_zero {m[1]}"
+            following = lines[i + 1].code if i + 1 < len(lines) else None
+            if code == "nop" and following and following.startswith("ppacw "):
+                code = "ppacwn " + following[6:]
+                i += 1
+            out.append(f"{line.comment}  {code}")
+            i += 1
+            if line.from_slot:
+                out.append(f"{line.comment}  nop")
+    drop_widening(out)
+    join_random(out)
+    return "\n".join(out)
+
+
+def instruction(line):
+    return line.split("*/", 1)[1].strip() if "*/" in line else ""
+
+
+def put(lines, i, code):
+    lines[i] = lines[i].split("*/")[0] + "*/  " + code
+
+
+def drop_widening(lines):
+    """The result of vec_equal is widened to 64 bits afterwards. That is not in the source."""
+    for i, line in enumerate(lines):
+        m = re.match(r"vec_equal (\$\w+), ", instruction(line))
+        for j in range(i + 1, min(i + 8, len(lines)) if m else 0):
+            up = re.fullmatch(rf"dsll32 (\$\w+), {re.escape(m[1])}, (?:0x)?0", instruction(lines[j]))
+            if not up:
+                continue
+            for k in range(j + 1, min(j + 8, len(lines))):
+                down = re.fullmatch(rf"dsra32 (\$\w+), {re.escape(up[1])}, (?:0x)?0", instruction(lines[k]))
+                if down:
+                    put(lines, k, "nop" if down[1] == up[1] else f"move {down[1]}, {up[1]}")
+                    put(lines, j, "nop" if up[1] == m[1] else f"move {up[1]}, {m[1]}")
+                    break
+            break
+
+
+def join_random(lines):
+    """A random number is drawn and scaled, and the state is saved, with other instructions in between."""
+    for i, line in enumerate(lines):
+        m = re.match(r"random_(unit|bits) (\$\w+), ", instruction(line))
+        if not m:
+            continue
+        drawn, shift, multiply, high, save = re.escape(m[2]), None, None, None, None
+        for j in range(i + 1, min(i + 30, len(lines))):
+            code = instruction(lines[j])
+            if save is None and code.startswith("random_save"):
+                save = j
+            if shift is None and re.fullmatch(f"sll {drawn}, {drawn}, (9|0x9)", code):
+                shift = j
+            if multiply is None and re.fullmatch(rf"multu {drawn}, \$\w+", code):
+                multiply = j
+            if multiply and high is None and code.startswith("mfhi "):
+                high = j
+        if save is None:
+            continue
+        if m[1] == "unit":
+            put(lines, i, f"random_unit {m[2]}")
+            put(lines, save, "nop")
+        elif shift and multiply and high:
+            limit = instruction(lines[multiply]).split(", ")[1]
+            put(lines, high, f"random_below {instruction(lines[high]).split()[1]}, {limit}")
+            for j in (i, shift, multiply, save):
+                put(lines, j, "nop")
+
+
+def join_halves(body):
+    lines = body.split("\n")
+    for i, line in enumerate(lines):
+        m = re.search(r"\b(ld|sd)l(\s+)(\$\w+), (-?0x[0-9A-Fa-f]+)\((\$\w+)\)", line or "")
+        for j in range(i + 1, min(i + 7, len(lines)) if m else 0):
+            q = re.search(rf"\b{m[1]}r\s+{re.escape(m[3])}, (-?0x[0-9A-Fa-f]+)\({re.escape(m[5])}\)", lines[j])
+            if q and int(q[1], 16) == int(m[4], 16) - 7:
+                lines[j] = lines[j][:q.start()] + f"{m[1]}{m[2]}{m[3]}, {q[1]}({m[5]})" + lines[j][q.end():]
+                lines[i] = None
+                break
+    return "\n".join(line for line in lines if line is not None)
+
+
+def prepare(body):
+    """The assembly of a function as m2c can read it"""
+    body = NO_OFFSET.sub(lambda m: f"{m[1]}{MARK}({m[2]})", join_halves(body))
+    replaced = replace_blocks(body)
+    if replaced is not None:  # only here can the bits of a float in a vector be meant
+        body = re.sub(r"(\*/\s+)mfc1\b", r"\1float_bits", replaced)
+    body = re.sub(r"(\*/\s+)sll(\s+\$\w+, \$\w+), (?:0x)?0(?=\s*$)", r"\1low_word\2", body, flags=re.M)
+    body = re.sub(r"(\*/\s+)(min|max)\.s\b", r"\1float_\2", body)
+    return re.sub(r"\$(t[0-7])\b", lambda m: "$" + M2C_NAMES[m[1]], body)
+
+
+def install():
+    """Teaches m2c (which has to be importable) the made-up instructions."""
+    from m2c.arch_mips import MipsArch
+    from m2c.evaluate import as_type, fn_op, void_fn_op
+    from m2c.types import Type
+    known = MipsArch.instrs_destination_first
+
+    def add(name, count, kind=Type.reg128):
+        known[name] = lambda a: fn_op(name, [a.reg(i + 1) for i in range(count)], kind())
+
+    def add_statement(name, count):
+        MipsArch.instrs_no_dest[name] = lambda a: void_fn_op(name, [a.reg(i) for i in range(count)])
+
+    def integer64():
+        return Type.reg64(likely_float=False)
+
+    def integer32():
+        return Type.reg32(likely_float=False)
+    for op in TWO_OPERANDS:
+        kind = integer64 if op == "ppach" else Type.reg128
+        add(op, 2, kind)
+        for suffix, count in (("_0b", 1), ("_a0", 1), ("_00", 0)):
+            add(op + suffix, count, kind)
+    add("ppacwn", 2)
+    for op in ONE_OPERAND:
+        add(op, 1)
+    for helper, _, operands, only_memory in BLOCKS:
+        if only_memory:
+            add_statement(helper, len(operands))
+        else:
+            add(helper, len(operands) - 1)
+    for name, count, kind in (("random_unit", 0, Type.f32), ("random_below", 1, Type.s32), ("random_bits", 1, Type.u32),
+                              ("vec_zero", 0, Type.reg128), ("vec_equal", 2, Type.s32), ("low_word", 1, integer32),
+                              ("float_min", 2, Type.f32), ("float_max", 2, Type.f32)):
+        add(name, count, kind)
+    known["float_bits"] = lambda a: fn_op("float_bits", [as_type(a.reg(1), Type.f32(), silent=True)], integer32())
+
+
+# --- After m2c ---
+HELPERS = sorted({b[0] for b in BLOCKS} | set(ONE_OPERAND + TWO_OPERANDS + ["ppacwn"])
+                 | {op + suffix for op in TWO_OPERANDS for suffix in ("_0b", "_a0")}, key=len, reverse=True)
+CALL = re.compile(rf"\b(?:{'|'.join(HELPERS)})\(")
+CAST = re.compile(r"(?:\(\w+\) )?(?:M2C_BITWISE\([us]32, |float_bits\()(.*)\)$")
+GIVES_VECTOR = "vec_|mat_apply|ppac|pext|pcpy|prot|pex|pm[ai]|pand|por|pxor|pnor|padd|psub|pceq|pcgt|pinteh|qfsrv"
+IN_FIELD = r"M2C_FIELD\((?:[^(),]|\([^()]*\))+, "
+GIVES_FLOAT = r"-?\d+\.\d+f|\(f32\)|temp_f\d+|low_float\("
+
+
+def closing(text, opening):
+    """Place of the bracket that closes the one at `opening`"""
+    depth = 0
+    for i in range(opening, min(len(text), opening + 4000)):
+        depth += (text[i] == "(") - (text[i] == ")")
+        if depth == 0:
+            return i
+    return -1
+
+
+def drop_casts(text):
+    """The operand of a helper is the register itself, so a float needs no cast to its bits there."""
+    for m in reversed(list(CALL.finditer(text))):
+        at = start = m.end()
+        depth, parts = 1, []
+        while depth and at < len(text):
+            depth += (text[at] in "([") - (text[at] in ")]")
+            if depth == 0 or text[at] == "," and depth == 1:
+                parts.append((start, at))
+                start = at + 1
+            at += 1
+        for a, b in reversed(parts):
+            cast = CAST.match(text[a:b].strip())
+            if cast:
+                text = text[:a] + (" " if text[a] == " " else "") + cast[1] + text[b:]
+    return text
+
+
+def name_zero_tests(text):
+    test = re.compile(r"\(\(ppach_0b\(pnor_0b\(pceqw_0b\(")
+    for sign, helper in (("==", "vec_is_nonzero"), ("!=", "vec_is_zero")):
+        rest = re.compile(rf"\)\)\)? {sign} 0\) \? 0 : ~0\)")
+        at = 0
+        while m := test.search(text, at):
+            end = closing(text, m.end() - 1)
+            tail = rest.match(text, end + 1) if end > 0 else None
+            at = m.start() + 1
+            if tail:
+                text = f"{text[:m.start()]}{helper}({text[m.end():end]}){text[tail.end():]}"
+    return text
+
+
+def tidy_calls(text):
+    text = name_zero_tests(drop_casts(text))
+    text = re.sub(r"(?m)^(    )M2C_UNK (\*+)(\w+;)$", r"\1s8 \2\3", text)  # m2c counts its steps in bytes
+    direct = "M2C_BITWISE(f32, low_word("
+    while (at := text.find(direct)) >= 0:
+        end = closing(text, at + len("M2C_BITWISE"))
+        text = f"{text[:at]}low_float({text[at + len(direct):end]}{text[end + 1:]}"
+    text = text.replace("float_bits(", "M2C_BITWISE(s32, ").replace("return vec_zero();", "return 0;")
+    text = text.replace("(s32) vec_zero()", "0").replace("vec_zero()", "(s128) 0")
+    return re.sub(rf"\b{MARK}\b", "0", text)
+
+
+def separate_types(text):
+    """A float and a vector in the same place in memory: each access gets its own type."""
+    at = text.find("{")
+    head, body = text[:at], text[at:]
+    body = re.sub(rf"M2C_BITWISE\(s128, ({IN_FIELD})[fs]32 \*(, [^(),]+\))\)", r"\1s128 *\2", body)
+    body = re.sub(rf"M2C_BITWISE\((f32|s32), ({IN_FIELD})s128 \*(, [^(),]+\))\)", r"\2\1 *\3", body)
+    body = re.sub(rf"(?m)^(\s*{IN_FIELD})[fs]32 \*(, [^(),]+\) = (?:{GIVES_VECTOR})\w*\()", r"\1s128 *\2", body)
+    body = re.sub(rf"(?m)^(\s*{IN_FIELD})s128 \*(, [^(),]+\) = (?:{GIVES_FLOAT}|var_f\d+))", r"\1f32 *\2", body)
+    for m in list(re.finditer(r"(?m)^    (f32|s32) (sp[0-9A-F]*);$", body)):
+        kind, slot = m[1], m[2]
+        as_vector, stores_vector = rf"M2C_BITWISE\(s128, {slot}\)|\(s128\) {slot}\b", rf"(?m)^(\s*){slot}( = (?:{GIVES_VECTOR}))"
+        if not re.search(as_vector, body) and not re.search(stores_vector, body):
+            continue
+        at = body.index(m[0])
+        rest = re.sub(as_vector, "\0", body[at + len(m[0]):])  # \0 marks an access that stays a vector
+        rest = re.sub(stores_vector, "\\1\0\\2", rest)
+        rest = re.sub(rf"(?<!&)\b{slot}\b", f"(*({kind} *)&{slot})", rest)
+        body = body[:at] + f"    s128 {slot};" + rest.replace("\0", slot)
+    for slot in re.findall(r"(?m)^    s128 (sp[0-9A-F]*);$", body):
+        as_float = f"(*(f32 *)&{slot})"
+        body = re.sub(rf"(?m)^(\s*){slot}( = (?:{GIVES_FLOAT}))", rf"\1{as_float}\2", body)
+        body = re.sub(rf"\(f32\) {slot}\b|M2C_BITWISE\(f32, {slot}\)", as_float, body)
+    return head + body
+
+
+headers = {}
+
+
+def helper_headers(text):
+    """The headers of include/ whose helpers a source uses"""
+    if not headers:
+        for name in ("float_minmax.h", "mmi.h", "vu0.h"):
+            source = (ROOT / "include" / name).read_text(encoding="utf-8")
+            headers[name] = (set(re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(", source)),
+                             re.findall(r"(?m)^extern [^;]*?\b(\w+)(?:\[\])?;", source))
+    words = set(re.findall(r"\w+", text))
+    return [name for name, (helpers, _) in headers.items() if words & helpers]
+
+
+def finish(text):
+    """A draft of m2c with the types, names and headers for the helpers. A draft without them stays as it is."""
+    text = tidy_calls(text)
+    used = helper_headers(text)
+    if not used:
+        return text
+    text = separate_types(text)
+    for datum in {d for name in used for d in headers[name][1]}:  # the header declares it
+        text = re.sub(rf"(?m)^extern [^;]*\b{datum}(\[\])?;.*\n", "", text)
+    include = '#include "m2c_macros.h"\n'
+    return text.replace(include, include + "".join(f'#include "{name}"\n' for name in used), 1)

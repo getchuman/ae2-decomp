@@ -5,6 +5,9 @@ usage: python3 tools/draft_functions.py <function list> <output dir> [--context 
 This runs tools/m2c_batch.py once per function, but inside a few long-lived processes: starting Python for every function
 would take most of the time. One function per run keeps guessed declarations of one draft out of the others.
 
+tools/draft_vectors.py prepares the assembly before: register names, vector blocks and other code that m2c cannot read.
+Drafts with vector code call the helpers in include/vu0.h, include/mmi.h and include/float_minmax.h.
+
 --context full     (default) gives m2c the prototypes from tools/function_signatures.py for the function and what it calls
 --context callees  only for the functions it calls; m2c works out the function's own parameters
 --context none     no prototypes
@@ -27,6 +30,7 @@ import signal
 import sys
 import types
 
+import draft_vectors
 import m2c_batch
 from symbols import BUILD_DIR, ROOT
 
@@ -109,6 +113,8 @@ def draft(job):
                 m2c_batch.main()
             if context != "none" and (out / f"{name}.c").exists():
                 add_prototypes(out / f"{name}.c", called)
+            if (path := out / f"{name}.c").exists():
+                path.write_text(draft_vectors.finish(path.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
         except Exception as error:
             failures.append(type(error).__name__)
         finally:
@@ -129,6 +135,7 @@ def main():
         sys.exit("toolchain/m2c not found: git clone https://github.com/matt-kempster/m2c toolchain/m2c")
     sys.path.insert(0, str(ROOT / "toolchain" / "m2c"))
     sys.setrecursionlimit(6000)
+    draft_vectors.install()
     if arguments.context != "none":
         path = BUILD_DIR / "drafting" / "signatures.json"
         if not path.exists():
@@ -136,7 +143,7 @@ def main():
         signatures.update(json.loads(path.read_text(encoding="utf-8")))
     wanted = arguments.list.read_text().split()
     for name, body in m2c_batch.asm_bodies(set(wanted)).items():
-        bodies[name] = WIDE_MOVE.sub(lambda m: f"move{m[1]}{m[2]}, {m[3] or m[4]}", body)
+        bodies[name] = WIDE_MOVE.sub(lambda m: f"move{m[1]}{m[2]}, {m[3] or m[4]}", draft_vectors.prepare(body))
     text = "\n".join(bodies.values())
     labels = set(m2c_batch.TABLE_NAME.findall(text)) | set(m2c_batch.SCALAR_NAME.findall(text))
     tables.update(m2c_batch.load_jump_tables({n for n in labels if m2c_batch.TABLE_NAME.fullmatch(n)}))

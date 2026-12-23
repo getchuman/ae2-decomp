@@ -106,6 +106,9 @@ A compiler is identified when it gives the game's exact bytes for several functi
    .venv/bin/python tools/m2c_batch.py build/list.txt build/drafts
    ```
 
+   For many functions at once, `bash tools/draft_all.sh <list>` drafts, repairs and compares them, and
+   `tools/collect_matches.py src` keeps the sound matches. It also handles vector code: `tools/draft_vectors.py` turns the
+   known blocks into calls of the helpers in `include/vu0.h` and `include/mmi.h`.
 2. `bash tools/check_one.sh <file.c> --diff` compiles it and shows where it differs from the game.
 3. When it says `OK (matches)` with `0 unresolved`, move the file into `src/`.
 4. `bash tools/prepush.sh` before a push: it checks the repository and builds everything in `src/`.
