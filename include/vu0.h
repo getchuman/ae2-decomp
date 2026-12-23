@@ -1,6 +1,7 @@
 #ifndef VU0_H
 #define VU0_H
 #include "common.h"
+#include "script_stack.h"
 #include "mmi.h"
 
 /* Vectors of four floats in a 128-bit register, calculated on the VU0. The compiler has no VU0 registers, so the game itself
@@ -69,20 +70,19 @@ static inline void mat_copy_rows(void *to, void *from) {
 #define vec_unit_w() ({ s128 r_; __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r_)); r_; })
 /* The random number generator of the VU0; 284 functions show it. Its state is kept in memory between two draws. That the
    original used inline assembly here is an inference: the compiler has no VU0 registers. */
-extern u8 D_003B20A0[];
 /* a random number from 0 to 1 */
 static inline f32 random_unit(void) {
     f32 r;
-    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(D_003B20A0));
+    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
     __asm__ volatile("vrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvsubw.x $vf1,$vf1,$vf0w\n\tqmfc2 %0,$vf1" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(D_003B20A0) : "memory");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
     return r;
 }
 /* A random direction, and one with y = 0. */
 static inline s128 vec_random(void) {
     s128 r;
 
-    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(D_003B20A0));
+    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
     __asm__ volatile("vrinit R,$vf13x");
     __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
     __asm__ volatile("vrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R");
@@ -97,14 +97,14 @@ static inline s128 vec_random(void) {
     __asm__ volatile("vwaitq");
     __asm__ volatile("vmulq.xyz $vf1,$vf1,Q");
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(D_003B20A0) : "memory");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
     return r;
 }
 
 static inline s128 vec_random_xz(void) {
     s128 r;
 
-    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(D_003B20A0));
+    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
     __asm__ volatile("vrinit R,$vf13x");
     __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
     __asm__ volatile("ctc2 %0,$vi21" : : "r"(-1.5f));
@@ -117,7 +117,7 @@ static inline s128 vec_random_xz(void) {
     __asm__ volatile("vwaitq");
     __asm__ volatile("vmulq.xz $vf1,$vf1,Q");
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(D_003B20A0) : "memory");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
     return r;
 }
 
@@ -126,11 +126,11 @@ static inline s128 vec_random_xz(void) {
    while these two statements give the game code exactly. */
 static inline s32 random_below(s32 n) {
     s32 r;
-    __asm__ volatile("lqc2 $vf13,80(%1)\n\tvrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tcfc2 %0,$vi20" : "=&r"(r) : "r"(D_003B20A0));
+    __asm__ volatile("lqc2 $vf13,80(%1)\n\tvrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tcfc2 %0,$vi20" : "=&r"(r) : "r"(&D_003B20A0));
     r <<= 9;
     __asm__ volatile("multu %0,%1" : : "r"(r), "r"(n));
     __asm__ volatile("mfhi %0" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(D_003B20A0) : "memory");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
     return r;
 }
 /* vf0 to memory */
