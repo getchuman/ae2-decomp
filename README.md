@@ -1,14 +1,14 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-8.15%25-007ec6" alt="NTSC-U: 8.15 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-13.74%25-007ec6" alt="NTSC-U: 13.74 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
-<a href="#status"><img src="https://img.shields.io/badge/named_functions-0.0_%25-2f81f7" alt="Named functions: 0.0 %"></a>
+<a href="#status"><img src="https://img.shields.io/badge/named_functions-0.43_%25-2f81f7" alt="Named functions: 0.43 %"></a>
 <a href="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
-A matching decompilation of **Ape Escape 2** for PlayStation 2, at its very beginning. The goal is C and C++ source code
+A matching decompilation of **Ape Escape 2** for PlayStation 2, in progress. The goal is C and C++ source code
 that compiles to the same machine code as the game's executable. The tools and the way of working come from Open-Ape's
 [ae3-decomp](https://github.com/Open-Ape/ae3-decomp), which has done this for Ape Escape 3.
 
@@ -17,8 +17,9 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-The first 3,716 functions match, most of them small: 8.15 % of the code. They are drafts by m2c, so their types are
-mostly guesses and nothing has a real name yet. The compiler of the game's own code is known.
+Half of the functions match, 4,750 of 9,426. Most of them are small, so that is 13.74 % of the code. Nearly all are
+tidied drafts by m2c: their types are mostly guesses, and only 41 functions have a real name so far. The compiler of the
+game's own code is known. What we learned about it is in [docs/matching-notes.md](docs/matching-notes.md).
 
 The badges at the top show the share of code bytes matched in each version, as `tools/progress.py` counts it, and the share
 of functions with a real name. PAL means the English release, `SCES_508.85`. Work on PAL and NTSC-J has not started.
@@ -29,7 +30,7 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 3,716 of 9,426 (39.42 %), 225,228 of 2,762,996 bytes of code (8.15 %) |
+| Functions matched | 4,750 of 9,426 (50.39 %), 379,724 of 2,762,996 bytes of code (13.74 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.
