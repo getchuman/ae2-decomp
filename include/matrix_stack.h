@@ -1,0 +1,241 @@
+#ifndef MATRIX_STACK_H
+#define MATRIX_STACK_H
+#include "common.h"
+#include "mmi.h"
+
+/*
+ * A stack of 4x4 matrices in the scratchpad: the number of the top one at 0x70003080, the matrices from 0x70003090.
+ * 95 functions use it, and func_001F6AF0 shows all steps below. The names are guesses from what the code does; that these
+ * were inline functions follows from the same blocks in all of them.
+ */
+typedef union {
+    f32 f[4][4];
+    s32 w[4][4]; /* the depth is read again after a copy, so the copy may touch an s32 */
+    s128 row[4];
+} Matrix;
+
+#define MATRIX_DEPTH (*(s32 *)0x70003080)
+#define MATRIX_STACK ((Matrix *)0x70003090)
+
+/* The VU0 registers that a step uses are kept on a stack in VU0 memory. One statement for each instruction: with one
+   statement for all, the compiler orders the code after it differently. */
+static inline void vu0_save_8(void) {
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf3,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf4,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf5,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf6,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf7,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf8,(--$vi14)");
+}
+
+static inline void vu0_restore_8(void) {
+    __asm__ volatile("vlqi.xyzw $vf8,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf7,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf6,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf5,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf4,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf3,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+}
+
+static inline void matrix_push(void) {
+    MATRIX_STACK[MATRIX_DEPTH + 1] = MATRIX_STACK[MATRIX_DEPTH];
+    MATRIX_DEPTH += 1;
+}
+
+static inline void matrix_pop(void) {
+    MATRIX_DEPTH -= 1;
+}
+
+/* From vf0, which is always 0, 0, 0, 1. */
+static inline void matrix_identity(void) {
+    Matrix *m = &MATRIX_STACK[MATRIX_DEPTH];
+    s128 t;
+
+    __asm__ volatile("qmfc2 %0,$vf0\n\tprot3w %0,%0\n\tpcpyud %0,$0,%0\n\tsq %0,%4\n\tpcpyud %0,%0,$0\n\tsq %0,%2\n\t"
+                     "prot3w %0,%0\n\tsq %0,%1\n\tprot3w %0,%0\n\tsq %0,%3"
+                     : "=&r"(t), "=m"(m->row[0]), "=m"(m->row[1]), "=m"(m->row[2]), "=m"(m->row[3]));
+}
+
+/* vf1 to vf4 = the top matrix times vf1 to vf4 (or vf0 for the last); the result replaces the top. */
+static inline void matrix_load_top(void) {
+    __asm__ volatile("lqc2 $vf5,0(%0)\n\tlqc2 $vf6,16(%0)\n\tlqc2 $vf7,32(%0)\n\tlqc2 $vf8,48(%0)" : : "r"(&MATRIX_STACK[MATRIX_DEPTH]));
+}
+
+static inline void matrix_store_top(void) {
+    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(&MATRIX_STACK[MATRIX_DEPTH]) : "memory");
+}
+
+static inline void vu0_multiply_4(void) {
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf1x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf1y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf1z");
+    __asm__ volatile("vmaddw.xyzw $vf1,$vf8,$vf1w");
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf2x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf2y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf2z");
+    __asm__ volatile("vmaddw.xyzw $vf2,$vf8,$vf2w");
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf3x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf3y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf3z");
+    __asm__ volatile("vmaddw.xyzw $vf3,$vf8,$vf3w");
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf4x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf4y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf4z");
+    __asm__ volatile("vmaddw.xyzw $vf4,$vf8,$vf4w");
+}
+
+static inline void vu0_multiply_3(void) {
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf1x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf1y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf1z");
+    __asm__ volatile("vmaddw.xyzw $vf1,$vf8,$vf1w");
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf2x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf2y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf2z");
+    __asm__ volatile("vmaddw.xyzw $vf2,$vf8,$vf2w");
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf3x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf3y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf3z");
+    __asm__ volatile("vmaddw.xyzw $vf3,$vf8,$vf3w");
+    __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf0x");
+    __asm__ volatile("vmadday.xyzw ACC,$vf6,$vf0y");
+    __asm__ volatile("vmaddaz.xyzw ACC,$vf7,$vf0z");
+    __asm__ volatile("vmaddw.xyzw $vf4,$vf8,$vf0w");
+}
+
+static inline void matrix_translate(s128 v) {
+    vu0_save_8();
+    __asm__ volatile("vmr32.xyzw $vf3,$vf0\n\tqmtc2 %0,$vf4\n\tvmr32.xyzw $vf2,$vf3\n\tvmove.w $vf4,$vf0\n\tvmr32.xyzw $vf1,$vf2" : : "r"(v));
+    matrix_load_top();
+    vu0_multiply_4();
+    matrix_store_top();
+    vu0_restore_8();
+}
+
+static inline void matrix_scale(f32 s) {
+    vu0_save_8();
+    __asm__ volatile("ctc2 %0,$vi21\n\tvsub.xyzw $vf1,$vf0,$vf0\n\tvsub.xyzw $vf2,$vf0,$vf0\n\tvsub.xyzw $vf3,$vf0,$vf0\n\t"
+                     "vaddi.x $vf1,$vf1,I\n\tvaddi.y $vf2,$vf2,I\n\tvaddi.z $vf3,$vf3,I" : : "r"(s));
+    matrix_load_top();
+    vu0_multiply_3();
+    matrix_store_top();
+    vu0_restore_8();
+}
+
+/* A scale for each axis. */
+static inline void matrix_scale_vec(s128 v) {
+    vu0_save_8();
+    __asm__ volatile("qmtc2 %0,$vf4" : : "r"(v));
+    __asm__ volatile("vsub.xyzw $vf1,$vf0,$vf0");
+    __asm__ volatile("vsub.xyzw $vf2,$vf0,$vf0");
+    __asm__ volatile("vsub.xyzw $vf3,$vf0,$vf0");
+    __asm__ volatile("vmulw.x $vf1,$vf4,$vf0w");
+    __asm__ volatile("vmulw.y $vf2,$vf4,$vf0w");
+    __asm__ volatile("vmulw.z $vf3,$vf4,$vf0w");
+    matrix_load_top();
+    vu0_multiply_3();
+    matrix_store_top();
+    vu0_restore_8();
+}
+
+/* The top matrix times m. */
+static inline void matrix_multiply(void *m) {
+    vu0_save_8();
+    __asm__ volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,16(%0)\n\tlqc2 $vf3,32(%0)\n\tlqc2 $vf4,48(%0)" : : "r"(m));
+    matrix_load_top();
+    vu0_multiply_4();
+    matrix_store_top();
+    vu0_restore_8();
+}
+
+/* The top matrix, and the depth as a value. */
+static inline Matrix *matrix_top(void) {
+    return &MATRIX_STACK[MATRIX_DEPTH];
+}
+
+#define matrix_depth() MATRIX_DEPTH
+
+/* The product of two quaternions, x, y, z and w. */
+static inline s128 quat_mul(s128 a, s128 b) {
+    s128 r;
+
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf3,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf4,(--$vi14)");
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b));
+    __asm__ volatile("vopmula.xyz ACC,$vf1,$vf2");
+    __asm__ volatile("vopmsub.xyz $vf3,$vf2,$vf1");
+    __asm__ volatile("vmul.xyzw $vf4,$vf1,$vf2");
+    __asm__ volatile("vmulaw.xyz ACC,$vf1,$vf2w");
+    __asm__ volatile("vmaddaw.xyz ACC,$vf2,$vf1w");
+    __asm__ volatile("vmaddw.xyz $vf1,$vf3,$vf0w");
+    __asm__ volatile("vsubaz.w ACC,$vf4,$vf4z");
+    __asm__ volatile("vmsubay.w ACC,$vf0,$vf4y");
+    __asm__ volatile("vmsubx.w $vf1,$vf0,$vf4x");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    __asm__ volatile("vlqi.xyzw $vf4,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf3,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return r;
+}
+
+static inline s128 quat_normalize(s128 a) {
+    s128 r;
+
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("vmul.xyzw $vf2,$vf1,$vf1");
+    __asm__ volatile("vmulax.w ACC,$vf0,$vf2x");
+    __asm__ volatile("vmadday.w ACC,$vf0,$vf2y");
+    __asm__ volatile("vmaddaz.w ACC,$vf0,$vf2z");
+    __asm__ volatile("vmaddw.w $vf2,$vf0,$vf2w");
+    __asm__ volatile("vrsqrt Q,$vf0w,$vf2w");
+    __asm__ volatile("vwaitq");
+    __asm__ volatile("vmulq.xyzw $vf1,$vf1,Q");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return r;
+}
+
+/* Four floats from 0 to 255 as the bytes of a word; 94 functions use it. */
+static inline s32 vec_to_rgba(s128 v) {
+    s128 r;
+    s32 c;
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(v));
+    __asm__ volatile("vftoi0.xyzw $vf1,$vf1");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    __asm__("ppach %0,$0,%1" : "=r"(r) : "r"(r));
+    __asm__("ppacb %0,$0,%1" : "=r"(r) : "r"(r));
+    c = (s32) r;
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return c;
+}
+
+/* Stores the matrix that func_001B2B10 leaves in vf6, vf7 and vf8, with 0, 0, 0, 1 as the last row. */
+#define mat_store_rotation(p) __asm__ volatile("sqc2 $vf6,%0\n\tsqc2 $vf7,%1\n\tsqc2 $vf8,%2\n\tsqc2 $vf0,%3" \
+    : "=m"(((Matrix *)(p))->row[0]), "=m"(((Matrix *)(p))->row[1]), "=m"(((Matrix *)(p))->row[2]), "=m"(((Matrix *)(p))->row[3]))
+
+/* 0, y, 0, 0 */
+static inline s128 vec_only_y(f32 y) {
+    s128 v = pextlw(y, 0);
+
+    return pcpyld(0, v);
+}
+
+/* Writes the top matrix to d. */
+static inline void matrix_get(void *d) {
+    __asm__ volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,16(%0)\n\tlqc2 $vf3,32(%0)\n\tlqc2 $vf4,48(%0)" : : "r"(&MATRIX_STACK[MATRIX_DEPTH]));
+    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(d) : "memory");
+}
+
+#endif
