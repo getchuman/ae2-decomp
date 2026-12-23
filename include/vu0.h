@@ -47,7 +47,7 @@ static inline s128 vec_length(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1
 static inline s128 vec_distance(s128 a, s128 b) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b)); __asm__ volatile("vsub.xyzw $vf1,$vf1,$vf2\n\tvmul.xyzw $vf1,$vf1,$vf1\n\tvmulax.w ACC,$vf0,$vf1x\n\tvmadday.w ACC,$vf0,$vf1y\n\tvmaddz.w $vf1,$vf0,$vf1z\n\tvsqrt Q,$vf1w\n\tvwaitq\n\tvaddq.x $vf1,$vf0,Q"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_dot(s128 a, s128 b) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b)); __asm__ volatile("vmul.xyz $vf1,$vf1,$vf2\n\tvaddy.x $vf1,$vf1,$vf1y\n\tvaddz.x $vf1,$vf1,$vf1z"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_cross(s128 a, s128 b) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b)); __asm__ volatile("vopmula.xyz ACC,$vf1,$vf2\n\tvopmsub.xyz $vf1,$vf2,$vf1\n\tvsub.w $vf1,$vf0,$vf0"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
-static inline s128 vec_normalize_xz(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf13" : : "r"(a)); __asm__ volatile("vmul.xz $vf14,$vf13,$vf13\n\tvaddz.x $vf14,$vf14,$vf14z\n\tvrsqrt Q,$vf0w,$vf14x\n\tvsub.yw $vf13,$vf0,$vf0\n\tvwaitq\n\tvmulq.xz $vf13,$vf13,Q"); __asm__ volatile("qmfc2 %0,$vf13" : "=r"(r_)); return r_; }
+static inline s128 vec_normalize_xz(s128 a) { __asm__ volatile("qmtc2 %0,$vf13" : : "r"(a)); __asm__ volatile("vmul.xz $vf14,$vf13,$vf13\n\tvaddz.x $vf14,$vf14,$vf14z\n\tvrsqrt Q,$vf0w,$vf14x\n\tvsub.yw $vf13,$vf0,$vf0\n\tvwaitq\n\tvmulq.xz $vf13,$vf13,Q"); __asm__ volatile("qmfc2 %0,$vf13" : "=r"(a)); return a; }
 static inline s128 vec_distance_xz(s128 a, s128 b) { s128 r_; __asm__ volatile("qmtc2 %0,$vf13" : : "r"(a)); __asm__ volatile("qmtc2 %0,$vf14" : : "r"(b)); __asm__ volatile("vsub.xyzw $vf13,$vf14,$vf13\n\tvmul.xyzw $vf13,$vf13,$vf13\n\tvaddz.x $vf13,$vf13,$vf13z\n\tvsqrt Q,$vf13x\n\tvwaitq\n\tvaddq.x $vf13,$vf0,Q"); __asm__ volatile("qmfc2 %0,$vf13" : "=r"(r_)); return r_; }
 static inline s128 vec_to_int(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vftoi0.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_to_fixed4(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vftoi4.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
@@ -148,8 +148,8 @@ static inline s128 vec_random(void) {
     __asm__ volatile("vsub.w $vf1,$vf0,$vf0");
     __asm__ volatile("vwaitq");
     __asm__ volatile("vmulq.xyz $vf1,$vf1,Q");
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     return r;
 }
 
@@ -233,6 +233,20 @@ static inline void mat_scale(void *to, void *from, s128 a) {
     __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
     __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
     __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
+}
+
+/* A matrix that scales by s in all three directions. The zeros are stored from register 0, which the compiler does not do by
+   itself: 77 functions show it. */
+static inline void mat_set_scale(void *to, f32 s) {
+    s128 *row = to;
+
+    __asm__ volatile("sqc2 $vf0,%0" : "=m"(row[3]));
+    __asm__ volatile("sq $0,%0" : "=m"(row[0]));
+    __asm__ volatile("sq $0,%0" : "=m"(row[1]));
+    __asm__ volatile("sq $0,%0" : "=m"(row[2]));
+    ((f32 *) row)[0] = s;
+    ((f32 *) row)[5] = s;
+    ((f32 *) row)[10] = s;
 }
 
 /* Stores the rotation that a function such as func_001B2B10 leaves in the VU0 registers 6 to 8, with no translation */

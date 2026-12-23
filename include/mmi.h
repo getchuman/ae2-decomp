@@ -150,8 +150,8 @@
 static inline s32 vec_is_nonzero(s128 v) {
     s32 r, p;
     s128 e;
-    __asm__("not %0,$0" : "=r"(r));
     __asm__("pceqw %0,$0,%1" : "=r"(e) : "r"(v));
+    __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
     if (p == 0) r = 0;
@@ -162,8 +162,8 @@ static inline s32 vec_is_nonzero(s128 v) {
 static inline s32 vec_is_zero(s128 v) {
     s32 r, p;
     s128 e;
-    __asm__("not %0,$0" : "=r"(r));
     __asm__("pceqw %0,$0,%1" : "=r"(e) : "r"(v));
+    __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
     if (p != 0) r = 0;
@@ -172,7 +172,9 @@ static inline s32 vec_is_zero(s128 v) {
 /* 1 if two 128-bit values are equal; 213 functions show this sequence. Only the comparison and the packing need inline assembly */
 static inline s32 vec_equal(s128 a, s128 b) {
     s64 p;
-    __asm__ volatile("pceqw %0,%1,%2\n\tppach %0,$0,%0" : "=r"(p) : "r"(a), "r"(b));
+    s128 e;
+    __asm__("pceqw %0,%1,%2" : "=r"(e) : "r"(a), "r"(b));
+    __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
     return ~p == 0;
 }
 
@@ -229,12 +231,14 @@ static inline s128 vec_with_y(s128 v, f32 y) {
 static inline s128 vec_with_z(s128 v, f32 z) {
     s128 high = pcpyud(v, v);
     high = prot3w(pextlw(z, high));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_w(s128 v, f32 w) {
     s128 high = prot3w(ppacw(w, v));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_word_x(s128 v, s32 x) {
@@ -255,12 +259,14 @@ static inline s128 vec_with_word_y(s128 v, s32 y) {
 static inline s128 vec_with_word_z(s128 v, s32 z) {
     s128 high = pcpyud(v, v);
     high = prot3w(pextlw(z, high));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_word_w(s128 v, s32 w) {
     s128 high = prot3w(ppacw(w, v));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 /* One component of a vector as a float, read through memory: sq to the stack, then lwc1. */
