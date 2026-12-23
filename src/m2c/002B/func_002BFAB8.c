@@ -4,8 +4,8 @@
 s128 func_001B79C0(s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline s128 func_001B79C0_inline(s32 a0) { return func_001B79C0(a0); }
-void func_00272058(s32, f32, f32, f32);
-static inline void func_00272058_inline(s32 a0, f32 a1, f32 a2, f32 a3) { func_00272058(a0, a1, a2, a3); }
+void func_00272058(f32, f32, f32, s32);
+static inline void func_00272058_inline(f32 a1, f32 a2, f32 a3, s32 a0) { func_00272058(a1, a2, a3, a0); }
 void func_0029BDD8(s32, u8, s32, s32, f32);
 s128 func_002AC610(s32, s32, f32, f32);
 static inline s128 func_002AC610_inline(s32 a0, s32 a1, f32 a2, f32 a3) { return func_002AC610(a0, a1, a2, a3); }
@@ -23,7 +23,7 @@ void func_002BFAB8(s32 arg0) {
     M2C_FIELD(arg0, s8 *, 0x88C) = 1;
     M2C_FIELD(arg0, s32 *, 0x884) = 0;
     M2C_FIELD(arg0, s32 *, 0x888) = 0;
-    func_00272058_inline(0x10, 0.25f, 9.0f, (M2C_FIELD(arg0, f32 *, 0xF8C)));
+    func_00272058_inline(0.25f, 9.0f, (M2C_FIELD(arg0, f32 *, 0xF8C)), 0x10);
     func_001B79C0_inline(0x881);
     if (M2C_FIELD(arg0, s32 *, 0x364) == 0x26) {
         func_002AFAE8(arg0, 2);

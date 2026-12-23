@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void *func_00184D20();
-M2C_UNK func_001DA890();
+M2C_UNK func_001DA890(s32, s128);
 extern s128 D_00526D40[];
 extern s128 D_00526D50[];
 extern s128 D_00526D60[];

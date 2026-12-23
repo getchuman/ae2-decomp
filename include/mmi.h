@@ -145,16 +145,17 @@
 #define NEEDS_128_BITS(v) typedef char needs_128_bits[sizeof(v) == 16 ? 1 : -1]
 #define low_word(v) ({ s32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
 #define low_float(v) ({ f32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
-/* all ones if the vector is not zero, else 0. 298 functions show this sequence.
-   The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference */
+/* all ones if the vector is not zero, else 0. 298 functions show this block, always with these six instructions.
+   The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference. The conditional
+   move belongs to it: written as an if, the compiler moves other instructions in between. */
 static inline s32 vec_is_nonzero(s128 v) {
     s32 r, p;
     s128 e;
-    __asm__("not %0,$0" : "=r"(r));
     __asm__("pceqw %0,$0,%1" : "=r"(e) : "r"(v));
+    __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
-    if (p == 0) r = 0;
+    __asm__("movz %0,$0,%1" : "+r"(r) : "r"(p));
     return r;
 }
 /* all ones if the vector is zero, else 0. 298 functions show this sequence.
@@ -162,18 +163,31 @@ static inline s32 vec_is_nonzero(s128 v) {
 static inline s32 vec_is_zero(s128 v) {
     s32 r, p;
     s128 e;
-    __asm__("not %0,$0" : "=r"(r));
     __asm__("pceqw %0,$0,%1" : "=r"(e) : "r"(v));
+    __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
-    if (p != 0) r = 0;
+    __asm__("movn %0,$0,%1" : "+r"(r) : "r"(p));
     return r;
 }
-/* 1 if two 128-bit values are equal; 213 functions show this sequence. Only the comparison and the packing need inline assembly */
+/* 1 if two 128-bit values are equal; 213 functions show this sequence. The nor stands directly after the ppach in 494 of 498 places in the
+   game; written in C, the compiler moves other instructions in between. func_00130D70 */
 static inline s32 vec_equal(s128 a, s128 b) {
     s64 p;
-    __asm__ volatile("pceqw %0,%1,%2\n\tppach %0,$0,%0" : "=r"(p) : "r"(a), "r"(b));
-    return ~p == 0;
+    s128 e;
+    __asm__("pceqw %0,%1,%2" : "=r"(e) : "r"(a), "r"(b));
+    __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
+    __asm__("nor %0,$0,%1" : "=r"(p) : "r"(p));
+    return p == 0;
+}
+
+/* A vector of which only x is not 0. */
+static inline s128 vec_only_x(f32 x) {
+    s128 r;
+
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(x));
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(r));
+    return r;
 }
 
 /* A vector of which only y is not 0. */
@@ -229,12 +243,14 @@ static inline s128 vec_with_y(s128 v, f32 y) {
 static inline s128 vec_with_z(s128 v, f32 z) {
     s128 high = pcpyud(v, v);
     high = prot3w(pextlw(z, high));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_w(s128 v, f32 w) {
     s128 high = prot3w(ppacw(w, v));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_word_x(s128 v, s32 x) {
@@ -255,12 +271,14 @@ static inline s128 vec_with_word_y(s128 v, s32 y) {
 static inline s128 vec_with_word_z(s128 v, s32 z) {
     s128 high = pcpyud(v, v);
     high = prot3w(pextlw(z, high));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_word_w(s128 v, s32 w) {
     s128 high = prot3w(ppacw(w, v));
-    return pcpyld(high, v);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 /* One component of a vector as a float, read through memory: sq to the stack, then lwc1. */
@@ -300,9 +318,13 @@ static inline s128 vec_drop_y(s128 v) {
     return v;
 }
 
-/* The bytes of v from byte i on, as text is read: (s8) vec_from_byte(v, i) is the character */
-static inline s64 vec_from_byte(s128 v, s32 i) {
-    s64 result;
+/*
+ * Byte i of v: a character of a name. The result has eight bits, the compiler extends it itself (001BA9A0).
+ * matching device: the compiler does not write "or rd, $0, rs" for a copy, and no form in C gives it. The game has it 15 times in 9
+ * functions, always right behind this mtsab and qfsrv, and nowhere else, so it was most likely part of the original's inline code.
+ */
+static inline s8 vec_from_byte(s128 v, s32 i) {
+    s8 result;
 
     __asm__ volatile("mtsab %0,0" : : "r"(i));
     __asm__ volatile("qfsrv %0,$0,%1" : "=r"(v) : "r"(v));

@@ -1,0 +1,1 @@
+-O2 -G8 -I{include}/gcc -I{include}/newlib

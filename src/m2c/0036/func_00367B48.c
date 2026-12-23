@@ -1,7 +1,8 @@
 #include "common.h"
 
-f32 func_003682B8(s32, s32, s32, f32);
+f32 func_003682B8(f32);
 
-void func_00367B48(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
-    func_003682B8(arg0, arg1, arg2, fparg0);
+/* expf of newlib: func_003682B8 is __ieee754_expf. */
+f32 func_00367B48(f32 x) {
+    return func_003682B8(x);
 }

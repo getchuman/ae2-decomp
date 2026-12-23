@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 s32 func_00249F10();
-M2C_UNK func_0026AA20();
+M2C_UNK func_0026AA20(void *, s128);
 
 void func_0023DAD8(void *arg0) {
     s32 var_s4;

@@ -5,6 +5,6 @@ typedef struct { s32 w[10]; } Words10;
 extern M2C_UNK D_003DD270[];
 extern M2C_UNK D_003DDF10[];
 
-void func_0019F9C8(s32 arg0, s32 arg1) {
+void func_0019F9C8(void) {
     *(Words10 *)(((void *)D_003DDF10)) = *(Words10 *)(((void *)D_003DD270));
 }

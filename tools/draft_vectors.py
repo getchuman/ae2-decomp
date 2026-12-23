@@ -21,7 +21,7 @@ from symbols import ROOT
 TWO_OPERANDS = """pextlw pextuw pextlh pextuh pextlb pextub ppacw ppach ppacb pcpyld pcpyud pceqw pceqh pceqb pcgtw pcgth pand por
 pxor pnor paddw paddh paddb psubw psubh psubb pminw pmaxw pminh pmaxh pinteh qfsrv""".split()
 ONE_OPERAND = "prot3w pexew pexcw pexch pexeh prevh pcpyh pabsw".split()
-REGISTER = r"\$(?:zero|at|v[01]|a[0-7]|t\d|s\d|k[01]|gp|sp|fp|s8|ra)"
+REGISTER = r"\$(?:zero|at|v[01]|a[0-7]|t\d|s\d|k[01]|gp|sp|fp|s8|ra|f\d+)"
 NUMBER = r"-?0x[0-9A-F]+"
 M2C_NAMES = {f"t{i}": f"a{i + 4}" for i in range(4)} | {f"t{i}": f"t{i - 4}" for i in range(4, 8)}
 
@@ -101,6 +101,24 @@ def define_blocks():
                                        "vaddq.x $vf13, $vf0, $Q"), from_vu0(13)], "DAB")
     for name, op in (("to_int", "vftoi0"), ("to_fixed4", "vftoi4"), ("from_int", "vitof0"), ("from_fixed4", "vitof4")):
         block(f"vec_{name}", [to_vu0("A"), *exactly(f"{op}.xyzw $vf1, $vf1"), from_vu0()], "DA")
+    block("vec_lerp", [to_vu0("B", 4), to_vu0("S", 3), to_vu0("A", 1), to_vu0("C", 2),
+                       *exactly("vmulax.xyzw $ACC, $vf1, $vf3x", "vmaddx.xyzw $vf1, $vf2, $vf4x"), from_vu0()], "DACB")
+    for part in "xyz":
+        block(f"vec_add_to_{part}", [to_vu0("A", 1), to_vu0("B", 2), *exactly(f"vaddx.{part} $vf1, $vf1, $vf2x"), from_vu0()], "DAB")
+    block("vec_clamp", [to_vu0("A"), rf"ctc2\.ni {register('B')}, \$vi21", "vnop", *exactly("vminii.xyzw $vf1, $vf1, $I"),
+                        rf"ctc2\.ni {register('C')}, \$vi21", "vnop", *exactly("vmaxi.xyzw $vf1, $vf1, $I"), from_vu0()], "DACB")
+    block("mat_scale", four("lqc2", 1, "o", "P") + [to_vu0("A", 5), *exactly(*(f"vmul{c}.xyz $vf{i}, $vf{i}, $vf5{c}"
+                                                                             for i, c in enumerate("xyz", 1)))]
+          + four("sqc2", 1, "w", "W"), "wpA", True)
+    block("mat_store_rotation", [line.replace("vf9", "vf0") for line in four("sqc2", 6, "w", "W")], "w", True)
+    block("mat_inverse", four("lqc2", 1, "o", "P")
+          + [rf"qmfc2\.ni {register(g)}, \$vf{n}" for g, n in (("A", 1), ("B", 2), ("C", 3), ("E", 0))]
+          + [f"{op} {register(d)}, (?P={x}), (?P={y})" for op, d, x, y in
+             (("pextlw", "F", "B", "A"), ("pextuw", "G", "B", "A"), ("pextlw", "H", "E", "C"), ("pextuw", "I", "E", "C"),
+              ("pcpyld", "J", "H", "F"), ("pcpyud", "K", "F", "H"), ("pcpyld", "L", "I", "G"))]
+          + [rf"qmtc2\.ni (?P={g}), \$vf{n}" for g, n in (("J", 1), ("K", 2), ("L", 3))]
+          + exactly("vmula.xyzw $ACC, $vf0, $vf0", "vmsubax.xyzw $ACC, $vf1, $vf4x", "vmsubay.xyzw $ACC, $vf2, $vf4y",
+                    "vmsubz.xyzw $vf4, $vf3, $vf4z") + four("sqc2", 1, "w", "W"), "wp", True)
     block("mat_apply", four("lqc2", 5, "o", "P") + [to_vu0("A"), *transform(1, 1), from_vu0()], "DpA")
     for name, matrix, other in (("mat_mul", 1, 5), ("mat_mul2", 5, 1)):
         product = [line for i in range(4) for line in transform(other + i, other + i, matrix)]
@@ -117,6 +135,11 @@ def define_blocks():
                             r"or (?P=D), \$zero, (?P=D)"], "DAB")
     block("vec_unit_w", [from_vu0(0)], "D")
     draw = [rf"lqc2 \$vf13, 0x50\({register('P')}\)", *exactly("vrinit $R, $vf13x", *["vrnext.x $vf1, $R"] * 3)]
+    state = rf"0x50\({register('P')}\)"
+    block("vec_random_box", [rf"lqc2 \$vf13, {state}", *exactly("vrinit $R, $vf13x", *["vrnext.x $vf1, $R"] * 3, *["vrnext.y $vf1, $R"] * 3),
+                             rf"ctc2\.ni {register('T')}, \$vi21", *exactly(*["vrnext.z $vf1, $R"] * 3, "vaddi.xyz $vf1, $vf1, $I",
+                                                                          "vadd.xyz $vf1, $vf1, $vf1", "vrget.x $vf13, $R"),
+                             rf"sqc2 \$vf13, 0x50\({register('Q')}\)", from_vu0()], "D")
     block("random_unit", draw + [*exactly("vsubw.x $vf1, $vf1, $vf0w"), from_vu0()], "DP")
     block("random_bits", draw + [rf"cfc2\.ni {register('D')}, \$vi20"], "DP")
     block("random_save", [*exactly("vrget.x $vf13, $R"), rf"sqc2 \$vf13, 0x50\({register('P')}\)"], "P", True)
@@ -156,7 +179,8 @@ def leave_delay_slots(lines):
         jump, slot = lines[a], lines[b]
         op = jump.code.split()[0]
         branch = op[0] == "b" and not op.endswith("l") and op != "break"
-        if b == a + 1 and VECTOR.match(slot.code) and (op in JUMPS or branch):
+        # A jump that has already changed places with its slot stays: the next instruction belongs to the code after it.
+        if b == a + 1 and not jump.from_slot and VECTOR.match(slot.code) and (op in JUMPS or branch):
             written = (re.findall(r"\$\w+", slot.code) + ["-"])[0]
             if op in JUMPS and written != "$ra" or written not in jump.code:
                 lines[a], lines[b] = slot, jump
@@ -181,8 +205,88 @@ def match_block(lines, start, patterns):
     return found
 
 
+def match_loose(lines, start, patterns, operands):
+    """As match_block, for a block with other instructions between its own: (registers, the others), or None. The others have to
+    be independent of the block. A `mfc1` that uses a register of the block again is left out, and the block names the float."""
+    needed = {{"p": "P", "r": "P", "q": "Q", "w": "W", "m": "W"}.get(operand, operand) for operand in operands}
+    found, others, floats, i, j = {}, [], {}, start, 0
+    while j < len(patterns):
+        if i >= len(lines) or not lines[i].code or lines[i].from_slot or i > start + len(patterns) + 12:
+            return None
+        code, pattern = lines[i].code, patterns[j]
+        named = re.sub(r"\$\w+", lambda m: floats.get(m[0], m[0]), code)
+        for group, value in found.items():
+            pattern = pattern.replace(f"(?P={group})", re.escape(value))
+        m = re.fullmatch(pattern, named)
+        if m:
+            found.update(m.groupdict())
+            j += 1
+        elif j == 0 or VECTOR.match(code) or code.split()[0][0] in "bj" or re.match(r"(s[bhwdq]|swc1|l[bhwdq]u?|lwc1) ", code) and any(
+                "qc2" in p for p in patterns):
+            return None
+        else:
+            registers = re.findall(r"\$\w+", code)
+            store = re.match(r"s[bhwdq] |swc1 ", code)
+            if registers and not store and registers[0] in {found.get(group) for group in needed}:
+                if not code.startswith("mfc1 "):
+                    return None
+                floats[registers[0]] = registers[1]
+            else:
+                if registers and not store:
+                    floats.pop(registers[0], None)
+                    if registers[0] in floats.values():
+                        return None
+                others.append(lines[i])
+        i += 1
+    return found, others, i - start
+
+
+def end_blocks_before_jumps(lines):
+    """Two blocks that end alike were joined by the compiler: `b` jumps into the second. Copies the end to the first again."""
+    codes = [line.code for line in lines]
+    for i, line in enumerate(lines):
+        m = re.fullmatch(r"b (\.\w+)", line.code or "")
+        before = next((x for x in reversed(codes[:i]) if x), "")
+        if not m or not re.match(r"v[a-z]|qmtc2|ctc2", before):
+            continue
+        at = next((k for k, other in enumerate(lines) if not other.code and re.match(rf"\s*(?:glabel |jlabel )?{re.escape(m[1])}\b:?", other.text)), None)
+        if at is None:
+            continue
+        copied = []
+        for k in range(at + 1, min(at + 12, len(lines))):
+            code = lines[k].code
+            if not code or code.split()[0][0] in "bj":
+                break
+            copied.append(with_code(line, code))
+            if code.startswith("qmfc2"):
+                line.code = f"b {m[1]}_{i}"
+                places = [(k + 1, [Line(f"  {m[1]}_{i}:")]), (i, copied)]
+                for place, added in sorted(places, key=lambda x: -x[0]):
+                    lines[place:place] = added
+                return lines
+    return None
+
+
+def with_code(line, code):
+    copy = Line(line.text)
+    copy.code = code
+    return copy
+
+
+def drop_unused_labels(lines):
+    """A label inside of a block hides it. Labels that no instruction names any more go."""
+    used = {word for line in lines if line.code for word in re.findall(r"\.\w+", line.code)}
+    return [line for line in lines if line.code or not re.match(r"\s*\.align\b", line.text)
+            and (not (m := re.match(r"\s*(\.L\w+):\s*$", line.text)) or m[1] in used)]
+
+
 def signed_hex(value):
     return hex(value) if value >= 0 else "-" + hex(-value)
+
+
+def offset_of(text):
+    value = int(text, 16)
+    return 0 if value == int(MARK, 16) else value
 
 
 def block_operands(operands, found, vu0, spare):
@@ -197,12 +301,12 @@ def block_operands(operands, found, vu0, spare):
         if operand == "X":
             result.append(vu0)
         elif operand == "m":
-            address(found["W"], int(found["w0"], 16), spare[2])
+            address(found["W"], offset_of(found["w0"]), spare[2])
         elif operand == "r":
-            address(found["P"], int(found["o0"], 16), spare[0])
+            address(found["P"], offset_of(found["o0"]), spare[0])
         elif operand in "pqw":
             group, letter, temporary = {"p": ("P", "o", spare[0]), "q": ("Q", "q", spare[1]), "w": ("W", "w", spare[2])}[operand]
-            offsets = [int(found[f"{letter}{i}"], 16) for i in range(4)]
+            offsets = [offset_of(found[f"{letter}{i}"]) for i in range(4)]
             if [o - offsets[0] for o in offsets] != [0, 16, 32, 48]:
                 return None
             address(found[group], offsets[0], temporary)
@@ -224,12 +328,33 @@ def name_masks(lines):
             lines[i].code = f"vec_drop_y {m[1]}, {m[2]}"
 
 
+def find_block(lines, i, blocks, loose, vu0, spare):
+    """(the instructions for the block at `i`, how many it replaces), or None"""
+    for helper, patterns, operands, _ in blocks:
+        if loose:
+            match = match_loose(lines, i, patterns, operands) if len(patterns) > 3 else None
+            found, others, length = match or (None, None, None)
+        else:
+            found, others, length = match_block(lines, i, patterns), [], len(patterns)
+        result = block_operands(operands, found, vu0, spare) if found is not None else None
+        if result:
+            before, registers = result
+            name = "move" if helper in ("vf_set", "vf_get") else helper
+            return [other.code for other in others] + before + [f"{name} {', '.join(registers)}".strip()], length
+    return None
+
+
 def replace_blocks(body):
     lines = [Line(text) for text in body.split("\n")]
     if not any(line.code and VECTOR.match(line.code) for line in lines):
         return None
     leave_delay_slots(lines)
     name_masks(lines)
+    joined = False
+    while (longer := end_blocks_before_jumps(lines)) is not None:
+        lines, joined = longer, True
+    if joined:
+        lines = drop_unused_labels(lines)
     free = [r for r in ("$t9", "$t8", "$k1", "$k0") if r not in body]
     vu0, spare = (free or ["$k1"])[0], (free[1:] + ["$k0", "$k1", "$k0"])[:3]
     uses_vectors = re.search(r"(ppac|pcpy|pext|v(add|mul|sub)|qmtc2)", body)
@@ -240,32 +365,33 @@ def replace_blocks(body):
             out.append(line.text)
             i += 1
             continue
-        for helper, patterns, operands, _ in BLOCKS if VECTOR.match(line.code) else ():
-            found = match_block(lines, i, patterns)
-            result = block_operands(operands, found, vu0, spare) if found is not None else None
-            if result:
-                before, registers = result
-                out += [f"{line.comment}  {code}" for code in before]
-                out.append(f"{line.comment}  {'move' if helper in ('vf_set', 'vf_get') else helper} {', '.join(registers)}")
-                i += len(patterns)
-                break
-        else:
-            code = line.code
-            m = re.fullmatch(r"(\w+) (\$\w+), (\$\w+), (\$\w+)", code)
-            if m and m[1] in TWO_OPERANDS and m[1] != "por" and "$zero" in (m[3], m[4]):
-                code = (f"{m[1]}_00 {m[2]}" if m[3] == m[4] else f"{m[1]}_0b {m[2]}, {m[4]}" if m[3] == "$zero"
-                        else f"{m[1]}_a0 {m[2]}, {m[3]}")
-            m = re.fullmatch(r"por (\$\w+), \$zero, \$zero", code)
-            if m and uses_vectors:
-                code = f"vec_zero {m[1]}"
-            following = lines[i + 1].code if i + 1 < len(lines) else None
-            if code == "nop" and following and following.startswith("ppacw "):
-                code = "ppacwn " + following[6:]
-                i += 1
-            out.append(f"{line.comment}  {code}")
+        if VECTOR.match(line.code):
+            # First the complete blocks, then those with other instructions in between, last the single steps.
+            whole = [b for b in BLOCKS if not (b[0].startswith("vf_") or "_vf" in b[0])]
+            for blocks, loose in ((whole, False), (whole, True), ([b for b in BLOCKS if b not in whole], False)):
+                if step := find_block(lines, i, blocks, loose, vu0, spare):
+                    break
+            if step:
+                added, length = step
+                out += [f"{line.comment}  {code}" for code in added]
+                i += length
+                continue
+        code = line.code
+        m = re.fullmatch(r"(\w+) (\$\w+), (\$\w+), (\$\w+)", code)
+        if m and m[1] in TWO_OPERANDS and m[1] != "por" and "$zero" in (m[3], m[4]):
+            code = (f"{m[1]}_00 {m[2]}" if m[3] == m[4] else f"{m[1]}_0b {m[2]}, {m[4]}" if m[3] == "$zero"
+                    else f"{m[1]}_a0 {m[2]}, {m[3]}")
+        m = re.fullmatch(r"por (\$\w+), \$zero, \$zero", code)
+        if m and uses_vectors:
+            code = f"vec_zero {m[1]}"
+        following = lines[i + 1].code if i + 1 < len(lines) else None
+        if code == "nop" and following and following.startswith("ppacw "):
+            code = "ppacwn " + following[6:]
             i += 1
-            if line.from_slot:
-                out.append(f"{line.comment}  nop")
+        out.append(f"{line.comment}  {code}")
+        i += 1
+        if line.from_slot:
+            out.append(f"{line.comment}  nop")
     drop_widening(out)
     join_random(out)
     return "\n".join(out)
@@ -710,6 +836,7 @@ def install():
     for name in [*ROTATIONS.values(), "matrix_align"]:
         add_statement(name, 1)
     add("vec_random", 0)
+    add("vec_drop_y", 1)
     add("vec_random_xz", 0)
     add("quat_axis_angle", 2)
     for name in ("matrix_push", "matrix_identity"):
@@ -851,13 +978,14 @@ def join_components(text):
     return head + body
 
 
+HELPER_HEADERS = ("float_minmax.h", "mmi.h", "vu0.h", "script_stack.h", "matrix_stack.h", "ground.h")
 headers = {}
 
 
 def helper_headers(text):
     """The headers of include/ whose helpers or structures a source uses"""
     if not headers:
-        for name in ("float_minmax.h", "mmi.h", "vu0.h", "script_stack.h", "matrix_stack.h"):
+        for name in HELPER_HEADERS:
             source = (ROOT / "include" / name).read_text(encoding="utf-8")
             headers[name] = ({a or b for a, b in re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(|^\} (\w+);", source)},
                              re.findall(r"(?m)^extern [^;]*?\b(\w+)(?:\[\])?;", source))

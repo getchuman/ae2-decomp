@@ -4,9 +4,9 @@
 M2C_UNK func_0018EE60();
 M2C_UNK func_00198358();
 M2C_UNK func_00198380();
-M2C_UNK func_001B5A28();
-M2C_UNK func_001B65E8();
-void func_001B9628();
+M2C_UNK func_001B5A28(s32);
+M2C_UNK func_001B65E8(s32);
+void func_001B9628(s32);
 M2C_UNK func_00344C08();
 M2C_UNK func_0034C1A8();
 typedef struct { u8 p0[0x78]; s32 f78; s32 f7C; u8 p1[0x40]; s32 fC0; } T003B20A0;

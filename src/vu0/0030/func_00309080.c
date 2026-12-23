@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-M2C_UNK func_001B79C0();
+M2C_UNK func_001B79C0(s32);
 s32 func_003084A0();
 s32 func_0030A800();
 

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_00186AF8();
-M2C_UNK func_0019B9B0();
+M2C_UNK func_0019B9B0(s32);
 extern s32 D_00534450;
 
 void func_00186DE0(void) {

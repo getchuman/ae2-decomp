@@ -9,7 +9,8 @@ draft of a function that matches and passes these checks is taken. It must not
 - call a function with fewer arguments than its signature has: the original passes them, and the draft matches only
   because the value happens to be in the register
 
-Unused declarations and m2c's remarks are removed, and the result is compiled again. Files go to
+Unused declarations and m2c's remarks are removed, and the result is compiled again. A source written by hand keeps its
+headers, types and inline functions. Files go to
 <source folder>/m2c/<first four digits>/, or to vu0/ instead of m2c/ if they use the inline assembly helpers. Matches with another compiler or other options go to a folder of their own with
 build.flags and build.compiler. A function that already has a file in the source folder is left alone.
 The work folder gets left_out.json (matching functions that were not taken, by reason) and unmatched.txt (functions
@@ -25,7 +26,7 @@ import subprocess
 import sys
 
 from compare_drafts import compiler_command, is_match, toolchain
-from draft_vectors import helper_headers
+from draft_vectors import HELPER_HEADERS, helper_headers
 from game import setting
 from symbols import BUILD_DIR, ROOT, address_of, function_name, function_sizes
 
@@ -54,6 +55,13 @@ def calls(text):
         yield m[1], [a for a in arguments if a.strip()]
 
 
+def written_by_hand(head):
+    """Has it something that no draft has: another shared header, or a type or an inline function over several lines?"""
+    known = {"common.h", "m2c_macros.h", *HELPER_HEADERS}
+    return bool(set(re.findall(r'(?m)^#include "([^"]+)"', head)) - known
+                or re.search(r"(?m)^(?:typedef )?(?:struct|union|enum)\b[^;]*\{$|^static inline [^;]*\{$", head))
+
+
 def tidy(text, name):
     """(source, None) or (None, why the draft is not taken)"""
     start = re.search(rf"(?m)^[A-Za-z_].*?\b{name}\(.*\{{$", text)
@@ -70,6 +78,11 @@ def tidy(text, name):
             return None, "call with missing arguments"
     body = re.sub(r" ?/\* (?:extra\?|irregular|extern) \*/ ?", "", body)
     body = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", body)).rstrip() + "\n"
+    if written_by_hand(head):  # as it is, except for declarations of functions and variables that it does not use
+        used = set(NAME.findall(re.sub(r"(?m)^\w[^{}\n]*;$", "", head) + body))
+        lines = [line for line in head.splitlines()
+                 if not (re.match(r"\w[^{}]*;$", line) and NAME.findall(line) and NAME.findall(line)[0] not in used)]
+        return re.sub(r"\n{3,}", "\n\n", "\n".join(lines) + "\n" + body), None
     used, declarations = set(re.findall(r"\w+", body + "".join(inline.values()))), []
     for line in head.splitlines():  # the type of a variable that is used
         if line.startswith("extern") and used & set(NAME.findall(line)):

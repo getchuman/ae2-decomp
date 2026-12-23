@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 s128 func_001B79C0(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_002812C0(s128, s128, s128, f32);
 s32 func_002A2A88(s32, s32);
 void func_002C49A8(s32);
@@ -20,7 +20,7 @@ s32 func_002CD5B8(void *arg0) {
     if (value1 <= 0) {
         temp_v0 = (s128) 0;
         func_002812C0(M2C_FIELD((void *)D_0051FFE0, s128 *, 0), vec_add_xyz(M2C_FIELD(arg0, s128 *, 0x230), vec_with_y(temp_v0, 10.0f)), (s128) 0, 2.2f);
-        func_00272058(0x14, 1.7f, 15.0f, 0.5f);
+        func_00272058(1.7f, 15.0f, 0.5f, 0x14);
         func_001B79C0(0x179);
         func_002A2A88(0, 0);
         func_002C49A8((s32) arg0);

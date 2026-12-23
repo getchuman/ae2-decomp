@@ -3,7 +3,7 @@
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 func_00249F10(s32);
-s32 func_0024B0B8();
+s32 func_0024B0B8(s32);
 
 void *func_00249260(void *arg0, void *arg1) {
     u8 sp[0x10];

@@ -3,20 +3,71 @@
 #include "common.h"
 #include "mmi.h"
 
-/* The stack of 128-bit values that D_003B2140 points to. Argument i of the function that runs is
-   stack[frame[depth] + i]. Guess: the stack of a script interpreter. */
+/* The stack of 128-bit values of the script interpreter (a guess from its use). A call saves the top, pushes the arguments and
+   restores the top afterwards; argument i of the function that runs is stack[saved[depth - 1] + i]. */
 typedef struct {
     s128 stack[128];  /* 0x000 */
-    s32 frame[33];    /* 0x800  start of the values of each call */
+    s32 top;          /* 0x800 */
+    s32 saved[32];    /* 0x804  the top before each call */
     s32 depth;        /* 0x884 */
 } ScriptStack;
 
-extern ScriptStack *D_003B2140[]; /* one pointer; as an array, so that GCC does not reach it through $gp */
+/* A block of globals; what is known of it so far. */
+typedef struct {
+    u8 pad_00[0x50];
+    s128 random;           /* 0x50  state of the VU0's random number generator, see vu0.h */
+    u8 pad_60[0x1C];
+    s32 unk7C;
+    u8 pad_80[0x20];
+    ScriptStack *script;   /* 0xA0 */
+    u8 pad_A4[0x2C];
+    s32 flags;             /* 0xD0 */
+} Globals;
+
+extern Globals D_003B20A0;
+extern ScriptStack *D_003B2140[]; /* D_003B20A0.script; as an array, so that GCC does not reach it through $gp */
+
+/* A constant of the script language: a vector or a name. A union, because the game does not assume that writing the
+   stack's counters leaves it alone. */
+typedef union {
+    s128 q;
+    f32 f[4];
+    s32 w[4];
+    s64 d[2];
+} ScriptValue;
 
 /* An inline function in the original too: the game adds i to the index before it scales it, which GCC 2.96 folds into the
    offset of the load when the same is written in place. */
 static inline s128 script_arg(s32 i) {
-    return D_003B2140[0]->stack[i + D_003B2140[0]->frame[D_003B2140[0]->depth]];
+    return D_003B2140[0]->stack[i + D_003B2140[0]->saved[D_003B2140[0]->depth - 1]];
 }
+
+/* A call into the script: script_begin, script_push for every argument that does not fit into the registers, the call,
+   script_end. About 150 functions contain this sequence. */
+static inline void script_begin(void) {
+    D_003B20A0.script->saved[D_003B20A0.script->depth++] = D_003B20A0.script->top;
+}
+
+static inline void script_push(s128 value) {
+    D_003B20A0.script->stack[D_003B20A0.script->top++] = value;
+}
+
+static inline void script_end(void) {
+    D_003B20A0.script->top = D_003B20A0.script->saved[--D_003B20A0.script->depth];
+}
+
+/* a whole number as a script value */
+static inline s128 script_int(s32 value) {
+    return ppacw_0b(ppacw_0b(value));
+}
+
+/* a 64-bit value, a handle or a pointer with more to it, as a script value */
+static inline s128 script_long(s64 value) {
+    return pcpyld_0b(value);
+}
+
+/* The function of an object that receives messages: (object, message, first argument). */
+typedef s32 (*ScriptReceiver)();
+#define SCRIPT_RECEIVER(object) (*(ScriptReceiver *) ((s32) (object) + 0x38))
 
 #endif

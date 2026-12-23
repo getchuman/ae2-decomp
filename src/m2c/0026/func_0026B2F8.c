@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
-s32 func_0024CAA8();
+s32 func_0024CAA8(void *);
 
 void func_0026B2F8(void *arg0) {
     u8 sp[0x10];

@@ -26,6 +26,18 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **A call through a pointer whose result is not used** has the type `void`. `func_003085C0`
 - **Drafts say `void`** for functions that return an argument or a variable. A last write to `$v0` that nobody reads is a
   result. `func_0013CE50`
+- **The SDK's compiler (2.9-991111-01) jumps to the last call only if no value is returned.** `return f(x);` gives `jal`, and `f(x);` in a
+  function without a result gives `j`. `func_0036ECB0`, `func_003701B0`
+- **Integer and float arguments use separate registers**, so the code does not show how they are mixed. `func_00272058` is evidently
+  `(f32, f32, f32, s32)`. The order decides which argument is set first. `func_002A6DE0`
+- **A draft leaves out an argument that is handed on unchanged**, also when it is the result of the call before.
+  `func_001648B0`, `func_0016A818`, `func_001488C0`
+- **A variable that is used again for something else** gets one register for both; two variables get two. Split or join them when only
+  registers differ.
+- **Compare every call with the definition of the function called.** Drafts leave arguments out or add some, and give the wrong return type.
+  `func_0010EF10`, `func_00172968`
+- **`x = field; x += 300.0f;`** in two statements gives another register than one expression. `func_001712E0`
+- **A value shared by two paths** is often an expression written twice in the source. `func_0030CE60`
 
 ## Data
 
@@ -36,6 +48,12 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **Double**: the EE has no instructions for it. Calls of `dpadd`, `dpsub`, `dpmul`, `dpdiv`, `dpcmp`, `litodp`, `dptoli`,
   `dptofp`, `dptoul` and `fptodp` (named in `config/symbol_addrs.txt`) are `+ - * /`, comparisons and casts with `f64`.
   `func_001347C8`, `func_00190DE8`
+- **Lua 4.0** is part of the game ([src/lib/lua-4.0](../src/lib/lua-4.0/README.md)). Functions that take one pointer and return 0 or 1 are
+  often commands for scripts; numbers go to Lua as `f64`. A call of `fptodp` in a draft is a cast, and the function that gets
+  its result takes an `f64`; with `s32` the arguments are set in the other order. `func_00134A30`, `func_00135310`
+- **zlib 1.1.3** is part of the game too ([src/lib/zlib-1.1.3](../src/lib/zlib-1.1.3/README.md)), decompression only and unmodified.
+- **A last call that is a real call** (`jal`, not `j`) with nothing visible after it: the source had a statement there that left no
+  code. In zlib's `zcfree` it is `if (opaque) return;` after `free(ptr);`.
 - **Copies of structures**: 8 bytes aligned to 4 give `ldl/ldr/sdl/sdr` (`func_00346F38`), two `s64` give `ld/ld/sd/sd`
   (`func_0024C0F8`), 64 bytes give eight pairs of `ld/sd` (`matrix_push`).
 - **A value read again after a store** means that the store may have changed it. GCC assumes that a store of one type leaves
@@ -49,6 +67,15 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   returns the address. `func_003570E8`, `func_0035CC40`
 - **`move $a0,$sp`** is the address of a local structure. m2c takes the stores before the call for more arguments; the
   drafting tools correct that. `func_00100D78`, `func_0024BCD0`
+- **A constant table** is an array of structures, and a search in it a `for` with `break`. `func_00191C98`
+- **Long rows of stores are in the order of the fields.** The compiler mixes the stores of a block, so the order of the instructions, which a
+  draft follows, is not the order of the source. Sorting the constants by their offset matched functions of up to 5 KB at once. Single
+  deviations stay: a copy or a zero may stand earlier. `func_001593B8`, `func_0016A918`, `func_00152F10`
+- **A table given as `extern Type D[]`** keeps the compiler from reaching small data through `$gp`; `D[index].member` also adds base and index in
+  that order. `func_002F9AE0`, `func_0019B9C0`
+- **A constant 128-bit value that is also read as a word** is a union (`ScriptValue`): it orders the `sw` before the `lq`. Copying the member `q`
+  gives `lq`/`sq`, copying the whole union gives `ld`/`sd` pairs. `func_001D0890`, `func_001C7BB0`, `func_001DA1B8`
+- `daddu $a0, $sp, $zero` again before each call: the buffer is a local of an inline function. `func_002F5EA8`
 
 ## Branches
 
@@ -61,6 +88,20 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   `func_003045F8`
 - **`jal` and `b` instead of `return` in each branch**: a `return` in every branch and a common end give different code. Try
   both. `func_001F41B0`
+- **`movn` or `movz` with an `xori` before the branch** comes from nested conditional expressions, or from an `if` that sets the default
+  first. `func_00111278`
+- **Which branch stands first, and whether branches share their end or have copies of it,** follows from the source. `b` or `bnel` where
+  the compiler gives the opposite is a sign to turn the `if` round or to write the end into each branch.
+- **`cond ? a : b` between two constants**: `movz` instead of `movn` means the condition is the other way round, with the values swapped. The
+  result is an offset that is added afterwards. `func_0015C258`, `func_00333178`
+- **`x += 1` in each branch** keeps separate additions; one constant chosen first and added afterwards does not. `func_00138668`, `func_0017C5F8`
+- **`if (counter-- > 0)`** tests the old value and stores the new one. `func_0014B8D8`
+- **An early `return`** replaces a result variable with a default when the game sets the value only on the way out. `func_001B73E0`
+- **`movn` and `movz` come from a plain `if`**: `if (p->used != 0) n++;` gives `addiu`, `movn`. Written as `n = used ? n + 1 : n`, the
+  compiler adds the result of the comparison instead (`sltu`, `addu`). `func_00188F20`, `func_0035DA80`
+- `xori v0, v0, 0` with a conditional move comes from a small inline function with two returns: `if (index != 0) { return index - 1; }
+  return index;`. `func_00342F38`, `func_00348098`
+- "Value or default" is an inline function with `?:`. `func_002DFC40`, `func_002FBC88`
 
 ## Loops
 
@@ -72,6 +113,11 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   the delay slot of a `bnel`, and a `goto`. `func_0013CE50`
 - **The first load of a loop stands twice** in the code, before the loop and in the delay slot of the branch back. In the
   source it stands once, at the top of the body.
+- **A table with an end mark** is a `for` over its entries that tests a field of the entry. `func_0031FF88`
+- **Write a loop as a loop.** With `goto` the compiler does not know that it is one: addresses stay inside and get loaded again in every round.
+  With `while` or `for` they move in front of it. `func_0012BC40`
+- A pointer that runs backwards over a cleared array is `for (i = 3; i >= 0; i--) { array[i] = 0; }`. `func_001593B8`
+- A loop over elements starts with `Type *item = &array[i];`. `func_001D18D0`, `func_001B7350`
 
 ## 128-bit values and the VU0
 
@@ -95,6 +141,43 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **`sq v,N(sp)` and then `lwc1 f,N(sp)`** is a component read through a union (`vec_x` and the like in `include/mmi.h`); 422
   functions show it. A cast of a pointer gives register moves instead. `func_0017C480`
 - A local structure that starts with an `s128` and is passed by address: `func_001052C0`.
+- **A global vector that is also read as a number** is a union. A cast to `s128 *` tells the compiler that stores of other types cannot
+  change it, and loads move. `func_002A62D0`
+- **The y and z axis** are `vec_axis_y()` and `vec_axis_z()`: made from the constant register, and the second instruction stays where it is.
+  Other vector instructions may move. `func_001217C0`
+- **A vector with only y set** goes through an inline function that takes the address of the number. `func_00176868`, `func_00176B18`
+- **A helper decides over many functions at once**: where drafts with one helper almost never match, the form of the helper is wrong. Found
+  this way:
+  - `vec_with_w` and `vec_with_z` change the vector in place, the result keeps its register. `func_0035EE80`, `func_00178440`
+  - `vec_equal` is two statements that are not volatile. `func_00304118`
+  - `vec_is_zero` and `vec_is_nonzero` have the conditional move inside the assembly block. `func_001941C0`, `func_00229568`
+  - `vec_normalize_xz` returns its result in its parameter. `func_00121160`
+  - `vec_negate` is a helper of its own: the -1 is loaded after the vector is in the VU0. `func_00215438`
+  - `random_below` loads the seed with a statement of its own. `func_00141240`, `func_00155010`
+  - `mat_set_scale` stores its zeros from register 0.
+- The point (0, 10, 0, 0) is `vec_with_y((s128) 0, 10.0f)`. `func_0013F348`, `func_0013BB50`
+- **Matrices** (`include/matrix_stack.h`): each of the four rows is a memory operand of its own. The product is four separate statements, scaling by
+  three factors is one. `func_001C93B8`, `func_00344C58`
+- One variable for all the offsets that a function passes to `matrix_translate` gives `mfc1 v1` and `pextlw v0, v1`. `func_001CC2E8`,
+  `func_001CB1C8`
+- `int_min` and `int_max` write both results before they have read everything (`"=&r"`). `func_001C7BB0`, `func_002890A0`
+- A quaternion from axis and angle takes the full angle and returns its result in the parameter `axis`. `func_001D0890`
+
+## Instructions of the system
+
+`syscall`, `mfc0`, `mtc0`, `di`, `ei` and `sync.p` and `cache` have no form in C. `include/ee_kernel_traps.h` has them as macros and small helpers.
+
+- **A kernel call stub** is a C function around the shared macro: `CALL0(name, number)`. The number and the arguments stand in fixed registers.
+  Name it by its number. `ResetEE`
+- **In other functions only the single instruction is a helper**, and everything around it stays C. `DisableIntc`
+- **The status register is read and masked in two statements** (`enabled = ee_status(); enabled &= STATUS_EIE;`): in one, the result gets another
+  register. `EnableDmac`
+- **Loops over the cache** are C as well, with one helper for each `cache`. `_sceSDC`
+- **An interrupt handler ends with `sync.l` and `ei`** in one statement, the only helper with two instructions: with two statements the
+  compiler puts other code around them. `ee_exit_handler()`. `func_001A7F28`
+- **`min.s`, `max.s` and `abs.s`** (`include/float_minmax.h`): the game keeps them in place, as volatile assembly does; a clamp loads both limits
+  first. `func_001AD7C0`, `func_001E8E18`. For `abs.s` the constant of a comparison is loaded after it in 90 places and before it in 12: `float_abs`
+  for the first, `fabsf` for the second. `func_001539B8`, `func_00148F20`
 
 ## Structures
 
@@ -109,14 +192,26 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **Script stack** (`include/script_stack.h`), a guess: arguments are read by an index from the top.
 - `D_003B20A0` is a block that 635 functions use. The addresses behind it, such as `D_003B20E4` and `D_003B2104`, are
   variables of their own: treated as fields of the block, 57 functions came out worse and none better.
+- **A call into a script** (`script_begin`, `script_push`, `script_end`): about 150 functions with 155 KB contain the whole sequence of saving
+  the top, pushing the arguments, calling and restoring. Constants on the way there are read through the union `ScriptValue`; parameters that
+  are numbers are pushed as `s32`. `func_0018DBF0`, `func_001FD5F0`, `func_002C49A8`, `func_00337DC0`
+- **State machines**: `func_001FEE50` gives the owner, `func_001FEE58` the work area, `func_001FEE60` the state; `func_001FEE68` sets the next
+  one, `func_001FEFB8` does a step and `func_001FEEA8` tells whether one runs. The states are a chain of `if`, not a `switch`, and a
+  function that goes to the next state at once calls itself with `return` (`func_0010B710`). `func_00105658`
+- **The ground at a position** (`include/ground.h`): two rays, from 5 above to 35 below and the other way round. `func_001217C0`
 
 ## What still differs
 
 Known and unsolved, so that nobody has to find it twice:
 
-- `bnez` in the game where the compiler gives `bnezl` (`func_001CC9F0`, `func_00223660`).
-- Two independent instructions in the opposite order at the end of a function (`func_001D46C8`).
+- `bnez` in the game where the compiler gives `bnezl` (`func_001CC9F0`, `func_00223660`), and also `func_0011F4B0`, where nothing else differs.
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
 - `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
   puts the load before the `jr`.
-- The order of two arguments of a call when the second is the result of another call (`func_00134A30`; 8 functions).
+- `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
+  `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
+- `daddu $a0, $s0, $zero` before the call and `daddu $s1, $v0, $zero` in its delay slot, where the compiler gives them the other way round
+  (`func_0010F1D8`, `func_0010E660`, `func_0010D880`; about 60 functions, mostly the ones that ask for owner and work area). Both moves have the same
+  priority in the last scheduling. The order of the game results if there is one more move between the return value and its variable, which
+  is deleted later. No types, copies, inline functions, small structures or C++ forms that were tried leave such a move.
+- `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.

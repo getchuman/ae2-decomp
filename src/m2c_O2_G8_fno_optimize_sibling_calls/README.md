@@ -15,4 +15,3 @@ the source, or another language, may be the real reason.
 - func_003545E0
 - func_0035E0E8
 - func_0036F678
-- func_0037ED98

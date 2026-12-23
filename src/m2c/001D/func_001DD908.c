@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00192320();
-M2C_UNK func_001DAC18();
+M2C_UNK func_00192320(s32, s32);
+M2C_UNK func_001DAC18(void *);
 
 void func_001DD908(s32 arg0, void *arg1) {
     s32 temp_a0;

@@ -2,13 +2,13 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-M2C_UNK func_002168C8();
+M2C_UNK func_002168C8(void *);
 M2C_UNK func_00238540();
 M2C_UNK func_00248AC0();
-M2C_UNK func_00249030();
+M2C_UNK func_00249030(void *, s128);
 M2C_UNK func_00249078();
-M2C_UNK func_00249158();
-M2C_UNK func_00249260();
+M2C_UNK func_00249158(void *, s128);
+M2C_UNK func_00249260(void *, void *);
 extern M2C_UNK D_00514A60[];
 extern f32 D_0052E9F0;
 extern f32 D_0052E9F4;

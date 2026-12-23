@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
-s16 func_0024B0B8();
+s16 func_0024B0B8(s32);
 
 void func_0026AB38(void *arg0, u8 arg1) {
     s32 value1;
