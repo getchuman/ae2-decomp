@@ -148,6 +148,8 @@ class Tools(unittest.TestCase):
 
     def test_address_in_front_of_the_data(self):
         """table[i - 257]: right only if compared data puts the section at the same place."""
+        if str(ROOT / "tools") not in sys.path:
+            sys.path.insert(0, str(ROOT / "tools"))
         import compare_obj
 
         def trouble(uses):
