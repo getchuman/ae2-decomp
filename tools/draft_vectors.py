@@ -458,7 +458,7 @@ headers = {}
 def helper_headers(text):
     """The headers of include/ whose helpers a source uses"""
     if not headers:
-        for name in ("float_minmax.h", "mmi.h", "vu0.h"):
+        for name in ("float_minmax.h", "mmi.h", "vu0.h", "script_stack.h"):
             source = (ROOT / "include" / name).read_text(encoding="utf-8")
             headers[name] = (set(re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(", source)),
                              re.findall(r"(?m)^extern [^;]*?\b(\w+)(?:\[\])?;", source))
