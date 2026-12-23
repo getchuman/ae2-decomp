@@ -5,6 +5,7 @@ Known libraries that the game was linked with. Everything here is checked by `to
 | Folder | What | Compiler |
 |---|---|---|
 | `lua-4.0/` | Lua 4.0, the official release with a few marked changes | 2.96, `-O2 -G8` |
+| `zlib-1.1.3/` | zlib 1.1.3, decompression only, the official release unmodified | 2.96, `-O2 -G8` |
 | `newlib-2002-04/` | newlib, the C library and its math functions | 2.96, `-O2` |
 | `libgcc-3.2/` | libgcc: calculations with `double` and 64-bit conversions | 2.96, `-O2` |
 | `libc/` | memory and number conversion of the C library, reconstructed | 2.96, `-O2` |
@@ -15,7 +16,7 @@ Known libraries that the game was linked with. Everything here is checked by `to
 | `sdk/2.96/` | small functions that match with 2.96 only | 2.96, `-O2` |
 | `sdk/ps2sdk/` | queues of remote calls, adapted from PS2SDK | 2.9-991111-01, `-O2` |
 
-**Where the sources come from.** Except Lua, all come from [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) (Ape Escape 3), which has
+**Where the sources come from.** Except Lua and zlib, all come from [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) (Ape Escape 3), which has
 them from newlib and GCC or reconstructed them. Ape Escape 2 is older, so not every one fits: only files whose functions are identical here
 are included. newlib and libgcc are older in this game than in their folder's name; the files are those that did not change in between,
 except `findfp.c` with a change marked `ae2-decomp:`.

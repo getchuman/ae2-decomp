@@ -41,6 +41,9 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **Lua 4.0** is part of the game ([src/lib/lua-4.0](../src/lib/lua-4.0/README.md)). Functions that take one pointer and return 0 or 1 are
   often commands for scripts; numbers go to Lua as `f64`. A call of `fptodp` in a draft is a cast, and the function that gets
   its result takes an `f64`; with `s32` the arguments are set in the other order. `func_00134A30`, `func_00135310`
+- **zlib 1.1.3** is part of the game too ([src/lib/zlib-1.1.3](../src/lib/zlib-1.1.3/README.md)), decompression only and unmodified.
+- **A last call that is a real call** (`jal`, not `j`) with nothing visible after it: the source had a statement there that left no
+  code. In zlib's `zcfree` it is `if (opaque) return;` after `free(ptr);`.
 - **Copies of structures**: 8 bytes aligned to 4 give `ldl/ldr/sdl/sdr` (`func_00346F38`), two `s64` give `ld/ld/sd/sd`
   (`func_0024C0F8`), 64 bytes give eight pairs of `ld/sd` (`matrix_push`).
 - **A value read again after a store** means that the store may have changed it. GCC assumes that a store of one type leaves

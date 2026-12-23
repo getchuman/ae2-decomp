@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 s32 func_00391D70(void);
-void func_003923B8(s32);
+void free(s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline void func_003923B8_inline(s32 a0) { func_003923B8(a0); }
+static inline void func_003923B8_inline(s32 a0) { free(a0); }
 void func_0039CB40(s32);
 static inline void func_0039CB40_inline(s32 a0) { func_0039CB40(a0); }
 s128 func_0039CB60(s32);

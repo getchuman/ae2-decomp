@@ -29,6 +29,9 @@ These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-deco
   distributed freely if its notice is kept, see [COPYRIGHT](src/lib/lua-4.0/COPYRIGHT) there. The core sources, altered in
   `llimits.h`, `lmem.c`, `ldo.c` and `lstate.c` as in the game's build. Each change is marked `ae2-decomp:` and listed in the
   [README](src/lib/lua-4.0/README.md) of the folder.
+- **[zlib](https://zlib.net) 1.1.3**, Copyright (C) 1995-1998 Jean-loup Gailly and Mark Adler, in `src/lib/zlib-1.1.3/`: may be used,
+  changed and distributed freely under the conditions at the top of [zlib.h](src/lib/zlib-1.1.3/zlib.h). The files for decompression,
+  unmodified, from the official release. Its `README` is `README.zlib` here.
 
 The following came through ae3-decomp, revision `a8304c35`, on 2026-12-23. Only the files that this game needs are here. In all of them, names that
 contain an address, like `D_0053A1C0`, were changed to this game's addresses.
