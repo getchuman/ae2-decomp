@@ -19,7 +19,7 @@ s32 func_00348850(s32 arg0, s32 arg1) {
         if (temp_s3 > 0) {
             var_s2 = arg1;
             for (var_s1 = temp_s3; var_s1 != 0; var_s1 -= 1) {
-                M2C_FIELD(var_s2, s128 *, 0) = mat_apply(func_00343410(M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(var_s0, s128 *, 0x10)), M2C_FIELD(var_s0, s128 *, 0x60));
+                M2C_FIELD(var_s2, s128 *, 0) = mat_apply_ptr(func_00343410(M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(var_s0, s128 *, 0x10)), M2C_FIELD(var_s0, s128 *, 0x60));
                 var_s0 += 0x80;
                 var_s2 += 0x10;
             }

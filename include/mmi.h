@@ -139,6 +139,12 @@
 #define prevh(a) ({ s128 r_; __asm__("prevh %0,%1" : "=r"(r_) : "r"(a)); r_; })
 #define pcpyh(a) ({ s128 r_; __asm__("pcpyh %0,%1" : "=r"(r_) : "r"(a)); r_; })
 #define pabsw(a) ({ s128 r_; __asm__("pabsw %0,%1" : "=r"(r_) : "r"(a)); r_; })
+/* The low 32 bits (x) of a 128-bit value, as an integer or a float: one instruction, which 798 functions show. That the
+   original used inline assembly is an inference. C forms tried without success: a cast to s32, u32, s64 or u64, a shift,
+   a mask, a union with words or doublewords, a pointer to the value, empty assembly. Only for values that are 128 bits wide. */
+#define NEEDS_128_BITS(v) typedef char needs_128_bits[sizeof(v) == 16 ? 1 : -1]
+#define low_word(v) ({ s32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
+#define low_float(v) ({ f32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
 /* all ones if the vector is not zero, else 0. 298 functions show this sequence.
    The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference */
 static inline s32 vec_is_nonzero(s128 v) {
@@ -162,6 +168,12 @@ static inline s32 vec_is_zero(s128 v) {
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
     if (p != 0) r = 0;
     return r;
+}
+/* 1 if two 128-bit values are equal; 213 functions show this sequence. Only the comparison and the packing need inline assembly */
+static inline s32 vec_equal(s128 a, s128 b) {
+    s64 p;
+    __asm__ volatile("pceqw %0,%1,%2\n\tppach %0,$0,%0" : "=r"(p) : "r"(a), "r"(b));
+    return ~p == 0;
 }
 
 #endif
