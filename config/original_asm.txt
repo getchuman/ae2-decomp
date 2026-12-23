@@ -1,0 +1,2 @@
+// Functions that were written in assembly in the original program. Only these may have a source in src/asm/.
+// Format: name = kind   (kinds in ae3-decomp: crt0, syscall, libc, sdk, mpeg, handler)

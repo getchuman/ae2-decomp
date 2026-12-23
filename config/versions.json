@@ -1,0 +1,14 @@
+{
+  "base_version": null,
+  "compiler": null,
+  "cflags": null,
+  "versions": {
+    "SLUS_206.85": {"label": "NTSC-U", "tag": "US", "sha1": null},
+    "SCES_508.85": {"label": "PAL (English)", "tag": "EN", "sha1": null},
+    "SCES_511.02": {"label": "PAL (French)", "tag": "FR", "sha1": null},
+    "SCES_511.03": {"label": "PAL (Italian)", "tag": "IT", "sha1": null},
+    "SCES_511.04": {"label": "PAL (German)", "tag": "DE", "sha1": null},
+    "SCES_511.05": {"label": "PAL (Spanish)", "tag": "ES", "sha1": null},
+    "SCPS_150.25": {"label": "NTSC-J", "tag": "JP", "sha1": null}
+  }
+}

@@ -1,0 +1,2 @@
+// Names of functions and data, with their address in the base version. Format, read by splat and tools/symbols.py:
+//   name = 0x00123456; // type:func size:0x40 where the name comes from

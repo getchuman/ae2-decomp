@@ -1,0 +1,32 @@
+# Game files: never commit (see LEGAL.md)
+baserom/*
+!baserom/README.md
+*.iso
+*.ISO
+*.bin
+*.elf
+*.ELF
+/SLUS_*
+/SCUS_*
+/SCES_*
+/SLES_*
+/SCPS_*
+
+# Generated from the game
+/asm/
+/assets/
+/build/
+/linker/
+config/undefined_*.txt
+
+# Proprietary toolchains and local tools
+toolchain/*
+!toolchain/README.md
+
+# Python / editors
+__pycache__/
+.venv/
+*.pyc
+.vscode/
+.idea/
+objdiff.json

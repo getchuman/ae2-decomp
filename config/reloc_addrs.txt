@@ -1,0 +1,2 @@
+// Corrections for loads that splat pairs with the wrong symbol. Format:
+//   rom:0x4B3F8 reloc:MIPS_NONE symbol:none
