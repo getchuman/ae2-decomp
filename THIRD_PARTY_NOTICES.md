@@ -30,14 +30,30 @@ These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-deco
   `llimits.h`, `lmem.c`, `ldo.c` and `lstate.c` as in the game's build. Each change is marked `ae2-decomp:` and listed in the
   [README](src/lib/lua-4.0/README.md) of the folder.
 
+The following came through ae3-decomp, revision `a8304c35`, on 2026-12-23. Only the files that this game needs are here. In all of them, names that
+contain an address, like `D_0053A1C0`, were changed to this game's addresses.
+
 - **[newlib](https://sourceware.org/newlib/)**, state of April 1, 2002, in `src/lib/newlib-2002-04/`, with its headers in `include/newlib/`:
-  several permissive licenses, see [COPYING.NEWLIB](src/lib/newlib-2002-04/COPYING.NEWLIB) there and the notice in each file.
-  `findfp.c` is changed (marked `ae2-decomp:`). `callocr.c`, `freer.c`, `mprec_log10.c` and `setlocale_r.c` were written by ae3-decomp from parts
-  of newlib. `include/newlib/stdarg.h` and `stddef.h` are written for this project.
-- **[GCC](https://gcc.gnu.org/) 3.2 and 3.3**, in `src/lib/libgcc-3.2/`: parts of libgcc, under the GNU General Public License with the exception
-  stated in each file. As ae3-decomp has them, with its changes, which are marked `ae3-decomp:`.
-- **[PS2SDK](https://github.com/ps2dev/ps2sdk)** by the PS2DEV project (Gustavo Scotti, Marcus R. Brown and others), in `src/lib/sdk/ps2sdk/`:
-  Academic Free License 2.0, see [LICENSE](src/lib/sdk/ps2sdk/LICENSE) there. The file adapts routines from its `sifrpc.c`.
+  several permissive licenses, see [COPYING.NEWLIB](src/lib/newlib-2002-04/COPYING.NEWLIB) there and the notice in each file. Unmodified, except
+  `findfp.c` (changed for this project, marked `ae2-decomp:`). ae3-decomp wrote `callocr.c`, `freer.c`, `reallocr.c`, `mprec_log10.c` and
+  `setlocale_r.c`, which build or repeat single parts of newlib's files.
+- **[GCC](https://gcc.gnu.org/)'s libgcc**, of GCC 3.2, by the Free Software Foundation, in `src/lib/libgcc-3.2/`: GNU General Public License, version 2 or any
+  later version, with the exception for linking where a file states it. Used here under version 3, the license of this project. The notices stand
+  at the top of each file. `fp-bit.c` has a rounding test from GCC 3.3, marked `ae3-decomp:`; `fp-bit-3.3.c` and `fp-bit-3.3.h` are those of GCC
+  3.3. `tconfig.h` and the files for one function each (`dp_*.c`, `fp_*.c`, `_fixsfdi.c`) were written by ae3-decomp and include the others.
+  `include/gcc/` has ae3-decomp's reduced versions of four of GCC's headers. No changes for this project.
+- **[PS2SDK](https://github.com/ps2dev/ps2sdk)** by the PS2DEV project (Gustavo Scotti, Marcus R. Brown and others), revision `e228ff7b`, in
+  `src/lib/sdk/ps2sdk/`: Academic Free License 2.0, see [LICENSE](src/lib/sdk/ps2sdk/LICENSE) there. `sif_rpc_queue.c` adapts routines from its `sifrpc.c`.
+  No changes for this project except addresses.
+
+## Reconstructed library code
+
+`src/lib/sdk/` (except `ps2sdk/`) and `src/lib/libc/` hold functions of Sony's SDK and of its C library as they are in the game. Sony's sources are not part of
+this repository: ae3-decomp describes these files as reconstructed from the game, and none carries a notice of Sony. They come from the same
+revision of ae3-decomp (GPL-3.0). For this project, `InitThread.c`, `_sceFsSemInit.c` and `_sceFsIobSemaMK.c` were changed to the older version in this
+game, `thread_helper.c` is its `topThread.c`, `kernel_calls.c` collects its files with kernel calls, and `interrupt_switches.c`, `cache_ranges.c`,
+`kernel_calls_local.c` and `func_003A0838.c` were written here. `include/ee_kernel_traps.h` has helpers for single instructions added. Small parts of
+`src/lib/libc/` repeat newlib and libgcc; their licenses above apply to those parts.
 
 ## Files that come from tools
 

@@ -99,6 +99,17 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   functions show it. A cast of a pointer gives register moves instead. `func_0017C480`
 - A local structure that starts with an `s128` and is passed by address: `func_001052C0`.
 
+## Instructions of the system
+
+`syscall`, `mfc0`, `mtc0`, `di`, `ei` and `sync.p` have no form in C. `include/ee_kernel_traps.h` has them as macros and small helpers.
+
+- **A kernel call stub** is a C function around the shared macro: `CALL0(name, number)`. The number and the arguments stand in fixed registers.
+  Name it by its number. `ResetEE`
+- **In other functions only the single instruction is a helper**, and everything around it stays C. `DisableIntc`
+- **The status register is read and masked in two statements** (`enabled = ee_status(); enabled &= STATUS_EIE;`): in one, the result gets another
+  register. `EnableDmac`
+- **An interrupt handler ends with `sync.l` and `ei`** in one statement, `ee_exit_handler()`. `func_001A7F28`
+
 ## Structures
 
 - **Matrix stack** (`include/matrix_stack.h`): the depth at `0x70003080`, matrices of 64 bytes from `0x70003090`, both in the
@@ -122,3 +133,6 @@ Known and unsolved, so that nobody has to find it twice:
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
 - `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
   puts the load before the `jr`.
+- `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
+  `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
+- `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.

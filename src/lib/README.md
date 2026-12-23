@@ -9,6 +9,7 @@ Known libraries that the game was linked with. Everything here is checked by `to
 | `libgcc-3.2/` | libgcc: calculations with `double` and 64-bit conversions | 2.96, `-O2` |
 | `libc/` | memory and number conversion of the C library, reconstructed | 2.96, `-O2` |
 | `sdk/991111-01/` | Sony's SDK: SIF, files, CD, IPU, graphics, pads, kernel | 2.9-991111-01, `-O2` |
+| `sdk/kernel/` | kernel calls, interrupt switches, thread helpers | 2.9-991111-01, `-O2` |
 | `sdk/991111-01-no-gcse/` | `strncpy` | 2.9-991111-01, `-O2 -fno-gcse` |
 | `sdk/2.96/` | small functions that match with 2.96 only | 2.96, `-O2` |
 | `sdk/ps2sdk/` | queues of remote calls, adapted from PS2SDK | 2.9-991111-01, `-O2` |
@@ -21,4 +22,10 @@ except `findfp.c` with a change marked `ae2-decomp:`.
 **Addresses in names.** A name like `D_0053A1C0` holds the address in this game. The addresses of Ape Escape 3 were replaced by comparing the
 compiled code with the game: every reference of all files together has to lead to one address per name.
 
-**Left out for now.** `abort` (00391D70) is identical too, but the split joins it with the function after it, `atexit`.
+**Kernel calls.** A kernel call stub loads the number of the call, executes `syscall` and returns. In the original it was assembly; here it is a C function around
+one shared macro (`include/ee_kernel_traps.h`). The number identifies the call, and the names follow ae3-decomp, whose library has the same numbers in
+the same order. `config/original_asm.txt` lists the stubs, and `tools/progress.py` says how many of the matched functions they are.
+
+**Left out for now.** The two loops over the data cache (0039D370, 0039D4B0) consist mostly of `cache` instructions. `DIntr` (003A5420) differs in its last
+branch. Kernel call 0 (0039C700) is not included, because the compiler writes the number 0 with another instruction. newlib's `vfprintf`, `dtoa`, `vfscanf` and `strtod`
+differ in the same detail, see [matching-notes.md](../../docs/matching-notes.md). `abort` (00391D70) is identical too, but the split joins it with the function after it, `atexit`.
