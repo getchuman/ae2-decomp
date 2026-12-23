@@ -181,6 +181,15 @@ static inline s32 vec_equal(s128 a, s128 b) {
     return p == 0;
 }
 
+/* A vector of which only x is not 0. */
+static inline s128 vec_only_x(f32 x) {
+    s128 r;
+
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(x));
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(r));
+    return r;
+}
+
 /* A vector of which only y is not 0. */
 static inline s128 vec_only_y(f32 y) {
     s128 r;
