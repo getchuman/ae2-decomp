@@ -355,15 +355,9 @@ def multiply_steps(count, last):
 
 def without_shared_base(body):
     """Functions with several steps keep 0x70003000 in a register; writes the full addresses again, as the other functions have"""
-    lines, out = body.split("\n"), []
+    lines = body.split("\n")
     codes = [re.sub(r"\s+", " ", instruction(line)) if "*/" in line else "" for line in lines]
-    bases = {m[1] for code in codes if (m := re.fullmatch(rf"ori (\$\w+), \1, \({SCRATCH} & 0xFFFF\)", code))}
-    for base in list(bases):  # it must hold nothing else
-        name = re.escape(base)
-        if any(re.match(rf"(?!s[bhwdq] |sqc2|swc1|b|sd )\S+ {name}(,|$)", code) and SCRATCH not in code
-               and not re.match(rf"l[dq] {name}, \w+\(\$sp\)", code) for code in codes):
-            bases.discard(base)
-    indexed = {}
+    bases, indexed, out = set(), {}, []
     for line, code in zip(lines, codes):
         start = line.split("*/")[0] + "*/  "
         added = None
@@ -376,6 +370,10 @@ def without_shared_base(body):
             elif m := re.fullmatch(rf"addu (\$\w+), (?:\1, {name}|{name}, \1)", code):
                 added = ["lui $at, (0x70003090 >> 16)", "ori $at, $at, (0x70003090 & 0xFFFF)", f"addu {m[1]}, $at, {m[1]}"]
                 indexed[m[1]] = 0x90
+        if m := re.fullmatch(rf"ori (\$\w+), \1, \({SCRATCH} & 0xFFFF\)", code):
+            bases.add(m[1])
+        elif m := re.match(r"(?!s[bhwdq] |sqc2|swc1|b)\S+ (\$\w+)(,|$)", code):
+            bases.discard(m[1])
         if added:
             out += [start + text for text in added]
             continue
@@ -387,6 +385,49 @@ def without_shared_base(body):
             indexed.pop(written[1], None)
         out.append(line)
     return "\n".join(out)
+
+
+# The first four are regular expressions: the comparison of a component with 0.9 chooses the axis that the matrix starts from.
+ALIGN = [r"~low_word \$\w+, \$\w+|sll \$\w+, \$\w+, 0(x0)?", r"~abs\.s \$f\d+, \$f\d+", r"~c\.lt\.s \$f\d+, \$f\d+", r"~bc1f \.\w+",
+         "vsub.xzw $vf1, $vf0, $vf0", "vsub.w $vf3, $vf0, $vf0", r"~b \.\w+", "vaddw.y $vf1, $vf0, $vf0w",
+         "vsub.yzw $vf1, $vf0, $vf0", "vsub.w $vf3, $vf0, $vf0", "vaddw.x $vf1, $vf0, $vf0w",
+         "vopmula.xyz $ACC, $vf1, $vf3", "vopmsub.xyz $vf1, $vf3, $vf1", "vsub.w $vf1, $vf0, $vf0", "vmul.xyz $vf13, $vf1, $vf1",
+         "vaddy.x $vf13, $vf13, $vf13y", "vaddz.x $vf13, $vf13, $vf13z", "vrsqrt $Q, $vf0w, $vf13x", "vaddx.w $vf1, $vf1, $vf0x",
+         "vwaitq", "vmulq.xyz $vf1, $vf1, $Q", "vopmula.xyz $ACC, $vf3, $vf1", "vopmsub.xyz $vf2, $vf1, $vf3",
+         "vsub.w $vf2, $vf0, $vf0"]
+
+
+def join_align(lines, codes, start, replace):
+    steps = [f"vsqd.xyzw $vf{i + 1}, (--$vi14)" for i in range(8)] + ["qmtc2.ni A, $vf3"] + ALIGN + multiply_steps(8, 0)
+    result = follow(codes, start, steps)
+    if result:
+        places, found = result
+        for group, step in (("P", "lqc2 $vf5, "), ("Q", "sqc2 $vf1, ")):
+            end = next(p for p in places if codes[p].startswith(step))
+            places = places + (top_address(codes, end, found[group]) or [])
+        replace(places, f"matrix_align {found['A']}", next(p for p in places if codes[p].startswith("qmtc2")))
+
+
+def join_direction(lines, codes, start, replace):
+    """A random vector of length 1, in three dimensions or with y = 0"""
+    for name, axes, sums in (("vec_random", "xyz", "yz"), ("vec_random_xz", "xz", "z")):
+        temp = "$vf13" if len(axes) == 3 else "$vf2"
+        steps = ["lqc2 $vf13, 0x50(P)", "vrinit $R, $vf13x"] + [f"vrnext.{a} $vf1, $R" for a in axes for _ in range(3)]
+        steps += [f"vaddi.{axes} $vf1, $vf1, $I", f"vmul.{axes} {temp}, $vf1, $vf1"]
+        steps += [f"vadd{a}.x {temp}, {temp}, {temp}{a}" for a in sums]
+        steps += [f"vrsqrt $Q, $vf0w, {temp}x", "vsub.w $vf1, $vf0, $vf0" if len(axes) == 3 else "vsub.yw $vf1, $vf0, $vf0",
+                  "vwaitq", f"vmulq.{axes} $vf1, $vf1, $Q"]
+        result = follow(codes, start, steps)
+        after = result and follow(codes, result[0][-1] + 1, ["vrget.x $vf13, $R", "sqc2 $vf13, 0x50(Q)"])
+        if not after:
+            continue
+        places = result[0] + after[0]
+        got = [j for j in range(places[-3], places[-1] + 12) if j < len(codes) and codes[j]
+               and re.fullmatch(r"qmfc2\.ni \$\w+, \$vf1", codes[j])]
+        scale = [j for j in range(start, places[-1]) if codes[j] and re.fullmatch(r"ctc2\.ni \$\w+, \$vi21", codes[j])]
+        if got and scale:
+            replace(places + scale + got[:1], f"{name} {codes[got[0]].split()[1].rstrip(',')}", got[0])
+            return
 
 
 def saved_steps(name):
@@ -407,7 +448,7 @@ def follow(codes, start, steps, reach=14):
     places, found, i = [], {}, start
     for step in steps:
         for j in range(i, min(i + reach, len(codes))):
-            pattern, seen = as_pattern(step), set()
+            pattern = step[1:] if step.startswith("~") else as_pattern(step)
             for group in "ABDEFPQ":
                 name = f"(?P<{group}>{REGISTER})"
                 if group in found:
@@ -482,26 +523,45 @@ def join_call(lines, codes, start, replace):
 
 def join_matrix_steps(body):
     """Writes each step on the matrix stack, and each other block that keeps its registers, as one made-up instruction."""
-    if "0x70003080" not in body and "$vi14" not in body:
+    if "0x70003080" not in body and "$vi14" not in body and "vrnext.z" not in body:
         return body
     lines = without_shared_base(body).split("\n")
     before_steps = list(lines)
 
+    known = {}
+
     def codes_now():
-        return [re.sub(r"\s+", " ", instruction(line)) if "*/" in line else None for line in lines]
+        for line in set(lines) - known.keys():
+            known[line] = re.sub(r"\s+", " ", instruction(line)) if "*/" in line else None
+        return [known[line] for line in lines]
 
     def replace(places, code, at):
         for place in places:
             put(lines, place, "nop")
         put(lines, at, code)
     for i in range(len(lines)):
+        if not re.search(r"\b(vsqd\.xyzw|ld|lqc2|qmfc2\.ni)\s", lines[i]):
+            continue  # no step starts here
         codes = codes_now()
         if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
             join_call(lines, codes, i, replace)
             codes = codes_now()
         if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
+            join_align(lines, codes, i, replace)
+            codes = codes_now()
+        if codes[i] and codes[i].startswith("lqc2 $vf13, 0x50("):
+            join_direction(lines, codes, i, replace)
+            codes = codes_now()
+        if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
             for name in SAVED:
-                result = follow(codes, i, saved_steps(name))
+                steps, offset = saved_steps(name), 0
+                if name == "matrix_multiply":  # the matrix can lie inside a structure
+                    first = next((c for c in codes[i:i + 24] if c and c.startswith("lqc2 $vf1, ")), None)
+                    m = first and re.fullmatch(r"lqc2 \$vf1, 0x([0-9A-F]+)\(\$\w+\)", first)
+                    if m:
+                        offset = int(m[1], 16)
+                        steps[8:12] = [f"lqc2 $vf{k + 1}, 0x{offset + 16 * k:X}(A)" for k in range(4)]
+                result = follow(codes, i, steps)
                 if not result:
                     continue
                 places, found = result
@@ -514,7 +574,11 @@ def join_matrix_steps(body):
                 operands = [found[g] for g in "DAB" if g in found]
                 if name == "set_colors":  # a statement, at the place of the first store
                     operands, at = [found["P"], found["A"]], next(p for p in places if codes[p].startswith("sw "))
+                if offset:
+                    operands = ["$k1"]
                 replace(places, f"{name} {', '.join(operands)}", at)
+                if offset:
+                    put(lines, max(p for p in places if p < at), f"addiu $k1, {found['A']}, 0x{offset:X}")
                 break
         codes = codes_now()
         if codes[i] and re.fullmatch(r"ld \$\w+, 0x0\(\$\w+\)", codes[i]):
@@ -601,8 +665,10 @@ def install():
     for name in ("matrix_translate", "matrix_scale", "matrix_scale_vec", "matrix_multiply"):
         add_statement(name, 1)
     add_statement("set_colors", 2)
-    for name in ROTATIONS.values():
+    for name in [*ROTATIONS.values(), "matrix_align"]:
         add_statement(name, 1)
+    add("vec_random", 0)
+    add("vec_random_xz", 0)
     add("quat_axis_angle", 2)
     for name in ("matrix_push", "matrix_identity"):
         add_statement(name, 0)

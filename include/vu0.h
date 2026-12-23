@@ -70,6 +70,49 @@ static inline f32 random_unit(void) {
     __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(D_003B20A0) : "memory");
     return r;
 }
+/* A random direction, and one with y = 0. */
+static inline s128 vec_random(void) {
+    s128 r;
+
+    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(D_003B20A0));
+    __asm__ volatile("vrinit R,$vf13x");
+    __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
+    __asm__ volatile("vrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R");
+    __asm__ volatile("ctc2 %0,$vi21" : : "r"(-1.5f));
+    __asm__ volatile("vrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R");
+    __asm__ volatile("vaddi.xyz $vf1,$vf1,I");
+    __asm__ volatile("vmul.xyz $vf13,$vf1,$vf1");
+    __asm__ volatile("vaddy.x $vf13,$vf13,$vf13y");
+    __asm__ volatile("vaddz.x $vf13,$vf13,$vf13z");
+    __asm__ volatile("vrsqrt Q,$vf0w,$vf13x");
+    __asm__ volatile("vsub.w $vf1,$vf0,$vf0");
+    __asm__ volatile("vwaitq");
+    __asm__ volatile("vmulq.xyz $vf1,$vf1,Q");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(D_003B20A0) : "memory");
+    return r;
+}
+
+static inline s128 vec_random_xz(void) {
+    s128 r;
+
+    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(D_003B20A0));
+    __asm__ volatile("vrinit R,$vf13x");
+    __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
+    __asm__ volatile("ctc2 %0,$vi21" : : "r"(-1.5f));
+    __asm__ volatile("vrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R");
+    __asm__ volatile("vaddi.xz $vf1,$vf1,I");
+    __asm__ volatile("vmul.xz $vf2,$vf1,$vf1");
+    __asm__ volatile("vaddz.x $vf2,$vf2,$vf2z");
+    __asm__ volatile("vrsqrt Q,$vf0w,$vf2x");
+    __asm__ volatile("vsub.yw $vf1,$vf0,$vf0");
+    __asm__ volatile("vwaitq");
+    __asm__ volatile("vmulq.xz $vf1,$vf1,Q");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(D_003B20A0) : "memory");
+    return r;
+}
+
 /* A random whole number below n: the upper half of the product of n and 32 random bits; 179 functions show the multiplication.
    Plain C (an unsigned 64-bit product shifted right by 32) was tried first: it was the best form in only 3 of 136 functions,
    while these two statements give the game code exactly. */

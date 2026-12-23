@@ -18,6 +18,16 @@ typedef union {
 #define MATRIX_DEPTH (*(s32 *)0x70003080)
 #define MATRIX_STACK ((Matrix *)0x70003090)
 
+/* The block at the start of the scratchpad that holds the stack; its other fields are not known yet. */
+typedef struct {
+    u8 unk0[0x80];
+    s32 depth;
+    u8 unk84[0xC];
+    Matrix stack[6];
+} Scratch;
+
+#define SCRATCH ((Scratch *)0x70003000)
+
 /* The VU0 registers that a step uses are kept on a stack in VU0 memory. One statement for each instruction: with one
    statement for all, the compiler orders the code after it differently. */
 static inline void vu0_save_8(void) {
@@ -63,11 +73,15 @@ static inline void matrix_identity(void) {
 
 /* vf1 to vf4 = the top matrix times vf1 to vf4 (or vf0 for the last); the result replaces the top. */
 static inline void matrix_load_top(void) {
-    __asm__ volatile("lqc2 $vf5,0(%0)\n\tlqc2 $vf6,16(%0)\n\tlqc2 $vf7,32(%0)\n\tlqc2 $vf8,48(%0)" : : "r"(&MATRIX_STACK[MATRIX_DEPTH]));
+    Scratch *s = SCRATCH;
+
+    __asm__ volatile("lqc2 $vf5,0(%0)\n\tlqc2 $vf6,16(%0)\n\tlqc2 $vf7,32(%0)\n\tlqc2 $vf8,48(%0)" : : "r"(&s->stack[s->depth]));
 }
 
 static inline void matrix_store_top(void) {
-    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(&MATRIX_STACK[MATRIX_DEPTH]) : "memory");
+    Scratch *s = SCRATCH;
+
+    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(&s->stack[s->depth]) : "memory");
 }
 
 static inline void vu0_multiply_4(void) {
@@ -176,30 +190,75 @@ void func_001C9140(f32);
 void func_001C91B0(f32);
 
 static inline void matrix_rotate_x(f32 angle) {
+    Scratch *s = SCRATCH;
     vu0_save_12();
     func_001C90C8(angle);
-    matrix_load_top();
+    __asm__ volatile("lqc2 $vf5,0(%0)\n\tlqc2 $vf6,16(%0)\n\tlqc2 $vf7,32(%0)\n\tlqc2 $vf8,48(%0)" : : "r"(&s->stack[s->depth]));
     vu0_multiply_4();
-    matrix_store_top();
+    {
+        s32 i = s->depth * 4;
+
+        __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *)s->stack)[i + 0]), "=m"(((s128 *)s->stack)[i + 1]), "=m"(((s128 *)s->stack)[i + 2]), "=m"(((s128 *)s->stack)[i + 3]));
+    }
     vu0_restore_12();
 }
-
 static inline void matrix_rotate_y(f32 angle) {
+    Scratch *s = SCRATCH;
     vu0_save_12();
     func_001C9140(angle);
-    matrix_load_top();
+    __asm__ volatile("lqc2 $vf5,0(%0)\n\tlqc2 $vf6,16(%0)\n\tlqc2 $vf7,32(%0)\n\tlqc2 $vf8,48(%0)" : : "r"(&s->stack[s->depth]));
     vu0_multiply_4();
-    matrix_store_top();
+    {
+        s32 i = s->depth * 4;
+
+        __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *)s->stack)[i + 0]), "=m"(((s128 *)s->stack)[i + 1]), "=m"(((s128 *)s->stack)[i + 2]), "=m"(((s128 *)s->stack)[i + 3]));
+    }
     vu0_restore_12();
 }
-
 static inline void matrix_rotate_z(f32 angle) {
+    Scratch *s = SCRATCH;
     vu0_save_12();
     func_001C91B0(angle);
-    matrix_load_top();
+    __asm__ volatile("lqc2 $vf5,0(%0)\n\tlqc2 $vf6,16(%0)\n\tlqc2 $vf7,32(%0)\n\tlqc2 $vf8,48(%0)" : : "r"(&s->stack[s->depth]));
     vu0_multiply_4();
-    matrix_store_top();
+    {
+        s32 i = s->depth * 4;
+
+        __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *)s->stack)[i + 0]), "=m"(((s128 *)s->stack)[i + 1]), "=m"(((s128 *)s->stack)[i + 2]), "=m"(((s128 *)s->stack)[i + 3]));
+    }
     vu0_restore_12();
+}
+/* Turns the top matrix so that its z axis is the direction v. The x axis comes from the y axis, or from the x axis where v is
+   nearly the y axis. */
+static inline void matrix_align(s128 v) {
+    vu0_save_8();
+    __asm__ volatile("qmtc2 %0,$vf3" : : "r"(v));
+    if (__builtin_fabsf(low_float(prot3w(v))) < 0.9f) {
+        __asm__ volatile("vsub.xzw $vf1,$vf0,$vf0");
+        __asm__ volatile("vsub.w $vf3,$vf0,$vf0");
+        __asm__ volatile("vaddw.y $vf1,$vf0,$vf0w");
+    } else {
+        __asm__ volatile("vsub.yzw $vf1,$vf0,$vf0");
+        __asm__ volatile("vsub.w $vf3,$vf0,$vf0");
+        __asm__ volatile("vaddw.x $vf1,$vf0,$vf0w");
+    }
+    __asm__ volatile("vopmula.xyz ACC,$vf1,$vf3");
+    __asm__ volatile("vopmsub.xyz $vf1,$vf3,$vf1");
+    __asm__ volatile("vsub.w $vf1,$vf0,$vf0");
+    __asm__ volatile("vmul.xyz $vf13,$vf1,$vf1");
+    __asm__ volatile("vaddy.x $vf13,$vf13,$vf13y");
+    __asm__ volatile("vaddz.x $vf13,$vf13,$vf13z");
+    __asm__ volatile("vrsqrt Q,$vf0w,$vf13x");
+    __asm__ volatile("vaddx.w $vf1,$vf1,$vf0x");
+    __asm__ volatile("vwaitq");
+    __asm__ volatile("vmulq.xyz $vf1,$vf1,Q");
+    __asm__ volatile("vopmula.xyz ACC,$vf3,$vf1");
+    __asm__ volatile("vopmsub.xyz $vf2,$vf1,$vf3");
+    __asm__ volatile("vsub.w $vf2,$vf0,$vf0");
+    matrix_load_top();
+    vu0_multiply_3();
+    matrix_store_top();
+    vu0_restore_8();
 }
 
 /* The quaternion of a rotation about an axis. The callers give half the angle; func_001C9060 leaves its cosine in x and w and

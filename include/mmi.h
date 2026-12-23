@@ -176,6 +176,15 @@ static inline s32 vec_equal(s128 a, s128 b) {
     return ~p == 0;
 }
 
+/* A vector of which only y is not 0. */
+static inline s128 vec_only_y(f32 y) {
+    s128 r;
+
+    __asm__("pextlw %0,%1,$0" : "=r"(r) : "r"(y));
+    __asm__("pcpyld %0,$0,%1" : "=r"(r) : "r"(r));
+    return r;
+}
+
 /* A vector of four floats. An inline function: the game packs x and y first, then z and w. */
 static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
     s128 low, high;
