@@ -26,6 +26,8 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **A call through a pointer whose result is not used** has the type `void`. `func_003085C0`
 - **Drafts say `void`** for functions that return an argument or a variable. A last write to `$v0` that nobody reads is a
   result. `func_0013CE50`
+- **The SDK's compiler (2.9-991111-01) jumps to the last call only if no value is returned.** `return f(x);` gives `jal`, and `f(x);` in a
+  function without a result gives `j`. `func_0036ECB0`, `func_003701B0`
 
 ## Data
 
