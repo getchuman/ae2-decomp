@@ -1,6 +1,10 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-8.15%25-007ec6" alt="NTSC-U: 8.15 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/named_functions-0.0_%25-2f81f7" alt="Named functions: 0.0 %"></a>
 <a href="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
@@ -15,6 +19,9 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 The first 3,716 functions match, most of them small: 8.15 % of the code. They are drafts by m2c, so their types are
 mostly guesses and nothing has a real name yet. The compiler of the game's own code is known.
+
+The badges at the top show the share of code bytes matched in each version, as `tools/progress.py` counts it, and the share
+of functions with a real name. PAL means the English release, `SCES_508.85`. Work on PAL and NTSC-J has not started.
 
 | | State |
 |---|---|
