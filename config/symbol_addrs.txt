@@ -1,2 +1,45 @@
 // Names of functions and data, with their address in the base version. Format, read by splat and tools/symbols.py:
 //   name = 0x00123456; // type:func size:0x40 where the name comes from
+// libvu0, Sony's vector library for the VU0. The names are those of the public SDK interface; each is identified by what the code
+// does with its arguments, by the order of the library and by the same code in ae3-decomp (src/lib_vu0/README.md).
+sceVu0ApplyMatrix = 0x0036C608; // type:func size:0x2C libvu0
+sceVu0MulMatrix = 0x0036C638; // type:func size:0x44 libvu0
+sceVu0OuterProduct = 0x0036C680; // type:func size:0x1C libvu0
+sceVu0InnerProduct = 0x0036C6A0; // type:func size:0x24 libvu0
+sceVu0Normalize = 0x0036C6C8; // type:func size:0x3C libvu0
+sceVu0TransposeMatrix = 0x0036C708; // type:func size:0x44 libvu0
+sceVu0InversMatrix = 0x0036C750; // type:func size:0x6C libvu0
+sceVu0DivVector = 0x0036C7C0; // type:func size:0x20 libvu0
+sceVu0DivVectorXYZ = 0x0036C7E0; // type:func size:0x20 libvu0
+sceVu0InterVector = 0x0036C800; // type:func size:0x28 libvu0
+sceVu0AddVector = 0x0036C828; // type:func size:0x14 libvu0
+sceVu0SubVector = 0x0036C840; // type:func size:0x14 libvu0
+sceVu0MulVector = 0x0036C858; // type:func size:0x14 libvu0
+sceVu0ScaleVector = 0x0036C870; // type:func size:0x18 libvu0
+sceVu0TransMatrix = 0x0036C888; // type:func size:0x2C libvu0
+sceVu0CopyVector = 0x0036C8B8; // type:func size:0xC libvu0
+sceVu0CopyMatrix = 0x0036C8C8; // type:func size:0x24 libvu0
+sceVu0FTOI4Vector = 0x0036C8F0; // type:func size:0x10 libvu0
+sceVu0FTOI0Vector = 0x0036C900; // type:func size:0x10 libvu0
+sceVu0ITOF4Vector = 0x0036C910; // type:func size:0x10 libvu0
+sceVu0ITOF0Vector = 0x0036C920; // type:func size:0x10 libvu0
+sceVu0UnitMatrix = 0x0036C930; // type:func size:0x28 libvu0
+_sceVu0ecossin = 0x0036C958; // type:func size:0x74 libvu0
+sceVu0RotMatrixZ = 0x0036C9D0; // type:func size:0xA4 libvu0
+sceVu0RotMatrixX = 0x0036CA78; // type:func size:0xA8 libvu0
+sceVu0RotMatrixY = 0x0036CB20; // type:func size:0xA8 libvu0
+sceVu0RotMatrix = 0x0036CBC8; // type:func size:0x50 libvu0
+sceVu0ClampVector = 0x0036CC18; // type:func size:0x24 libvu0
+sceVu0CameraMatrix = 0x0036CC40; // type:func size:0xB0 libvu0
+sceVu0NormalLightMatrix = 0x0036CCF0; // type:func size:0xC0 libvu0
+sceVu0LightColorMatrix = 0x0036CDB0; // type:func size:0x68 libvu0
+sceVu0ViewScreenMatrix = 0x0036CE18; // type:func size:0x104 libvu0
+sceVu0DropShadowMatrix = 0x0036CF20; // type:func size:0x190 libvu0
+sceVu0RotTransPersN = 0x0036D0B0; // type:func size:0x58 libvu0
+sceVu0RotTransPers = 0x0036D108; // type:func size:0x44 libvu0
+sceVu0CopyVectorXYZ = 0x0036D150; // type:func size:0x1C libvu0
+sceVu0InterVectorXYZ = 0x0036D170; // type:func size:0x2C libvu0
+sceVu0ScaleVectorXYZ = 0x0036D1A0; // type:func size:0x18 libvu0
+sceVu0ClipScreen = 0x0036D1B8; // type:func size:0x48 libvu0
+sceVu0ClipScreen3 = 0x0036D200; // type:func size:0x60 libvu0
+sceVu0ClipAll = 0x0036D260; // type:func size:0x8C libvu0

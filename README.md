@@ -13,8 +13,8 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-The first 3,716 functions match, most of them small: 8.15 % of the code. They are drafts by m2c, so their types are
-mostly guesses and nothing has a real name yet. The compiler of the game's own code is known.
+The first 3,756 functions match, most of them small: 8.26 % of the code. Most are drafts by m2c, so their types are
+mostly guesses, and only Sony's vector library ([src/lib_vu0](src/lib_vu0/README.md)) has real names yet. The compiler of the game's own code is known.
 
 | | State |
 |---|---|
@@ -22,7 +22,7 @@ mostly guesses and nothing has a real name yet. The compiler of the game's own c
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 3,716 of 9,426 (39.42 %), 225,228 of 2,762,996 bytes of code (8.15 %) |
+| Functions matched | 3,756 of 9,426 (39.85 %), 228,272 of 2,762,996 bytes of code (8.26 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.

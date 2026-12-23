@@ -6,9 +6,8 @@
 //   libc       2  setjmp and longjmp: every saved register to and from the buffer in $a0
 //   sdk        1  cache write-back over an address range: `cache` and `sync` in an unrolled loop, only $t registers from $t9 down
 //   handler    1  exception handler: saves all registers through $k0, ends with eret
-// Not listed, because they can also be C functions with inline assembly: the vector library at 0036C608-0036D260 (ae3-decomp
-// writes the same library that way, trapping `addi` included), func_0034AD48 and func_0034AD68, which read VU0 registers that
-// they never set, and compiled functions that contain a system call, an interrupt mask (di, ei, mfc0) or mtc0.
+// Not listed: the vector library at 0036C608-0036D260 (src/lib_vu0), func_0034AD48 and func_0034AD68, which match as C functions
+// with inline assembly, and compiled functions that contain a system call, an interrupt mask (di, ei, mfc0) or mtc0.
 // name = kind
 func_00100008 = crt0
 func_003724F8 = mpeg
