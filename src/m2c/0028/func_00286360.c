@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_003480D0();
-M2C_UNK func_00348910();
+s32 func_003480D0(s128);
+M2C_UNK func_00348910(s32, s128, s128);
 extern M2C_UNK D_0051E440[];
 extern M2C_UNK D_0051E450[];
 extern M2C_UNK D_0051E460[];

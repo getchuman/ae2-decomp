@@ -4,7 +4,7 @@
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_00238310(s32);
-s32 func_0024B0B8();
+s32 func_0024B0B8(s32);
 extern M2C_UNK D_00519200[];
 extern M2C_UNK D_00519210[];
 extern M2C_UNK D_00519220[];

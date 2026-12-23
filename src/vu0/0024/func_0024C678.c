@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
-void func_0024BDB8();
+void func_0024BDB8(void *);
 s128 func_0024C608(s32);
 s128 func_0024C890(s32);
 

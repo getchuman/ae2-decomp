@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 M2C_UNK func_00249F10();
-s32 func_0024B0B8();
+s32 func_0024B0B8(s32);
 extern f32 D_003B2164[];
 extern M2C_UNK D_005C26F0[];
 

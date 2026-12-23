@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s32 func_00335B18();
-M2C_UNK func_00335BB8();
+s32 func_00335B18(s32, s32);
+M2C_UNK func_00335BB8(s32, s128);
 
 void func_003308F8(void *arg0) {
     s32 temp_v0_2;

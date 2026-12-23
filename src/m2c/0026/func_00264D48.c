@@ -2,13 +2,13 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_001C77E8();
-M2C_UNK func_00228B40();
-M2C_UNK func_0022CFA0();
-M2C_UNK func_00238590();
+M2C_UNK func_00228B40(void *);
+M2C_UNK func_0022CFA0(s32);
+M2C_UNK func_00238590(void *);
 s32 func_00249F10();
-M2C_UNK func_00263EF8();
+M2C_UNK func_00263EF8(s32);
 M2C_UNK func_00264560();
-M2C_UNK func_00264E80();
+M2C_UNK func_00264E80(s32);
 
 void func_00264D48(s32 arg0) {
     s32 temp_s1;

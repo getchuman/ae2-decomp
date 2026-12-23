@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
-s32 func_0024B0B8();
+s32 func_0024B0B8(s32);
 void func_0026A5B0(s32, s128, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline void func_0026A5B0_inline(s32 a0, s128 a1, s32 a2) { func_0026A5B0(a0, a1, a2); }

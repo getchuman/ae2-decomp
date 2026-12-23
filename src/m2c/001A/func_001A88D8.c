@@ -3,10 +3,10 @@
 
 s32 func_001A44C8();
 M2C_UNK func_001A5540();
-s32 func_001A8BE8();
+s32 func_001A8BE8(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_001A8E50(s32, s32, s32, s32, s32);
-M2C_UNK func_001A8E68();
-s32 func_001A8EE8();
+M2C_UNK func_001A8E68(s32, s32);
+s32 func_001A8EE8(void *, s64, s64, s32, s32);
 extern M2C_UNK D_004FAB00[];
 
 s32 func_001A88D8(s32 arg0, void *arg1, void *arg2) {

@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
-s32 func_0024B240();
+s32 func_0024B240(void *, s128, s32, s128);
 extern s128 D_0051A620[];
 
 void func_00249158(void *arg0, s128 arg1) {
