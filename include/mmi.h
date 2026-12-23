@@ -170,13 +170,15 @@ static inline s32 vec_is_zero(s128 v) {
     __asm__("movn %0,$0,%1" : "+r"(r) : "r"(p));
     return r;
 }
-/* 1 if two 128-bit values are equal; 213 functions show this sequence. Only the comparison and the packing need inline assembly */
+/* 1 if two 128-bit values are equal; 213 functions show this sequence. The nor stands directly after the ppach in 494 of 498 places in the
+   game; written in C, the compiler moves other instructions in between. func_00130D70 */
 static inline s32 vec_equal(s128 a, s128 b) {
     s64 p;
     s128 e;
     __asm__("pceqw %0,%1,%2" : "=r"(e) : "r"(a), "r"(b));
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
-    return ~p == 0;
+    __asm__("nor %0,$0,%1" : "=r"(p) : "r"(p));
+    return p == 0;
 }
 
 /* A vector of which only y is not 0. */
