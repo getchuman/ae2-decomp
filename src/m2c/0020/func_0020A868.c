@@ -1,13 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001DA6F8();
-s32 func_001DA8C8();
-M2C_UNK func_002096A8();
-M2C_UNK func_002096B0();
-s32 func_0020A598();
+s32 func_001DA6F8(s32);
+s32 func_001DA8C8(s32);
+void func_002096A8(s32);
+void func_002096B0(s32);
+s32 func_0020A598(s32, s32);
 
-s32 func_0020A868(s32 arg0, void *arg1) {
+s32 func_0020A868(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s1;
     s32 var_v0;

@@ -1,8 +1,7 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-M2C_UNK func_00238590();
-s32 func_00249F10();
+s128 func_00238590(s32);
+s32 func_00249F10(s32);
 
 void func_002F7DE0(s32 arg0) {
     s32 var_s0;

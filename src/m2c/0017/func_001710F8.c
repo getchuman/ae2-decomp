@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00137C10();
-M2C_UNK func_001B79C0();
-M2C_UNK func_00345CA0();
+void func_00137C10(s32);
+s128 func_001B79C0(s32);
+void func_00345CA0(s32);
 
-void func_001710F8(void *arg0) {
+void func_001710F8(s32 arg0) {
     s32 temp_s1;
 
     temp_s1 = M2C_FIELD(arg0, s32 *, 0);

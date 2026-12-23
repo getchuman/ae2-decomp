@@ -12,7 +12,7 @@ void func_0015CDB0(s32 arg0, void *arg1) {
 
     temp_v1 = M2C_FIELD(arg1, s32 *, 8);
     temp_s1 = M2C_FIELD(arg1, s32 *, 0);
-    switch (temp_v1) {                              /* irregular */
+    switch (temp_v1) {
     case 0:
         func_00137CF8(temp_s1, M2C_FIELD(arg1, s128 *, 0x500), 1, 0xA);
         func_00137AE0(temp_s1, M2C_FIELD(arg1, s32 *, 0x660));

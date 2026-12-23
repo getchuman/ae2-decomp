@@ -1,7 +1,6 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-M2C_UNK func_002FE8F0();
+void func_002FE8F0(s32, s32, s32);
 
 void func_002FEF18(s32 arg0) {
     func_002FE8F0(0, arg0, 1);

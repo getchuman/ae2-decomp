@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_00195048();
+s32 func_00195048(s128);
 
-void func_00194AB0(s32 arg0) {
+void func_00194AB0(s128 arg0) {
     void *temp_v0;
 
     temp_v0 = func_00195048(arg0);

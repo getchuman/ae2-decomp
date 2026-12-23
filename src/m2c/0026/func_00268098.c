@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001B79C0();
+s128 func_001B79C0(s32);
 extern f32 D_0052F590;
 
-void func_00268098(void *arg0) {
+void func_00268098(s32 arg0) {
     f32 temp_f1;
     s32 temp_v0;
 

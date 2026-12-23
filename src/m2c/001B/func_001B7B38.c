@@ -1,9 +1,8 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-M2C_UNK func_001B70E8();
-M2C_UNK func_001B7100();
-M2C_UNK func_0037D658();
+void func_001B70E8(void);
+void func_001B7100(void);
+void func_0037D658(s32);
 
 void func_001B7B38(s32 arg0) {
     if (arg0 >= 0) {

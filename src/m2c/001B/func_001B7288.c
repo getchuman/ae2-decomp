@@ -1,7 +1,6 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-M2C_UNK func_0037CCD0();
+void func_0037CCD0(s32, s32, s32);
 
 void func_001B7288(s32 arg0, s32 arg1) {
     s32 temp_s0;

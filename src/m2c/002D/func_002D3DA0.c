@@ -1,15 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0024A138();
-M2C_UNK func_002CFC58();
-s32 func_003021A8();
-M2C_UNK func_00302360();
+void func_0024A138(s32);
+void func_002CFC58(s32);
+s32 func_003021A8(s32, s32, s32);
+void func_00302360(s32, s32);
 
-s32 func_002D3DA0(void *arg0) {
+s32 func_002D3DA0(s32 arg0) {
     s32 temp_s0;
+    s32 temp_s2;
     s32 temp_v0;
-    void *temp_s2;
 
     func_002CFC58(arg0);
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x734);

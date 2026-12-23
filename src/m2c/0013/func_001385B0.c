@@ -1,0 +1,8 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+M2C_UNK func_00139C38(void *, f32);
+
+void func_001385B0(void *arg0) {
+    func_00139C38(arg0 + 0x2E0, M2C_FIELD(arg0, f32 *, 0x58));
+}

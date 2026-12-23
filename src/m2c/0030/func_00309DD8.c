@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00334FB0();
-M2C_UNK func_00335058();
+void func_00334FB0(s32, s128);
+void func_00335058(s32);
 
-void func_00309DD8(void *arg0) {
+void func_00309DD8(s32 arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0xDE0;

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00280FA0();
+void func_00280FA0(s32);
 
-void func_001B1EF0(void *arg0) {
+void func_001B1EF0(s32 arg0) {
     s32 temp_v0;
 
     if (M2C_FIELD(arg0, s32 *, 0) == 8) {

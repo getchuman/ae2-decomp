@@ -1,8 +1,7 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-s32 func_001B78F0();
-M2C_UNK func_0037D828();
+s32 func_001B78F0(s32);
+void func_0037D828(s32, s32, s32);
 
 s32 func_001B79C0(s32 arg0) {
     s32 temp_v0;

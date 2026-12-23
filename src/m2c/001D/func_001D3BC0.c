@@ -1,10 +1,9 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-M2C_UNK func_001D2970();
-M2C_UNK func_001D29B8();
-M2C_UNK func_001D2E98();
-M2C_UNK func_001D2FC8();
+void func_001D2970(void);
+void func_001D29B8(s32);
+void func_001D2E98(void);
+void func_001D2FC8(void);
 
 void func_001D3BC0(void) {
     func_001D2970();

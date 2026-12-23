@@ -1,15 +1,14 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-M2C_UNK func_00198118();
-M2C_UNK func_00198140();
-M2C_UNK func_0019A748();
-M2C_UNK func_00243368();
-M2C_UNK func_002463F8();
-M2C_UNK func_002467C8();
-M2C_UNK func_002C3A20();
-M2C_UNK func_002C3A38();
-M2C_UNK func_002C3A60();
+void func_00198118(void);
+void func_00198140(void);
+void func_0019A748(s32);
+void func_00243368(s32);
+void func_002463F8(void);
+void func_002467C8(s32);
+void func_002C3A20(s32);
+void func_002C3A38(s32);
+void func_002C3A60(s32);
 
 void func_0032D830(s32 arg0) {
     if (arg0 == 0) {

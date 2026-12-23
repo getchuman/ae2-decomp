@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0017E9F8();
-void *func_001DA910();
+s32 func_0017E9F8(s128);
+s32 func_001DA910(s32, s32);
 
-void func_0017BCA8(s32 arg0) {
+void func_0017BCA8(s128 arg0) {
     s32 temp_v0;
 
     temp_v0 = func_0017E9F8(arg0);
