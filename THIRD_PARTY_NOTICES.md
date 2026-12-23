@@ -30,6 +30,15 @@ These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-deco
   `llimits.h`, `lmem.c`, `ldo.c` and `lstate.c` as in the game's build. Each change is marked `ae2-decomp:` and listed in the
   [README](src/lib/lua-4.0/README.md) of the folder.
 
+- **[newlib](https://sourceware.org/newlib/)**, state of April 1, 2002, in `src/lib/newlib-2002-04/`, with its headers in `include/newlib/`:
+  several permissive licenses, see [COPYING.NEWLIB](src/lib/newlib-2002-04/COPYING.NEWLIB) there and the notice in each file.
+  `findfp.c` is changed (marked `ae2-decomp:`). `callocr.c`, `freer.c`, `mprec_log10.c` and `setlocale_r.c` were written by ae3-decomp from parts
+  of newlib. `include/newlib/stdarg.h` and `stddef.h` are written for this project.
+- **[GCC](https://gcc.gnu.org/) 3.2 and 3.3**, in `src/lib/libgcc-3.2/`: parts of libgcc, under the GNU General Public License with the exception
+  stated in each file. As ae3-decomp has them, with its changes, which are marked `ae3-decomp:`.
+- **[PS2SDK](https://github.com/ps2dev/ps2sdk)** by the PS2DEV project (Gustavo Scotti, Marcus R. Brown and others), in `src/lib/sdk/ps2sdk/`:
+  Academic Free License 2.0, see [LICENSE](src/lib/sdk/ps2sdk/LICENSE) there. The file adapts routines from its `sifrpc.c`.
+
 ## Files that come from tools
 
 - [m2c](https://github.com/matt-kempster/m2c) (GPL-3.0): `include/m2c_macros.h` is copied from it, with one type added by
