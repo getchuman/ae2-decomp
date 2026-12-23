@@ -57,6 +57,14 @@ static inline s128 mat_apply_ptr(void *m, s128 a) { s128 r_; __asm__ volatile("l
 #define mat_mul(d, a, b) __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,16+%0\n\tlqc2 $vf3,32+%0\n\tlqc2 $vf4,48+%0\n\tlqc2 $vf5,0(%1)\n\tlqc2 $vf6,16(%1)\n\tlqc2 $vf7,32(%1)\n\tlqc2 $vf8,48(%1)\n\tvmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf5,$vf4,$vf5w\n\tvmulax.xyzw ACC,$vf1,$vf6x\n\tvmadday.xyzw ACC,$vf2,$vf6y\n\tvmaddaz.xyzw ACC,$vf3,$vf6z\n\tvmaddw.xyzw $vf6,$vf4,$vf6w\n\tvmulax.xyzw ACC,$vf1,$vf7x\n\tvmadday.xyzw ACC,$vf2,$vf7y\n\tvmaddaz.xyzw ACC,$vf3,$vf7z\n\tvmaddw.xyzw $vf7,$vf4,$vf7w\n\tvmulax.xyzw ACC,$vf1,$vf8x\n\tvmadday.xyzw ACC,$vf2,$vf8y\n\tvmaddaz.xyzw ACC,$vf3,$vf8z\n\tvmaddw.xyzw $vf8,$vf4,$vf8w\n\tsqc2 $vf5,0(%2)\n\tsqc2 $vf6,16(%2)\n\tsqc2 $vf7,32(%2)\n\tsqc2 $vf8,48(%2)" :  : "m"(*(s128 *)(a)), "r"(b), "r"(d) : "memory")
 #define mat_mul2(d, a, b) __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,16+%0\n\tlqc2 $vf7,32+%0\n\tlqc2 $vf8,48+%0\n\tlqc2 $vf1,0(%1)\n\tlqc2 $vf2,16(%1)\n\tlqc2 $vf3,32(%1)\n\tlqc2 $vf4,48(%1)\n\tvmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w\n\tvmulax.xyzw ACC,$vf5,$vf2x\n\tvmadday.xyzw ACC,$vf6,$vf2y\n\tvmaddaz.xyzw ACC,$vf7,$vf2z\n\tvmaddw.xyzw $vf2,$vf8,$vf2w\n\tvmulax.xyzw ACC,$vf5,$vf3x\n\tvmadday.xyzw ACC,$vf6,$vf3y\n\tvmaddaz.xyzw ACC,$vf7,$vf3z\n\tvmaddw.xyzw $vf3,$vf8,$vf3w\n\tvmulax.xyzw ACC,$vf5,$vf4x\n\tvmadday.xyzw ACC,$vf6,$vf4y\n\tvmaddaz.xyzw ACC,$vf7,$vf4z\n\tvmaddw.xyzw $vf4,$vf8,$vf4w\n\tsqc2 $vf1,0(%2)\n\tsqc2 $vf2,16(%2)\n\tsqc2 $vf3,32(%2)\n\tsqc2 $vf4,48(%2)" :  : "m"(*(s128 *)(a)), "r"(b), "r"(d) : "memory")
 #define mat_copy(d, a) __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,16+%0\n\tlqc2 $vf3,32+%0\n\tlqc2 $vf4,48+%0\n\tsqc2 $vf1,0(%1)\n\tsqc2 $vf2,16(%1)\n\tsqc2 $vf3,32(%1)\n\tsqc2 $vf4,48(%1)" :  : "m"(*(s128 *)(a)), "r"(d) : "memory")
+/* The same with each row an operand of its own: the source needs no register for its address. The game has both. */
+static inline void mat_copy_rows(void *to, void *from) {
+    s128 *row = from;
+
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3"
+                     : : "m"(row[0]), "m"(row[1]), "m"(row[2]), "m"(row[3]));
+    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
+}
 /* vf0: 0, 0, 0, 1 */
 #define vec_unit_w() ({ s128 r_; __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r_)); r_; })
 /* The random number generator of the VU0; 284 functions show it. Its state is kept in memory between two draws. That the

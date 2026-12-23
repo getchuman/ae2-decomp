@@ -159,8 +159,11 @@ static inline void matrix_scale_vec(s128 v) {
 
 /* The top matrix times m. */
 static inline void matrix_multiply(void *m) {
+    s128 *row = m;
+
     vu0_save_8();
-    __asm__ volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,16(%0)\n\tlqc2 $vf3,32(%0)\n\tlqc2 $vf4,48(%0)" : : "r"(m));
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3"
+                     : : "m"(row[0]), "m"(row[1]), "m"(row[2]), "m"(row[3]));
     matrix_load_top();
     vu0_multiply_4();
     matrix_store_top();
