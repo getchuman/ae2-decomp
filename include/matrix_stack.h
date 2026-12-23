@@ -2,6 +2,7 @@
 #define MATRIX_STACK_H
 #include "common.h"
 #include "mmi.h"
+#include "sprite.h"
 
 /*
  * A stack of 4x4 matrices in the scratchpad: the number of the top one at 0x70003080, the matrices from 0x70003090.
@@ -152,6 +153,71 @@ static inline void matrix_multiply(void *m) {
     vu0_restore_8();
 }
 
+/* Rotations of the top matrix. The three functions leave the matrix in vf1 to vf4, from the sine and cosine of the angle. */
+static inline void vu0_save_12(void) {
+    vu0_save_8();
+    __asm__ volatile("vsqd.xyzw $vf9,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf10,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf11,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf12,(--$vi14)");
+}
+
+static inline void vu0_restore_12(void) {
+    __asm__ volatile("vlqi.xyzw $vf12,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf11,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf10,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf9,($vi14++)");
+    vu0_restore_8();
+}
+
+void func_001C9060(f32);
+void func_001C90C8(f32);
+void func_001C9140(f32);
+void func_001C91B0(f32);
+
+static inline void matrix_rotate_x(f32 angle) {
+    vu0_save_12();
+    func_001C90C8(angle);
+    matrix_load_top();
+    vu0_multiply_4();
+    matrix_store_top();
+    vu0_restore_12();
+}
+
+static inline void matrix_rotate_y(f32 angle) {
+    vu0_save_12();
+    func_001C9140(angle);
+    matrix_load_top();
+    vu0_multiply_4();
+    matrix_store_top();
+    vu0_restore_12();
+}
+
+static inline void matrix_rotate_z(f32 angle) {
+    vu0_save_12();
+    func_001C91B0(angle);
+    matrix_load_top();
+    vu0_multiply_4();
+    matrix_store_top();
+    vu0_restore_12();
+}
+
+/* The quaternion of a rotation about an axis. The callers give half the angle; func_001C9060 leaves its cosine in x and w and
+   its sine in y (a guess from func_001C91B0). */
+static inline s128 quat_axis_angle(s128 axis, f32 half) {
+    s128 r;
+
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
+    func_001C9060(half);
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(axis));
+    __asm__ volatile("vmuly.xyz $vf1,$vf2,$vf1y");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return r;
+}
+
 /* The top matrix, and the depth as a value. */
 static inline Matrix *matrix_top(void) {
     return &MATRIX_STACK[MATRIX_DEPTH];
@@ -206,10 +272,9 @@ static inline s128 quat_normalize(s128 a) {
     return r;
 }
 
-/* Four floats from 0 to 255 as the bytes of a word, which goes to the four places from 0x60; 146 places show it, always with
-   the same offset, so p is one structure. */
+/* Four floats from 0 to 255 as the bytes of a word, which every corner gets. 146 places show it, always at the same offset. */
 static inline void set_colors(void *p, s128 v) {
-    s32 *colors = (s32 *)((u8 *)p + 0x60);
+    Sprite *sprite = p;
     s128 r;
     s32 color;
 
@@ -220,10 +285,10 @@ static inline void set_colors(void *p, s128 v) {
     __asm__("ppach %0,$0,%1" : "=r"(r) : "r"(r));
     __asm__("ppacb %0,$0,%1" : "=r"(r) : "r"(r));
     color = (s32) r;
-    colors[0] = color;
-    colors[1] = color;
-    colors[2] = color;
-    colors[3] = color;
+    sprite->color[0] = color;
+    sprite->color[1] = color;
+    sprite->color[2] = color;
+    sprite->color[3] = color;
     __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
 }
 

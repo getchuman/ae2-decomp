@@ -338,16 +338,62 @@ SAVED = {
 }
 
 
+ROTATIONS = {"func_001C90C8": "matrix_rotate_x", "func_001C9140": "matrix_rotate_y", "func_001C91B0": "matrix_rotate_z"}
+SCRATCH = "0x70003000"
+
+
+def multiply_steps(count, last):
+    """Loads the top matrix, multiplies, stores, and takes the registers back"""
+    steps = [f"lqc2 $vf{5 + i}, {hex(16 * i)}(P)" for i in range(4)]
+    for i in (1, 2, 3, last):
+        row = 4 if i == last else i
+        steps += [f"vmulax.xyzw $ACC, $vf5, $vf{i}x", f"vmadday.xyzw $ACC, $vf6, $vf{i}y",
+                  f"vmaddaz.xyzw $ACC, $vf7, $vf{i}z", f"vmaddw.xyzw $vf{row}, $vf8, $vf{i}w"]
+    steps += [f"sqc2 $vf{i + 1}, {hex(16 * i)}(Q)" for i in range(4)]
+    return steps + [f"vlqi.xyzw $vf{i}, ($vi14++)" for i in range(count, 0, -1)]
+
+
+def without_shared_base(body):
+    """Functions with several steps keep 0x70003000 in a register; writes the full addresses again, as the other functions have"""
+    lines, out = body.split("\n"), []
+    codes = [re.sub(r"\s+", " ", instruction(line)) if "*/" in line else "" for line in lines]
+    bases = {m[1] for code in codes if (m := re.fullmatch(rf"ori (\$\w+), \1, \({SCRATCH} & 0xFFFF\)", code))}
+    for base in list(bases):  # it must hold nothing else
+        name = re.escape(base)
+        if any(re.match(rf"(?!s[bhwdq] |sqc2|swc1|b|sd )\S+ {name}(,|$)", code) and SCRATCH not in code
+               and not re.match(rf"l[dq] {name}, \w+\(\$sp\)", code) for code in codes):
+            bases.discard(base)
+    indexed = {}
+    for line, code in zip(lines, codes):
+        start = line.split("*/")[0] + "*/  "
+        added = None
+        for base in bases:
+            name = re.escape(base)
+            if m := re.fullmatch(rf"lw (\$\w+), 0x80\({name}\)", code):
+                added = [f"lui {m[1]}, (0x70003080 >> 16)", f"lw {m[1]}, (0x70003080 & 0xFFFF)({m[1]})"]
+            elif m := re.fullmatch(rf"sw (\$\w+), 0x80\({name}\)", code):
+                added = ["lui $at, (0x70003080 >> 16)", f"sw {m[1]}, (0x70003080 & 0xFFFF)($at)"]
+            elif m := re.fullmatch(rf"addu (\$\w+), (?:\1, {name}|{name}, \1)", code):
+                added = ["lui $at, (0x70003090 >> 16)", "ori $at, $at, (0x70003090 & 0xFFFF)", f"addu {m[1]}, $at, {m[1]}"]
+                indexed[m[1]] = 0x90
+        if added:
+            out += [start + text for text in added]
+            continue
+        m = re.fullmatch(r"(\S+ \$\w+, )(0x[0-9A-F]+)\((\$\w+)\)", code)
+        if m and indexed.get(m[3]) and int(m[2], 16) >= 0x90:
+            line = f"{start}{m[1]}0x{int(m[2], 16) - 0x90:X}({m[3]})"
+        written = re.match(r"(?!s[bhwdq] |sqc2|swc1|b)\S+ (\$\w+)(,|$)", code)
+        if written:
+            indexed.pop(written[1], None)
+        out.append(line)
+    return "\n".join(out)
+
+
 def saved_steps(name):
     count, body, last = SAVED[name]
     steps = [f"vsqd.xyzw $vf{i + 1}, (--$vi14)" for i in range(count)] + body.split("|")
     if last is not None:
-        steps += [f"lqc2 $vf{5 + i}, {hex(16 * i)}(P)" for i in range(4)]
-        for i in (1, 2, 3, last):
-            row = 4 if i == last else i
-            steps += [f"vmulax.xyzw $ACC, $vf5, $vf{i}x", f"vmadday.xyzw $ACC, $vf6, $vf{i}y",
-                      f"vmaddaz.xyzw $ACC, $vf7, $vf{i}z", f"vmaddw.xyzw $vf{row}, $vf8, $vf{i}w"]
-        steps += [f"sqc2 $vf{i + 1}, {hex(16 * i)}(Q)" for i in range(4)]
+        return steps + multiply_steps(count, last)
     return steps + [f"vlqi.xyzw $vf{i}, ($vi14++)" for i in range(count, 0, -1)]
 
 
@@ -408,11 +454,38 @@ def top_address(codes, end, register):
     return lines
 
 
+def join_call(lines, codes, start, replace):
+    """A step that calls one of the functions which leave their result in VU0 registers"""
+    call = next((j for j in range(start, min(start + 40, len(codes))) if codes[j] and codes[j].startswith("jal ")), None)
+    if call is None:
+        return
+    target, delay = codes[call].split()[1], [codes[call + 1]] if codes[call + 1] else [codes[call + 2]]
+    count = 12 if target in ROTATIONS else 2
+    saves = [j for j in range(start, call + 3) if codes[j] and codes[j].startswith("vsqd.xyzw $vf")]
+    if [codes[j] for j in saves] != [f"vsqd.xyzw $vf{i + 1}, (--$vi14)" for i in range(count)]:
+        return
+    if target in ROTATIONS:
+        result = follow(codes, call + 1, multiply_steps(12, 4))
+        if result:
+            places, found = result
+            for group, step in (("P", "lqc2 $vf5, "), ("Q", "sqc2 $vf1, ")):
+                end = next(p for p in places if codes[p].startswith(step))
+                places = places + (top_address(codes, end, found[group]) or [])
+            replace(saves + [call] + places, f"{ROTATIONS[target]} $f12", result[0][0])
+    elif target == "func_001C9060":
+        result = follow(codes, call + 1, ["qmtc2.ni A, $vf2", "vmuly.xyz $vf1, $vf2, $vf1y", "qmfc2.ni D, $vf1",
+                                          "vlqi.xyzw $vf2, ($vi14++)", "vlqi.xyzw $vf1, ($vi14++)"])
+        if result:
+            places, found = result
+            replace(saves + [call] + places, f"quat_axis_angle {found['D']}, {found['A']}, $f12", places[2])
+
+
 def join_matrix_steps(body):
     """Writes each step on the matrix stack, and each other block that keeps its registers, as one made-up instruction."""
     if "0x70003080" not in body and "$vi14" not in body:
         return body
-    lines = body.split("\n")
+    lines = without_shared_base(body).split("\n")
+    before_steps = list(lines)
 
     def codes_now():
         return [re.sub(r"\s+", " ", instruction(line)) if "*/" in line else None for line in lines]
@@ -423,6 +496,9 @@ def join_matrix_steps(body):
         put(lines, at, code)
     for i in range(len(lines)):
         codes = codes_now()
+        if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
+            join_call(lines, codes, i, replace)
+            codes = codes_now()
         if codes[i] and codes[i].startswith("vsqd.xyzw $vf1,"):
             for name in SAVED:
                 result = follow(codes, i, saved_steps(name))
@@ -477,7 +553,7 @@ def join_matrix_steps(body):
             replace(address, f"matrix_top {m[1]}", i)
             codes = codes_now()
     return "\n".join(line for line in lines if not ("*/" in line and instruction(line) == "nop"
-                                                    and line not in body.split("\n")))
+                                                    and line not in before_steps))
 
 
 def prepare(body):
@@ -525,6 +601,9 @@ def install():
     for name in ("matrix_translate", "matrix_scale", "matrix_scale_vec", "matrix_multiply"):
         add_statement(name, 1)
     add_statement("set_colors", 2)
+    for name in ROTATIONS.values():
+        add_statement(name, 1)
+    add("quat_axis_angle", 2)
     for name in ("matrix_push", "matrix_identity"):
         add_statement(name, 0)
     for name, count, kind in (("matrix_depth", 0, Type.s32), ("matrix_top", 0, Type.ptr), ("quat_mul", 2, Type.reg128),
