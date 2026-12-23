@@ -68,6 +68,14 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **`move $a0,$sp`** is the address of a local structure. m2c takes the stores before the call for more arguments; the
   drafting tools correct that. `func_00100D78`, `func_0024BCD0`
 - **A constant table** is an array of structures, and a search in it a `for` with `break`. `func_00191C98`
+- **Long rows of stores are in the order of the fields.** The compiler mixes the stores of a block, so the order of the instructions, which a
+  draft follows, is not the order of the source. Sorting the constants by their offset matched functions of up to 5 KB at once. Single
+  deviations stay: a copy or a zero may stand earlier. `func_001593B8`, `func_0016A918`, `func_00152F10`
+- **A table given as `extern Type D[]`** keeps the compiler from reaching small data through `$gp`; `D[index].member` also adds base and index in
+  that order. `func_002F9AE0`, `func_0019B9C0`
+- **A constant 128-bit value that is also read as a word** is a union (`ScriptValue`): it orders the `sw` before the `lq`. Copying the member `q`
+  gives `lq`/`sq`, copying the whole union gives `ld`/`sd` pairs. `func_001D0890`, `func_001C7BB0`, `func_001DA1B8`
+- `daddu $a0, $sp, $zero` again before each call: the buffer is a local of an inline function. `func_002F5EA8`
 
 ## Branches
 
@@ -91,6 +99,9 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **An early `return`** replaces a result variable with a default when the game sets the value only on the way out. `func_001B73E0`
 - **`movn` and `movz` come from a plain `if`**: `if (p->used != 0) n++;` gives `addiu`, `movn`. Written as `n = used ? n + 1 : n`, the
   compiler adds the result of the comparison instead (`sltu`, `addu`). `func_00188F20`, `func_0035DA80`
+- `xori v0, v0, 0` with a conditional move comes from a small inline function with two returns: `if (index != 0) { return index - 1; }
+  return index;`. `func_00342F38`, `func_00348098`
+- "Value or default" is an inline function with `?:`. `func_002DFC40`, `func_002FBC88`
 
 ## Loops
 
@@ -103,6 +114,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **The first load of a loop stands twice** in the code, before the loop and in the delay slot of the branch back. In the
   source it stands once, at the top of the body.
 - **A table with an end mark** is a `for` over its entries that tests a field of the entry. `func_0031FF88`
+- **Write a loop as a loop.** With `goto` the compiler does not know that it is one: addresses stay inside and get loaded again in every round.
+  With `while` or `for` they move in front of it. `func_0012BC40`
+- A pointer that runs backwards over a cleared array is `for (i = 3; i >= 0; i--) { array[i] = 0; }`. `func_001593B8`
+- A loop over elements starts with `Type *item = &array[i];`. `func_001D18D0`, `func_001B7350`
 
 ## 128-bit values and the VU0
 
@@ -141,6 +156,12 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   - `random_below` loads the seed with a statement of its own. `func_00141240`, `func_00155010`
   - `mat_set_scale` stores its zeros from register 0.
 - The point (0, 10, 0, 0) is `vec_with_y((s128) 0, 10.0f)`. `func_0013F348`, `func_0013BB50`
+- **Matrices** (`include/matrix_stack.h`): each of the four rows is a memory operand of its own. The product is four separate statements, scaling by
+  three factors is one. `func_001C93B8`, `func_00344C58`, `func_0028AE08`
+- One variable for all the offsets that a function passes to `matrix_translate` gives `mfc1 v1` and `pextlw v0, v1`. `func_001CC2E8`,
+  `func_001CB1C8`
+- `int_min` and `int_max` write both results before they have read everything (`"=&r"`). `func_001C7BB0`, `func_002890A0`
+- A quaternion from axis and angle takes the full angle and returns its result in the parameter `axis`. `func_001D0890`
 
 ## Instructions of the system
 
