@@ -34,6 +34,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   `func_001648B0`, `func_0016A818`, `func_001488C0`
 - **A variable that is used again for something else** gets one register for both; two variables get two. Split or join them when only
   registers differ.
+- **Compare every call with the definition of the function called.** Drafts leave arguments out or add some, and give the wrong return type.
+  `func_0010EF10`, `func_00172968`
+- **`x = field; x += 300.0f;`** in two statements gives another register than one expression. `func_001712E0`
+- **A value shared by two paths** is often an expression written twice in the source. `func_0030CE60`
 
 ## Data
 
@@ -80,6 +84,11 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   first. `func_00111278`
 - **Which branch stands first, and whether branches share their end or have copies of it,** follows from the source. `b` or `bnel` where
   the compiler gives the opposite is a sign to turn the `if` round or to write the end into each branch.
+- **`cond ? a : b` between two constants**: `movz` instead of `movn` means the condition is the other way round, with the values swapped. The
+  result is an offset that is added afterwards. `func_0015C258`, `func_00333178`
+- **`x += 1` in each branch** keeps separate additions; one constant chosen first and added afterwards does not. `func_00138668`, `func_0017C5F8`
+- **`if (counter-- > 0)`** tests the old value and stores the new one. `func_0014B8D8`
+- **An early `return`** replaces a result variable with a default when the game sets the value only on the way out. `func_001B73E0`
 
 ## Loops
 
@@ -91,6 +100,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   the delay slot of a `bnel`, and a `goto`. `func_0013CE50`
 - **The first load of a loop stands twice** in the code, before the loop and in the delay slot of the branch back. In the
   source it stands once, at the top of the body.
+- **A table with an end mark** is a `for` over its entries that tests a field of the entry. `func_0031FF88`
 
 ## 128-bit values and the VU0
 
@@ -118,6 +128,7 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   change it, and loads move. `func_002A62D0`
 - **The y and z axis** are `vec_axis_y()` and `vec_axis_z()`: made from the constant register, and the second instruction stays where it is.
   Other vector instructions may move. `func_001217C0`
+- **A vector with only y set** goes through an inline function that takes the address of the number. `func_00176868`, `func_00176B18`
 
 ## Instructions of the system
 
@@ -164,4 +175,6 @@ Known and unsolved, so that nobody has to find it twice:
   puts the load before the `jr`.
 - `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
   `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
+- `move` of the first argument and the instruction next to it in the opposite order at the start of a function (`func_0010F1D8`, `func_00120638`,
+  `func_00101FF8`; about ten functions). Types, copies and other loop or branch forms change nothing.
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
