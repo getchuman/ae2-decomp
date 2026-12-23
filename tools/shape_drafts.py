@@ -19,12 +19,12 @@ import sys
 
 import fix_stack_locals
 from compare_obj import Retail
-from symbols import ASM_DIR, BASEROM
+from symbols import ASM_DIR, BASEROM, function_name
 
 fix_stack_locals.ROOT = ASM_DIR.parent
 BEFORE_OFFSET = r"(?=\s*[+-](?!=)(?!-))"
 STACK_COPY = re.compile(
-    r"\b(func_[0-9A-F]{8})\(((?:\(s32\) )?\(?sp(?: \+ 0x[0-9A-F]+)?\)?)((?:, (?!/\*)[^,()]+)*), "
+    rf"\b({function_name()})" r"\(((?:\(s32\) )?\(?sp(?: \+ 0x[0-9A-F]+)?\)?)((?:, (?!/\*)[^,()]+)*), "
     r"/\* extra\? \*/ M2C_FIELD\((\w+), s64 \*, (0x[0-9A-F]+|\d+)\), "
     r"/\* extra\? \*/ M2C_FIELD\(\4, s64 \*, (0x[0-9A-F]+|\d+)\)\)")
 PAIR = "typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */"
@@ -175,7 +175,7 @@ def main():
     retail = Retail(BASEROM)
     small = [s for s in retail.sections if s["name"] in (".lit4", ".sdata", ".sbss")]
     high, through_gp, halves = read_access()
-    paths = sorted(source.glob("func_*.c"))
+    paths = sorted(source.glob("*.c"))
     prologues = fix_stack_locals.prologues({p.stem for p in paths})
     buffers = 0
     for path in paths:

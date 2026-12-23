@@ -25,7 +25,9 @@ import tempfile
 import fix_stack_locals
 from compare_drafts import compiler_command, toolchain
 from game import setting
-from symbols import ASM_DIR, ROOT
+from symbols import ASM_DIR, ROOT, function_name
+
+FUNCTION = function_name()
 
 fix_stack_locals.ROOT = ASM_DIR.parent
 GUESS = "GUESSED_TYPE"
@@ -127,7 +129,7 @@ def repair(text, error, name, size):
         lines[number - 1] = type_dereferences(line)
         return "\n".join(lines), "dereference"
     if "wide integer" in message:
-        wide = [n for n in re.findall(r"\b(func_[0-9A-F]{8})\(", line) if re.search(rf"(?m)^s128 {n}\(.*;", text)]
+        wide = [n for n in re.findall(rf"\b({FUNCTION})\(", line) if re.search(rf"(?m)^s128 {n}\(.*;", text)]
         for called in wide:
             text = re.sub(rf"(?m)^s128 ({called}\(.*;)", r"s32 \1", text)
         if wide:
@@ -165,7 +167,7 @@ def main():
         sys.exit(__doc__)
     source, out = map(pathlib.Path, sys.argv[1:])
     out.mkdir(parents=True, exist_ok=True)
-    paths = sorted(source.glob("func_*.c"))
+    paths = sorted(source.glob("*.c"))
     prologues = fix_stack_locals.prologues({p.stem for p in paths})
     with tempfile.TemporaryDirectory() as folder:
         jobs = [(p, out, fix_stack_locals.local_area(prologues.get(p.stem, [])), folder) for p in paths]

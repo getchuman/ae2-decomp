@@ -50,6 +50,15 @@ def named_addresses():
     return _names
 
 
+def function_name():
+    """A regular expression for the name of a function: func_XXXXXXXX, or a name that config/symbol_addrs.txt gives to a
+    function (`type:func`). The split writes those names into asm/."""
+    path = ROOT / "config" / "symbol_addrs.txt"
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    names = [m.group(1) for line in lines for m in [ENTRY.match(line)] if m and "type:func" in line]
+    return "(?:" + "|".join(["func_[0-9A-F]{8}"] + sorted(names, key=len, reverse=True)) + ")"
+
+
 def located_only():
     """Names whose address is known but whose code is not expected to match yet (`located-only` in
     config/symbol_addrs.txt, or in config/<version>.symbol_addrs.txt for that version): their call sites can be

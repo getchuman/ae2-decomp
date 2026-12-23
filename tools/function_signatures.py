@@ -20,7 +20,10 @@ import pathlib
 import re
 import sys
 
-from symbols import ASM_DIR, BUILD_DIR
+from symbols import ASM_DIR, BUILD_DIR, function_name
+
+FUNCTION = re.compile(function_name())
+FUNCTION_LABEL = re.compile(rf"glabel |jlabel {function_name()}\b")
 
 INTEGER = "zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra".split()
 NUMBER = {name: i for i, name in enumerate(INTEGER)}
@@ -62,7 +65,7 @@ def read_split():
     functions, current = {}, None
     for path in sorted(ASM_DIR.glob("*.s")):
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            if line.startswith("glabel ") or (line.startswith("jlabel ") and "func_" in line):
+            if FUNCTION_LABEL.match(line):
                 current = functions[line.split()[1]] = Function()
                 continue
             if current is None:
@@ -120,7 +123,7 @@ def flow(f):
             else:
                 calls[slot], successors[slot] = target, (RETURNS,)
         elif op.startswith("b") and op != "break":
-            if target.startswith("func_"):
+            if FUNCTION.fullmatch(target):
                 calls[slot], successors[slot] = target, (RETURNS,)
                 continue
             goal = f.labels.get(target)

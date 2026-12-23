@@ -27,7 +27,10 @@ import sys
 from compare_drafts import compiler_command, is_match, toolchain
 from draft_vectors import helper_headers
 from game import setting
-from symbols import BUILD_DIR, ROOT, function_sizes
+from symbols import BUILD_DIR, ROOT, address_of, function_name, function_sizes
+
+FUNCTION = function_name()
+DEFINITION = re.compile(rf"(?m)^\w[^;{{}}()]*\b({FUNCTION})\([^;{{}}]*\)\s*\{{")
 
 NAME = re.compile(r"\b(?:func|D|jtbl)_[0-9A-Fa-f]{6,8}\b")
 PLACEHOLDER = re.compile(r"M2C_ERROR|unset register|saved_reg_|subroutine_arg|\bunksp|"
@@ -37,7 +40,7 @@ signatures = {}
 
 def calls(text):
     """(function, arguments) of each call"""
-    for m in re.finditer(r"\b(func_[0-9A-F]{8})\(", text):
+    for m in re.finditer(rf"\b({FUNCTION})\(", text):
         at, depth, arguments = m.end(), 1, [""]
         while depth and at < len(text):
             c = text[at]
@@ -114,6 +117,8 @@ def main():
     signatures.update(json.loads((BUILD_DIR / "drafting" / "signatures.json").read_text(encoding="utf-8")))
     default = f"{setting('compiler')}|{setting('cflags')}"
     present = {p.stem for p in target.rglob("func_*.c")}
+    present |= {f"func_{address_of(n):08X}" for p in target.rglob("*.c") if not p.name.startswith("func_")
+                for n in DEFINITION.findall(p.read_text(encoding="utf-8"))}
     candidates = collections.defaultdict(list)
     for results in sorted(work.rglob("*.json")):
         if results.with_suffix("").is_dir():

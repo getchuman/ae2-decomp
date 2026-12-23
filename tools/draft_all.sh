@@ -15,7 +15,7 @@ LIST="${1:-}"; WORK="${2:-$ROOT/build/drafting}"
 mkdir -p "$WORK"
 if [ -z "$LIST" ]; then
   LIST="$WORK/all.txt"
-  cat "$ROOT"/asm/*.s | sed -n 's/^glabel \(func_[0-9A-F]\{8\}\).*/\1/p' > "$LIST"
+  cat "$ROOT"/asm/*.s | sed -n 's/^glabel \([A-Za-z_][A-Za-z0-9_]*\).*/\1/p' > "$LIST"
 fi
 mapfile -t setups <<< "${SETUPS:-}"
 [ -n "${setups[0]}" ] || setups=()

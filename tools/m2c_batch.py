@@ -17,14 +17,17 @@ import re
 import subprocess
 import sys
 
+from symbols import function_name
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 M2C = ROOT / "toolchain" / "m2c" / "m2c.py"
-GLABEL = re.compile(r"^glabel (func_[0-9A-F]{8})\s*$")
+FUNCTION = function_name()  # func_XXXXXXXX, or a name from config/symbol_addrs.txt
+GLABEL = re.compile(rf"^glabel ({FUNCTION})\s*$")
 TABLE_NAME = re.compile(r"\bjtbl_[0-9A-Fa-f]+\b")
 SCALAR_NAME = re.compile(r"\bD_[0-9A-Fa-f]{8}\b")
 # Any top-level line that opens a body starts a definition; its name is the first func_XXXXXXXX followed by "(" (this
 # also covers declarators such as functions returning function pointers).
-FUNC_START = re.compile(r"^[A-Za-z_].*?\b(func_[0-9A-F]{8})\(.*\{$")
+FUNC_START = re.compile(rf"^[A-Za-z_].*?\b({FUNCTION})\(.*\{{$")
 HEADER = '#include "common.h"\n#include "m2c_macros.h"\n\n'
 
 
@@ -166,7 +169,7 @@ def split_output(text):
     return decls, funcs
 
 
-EXTERN_PROTO = re.compile(r"^(?P<ret>[^()]*?\b)(?P<name>func_[0-9A-F]{8})\((?P<params>[^()]*)\);(?P<tail>.*)$")
+EXTERN_PROTO = re.compile(rf"^(?P<ret>[^()]*?\b)(?P<name>{FUNCTION})\((?P<params>[^()]*)\);(?P<tail>.*)$")
 
 
 def unprototype(declaration):
@@ -189,7 +192,7 @@ def fix_call_precedence(definition):
     return CALL_THROUGH_POINTER.sub(lambda m: f"({m.group(1)}{m.group(2)})(", definition)
 
 
-PARAM_LIST = re.compile(r"^(?P<head>.*?\bfunc_[0-9A-F]{8})\((?P<params>.*)\) \{$")
+PARAM_LIST = re.compile(rf"^(?P<head>.*?\b{FUNCTION})\((?P<params>.*)\) \{{$")
 
 
 def fill_parameter_gaps(definition):

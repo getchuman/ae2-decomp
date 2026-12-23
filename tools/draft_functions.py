@@ -32,10 +32,11 @@ import types
 
 import draft_vectors
 import m2c_batch
-from symbols import BUILD_DIR, ROOT
+from symbols import BUILD_DIR, ROOT, function_name
 
 SECONDS, PARTS = 25, 240
-CALL = re.compile(r"\bfunc_[0-9A-F]{8}\b")
+CALL = re.compile(rf"\b{function_name()}\b")
+PROTOTYPE = re.compile(rf"(?!\s)[^{{]*\b{function_name()}\([^{{]*\);")
 # `por rd, $zero, rs` copies a 128-bit register. m2c does not know it, but it knows `move`.
 WIDE_MOVE = re.compile(r"\bpor(\s+)(\$\w+), (?:\$zero, (\$\w+)|(\$\w+), \$zero)")
 TYPES = ("typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; "
@@ -78,7 +79,7 @@ def time_out(*_):
 def add_prototypes(path, called):
     """Replaces the prototypes that m2c guessed. A call with arguments beyond the known signature keeps an open one."""
     lines = path.read_text(encoding="utf-8").split("\n")
-    text = "\n".join(l for l in lines if not re.match(r"(?!\s)[^{]*\bfunc_[0-9A-F]{8}\([^{]*\);", l))
+    text = "\n".join(l for l in lines if not PROTOTYPE.match(l))
     declarations = []
     for name in called:
         if re.search(rf"\b{name}\b", text):
