@@ -1,7 +1,7 @@
 {
   "base_version": "SLUS_206.85",
-  "compiler": null,
-  "cflags": null,
+  "compiler": "ee-gcc2.96",
+  "cflags": "-O2 -G8",
   "versions": {
     "SLUS_206.85": {"label": "NTSC-U", "tag": "US", "sha1": "aede190625b1d96c725b28ca45cd3883ec266b23"},
     "SCES_508.85": {"label": "PAL (English)", "tag": "EN", "sha1": null},

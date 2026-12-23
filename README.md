@@ -13,15 +13,15 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-Nothing is decompiled yet. The tools and the configuration of the American version are in place. The next steps are the
-split of the executable and the search for its compiler.
+Nothing is decompiled yet. The American version splits into functions, and the compiler of the game's own code
+is known, though its exact options are not.
 
 | | State |
 |---|---|
 | Base version | `SLUS_206.85` (NTSC-U) |
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
-| Function list and sizes | none, needs a split of the executable |
-| Compiler and options | unknown |
+| Functions | 9,426, with 2,762,996 bytes of code |
+| Compiler | EE GCC 2.96; the options `-O2 -G8` are provisional ([docs/setup.md](docs/setup.md#5-the-compiler)) |
 | Functions matched | 0 |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
