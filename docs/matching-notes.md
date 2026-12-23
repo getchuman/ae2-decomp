@@ -157,7 +157,7 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   - `mat_set_scale` stores its zeros from register 0.
 - The point (0, 10, 0, 0) is `vec_with_y((s128) 0, 10.0f)`. `func_0013F348`, `func_0013BB50`
 - **Matrices** (`include/matrix_stack.h`): each of the four rows is a memory operand of its own. The product is four separate statements, scaling by
-  three factors is one. `func_001C93B8`, `func_00344C58`, `func_0028AE08`
+  three factors is one. `func_001C93B8`, `func_00344C58`
 - One variable for all the offsets that a function passes to `matrix_translate` gives `mfc1 v1` and `pextlw v0, v1`. `func_001CC2E8`,
   `func_001CB1C8`
 - `int_min` and `int_max` write both results before they have read everything (`"=&r"`). `func_001C7BB0`, `func_002890A0`
