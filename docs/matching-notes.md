@@ -28,6 +28,12 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   result. `func_0013CE50`
 - **The SDK's compiler (2.9-991111-01) jumps to the last call only if no value is returned.** `return f(x);` gives `jal`, and `f(x);` in a
   function without a result gives `j`. `func_0036ECB0`, `func_003701B0`
+- **Integer and float arguments use separate registers**, so the code does not show how they are mixed. `func_00272058` is evidently
+  `(f32, f32, f32, s32)`; 16 older files still declare the integer first. The order decides which argument is set first. `func_002A6DE0`
+- **A draft leaves out an argument that is handed on unchanged**, also when it is the result of the call before.
+  `func_001648B0`, `func_0016A818`, `func_001488C0`
+- **A variable that is used again for something else** gets one register for both; two variables get two. Split or join them when only
+  registers differ.
 
 ## Data
 
@@ -57,6 +63,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   returns the address. `func_003570E8`, `func_0035CC40`
 - **`move $a0,$sp`** is the address of a local structure. m2c takes the stores before the call for more arguments; the
   drafting tools correct that. `func_00100D78`, `func_0024BCD0`
+- **A constant table** is an array of structures, and a search in it a `for` with `break`. `func_00191C98`
 
 ## Branches
 
@@ -69,6 +76,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   `func_003045F8`
 - **`jal` and `b` instead of `return` in each branch**: a `return` in every branch and a common end give different code. Try
   both. `func_001F41B0`
+- **`movn` or `movz` with an `xori` before the branch** comes from nested conditional expressions, or from an `if` that sets the default
+  first. `func_00111278`
+- **Which branch stands first, and whether branches share their end or have copies of it,** follows from the source. `b` or `bnel` where
+  the compiler gives the opposite is a sign to turn the `if` round or to write the end into each branch.
 
 ## Loops
 
@@ -103,6 +114,10 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **`sq v,N(sp)` and then `lwc1 f,N(sp)`** is a component read through a union (`vec_x` and the like in `include/mmi.h`); 422
   functions show it. A cast of a pointer gives register moves instead. `func_0017C480`
 - A local structure that starts with an `s128` and is passed by address: `func_001052C0`.
+- **A global vector that is also read as a number** is a union. A cast to `s128 *` tells the compiler that stores of other types cannot
+  change it, and loads move. `func_002A62D0`
+- **The y and z axis** are `vec_axis_y()` and `vec_axis_z()`: made from the constant register, and the second instruction stays where it is.
+  Other vector instructions may move. `func_001217C0`
 
 ## Instructions of the system
 
@@ -130,12 +145,19 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **Script stack** (`include/script_stack.h`), a guess: arguments are read by an index from the top.
 - `D_003B20A0` is a block that 635 functions use. The addresses behind it, such as `D_003B20E4` and `D_003B2104`, are
   variables of their own: treated as fields of the block, 57 functions came out worse and none better.
+- **A call into a script** (`script_begin`, `script_push`, `script_end`): about 150 functions with 155 KB contain the whole sequence of saving
+  the top, pushing the arguments, calling and restoring. Constants on the way there are read through the union `ScriptValue`; parameters that
+  are numbers are pushed as `s32`. `func_0018DBF0`, `func_001FD5F0`, `func_002C49A8`, `func_00337DC0`
+- **State machines**: `func_001FEE50` gives the owner, `func_001FEE58` the work area, `func_001FEE60` the state; `func_001FEE68` sets the next
+  one, `func_001FEFB8` does a step and `func_001FEEA8` tells whether one runs. The states are a chain of `if`, not a `switch`, and a
+  function that goes to the next state at once calls itself with `return` (`func_0010B710`). `func_00105658`
+- **The ground at a position** (`include/ground.h`): two rays, from 5 above to 35 below and the other way round. `func_001217C0`
 
 ## What still differs
 
 Known and unsolved, so that nobody has to find it twice:
 
-- `bnez` in the game where the compiler gives `bnezl` (`func_001CC9F0`, `func_00223660`).
+- `bnez` in the game where the compiler gives `bnezl` (`func_001CC9F0`, `func_00223660`), and also `func_0011F4B0`, where nothing else differs.
 - Two independent instructions in the opposite order at the end of a function (`func_001D46C8`).
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
 - `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
