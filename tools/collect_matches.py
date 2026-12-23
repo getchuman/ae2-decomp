@@ -1,0 +1,143 @@
+"""Puts matching drafts that are sound into a source folder, one file per function.
+
+usage: python3 tools/collect_matches.py <source folder> [work folder, default build/drafting]
+
+Reads every <drafts>.json that tools/compare_drafts.py wrote next to a folder <drafts> below the work folder. The first
+draft of a function that matches and passes these checks is taken. It must not
+
+- contain a placeholder of m2c (M2C_ERROR and others), or read a register that was never set
+- call a function with fewer arguments than its signature has: the original passes them, and the draft matches only
+  because the value happens to be in the register
+
+Unused declarations and m2c's remarks are removed, and the result is compiled again. Files go to
+<source folder>/m2c/<first four digits>/. Matches with another compiler or other options go to a folder of their own with
+build.flags and build.compiler. A function that already has a file in the source folder is left alone.
+The work folder gets left_out.json (matching functions that were not taken, by reason) and unmatched.txt (functions
+without a file, as a list for the next run of tools/draft_all.sh). tools/build.sh has the last word.
+"""
+import collections
+import json
+import multiprocessing
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+from compare_drafts import compiler_command, is_match, toolchain
+from game import setting
+from symbols import BUILD_DIR, ROOT, function_sizes
+
+NAME = re.compile(r"\b(?:func|D|jtbl)_[0-9A-Fa-f]{6,8}\b")
+PLACEHOLDER = re.compile(r"M2C_ERROR|unset register|saved_reg_|subroutine_arg|\bunksp|"
+                         r"\bM2C_(?!FIELD|BITWISE|UNK)\w+|\bD?MULT\w*_HI|\bCLZ\(")
+signatures = {}
+
+
+def calls(text):
+    """(function, arguments) of each call"""
+    for m in re.finditer(r"\b(func_[0-9A-F]{8})\(", text):
+        at, depth, arguments = m.end(), 1, [""]
+        while depth and at < len(text):
+            c = text[at]
+            depth += (c in "([") - (c in ")]")
+            if c == "," and depth == 1:
+                arguments.append("")
+            elif depth:
+                arguments[-1] += c
+            at += 1
+        yield m[1], [a for a in arguments if a.strip()]
+
+
+def tidy(text, name):
+    """(source, None) or (None, why the draft is not taken)"""
+    start = re.search(rf"(?m)^[A-Za-z_].*?\b{name}\(.*\{{$", text)
+    if not start:
+        return None, "no definition"
+    head, body = text[:start.start()], text[start.start():]
+    if PLACEHOLDER.search(body):
+        return None, "placeholder or unset register"
+    for called, arguments in calls(text[start.end():]):
+        s = signatures.get(called)
+        if s and not s["va"] and len(arguments) < len(s["int"]) + s["fp"]:
+            return None, "call with missing arguments"
+    body = re.sub(r" ?/\* (?:extra\?|irregular|extern) \*/ ?", "", body)
+    body = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", body)).rstrip() + "\n"
+    used, declarations = set(re.findall(r"\w+", body)), []
+    for line in head.splitlines():
+        names = NAME.findall(line)
+        if line.strip() and not line.startswith("#") and not (names and names[0] not in used) \
+                and ("Pair64" not in line or "Pair64" in body):
+            declarations.append(re.sub(r"\s*/\* extern \*/\s*$", "", line).rstrip())
+    include = '#include "common.h"\n'
+    if "M2C_" in body + "".join(declarations):
+        include += '#include "m2c_macros.h"\n'
+    block = "\n".join(dict.fromkeys(declarations)) + "\n\n" if declarations else ""
+    return f"{include}\n{block}{body}", None
+
+
+def pick(job):
+    name, candidates = job
+    why = None
+    for setup, path in candidates:
+        source, problem = tidy(path.read_text(encoding="utf-8"), name)
+        if source is None:
+            why = why or problem
+            continue
+        compiler, options = setup.split("|")
+        result = subprocess.run([*compiler_command(toolchain(compiler), options), "-Wuninitialized", f"-I{ROOT / 'include'}",
+                                 "-S", "-o", os.devnull, "-x", "c", "/dev/stdin"], input=source, capture_output=True, text=True)
+        if result.returncode or "uninitialized" in result.stderr:
+            why = "uninitialized variable" if not result.returncode else why or "does not compile after tidying"
+            continue
+        return name, setup, source, None
+    return name, None, None, why
+
+
+def folder_name(setup, default):
+    if setup == default:
+        return "m2c"
+    compiler, options = setup.split("|")
+    same_compiler = compiler == default.split("|")[0]
+    return "m2c_" + re.sub(r"\W+", "_", options if same_compiler else f"{compiler}_{options}").strip("_")
+
+
+def main():
+    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith("-"):
+        sys.exit(__doc__)
+    target = pathlib.Path(sys.argv[1])
+    work = pathlib.Path(sys.argv[2]) if len(sys.argv) == 3 else BUILD_DIR / "drafting"
+    signatures.update(json.loads((BUILD_DIR / "drafting" / "signatures.json").read_text(encoding="utf-8")))
+    default = f"{setting('compiler')}|{setting('cflags')}"
+    present = {p.stem for p in target.rglob("func_*.c")}
+    candidates = collections.defaultdict(list)
+    for results in sorted(work.rglob("*.json")):
+        if results.with_suffix("").is_dir():
+            for name, reports in json.loads(results.read_text(encoding="utf-8")).items():
+                candidates[name] += [(s, results.with_suffix("") / f"{name}.c") for s, r in reports.items() if is_match(r)]
+    jobs = [(n, sorted(c, key=lambda x: x[0] != default)) for n, c in sorted(candidates.items()) if c and n not in present]
+    with multiprocessing.get_context("fork").Pool((os.cpu_count() + 1) // 2) as pool:
+        picked = pool.map(pick, jobs, chunksize=20)
+    left_out, taken = collections.defaultdict(list), collections.Counter()
+    for name, setup, source, why in picked:
+        if source is None:
+            left_out[why].append(name)
+            continue
+        folder = target / folder_name(setup, default) / name[5:9]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{name}.c").write_text(source, encoding="utf-8", newline="\n")
+        if setup != default:
+            compiler, options = setup.split("|")
+            (folder / "build.flags").write_text(options + "\n")
+            if compiler != setting("compiler"):
+                (folder / "build.compiler").write_text(compiler + "\n")
+        taken[setup] += 1
+        present.add(name)
+    (work / "left_out.json").write_text(json.dumps(left_out, indent=1), encoding="utf-8")
+    unmatched = [n for n in (f"func_{a:08X}" for a in sorted(function_sizes())) if n not in present]
+    (work / "unmatched.txt").write_text("\n".join(unmatched) + "\n", encoding="utf-8")
+    print(f"taken: {dict(taken)}; left out: { {k: len(v) for k, v in left_out.items()} }; without a file: {len(unmatched)}")
+
+
+if __name__ == "__main__":
+    main()

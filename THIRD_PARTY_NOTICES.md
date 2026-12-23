@@ -10,7 +10,7 @@ parts of Sony's SDK, belongs to its copyright holders. The game's binaries and d
 These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-decomp), revision
 `a8304c35f538050cabe6ba3ce3b43f2dd9823b07` (2026-12-22), under the GNU General Public License v3.0 ([LICENSE](LICENSE)).
 
-- Unchanged: `tools/compare_all.py`, `tools/stage_sources.py`, `.gitattributes`.
+- Unchanged: `tools/compare_all.py`, `tools/fix_stack_locals.py`, `tools/stage_sources.py`, `.gitattributes`.
 - Changed on 2026-12-23, so that the game's name, version, compiler and addresses come from `config/versions.json` and
   the executable instead of being Ape Escape 3's: `tools/build.sh`, `tools/check_baserom.py`, `tools/check_one.sh`,
   `tools/check_repo.py`, `tools/compare_obj.py`, `tools/diff_func.py`, `tools/m2c_batch.py`, `tools/prepush.sh`,
