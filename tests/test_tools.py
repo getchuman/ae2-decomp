@@ -128,6 +128,23 @@ class Tools(unittest.TestCase):
                   "    M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg1, s32 *, 8);'))")
         self.assertIn("*(Words3 *)((s8 *)(arg0) + 0x8) = *(Words3 *)(arg1);", self.run_python("-c", script).stdout)
 
+    def changed(self, module, function, text):
+        script = f"import sys, {module}; print({module}.{function}(sys.argv[1]))"
+        return self.run_python("-c", script, text).stdout.rstrip("\n")
+
+    def test_calls_get_the_right_number_of_arguments(self):
+        self.assertEqual(self.changed("draft_vectors", "fix_calls", "M2C_FIELD(a, s32 (**)(s32, s32), 8)(a);"),
+                         "M2C_FIELD(a, s32 (**)(s32), 8)(a);")
+        self.assertEqual(self.changed("draft_vectors", "fix_calls", "f(a, /* extra? */ b, g(c));"), "f(a);")
+
+    def test_locals_inside_the_stack_buffer(self):
+        text = self.changed("draft_vectors", "one_buffer", "    u8 sp[0x20];\n    s32 sp10;\n    f(&sp10, sp10);")
+        self.assertEqual(text, "    u8 sp[0x20];\n    f((sp + 0x10), M2C_FIELD(sp, s32 *, 0x10));")
+
+    def test_one_type_for_a_statement(self):
+        self.assertEqual(self.changed("repair_drafts", "one_type", "    x = M2C_BITWISE(f32, M2C_FIELD(arg0, s128 *, 0x10));"),
+                         "    x = M2C_FIELD(arg0, f32 *, 0x10);")
+
     def test_ignored_parameter(self):
         code = {"func_00200000": ["addiu $a0, $zero, 0x1", "jal func_00200020", "addiu $a1, $zero, 0x2", "jr $ra", "nop"],
                 "func_00200020": ["jr $ra", "addu $v0, $a0, $zero"]}
