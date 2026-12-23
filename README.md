@@ -1,10 +1,10 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-13.74%25-007ec6" alt="NTSC-U: 13.74 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-25.52%25-007ec6" alt="NTSC-U: 25.52 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
-<a href="#status"><img src="https://img.shields.io/badge/named_functions-0.43_%25-2f81f7" alt="Named functions: 0.43 %"></a>
+<a href="#status"><img src="https://img.shields.io/badge/named_functions-8.9_%25-2f81f7" alt="Named functions: 8.9 %"></a>
 <a href="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
@@ -17,9 +17,13 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-Half of the functions match, 4,750 of 9,426. Most of them are small, so that is 13.74 % of the code. Nearly all are
-tidied drafts by m2c: their types are mostly guesses, and only 41 functions have a real name so far. The compiler of the
-game's own code is known. What we learned about it is in [docs/matching-notes.md](docs/matching-notes.md).
+5,795 of the 9,426 functions match, which is a quarter of the code: 25.52 %. That includes the libraries in the game, in
+[src/lib](src/lib): the core of Lua 4.0, the decompression code of zlib 1.1.3, and parts of Sony's SDK and of the C library.
+157 of the functions are kernel calls of a few instructions each. About 840 functions have a real name, nearly all of
+them library code.
+
+The game's own functions are mostly tidied drafts by m2c: their names are addresses, and many types are guesses. Its
+compiler is known, and what we learned about it is in [docs/matching-notes.md](docs/matching-notes.md).
 
 The badges at the top show the share of code bytes matched in each version, as `tools/progress.py` counts it, and the share
 of functions with a real name. PAL means the English release, `SCES_508.85`. Work on PAL and NTSC-J has not started.
@@ -30,7 +34,7 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 4,750 of 9,426 (50.39 %), 379,724 of 2,762,996 bytes of code (13.74 %) |
+| Functions matched | 5,795 of 9,426 (61.48 %), 705,176 of 2,762,996 bytes of code (25.52 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.
