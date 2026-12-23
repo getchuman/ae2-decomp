@@ -2,10 +2,9 @@
 #include "m2c_macros.h"
 
 void func_001B7AF0(s32);
-extern f32 D_00531B80;
 
 void func_002C27C0(s32 arg0) {
-    M2C_FIELD(arg0, f32 *, 0xEF8) = (f32) D_00531B80;
+    M2C_FIELD(arg0, f32 *, 0xEF8) = (f32) 0.10471974f;
     M2C_FIELD(arg0, s32 *, 0xDC4) = 0;
     M2C_FIELD(arg0, s32 *, 0xDCC) = 0;
     M2C_FIELD(arg0, s32 *, 0x9D4) = 0;

@@ -1,9 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-extern f32 D_0052D850;
-extern f32 D_0052D854;
-extern f32 D_0052D858;
 extern M2C_UNK D_0053C078[];
 
 void func_001997E8(void) {
@@ -29,9 +26,9 @@ block_5:
 block_6:
     return;
 block_7:
-    temp_f0 = M2C_FIELD(base_D_0053C078, f32 *, 0x44) * D_0052D850;
+    temp_f0 = M2C_FIELD(base_D_0053C078, f32 *, 0x44) * 0.8f;
     M2C_FIELD(base_D_0053C078, f32 *, 0x44) = temp_f0;
-    if (!(temp_f0 < D_0052D854)) {
+    if (!(temp_f0 < 0.01f)) {
         goto block_6;
     }
     M2C_FIELD(base_D_0053C078, s32 *, 0x3C) = 2;
@@ -57,7 +54,7 @@ block_12:
     M2C_FIELD(base_D_0053C078, s32 *, 0x3C) = 3;
     return;
 block_15:
-    temp_f0_2 = M2C_FIELD(base_D_0053C078, f32 *, 0x44) + D_0052D858;
+    temp_f0_2 = M2C_FIELD(base_D_0053C078, f32 *, 0x44) + 0.1f;
     M2C_FIELD(base_D_0053C078, f32 *, 0x44) = temp_f0_2;
     if (!(temp_f0_2 >= 1.0f)) {
         goto block_6;

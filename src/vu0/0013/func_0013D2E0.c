@@ -8,7 +8,6 @@ void func_00138FA0(s32);
 s32 func_0013D290(s32);
 s32 func_0028EBD8(s32);
 s32 func_002C3218(void);
-extern f32 D_0052CFBC;
 
 void func_0013D2E0(s32 arg0) {
     s128 temp_a1;
@@ -45,7 +44,7 @@ block_8:
     temp_a1 = vec_scale(M2C_FIELD(temp_s0, s128 *, 0x20), M2C_FIELD(temp_s0, f32 *, 0x30));
     M2C_FIELD(temp_s0, s128 *, 0x20) = temp_a1;
     func_001385B0(arg0, temp_a1);
-    M2C_FIELD(temp_s0, f32 *, 0x30) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x30) - D_0052CFBC);
+    M2C_FIELD(temp_s0, f32 *, 0x30) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x30) - 0.02f);
     goto block_14;
 block_10:
     if (M2C_FIELD(temp_s0, s32 *, 8) & 3) {

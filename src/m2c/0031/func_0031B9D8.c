@@ -3,7 +3,6 @@
 
 s32 func_0031BB20(s32, s32);
 f32 func_00336210(f32);
-extern f32 D_0053319C;
 extern s32 D_00535C38;
 
 f32 func_0031B9D8(s32 arg0, s32 arg1) {
@@ -35,7 +34,7 @@ block_9:
     if (arg1 >= arg0) {
         goto block_11;
     }
-    var_f0 = func_00336210(var_f0 + D_0053319C);
+    var_f0 = func_00336210(var_f0 + 3.1415926f);
 block_11:
     return var_f0;
 }

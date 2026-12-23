@@ -3,7 +3,6 @@
 
 void func_001B9B30(s128, f32, f32);
 extern M2C_UNK D_004D17E0[];
-extern f32 D_0052FD7C;
 
 void func_00288058(s32 arg0) {
     M2C_UNK (*temp_v0)();
@@ -23,7 +22,7 @@ block_4:
     if (M2C_FIELD(arg0, s32 *, 0x210) != 5) {
         goto block_6;
     }
-    func_001B9B30(M2C_FIELD(arg0, s128 *, 0x330), M2C_FIELD(arg0, f32 *, 0x2F0) * D_0052FD7C, 40.0f);
+    func_001B9B30(M2C_FIELD(arg0, s128 *, 0x330), M2C_FIELD(arg0, f32 *, 0x2F0) * 2.9999998f, 40.0f);
 block_6:
     return;
 }

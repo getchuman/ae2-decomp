@@ -7,8 +7,6 @@ void func_001BE780(void *, s32, s16, f32, f32);
 extern f32 D_003B2164[];
 extern M2C_UNK D_003E01C0[];
 extern M2C_UNK D_003EC2D8[];
-extern f32 D_0052DE24;
-extern f32 D_0052DE28;
 extern M2C_UNK D_0054A8FC[];
 
 void func_001BF080(void) {
@@ -22,7 +20,7 @@ void func_001BF080(void) {
     s32 value1;
 
     value2 = (s32) base_D_0054A8FC;
-    func_001BE780(value2, (((void *)D_003EC2D8)), 3, ((*(f32 *)base_D_003B2164) * D_0052DE24) + 0.5f, D_0052DE28);
+    func_001BE780(value2, (((void *)D_003EC2D8)), 3, ((*(f32 *)base_D_003B2164) * 0.07f) + 0.5f, 0.6785714f);
     base_D_003E01C0 = D_003E01C0;
     value4 = M2C_FIELD(base_D_003E01C0, s32 *, 4);
     value3 = value4;

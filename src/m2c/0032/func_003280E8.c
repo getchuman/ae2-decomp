@@ -8,8 +8,6 @@ void func_00270088(s32, f32);
 void func_00270160(void);
 s32 func_00270608(s32, s32, f32);
 void func_00270E38(s32, s32);
-extern f32 D_005334D8;
-extern f32 D_005334DC;
 extern s32 D_00536708;
 extern s32 D_00536710;
 
@@ -30,7 +28,7 @@ block_3:
                 func_0026FFF8(-2, 0.0f);
                 func_00270088(-2, func_0026FFA0());
                 func_00270160();
-                func_00270608(-2, 0, D_005334D8);
+                func_00270608(-2, 0, 0.95f);
                 var_v1 = -2;
                 D_00536710 = var_v1;
             } else {
@@ -38,7 +36,7 @@ block_3:
                 func_0026FFF8(-2, 0.0f);
                 func_00270088(-2, func_0026FFA0());
                 func_00270E38((M2C_FIELD(arg1, s32 *, 0x3F0)), -2);
-                func_00270608(-2, 0, D_005334DC);
+                func_00270608(-2, 0, 0.95f);
                 D_00536710 = -3;
             }
         }

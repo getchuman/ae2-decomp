@@ -4,7 +4,6 @@
 void func_001B7AF0(s32);
 s128 func_002AC610(s32, s32, f32, f32);
 void func_002B3FC8(s32, s32);
-extern f32 D_00531ABC;
 
 s32 func_002C1A50(s32 arg0) {
     s32 temp_v1;
@@ -12,7 +11,7 @@ s32 func_002C1A50(s32 arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x364) != 0xF) {
         temp_v1 = M2C_FIELD(arg0, s32 *, 0x97C);
         if ((temp_v1 == 0xB) || (temp_v1 == 0xD)) {
-            func_002AC610(arg0, 1, D_00531ABC, 0.0f);
+            func_002AC610(arg0, 1, 0.4f, 0.0f);
         }
     }
     M2C_FIELD(arg0, s32 *, 0xC0C) = -1;

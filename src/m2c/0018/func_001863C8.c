@@ -7,7 +7,6 @@ s128 func_0026FAF8();
 M2C_UNK func_0026FCD8();
 M2C_UNK func_0026FD40();
 M2C_UNK func_00270608(s32, M2C_UNK, f32);
-extern f32 D_0052D648;
 
 void func_001863C8(s32 arg0, void *arg1) {
     s128 temp_s1;
@@ -26,5 +25,5 @@ void func_001863C8(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x44) = 0;
     func_0026FCD8(M2C_FIELD(arg1, s32 *, 0x4C), temp_s1);
     func_0026FD40(M2C_FIELD(arg1, s32 *, 0x4C), temp_s2);
-    func_00270608(M2C_FIELD(arg1, s32 *, 0x4C), 0, D_0052D648);
+    func_00270608(M2C_FIELD(arg1, s32 *, 0x4C), 0, 0.9f);
 }

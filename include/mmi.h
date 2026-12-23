@@ -233,4 +233,34 @@ static inline s128 vec_with_word_w(s128 v, s32 w) {
     return pcpyld(high, v);
 }
 
+/* One component of a vector as a float, read through memory: sq to the stack, then lwc1. */
+typedef union {
+    s128 v;
+    f32 f[4];
+} VecUnion;
+
+static inline f32 vec_x(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[0];
+}
+
+static inline f32 vec_y(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[1];
+}
+
+static inline f32 vec_z(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[2];
+}
+
+static inline f32 vec_w(s128 v) {
+    VecUnion u;
+    u.v = v;
+    return u.f[3];
+}
+
 #endif
