@@ -51,6 +51,44 @@ static inline s128 vec_to_int(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1
 static inline s128 vec_to_fixed4(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vftoi4.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_from_int(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vitof0.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_from_fixed4(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vitof4.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
+/* From a to b: a * (1 - t) + b * t */
+static inline s128 vec_lerp(s128 a, s128 b, f32 t) {
+    s128 r;
+    f32 rest = 1.0f - t;
+
+    __asm__ volatile("qmtc2 %0,$vf4" : : "r"(t));
+    __asm__ volatile("qmtc2 %0,$vf3" : : "r"(rest));
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b));
+    __asm__ volatile("vmulax.xyzw ACC,$vf1,$vf3x\n\tvmaddx.xyzw $vf1,$vf2,$vf4x");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    return r;
+}
+/* A number added to one component */
+#define VEC_ADD_TO(part) \
+static inline s128 vec_add_to_##part(s128 a, f32 b) { \
+    s128 r; \
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); \
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b)); \
+    __asm__ volatile("vaddx." #part " $vf1,$vf1,$vf2x"); \
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r)); \
+    return r; \
+}
+VEC_ADD_TO(x)
+VEC_ADD_TO(y)
+VEC_ADD_TO(z)
+/* Every component kept from low to high */
+static inline s128 vec_clamp(s128 a, f32 low, f32 high) {
+    s128 r;
+
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("ctc2 %0,$vi21\n\tvnop" : : "r"(high));
+    __asm__ volatile("vminii.xyzw $vf1,$vf1,I");
+    __asm__ volatile("ctc2 %0,$vi21\n\tvnop" : : "r"(low));
+    __asm__ volatile("vmaxi.xyzw $vf1,$vf1,I");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    return r;
+}
 /* A matrix times a vector. The game shows two forms: with the offset of the matrix inside the loads (48 of 381 places), and
    through a pointer, where the result can take over the register of the pointer (78 places). */
 static inline s128 mat_apply(void *m, s128 a) { s128 r_; __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,16+%0\n\tlqc2 $vf7,32+%0\n\tlqc2 $vf8,48+%0" : : "m"(*(s128 *)(m))); __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
@@ -166,6 +204,60 @@ static inline void mat_translation(void *result, void *v) {
     m[0] = row;
     __asm__ volatile("qmfc2 %0,$vf2" : "=r"(last));
     m[3] = last;
+}
+
+/* A random vector with x, y and z from -1 to 1 */
+static inline s128 vec_random_box(void) {
+    s128 r;
+
+    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
+    __asm__ volatile("vrinit R,$vf13x");
+    __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
+    __asm__ volatile("vrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R");
+    __asm__ volatile("ctc2 %0,$vi21" : : "r"(-1.5f));
+    __asm__ volatile("vrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R");
+    __asm__ volatile("vaddi.xyz $vf1,$vf1,I");
+    __asm__ volatile("vadd.xyz $vf1,$vf1,$vf1");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    return r;
+}
+
+/* The first three rows of a matrix times x, y and z of a vector */
+static inline void mat_scale(void *to, void *from, s128 a) {
+    __asm__ volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,16(%0)\n\tlqc2 $vf3,32(%0)\n\tlqc2 $vf4,48(%0)" : : "r"(from));
+    __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
+    __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
+    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
+}
+
+/* Stores the rotation that a function such as func_001B2B10 leaves in the VU0 registers 6 to 8, with no translation */
+static inline void mat_store_rotation(void *to) {
+    __asm__ volatile("sqc2 $vf6,0(%0)\n\tsqc2 $vf7,16(%0)\n\tsqc2 $vf8,32(%0)\n\tsqc2 $vf0,48(%0)" : : "r"(to) : "memory");
+}
+
+/* The inverse of a rotation with a translation: the rows become columns, and the translation is turned back */
+static inline void mat_inverse(void *to, void *from) {
+    s128 x, y, z, w, xy, xy2, zw, zw2;
+
+    __asm__ volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,16(%0)\n\tlqc2 $vf3,32(%0)\n\tlqc2 $vf4,48(%0)" : : "r"(from));
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(x));
+    __asm__ volatile("qmfc2 %0,$vf2" : "=r"(y));
+    __asm__ volatile("qmfc2 %0,$vf3" : "=r"(z));
+    __asm__ volatile("qmfc2 %0,$vf0" : "=r"(w));
+    xy = pextlw(y, x);
+    xy2 = pextuw(y, x);
+    zw = pextlw(w, z);
+    zw2 = pextuw(w, z);
+    x = pcpyld(zw, xy);
+    y = pcpyud(xy, zw);
+    z = pcpyld(zw2, xy2);
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(x));
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(y));
+    __asm__ volatile("qmtc2 %0,$vf3" : : "r"(z));
+    __asm__ volatile("vmula.xyzw ACC,$vf0,$vf0\n\tvmsubax.xyzw ACC,$vf1,$vf4x\n\tvmsubay.xyzw ACC,$vf2,$vf4y\n\t"
+                     "vmsubz.xyzw $vf4,$vf3,$vf4z");
+    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
 }
 
 #endif
