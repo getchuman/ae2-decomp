@@ -40,8 +40,9 @@ contain an address, like `D_0053A1C0`, were changed to this game's addresses.
 - **[GCC](https://gcc.gnu.org/)'s libgcc**, of GCC 3.2, by the Free Software Foundation, in `src/lib/libgcc-3.2/`: GNU General Public License, version 2 or any
   later version, with the exception for linking where a file states it. Used here under version 3, the license of this project. The notices stand
   at the top of each file. `fp-bit.c` has a rounding test from GCC 3.3, marked `ae3-decomp:`; `fp-bit-3.3.c` and `fp-bit-3.3.h` are those of GCC
-  3.3. `tconfig.h` and the files for one function each (`dp_*.c`, `fp_*.c`, `_fixsfdi.c`) were written by ae3-decomp and include the others.
-  `include/gcc/` has ae3-decomp's reduced versions of four of GCC's headers. No changes for this project.
+  3.3. `tconfig.h` and the files for one function each (`dp_*.c`, `fp_*.c`, `_fixsfdi.c`) were written by ae3-decomp and include the others; `_divdi3.c`, `_moddi3.c`,
+  `_muldi3.c`, `_udivdi3.c` and `_umoddi3.c` were written the same way here.
+  `include/gcc/` has ae3-decomp's reduced versions of four of GCC's headers.
 - **[PS2SDK](https://github.com/ps2dev/ps2sdk)** by the PS2DEV project (Gustavo Scotti, Marcus R. Brown and others), revision `e228ff7b`, in
   `src/lib/sdk/ps2sdk/`: Academic Free License 2.0, see [LICENSE](src/lib/sdk/ps2sdk/LICENSE) there. `sif_rpc_queue.c` adapts routines from its `sifrpc.c`.
   No changes for this project except addresses.

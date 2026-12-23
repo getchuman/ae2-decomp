@@ -11,6 +11,7 @@ Known libraries that the game was linked with. Everything here is checked by `to
 | `sdk/991111-01/` | Sony's SDK: SIF, files, CD, IPU, graphics, pads, kernel | 2.9-991111-01, `-O2` |
 | `sdk/kernel/` | kernel calls, interrupt switches, thread helpers | 2.9-991111-01, `-O2` |
 | `sdk/991111-01-no-gcse/` | `strncpy` | 2.9-991111-01, `-O2 -fno-gcse` |
+| `sdk/991111-01-no-gcse-align2/` | string and memory routines with 128-bit loops | 2.9-991111-01, `-O2 -fno-gcse -malign-loops=2` |
 | `sdk/2.96/` | small functions that match with 2.96 only | 2.96, `-O2` |
 | `sdk/ps2sdk/` | queues of remote calls, adapted from PS2SDK | 2.9-991111-01, `-O2` |
 
@@ -26,6 +27,6 @@ compiled code with the game: every reference of all files together has to lead t
 one shared macro (`include/ee_kernel_traps.h`). The number identifies the call, and the names follow ae3-decomp, whose library has the same numbers in
 the same order. `config/original_asm.txt` lists the stubs, and `tools/progress.py` says how many of the matched functions they are.
 
-**Left out for now.** The two loops over the data cache (0039D370, 0039D4B0) consist mostly of `cache` instructions. `DIntr` (003A5420) differs in its last
+**Left out for now.** `DIntr` (003A5420) differs in its last
 branch. Kernel call 0 (0039C700) is not included, because the compiler writes the number 0 with another instruction. newlib's `vfprintf`, `dtoa`, `vfscanf` and `strtod`
 differ in the same detail, see [matching-notes.md](../../docs/matching-notes.md). `abort` (00391D70) is identical too, but the split joins it with the function after it, `atexit`.

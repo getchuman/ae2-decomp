@@ -829,3 +829,7 @@ InitThread = 0x0039DA38; // type:func
 __umoddi3 = 0x0038F000; // type:func called by strtol and strtoul
 __udivdi3 = 0x003A6758; // type:func called by strtol and strtoul
 __muldi3 = 0x0038EF88; // type:func called by strtol and strtoul
+_sceSDC = 0x0039D370; // type:func called by SyncDCache
+_sceIDC = 0x0039D4B0; // type:func called by InvalidDCache
+__divdi3 = 0x003A5A30; // type:func
+__moddi3 = 0x003A60C8; // type:func

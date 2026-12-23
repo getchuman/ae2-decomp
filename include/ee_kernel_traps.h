@@ -61,6 +61,20 @@ static inline void ee_exit_handler(void)
     __asm__ volatile ("sync.l\n\tei");
 }
 
+/* One cache operation on a line of the data cache; the lowest bit of the address selects the way. */
+#define EE_CACHE(operation, way, index) EE_CACHE_(operation, way, index)
+#define EE_CACHE_(operation, way, index) __asm__ volatile ("cache " #operation "," #way "(%0)" : : "r"(index))
+#define DXLTG 0x10  /* reads the tag of a line */
+#define DXWBIN 0x14 /* writes a line back and drops it */
+#define DXIN 0x16   /* drops a line */
+
+static inline unsigned int ee_tag_lo(void) /* reads the register that DXLTG fills */
+{
+    unsigned int tag;
+    __asm__ volatile ("mfc0 %0,$28" : "=r"(tag));
+    return tag;
+}
+
 static inline void ee_sync_p(void)
 {
     __asm__ volatile ("sync.p");

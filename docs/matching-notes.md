@@ -101,14 +101,16 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 
 ## Instructions of the system
 
-`syscall`, `mfc0`, `mtc0`, `di`, `ei` and `sync.p` have no form in C. `include/ee_kernel_traps.h` has them as macros and small helpers.
+`syscall`, `mfc0`, `mtc0`, `di`, `ei` and `sync.p` and `cache` have no form in C. `include/ee_kernel_traps.h` has them as macros and small helpers.
 
 - **A kernel call stub** is a C function around the shared macro: `CALL0(name, number)`. The number and the arguments stand in fixed registers.
   Name it by its number. `ResetEE`
 - **In other functions only the single instruction is a helper**, and everything around it stays C. `DisableIntc`
 - **The status register is read and masked in two statements** (`enabled = ee_status(); enabled &= STATUS_EIE;`): in one, the result gets another
   register. `EnableDmac`
-- **An interrupt handler ends with `sync.l` and `ei`** in one statement, `ee_exit_handler()`. `func_001A7F28`
+- **Loops over the cache** are C as well, with one helper for each `cache`. `_sceSDC`
+- **An interrupt handler ends with `sync.l` and `ei`** in one statement, the only helper with two instructions: with two statements the
+  compiler puts other code around them. `ee_exit_handler()`. `func_001A7F28`
 
 ## Structures
 

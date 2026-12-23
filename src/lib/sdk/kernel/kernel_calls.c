@@ -1,5 +1,5 @@
 /* The EE kernel's system calls, 0039C710 to 0039CF9F, in the order of the executable (0039C700, call 0, is left
-   out: GCC writes the number 0 with another instruction). Each is one C function around the syscall instruction
+   out: the compiler writes the number 0 with another instruction). Each is one C function around the syscall instruction
    (include/ee_kernel_traps.h). The number of the call is what identifies it; a func_ name means that the number alone does not.
    matching device: the kernel wants the number and the arguments in fixed registers. */
 #include "common.h"
