@@ -1,0 +1,8 @@
+#include "common.h"
+
+s128 func_0013D028(s32);
+s32 func_001DA910(s32, s32);
+
+s128 func_0013FEB8(s32 arg0) {
+    return func_0013D028(*(s32 *)func_001DA910(arg0, 0));
+}

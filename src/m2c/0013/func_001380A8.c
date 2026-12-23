@@ -1,0 +1,11 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+void func_00137F38(s32, s32, s128, s32);
+
+void func_001380A8(s32 arg0, s32 arg1, s128 arg2, s32 arg3, f32 fparg0) {
+    func_00137F38(arg0, arg1, arg2, arg3);
+    if (fparg0 > 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x2C) = fparg0;
+    }
+}

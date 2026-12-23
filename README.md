@@ -13,16 +13,16 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-Nothing is decompiled yet. The American version splits into functions, and the compiler of the game's own code
-is known, though its exact options are not.
+The first 2,691 functions match, most of them small: 4.70 % of the code. They are drafts by m2c, so their types are
+mostly guesses and nothing has a real name yet. The compiler of the game's own code is known.
 
 | | State |
 |---|---|
 | Base version | `SLUS_206.85` (NTSC-U) |
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
-| Compiler | EE GCC 2.96; the options `-O2 -G8` are provisional ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 0 |
+| Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
+| Functions matched | 2,691 of 9,426 (28.55 %), 129,804 of 2,762,996 bytes of code (4.70 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.
