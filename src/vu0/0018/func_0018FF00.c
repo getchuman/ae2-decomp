@@ -1,0 +1,64 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+
+s128 func_001A41B0(s32);
+s32 func_00342F38(s128);
+void func_00342FC0(f32, s32, s128, s32);
+f64 func_003818F8(s32, s32);
+s32 func_00381960(s32, s32);
+void func_00381B50(s32, f64);
+extern M2C_UNK D_004F90D0[];
+extern M2C_UNK D_004F90E0[];
+extern M2C_UNK D_004F90F0[];
+extern M2C_UNK D_004F9100[];
+
+s32 func_0018FF00(s32 arg0) {
+    u8 sp[0x30];
+    f32 temp_f20;
+    f32 var_f12;
+    s128 temp_s0;
+    s128 temp_s1;
+    s128 temp_s2;
+    s32 var_v0;
+    s32 var_v0x;
+
+    temp_s1 = func_001A41B0(func_00381960(arg0, 1));
+    temp_f20 = (f32) (func_003818F8(arg0, 2));
+    temp_s0 = func_001A41B0(func_00381960(arg0, 3));
+    temp_s2 = func_001A41B0(func_00381960(arg0, 4));
+    func_00342FC0(temp_f20, func_00342F38(temp_s1), temp_s0, (s32) sp);
+    if (vec_equal(temp_s2, M2C_FIELD((void *)D_004F90D0, s128 *, 0)) != 0) {
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x18)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x1C)));
+        func_00381B50(arg0, M2C_FIELD(sp, f32 *, 0x20));
+        return 3;
+    }
+    if (vec_equal(temp_s2, M2C_FIELD((void *)D_004F90E0, s128 *, 0)) != 0) {
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x0)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x4)));
+        func_00381B50(arg0, M2C_FIELD(sp, f32 *, 0x8));
+        return 3;
+    }
+    if (vec_equal(temp_s2, M2C_FIELD((void *)D_004F90F0, s128 *, 0)) != 0) {
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0xC)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x10)));
+        func_00381B50(arg0, M2C_FIELD(sp, f32 *, 0x14));
+        return 3;
+    }
+    if (vec_equal(temp_s2, M2C_FIELD((void *)D_004F9100, s128 *, 0)) != 0) {
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x0)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x4)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x8)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0xC)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x10)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x14)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x18)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x1C)));
+        func_00381B50(arg0, (M2C_FIELD(sp, f32 *, 0x20)));
+        var_v0 = 9;
+    } else {
+        var_v0 = 3;
+    }
+    return var_v0;
+}
