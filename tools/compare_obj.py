@@ -163,8 +163,10 @@ class Comparison:
         self.uses = []  # (code section, offset, data section, item start, retail address)
         self.starts = self.item_starts()
         self.lengths = {}
+        self.outside = []  # like uses, for an address in front of the data section: table[i - 257]
         for index in obj.functions:
             self.link(index)
+        self.check_outside()
         self.check_layout()
         self.check_constant_order()
 
@@ -279,6 +281,9 @@ class Comparison:
             address = own_address()
             if address is None:
                 return None
+            if value + addend < 0:
+                self.outside.append((index, offset, section, value + addend, address))
+                return address
             problem = self.item_difference(section, value + addend, address)
             if problem:
                 trouble[offset] = problem
@@ -322,6 +327,17 @@ class Comparison:
                 target = place(sym, sext16(insn) << 2, lambda: None)
                 value = None if target is None or here is None else (target - (here + 4)) >> 2
             fields[offset] = value, FIELD.get(kind, 0xFFFFFFFF)
+
+    def check_outside(self):
+        """For `table[i - 257]` the compiler may write the address of table - 257 entries, in front of the object's data. There
+        is nothing to compare there. It is right if a reference to compared data puts the section at the same place."""
+        placed = {(section, address - start) for index, offset, section, start, address in self.uses
+                  if offset not in self.trouble[index]}
+        for index, offset, section, start, address in self.outside:
+            if (section, address - start) not in placed:
+                self.trouble[index].setdefault(
+                    offset, f"{self.obj.sections[section]['name']}-0x{-start:X} has no contents to compare, and no other "
+                            f"reference puts the section at {address - start:08X}")
 
     def check_layout(self):
         """One item has one address, and different items do not share bytes, or this object cannot be linked."""

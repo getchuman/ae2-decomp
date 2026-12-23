@@ -7,6 +7,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -144,6 +145,20 @@ class Tools(unittest.TestCase):
     def test_one_type_for_a_statement(self):
         self.assertEqual(self.changed("repair_drafts", "one_type", "    x = M2C_BITWISE(f32, M2C_FIELD(arg0, s128 *, 0x10));"),
                          "    x = M2C_FIELD(arg0, f32 *, 0x10);")
+
+    def test_address_in_front_of_the_data(self):
+        """table[i - 257]: right only if compared data puts the section at the same place."""
+        import compare_obj
+
+        def trouble(uses):
+            c = object.__new__(compare_obj.Comparison)
+            c.obj = types.SimpleNamespace(sections={5: {"name": ".rodata"}})
+            c.uses, c.trouble, c.outside = uses, {1: {}}, [(1, 0x30, 5, -0x404, 0x52FBFC)]
+            c.check_outside()
+            return c.trouble[1]
+        self.assertEqual(trouble([(1, 0x10, 5, 0x80, 0x530080)]), {})
+        self.assertIn(0x30, trouble([(1, 0x10, 5, 0x80, 0x530084)]))
+        self.assertIn(0x30, trouble([]))
 
     def test_ignored_parameter(self):
         code = {"func_00200000": ["addiu $a0, $zero, 0x1", "jal func_00200020", "addiu $a1, $zero, 0x2", "jr $ra", "nop"],
