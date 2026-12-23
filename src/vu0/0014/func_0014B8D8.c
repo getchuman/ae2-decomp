@@ -19,7 +19,7 @@ void func_0014EC68(s32, s32);
 void func_0017CA68(s32, s32);
 void func_00192E70(s32);
 s128 func_001B79C0(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 
 void func_0014B8D8(s32 arg0, s32 arg1) {
     s128 temp_v0_2;
@@ -48,7 +48,7 @@ void func_0014B8D8(s32 arg0, s32 arg1) {
     case 1:
         func_00139768(temp_s1);
         if (!(M2C_FIELD(arg1, s32 *, 0xC) & 3)) {
-            func_00272058(0x14, 0.6f, 14.0f, 0.0f);
+            func_00272058(0.6f, 14.0f, 0.0f, 0x14);
         }
         if (M2C_FIELD(arg1, s32 *, 0xC) == 0xA) {
             func_0014EC68(arg1, 1);

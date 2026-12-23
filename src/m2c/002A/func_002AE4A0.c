@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s128 func_001B79C0(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 void func_0029BC90(s32, s32, s32, f32);
 void func_002B3700(s32, f32);
 s128 func_002B3D88(s32, s32);
@@ -27,7 +27,7 @@ block_5:
     M2C_FIELD(arg0, f32 *, 0x9A8) = (f32) (M2C_FIELD(arg0, f32 *, 0x9A8) * 0.6f);
     M2C_FIELD(arg0, s32 *, 0x97C) = 0;
     M2C_FIELD(arg0, s32 *, 0x518) = 0;
-    func_00272058(0xD, 0.8f, 14.0f, M2C_FIELD(arg0, f32 *, 0x9A4));
+    func_00272058(0.8f, 14.0f, M2C_FIELD(arg0, f32 *, 0x9A4), 0xD);
     func_002B3D88(arg0, 0);
     func_001B79C0(0x71);
     func_001B79C0(0xD3);
@@ -46,7 +46,7 @@ block_8:
     M2C_FIELD(arg0, s32 *, 0x960) = 0;
     M2C_FIELD(arg0, s32 *, 0x95C) = 0;
     func_0029BC90(arg0, 0x77, 2, 1.0f);
-    func_00272058(0xD, 0.8f, 14.0f, 0.0f);
+    func_00272058(0.8f, 14.0f, 0.0f, 0xD);
     func_002B3D88(arg0, 0);
     func_001B79C0(0x71);
     func_001B79C0(0xD3);

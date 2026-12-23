@@ -29,7 +29,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **The SDK's compiler (2.9-991111-01) jumps to the last call only if no value is returned.** `return f(x);` gives `jal`, and `f(x);` in a
   function without a result gives `j`. `func_0036ECB0`, `func_003701B0`
 - **Integer and float arguments use separate registers**, so the code does not show how they are mixed. `func_00272058` is evidently
-  `(f32, f32, f32, s32)`; 16 older files still declare the integer first. The order decides which argument is set first. `func_002A6DE0`
+  `(f32, f32, f32, s32)`. The order decides which argument is set first. `func_002A6DE0`
 - **A draft leaves out an argument that is handed on unchanged**, also when it is the result of the call before.
   `func_001648B0`, `func_0016A818`, `func_001488C0`
 - **A variable that is used again for something else** gets one register for both; two variables get two. Split or join them when only
