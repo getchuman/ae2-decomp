@@ -1,6 +1,10 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-8.15%25-007ec6" alt="NTSC-U: 8.15 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/named_functions-0.0_%25-2f81f7" alt="Named functions: 0.0 %"></a>
 <a href="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
@@ -13,8 +17,11 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-4,278 functions match, most of them small: 11.16 % of the code. Most are drafts by m2c, so their types are
-mostly guesses, and only Sony's vector library ([src/lib_vu0](src/lib_vu0/README.md)) has real names yet. The compiler of the game's own code is known.
+The first 3,716 functions match, most of them small: 8.15 % of the code. They are drafts by m2c, so their types are
+mostly guesses and nothing has a real name yet. The compiler of the game's own code is known.
+
+The badges at the top show the share of code bytes matched in each version, as `tools/progress.py` counts it, and the share
+of functions with a real name. PAL means the English release, `SCES_508.85`. Work on PAL and NTSC-J has not started.
 
 | | State |
 |---|---|
@@ -22,7 +29,7 @@ mostly guesses, and only Sony's vector library ([src/lib_vu0](src/lib_vu0/README
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 4,278 of 9,426 (45.39 %), 308,412 of 2,762,996 bytes of code (11.16 %) |
+| Functions matched | 3,716 of 9,426 (39.42 %), 225,228 of 2,762,996 bytes of code (8.15 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.
@@ -55,8 +62,7 @@ cp /path/to/SLUS_206.85 baserom/                    # the executable from your o
 python3 tools/check_baserom.py                      # checks the SHA-1
 ```
 
-Every step from there to the first matching function: [docs/setup.md](docs/setup.md). Which C gives which instructions:
-[docs/matching-notes.md](docs/matching-notes.md).
+Every step from there to the first matching function: [docs/setup.md](docs/setup.md).
 
 ## What comes from ae3-decomp
 
