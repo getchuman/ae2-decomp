@@ -1,5 +1,6 @@
 #ifndef MATRIX_STACK_H
 #define MATRIX_STACK_H
+#include "float_minmax.h"
 #include "common.h"
 #include "mmi.h"
 #include "sprite.h"
@@ -236,7 +237,7 @@ static inline void matrix_rotate_z(f32 angle) {
 static inline void matrix_align(s128 v) {
     vu0_save_8();
     __asm__ volatile("qmtc2 %0,$vf3" : : "r"(v));
-    if (__builtin_fabsf(low_float(prot3w(v))) < 0.9f) {
+    if (float_abs(low_float(prot3w(v))) < 0.9f) {
         __asm__ volatile("vsub.xzw $vf1,$vf0,$vf0");
         __asm__ volatile("vsub.w $vf3,$vf0,$vf0");
         __asm__ volatile("vaddw.y $vf1,$vf0,$vf0w");

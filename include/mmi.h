@@ -145,8 +145,9 @@
 #define NEEDS_128_BITS(v) typedef char needs_128_bits[sizeof(v) == 16 ? 1 : -1]
 #define low_word(v) ({ s32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
 #define low_float(v) ({ f32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
-/* all ones if the vector is not zero, else 0. 298 functions show this sequence.
-   The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference */
+/* all ones if the vector is not zero, else 0. 298 functions show this block, always with these six instructions.
+   The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference. The conditional
+   move belongs to it: written as an if, the compiler moves other instructions in between. */
 static inline s32 vec_is_nonzero(s128 v) {
     s32 r, p;
     s128 e;
@@ -154,7 +155,7 @@ static inline s32 vec_is_nonzero(s128 v) {
     __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
-    if (p == 0) r = 0;
+    __asm__("movz %0,$0,%1" : "+r"(r) : "r"(p));
     return r;
 }
 /* all ones if the vector is zero, else 0. 298 functions show this sequence.
@@ -166,7 +167,7 @@ static inline s32 vec_is_zero(s128 v) {
     __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
     __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
-    if (p != 0) r = 0;
+    __asm__("movn %0,$0,%1" : "+r"(r) : "r"(p));
     return r;
 }
 /* 1 if two 128-bit values are equal; 213 functions show this sequence. Only the comparison and the packing need inline assembly */

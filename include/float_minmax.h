@@ -2,6 +2,15 @@
 #define FLOAT_MINMAX_H
 #include "common.h"
 
+/* matching device: the absolute value with abs.s in inline assembly. The compiler can produce abs.s by itself (fabsf), but then it
+   loads the constant of a comparison before it. The game loads the constant after abs.s in 90 places and before it in 12, so the
+   original probably did the same as here; that is an inference. It has to be volatile: without, as many drafts get worse as
+   better (22 and 22), with it 47 get better and 12 worse. Use fabsf where that matches. func_001539B8 */
+static inline f32 float_abs(f32 x) {
+    __asm__ volatile("abs.s %0,%1" : "=f"(x) : "f"(x));
+    return x;
+}
+
 /* matching device: the smaller or larger of two floats in one instruction; 213 functions contain min.s or max.s. The C compiler never
    uses them for a comparison, so inline assembly in the original is an inference. The <? and >? operators of g++ also give
    them, in case the source turns out to be C++. */

@@ -89,6 +89,8 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **`x += 1` in each branch** keeps separate additions; one constant chosen first and added afterwards does not. `func_00138668`, `func_0017C5F8`
 - **`if (counter-- > 0)`** tests the old value and stores the new one. `func_0014B8D8`
 - **An early `return`** replaces a result variable with a default when the game sets the value only on the way out. `func_001B73E0`
+- **`movn` and `movz` come from a plain `if`**: `if (p->used != 0) n++;` gives `addiu`, `movn`. Written as `n = used ? n + 1 : n`, the
+  compiler adds the result of the comparison instead (`sltu`, `addu`). `func_00188F20`, `func_0035DA80`
 
 ## Loops
 
@@ -129,6 +131,16 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **The y and z axis** are `vec_axis_y()` and `vec_axis_z()`: made from the constant register, and the second instruction stays where it is.
   Other vector instructions may move. `func_001217C0`
 - **A vector with only y set** goes through an inline function that takes the address of the number. `func_00176868`, `func_00176B18`
+- **A helper decides over many functions at once**: where drafts with one helper almost never match, the form of the helper is wrong. Found
+  this way:
+  - `vec_with_w` and `vec_with_z` change the vector in place, the result keeps its register. `func_0035EE80`, `func_00178440`
+  - `vec_equal` is two statements that are not volatile. `func_00304118`
+  - `vec_is_zero` and `vec_is_nonzero` have the conditional move inside the assembly block. `func_001941C0`, `func_00229568`
+  - `vec_normalize_xz` returns its result in its parameter. `func_00121160`
+  - `vec_negate` is a helper of its own: the -1 is loaded after the vector is in the VU0. `func_00215438`
+  - `random_below` loads the seed with a statement of its own. `func_00141240`, `func_00155010`
+  - `mat_set_scale` stores its zeros from register 0.
+- The point (0, 10, 0, 0) is `vec_with_y((s128) 0, 10.0f)`. `func_0013F348`, `func_0013BB50`
 
 ## Instructions of the system
 
@@ -142,6 +154,9 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **Loops over the cache** are C as well, with one helper for each `cache`. `_sceSDC`
 - **An interrupt handler ends with `sync.l` and `ei`** in one statement, the only helper with two instructions: with two statements the
   compiler puts other code around them. `ee_exit_handler()`. `func_001A7F28`
+- **`min.s`, `max.s` and `abs.s`** (`include/float_minmax.h`): the game keeps them in place, as volatile assembly does; a clamp loads both limits
+  first. `func_001AD7C0`, `func_001E8E18`. For `abs.s` the constant of a comparison is loaded after it in 90 places and before it in 12: `float_abs`
+  for the first, `fabsf` for the second. `func_001539B8`, `func_00148F20`
 
 ## Structures
 
@@ -169,12 +184,13 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 Known and unsolved, so that nobody has to find it twice:
 
 - `bnez` in the game where the compiler gives `bnezl` (`func_001CC9F0`, `func_00223660`), and also `func_0011F4B0`, where nothing else differs.
-- Two independent instructions in the opposite order at the end of a function (`func_001D46C8`).
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
 - `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
   puts the load before the `jr`.
 - `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
   `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
-- `move` of the first argument and the instruction next to it in the opposite order at the start of a function (`func_0010F1D8`, `func_00120638`,
-  `func_00101FF8`; about ten functions). Types, copies and other loop or branch forms change nothing.
+- `daddu $a0, $s0, $zero` before the call and `daddu $s1, $v0, $zero` in its delay slot, where the compiler gives them the other way round
+  (`func_0010F1D8`, `func_0010E660`, `func_0010D880`; about 60 functions, mostly the ones that ask for owner and work area). Both moves have the same
+  priority in the last scheduling. The order of the game results if there is one more move between the return value and its variable, which
+  is deleted later. No types, copies, inline functions, small structures or C++ forms that were tried leave such a move.
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
