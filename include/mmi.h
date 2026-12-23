@@ -37,7 +37,7 @@
 #define pmaxh(a, b) ({ s128 r_; __asm__("pmaxh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define pinteh(a, b) ({ s128 r_; __asm__("pinteh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define qfsrv(a, b) ({ s128 r_; __asm__("qfsrv %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
-#define ppacwn(a, b) ({ s128 r_; __asm__("nop\n\tppacw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
+#define ppacwn(a, b) ({ s128 r_; __asm__ volatile("nop"); __asm__("ppacw %0,%2,%1" : "=r"(r_) : "r"(b), "r"(a)); r_; })
 #define pextlw_0b(b) ({ s128 r_; __asm__("pextlw %0,$0,%1" : "=r"(r_) : "r"(b)); r_; })
 #define pextlw_a0(a) ({ s128 r_; __asm__("pextlw %0,%1,$0" : "=r"(r_) : "r"(a)); r_; })
 #define pextlw_00() ({ s128 r_; __asm__("pextlw %0,$0,$0" : "=r"(r_)); r_; })
@@ -178,9 +178,13 @@ static inline s32 vec_equal(s128 a, s128 b) {
 
 /* A vector of four floats. An inline function: the game packs x and y first, then z and w. */
 static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
-    s128 low = ppacw(y, x);
-    s128 high = ppacw(w, z);
-    return ppacwn(high, low);
+    s128 low, high;
+
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(x), "r"(y));
+    __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(z), "r"(w));
+    __asm__ volatile("nop");
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(low), "r"(high));
+    return low;
 }
 
 /*

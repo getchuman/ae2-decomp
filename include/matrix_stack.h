@@ -159,7 +159,7 @@ static inline Matrix *matrix_top(void) {
 
 #define matrix_depth() MATRIX_DEPTH
 
-/* The product of two quaternions, x, y, z and w. This and the two below are not in a function that matches yet. */
+/* The product of two quaternions, x, y, z and w. This and the one below are not in a function that matches yet. */
 static inline s128 quat_mul(s128 a, s128 b) {
     s128 r;
 
@@ -206,19 +206,25 @@ static inline s128 quat_normalize(s128 a) {
     return r;
 }
 
-/* Four floats from 0 to 255 as the bytes of a word; 94 functions use it. */
-static inline s32 vec_to_rgba(s128 v) {
+/* Four floats from 0 to 255 as the bytes of a word, which goes to the four places from 0x60; 146 places show it, always with
+   the same offset, so p is one structure. */
+static inline void set_colors(void *p, s128 v) {
+    s32 *colors = (s32 *)((u8 *)p + 0x60);
     s128 r;
-    s32 c;
+    s32 color;
+
     __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
     __asm__ volatile("qmtc2 %0,$vf1" : : "r"(v));
     __asm__ volatile("vftoi0.xyzw $vf1,$vf1");
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     __asm__("ppach %0,$0,%1" : "=r"(r) : "r"(r));
     __asm__("ppacb %0,$0,%1" : "=r"(r) : "r"(r));
-    c = (s32) r;
+    color = (s32) r;
+    colors[0] = color;
+    colors[1] = color;
+    colors[2] = color;
+    colors[3] = color;
     __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
-    return c;
 }
 
 /* Stores the matrix that func_001B2B10 leaves in vf6, vf7 and vf8, with 0, 0, 0, 1 as the last row. */

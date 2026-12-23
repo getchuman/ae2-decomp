@@ -332,7 +332,9 @@ SAVED = {
     "quat_normalize": (2, "qmtc2.ni A, $vf1|vmul.xyzw $vf2, $vf1, $vf1|vmulax.w $ACC, $vf0, $vf2x|vmadday.w $ACC, $vf0, $vf2y|"
                           "vmaddaz.w $ACC, $vf0, $vf2z|vmaddw.w $vf2, $vf0, $vf2w|vrsqrt $Q, $vf0w, $vf2w|vwaitq|"
                           "vmulq.xyzw $vf1, $vf1, $Q|qmfc2.ni D, $vf1", None),
-    "vec_to_rgba": (1, "qmtc2.ni A, $vf1|vftoi0.xyzw $vf1, $vf1|qmfc2.ni D, $vf1|ppach D, $zero, D|ppacb D, $zero, D", None),
+    "set_colors": (1, "qmtc2.ni A, $vf1|vftoi0.xyzw $vf1, $vf1|qmfc2.ni D, $vf1|ppach D, $zero, D|ppacb D, $zero, D|"
+                      "por E, $zero, D|dsll32 F, E, 0|dsra32 F, F, 0|sw F, 0x6C(P)|sw F, 0x60(P)|sw F, 0x64(P)|sw F, 0x68(P)",
+                   None),
 }
 
 
@@ -351,7 +353,7 @@ def saved_steps(name):
 
 def as_pattern(step):
     escaped = re.escape(step)
-    return re.sub(r"(?<![\w$])([ABDPQ])(?!\w)", lambda m: f"(?P<{m[1]}>{REGISTER})", escaped)
+    return re.sub(r"(?<![\w$])([ABDEFPQ])(?!\w)", lambda m: f"(?P<{m[1]}>{REGISTER})", escaped)
 
 
 def follow(codes, start, steps, reach=14):
@@ -360,7 +362,7 @@ def follow(codes, start, steps, reach=14):
     for step in steps:
         for j in range(i, min(i + reach, len(codes))):
             pattern, seen = as_pattern(step), set()
-            for group in "ABDPQ":
+            for group in "ABDEFPQ":
                 name = f"(?P<{group}>{REGISTER})"
                 if group in found:
                     pattern = pattern.replace(name, re.escape(found[group]))
@@ -427,24 +429,15 @@ def join_matrix_steps(body):
                 if not result:
                     continue
                 places, found = result
-                if "P" in found:
+                if "Q" in found:
                     for group, step in (("P", "lqc2 $vf5, "), ("Q", "sqc2 $vf1, ")):
                         end = next(p for p in places if codes[p].startswith(step))
                         places = places + (top_address(codes, end, found[group]) or [])
                 at = next(p for p in sorted(places) if "D" in found and codes[p].startswith("qmfc2")
                           or "D" not in found and found["A"] in codes[p] and not codes[p].startswith("vsqd"))
                 operands = [found[g] for g in "DAB" if g in found]
-                if name == "vec_to_rgba":  # the result is widened as an s32
-                    last = max(p for p in places if codes[p].startswith("ppacb"))
-                    for j in range(last + 1, min(last + 14, len(lines))):
-                        m = codes[j] and re.fullmatch(rf"por (\$\w+), \$zero, {re.escape(found['D'])}", codes[j])
-                        if m:
-                            wide = follow(codes, j, [f"dsll32 D, {m[1]}, 0", f"dsra32 {'D'}, D, 0"])
-                            if wide:
-                                put(lines, wide[0][0], "nop")
-                                put(lines, wide[0][1], f"move {wide[1]['D']}, {found['D']}")
-                                put(lines, j, "nop")
-                            break
+                if name == "set_colors":  # a statement, at the place of the first store
+                    operands, at = [found["P"], found["A"]], next(p for p in places if codes[p].startswith("sw "))
                 replace(places, f"{name} {', '.join(operands)}", at)
                 break
         codes = codes_now()
@@ -531,10 +524,11 @@ def install():
             add(helper, len(operands) - 1)
     for name in ("matrix_translate", "matrix_scale", "matrix_scale_vec", "matrix_multiply"):
         add_statement(name, 1)
+    add_statement("set_colors", 2)
     for name in ("matrix_push", "matrix_identity"):
         add_statement(name, 0)
     for name, count, kind in (("matrix_depth", 0, Type.s32), ("matrix_top", 0, Type.ptr), ("quat_mul", 2, Type.reg128),
-                              ("quat_normalize", 1, Type.reg128), ("vec_to_rgba", 1, Type.s32)):
+                              ("quat_normalize", 1, Type.reg128)):
         add(name, count, kind)
     for name, count, kind in (("random_unit", 0, Type.f32), ("random_below", 1, Type.s32), ("random_bits", 1, Type.u32),
                               ("vec_zero", 0, Type.reg128), ("vec_equal", 2, Type.s32), ("low_word", 1, integer32),
