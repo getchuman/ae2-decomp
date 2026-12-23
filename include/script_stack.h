@@ -59,6 +59,11 @@ static inline s128 script_int(s32 value) {
     return ppacw_0b(ppacw_0b(value));
 }
 
+/* a 64-bit value, a handle or a pointer with more to it, as a script value */
+static inline s128 script_long(s64 value) {
+    return pcpyld_0b(value);
+}
+
 /* The function of an object that receives messages: (object, message, first argument). */
 typedef s32 (*ScriptReceiver)();
 #define SCRIPT_RECEIVER(object) (*(ScriptReceiver *) ((s32) (object) + 0x38))

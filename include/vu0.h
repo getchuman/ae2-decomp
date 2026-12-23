@@ -68,6 +68,18 @@ static inline void mat_copy_rows(void *to, void *from) {
 }
 /* vf0: 0, 0, 0, 1 */
 #define vec_unit_w() ({ s128 r_; __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r_)); r_; })
+/* The y axis (0, 1, 0, 0) and the z axis (0, 0, 1, 0), made from it. The second instruction is volatile too: the game never moves
+   another instruction in between, as 59 functions show. */
+static inline s128 vec_axis_y(void) {
+    s128 r = vec_unit_w();
+    __asm__ volatile("pcpyud %0,%1,$0" : "=r"(r) : "r"(r));
+    return r;
+}
+static inline s128 vec_axis_z(void) {
+    s128 r = vec_unit_w();
+    __asm__ volatile("pextuw %0,$0,%1" : "=r"(r) : "r"(r));
+    return r;
+}
 /* The random number generator of the VU0; 284 functions show it. Its state is kept in memory between two draws. That the
    original used inline assembly here is an inference: the compiler has no VU0 registers. */
 /* a random number from 0 to 1 */
