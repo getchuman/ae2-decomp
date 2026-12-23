@@ -332,13 +332,12 @@ static inline s128 quat_normalize(s128 a) {
 }
 
 /* Four floats from 0 to 255 as the bytes of a word, which every corner gets. 146 places show it, always at the same offset. */
-static inline void set_colors(void *p, s128 v) {
-    Sprite *sprite = p;
-    s128 r;
+static inline void set_colors(Sprite *sprite, s128 v) {
+    s128 r = v;
     s32 color;
 
     __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
-    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(v));
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(r));
     __asm__ volatile("vftoi0.xyzw $vf1,$vf1");
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     __asm__("ppach %0,$0,%1" : "=r"(r) : "r"(r));

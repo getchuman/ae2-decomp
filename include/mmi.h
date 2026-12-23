@@ -185,6 +185,17 @@ static inline s128 vec_only_y(f32 y) {
     return r;
 }
 
+/* A color from four floats, as vec_set below. A function of its own is an inference: the last instruction has its operands in the other order there. */
+static inline s128 color_set(f32 r, f32 g, f32 b, f32 a) {
+    s128 low, high;
+
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(r), "r"(g));
+    __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(b), "r"(a));
+    __asm__ volatile("nop");
+    __asm__("ppacw %0,%1,%2" : "=r"(low) : "r"(high), "r"(low));
+    return low;
+}
+
 /* A vector of four floats. An inline function: the game packs x and y first, then z and w. */
 static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
     s128 low, high;
@@ -280,6 +291,23 @@ static inline f32 vec_w(s128 v) {
     VecUnion u;
     u.v = v;
     return u.f[3];
+}
+
+/* The vector with y = 0: flat on the ground. On a 128-bit register `and` leaves the upper half alone, and the compiler has
+   no operation of its own for that ("unsupported wide integer operation"); through a union it goes to the stack. */
+static inline s128 vec_drop_y(s128 v) {
+    __asm__("and %0,%1,%2" : "=r"(v) : "r"(v), "r"(0xFFFFFFFFULL));
+    return v;
+}
+
+/* The bytes of v from byte i on, as text is read: (s8) vec_from_byte(v, i) is the character */
+static inline s64 vec_from_byte(s128 v, s32 i) {
+    s64 result;
+
+    __asm__ volatile("mtsab %0,0" : : "r"(i));
+    __asm__ volatile("qfsrv %0,$0,%1" : "=r"(v) : "r"(v));
+    __asm__("or %0,$0,%1" : "=r"(result) : "r"(v));
+    return result;
 }
 
 #endif

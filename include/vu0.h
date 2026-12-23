@@ -128,4 +128,24 @@ static inline s32 random_below(s32 n) {
 /* vf0 to memory */
 #define vec_store_unit_w(p) __asm__ volatile("sqc2 $vf0,%0" : "=m"(*(s128 *)(p)))
 
+/* The matrix that moves by *v */
+static inline void mat_translation(void *result, void *v) {
+    s128 *m = result;
+    s128 row, last;
+
+    __asm__ volatile("vmr32.xyzw $vf1,$vf0");
+    __asm__ volatile("lqc2 $vf2,%0" : : "m"(*(s128 *) v));
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(row));
+    m[2] = row;
+    __asm__ volatile("vmove.w $vf2,$vf0");
+    __asm__ volatile("vmr32.xyzw $vf1,$vf1");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(row));
+    m[1] = row;
+    __asm__ volatile("vmr32.xyzw $vf1,$vf1");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(row));
+    m[0] = row;
+    __asm__ volatile("qmfc2 %0,$vf2" : "=r"(last));
+    m[3] = last;
+}
+
 #endif

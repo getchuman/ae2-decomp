@@ -107,6 +107,14 @@ def define_blocks():
         block(name, four("lqc2", matrix, "o", "P") + four("lqc2", other, "q", "Q") + product + four("sqc2", other, "w", "W"),
               "wpq", True)
     block("mat_copy", four("lqc2", 1, "o", "P") + four("sqc2", 1, "w", "W"), "wp", True)
+    turn = exactly("vmr32.xyzw $vf1, $vf1")
+    block("mat_translation", [*exactly("vmr32.xyzw $vf1, $vf0"), rf"lqc2 \$vf2, (?P<o0>{NUMBER})\({register('P')}\)",
+                              from_vu0(), rf"sq (?P=D), (?P<w2>{NUMBER})\({register('W')}\)", *exactly("vmove.w $vf2, $vf0"), *turn,
+                              r"qmfc2\.ni (?P=D), \$vf1", rf"sq (?P=D), (?P<w1>{NUMBER})\((?P=W)\)", *turn,
+                              r"qmfc2\.ni (?P=D), \$vf1", rf"sq (?P=D), (?P<w0>{NUMBER})\((?P=W)\)",
+                              rf"qmfc2\.ni {register('E')}, \$vf2", rf"sq (?P=E), (?P<w3>{NUMBER})\((?P=W)\)"], "wr", True)
+    block("vec_from_byte", [rf"mtsab {register('B')}, (?:0x)?0", rf"qfsrv {register('D')}, \$zero, {register('A')}",
+                            r"or (?P=D), \$zero, (?P=D)"], "DAB")
     block("vec_unit_w", [from_vu0(0)], "D")
     draw = [rf"lqc2 \$vf13, 0x50\({register('P')}\)", *exactly("vrinit $R, $vf13x", *["vrnext.x $vf1, $R"] * 3)]
     block("random_unit", draw + [*exactly("vsubw.x $vf1, $vf1, $vf0w"), from_vu0()], "DP")
@@ -122,7 +130,7 @@ def define_blocks():
 define_blocks()
 
 # --- Before m2c ---
-VECTOR = re.compile(r"(v[a-z0-9]+(\.\w+)?|qm[ft]c2\S*|[sl]qc2|c[tf]c2\S*|" + "|".join(ONE_OPERAND + TWO_OPERANDS) + r")\b")
+VECTOR = re.compile(r"(v[a-z0-9]+(\.\w+)?|qm[ft]c2\S*|[sl]qc2|c[tf]c2\S*|" + "|".join(ONE_OPERAND + TWO_OPERANDS) + r"|mtsab)\b")
 # An access without an offset gets a marked one, so that m2c shows its type; `finish` takes the mark away.
 MARK = "0x7F00"
 NO_OFFSET = re.compile(r"(\*/\s+(?:[sl][bhwdq]u?|[sl]wc1|lwu)\s+\$\w+, )0x0\((\$(?!sp)\w+)\)")
@@ -190,6 +198,8 @@ def block_operands(operands, found, vu0, spare):
             result.append(vu0)
         elif operand == "m":
             address(found["W"], int(found["w0"], 16), spare[2])
+        elif operand == "r":
+            address(found["P"], int(found["o0"], 16), spare[0])
         elif operand in "pqw":
             group, letter, temporary = {"p": ("P", "o", spare[0]), "q": ("Q", "q", spare[1]), "w": ("W", "w", spare[2])}[operand]
             offsets = [int(found[f"{letter}{i}"], 16) for i in range(4)]
@@ -201,11 +211,25 @@ def block_operands(operands, found, vu0, spare):
     return before, result
 
 
+def name_masks(lines):
+    """`and` with 0xFFFFFFFF is the only operation of the game on half a vector: it clears y."""
+    masks = set()
+    codes = [line.code or "" for line in lines]
+    for i, code in enumerate(codes):
+        m = re.fullmatch(r"dsrl32 (\$\w+), (\$\w+), (?:0x)?0", code)
+        if m and any(re.fullmatch(rf"lui {re.escape(m[2])}, \(0xFFFF0000 >> 16\)", c) for c in codes[max(0, i - 12):i]):
+            masks.add(m[1])
+        m = re.fullmatch(r"and (\$\w+), (\$\w+), (\$\w+)", code)
+        if m and m[3] in masks:
+            lines[i].code = f"vec_drop_y {m[1]}, {m[2]}"
+
+
 def replace_blocks(body):
     lines = [Line(text) for text in body.split("\n")]
     if not any(line.code and VECTOR.match(line.code) for line in lines):
         return None
     leave_delay_slots(lines)
+    name_masks(lines)
     free = [r for r in ("$t9", "$t8", "$k1", "$k0") if r not in body]
     vu0, spare = (free or ["$k1"])[0], (free[1:] + ["$k0", "$k1", "$k0"])[:3]
     uses_vectors = re.search(r"(ppac|pcpy|pext|v(add|mul|sub)|qmtc2)", body)
@@ -771,6 +795,44 @@ def separate_types(text):
     return head + body
 
 
+def join_components(text):
+    """A vector on the stack that is written or read by component: a VecUnion"""
+    at = text.find("{")
+    head, body = text[:at], text[at:]
+    floats = "|".join(re.findall(r"(?m)^f32 (func_\w+)\(", head)) or "-"
+    a_float = rf"(?:{GIVES_FLOAT}|var_f\d+|fparg|(?:{floats})\(|\(\*\(f32 \*\)|{IN_FIELD}f32 \*)"
+    slots = dict((int(m[2], 16), m[1]) for m in re.finditer(r"(?m)^    (\w+) sp([0-9A-F]+);", body))
+    for start, kind in slots.items():
+        name = f"sp{start:X}"
+        if start % 16 or kind not in ("s128", "f32"):
+            continue
+        parts = {k: (kind_k, prefix) for k in (1, 2, 3) for kind_k, prefix in ((slots.get(start + 4 * k), "sp"), (
+            "f32" if re.search(rf"\bunksp{start + 4 * k:X}\b", body) else None, "unksp")) if kind_k}
+        as_vector = rf"M2C_BITWISE\(s128, {name}\)|\(s128\) {name}\b"
+        if kind == "f32" and not re.search(as_vector, body):
+            continue
+        if not parts and not re.search(rf"(?m)^\s*{name} = {a_float}", body):
+            continue
+        if any(kind_k not in ("f32", "s32", "M2C_UNK") for kind_k, _ in parts.values()):
+            continue
+        first = f"{name}\0f[0]"
+        new = re.sub(rf"(?m)^    \w+ {name};", f"    VecUnion {name}\0;", body)
+        new = re.sub(as_vector, f"{name}\0v", new)
+        new = new.replace(f"(*(f32 *)&{name})", first)
+        new = re.sub(rf"(?m)^(\s*){name}( = {a_float})", lambda m: m[1] + first + m[2], new)
+        new = re.sub(rf"\b{name}\b(?!\0)", f"{name}\0v" if kind == "s128" else first, new)
+        new = re.sub(rf"M2C_BITWISE\(f32, {name}\0v\)|\(f32\) {name}\0v", first, new)
+        new = re.sub(rf"(?m)^(\s*){name}\0f\[0\]( = (?:{GIVES_VECTOR}))", rf"\1{name}\0v\2", new)
+        new = re.sub(rf"(?m)^(\s*){name}\0v( = \(?(?:{first.replace('[', chr(92) + '[')}|{a_float}))", lambda m: m[1] + first + m[2], new)
+        for k, (kind_k, prefix) in parts.items():
+            other = f"{prefix}{start + 4 * k:X}"
+            new = re.sub(rf"(?m)^    \w+ {other};.*\n", "", new)
+            part = f"{name}\0f[{k}]"
+            new = re.sub(rf"\b{other}\b", part if kind_k != "s32" else f"(*(s32 *)&{part})", new)
+        body = new.replace(f"VecUnion {name}\0;", f"VecUnion {name};").replace("\0", ".")
+    return head + body
+
+
 headers = {}
 
 
@@ -793,15 +855,79 @@ def tidy_matrix_steps(text):
     return re.sub(r"^ *matrix_depth\(\);\n", "", text, flags=re.M)
 
 
+def fix_calls(text):
+    """The number of arguments of a call through a pointer, and of a call with more than the prototype has"""
+    at = 0
+    while (m := re.compile(r"\(\*\*\)\(([^()]*)\)(, [^(),]+\))\(").search(text, at)):
+        end = closing(text, m.end() - 1)
+        given = len(split_arguments(text[m.end():end])) if end > 0 else 0
+        types = m[1].split(", ")
+        at = m.end()
+        if 0 < given < len(types):
+            text = text[:m.start(1)] + ", ".join(types[:given]) + text[m.end(1):]
+    while (m := re.search(r", /\* extra\? \*/ ", text)):
+        depth, i = 0, m.end()
+        while depth >= 0 and i < len(text):
+            depth += (text[i] == "(") - (text[i] == ")")
+            i += 1
+        text = text[:m.start()] + text[i - 1:]
+    return text
+
+
+def split_arguments(text):
+    parts, depth, start = [], 0, 0
+    for i, c in enumerate(text):
+        depth += (c in "([") - (c in ")]")
+        if c == "," and depth == 0:
+            parts.append(text[start:i])
+            start = i + 1
+    return parts + [text[start:]] if text.strip() else parts
+
+
+def fix_forms(text):
+    """Forms of m2c that are not C: a value read through void *, a call through a table, `default:` outside its switch"""
+    text = re.sub(rf"(?m)^(\s*{IN_FIELD})s128 (\*, [^(),]+\) = \()(s32|s64|s16|s8)(\) )", r"\1\3 \2\3\4", text)
+    at = 0
+    while (m := re.compile(r"(?<![\w)*])(\(f32\) )?\*\((?=\(|\w)").search(text, at)):
+        at = m.end()
+        end = closing(text, m.end() - 1)
+        inside = text[m.end():end]
+        if end < 0 or re.fullmatch(r"[\w ]+\*+", inside) or re.match(r"(s32|f32|M2C_UNK|void) \(", inside):
+            continue
+        if text[end + 1:end + 2] == "(":
+            text = text[:m.start()] + f"(*(s32 (**)()) ({inside}))" + text[end + 1:]
+        else:
+            line = text[text.rfind("\n", 0, m.start()) + 1:m.start()]
+            kind = "f32" if m[1] or re.search(r"(temp|var)_f\d+(_\d+)? = $|f32 \*, [^(),]+\) = $", line) else "s32"
+            text = text[:m.start()] + f"*({kind} *) ({inside})" + text[end + 1:]
+    for count in range(8):
+        m = re.search(r"(?m)^( +)( {4})\}\n\1\} else \{\n\1(default:\n)((?:block_\w+:\n)?)((?:\1 .*\n|\n)*)\1\}\n", text)
+        if not m:
+            break
+        label = m[4] or f"default_{count}:\n"
+        inside = "".join("    " + line + "\n" for line in m[5].rstrip("\n").split("\n"))
+        text = (text[:m.start()] + f"{m[1]}    default:\n{label}{inside}{m[1]}    }}\n{m[1]}}} else {{\n{m[1]}    goto {label[:-2]};\n"
+                + f"{m[1]}}}\n" + text[m.end():])
+    size = re.search(r"(?m)^    u8 sp\[(0x[0-9A-F]+)\];", text)
+    if size:
+        def on_stack(m):
+            return m[0] if int(m[2], 16) >= int(size[1], 16) else f"(sp + 0x{m[2]})" if m[1] else f"M2C_FIELD(sp, f32 *, 0x{m[2]})"
+        text = re.sub(r"(&?)\bunksp([0-9A-F]+)\b", on_stack, text)
+    return fix_calls(text)
+
+
 def finish(text):
     """A draft of m2c with the types, names and headers for the helpers. A draft without them stays as it is."""
     text = tidy_matrix_steps(text)
     text = tidy_calls(text)
     used = helper_headers(text)
-    if not used:
-        return text
-    text = separate_types(text)
+    if not used and "M2C_BITWISE(s128, sp" not in text:
+        return fix_forms(text)
+    text = join_components(separate_types(text))
+    if "VecUnion" in text and "mmi.h" not in used:
+        used.append("mmi.h")
     for datum in {d for name in used for d in headers[name][1]}:  # the header declares it
         text = re.sub(rf"(?m)^extern [^;]*\b{datum}(\[\])?;.*\n", "", text)
     include = '#include "m2c_macros.h"\n'
+    text = fix_forms(text)
     return text.replace(include, include + "".join(f'#include "{name}"\n' for name in used), 1)
