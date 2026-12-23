@@ -1,8 +1,9 @@
 # From the disc to the first matching function
 
 Everything runs on Linux, or on Windows in WSL (Ubuntu). `SLUS_206.85` stands for the boot executable of your version.
-Steps 2 to 5 have to be done once for the project, and their results committed. After that, only steps 1, 4 and 6 are
-needed on a new machine.
+Steps 2 and 3 are done for the American version: copy the executable into `baserom/`, run
+`python3 tools/check_baserom.py` and go on with step 4. They are described here for the other versions. Step 5, the
+compiler, is open.
 
 The tools were tested on a small stand-in executable, not on the game. Where the game turns out to be built differently
 from Ape Escape 3, steps 3 and 4 are where it will show.
@@ -52,6 +53,14 @@ The split writes the disassembly to `asm/`, which Git ignores. `progress.py` the
 unmatched. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
 
 ## 5. The compiler
+
+What the American executable shows (`tools/describe_elf.py`):
+
+- Library strings such as `PsIIlibgraph2400` and `PsIIlibkernl2430`: Sony's SDK 2.4.0 to 2.4.3. Ape Escape 3 used 3.0.x.
+- No compiler version string, and no symbol table with original names.
+- No `.jcr` section, which GCC 3 introduced.
+- A `.lit4` section of 0x7314 bytes and an `.sdata` section of 0x2347 bytes, both read through `$gp`. So part of the code
+  was built with a `-G` value above 0, unlike Ape Escape 3's game code. Which part is not known yet.
 
 The compiler of Ape Escape 2 is not known, and Ape Escape 3's is no guide: its game code used EE GCC 3.2 builds from
 2003 and 2004, and Ape Escape 2 came out in Japan in July 2002. Earlier releases in decomp.me's [compiler

@@ -1,9 +1,9 @@
 {
-  "base_version": null,
+  "base_version": "SLUS_206.85",
   "compiler": null,
   "cflags": null,
   "versions": {
-    "SLUS_206.85": {"label": "NTSC-U", "tag": "US", "sha1": null},
+    "SLUS_206.85": {"label": "NTSC-U", "tag": "US", "sha1": "aede190625b1d96c725b28ca45cd3883ec266b23"},
     "SCES_508.85": {"label": "PAL (English)", "tag": "EN", "sha1": null},
     "SCES_511.02": {"label": "PAL (French)", "tag": "FR", "sha1": null},
     "SCES_511.03": {"label": "PAL (Italian)", "tag": "IT", "sha1": null},

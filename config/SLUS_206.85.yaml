@@ -1,0 +1,43 @@
+# splat configuration for Ape Escape 2 (SLUS_206.85), for splat 0.50.1. First version written by tools/describe_elf.py.
+name: Ape Escape 2 (SLUS_206.85)
+sha1: aede190625b1d96c725b28ca45cd3883ec266b23
+options:
+  basename: SLUS_206.85
+  target_path: baserom/SLUS_206.85
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  build_path: build
+  asm_path: asm
+  src_path: src
+  asset_path: assets
+  ld_script_path: linker/SLUS_206.85.ld
+  symbol_addrs_path: [config/symbol_addrs.txt]
+  reloc_addrs_path: [config/reloc_addrs.txt]
+  undefined_funcs_auto_path: config/undefined_funcs_auto.txt
+  undefined_syms_auto_path: config/undefined_syms_auto.txt
+  gp_value: 0x00534BF0
+  find_file_boundaries: True
+  disasm_unknown: True
+  generate_asm_macros_files: False
+  section_order: [".text", ".vutext", ".data", ".ctors", ".dtors", ".eh_frame", ".rodata", ".lit4", ".sdata", ".sbss", ".bss"]
+
+segments:
+  - [0x0, databin, elf_header]
+  - name: main
+    type: code
+    start: 0x1000
+    vram: 0x00100000
+    bss_size: 0xE3810
+    subsegments:
+      - [0x1000, asm]  # .text
+      - [0x2A7E80, bin, vutext]  # .vutext
+      - [0x2B0980, data]  # .data
+      - [0x3E6B70, data]  # .ctors
+      - [0x3E6B78, data]  # .dtors
+      - [0x3E6B80, data]  # .eh_frame
+      - [0x3E6C00, rodata]  # .rodata
+      - [0x42DC00, data]  # .lit4
+      - [0x434F80, data]  # .sdata
+  - [0x4372C8, bin, elf_tail]
+  - [0x440508]
