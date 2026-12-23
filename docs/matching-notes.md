@@ -36,6 +36,9 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **Double**: the EE has no instructions for it. Calls of `dpadd`, `dpsub`, `dpmul`, `dpdiv`, `dpcmp`, `litodp`, `dptoli`,
   `dptofp`, `dptoul` and `fptodp` (named in `config/symbol_addrs.txt`) are `+ - * /`, comparisons and casts with `f64`.
   `func_001347C8`, `func_00190DE8`
+- **Lua 4.0** is part of the game (its notice is at `D_0052B4D0` or close to it). Functions that take one pointer and return 0 or 1 are
+  often commands for scripts; numbers go to Lua as `f64`. A call of `fptodp` in a draft is a cast, and the function that gets
+  its result takes an `f64`; with `s32` the arguments are set in the other order. `func_00134A30`, `func_00135310`
 - **Copies of structures**: 8 bytes aligned to 4 give `ldl/ldr/sdl/sdr` (`func_00346F38`), two `s64` give `ld/ld/sd/sd`
   (`func_0024C0F8`), 64 bytes give eight pairs of `ld/sd` (`matrix_push`).
 - **A value read again after a store** means that the store may have changed it. GCC assumes that a store of one type leaves
@@ -119,4 +122,3 @@ Known and unsolved, so that nobody has to find it twice:
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
 - `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
   puts the load before the `jr`.
-- The order of two arguments of a call when the second is the result of another call (`func_00134A30`; 8 functions).
