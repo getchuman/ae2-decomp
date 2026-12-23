@@ -43,3 +43,16 @@ sceVu0ScaleVectorXYZ = 0x0036D1A0; // type:func size:0x18 libvu0
 sceVu0ClipScreen = 0x0036D1B8; // type:func size:0x48 libvu0
 sceVu0ClipScreen3 = 0x0036D200; // type:func size:0x60 libvu0
 sceVu0ClipAll = 0x0036D260; // type:func size:0x8C libvu0
+// Arithmetic with double (the EE has no instructions for it), from GCC's libgcc. GCC 2.96 calls these names for +, -, *, /,
+// comparisons and casts; each is identified by its code, which has the structure of libgcc's fp-bit.c.
+dpadd = 0x0038FAB8; // type:func size:0x58 adds two doubles
+dpsub = 0x0038FB10; // type:func size:0x64 subtracts: flips a sign, then as dpadd
+dpmul = 0x0038FB78; // type:func size:0x284 multiplies
+dpdiv = 0x0038FE00; // type:func size:0x140 divides
+dpcmp = 0x0038FF40; // type:func size:0x4C compares
+litodp = 0x0038FF90; // type:func size:0xB8 int to double
+dptoli = 0x00390048; // type:func size:0x9C double to int, limited to 7FFFFFFF
+__make_dp = 0x003900E8; // type:func size:0x2C packs the parts of a double
+dptofp = 0x00390118; // type:func size:0x54 double to float
+dptoul = 0x00390170; // type:func size:0xA0 double to unsigned
+fptodp = 0x0038F818; // type:func size:0x3C float to double: unpacks a float, calls __make_dp

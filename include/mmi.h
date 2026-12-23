@@ -176,4 +176,11 @@ static inline s32 vec_equal(s128 a, s128 b) {
     return ~p == 0;
 }
 
+/* A vector of four floats. An inline function: the game packs x and y first, then z and w. */
+static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
+    s128 low = ppacw(y, x);
+    s128 high = ppacw(w, z);
+    return ppacwn(high, low);
+}
+
 #endif
