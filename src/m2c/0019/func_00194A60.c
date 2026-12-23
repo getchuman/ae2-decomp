@@ -8,7 +8,7 @@ s64 func_00194A60(s32 arg0, s32 arg1) {
     s32 temp_a0;
     s32 var_v0;
 
-    temp_a0 = func_00195048_inline(arg0, arg1);
+    temp_a0 = func_00195048(arg0, arg1);
     if (arg1 == 0) {
         value3 = M2C_FIELD(temp_a0, s32 *, 0xC);
         value1 = (value3);

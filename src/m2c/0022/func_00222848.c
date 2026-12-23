@@ -3,6 +3,9 @@
 
 extern M2C_UNK D_00516A30[];
 
+s32 func_00221FE8(s32, s32, s32);
+/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
+static inline s32 func_00221FE8_inline(s32 a0, s32 a1, s32 a2) { return func_00221FE8(a0, a1, a2); }
 void func_00222848(s32 arg0, s64 arg1) {
     s16 value1;
     u32 var_s0;

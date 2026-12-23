@@ -105,6 +105,19 @@ class Tools(unittest.TestCase):
         self.assertEqual(self.prepared(*block), ["vec_add $v0, $a0, $a1"])
         self.assertIn("vadd.xyzw $vf1, $vf1, $vf3", self.prepared(*block[:2], "vadd.xyzw $vf1, $vf1, $vf3", block[3]))
 
+    def test_matrix_stack_becomes_a_helper(self):
+        top = ["lui $a2, (0x70003080 >> 16)", "lw $a2, (0x70003080 & 0xFFFF)($a2)", "sll $a2, $a2, 6",
+               "lui $at, (0x70003090 >> 16)", "ori $at, $at, (0x70003090 & 0xFFFF)", "addu $a2, $at, $a2"]
+        self.assertEqual(self.prepared(*top), ["matrix_top $a2"])
+        self.assertEqual(self.prepared(*top[:2], "addiu $a3, $zero, 0x20", *top[2:]), ["addiu $a3, $zero, 0x20", "matrix_top $a2"])
+
+    def test_named_functions_are_recognised(self):
+        (self.root / "config" / "symbol_addrs.txt").write_text(
+            "dpadd = 0x0038FAB8; // type:func size:0x54\nsome_data = 0x00500000; // type:s32\n")
+        script = ("import re, symbols; name = symbols.function_name(); "
+                  "print([bool(re.fullmatch(name, n)) for n in ('dpadd', 'func_0038FAB8', 'some_data')])")
+        self.assertEqual(self.run_python("-c", script).stdout.strip(), "[True, True, False]")
+
     def test_low_word_and_halves(self):
         self.assertEqual(self.prepared("sll $v0, $v1, 0", "sll $v0, $v1, 4"), ["low_word $v0, $v1", "sll $v0, $v1, 4"])
         self.assertEqual(self.prepared("ldl $v0, 0xF($sp)", "ldr $v0, 0x8($sp)"), ["ld $v0, 0x8($sp)"])

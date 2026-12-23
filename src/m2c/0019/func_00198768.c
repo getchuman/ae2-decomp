@@ -9,6 +9,9 @@ s32 func_002C34A0(void);
 s32 func_0032EC18(void);
 extern u32 D_003B2118[];
 
+void func_00198750(s32);
+/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
+static inline void func_00198750_inline(s32 a0) { func_00198750(a0); }
 void func_00198768(void) {
     s32 value2;
     s32 value1;

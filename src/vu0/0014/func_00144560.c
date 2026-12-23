@@ -6,6 +6,9 @@ void func_00137AE0(s32, s32);
 f32 func_00138500(void *, s128);
 void func_001399E8(s32, f32, f32);
 
+void func_00144408(s32);
+/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
+static inline void func_00144408_inline(s32 a0) { func_00144408(a0); }
 s8 func_00144560(s32 arg0, f32 fparg0) {
     s32 temp_s0;
     s32 var_v0;

@@ -3,6 +3,9 @@
 
 s32 func_0039C500(s32, s32, void *, s32);
 
+s32 func_0039C618(s32, s32, s32, s32);
+/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
+static inline s32 func_0039C618_inline(s32 a0, s32 a1, s32 a2, s32 a3) { return func_0039C618(a0, a1, a2, a3); }
 void *func_0039BF28(s32 arg0, s32 arg1, s32 arg2) {
     s64 value1;
     s32 var_s0;

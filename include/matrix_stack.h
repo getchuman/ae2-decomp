@@ -5,7 +5,7 @@
 
 /*
  * A stack of 4x4 matrices in the scratchpad: the number of the top one at 0x70003080, the matrices from 0x70003090.
- * 95 functions use it, and func_001F6AF0 shows all steps below. The names are guesses from what the code does; that these
+ * 95 functions use it; func_001F6AF0 shows push, identity, translate, scale and pop. The names are guesses from what the code does; that these
  * were inline functions follows from the same blocks in all of them.
  */
 typedef union {
@@ -159,7 +159,7 @@ static inline Matrix *matrix_top(void) {
 
 #define matrix_depth() MATRIX_DEPTH
 
-/* The product of two quaternions, x, y, z and w. */
+/* The product of two quaternions, x, y, z and w. This and the two below are not in a function that matches yet. */
 static inline s128 quat_mul(s128 a, s128 b) {
     s128 r;
 
@@ -224,13 +224,6 @@ static inline s32 vec_to_rgba(s128 v) {
 /* Stores the matrix that func_001B2B10 leaves in vf6, vf7 and vf8, with 0, 0, 0, 1 as the last row. */
 #define mat_store_rotation(p) __asm__ volatile("sqc2 $vf6,%0\n\tsqc2 $vf7,%1\n\tsqc2 $vf8,%2\n\tsqc2 $vf0,%3" \
     : "=m"(((Matrix *)(p))->row[0]), "=m"(((Matrix *)(p))->row[1]), "=m"(((Matrix *)(p))->row[2]), "=m"(((Matrix *)(p))->row[3]))
-
-/* 0, y, 0, 0 */
-static inline s128 vec_only_y(f32 y) {
-    s128 v = pextlw(y, 0);
-
-    return pcpyld(0, v);
-}
 
 /* Writes the top matrix to d. */
 static inline void matrix_get(void *d) {
