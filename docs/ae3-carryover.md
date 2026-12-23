@@ -12,10 +12,12 @@ Compared with [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) at revision
 | `tools/symbols.py`, `progress.py` | names, addresses, sizes, progress | versions come from `config/versions.json` |
 | `tools/m2c_batch.py`, `include/m2c_macros.h` | first drafts of C with m2c | an option for an Ape Escape 3 idiom is left out |
 | `tools/check_repo.py`, `check_baserom.py`, `prepush.sh`, GitHub workflow | keep game files out, check before a push | `prepush.sh` does not demand that every function is matched |
+| `tools/fix_stack_locals.py` | gives drafts a stack buffer of the right size | nothing |
 | `include/common.h` | basic types | comment only |
 
-New here: `tools/game.py` reads `config/versions.json`, `tools/describe_elf.py` reads a new executable, and
-`tests/` checks the tools without the game.
+New here: `tools/game.py` reads `config/versions.json`, `tools/describe_elf.py` reads a new executable,
+`tools/draft_all.sh` and the tools it runs draft and compare many functions at once, and `tests/` checks the tools without
+the game.
 
 ## Useful later
 
@@ -24,7 +26,7 @@ none helps before there is a split, a known compiler or a set of matched functio
 
 | Files in ae3-decomp's `tools/` | When |
 |---|---|
-| `gen_trivial.py`, `fix_stack_locals.py` | right after the compiler is known: C for the simplest functions, repair of drafts |
+| `gen_trivial.py` | hardly needed: `tools/draft_all.sh` covers the simplest functions |
 | `name_sdk_functions.py` | after the split: names Sony's library functions. Its `--short` mode assumes SDK 3.0, which has to be replaced by this game's release |
 | `match_library.py`, `infer_callees.py` | when open source libraries are found in the game |
 | `similar_functions.py`, `shape_transfer.py`, `near_scan.py`, `rank_families.py`, `rank_blocks.py` | when some hundred functions match: use them as patterns for others |

@@ -21,8 +21,8 @@ mostly guesses and nothing has a real name yet. The compiler of the game's own c
 | Base version | `SLUS_206.85` (NTSC-U) |
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
-| Compiler | EE GCC 2.96; the options `-O2 -G8` are provisional ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 2,691 of 9,426 (28.55 %), 129,804 of 2,762,996 bytes of code (4.70 %) |
+| Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
+| Functions matched | 3,716 of 9,426 (39.42 %), 225,228 of 2,762,996 bytes of code (8.15 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.

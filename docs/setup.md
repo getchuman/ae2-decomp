@@ -3,7 +3,7 @@
 Everything runs on Linux, or on Windows in WSL (Ubuntu). `SLUS_206.85` stands for the boot executable of your version.
 Steps 2 and 3 are done for the American version: copy the executable into `baserom/`, run
 `python3 tools/check_baserom.py` and go on with step 4. They are described here for the other versions. Step 5 says which
-compiler to install.
+compilers to install.
 
 ## 1. Packages
 
@@ -47,40 +47,44 @@ python3 tools/progress.py
 ```
 
 The split writes the disassembly to `asm/`, which Git ignores. For the American version,
-`progress.py` then says `0 / 9426`. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
+`progress.py` then counts 9,426 functions; the matched ones appear after a build. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
 
 ## 5. The compiler
 
-The game's own code was built with Sony's EE GCC 2.96, or something very close to it. The one release of it in decomp.me's
-[compiler collection](https://github.com/decompme/compilers) is `2.96-ee-001003-1`:
+The game's own code was built with Sony's EE GCC 2.96, or something very close to it, with `-O2`. Two blocks of library code
+were built with EE GCC 2.9. Both come from decomp.me's [compiler collection](https://github.com/decompme/compilers):
 
 ```
-mkdir -p ~/ee-toolchains/ee-gcc2.96
-curl -L https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz -o /tmp/ee-gcc2.96.tar.xz
-tar xf /tmp/ee-gcc2.96.tar.xz -C ~/ee-toolchains/ee-gcc2.96      # bin/ee-gcc has to lie directly in this folder
+get() {
+  mkdir -p ~/ee-toolchains/$1
+  curl -L https://github.com/decompme/compilers/releases/download/compilers/$1.tar.xz -o /tmp/$1.tar.xz
+  tar xf /tmp/$1.tar.xz -C ~/ee-toolchains/$1      # bin/ee-gcc has to lie directly in this folder
+}
+get ee-gcc2.96
+get ee-gcc2.9-991111-01
 ```
 
-**Evidence.** On 2026-12-23, m2c drafted 720 random functions between 0x110000 and 0x360000. 578 of the
-drafts compiled with 2.96. Functions that came out byte for byte the same:
+**Evidence.** On 2026-12-23 all 9,426 functions were drafted with m2c and compared. Functions that came out byte for byte
+the same, before the screening that `tools/collect_matches.py` does:
 
 | Compiler and options | Matches |
 |---|---:|
-| 2.9-990721, 2.9-991111, 2.9-991111a, 2.9-991111-01, with `-O2` or `-Os`, `-G0` or `-G8` | 7 to 10 each |
-| 2.96 `-O1 -G8` | 9 |
-| 2.96 `-O2 -G0` | 119 |
-| 2.96 `-O2 -G8` | 141 |
-| 2.96 `-O2 -G16` | 134 |
-| 2.96 `-Os -G0` | 105 |
-| 2.96 `-Os -G8` | 137 |
-| 2.96 `-Os -G8 -falign-jumps=8 -falign-loops=8` | 149 |
+| 2.96 `-O2 -G8`, and the same functions with `-O2 -G4` | 2,652 |
+| 2.96 `-Os -G8 -falign-jumps=8 -falign-loops=8` | 2,320 |
+| 2.96 `-Os -G8` | 2,172 |
+| 2.96 `-O2 -G0` | 2,163 |
+| 2.9-991111-01 `-O2 -G0` | 917 |
+| 2.9-991111a, 2.9-991111, 2.9-990721, each `-O2 -G0` | 911, 909, 897 |
 
-**Still open:**
+Very short functions often match with every compiler. Of the functions over 24 bytes, 1,416 match only with 2.96 and 48
+only with 2.9.
 
-- **`-O2` or `-Os`.** 12 functions match only in the `-Os` family and 5 only with `-O2`. `cflags` is set to `-O2 -G8` for
-  now. A function that needs other options goes into a folder with a `build.flags` file.
-- **`-G8`** is likely, not proven: `-G16` loses matches, and `-G4` ties. One function reads 8-byte values through `$gp`,
-  which `-G4` would not do.
-- **The libraries.** The code after about 0x340000 contains Sony's libraries, which may come from other compilers.
+- **`-O2`:** 337 functions match only with it. 5 match only with the `-Os` options; they are spread out and lie in
+  `src/m2c_os`. Perhaps their C only needs another form.
+- **`-G8`** is likely, not proven: `-G4` matches the same functions. One function reads 8-byte values through `$gp`, which
+  `-G4` would not do.
+- **Library blocks with 2.9:** about 0x36A710 to 0x377B98, and 0x39D0E8 to 0x3A5818. The three builds named 991111 are
+  nearly tied, so which one it was is open. 5 functions rule out 990721.
 - **2.95.2 and 2.95.3** were not tried: their archives in the collection hold Windows programs, which `check_one.sh` does
   not run.
 
@@ -106,9 +110,12 @@ A compiler is identified when it gives the game's exact bytes for several functi
    .venv/bin/python tools/m2c_batch.py build/list.txt build/drafts
    ```
 
-   For many functions at once, `bash tools/draft_all.sh <list>` drafts, repairs and compares them, and
-   `tools/collect_matches.py src` keeps the sound matches. It also handles vector code: `tools/draft_vectors.py` turns the
-   known blocks into calls of the helpers in `include/vu0.h` and `include/mmi.h`.
+   To draft many at once, `bash tools/draft_all.sh <list>` tries six ways per function, repairs common faults and
+   compares the results. `python3 tools/collect_matches.py src` then puts the sound matches into `src/`. Both say at
+   the top how they work.
+   Vector code works too: `tools/draft_vectors.py` turns the known blocks into calls of the helpers in `include/vu0.h` and
+   `include/mmi.h`.
+
 2. `bash tools/check_one.sh <file.c> --diff` compiles it and shows where it differs from the game.
 3. When it says `OK (matches)` with `0 unresolved`, move the file into `src/`.
 4. `bash tools/prepush.sh` before a push: it checks the repository and builds everything in `src/`.
