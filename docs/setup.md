@@ -60,8 +60,8 @@ curl -L https://github.com/decompme/compilers/releases/download/compilers/ee-gcc
 tar xf /tmp/ee-gcc2.96.tar.xz -C ~/ee-toolchains/ee-gcc2.96      # bin/ee-gcc has to lie directly in this folder
 ```
 
-**Evidence.** On 2026-12-23, m2c drafted 720 random functions between 0x110000 and 0x360000. No draft was corrected by
-hand; 578 of them compiled with 2.96. Functions that came out byte for byte the same:
+**Evidence.** On 2026-12-23, m2c drafted 720 random functions between 0x110000 and 0x360000. 578 of the
+drafts compiled with 2.96. Functions that came out byte for byte the same:
 
 | Compiler and options | Matches |
 |---|---:|
