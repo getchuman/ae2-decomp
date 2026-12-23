@@ -7,7 +7,7 @@ Known libraries that the game was linked with. Everything here is checked by `to
 | `lua-4.0/` | Lua 4.0, the official release with a few marked changes | 2.96, `-O2 -G8` |
 | `newlib-2002-04/` | newlib, the C library and its math functions | 2.96, `-O2` |
 | `libgcc-3.2/` | libgcc: calculations with `double` and 64-bit conversions | 2.96, `-O2` |
-| `libc/` | two number conversions of the C library, reconstructed | 2.96, `-O2` |
+| `libc/` | memory and number conversion of the C library, reconstructed | 2.96, `-O2` |
 | `sdk/991111-01/` | Sony's SDK: SIF, files, CD, IPU, graphics, pads, kernel | 2.9-991111-01, `-O2` |
 | `sdk/991111-01-no-gcse/` | `strncpy` | 2.9-991111-01, `-O2 -fno-gcse` |
 | `sdk/2.96/` | small functions that match with 2.96 only | 2.96, `-O2` |
