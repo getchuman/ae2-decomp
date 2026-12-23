@@ -1,0 +1,43 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "float_minmax.h"
+#include "gs_packet.h"
+s32 func_001C87E8(s32);
+s32 func_0019FA48(void);
+void func_001C8658(s32, s32);
+void func_0034AAA8(void) {
+    GsEntry *p = (GsEntry *) func_001C87E8(0x11);
+
+    p->l[0] = 0x1000000000008009LL;
+    p->l[1] = 0xE;
+    p++;
+    p->l[0] = 0x70000800000LL | 0xA;
+    p->l[1] = 8;
+    p++;
+    p->l[0] = 0x116;
+    p->l[1] = 0;
+    p++;
+    p->l[0] = 0x80808080LL;
+    p->l[1] = 1;
+    p++;
+    p->l[0] = (u32) (func_0019FA48() << 5) | 0x264020000LL;
+    p->l[1] = 6;
+    p++;
+    p->l[0] = 0x31000;
+    p->l[1] = 0x47;
+    p++;
+    p->l[0] = 0;
+    p->l[1] = 3;
+    p++;
+    p->l[0] = 0x7C007800;
+    p->l[1] = 0xD;
+    p++;
+    p->l[0] = 0x1C102030;
+    p->l[1] = 3;
+    p++;
+    p->l[0] = (s32) 0x84008800;
+    p->l[1] = 5;
+    p++;
+    func_001C8658((s32) p, 1);
+}
