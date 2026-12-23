@@ -183,4 +183,31 @@ static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
     return ppacwn(high, low);
 }
 
+/*
+ * A vector with one component replaced. Inline functions as well; which one is x, y, z or w follows from the
+ * position in the register. The _word_ forms take 32 bits that are no float.
+ */
+#define VEC_WITH(suffix, T) \
+    static inline s128 vec_with_##suffix##x(s128 v, T x) { \
+        s128 low = prot3w(pextlw(x, v)); \
+        s128 high = pcpyud(v, v); \
+        return pcpyld(high, low); \
+    } \
+    static inline s128 vec_with_##suffix##y(s128 v, T y) { \
+        s128 low = pextlw(y, v); \
+        s128 high = pcpyud(v, v); \
+        return pcpyld(high, low); \
+    } \
+    static inline s128 vec_with_##suffix##z(s128 v, T z) { \
+        s128 high = pcpyud(v, v); \
+        high = prot3w(pextlw(z, high)); \
+        return pcpyld(high, v); \
+    } \
+    static inline s128 vec_with_##suffix##w(s128 v, T w) { \
+        s128 high = prot3w(ppacw(w, v)); \
+        return pcpyld(high, v); \
+    }
+VEC_WITH(, f32)
+VEC_WITH(word_, s32)
+
 #endif
