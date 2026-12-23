@@ -10,7 +10,7 @@ draft of a function that matches and passes these checks is taken. It must not
   because the value happens to be in the register
 
 Unused declarations and m2c's remarks are removed, and the result is compiled again. Files go to
-<source folder>/m2c/<first four digits>/. Matches with another compiler or other options go to a folder of their own with
+<source folder>/m2c/<first four digits>/, or to vu0/ instead of m2c/ if they use the inline assembly helpers. Matches with another compiler or other options go to a folder of their own with
 build.flags and build.compiler. A function that already has a file in the source folder is left alone.
 The work folder gets left_out.json (matching functions that were not taken, by reason) and unmatched.txt (functions
 without a file, as a list for the next run of tools/draft_all.sh). tools/build.sh has the last word.
@@ -25,6 +25,7 @@ import subprocess
 import sys
 
 from compare_drafts import compiler_command, is_match, toolchain
+from draft_vectors import helper_headers
 from game import setting
 from symbols import BUILD_DIR, ROOT, function_sizes
 
@@ -66,12 +67,14 @@ def tidy(text, name):
     used, declarations = set(re.findall(r"\w+", body)), []
     for line in head.splitlines():
         names = NAME.findall(line)
+        structure = re.match(r"typedef struct \{.*\} (\w+);", line)
         if line.strip() and not line.startswith("#") and not (names and names[0] not in used) \
-                and ("Pair64" not in line or "Pair64" in body):
+                and not (structure and structure[1] not in used):
             declarations.append(re.sub(r"\s*/\* extern \*/\s*$", "", line).rstrip())
     include = '#include "common.h"\n'
     if "M2C_" in body + "".join(declarations):
         include += '#include "m2c_macros.h"\n'
+    include += "".join(f'#include "{name}"\n' for name in helper_headers(body))
     block = "\n".join(dict.fromkeys(declarations)) + "\n\n" if declarations else ""
     return f"{include}\n{block}{body}", None
 
@@ -94,12 +97,13 @@ def pick(job):
     return name, None, None, why
 
 
-def folder_name(setup, default):
+def folder_name(setup, default, source):
+    kind = "vu0" if helper_headers(source) else "m2c"
     if setup == default:
-        return "m2c"
+        return kind
     compiler, options = setup.split("|")
     same_compiler = compiler == default.split("|")[0]
-    return "m2c_" + re.sub(r"\W+", "_", options if same_compiler else f"{compiler}_{options}").strip("_")
+    return f"{kind}_" + re.sub(r"\W+", "_", options if same_compiler else f"{compiler}_{options}").strip("_")
 
 
 def main():
@@ -123,7 +127,7 @@ def main():
         if source is None:
             left_out[why].append(name)
             continue
-        folder = target / folder_name(setup, default) / name[5:9]
+        folder = target / folder_name(setup, default, source) / name[5:9]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{name}.c").write_text(source, encoding="utf-8", newline="\n")
         if setup != default:

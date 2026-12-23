@@ -5,7 +5,7 @@ usage: python3 tools/repair_drafts.py <draft dir> <output dir>
 Each draft is compiled up to 12 times; after an error, the one general repair that fits it is applied:
 
 - a stack slot that m2c names but does not declare (sp10) becomes a field of the function's stack buffer
-- `x << 0` on a 128-bit value (`sll rd, rs, 0` in the game) becomes a cast to s32
+- `x << 0` on a 128-bit value (`sll rd, rs, 0` in the game) becomes a cast to s32, and so does low_word of a narrower value
 - a dereference of something that is no pointer reads a word, unless a cast around it names another type
 - a 128-bit result that is only used as 32 bits is declared as such
 
@@ -33,6 +33,7 @@ TYPES = "s32 s128 u8 s8 s16 u16 f32 s64".split()
 SCALAR = r"s8|u8|s16|u16|s32|u32|s64|u64|s128|f32|void \*"
 STAR = re.compile(r"(?<=[(=,!&|+\-<>~*/%;{ ])\*(?=\(|[A-Za-z_])")
 CAST = re.compile(rf"\(({SCALAR})\) \*(?=\(|[A-Za-z_])")
+NARROW = re.compile(r"\blow_(word|float)\(")
 ERROR = re.compile(r":(\d+): (?!warning)(.*)")
 
 
@@ -117,6 +118,9 @@ def repair(text, error, name, size):
     m = re.match(r"`(sp|unksp)([0-9A-F]+)' undeclared", message)
     if m and size and int(m[2], 16) < size:
         return name_stack_slot(text, name, m[1], m[2], size), "stack slot"
+    if "needs_128_bits" in message:  # low_word(x) or low_float(x), one at a time, of a value that is not 128 bits wide
+        lines[number - 1] = NARROW.sub(lambda m: "(s32)(" if m[1] == "word" else "M2C_BITWISE(f32, (s32) ", line, count=1)
+        return "\n".join(lines), "low word of a narrow value"
     if "wide integer" in message and " << 0" in around:
         return "\n".join(map(cast_shifts, lines)), "shift by 0"
     if re.search(r"invalid type argument of `unary \*'|void value not ignored|invalid use of void", message) and "*" in line:

@@ -113,6 +113,8 @@ A compiler is identified when it gives the game's exact bytes for several functi
    To draft many at once, `bash tools/draft_all.sh <list>` tries six ways per function, repairs common faults and
    compares the results. `python3 tools/collect_matches.py src` then puts the sound matches into `src/`. Both say at
    the top how they work.
+   Vector code works too: `tools/draft_vectors.py` turns the known blocks into calls of the helpers in `include/vu0.h` and
+   `include/mmi.h`.
 
 2. `bash tools/check_one.sh <file.c> --diff` compiles it and shows where it differs from the game.
 3. When it says `OK (matches)` with `0 unresolved`, move the file into `src/`.

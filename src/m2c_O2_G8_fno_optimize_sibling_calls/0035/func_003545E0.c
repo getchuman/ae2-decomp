@@ -1,0 +1,7 @@
+#include "common.h"
+
+s32 func_00184C58(s32, s32, f32);
+
+void func_003545E0(s32 arg0, s32 arg1) {
+    func_00184C58(arg1, 1, 1.0f);
+}

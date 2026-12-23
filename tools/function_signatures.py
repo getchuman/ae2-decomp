@@ -5,12 +5,14 @@ usage: python3 tools/function_signatures.py [output file, default build/drafting
 m2c sees one function at a time, so it drops arguments that only the called function shows. This reads the whole split:
 
 - Parameters: the argument registers that are live at the start of a function. Liveness is followed through calls and
-  repeated over the call graph until nothing changes.
+  repeated over the call graph until nothing changes. A register that most calls set although nothing reads it is a
+  parameter too: the function does not use it.
 - Result: whether a caller reads $v0 or $f0 after the call, or the function sets it just before it returns.
-- Width: 128 bits where a parameter or result is used by sq, lq or a multimedia instruction.
+- Width: 128 bits where a parameter or result is used by sq, lq, a multimedia instruction or `sll rd, rs, 0`, which takes
+  the low word of a 128-bit value.
 
 Output: {name: {"int": [width of $a0, $a1, ...], "fp": number of floats, "ret": "s32" | "f32" | "s128" | null, "va": bool}}.
-The result is an estimate: a parameter that the function never reads cannot be seen. tools/draft_functions.py uses it.
+The result is an estimate: a parameter that neither the function reads nor its callers set cannot be seen. tools/draft_functions.py uses it.
 """
 import collections
 import json
@@ -43,6 +45,8 @@ NO_RESULT = re.compile(
 KEEPS_OLD = {"lwl", "lwr", "ldl", "ldr", "movz", "movn"}  # the old value of the first register counts too
 READS_128 = re.compile(r"^(sq|p[a-z0-9]+|qmtc2.*|qfsrv)$")
 WRITES_128 = re.compile(r"^(lq|p[a-z0-9]+|qmfc2.*|qfsrv)$")
+LOW_WORD = re.compile(r",\s*(0x)?0$")
+UNREAD_SHARE = 0.6  # a register that this share of the calls sets for nothing is a parameter that the function ignores
 RETURNS = -1  # successor of a tail call: the function is over
 
 
@@ -84,7 +88,8 @@ def read_split():
                         read |= written
                 current.code.append((op, operands, written, read))
                 wide = bit(registers[0]) if op == "sq" and registers else read
-                current.wide.append(wide if READS_128.match(op) else 0)
+                low_word = op == "sll" and written and LOW_WORD.search(operands)
+                current.wide.append(wide if READS_128.match(op) or low_word else 0)
             elif text.startswith("jlabel"):
                 current.labels[text.split()[1]] = len(current.code)
                 current.cases.append(len(current.code))
@@ -196,6 +201,58 @@ def calls_applied(f, parameters, after):
             for live, called in zip(after, f.calls)]
 
 
+def follow_parameters(functions, callers, parameters, after_call, ignored, todo):
+    """Repeats the liveness of the functions in `todo` and their callers until the parameters stay the same."""
+    while todo:
+        again = set()
+        for name in todo:
+            before, after_call[name] = liveness(functions[name], parameters)
+            found = before[0] & ARGUMENT_MASK | ignored[name]
+            if found != parameters[name]:
+                parameters[name] = found
+                again |= callers[name]
+        todo = again
+
+
+def find_ignored(functions, parameters, after_call):
+    """{name: argument registers that calls of it set although neither it nor anything later reads them}"""
+    calls, useless = collections.Counter(), collections.defaultdict(collections.Counter)
+    for name, f in functions.items():
+        pending = 0  # argument registers that were set and not read since
+        for i, (_, _, written, read) in enumerate(f.code):
+            pending &= ~read
+            arguments = written & ARGUMENT_MASK
+            if arguments:
+                pending = pending & ~arguments | (0 if after_call[name][i] & arguments else arguments)
+            called = f.calls[i]
+            if called is None:
+                continue
+            if called in functions:
+                calls[called] += 1
+                useless[called].update(r for r in ARGUMENTS + FLOAT_ARGUMENTS
+                                       if pending & bit(r) and not parameters[called] & bit(r))
+            pending = 0
+    found = {name: sum(bit(r) for r, count in counts.items() if count >= UNREAD_SHARE * calls[name])
+             for name, counts in useless.items()}
+    return {name: registers for name, registers in found.items() if registers}
+
+
+def returns_wide(f):
+    """Whether a 128-bit instruction sets the result just before a return"""
+    last = None
+    for i, (op, operands, written, _) in enumerate(f.code):
+        if written & V0:
+            last = op
+        if op == "jr" and "ra" in operands:
+            slot = f.code[i + 1] if i + 1 < len(f.code) else None
+            setter = slot[0] if slot and slot[2] & V0 else last
+            if setter and WRITES_128.match(setter):
+                return True
+        if f.calls[i] is not None:
+            last = None
+    return False
+
+
 def find_wide(functions, parameters):
     """(name -> positions of 128-bit parameters, names with a 128-bit result)"""
     wide, wide_results = collections.defaultdict(set), set()
@@ -243,17 +300,20 @@ def main():
         f.successors, f.calls = flow(f)
         for called in f.calls:
             callers[called].add(name)
-    parameters, after_call, todo = dict.fromkeys(functions, 0), {}, set(functions)
-    while todo:
-        again = set()
-        for name in todo:
-            before, after_call[name] = liveness(functions[name], parameters)
-            if before[0] & ARGUMENT_MASK != parameters[name]:
-                parameters[name] = before[0] & ARGUMENT_MASK
-                again |= callers[name]
-        todo = again
+    parameters, after_call, ignored = dict.fromkeys(functions, 0), {}, collections.Counter()
+    follow_parameters(functions, callers, parameters, after_call, ignored, set(functions))
+    for _ in range(4):  # a parameter that is passed on shows more of them
+        found = find_ignored(functions, parameters, after_call)
+        if not found:
+            break
+        for name, registers in found.items():
+            ignored[name] |= registers
+            parameters[name] |= registers
+        follow_parameters(functions, callers, parameters, after_call, ignored,
+                          set(found).union(*(callers[name] for name in found)))
     results = find_results(functions, parameters, after_call)
     wide, wide_results = find_wide(functions, parameters)
+    wide_results |= {name for name, f in functions.items() if results[name] and returns_wide(f)}
 
     def count(name, registers):
         return max([i + 1 for i, r in enumerate(registers) if parameters[name] & bit(r)] or [0])
