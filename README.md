@@ -13,7 +13,7 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-The first 2,691 functions match, most of them small: 4.70 % of the code. They are drafts by m2c, so their types are
+The first 3,716 functions match, most of them small: 8.15 % of the code. They are drafts by m2c, so their types are
 mostly guesses and nothing has a real name yet. The compiler of the game's own code is known.
 
 | | State |
