@@ -34,7 +34,7 @@ DEFINITION = re.compile(rf"(?m)^\w[^;{{}}()]*\b({FUNCTION})\([^;{{}}]*\)\s*\{{")
 
 NAME = re.compile(r"\b(?:func|D|jtbl)_[0-9A-Fa-f]{6,8}\b")
 PLACEHOLDER = re.compile(r"M2C_ERROR|unset register|saved_reg_|subroutine_arg|\bunksp|"
-                         r"\bM2C_(?!FIELD|BITWISE|UNK)\w+|\bD?MULT\w*_HI|\bCLZ\(")
+                         r"\bM2C_(?!FIELD|MEMBER|BITWISE|UNK)\w+|\bD?MULT\w*_HI|\bCLZ\(")
 INLINE_COMMENT = "/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */"
 signatures = {}
 
@@ -71,6 +71,9 @@ def tidy(text, name):
     body = re.sub(r" ?/\* (?:extra\?|irregular|extern) \*/ ?", "", body)
     body = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", body)).rstrip() + "\n"
     used, declarations = set(re.findall(r"\w+", body + "".join(inline.values()))), []
+    for line in head.splitlines():  # the type of a variable that is used
+        if line.startswith("extern") and used & set(NAME.findall(line)):
+            used |= set(re.findall(r"\w+", line))
     for line in head.splitlines():
         if line.startswith("static inline"):
             if line in inline.values():

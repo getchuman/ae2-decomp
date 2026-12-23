@@ -20,6 +20,11 @@ typedef s128 M2C_UNK128;
 /* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
+/* The same as a member of a structure. GCC orders and moves such an access differently from one through a plain pointer, so
+   this shows that the original has a structure there. To be replaced by the real structure when it is known. */
+#define M2C_MEMBER(expr, type_ptr, offset) \
+    (((struct { u8 before[offset]; __typeof__(*(type_ptr)0) member; } *)(expr))->member)
+
 /* Bitwise (reinterpret) cast */
 #define M2C_BITWISE(type, expr) ((type)(expr))
 
