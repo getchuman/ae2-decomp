@@ -318,7 +318,11 @@ static inline s128 vec_drop_y(s128 v) {
     return v;
 }
 
-/* Byte i of v: a character of a name. The result has eight bits, the compiler extends it itself (001BA9A0) */
+/*
+ * Byte i of v: a character of a name. The result has eight bits, the compiler extends it itself (001BA9A0).
+ * matching device: the compiler does not write "or rd, $0, rs" for a copy, and no form in C gives it. The game has it 15 times in 9
+ * functions, always right behind this mtsab and qfsrv, and nowhere else, so it was most likely part of the original's inline code.
+ */
 static inline s8 vec_from_byte(s128 v, s32 i) {
     s8 result;
 
