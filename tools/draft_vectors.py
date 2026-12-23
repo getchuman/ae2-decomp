@@ -978,13 +978,14 @@ def join_components(text):
     return head + body
 
 
+HELPER_HEADERS = ("float_minmax.h", "mmi.h", "vu0.h", "script_stack.h", "matrix_stack.h", "ground.h")
 headers = {}
 
 
 def helper_headers(text):
     """The headers of include/ whose helpers or structures a source uses"""
     if not headers:
-        for name in ("float_minmax.h", "mmi.h", "vu0.h", "script_stack.h", "matrix_stack.h", "ground.h"):
+        for name in HELPER_HEADERS:
             source = (ROOT / "include" / name).read_text(encoding="utf-8")
             headers[name] = ({a or b for a, b in re.findall(r"(?m)^(?:static inline [^(]*?|#define )(\w+)\(|^\} (\w+);", source)},
                              re.findall(r"(?m)^extern [^;]*?\b(\w+)(?:\[\])?;", source))

@@ -1,5 +1,5 @@
-#include "common.h"
-#include "mmi.h"
+#include "script_stack.h"
+#include "settings.h"
 #include "vu0.h"
 
 extern s128 D_00511360[8];

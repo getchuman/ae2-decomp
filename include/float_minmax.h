@@ -30,20 +30,20 @@ static inline f32 float_clamp(f32 x, f32 low, f32 high) {
 }
 
 /* The smaller or larger of two whole numbers. The compiler makes slt and movn from a comparison, never pminw; its built-in
-   functions for these instructions add moves that the game does not have. In all 233 uses the 128-bit result is in a register
-   of its own. */
+   functions for these instructions add moves that the game does not have. In the 233 uses the 128-bit result is in a register
+   of its own, and the result is not in the register of an operand. func_001C7BB0, func_002890A0 */
 static inline s32 int_min(s32 a, s32 b) {
     s32 r;
     s128 wide;
 
-    __asm__ volatile("pminw %1,%2,%3\n\tsll %0,%1,0" : "=r"(r), "=&r"(wide) : "r"(a), "r"(b));
+    __asm__ volatile("pminw %1,%2,%3\n\tsll %0,%1,0" : "=&r"(r), "=&r"(wide) : "r"(a), "r"(b));
     return r;
 }
 static inline s32 int_max(s32 a, s32 b) {
     s32 r;
     s128 wide;
 
-    __asm__ volatile("pmaxw %1,%2,%3\n\tsll %0,%1,0" : "=r"(r), "=&r"(wide) : "r"(a), "r"(b));
+    __asm__ volatile("pmaxw %1,%2,%3\n\tsll %0,%1,0" : "=&r"(r), "=&r"(wide) : "r"(a), "r"(b));
     return r;
 }
 static inline s32 int_clamp(s32 x, s32 low, s32 high) {
