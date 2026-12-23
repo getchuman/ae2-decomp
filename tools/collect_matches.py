@@ -122,6 +122,14 @@ def main():
     target = pathlib.Path(sys.argv[1])
     work = pathlib.Path(sys.argv[2]) if len(sys.argv) == 3 else BUILD_DIR / "drafting"
     signatures.update(json.loads((BUILD_DIR / "drafting" / "signatures.json").read_text(encoding="utf-8")))
+    # The definition in a source that matches says more than the scan of the code, which counts the registers of a
+    # variadic function (sprintf) that the callee passes on.
+    for path in target.rglob("func_*.c"):
+        definition = re.search(rf"(?m)^\w[^;\n]*\b{path.stem}\(([^\n]*)\)\s*\{{", path.read_text(encoding="utf-8"))
+        if definition and "(" not in definition[1] and "..." not in definition[1]:
+            kinds = [p.split() for p in definition[1].split(",") if p.strip() not in ("", "void")]
+            floats = sum(k[0] in ("f32", "float") and "*" not in "".join(k) for k in kinds)
+            signatures[path.stem] = {"int": [0] * (len(kinds) - floats), "fp": floats, "va": False}
     default = f"{setting('compiler')}|{setting('cflags')}"
     present = {p.stem for p in target.rglob("func_*.c")}
     present |= {f"func_{address_of(n):08X}" for p in target.rglob("*.c") if not p.name.startswith("func_")

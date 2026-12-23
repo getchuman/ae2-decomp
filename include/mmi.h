@@ -188,14 +188,17 @@ static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
  * The _word_ forms take 32 bits that are no float.
  */
 static inline s128 vec_with_x(s128 v, f32 x) {
-    s128 low = prot3w(pextlw(x, v));
-    s128 high = pcpyud(v, v);
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
+    low = prot3w(low);
+    high = pcpyud(v, v);
     return pcpyld(high, low);
 }
 
 static inline s128 vec_with_y(s128 v, f32 y) {
-    s128 low = pextlw(y, v);
-    s128 high = pcpyud(v, v);
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(y));
+    high = pcpyud(v, v);
     return pcpyld(high, low);
 }
 
@@ -211,14 +214,17 @@ static inline s128 vec_with_w(s128 v, f32 w) {
 }
 
 static inline s128 vec_with_word_x(s128 v, s32 x) {
-    s128 low = prot3w(pextlw(x, v));
-    s128 high = pcpyud(v, v);
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
+    low = prot3w(low);
+    high = pcpyud(v, v);
     return pcpyld(high, low);
 }
 
 static inline s128 vec_with_word_y(s128 v, s32 y) {
-    s128 low = pextlw(y, v);
-    s128 high = pcpyud(v, v);
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(y));
+    high = pcpyud(v, v);
     return pcpyld(high, low);
 }
 
