@@ -1,2 +1,84 @@
-# ae2-decomp
-Ape Escape 2 decomp
+<h1 align="center">ae2-decomp</h1>
+
+<p align="center">
+<a href="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
+</p>
+
+A matching decompilation of **Ape Escape 2** for PlayStation 2, at its very beginning. The goal is C and C++ source code
+that compiles to the same machine code as the game's executable. The tools and the way of working come from Open-Ape's
+[ae3-decomp](https://github.com/Open-Ape/ae3-decomp), which has done this for Ape Escape 3.
+
+> **Warning.** This repository contains no game data, executables, disc images or proprietary toolchains. You need your
+> own copy of the game. Read [LEGAL.md](LEGAL.md) before contributing.
+
+## Status
+
+Nothing is decompiled yet. The tools are in place, and the facts about the game still have to be filled in.
+
+| | State |
+|---|---|
+| Base version | not chosen |
+| SHA-1 of the executable | not recorded |
+| Function list and sizes | none, needs a split of the executable |
+| Compiler and options | unknown |
+| Functions matched | 0 |
+
+**Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
+including the addresses, strings, constants and jump tables it uses.
+
+## Versions of the game
+
+The first version that is set up becomes the base version: function names carry its addresses.
+
+| Boot executable | Region | SHA-1 |
+|---|---|---|
+| `SLUS_206.85` | NTSC-U (America) | not recorded |
+| `SCES_508.85` | PAL (English) | not recorded |
+| `SCES_511.02` | PAL (French) | not recorded |
+| `SCES_511.03` | PAL (Italian) | not recorded |
+| `SCES_511.04` | PAL (German) | not recorded |
+| `SCES_511.05` | PAL (Spanish) | not recorded |
+| `SCPS_150.25` | NTSC-J (Japan, *Saru! Get You! 2*) | not recorded |
+
+The serial numbers come from the [PCSX2 wiki](https://wiki.pcsx2.net/index.php/Ape_Escape_2). The file names follow from
+them by Sony's usual pattern and have not been checked against a disc. Later Japanese reprints and the demos have
+serials of their own and are not listed.
+
+## Setup
+
+On Linux, or on Windows in WSL:
+
+```
+git clone https://github.com/ultreiagg/ae2-decomp.git && cd ae2-decomp
+cp /path/to/SLUS_206.85 baserom/                    # the executable from your own disc
+python3 tools/describe_elf.py baserom/SLUS_206.85   # what the executable says about itself
+```
+
+Every step from there to the first matching function: [docs/setup.md](docs/setup.md).
+
+## What comes from ae3-decomp
+
+[docs/ae3-carryover.md](docs/ae3-carryover.md) lists what was taken over, what waits until it is useful, what belongs to
+Ape Escape 3 only, and how to pick up later improvements.
+
+## Contributing
+
+- A function goes into `src/` only when `tools/check_one.sh` says `OK (matches)` with `0 unresolved`.
+- Unknown functions keep their address name (`func_00123456`). A guessed name or type gets a comment that says what the
+  guess is based on.
+- Run `bash tools/prepush.sh` before a push.
+- Never commit game files, disassembly, extracted data or compiler files ([LEGAL.md](LEGAL.md)).
+
+## Credits
+
+- [Open-Ape](https://github.com/Open-Ape) and the contributors of ae3-decomp, whose tools this project is built on.
+- Tools and files of other projects: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License
+
+Code written for this project, and the code taken from ae3-decomp, is under the GNU General Public License v3.0 (see
+[LICENSE](LICENSE)). Code reconstructed from the game's executables belongs to its copyright holders; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+This project is not affiliated with or endorsed by Sony Interactive Entertainment. Ape Escape and PlayStation are its
+trademarks, used here only to identify the game and the console.

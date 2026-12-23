@@ -1,0 +1,30 @@
+# Third-party notices
+
+## The game
+
+Ape Escape 2 is a game by Sony Computer Entertainment. Code reconstructed from the retail executables, which also contain
+parts of Sony's SDK, belongs to its copyright holders. The game's binaries and data are not included in this repository.
+
+## ae3-decomp
+
+These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-decomp), revision
+`a8304c35f538050cabe6ba3ce3b43f2dd9823b07` (2026-12-22), under the GNU General Public License v3.0 ([LICENSE](LICENSE)).
+
+- Unchanged: `tools/compare_all.py`, `tools/stage_sources.py`, `.gitattributes`.
+- Changed on 2026-12-23, so that the game's name, version, compiler and addresses come from `config/versions.json` and
+  the executable instead of being Ape Escape 3's: `tools/build.sh`, `tools/check_baserom.py`, `tools/check_one.sh`,
+  `tools/check_repo.py`, `tools/compare_obj.py`, `tools/diff_func.py`, `tools/m2c_batch.py`, `tools/prepush.sh`,
+  `tools/progress.py`, `tools/symbols.py`, `include/common.h`, `.gitignore`, `.github/workflows/check.yml`.
+- `README.md`, `LEGAL.md`, `src/README.md`, `baserom/README.md`, `toolchain/README.md` and this file are adapted from the
+  files of the same name. The configuration that `tools/describe_elf.py` writes follows `config/SCUS_975.01.yaml`.
+
+## Files that come from tools
+
+- [m2c](https://github.com/matt-kempster/m2c) (GPL-3.0): `include/m2c_macros.h` is copied from it, with one type added by
+  ae3-decomp. m2c itself is not included.
+
+## Used, but not included
+
+- [splat](https://github.com/ethteck/splat) (MIT) splits the executable.
+- Sony's EE GCC releases, from decomp.me's [compiler collection](https://github.com/decompme/compilers). Everyone
+  installs them outside the repository.
