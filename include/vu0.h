@@ -178,7 +178,9 @@ static inline s128 vec_random_xz(void) {
    while these two statements give the game code exactly. */
 static inline s32 random_below(s32 n) {
     s32 r;
-    __asm__ volatile("lqc2 $vf13,80(%1)\n\tvrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tcfc2 %0,$vi20" : "=&r"(r) : "r"(&D_003B20A0));
+
+    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
+    __asm__ volatile("vrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tcfc2 %0,$vi20" : "=r"(r));
     r <<= 9;
     __asm__ volatile("multu %0,%1" : : "r"(r), "r"(n));
     __asm__ volatile("mfhi %0" : "=r"(r));

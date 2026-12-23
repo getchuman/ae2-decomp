@@ -6,14 +6,39 @@
    uses them for a comparison, so inline assembly in the original is an inference. The <? and >? operators of g++ also give
    them, in case the source turns out to be C++. */
 static inline f32 float_min(f32 a, f32 b) {
-    f32 r;
-    __asm__("min.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b));
-    return r;
+    __asm__ volatile("min.s %0,%0,%1" : "=f"(a) : "f"(b), "0"(a));
+    return a;
 }
 static inline f32 float_max(f32 a, f32 b) {
-    f32 r;
-    __asm__("max.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b));
+    __asm__ volatile("max.s %0,%0,%1" : "=f"(a) : "f"(b), "0"(a));
+    return a;
+}
+/* x limited to low..high. A helper of its own: the game loads both limits before the first of the two instructions. func_001AD7C0 */
+static inline f32 float_clamp(f32 x, f32 low, f32 high) {
+    __asm__ volatile("max.s %0,%0,%1" : "=f"(x) : "f"(low), "0"(x));
+    __asm__ volatile("min.s %0,%0,%1" : "=f"(x) : "f"(high), "0"(x));
+    return x;
+}
+
+/* The smaller or larger of two whole numbers. The compiler makes slt and movn from a comparison, never pminw; its built-in
+   functions for these instructions add moves that the game does not have. In all 233 uses the 128-bit result is in a register
+   of its own. */
+static inline s32 int_min(s32 a, s32 b) {
+    s32 r;
+    s128 wide;
+
+    __asm__ volatile("pminw %1,%2,%3\n\tsll %0,%1,0" : "=r"(r), "=&r"(wide) : "r"(a), "r"(b));
     return r;
+}
+static inline s32 int_max(s32 a, s32 b) {
+    s32 r;
+    s128 wide;
+
+    __asm__ volatile("pmaxw %1,%2,%3\n\tsll %0,%1,0" : "=r"(r), "=&r"(wide) : "r"(a), "r"(b));
+    return r;
+}
+static inline s32 int_clamp(s32 x, s32 low, s32 high) {
+    return int_min(int_max(x, low), high);
 }
 
 #endif
