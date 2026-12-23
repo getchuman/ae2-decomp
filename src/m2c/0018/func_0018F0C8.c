@@ -1,0 +1,8 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+void *func_0018F0B0();
+
+void func_0018F0C8(s32 arg0, s32 arg1) {
+    M2C_FIELD(func_0018F0B0(arg0), s32 *, 0xC) = arg1;
+}
