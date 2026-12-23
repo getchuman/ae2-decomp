@@ -30,9 +30,10 @@ from symbols import BASEROM, address_of, base_address_of, function_sizes, locate
 
 SHT_PROGBITS, SHT_SYMTAB, SHT_REL, SHT_REGINFO, SHF_EXECINSTR = 1, 2, 9, 0x70000006, 4
 STT_NOTYPE, STT_OBJECT, STT_FUNC, STT_SECTION = 0, 1, 2, 3
-R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_PC16 = 2, 4, 5, 6, 7, 10
+R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_LITERAL, R_MIPS_PC16 = 2, 4, 5, 6, 7, 8, 10
 ADDIU, LWC1 = 0x09, 0x31  # opcodes
 FIELD = {R_MIPS_26: 0x03FFFFFF, R_MIPS_HI16: 0xFFFF, R_MIPS_LO16: 0xFFFF, R_MIPS_GPREL16: 0xFFFF,
+         R_MIPS_LITERAL: 0xFFFF,  # a float constant in .lit4, read through $gp
          R_MIPS_PC16: 0xFFFF, R_MIPS_32: 0xFFFFFFFF}
 
 
@@ -183,7 +184,7 @@ class Comparison:
                     upper[sym] = (field & 0xFFFF) << 16
                 elif kind == R_MIPS_LO16:
                     starts.setdefault(target, set()).add(value + upper.get(sym, 0) + sext16(field))
-                elif kind == R_MIPS_GPREL16:
+                elif kind in (R_MIPS_GPREL16, R_MIPS_LITERAL):
                     starts.setdefault(target, set()).add(value + sext16(field) + (obj.gp0 if local else 0))
                 elif kind == R_MIPS_32:
                     starts.setdefault(target, set()).add(value + field)
@@ -311,7 +312,7 @@ class Comparison:
             elif kind == R_MIPS_26:
                 target = place(sym, (insn & 0x03FFFFFF) << 2, lambda: None)
                 value = None if target is None else target >> 2
-            elif kind == R_MIPS_GPREL16:
+            elif kind in (R_MIPS_GPREL16, R_MIPS_LITERAL):
                 own = 0 if address_of(obj.symbols[sym][0]) is not None or not obj.symbols[sym][5] else obj.gp0
                 found = retail_field(offset)
                 target = place(sym, sext16(insn) + own, lambda: None if found is None else retail.gp + sext16(found))

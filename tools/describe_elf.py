@@ -47,13 +47,13 @@ def describe(elf, name):
         lines.append(f"  {s['name']:<20} file 0x{s['offset']:06X}  address 0x{s['address']:08X}  0x{s['size']:X} bytes")
     if not elf.sections:
         lines.append("  none: the splat configuration has to be written by hand, and compare_obj.py needs a change")
-    names = {s["name"] for s in elf.sections}
+    names = {s["name"].removesuffix(".eabi64") for s in elf.sections if s["size"]}
     lines += ["", "hints"]
     lines += [f"  {text}" for text in sorted({m.decode("ascii", "replace").strip() for m in HINTS.findall(elf.data)})]
     if names & {".symtab", ".mdebug"}:
         lines.append("  a symbol table or debug section is present: it may hold the original names")
-    if names & {".eh_frame", ".jcr"}:
-        lines.append("  .eh_frame or .jcr is present: in Ape Escape 3 these pointed to GCC 3")
+    if ".jcr" in names:
+        lines.append("  .jcr is present: a section that GCC 3 introduced")
     return "\n".join(lines)
 
 

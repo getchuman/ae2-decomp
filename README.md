@@ -13,12 +13,13 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-Nothing is decompiled yet. The tools are in place, and the facts about the game still have to be filled in.
+Nothing is decompiled yet. The tools and the configuration of the American version are in place. The next steps are the
+split of the executable and the search for its compiler.
 
 | | State |
 |---|---|
-| Base version | not chosen |
-| SHA-1 of the executable | not recorded |
+| Base version | `SLUS_206.85` (NTSC-U) |
+| Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Function list and sizes | none, needs a split of the executable |
 | Compiler and options | unknown |
 | Functions matched | 0 |
@@ -28,11 +29,11 @@ including the addresses, strings, constants and jump tables it uses.
 
 ## Versions of the game
 
-The first version that is set up becomes the base version: function names carry its addresses.
+Function names carry the addresses of the base version.
 
 | Boot executable | Region | SHA-1 |
 |---|---|---|
-| `SLUS_206.85` | NTSC-U (America) | not recorded |
+| `SLUS_206.85` | NTSC-U (America), base version | `aede190625b1d96c725b28ca45cd3883ec266b23` |
 | `SCES_508.85` | PAL (English) | not recorded |
 | `SCES_511.02` | PAL (French) | not recorded |
 | `SCES_511.03` | PAL (Italian) | not recorded |
@@ -41,7 +42,7 @@ The first version that is set up becomes the base version: function names carry 
 | `SCPS_150.25` | NTSC-J (Japan, *Saru! Get You! 2*) | not recorded |
 
 The serial numbers come from the [PCSX2 wiki](https://wiki.pcsx2.net/index.php/Ape_Escape_2). The file names follow from
-them by Sony's usual pattern and have not been checked against a disc. Later Japanese reprints and the demos have
+them by Sony's usual pattern; only the American one has been checked against a disc. Its SHA-1 comes from a single copy. Later Japanese reprints and the demos have
 serials of their own and are not listed.
 
 ## Setup
@@ -51,7 +52,7 @@ On Linux, or on Windows in WSL:
 ```
 git clone https://github.com/ultreiagg/ae2-decomp.git && cd ae2-decomp
 cp /path/to/SLUS_206.85 baserom/                    # the executable from your own disc
-python3 tools/describe_elf.py baserom/SLUS_206.85   # what the executable says about itself
+python3 tools/check_baserom.py                      # checks the SHA-1
 ```
 
 Every step from there to the first matching function: [docs/setup.md](docs/setup.md).

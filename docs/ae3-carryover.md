@@ -8,7 +8,7 @@ Compared with [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) at revision
 | Files | What they do | What changed |
 |---|---|---|
 | `tools/build.sh`, `check_one.sh`, `stage_sources.py` | compile all sources, or one | compiler and options come from `config/versions.json` |
-| `tools/compare_obj.py`, `compare_all.py`, `diff_func.py` | compare with the game, byte for byte | addresses come from the executable's own headers; Ape Escape 3's were fixed in the code |
+| `tools/compare_obj.py`, `compare_all.py`, `diff_func.py` | compare with the game, byte for byte | addresses come from the executable's own headers; Ape Escape 3's were fixed in the code. Float constants in `.lit4`, which Ape Escape 3 does not have, are compared too |
 | `tools/symbols.py`, `progress.py` | names, addresses, sizes, progress | versions come from `config/versions.json` |
 | `tools/m2c_batch.py`, `include/m2c_macros.h` | first drafts of C with m2c | an option for an Ape Escape 3 idiom is left out |
 | `tools/check_repo.py`, `check_baserom.py`, `prepush.sh`, GitHub workflow | keep game files out, check before a push | `prepush.sh` does not demand that every function is matched |
