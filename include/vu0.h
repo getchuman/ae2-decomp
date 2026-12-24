@@ -261,28 +261,19 @@ static inline void mat_store_rotation(void *to) {
     __asm__ volatile("sqc2 $vf6,0(%0)\n\tsqc2 $vf7,16(%0)\n\tsqc2 $vf8,32(%0)\n\tsqc2 $vf0,48(%0)" : : "r"(to) : "memory");
 }
 
-/* The inverse of a rotation with a translation: the rows become columns, and the translation is turned back */
+/* The inverse of a rotation with a translation: the rows become columns, and the translation is turned back. The fifteen instructions
+   in the middle stand in 7 functions, always in this order and always in the registers $2 to $9, while the
+   address is in another one, so the original has them as one block of assembly with fixed registers. func_002A1EB0 */
 static inline void mat_inverse(void *to, void *from) {
-    s128 x, y, z, w, xy, xy2, zw, zw2;
-
-    __asm__ volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,16(%0)\n\tlqc2 $vf3,32(%0)\n\tlqc2 $vf4,48(%0)" : : "r"(from));
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(x));
-    __asm__ volatile("qmfc2 %0,$vf2" : "=r"(y));
-    __asm__ volatile("qmfc2 %0,$vf3" : "=r"(z));
-    __asm__ volatile("qmfc2 %0,$vf0" : "=r"(w));
-    xy = pextlw(y, x);
-    xy2 = pextuw(y, x);
-    zw = pextlw(w, z);
-    zw2 = pextuw(w, z);
-    x = pcpyld(zw, xy);
-    y = pcpyud(xy, zw);
-    z = pcpyld(zw2, xy2);
-    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(x));
-    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(y));
-    __asm__ volatile("qmtc2 %0,$vf3" : : "r"(z));
-    __asm__ volatile("vmula.xyzw ACC,$vf0,$vf0\n\tvmsubax.xyzw ACC,$vf1,$vf4x\n\tvmsubay.xyzw ACC,$vf2,$vf4y\n\t"
-                     "vmsubz.xyzw $vf4,$vf3,$vf4z");
-    __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
+    __asm__ volatile("qmfc2 $2,$vf1\n\tqmfc2 $3,$vf2\n\tqmfc2 $4,$vf3\n\tqmfc2 $5,$vf0\n\t"
+                     "pextlw $6,$3,$2\n\tpextuw $7,$3,$2\n\tpextlw $8,$5,$4\n\tpextuw $9,$5,$4\n\t"
+                     "pcpyld $2,$8,$6\n\tpcpyud $3,$6,$8\n\tpcpyld $4,$9,$7\n\t"
+                     "qmtc2 $2,$vf1\n\tqmtc2 $3,$vf2\n\tqmtc2 $4,$vf3\n\t"
+                     "vmula.xyzw ACC,$vf0,$vf0\n\tvmsubax.xyzw ACC,$vf1,$vf4x\n\tvmsubay.xyzw ACC,$vf2,$vf4y\n\t"
+                     "vmsubz.xyzw $vf4,$vf3,$vf4z"
+                     : : : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9");
+    __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((s128 *) to)[3]));
 }
 
 /* The transposed matrix: rows become columns. The sixteen instructions in the middle stand in 6 functions, always in this order and always
