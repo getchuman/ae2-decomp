@@ -45,6 +45,16 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **An argument that the game calculates before a branch** is calculated there in the source as well, in a local before the `if`. `func_00214520`
 - **An argument set before `matrix_push`** is a value read into a local first. `func_001FD840`
 - **The callee's return type** decides whether the caller goes on in `$v0` or `$v1`. `func_002602A8`
+- A small getter (`return obj->field;`) was declared `__attribute__((pure))`. In `x = getter(a); g(a);` the argument of the next call is then
+  moved before the result (`daddu $a0,$s0,$zero` before `daddu $s1,$v0,$zero`); without the attribute the order is the other way round
+  (`func_0010C3B0`, `func_0010E660`). Known getters: `func_001FEE50`, `func_001FEE58`, `func_001FE678`, `func_00207D60`. A function that stores
+  something cannot be pure, and one that breaks a matched caller when declared so was not pure either (`func_00249F10`).
+- `beqz`/`bne` in the game where the compiler gives `beqzl`/`bnel`, with a call after the branch: the called function was defined earlier in the
+  same source file. GCC then knows that it throws nothing. A prototype, `extern inline`, a definition further down or an attribute
+  do not have this effect, a pure callee does. Put both functions into one file, in the order of their addresses, with
+  `tools/group_functions.py` (`func_0020FE20`, `func_0011ABB0`). This also shows which functions shared a source file originally.
+- A wrong type of a variable that lives across calls shows as `andi $s0,$v0,0xFFFF`: make it `s32`.
+- `if (r <= 0) r = 1; return r;` and a conditional expression give different branches; try both (`func_003131D0`).
 
 ## Data
 
@@ -268,16 +278,9 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
 
 Known and unsolved, so that nobody has to find it twice:
 
-- `bnez` in the game where the compiler gives `bnezl` (`func_001CC9F0`, `func_00223660`), and also `func_0011F4B0`, where nothing else differs.
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
 - `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
   puts the load before the `jr`.
 - `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
   `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
-- `daddu $a0, $s0, $zero` before the call and `daddu $s1, $v0, $zero` in its delay slot, where the compiler gives them the other way round
-  (`func_0010F1D8`, `func_0010E660`, `func_0010D880`). In the last scheduling both moves have the same priority. The processor starts two
-  instructions in a cycle, and the argument comes first if the call before it began a cycle; so one instruction more or less in front of the
-  call turns the order round, also one that is deleted later. The game has the argument first 821 times and the result first 26 times. It is
-  not a matter of the compiler or its options: `func_0010A040` matches with the result first, and none of about 200 options that were tried gives
-  the order of the game without breaking others. An empty `do { } while (0);` helps in a few places (`func_00107C88`).
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
