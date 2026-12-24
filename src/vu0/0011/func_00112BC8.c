@@ -153,7 +153,6 @@ static inline s32 func_001FEE58_inline(s32 a0) {
 
 static inline s32 func_001FE660_a(s32 a0) {
     s32 r = func_001FE660(a0);
-    do { } while (0);
     return r;
 }
 s32 func_00112BC8(s32 arg0, s32 arg1) {

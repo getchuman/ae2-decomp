@@ -76,6 +76,7 @@ s32 func_001A5020(s32 arg0, s32 arg1) {
         var_s2 = func_00189738();
         var_s6 = 0;
         var_s3 = var_s2;
+        /* matching device: an empty statement, as a debug check that is compiled out would leave. It only changes the order of instructions */
         do { } while (0);
         var_s5 = var_s3 < 5;
         goto loop_16;

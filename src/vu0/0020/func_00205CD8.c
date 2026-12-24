@@ -25,7 +25,6 @@ s32 func_00205CD8(s32 arg0, s32 arg1) {
 loop_1:
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x74) + var_a1;
     M2C_FIELD(arg0, s32 *, 0x74) = temp_v0;
-    do { } while (0);
     if (temp_v0 == 0) {
         M2C_FIELD(arg0, s32 *, 0x50) = func_00208480(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD((void *)D_00512980, s128 *, 0));
         var_a1 = 1;

@@ -19,7 +19,5 @@ void func_0023F1B0(s32 arg0) {
   func_00246578();
   func_001BCEC8(vec_set(1.0f, 1.0f, 1.0f, 1.0f));
   t0 = 1;
-  do {
-  } while (0);
   func_002414A8(arg0, 0, vec_words(t0, 0, 0, 0));
 }

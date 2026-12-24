@@ -7,8 +7,6 @@ s128 func_00352338(s32 arg0) {
     s8 *var_v1;
     s32 var_a1;
 
-    do {
-    } while (0);
     var_a1 = 0;
     var_v1 = (void *) D_005FF440;
     for (; var_a1 < 0x60; var_a1 += 1) {

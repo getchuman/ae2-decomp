@@ -20,6 +20,7 @@ void func_001A8270(s32 arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 0x60) = temp_a0;
         if (temp_a0 >= 0x10U) {
             M2C_FIELD(arg0, s32 *, 0x48) = 1;
+            /* matching device: an empty statement, as a debug check that is compiled out would leave. It only changes the order of instructions */
             do { } while (0);
             M2C_FIELD(arg0, s32 *, 0x68) = (s32) M2C_FIELD(arg0, s32 *, 0x88);
         }

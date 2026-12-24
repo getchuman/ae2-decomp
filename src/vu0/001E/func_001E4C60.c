@@ -37,6 +37,7 @@ void func_001E4C60(s32 arg0, s32 arg1) {
         temp_v0_3 = M2C_FIELD(arg1, s32 *, 0x28);
         if (temp_v0_3 != 0) {
             M2C_FIELD(arg1, f32 *, 0x34) = 0.0f;
+            /* matching device: an empty statement, as a debug check that is compiled out would leave. It only changes the order of instructions */
             do { } while (0);
             M2C_FIELD(arg1, s32 *, 0x28) = (s32) (temp_v0_3 - 1);
             M2C_FIELD(arg1, f32 *, 0x38) = 0.0f;

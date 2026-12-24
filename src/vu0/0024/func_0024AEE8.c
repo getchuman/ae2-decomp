@@ -16,5 +16,4 @@ void func_0024AEE8(s32 arg0) {
     tmp46 = M2C_MEMBER(arg0, f32 *, 0x114);
     M2C_MEMBER(arg0, f32 *, 0x124) = (f32) (M2C_MEMBER(arg0, f32 *, 0x124) + (-tmp46 * D_0053560C));
     M2C_MEMBER(arg0, VecUnion *, 0x120).v = vec_scale(M2C_MEMBER(arg0, VecUnion *, 0x120).v, D_00535610);
-    do { } while (0);
 }

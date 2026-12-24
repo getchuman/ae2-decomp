@@ -27,6 +27,7 @@ void func_001C4BB8(s32 arg0, s128 arg1, s128 arg2) {
     var_v1 = temp_a0 + 0x340;
 loop_5:
     M2C_FIELD(var_v1, s128 *, -0x300) = arg1;
+    /* matching device: an empty statement, as a debug check that is compiled out would leave. It only changes the order of instructions */
     do { } while (0);
     var_a3 += 1;
     M2C_FIELD(var_v1, Vector *, 0).q = arg2;

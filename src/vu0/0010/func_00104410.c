@@ -29,7 +29,6 @@ s32 func_00208700(s32, s32) __attribute__((pure));
 
 static inline s32 func_002020C8_a(s32 a0, s128 a1, f32 a2) {
     s32 r = func_002020C8(a0, a1, a2);
-    do { } while (0);
     return r;
 }
 

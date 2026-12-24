@@ -79,8 +79,6 @@ s32 func_001FE9F0(s32 arg0) {
     temp_v0 = func_001D3428_inline(temp_s5, 0x80, (s32) sp, 0x20, 0.0f);
     var_s4 = 0;
     var_s3 = 0;
-    do {
-    } while (0);
     if (temp_v0 > 0) {
         var_s1 = sp;
         loop_2:

@@ -25,8 +25,6 @@ void func_001D6228(void) {
         matrix_push();
         matrix_identity();
         matrix_translate(func_00200518(M2C_FIELD(temp_s1, s32 *, 0)));
-        do {
-        } while (0);
         matrix_align(vec_normalize_xz(func_00200588(M2C_FIELD(temp_s1, s32 *, 0))));
         mat_copy(temp_s0, matrix_top());
         matrix_pop();

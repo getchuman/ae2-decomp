@@ -37,8 +37,6 @@ s32 func_002E6C28(void *arg0, void *arg1, void *arg2, void *arg3) {
             M2C_FIELD(arg1, Vector *, 0x220).q = temp_v0;
             M2C_FIELD(arg1, Vector *, 0x60).q = vec_normalize(vec_sub(M2C_FIELD(arg1, Vector *, 0xA0).q, M2C_FIELD(arg1, Vector *, 0x80).q));
             M2C_FIELD(arg0, s32 *, 0x68) = 0x2710;
-            do {
-        } while (0);
             M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) | 0x40);
             M2C_FIELD(arg0, f32 *, 0x50) = (f32) (M2C_FIELD(arg1, AnyField *, 0xA4).f * 0.068f);
             temp_f0 = M2C_FIELD(arg1, f32 *, 0xA4);

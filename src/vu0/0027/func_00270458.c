@@ -68,7 +68,6 @@ void func_00270458(s32 arg0, s128 arg1, f32 fparg0) {
             }
         }
     }
-    do { } while (0);
     M2C_MEMBER(temp_s1, f32 *, 0x218) = var_f1;
     M2C_MEMBER(temp_s1, f32 *, 0x214) = var_f1;
     func_00270598(arg0);

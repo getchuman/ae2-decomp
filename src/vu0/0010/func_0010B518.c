@@ -25,6 +25,7 @@ extern s128 D_004E6050;
 extern s128 D_004E6060;
 
 static inline s32 func_001DA648_b(void) {
+    /* matching device: an empty statement, as a debug check that is compiled out would leave. It only changes the order of instructions */
     do { } while (0);
     return func_001DA648();
 }

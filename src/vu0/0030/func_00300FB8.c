@@ -13,6 +13,4 @@ void func_00300FB8(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x740) = temp_f0;
     M2C_FIELD(arg0, f32 *, 0x744) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0x748) = 1;
-    do {
-    } while (0);
 }

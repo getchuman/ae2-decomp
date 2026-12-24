@@ -27,6 +27,5 @@ void func_00194508(s128 arg0, f32 fparg0, f32 fparg1) {
             tmp16 = func_00197890(arg0);
             M2C_FIELD(temp_v0, f32 *, 0x30) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x30) - tmp16);
         }
-        do { } while (0);
     }
 }

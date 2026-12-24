@@ -29,7 +29,6 @@ s32 func_0034E620(s32 arg0, s32 arg1, s32 arg2) {
     var_s0 = -1;
     tmp43 = M2C_FIELD(arg0, s32 *, 0);
     switch (tmp43) {
-    do { } while (0);
     case 0x4D4959:
         var_v0 = func_0034DF18(arg0, arg1, arg2);
         var_s0 = var_v0;
