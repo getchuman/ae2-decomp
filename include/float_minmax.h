@@ -29,6 +29,26 @@ static inline f32 float_clamp(f32 x, f32 low, f32 high) {
     return x;
 }
 
+/* matching device: the remainder of x / n, with the sign of x. In 175 places the game has exactly these five instructions next to each
+   other, with the result in a register of its own. The compiler never makes this from C: its cast to a whole number goes
+   through a general register, and it puts two nop before div.s. So inline assembly in the original is an inference.
+   It is volatile because 20 drafts get better with it and 3 worse. func_0033BE20, func_00272210 */
+static inline f32 float_mod(f32 x, f32 n) {
+    f32 r;
+
+    __asm__ volatile("div.s %0,%1,%2\n\tcvt.w.s %0,%0\n\tcvt.s.w %0,%0\n\tmul.s %0,%0,%2\n\tsub.s %0,%1,%0"
+            : "=&f"(r) : "f"(x), "f"(n));
+    return r;
+}
+
+/* An angle brought into -pi..pi. func_002080D0 */
+static inline f32 angle_wrap(f32 x) {
+    if (x < 0.0f) {
+        return float_mod(x - 3.1415926f, 6.2831851f) + 3.1415926f;
+    }
+    return float_mod(x + 3.1415926f, 6.2831851f) - 3.1415926f;
+}
+
 /* The smaller or larger of two whole numbers. The compiler makes slt and movn from a comparison, never pminw; its built-in
    functions for these instructions add moves that the game does not have. In the 233 uses the 128-bit result is in a register
    of its own, and the result is not in the register of an operand. func_001C7BB0, func_002890A0 */
