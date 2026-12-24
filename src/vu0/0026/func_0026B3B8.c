@@ -1,0 +1,16 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+
+s32 func_0024B0B8(s32);
+#include "handle.h"
+void func_0026B408(s32, s128);
+
+/* The game writes the second half of a handle first. */
+void func_0026B3B8(Handle arg0, s128 arg1) {
+    s32 o = func_0024B0B8((s32) &arg0);
+    VecUnion v;
+    v.v = arg1;
+    M2C_FIELD(o, s128 *, 0x20) = arg1;
+    func_0026B408((s32) &arg0, arg1);
+}

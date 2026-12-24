@@ -1,0 +1,42 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "matrix_stack.h"
+#include "sprite.h"
+Sprite *func_0018A3F8(s32);
+f32 func_001BD340(s32);
+f32 func_001BD498(s32, s32);
+s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
+void func_0026CB58(s32, f32);
+s32 func_0034BE98(s32);
+
+extern M2C_UNK D_00500EC0[];
+
+typedef struct { s64 id; s64 index; } Pair64;
+void func_001BD828(Pair64 arg0, s32 arg1, s32 arg2) {
+    f32 temp_f0;
+    f32 var_f20;
+    Sprite *temp_v0;
+    func_00224820(vec_set(0.45703125f, 0.28571427f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), arg2 + 0x26, 0xA, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0, 0.0f);
+    var_f20 = func_001BD498(arg1, arg2);
+    if (arg2 == 0) {
+        temp_f0 = func_001BD340(arg1);
+        if (temp_f0 < var_f20) {
+            var_f20 = temp_f0;
+        }
+    }
+    func_0026CB58((s32) &arg0, var_f20);
+    temp_v0 = func_0018A3F8(0);
+    temp_v0->unk4 = 1;
+    temp_v0->unk8 = 5;
+    temp_v0->unkC = func_0034BE98((s32) (void *)D_00500EC0);
+    temp_v0->unk70 = 0x44;
+    temp_v0->unk80 = 0x1800;
+    temp_v0->unk82 = 0xC00;
+    temp_v0->unk84 = 0x800;
+    temp_v0->unk86 = 0x200;
+    set_colors(temp_v0, color_set(128.0f, 128.0f, 128.0f, 128.0f));
+    temp_v0->unk50 = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
+    temp_v0->unk30 = vec_set(0.25f, 0.07142857f, 0.0f, 0.0f);
+    temp_v0->unk10 = vec_set(0.09765625f, 0.24999999f, 0.0f, 0.0f);
+}

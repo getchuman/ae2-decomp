@@ -35,7 +35,7 @@ DEFINITION = re.compile(rf"(?m)^\w[^;{{}}()]*\b({FUNCTION})\([^;{{}}]*\)\s*\{{")
 
 NAME = re.compile(r"\b(?:func|D|jtbl)_[0-9A-Fa-f]{6,8}\b")
 PLACEHOLDER = re.compile(r"M2C_ERROR|unset register|saved_reg_|subroutine_arg|\bunksp|"
-                         r"\bM2C_(?!FIELD|MEMBER|BITWISE|UNK)\w+|\bD?MULT\w*_HI|\bCLZ\(")
+                         r"\bM2C_(?!FIELD|MEMBER|BITWISE|UNK|SYNC)\w+|\bD?MULT\w*_HI|\bCLZ\(")
 INLINE_COMMENT = "/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */"
 signatures = {}
 
@@ -72,9 +72,12 @@ def tidy(text, name):
         return None, "placeholder or unset register"
     inline = {m[1]: m[0] for m in re.finditer(r"(?m)^static inline .*?\b(\w+)\(.*\}$", head)}
     inline = {n: line for n, line in inline.items() if re.search(rf"\b{n}\(", body)}
+    structs = "|".join(re.findall(r"(?m)^typedef struct \{.*\} (\w+);$", head) + ["Handle", "Pair64"])
     for called, arguments in calls("\n".join(line.split("{", 1)[1] for line in inline.values()) + text[start.end():]):
         s = signatures.get(called)
-        if s and not s["va"] and len(arguments) < len(s["int"]) + s["fp"]:
+        # a struct returned by value: its address is the first argument, which the call in C does not show
+        hidden = bool(re.search(rf"(?m)^(?:{structs}) {called}\(", head))
+        if s and not s["va"] and len(arguments) + hidden < len(s["int"]) + s["fp"]:
             return None, "call with missing arguments"
     body = re.sub(r" ?/\* (?:extra\?|irregular|extern) \*/ ?", "", body)
     body = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", body)).rstrip() + "\n"
@@ -87,14 +90,19 @@ def tidy(text, name):
     for line in head.splitlines():  # the type of a variable that is used
         if line.startswith("extern") and used & set(NAME.findall(line)):
             used |= set(re.findall(r"\w+", line))
+    for line in reversed(head.splitlines()):  # the types in a type that is used
+        structure = re.match(r"typedef (?:struct|union) \{.*\} (\w+);", line)
+        if structure and structure[1] in used:
+            used |= set(re.findall(r"\w+", line))
     for line in head.splitlines():
         if line.startswith("static inline"):
             if line in inline.values():
                 declarations += [INLINE_COMMENT] * (INLINE_COMMENT not in declarations) + [line]
             continue
         names = NAME.findall(line)
-        structure = re.match(r"typedef struct \{.*\} (\w+);", line)
-        if line.strip() and not line.startswith("#") and not (names and names[0] not in used) \
+        structure = re.match(r"typedef (?:struct|union) \{.*\} (\w+);", line)
+        macro = re.match(r"#define (\w+)\(", line)
+        if line.strip() and (macro[1] in used if macro else not line.startswith("#")) and not (names and names[0] not in used) \
                 and not (structure and structure[1] not in used):
             declarations.append(re.sub(r"\s*/\* extern \*/\s*$", "", line).rstrip())
     include = '#include "common.h"\n'

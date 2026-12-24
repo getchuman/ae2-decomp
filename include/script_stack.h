@@ -16,11 +16,14 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x50];
     s128 random;           /* 0x50  state of the VU0's random number generator, see vu0.h */
-    u8 pad_60[0x1C];
+    u8 pad_60[0x18];
+    s32 unk78;
     s32 unk7C;
     u8 pad_80[0x20];
     ScriptStack *script;   /* 0xA0 */
-    u8 pad_A4[0x2C];
+    u8 pad_A4[0x18];
+    s32 unkBC;
+    u8 pad_C0[0x10];
     s32 flags;             /* 0xD0 */
 } Globals;
 
@@ -39,7 +42,7 @@ typedef union {
 /* An inline function in the original too: the game adds i to the index before it scales it, which GCC 2.96 folds into the
    offset of the load when the same is written in place. */
 static inline s128 script_arg(s32 i) {
-    return D_003B2140[0]->stack[i + D_003B2140[0]->saved[D_003B2140[0]->depth - 1]];
+    return D_003B20A0.script->stack[i + D_003B20A0.script->saved[D_003B20A0.script->depth - 1]];
 }
 
 /* A call into the script: script_begin, script_push for every argument that does not fit into the registers, the call,

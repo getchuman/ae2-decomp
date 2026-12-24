@@ -221,6 +221,26 @@ static inline s128 vec_set(f32 x, f32 y, f32 z, f32 w) {
     return low;
 }
 
+/* The same number four times. */
+static inline s128 vec_splat(f32 x) {
+    s128 r;
+
+    __asm__("ppacw %0,%1,%1" : "=r"(r) : "r"(x));
+    __asm__("ppacw %0,%1,%1" : "=r"(r) : "r"(r));
+    return r;
+}
+
+/* The same with four integers. */
+static inline s128 vec_words(s32 x, s32 y, s32 z, s32 w) {
+    s128 low, high;
+
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(x), "r"(y));
+    __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(z), "r"(w));
+    __asm__ volatile("nop");
+    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(low), "r"(high));
+    return low;
+}
+
 /*
  * A vector with one component replaced; which one is x, y, z or w follows from the position in the register.
  * The _word_ forms take 32 bits that are no float.

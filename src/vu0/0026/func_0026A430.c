@@ -1,0 +1,14 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+
+typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+s32 func_0024B0B8(Pair64 *);
+
+void func_0026A430(Pair64 *arg0, s128 arg1) {
+    Pair64 c = *arg0;
+    VecUnion v;
+    s32 p = func_0024B0B8(&c);
+    v.v = arg1;
+    M2C_FIELD(p, s128 *, 0x50) = v.v;
+}

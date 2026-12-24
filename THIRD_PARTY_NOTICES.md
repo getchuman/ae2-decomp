@@ -46,18 +46,19 @@ contain an address, like `D_0053A1C0`, were changed to this game's addresses.
   3.3. `tconfig.h` and the files for one function each (`dp_*.c`, `fp_*.c`, `_fixsfdi.c`) were written by ae3-decomp and include the others; `_divdi3.c`, `_moddi3.c`,
   `_muldi3.c`, `_udivdi3.c` and `_umoddi3.c` were written the same way here.
   `include/gcc/` has ae3-decomp's reduced versions of four of GCC's headers.
-- **[PS2SDK](https://github.com/ps2dev/ps2sdk)** by the PS2DEV project (Gustavo Scotti, Marcus R. Brown and others), revision `e228ff7b`, in
-  `src/lib/sdk/ps2sdk/`: Academic Free License 2.0, see [LICENSE](src/lib/sdk/ps2sdk/LICENSE) there. `sif_rpc_queue.c` adapts routines from its `sifrpc.c`.
-  No changes for this project except addresses.
 
 ## Reconstructed library code
 
-`src/lib/sdk/` (except `ps2sdk/`) and `src/lib/libc/` hold functions of Sony's SDK and of its C library as they are in the game. Sony's sources are not part of
+`src/lib/sdk/` and `src/lib/libc/` hold functions of Sony's SDK and of its C library as they are in the game. Sony's sources are not part of
 this repository: ae3-decomp describes these files as reconstructed from the game, and none carries a notice of Sony. They come from the same
 revision of ae3-decomp (GPL-3.0). For this project, `InitThread.c`, `_sceFsSemInit.c` and `_sceFsIobSemaMK.c` were changed to the older version in this
 game, `thread_helper.c` is its `topThread.c`, `kernel_calls.c` collects its files with kernel calls, and `interrupt_switches.c`, `cache_ranges.c`,
 `kernel_calls_local.c` and `func_003A0838.c` were written here. `include/ee_kernel_traps.h` has helpers for single instructions added. Small parts of
 `src/lib/libc/` repeat newlib and libgcc; their licenses above apply to those parts.
+
+`src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
+adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
+read before the replacement was written; the replacement was worked out and checked against the game's code only.
 
 ## Files that come from tools
 
