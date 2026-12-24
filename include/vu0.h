@@ -57,6 +57,19 @@ static inline s128 vec_to_int(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1
 static inline s128 vec_to_fixed4(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vftoi4.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_from_int(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vitof0.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_from_fixed4(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vitof4.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
+/* The direction of v with the given length. One helper, not two: the vector stays in the VU0 between the two steps.
+   func_001D4900 */
+static inline s128 vec_with_length(s128 v, f32 length) {
+    s128 r;
+
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(v));
+    __asm__ volatile("vmul.xyz $vf13,$vf1,$vf1\n\tvaddy.x $vf13,$vf13,$vf13y\n\tvaddz.x $vf13,$vf13,$vf13z\n\tvrsqrt Q,$vf0w,$vf13x\n\tvaddx.w $vf1,$vf1,$vf0x\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q");
+    __asm__ volatile("ctc2 %0,$vi21" : : "r"(length));
+    __asm__ volatile("vnop");
+    __asm__ volatile("vmuli.xyzw $vf1,$vf1,I");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    return r;
+}
 /* From a to b: a * (1 - t) + b * t */
 static inline s128 vec_lerp(s128 a, s128 b, f32 t) {
     s128 r;
