@@ -263,7 +263,7 @@ static inline void mat_store_rotation(void *to) {
 
 /* The inverse of a rotation with a translation: the rows become columns, and the translation is turned back. The fifteen instructions
    in the middle stand in 7 functions, always in this order and always in the registers $2 to $9, while the
-   address is in another one, so the original has them as one block of assembly with fixed registers. func_002A1EB0 */
+   address is in another one, so the original has them as one block of assembly with fixed registers. func_0019FD68 */
 static inline void mat_inverse(void *to, void *from) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmfc2 $2,$vf1\n\tqmfc2 $3,$vf2\n\tqmfc2 $4,$vf3\n\tqmfc2 $5,$vf0\n\t"
