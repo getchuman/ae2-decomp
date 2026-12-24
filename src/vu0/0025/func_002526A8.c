@@ -24,7 +24,7 @@ s128 func_002526A8(void *arg0, Arg1 *arg1) {
     g = D_0048E300;
     if (M2C_FIELD(g, s32 *, 0x36314) != r) second = M2C_FIELD(g, s32 *, 0x38514) == r;
     for (i = 0; i < 7; i++) {
-        at[i].v = mat_apply_ptr((void *) func_00343410(M2C_FIELD(arg0, s32 *, 0x40), D_0048D450[i].v), vec_set(0.0f, 0.0f, 0.0f, 1.0f));
+        at[i].v = mat_apply((void *) func_00343410(M2C_FIELD(arg0, s32 *, 0x40), D_0048D450[i].v), vec_set(0.0f, 0.0f, 0.0f, 1.0f));
         point.v = screen_point(at[i].v);
     }
     {

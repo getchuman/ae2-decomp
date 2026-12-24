@@ -1,0 +1,45 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "vu0.h"
+
+void func_001C9AF0(s32, s128, s128);
+s32 func_00342D70(s32);
+s32 func_00347EA0(s32, s32);
+s32 func_003480D0(s128);
+s32 func_00348A68(s32);
+extern s128 D_004D19B0;
+void func_001C91E8(s32, f32);
+
+void func_0028B920(s32 arg0) {
+    void *temp_s0;
+    s128 dir;
+    f32 scale;
+    s32 angle;
+
+    temp_s0 = arg0 + 0x50;
+    mat_set_scale(0x70003250, M2C_MEMBER(arg0, f32 *, 0x2F0));
+    dir = vec_normalize(M2C_MEMBER(arg0, VecUnion *, 0x3F0).v);
+    scale = -1.0f;
+    if (M2C_MEMBER(arg0, s32 *, 0x1D0) == 1) {
+        dir = vec_scale_xyz(dir, scale);
+    }
+    func_001C9AF0(0x70003210, dir, vec_axis_y());
+    mat_mul(0x70003210, 0x70003210, 0x70003250);
+    angle = (s32) (M2C_MEMBER(arg0, u32 *, 0x2E4) * 8) % 360;
+    func_001C91E8(0x70003290, (f32) angle * 3.1415926f * 0.0055555553f);
+    mat_mul(0x70003210, 0x70003210, 0x70003290);
+    M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).v = M2C_MEMBER(arg0, VecUnion *, 0x330).v;
+    mat_copy(temp_s0, 0x70003210);
+    M2C_FIELD(temp_s0, s32 *, 0x40) = M2C_MEMBER(arg0, s32 *, 0x204);
+    M2C_FIELD(temp_s0, s32 *, 0x44) = func_003480D0(D_004D19B0);
+    M2C_FIELD(temp_s0, f32 *, 0x48) = M2C_MEMBER(arg0, f32 *, 0x1E8);
+    M2C_FIELD(temp_s0, s32 *, 0x4C) = 3;
+    func_00342D70((s32) temp_s0);
+    M2C_FIELD(temp_s0, s32 *, 0x4C) = 4;
+    func_00342D70((s32) temp_s0);
+    M2C_FIELD(temp_s0, s32 *, 0x4C) = 0;
+    if (func_00347EA0(M2C_FIELD(temp_s0, s32 *, 0x44), (s32) temp_s0) == 0) {
+        func_00348A68((s32) temp_s0);
+    }
+}

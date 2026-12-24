@@ -18,7 +18,7 @@ void func_0028DC88(s32 arg0) {
         temp_f0 = M2C_MEMBER(arg0, f32 *, 0x2F0) * 1.25f;
         mat_set_scale(0x70003250, temp_f0);
         mat_mul(0x70003210, arg0 + 0x190, 0x70003250);
-        mat_copy_rows(temp_s0, 0x70003210);
+        mat_copy(temp_s0, 0x70003210);
         M2C_MEMBER(temp_s0, s32 *, 0x40) = (s32) M2C_MEMBER(arg0, s32 *, 0x204);
         M2C_MEMBER(temp_s0, s32 *, 0x44) = (s32) M2C_MEMBER(arg0, s32 *, 0x20C);
         M2C_MEMBER(temp_s0, f32 *, 0x48) = (f32) M2C_MEMBER(arg0, f32 *, 0x1E8);

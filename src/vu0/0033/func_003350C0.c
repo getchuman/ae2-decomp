@@ -23,7 +23,7 @@ void func_003350C0(void *m) {
     for (i = 0; i < 4; i++) {
         v[i].v = vec_scale(D_004DE110[i], 5.0f);
         v[i].f[3] = 1.0f;
-        v[i].v = mat_apply_ptr(m, v[i].v);
+        v[i].v = mat_apply(m, v[i].v);
     }
     p = (GsEntry *) func_001C87E8(0x11);
     n = 0;

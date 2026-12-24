@@ -12,7 +12,7 @@ void func_001FC498(s32 arg0, s32 arg1) {
     matrix_identity();
     matrix_translate(M2C_FIELD(arg1, s128 *, 0x20));
     matrix_multiply(arg1 + 0x50);
-    mat_copy_rows(arg1 + 0x90, matrix_top());
+    mat_copy(arg1 + 0x90, matrix_top());
     matrix_pop();
     func_00348A68((s32) arg1 + 0x90);
     func_001B9B30(M2C_FIELD(arg1, s128 *, 0x20), 2.0f, 30.0f);

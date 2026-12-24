@@ -36,6 +36,8 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   registers differ.
 - **Compare every call with the definition of the function called.** Drafts leave arguments out or add some, and give the wrong return type.
   `func_0010EF10`, `func_00172968`
+- **A constant loaded before an `if` that alone uses it** is a variable set there: `scale = -1.0f; if (side == 1) dir = vec_scale_xyz(dir, scale);`.
+  It also changes the registers of the comparison. `func_0028A948`
 - **`x = field; x += 300.0f;`** in two statements gives another register than one expression. `func_001712E0`
 - **A value shared by two paths** is often an expression written twice in the source. `func_0030CE60`
 - **`return;` directly after a call in a branch** gives `j f` there, too. `func_002F54E8`
@@ -81,6 +83,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **A constant 128-bit value that is also read as a word** is a union (`ScriptValue`): it orders the `sw` before the `lq`. Copying the member `q`
   gives `lq`/`sq`, copying the whole union gives `ld`/`sd` pairs. `func_001D0890`, `func_001C7BB0`, `func_001DA1B8`
 - `daddu $a0, $sp, $zero` again before each call: the buffer is a local of an inline function. `func_002F5EA8`
+- **Loads and stores that stay in the order of the source** although their types differ go through a union (`include/any_field.h`,
+  `VecInts` in `include/screen_point.h`): GCC does not move an access through a union past others. To find out, compile the draft with
+  `-fno-strict-aliasing`; if it matches then, a field needs a union. As an option for the whole game it is wrong: 49 of 1,469 matched
+  functions break. `func_002C7C48`, `func_00266DA0`
 - **Pointer or number**: a field read as `void *` and a store of an `s32` cannot be the same data for GCC, so the load may pass the store. When
   only a load and a store have changed places, try the other type for the field. `func_0035EFD8`
 - **A global of which the game keeps the address and adds the offset itself** (`lui`, `addiu`, then `lw 0x44(reg)`) is reached through a local
@@ -114,6 +120,9 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   both. `func_001F41B0`
 - **`movn` or `movz` with an `xori` before the branch** comes from nested conditional expressions, or from an `if` that sets the default
   first. `func_00111278`
+- **`goto out;`** out of nested conditions in an inner loop gives other code than `break`. `func_001D38E8`
+- **`if (x) { ...; return 2; } else return 2;`** gives a `beql` where one common `return` does not. `func_001D38E8`
+- **`if (a == end || !near(a, b)) return a;`** as one condition differs from two `if`. `func_001CE660`
 - **Which branch stands first, and whether branches share their end or have copies of it,** follows from the source. `b` or `bnel` where
   the compiler gives the opposite is a sign to turn the `if` round or to write the end into each branch.
 - **`cond ? a : b` between two constants**: `movz` instead of `movn` means the condition is the other way round, with the values swapped. The
@@ -154,10 +163,15 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 The compiler has no VU0 registers, so inline assembly in the original is certain. How it was cut into functions is a guess.
 
-- **One `asm` statement for each instruction** in most blocks. With one statement for a whole block the registers and the
-  order of the code after it come out differently. `func_0017C480`, `func_001F6AF0`
-- An exception: the loads and stores in `mat_copy` and `mat_mul` match better as one statement in most functions, but as two
-  in `func_001D99D0` (`matrix_get`).
+- **The compiler counts an `asm` statement as one instruction**, however many it holds. The count decides about scheduling, which value gets
+  which register and what moves into a delay slot. So the registers behind a vector operation tell how the block was cut: most blocks have one
+  statement for each instruction (`func_001D2BC0`, `func_00164388`), but the long middle part of `vec_length`, `vec_dot`, `vec_cross` and
+  `vec_normalize` is one (`func_001712E0`), and so are the products of matrices.
+- **To find the form of a helper**, try all groupings on every matched function and every close draft that uses it. The right one loses no
+  match and brings other drafts closer. Usually only the parity of the number of statements shows.
+- **Each row of a matrix is a memory operand of its own** in `mat_copy`, `mat_mul`, `mat_apply` and `mat_set_scale`, for loading and for
+  storing. In a loop over matrices the walking pointer then points at the last operand (`func_00255498`). With one operand for the whole matrix the
+  address gets another register. `func_002815A8`, `func_0028B368`
 - **An output of an `asm` can take the register of an input.** `"=&r"` prevents that; which register comes out also depends
   on how many operands name the address. `matrix_identity` needs one memory operand for each row.
 - **`vec_set`** has a statement for each instruction and a `nop` of its own. Two vectors that share halves are still two whole
@@ -166,8 +180,6 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **`vec_drop_y`** is an `and` of a 128-bit register with `0xFFFFFFFF`. Every form in C that was tried goes through memory.
 - **A vector made or read by component on the stack** is a union of an `s128` and four floats (`VecUnion`). `func_00134650`,
   `func_00190330`
-- **Two forms of the matrix copy**: `mat_copy` takes the source as one operand, `mat_copy_rows` each row as its own. With the
-  second the source needs no register for its address. The game has both. `func_001B9958`, `func_00279DF0`
 - **Components**: `vec_set`, `vec_with_x` and the like calculate the low half first. `func_001F7488`, `func_00138448`
 - **`sq v,N(sp)` and then `lwc1 f,N(sp)`** is a component read through a union (`vec_x` and the like in `include/mmi.h`); 422
   functions show it. A cast of a pointer gives register moves instead. `func_0017C480`
@@ -186,6 +198,9 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   - `vec_negate` is a helper of its own: the -1 is loaded after the vector is in the VU0. `func_00215438`
   - `random_below` loads the seed with a statement of its own. `func_00141240`, `func_00155010`
   - `mat_set_scale` stores its zeros from register 0.
+- **A gap of 16 bytes on the stack** is a variable that is no longer used, declared in a block of its own. `func_002526A8`
+- **A matrix made for one product** is a local of the function, not of the helper: `{ Mtx4 t; mat_mul(m, m, scaled(&t, 1.0f)); }`.
+  `func_00266DA0`
 - The point (0, 10, 0, 0) is `vec_with_y((s128) 0, 10.0f)`. `func_0013F348`, `func_0013BB50`
 - **Matrices** (`include/matrix_stack.h`): each of the four rows is a memory operand of its own. The product is four separate statements, scaling by
   three factors is one. `func_001C93B8`, `func_00344C58`

@@ -43,7 +43,7 @@ void func_001D7010(void) {
                         matrix_align(M2C_FIELD(var_s0, s128 *, 0x10));
                         matrix_scale(0.25f);
                         if (func_003495F8(M2C_FIELD(var_s0, s32 *, 0x30), (s32) matrix_top()) != 0) {
-                            mat_copy_rows(sp, matrix_top());
+                            mat_copy(sp, matrix_top());
                             matrix_pop();
                             func_00348A68((s32) sp);
                         } else {

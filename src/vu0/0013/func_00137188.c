@@ -35,7 +35,7 @@ void func_00137188(s32 arg0, s32 arg1) {
     matrix_translate(M2C_FIELD(arg0, s128 *, 0x10));
     matrix_rotate_y(var_f12);
     matrix_scale_vec(M2C_FIELD(arg0, s128 *, 0x40));
-    mat_copy_rows(sp, matrix_top());
+    mat_copy(sp, matrix_top());
     matrix_pop();
     func_00137608(arg0, (s32) sp, arg1);
     func_00137A70(arg0, arg0 + 0x60);
