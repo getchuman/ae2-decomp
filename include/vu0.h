@@ -287,4 +287,14 @@ static inline void mat_inverse(void *to, void *from) {
     __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
 }
 
+/* Writes an identity matrix, made from $vf0 = (0, 0, 0, 1). func_0025DFE0 */
+static inline void mat_identity(void *to) {
+    s128 *row = to;
+    s128 t;
+
+    __asm__ volatile("qmfc2 %0,$vf0\n\tprot3w %0,%0\n\tpcpyud %0,$0,%0\n\tsq %0,%4\n\tpcpyud %0,%0,$0\n\tsq %0,%2\n\t"
+                     "prot3w %0,%0\n\tsq %0,%1\n\tprot3w %0,%0\n\tsq %0,%3"
+                     : "=&r"(t), "=m"(row[0]), "=m"(row[1]), "=m"(row[2]), "=m"(row[3]));
+}
+
 #endif

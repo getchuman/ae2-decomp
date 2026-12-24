@@ -22,15 +22,6 @@ extern s128 D_0048D700;
 typedef struct { s128 r[4]; } M4;
 extern s8 D_0048E580[];
 
-static inline void mat_identity(void *to) {
-    s128 *row = to;
-    s128 t;
-
-    __asm__ volatile("qmfc2 %0,$vf0\n\tprot3w %0,%0\n\tpcpyud %0,$0,%0\n\tsq %0,%4\n\tpcpyud %0,%0,$0\n\tsq %0,%2\n\t"
-                     "prot3w %0,%0\n\tsq %0,%1\n\tprot3w %0,%0\n\tsq %0,%3"
-                     : "=&r"(t), "=m"(row[0]), "=m"(row[1]), "=m"(row[2]), "=m"(row[3]));
-}
-
 #define PC(x) ({ PU u_; u_.p = (x); u_; })
 #define CPY(d,s) { s64 a=(s)->a[0]; s64 b=(s)->a[1]; (d)->a[1]=b; (d)->a[0]=a; }
 #define CP2(d,s) { s64 b=(s)->a[1]; s64 a=(s)->a[0]; (d)->a[1]=b; (d)->a[0]=a; }
