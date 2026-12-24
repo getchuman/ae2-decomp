@@ -47,6 +47,11 @@ static inline s128 script_arg(s32 i) {
     return D_003B20A0.script->stack[i + D_003B20A0.script->saved[D_003B20A0.script->depth - 1]];
 }
 
+/* The same from a pointer to the stack that the caller has loaded once, for several arguments in a row. func_002999E0 */
+static inline s128 script_arg_of(ScriptStack *script, s32 i) {
+    return script->stack[script->saved[script->depth - 1] + i];
+}
+
 /* A call into the script: script_begin, script_push for every argument that does not fit into the registers, the call,
    script_end. About 150 functions contain this sequence. */
 static inline void script_begin(void) {

@@ -285,6 +285,21 @@ static inline void mat_inverse(void *to, void *from) {
     __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(to) : "memory");
 }
 
+/* The transposed matrix: rows become columns. The sixteen instructions in the middle stand in 6 functions, always in this order and always
+   from the registers $2 to $7, so the original has them as one block of assembly; the order of the outputs gives the registers.
+   func_002999E0 */
+static inline void mat_transpose(void *to, void *from) {
+    s128 a, b, c, d, low, high;
+
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
+    __asm__ volatile("qmfc2 %5,$vf1\n\tqmfc2 %4,$vf2\n\tqmfc2 %3,$vf3\n\tqmfc2 %2,$vf4\n\t"
+                     "pextlw %1,%4,%5\n\tpextuw %0,%4,%5\n\tpextlw %4,%2,%3\n\tpextuw %2,%2,%3\n\t"
+                     "pcpyld %5,%4,%1\n\tpcpyud %4,%1,%4\n\tpcpyld %3,%2,%0\n\tpcpyud %2,%0,%2\n\t"
+                     "qmtc2 %5,$vf1\n\tqmtc2 %4,$vf2\n\tqmtc2 %3,$vf3\n\tqmtc2 %2,$vf4"
+                     : "=&r"(high), "=&r"(low), "=&r"(d), "=&r"(c), "=&r"(b), "=&r"(a));
+    __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((s128 *) to)[3]));
+}
+
 /* Writes an identity matrix, made from $vf0 = (0, 0, 0, 1). func_0025DFE0 */
 static inline void mat_identity(void *to) {
     s128 *row = to;

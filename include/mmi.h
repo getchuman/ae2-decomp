@@ -345,9 +345,10 @@ static inline f32 vec_w(s128 v) {
 }
 
 /* The vector with y = 0: flat on the ground. On a 128-bit register `and` leaves the upper half alone, and the compiler has
-   no operation of its own for that ("unsupported wide integer operation"); through a union it goes to the stack. */
+   no operation of its own for that ("unsupported wide integer operation"); through a union it goes to the stack. The register
+   is input and output in one: only then does the upper half stay the vector's. */
 static inline s128 vec_drop_y(s128 v) {
-    __asm__("and %0,%1,%2" : "=r"(v) : "r"(v), "r"(0xFFFFFFFFULL));
+    __asm__("and %0,%0,%1" : "+r"(v) : "r"(0xFFFFFFFFULL));
     return v;
 }
 
