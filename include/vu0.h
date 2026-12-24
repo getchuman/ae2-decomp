@@ -141,12 +141,12 @@ static inline void mat_copy(void *to, void *from) {
    another instruction in between, as 59 functions show. */
 static inline s128 vec_axis_y(void) {
     s128 r = vec_unit_w();
-    __asm__ volatile("pcpyud %0,%1,$0" : "=r"(r) : "r"(r));
+    __asm__ volatile("pcpyud %0,%0,$0" : "+r"(r));
     return r;
 }
 static inline s128 vec_axis_z(void) {
     s128 r = vec_unit_w();
-    __asm__ volatile("pextuw %0,$0,%1" : "=r"(r) : "r"(r));
+    __asm__ volatile("pextuw %0,$0,%0" : "+r"(r));
     return r;
 }
 /* The random number generator of the VU0; 284 functions show it. Its state is kept in memory between two draws. That the
