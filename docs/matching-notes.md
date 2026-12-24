@@ -38,6 +38,11 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   `func_0010EF10`, `func_00172968`
 - **`x = field; x += 300.0f;`** in two statements gives another register than one expression. `func_001712E0`
 - **A value shared by two paths** is often an expression written twice in the source. `func_0030CE60`
+- **`return;` directly after a call in a branch** gives `j f` there, too. `func_002F54E8`
+- **A `(u32)` value handed to an `s64` parameter** gives `dsll32`/`dsrl32` before the call. `func_0017E868`
+- **An argument that the game calculates before a branch** is calculated there in the source as well, in a local before the `if`. `func_00214520`
+- **An argument set before `matrix_push`** is a value read into a local first. `func_001FD840`
+- **The callee's return type** decides whether the caller goes on in `$v0` or `$v1`. `func_002602A8`
 
 ## Data
 
@@ -76,6 +81,13 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **A constant 128-bit value that is also read as a word** is a union (`ScriptValue`): it orders the `sw` before the `lq`. Copying the member `q`
   gives `lq`/`sq`, copying the whole union gives `ld`/`sd` pairs. `func_001D0890`, `func_001C7BB0`, `func_001DA1B8`
 - `daddu $a0, $sp, $zero` again before each call: the buffer is a local of an inline function. `func_002F5EA8`
+- **Pointer or number**: a field read as `void *` and a store of an `s32` cannot be the same data for GCC, so the load may pass the store. When
+  only a load and a store have changed places, try the other type for the field. `func_0035EFD8`
+- **A global of which the game keeps the address and adds the offset itself** (`lui`, `addiu`, then `lw 0x44(reg)`) is reached through a local
+  pointer that is set in the block that uses it. `func_00267948`, `func_00327E58`
+- **A global loaded again before every use**, with nothing between that could change it, is `volatile`. `func_0024C778`
+- **Do not tidy the numbers of a draft.** `0.017453291f`, `3.1415926f` and `6.2831851f` have the bits of the game, the rounded forms do not.
+- **Zeros in a row** come out in the order of the source more often than other stores. `func_0029BC90`, `func_002ADA78`
 
 ## Branches
 
@@ -102,6 +114,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - `xori v0, v0, 0` with a conditional move comes from a small inline function with two returns: `if (index != 0) { return index - 1; }
   return index;`. `func_00342F38`, `func_00348098`
 - "Value or default" is an inline function with `?:`. `func_002DFC40`, `func_002FBC88`
+- **`x = cond ? 0x99 : 0x98;`** loads both constants in the order of the game where a default with an `if` behind it does not. `func_002B7DD8`
+- **Which cases of a `switch` end with `return` and which with `break`** decides about the saved registers of the whole function, also far away
+  from the case. Try the combinations when only `$s` registers are swapped. `func_00214520`
+- **The order of the cases in the source** is the order of their blocks in the code, whatever their numbers are.
 
 ## Loops
 
@@ -118,6 +134,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   With `while` or `for` they move in front of it. `func_0012BC40`
 - A pointer that runs backwards over a cleared array is `for (i = 3; i >= 0; i--) { array[i] = 0; }`. `func_001593B8`
 - A loop over elements starts with `Type *item = &array[i];`. `func_001D18D0`, `func_001B7350`
+- **A list that ends at its own head** is `for (p = head; p->next != head; p = p->next)`. `func_0027FD08`
 
 ## 128-bit values and the VU0
 
@@ -179,6 +196,17 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   first. `func_001AD7C0`, `func_001E8E18`. For `abs.s` the constant of a comparison is loaded after it in 90 places and before it in 12: `float_abs`
   for the first, `fabsf` for the second. `func_001539B8`, `func_00148F20`
 
+## Handles of the menus
+
+The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `include/handle.h`: an `s64` and an index, 16 bytes. The names are guesses.
+
+- **Handles are passed by value.** The sign in the callee: `daddu sN,a0`, a copy with two `ld` and two `sd` to the stack, then the address of
+  the copy. A draft has a pointer there. `func_002492D0`, `func_00267948`
+- **Functions that make a handle return the structure**, not a number. `func_0024AFB8`, `func_0026B1A0`
+- **Constant handles** come from memory as one 128-bit value and are read as a structure: a union of both. `func_00228A40`, `func_00216718`
+- **Adding to a list** is `list->items[list->count] = handle; list->count++;`. `func_00214BF8`
+- **Locals belong to the case that uses them.** With one set of locals for the whole `switch` the stack is laid out differently.
+
 ## Structures
 
 - **Matrix stack** (`include/matrix_stack.h`): the depth at `0x70003080`, matrices of 64 bytes from `0x70003090`, both in the
@@ -211,7 +239,9 @@ Known and unsolved, so that nobody has to find it twice:
 - `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
   `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
 - `daddu $a0, $s0, $zero` before the call and `daddu $s1, $v0, $zero` in its delay slot, where the compiler gives them the other way round
-  (`func_0010F1D8`, `func_0010E660`, `func_0010D880`; about 60 functions, mostly the ones that ask for owner and work area). Both moves have the same
-  priority in the last scheduling. The order of the game results if there is one more move between the return value and its variable, which
-  is deleted later. No types, copies, inline functions, small structures or C++ forms that were tried leave such a move.
+  (`func_0010F1D8`, `func_0010E660`, `func_0010D880`). In the last scheduling both moves have the same priority. The processor starts two
+  instructions in a cycle, and the argument comes first if the call before it began a cycle; so one instruction more or less in front of the
+  call turns the order round, also one that is deleted later. The game has the argument first 821 times and the result first 26 times. It is
+  not a matter of the compiler or its options: `func_0010A040` matches with the result first, and none of about 200 options that were tried gives
+  the order of the game without breaking others. An empty `do { } while (0);` helps in a few places (`func_00107C88`).
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
