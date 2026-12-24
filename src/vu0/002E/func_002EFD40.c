@@ -1,11 +1,13 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "vu0.h"
 
 s128 func_001B79C0(s32);
 typedef struct { s64 a[2]; } Pair;
 typedef union { Pair p; s64 d[2]; } PU;
-Pair func_00238348(s128, s128, s128);
+Handle func_00238348(s128, s128, s128);
 void func_00238E18(s32, f32);
 s32 func_0024B318(s32, s128, s128);
 void func_00238A90(s32, s128);
@@ -32,8 +34,8 @@ void func_002EFD40(s32 arg0) {
         if ((p[0].now & 1) || (p[1].now & 1)) {
             func_001B79C0(0x20);
             {
-                Pair h = func_00238348(D_004D67B0[7], vec_set(0.05f, 0.05f, 0.0f, 0.0f), vec_set(0.85f, 0.85f, 0.0f, 0.0f));
-            CPY((Pair *) (arg0 + 0x190), &h);
+                Handle h = func_00238348(D_004D67B0[7], vec_set(0.05f, 0.05f, 0.0f, 0.0f), vec_set(0.85f, 0.85f, 0.0f, 0.0f));
+            copy_handle((Handle *) (arg0 + 0x190), &h);
             }
             func_00238E18(arg0 + 0x190, 0.75f);
             func_0024B318(arg0 + 0x190, D_00521BB0, 0);
