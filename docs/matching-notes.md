@@ -39,7 +39,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **`x = field; x += 300.0f;`** in two statements gives another register than one expression. `func_001712E0`
 - **A value shared by two paths** is often an expression written twice in the source. `func_0030CE60`
 - **`return;` directly after a call in a branch** gives `j f` there, too. `func_002F54E8`
-- **A `(u32)` value handed to an `s64` parameter** gives `dsll32`/`dsrl32` before the call. `func_0017E868`
+- **A `(u32)` value handed to an `s64` parameter** gives `dsll32`/`dsrl32` before the call. `func_001FD6A8`
 - **An argument that the game calculates before a branch** is calculated there in the source as well, in a local before the `if`. `func_00214520`
 - **An argument set before `matrix_push`** is a value read into a local first. `func_001FD840`
 - **The callee's return type** decides whether the caller goes on in `$v0` or `$v1`. `func_002602A8`
@@ -87,7 +87,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   pointer that is set in the block that uses it. `func_00267948`, `func_00327E58`
 - **A global loaded again before every use**, with nothing between that could change it, is `volatile`. `func_0024C778`
 - **Do not tidy the numbers of a draft.** `0.017453291f`, `3.1415926f` and `6.2831851f` have the bits of the game, the rounded forms do not.
-- **Zeros in a row** come out in the order of the source more often than other stores. `func_0029BC90`, `func_002ADA78`
+- **Zeros in a row** come out in the order of the source more often than other stores. `func_0029BC90`
 
 ## Branches
 
