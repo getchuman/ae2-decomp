@@ -89,7 +89,13 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **Do not tidy the numbers of a draft.** `0.017453291f`, `3.1415926f` and `6.2831851f` have the bits of the game, the rounded forms do not.
 - **The exact decimal of a float can come out one bit too low**, also because of the cutting. Take the shortest number between it and the
   next float: `0.01f` for `0x3C23D70A`, `1.5707963f` for `0x3FC90FDA`. A comparison of the object alone does not show such a difference,
-  since the address of the constant is open there; `tools/build.sh` does. `func_001B8EA8`, `func_002E8A88`
+  since the address of the constant is open there; `tools/build.sh` and `tools/try_draft.py` do, and `tools/try_draft.py --literal 3C23D70A`
+  finds the right literal. `func_001B8EA8`, `func_002E8A88`
+- **`size - 2.0f` computed in both branches, but the other arguments only once** before them: an inline function whose parameters are the
+  finished values, called with the expression. Arguments of the call itself are computed where the call is. `func_00204F28`
+- **A register that first holds a start value and later the loop's position**: the same variable was used for both. `func_00204F28`
+- **The result of a multimedia instruction in the register of the second operand** (`pextlb v0,a0,v0`): the operands are listed the other way
+  round in the helper's `asm` statement. `pextlb` in `include/mmi.h`, `func_001D7F60`
 - **The address of a table loaded before its index** (`lui`/`addiu` before `lw`), in a loop that searches it: a local pointer to the table,
   set directly before the loop. An index that is stored only behind the loop is still the global in the source. `func_00228E10`
 - **`nop`, `por $x, $0, $y`, `sq`** after a vector was stored: the source builds the same vector again for each use. `func_00248AC0`

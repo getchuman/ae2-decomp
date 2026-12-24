@@ -117,6 +117,8 @@ A compiler is identified when it gives the game's exact bytes for several functi
    `include/mmi.h`.
 
 2. `bash tools/check_one.sh <file.c> --diff` compiles it and shows where it differs from the game.
+   `python3 tools/try_draft.py <file.c> func_00123456` measures the distance and points out wrong float constants, which
+   check_one.sh cannot see; with `--order FIRST LAST` it tries the statements in these lines in other orders.
 3. When it says `OK (matches)` with `0 unresolved`, move the file into `src/`.
 4. `bash tools/prepush.sh` before a push: it checks the repository and builds everything in `src/`.
 
