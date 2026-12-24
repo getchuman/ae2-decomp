@@ -11,7 +11,6 @@ extern s32 D_00535EEC;
 extern s32 D_00536720;
 
 s32 func_00342B00(s128 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-        s32 v653_;
     void *temp_v0;
     s128 var_s1;
     s32 var_s2;
@@ -19,15 +18,12 @@ s32 func_00342B00(s128 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_s0;
     s32 var_s5;
     void *temp_v1;
-        s32 v522_;
     var_s2 = arg3;
     var_s4 = arg2;
     var_s1 = arg0;
     var_s5 = arg4;
-    v653_ = func_00342988();
-    var_s0 = (v653_);
-    v522_ = (0x10 + var_s2);
-    temp_v0 = func_001A3868(v522_, (s32) ((void *) D_005265E0), D_0053479C);
+    var_s0 = (func_00342988());
+    temp_v0 = func_001A3868((0x10 + var_s2), (s32) ((void *) D_005265E0), D_0053479C);
     M2C_FIELD(temp_v0, AnyField *, 0).w = 0x676F7270;
     temp_v1 = (var_s0 << 6) + D_00536720;
     M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
