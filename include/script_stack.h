@@ -16,7 +16,9 @@ typedef struct {
 typedef struct {
     u8 pad_00[0x50];
     s128 random;           /* 0x50  state of the VU0's random number generator, see vu0.h */
-    u8 pad_60[0x18];
+    u8 pad_60[0x4];
+    s32 unk64;             /* 0x64  some effects stand still while it is not 0 (func_001BC518) */
+    u8 pad_68[0x10];
     s32 unk78;
     s32 unk7C;
     u8 pad_80[0x20];

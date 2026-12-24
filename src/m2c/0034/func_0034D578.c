@@ -6,7 +6,8 @@ void func_001C8658(s32, s32);
 #include "gs_packet.h"
 extern s64 D_005FE7B0[];
 
-void func_0034D578(void) {
+/* The callers pass a number that is not used here. */
+void func_0034D578(s32 arg0) {
     GsEntry *p = (GsEntry *) func_001C8570();
     p[-1].h[0] = 4;
     p[-1].b[3] = 0x10;
