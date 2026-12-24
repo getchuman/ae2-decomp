@@ -87,6 +87,12 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   pointer that is set in the block that uses it. `func_00267948`, `func_00327E58`
 - **A global loaded again before every use**, with nothing between that could change it, is `volatile`. `func_0024C778`
 - **Do not tidy the numbers of a draft.** `0.017453291f`, `3.1415926f` and `6.2831851f` have the bits of the game, the rounded forms do not.
+- **The exact decimal of a float can come out one bit too low**, also because of the cutting. Take the shortest number between it and the
+  next float: `0.01f` for `0x3C23D70A`, `1.5707963f` for `0x3FC90FDA`. A comparison of the object alone does not show such a difference,
+  since the address of the constant is open there; `tools/build.sh` does. `func_001B8EA8`, `func_002E8A88`
+- **The address of a table loaded before its index** (`lui`/`addiu` before `lw`), in a loop that searches it: a local pointer to the table,
+  set directly before the loop. An index that is stored only behind the loop is still the global in the source. `func_00228E10`
+- **`nop`, `por $x, $0, $y`, `sq`** after a vector was stored: the source builds the same vector again for each use. `func_00248AC0`
 - **Zeros in a row** come out in the order of the source more often than other stores. `func_0029BC90`
 
 ## Branches
@@ -109,6 +115,8 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **`x += 1` in each branch** keeps separate additions; one constant chosen first and added afterwards does not. `func_00138668`, `func_0017C5F8`
 - **`if (counter-- > 0)`** tests the old value and stores the new one. `func_0014B8D8`
 - **An early `return`** replaces a result variable with a default when the game sets the value only on the way out. `func_001B73E0`
+- **`jal` where a tail call would be expected**, at the end of a case: `break` leads to the common end, `return` gives `j`. Which one is used
+  `func_00165C18`, `func_00153DA0`
 - **`movn` and `movz` come from a plain `if`**: `if (p->used != 0) n++;` gives `addiu`, `movn`. Written as `n = used ? n + 1 : n`, the
   compiler adds the result of the comparison instead (`sltu`, `addu`). `func_00188F20`, `func_0035DA80`
 - `xori v0, v0, 0` with a conditional move comes from a small inline function with two returns: `if (index != 0) { return index - 1; }
@@ -206,6 +214,10 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
 - **Constant handles** come from memory as one 128-bit value and are read as a structure: a union of both. `func_00228A40`, `func_00216718`
 - **Adding to a list** is `list->items[list->count] = handle; list->count++;`. `func_00214BF8`
 - **Locals belong to the case that uses them.** With one set of locals for the whole `switch` the stack is laid out differently.
+- **The order in which a handle is copied**: a plain assignment, or `copy_handle(to, from)` when the first half is read first and the second
+  is stored first. `func_0024CF28`, `func_0023ADE0`
+- **A node of a menu** is made by `func_0024CB90(&handle, function, x, y)`, where `x` and `y` are constant handles passed as 128-bit values,
+  through one union each. The locals lie on the stack in the order of their declaration. `func_00263480`, `func_0020BD00`
 
 ## Structures
 
