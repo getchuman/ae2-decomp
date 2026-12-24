@@ -9,7 +9,7 @@
 #define pextuw(a, b) ({ s128 r_; __asm__("pextuw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define pextlh(a, b) ({ s128 r_; __asm__("pextlh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define pextuh(a, b) ({ s128 r_; __asm__("pextuh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
-#define pextlb(a, b) ({ s128 r_; __asm__("pextlb %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
+#define pextlb(a, b) ({ s128 r_; __asm__("pextlb %0,%2,%1" : "=r"(r_) : "r"(b), "r"(a)); r_; }) /* the result takes the register of b */
 #define pextub(a, b) ({ s128 r_; __asm__("pextub %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define ppacw(a, b) ({ s128 r_; __asm__("ppacw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define ppach(a, b) ({ s64 r_; __asm__("ppach %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
