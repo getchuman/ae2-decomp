@@ -166,21 +166,12 @@ static inline s128 vec_random(void) {
     return r;
 }
 
+/* Here the -1.5 goes to the register of the result, in all six places. func_001D8480 */
 static inline s128 vec_random_xz(void) {
     s128 r;
 
     __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
-    __asm__ volatile("vrinit R,$vf13x");
-    __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
-    __asm__ volatile("ctc2 %0,$vi21" : : "r"(-1.5f));
-    __asm__ volatile("vrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R");
-    __asm__ volatile("vaddi.xz $vf1,$vf1,I");
-    __asm__ volatile("vmul.xz $vf2,$vf1,$vf1");
-    __asm__ volatile("vaddz.x $vf2,$vf2,$vf2z");
-    __asm__ volatile("vrsqrt Q,$vf0w,$vf2x");
-    __asm__ volatile("vsub.yw $vf1,$vf0,$vf0");
-    __asm__ volatile("vwaitq");
-    __asm__ volatile("vmulq.xz $vf1,$vf1,Q");
+    __asm__ volatile("vrinit R,$vf13x\n\tlui %0,0xBFC0\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tctc2 %0,$vi21\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvaddi.xz $vf1,$vf1,I\n\tvmul.xz $vf2,$vf1,$vf1\n\tvaddz.x $vf2,$vf2,$vf2z\n\tvrsqrt Q,$vf0w,$vf2x\n\tvsub.yw $vf1,$vf0,$vf0\n\tvwaitq\n\tvmulq.xz $vf1,$vf1,Q" : "=r"(r));
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
     return r;
