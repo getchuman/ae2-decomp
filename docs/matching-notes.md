@@ -115,8 +115,8 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **`x += 1` in each branch** keeps separate additions; one constant chosen first and added afterwards does not. `func_00138668`, `func_0017C5F8`
 - **`if (counter-- > 0)`** tests the old value and stores the new one. `func_0014B8D8`
 - **An early `return`** replaces a result variable with a default when the game sets the value only on the way out. `func_001B73E0`
-- **`jal` where a tail call would be expected**, at the end of a case: `break` leads to the common end, `return` gives `j`. Which one is used
-  `func_00165C18`, `func_00153DA0`
+- **`jal` where the compiler gives a tail call** (`j`) at the end of a case: one of the cases ends with `return;` instead of `break;`. Try
+  them in turn. `func_00165C18`, `func_00153DA0`
 - **`movn` and `movz` come from a plain `if`**: `if (p->used != 0) n++;` gives `addiu`, `movn`. Written as `n = used ? n + 1 : n`, the
   compiler adds the result of the comparison instead (`sltu`, `addu`). `func_00188F20`, `func_0035DA80`
 - `xori v0, v0, 0` with a conditional move comes from a small inline function with two returns: `if (index != 0) { return index - 1; }
@@ -221,6 +221,9 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
 
 ## Structures
 
+- **Packets for the graphics chip** (`GsEntry` in `include/gs_packet.h`): `p->l[0] = value; p->l[1] = register; p++;` for each entry where the
+  game counts the pointer up, `p[3].l[0]` where it uses offsets. Write the 64-bit constants whole (`0x1000000000008005LL`), not put together
+  from two halves. `func_001CD628`, `func_0034D458`
 - **Matrix stack** (`include/matrix_stack.h`): the depth at `0x70003080`, matrices of 64 bytes from `0x70003090`, both in the
   scratchpad. 95 functions with 123,408 bytes use it. The drafting tools write its steps as calls. `func_001F6AF0`,
   `func_001FBFC8`
