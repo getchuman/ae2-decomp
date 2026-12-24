@@ -68,7 +68,11 @@ static inline void script_end(void) {
 
 /* a whole number as a script value */
 static inline s128 script_int(s32 value) {
-    return ppacw_0b(ppacw_0b(value));
+    s128 r;
+
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(value));
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(r));
+    return r;
 }
 
 /* a 64-bit value, a handle or a pointer with more to it, as a script value */

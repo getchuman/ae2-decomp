@@ -291,7 +291,8 @@ static inline s128 vec_with_word_x(s128 v, s32 x) {
     __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
     low = prot3w(low);
     high = pcpyud(v, v);
-    return pcpyld(high, low);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(low), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_word_y(s128 v, s32 y) {
