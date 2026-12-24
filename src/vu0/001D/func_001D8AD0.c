@@ -1,14 +1,17 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+
 s32 func_001DA650(s128);
 void func_001DA8D0(s32, s32);
-
 extern M2C_UNK D_003B20A0[];
 
 static inline s32 func_001DA650_inline(s128 a0) {
     return func_001DA650(a0);
 }
+
+void func_001D8BA0(s32, s32);
+s32 func_001DA910(s32, s32);
 
 void func_001D8AD0(s32 arg0, s32 arg1) {
     u32 t0;
@@ -32,4 +35,15 @@ void func_001D8AD0(s32 arg0, s32 arg1) {
     M2C_MEMBER(arg1_, s32 *, 0x24) = 0;
     func_001DA8D0(arg0_, 0);
     return;
+}
+
+s128 func_001D8C58(s32 arg0, s32 arg1) {
+    s32 w = func_001DA910(arg0, 0x28);
+    switch (arg1) {
+    case 1: func_001D8AD0(arg0, w); break;
+    case 7: func_001DA8D0(arg0, M2C_FIELD(w, s32 *, 0x24)); break;
+    case 4: func_001D8BA0(arg0, w); break;
+    default: break;
+    }
+    return 0;
 }

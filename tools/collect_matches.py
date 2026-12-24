@@ -155,9 +155,8 @@ def main():
             floats = sum(k[0] in ("f32", "float") and "*" not in "".join(k) for k in kinds)
             signatures[path.stem] = {"int": [0] * (len(kinds) - floats), "fp": floats, "va": False}
     default = f"{setting('compiler')}|{setting('cflags')}"
-    present = {p.stem for p in target.rglob("func_*.c")}
-    present |= {f"func_{address_of(n):08X}" for p in target.rglob("*.c") if not p.name.startswith("func_")
-                for n in DEFINITION.findall(p.read_text(encoding="utf-8"))}
+    present = {f"func_{address_of(n):08X}" for p in target.rglob("*.c")
+               for n in DEFINITION.findall(p.read_text(encoding="utf-8"))}
     candidates = collections.defaultdict(list)
     for results in sorted(work.rglob("*.json")):
         if results.with_suffix("").is_dir():
