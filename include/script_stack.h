@@ -49,7 +49,7 @@ static inline s128 script_arg(s32 i) {
 
 /* The same from a pointer to the stack that the caller has loaded once, for several arguments in a row. func_002999E0 */
 static inline s128 script_arg_of(ScriptStack *script, s32 i) {
-    return script->stack[script->saved[script->depth - 1] + i];
+    return script->stack[i + script->saved[script->depth - 1]];
 }
 
 /* A call into the script: script_begin, script_push for every argument that does not fit into the registers, the call,
