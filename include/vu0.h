@@ -139,32 +139,29 @@ static inline s128 vec_axis_z(void) {
 /* The random number generator of the VU0; 284 functions show it. Its state is kept in memory between two draws. That the
    original used inline assembly here is an inference: the compiler has no VU0 registers. */
 /* a random number from 0 to 1 */
+typedef struct {
+    u8 unk0[0x50];
+    s128 seed;
+} RandomState;
+
 static inline f32 random_unit(void) {
     f32 r;
     __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
     __asm__ volatile("vrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvsubw.x $vf1,$vf1,$vf0w\n\tqmfc2 %0,$vf1" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
     return r;
 }
-/* A random direction, and one with y = 0. */
+/* A random direction, and one with y = 0. In the first the -1.5 is loaded inside the block of assembly: in all 58 places where the
+   game draws x, y and z this lui stands between the same two instructions and goes to $2, and no loop has it taken out, which
+   the compiler does with a constant of its own. func_001D6780, func_00111FC0
+   The seed is stored through a memory operand: with its address in a register instead, the address counts as used more often
+   and gets another register in loops. func_002CB370, func_001848A8 */
 static inline s128 vec_random(void) {
     s128 r;
 
     __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
-    __asm__ volatile("vrinit R,$vf13x");
-    __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
-    __asm__ volatile("vrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R");
-    __asm__ volatile("ctc2 %0,$vi21" : : "r"(-1.5f));
-    __asm__ volatile("vrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R");
-    __asm__ volatile("vaddi.xyz $vf1,$vf1,I");
-    __asm__ volatile("vmul.xyz $vf13,$vf1,$vf1");
-    __asm__ volatile("vaddy.x $vf13,$vf13,$vf13y");
-    __asm__ volatile("vaddz.x $vf13,$vf13,$vf13z");
-    __asm__ volatile("vrsqrt Q,$vf0w,$vf13x");
-    __asm__ volatile("vsub.w $vf1,$vf0,$vf0");
-    __asm__ volatile("vwaitq");
-    __asm__ volatile("vmulq.xyz $vf1,$vf1,Q");
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
+    __asm__ volatile("vrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tlui $2,0xBFC0\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tctc2 $2,$vi21\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvaddi.xyz $vf1,$vf1,I\n\tvmul.xyz $vf13,$vf1,$vf1\n\tvaddy.x $vf13,$vf13,$vf13y\n\tvaddz.x $vf13,$vf13,$vf13z\n\tvrsqrt Q,$vf0w,$vf13x\n\tvsub.w $vf1,$vf0,$vf0\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q" : : : "$2");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     return r;
 }
@@ -185,7 +182,7 @@ static inline s128 vec_random_xz(void) {
     __asm__ volatile("vwaitq");
     __asm__ volatile("vmulq.xz $vf1,$vf1,Q");
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
     return r;
 }
 
@@ -204,7 +201,7 @@ static inline s32 random_below(s32 n) {
     r <<= 9;
     __asm__ volatile("multu %0,%1" : : "r"(r), "r"(n));
     __asm__ volatile("mfhi %0" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
     return r;
 }
 /* vf0 to memory */
@@ -235,14 +232,8 @@ static inline s128 vec_random_box(void) {
     s128 r;
 
     __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
-    __asm__ volatile("vrinit R,$vf13x");
-    __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R");
-    __asm__ volatile("vrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R");
-    __asm__ volatile("ctc2 %0,$vi21" : : "r"(-1.5f));
-    __asm__ volatile("vrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R");
-    __asm__ volatile("vaddi.xyz $vf1,$vf1,I");
-    __asm__ volatile("vadd.xyz $vf1,$vf1,$vf1");
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,80(%0)" : : "r"(&D_003B20A0) : "memory");
+    __asm__ volatile("vrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tlui $2,0xBFC0\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tctc2 $2,$vi21\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvaddi.xyz $vf1,$vf1,I\n\tvadd.xyz $vf1,$vf1,$vf1" : : : "$2");
+    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
     __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     return r;
 }
