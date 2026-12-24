@@ -27,7 +27,6 @@ s32 func_003495F8(s32 arg0, s32 arg1) {
         if ((f32) func_003495A0_inline(arg0) < sp0_x) {
             return var_v0;
         }
-        var_v0 = 0;
         if (func_00347EA0_inline(arg0, arg1) != 0) {
             return var_v0;
         }

@@ -19,7 +19,6 @@ s128 func_00352338(s32 arg0) {
             goto block_8;
             block_6:
             return M2C_FIELD(var_v1, s128 *, 0x30);
-            var_a1 += 1;
         } else {
         }
         block_8:

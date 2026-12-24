@@ -13,7 +13,6 @@ void func_002163F0(void *arg0) {
     s32 temp_a0;
     s32 var_s1;
     void *var_a0;
-    void *var_s0;
     temp_a0 = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + 1);
     switch (temp_a0) {
@@ -33,7 +32,6 @@ void func_002163F0(void *arg0) {
         func_002160B0(arg0);
         break;
     }
-    var_a0 = var_s0;
     for (var_s1 = 0; var_s1 < 5; var_s1++) {
         var_a0 = ((s32) (arg0) + 0x70 + var_s1 * 0x60);
         func_002152E0(var_a0);

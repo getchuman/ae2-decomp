@@ -54,7 +54,6 @@ void func_003350C0(void *m) {
     p += 2;
     p->l[1] = 0x512;
     p->l[0] = 0x302A400000008000LL;
-    n = 0;
     tag = p;
     p++;
     vertex_texture(D_004DD8A0[0]);

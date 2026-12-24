@@ -54,7 +54,6 @@ void func_00323C98(f32 angle, f32 size, s128 pos, u32 color) {
     p = (GsEntry *) func_001C87E8(0x11);
     p->l[1] = 0x512;
     p->l[0] = 0x302A400000008000LL;
-    n = 0;
     tag = p;
     p++;
     vertex_texture(D_004DD8A0[0]);
