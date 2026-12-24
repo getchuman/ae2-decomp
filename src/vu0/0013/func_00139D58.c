@@ -10,7 +10,6 @@ void func_00139D58(void *arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fpar
     f32 sp10_x;
     s128 temp_s1;
     temp_s1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s128 *, 0);
-    do { } while (0);
     func_0013A080((s32) arg0);
     if (vec_x(vec_distance(temp_s1, arg1)) < 0.01f) {
         func_00139B30((s32) arg0, arg1, arg3);
