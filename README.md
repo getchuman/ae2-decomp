@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/ae2-decomp-logo.png" alt="ae2-decomp logo: a Pipo monkey with a white helmet" width="200"></p>
+<p align="center"><img src="docs/images/ae2-decomp-logo.png" alt="ae2-decomp logo: a Pipo monkey with a white helmet" width="160"></p>
 
 <h1 align="center">ae2-decomp</h1>
 
