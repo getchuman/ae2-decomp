@@ -100,6 +100,31 @@ EE_GCC_DIR=~/ee-toolchains/ee-gcc2.96 CFLAGS="-Os -G8" bash tools/check_one.sh b
 
 A compiler is identified when it gives the game's exact bytes for several functions and its neighbours do not.
 
+### C, not C++
+
+Ape Escape 3 is C and C++. Ape Escape 2 looks like a C program. Checked on 2026-12-24 by reading the executable:
+
+**Proven**
+
+- Debug calls name 19 of the game's own source files, all ending in `.c`, none in `.cpp`, `.cc` or `.cxx`, and 92
+  functions, with plain names such as `CRope_ReqLoadPkt` and no class in front ([source-files.md](source-files.md)).
+- There are no C++ class names, mangled names, `pure virtual`, `bad_alloc` or other text of the C++ runtime.
+- `.ctors` and `.dtors` hold only their start and end marks: no global constructors or destructors. The startup code that
+  would call them is there, but GCC adds it to C programs too.
+- `.eh_frame` is 4 bytes, its end mark: no code has exception tables.
+- None of the 411 indirect calls adjusts `this` in the way the 8-byte entries of this compiler's virtual tables need, and
+  there are no such tables: the pattern of offset, index and function occurs at most twice in a row, both times in other data.
+- `malloc` of the standard library has 6 direct calls, all in the compiler's and the C library's own code.
+- Every matched function is built from C.
+
+**Likely**
+
+- The rest of the game is C as well. The names above cover only menus and font.
+- About 30 functions call others with arguments missing, which old C allows and C++ normally does not.
+- Functions called through pointers in objects are written by hand in C. No match had to imitate C++.
+
+Not tested: whether the C++ compiler would give the same code for the matched functions.
+
 ## 6. Matching functions
 
 1. Draft a function with `tools/m2c_batch.py`, or write it by hand:
