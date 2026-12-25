@@ -29,6 +29,20 @@ def is_skipped(rel):
     return skip.is_file() and pathlib.PurePosixPath(rel).name in skip.read_text(encoding="utf-8").split()
 
 
+def symbol_problems(text):
+    """splat reads every word with a colon in a comment of symbol_addrs.txt as `attribute:value` and stops at one it does not know."""
+    types = ("func", "label", "jtbl", "jtbl_label", "asciz", "char", "u8", "s8", "u16", "s16", "u32", "s32", "u64", "s64", "f32", "f64")
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.startswith("//") or "//" not in line:
+            continue
+        for word in line.split("//", 1)[1].split():
+            if ":" not in word:
+                continue
+            key, value = word.split(":", 1)
+            if not (key == "type" and value in types or key == "size" and re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", value)):
+                yield f"{number}: splat cannot read `{word}`: use type:, size: or no colon"
+
+
 def main():
     files = subprocess.run(["git", "ls-files", "--cached"], cwd=ROOT, capture_output=True, text=True,
                            check=True).stdout.splitlines()
@@ -48,6 +62,8 @@ def main():
         if b"\0" in data[:8192]:
             problems.append(f"{rel}: binary file")
             continue
+        if rel.endswith("symbol_addrs.txt"):
+            problems += [f"{rel}:{problem}" for problem in symbol_problems(data.decode("utf-8", "replace"))]
         for number, line in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
             if LOCAL_TEXT.search(line):
                 problems.append(f"{rel}:{number}: local path or personal address")

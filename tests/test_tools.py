@@ -34,6 +34,12 @@ def executable():
 
 
 class Tools(unittest.TestCase):
+    def test_comments_of_symbols_that_splat_reads(self):
+        import check_repo
+        good = "a = 0x1; // type:func size:0x10 flips a sign, then adds\nb = 0x2; // data\n// a note: free text\n"
+        self.assertEqual([], list(check_repo.symbol_problems(good)))
+        self.assertEqual(2, len(list(check_repo.symbol_problems("a = 0x1; // type:data\nb = 0x2; // subtracts: a sign\n"))))
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)

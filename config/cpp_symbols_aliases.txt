@@ -1,0 +1,4 @@
+// Second names of functions that config/symbol_addrs.txt already has: splat allows one name per address and does not read this file.
+// The tools that compare do (tools/symbols.py).
+_write = 0x0039D0E8; // type:func size:0x7C called by _write_r, the same function as write
+_read = 0x0039D168; // type:func size:0x74 called by _read_r, the same function as read
