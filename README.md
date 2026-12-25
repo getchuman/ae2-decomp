@@ -5,7 +5,7 @@
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/named_functions-8.9_%25-2f81f7" alt="Named functions: 8.9 %"></a>
-<a href="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
+<a href="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
 A matching decompilation of **Ape Escape 2** for PlayStation 2, in progress. The goal is C source code
@@ -63,7 +63,7 @@ serials of their own and are not listed.
 On Linux, or on Windows in WSL:
 
 ```
-git clone https://github.com/ultreiagg/ae2-decomp.git && cd ae2-decomp
+git clone https://github.com/getchuman/ae2-decomp.git && cd ae2-decomp
 cp /path/to/SLUS_206.85 baserom/                    # the executable from your own disc
 python3 tools/check_baserom.py                      # checks the SHA-1
 ```
