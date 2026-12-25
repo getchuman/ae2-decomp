@@ -116,6 +116,13 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   set directly before the loop. An index that is stored only behind the loop is still the global in the source. `func_00228E10`
 - **`nop`, `por $x, $0, $y`, `sq`** after a vector was stored: the source builds the same vector again for each use. `func_00248AC0`
 - **Zeros in a row** come out in the order of the source more often than other stores. `func_0029BC90`
+- **An argument loaded before stores that stand above the call in the draft**: the stores belong to a small inline function that takes the argument.
+  `func_00354048`
+- **A copy of a structure that stays before an `lq` of the same place** goes into a union of the structure and a vector array. `func_001096F8`
+- **A member read again after each store in a row of flag changes** is written as `p->flags |= x;` each time. `func_00313F90`
+- **`x = f(a); g(x, ...)` with the matrix address in a saved register**: the inline function takes the address and makes the call itself. `func_001646B8`
+- **`*(Handle *) (p + 0x20) = f();`** and two locals `first = made.a; second = made.b;` before the two stores give another order of `ld` and `sd`.
+  `func_0025D280`, `func_0020F0F8`
 
 ## Branches
 
@@ -151,6 +158,15 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **Which cases of a `switch` end with `return` and which with `break`** decides about the saved registers of the whole function, also far away
   from the case. Try the combinations when only `$s` registers are swapped. `func_00214520`
 - **The order of the cases in the source** is the order of their blocks in the code, whatever their numbers are.
+- **`if (!(a) && b == 0) { ... } else { x = 0; }`** gives two `bnel` with the store in both delay slots; the same condition the other way round, with
+  the short branch first, gives a `b` over the long one. Try both orders. `func_002AFB78`
+- **`goto out;` to a common `return 1;`** or a `return 1;` in each branch decides about the saved registers of all variables.
+- **`return;` after the call in a middle branch**, or none, decides whether the last call is a tail call. `func_0019E678`, `func_002A5A20`
+- **`u32 bit = x & 2; on = bit == 0;`** gives `andi`, `sltiu`; the comparison written at once gives `sra`, `xori`, `andi`. `func_0029E288`
+- **A state machine calls itself** where the draft jumps back to its first line: `return func(arg0, arg1);`. The getters at its top are `pure`.
+  `func_00118388`, `func_00110EB0`
+- **`!(a < b)` and `a >= b`** of floats give `bc1f` and `bc1t`. `func_0029E288`
+- **A clamp** is `s32 r = 0; if (x > 0) r = x;`, a decrement with a test `if (--x < 0) { ...; return 1; } return 0;`. `func_001B7FF8`, `func_0030C790`
 
 ## Loops
 
@@ -168,6 +184,8 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - A pointer that runs backwards over a cleared array is `for (i = 3; i >= 0; i--) { array[i] = 0; }`. `func_001593B8`
 - A loop over elements starts with `Type *item = &array[i];`. `func_001D18D0`, `func_001B7350`
 - **A list that ends at its own head** is `for (p = head; p->next != head; p = p->next)`. `func_0027FD08`
+- **The limit read once before the loop** is a local `count`; read in each round it is part of the condition. `func_0034C7D8`, `func_0020AEE0`
+- **Taking an item out of a list** is a `while` over a pointer to the link. `func_002CFBB0`, `func_0031FEA0`
 
 ## 128-bit values and the VU0
 
