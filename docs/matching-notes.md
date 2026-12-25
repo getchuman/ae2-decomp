@@ -64,6 +64,14 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   `func_0017B000`
 - **A variable of the function, not of the block**, when two cases of a `switch` build "the same" vector or offset: both then
   use one register, and a value stays in it over the calls. `func_00152708`, `func_00175230`
+- **A copy between two float registers in the middle of a block** (`mov.s $f3,$f20`, the first uses read `$f20` and the later ones `$f3`): the
+  value went into two variables, `fast = speed_of(spin); spin = fast;`, and it comes from a function that itself calls an inline function.
+  With one level of inline less, the compiler writes the value into the other register. `func_00289680`
+- **Two loads in front of two stores** (`lq a; lq b; sq a; sq b`): an inline function that takes both values, `put_both(&p, &q, a, b)`. Two
+  assignments in a row give load, store, load, store. `func_00289680`
+- **An argument that is loaded early**, before the vector arithmetic of another argument: it went into a variable first.
+  `from = self->pos; f(from, vec_normalize(way))`. A small constant can be set early in the same way. `func_00289680`
+- **A constant from a call's result**: `x = f(); p->b = -1; p->a = x;` where the game stores the constant first. `func_00289680`
 
 ## Data
 
@@ -132,6 +140,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **`x = f(a); g(x, ...)` with the matrix address in a saved register**: the inline function takes the address and makes the call itself. `func_001646B8`
 - **`*(Handle *) (p + 0x20) = f();`** and two locals `first = made.a; second = made.b;` before the two stores give another order of `ld` and `sd`.
   `func_0025D280`, `func_0020F0F8`
+- **A float that is one bit off** does not show in a comparison of the instructions, only in one of the data. The compiler cuts a decimal number
+  off instead of rounding it: `0.3490658f` gives 0x3EB2B8C2. Write the shortest number that is cut to the value of the original, and do not
+  correct a number twice. A constant that is multiplied by another is folded, so the original's data has the product:
+  `quat_limit(q, 0.26179934f)` stores half of it. `func_001ED920`
 
 ## Branches
 
@@ -182,6 +194,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   function starts with `if (x == 0) return;`. `func_0015AEA0`, `func_001471D0`
 - **The sides of an `if`**: the game's first block is the one written first. `!= 0` first or `== 0` first is visible in
   `beqz`/`bnez` and in which block jumps away. `func_0014B020`, `func_00150950`
+- **The `return` in one case**: where the game jumps straight to the end of the function without reading the state again, that case has `return;`
+  and not `break;`. `func_00167078` (open), `func_00170680`
+- **Reading a field that may have changed**: the game's load stands after a store of another type if the field is reached through a union, and may
+  move in front of it if not. `AnyField` keeps the order until the real type is known. `func_00289680`
 
 ## Loops
 
@@ -251,6 +267,12 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   `func_001CB1C8`
 - `int_min` and `int_max` write both results before they have read everything (`"=&r"`). `func_001C7BB0`, `func_002890A0`
 - A quaternion from axis and angle takes the full angle and returns its result in the parameter `axis`. `func_001D0890`
+- **A length that is stored, with a load between the square root and the store**: `v = vec_length(d); y = p->pos.f[1]; p->speed = vec_x(v);`,
+  three statements. `func_002E6FA0`
+- **An unused result of `vec_dot`** leaves a store to the stack, in the delay slot of the branch if the value was in a variable of its own first.
+  `func_002CE9B0`
+- **`vec_with_y` where the upper half is taken without a copy** (`pcpyud %0,%1,%1`) is the form of the helper with one operand; both occur, even in one function.
+  `func_00167808`
 
 ## Instructions of the system
 
