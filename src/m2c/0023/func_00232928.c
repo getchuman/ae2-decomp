@@ -11,14 +11,6 @@ static inline void func_001B8488_inline(s32 a0) {
     func_001B8488(a0);
 }
 
-static inline void func_00232608_inline(s32 a0) {
-    func_00232608(a0);
-}
-
-static inline void func_001B86E8_inline(s32 a0, s32 a1, s32 a2) {
-    func_001B86E8(a0, a1, a2);
-}
-
 void func_00232928(s32 arg0) {
     s32 tmp81;
     u32 tmp38_5;

@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 
 s32 func_001DA650(s128);
 s32 func_001DA978(s32);

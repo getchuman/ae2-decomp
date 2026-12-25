@@ -10,14 +10,6 @@ static inline void func_0028FF80_inline(s32 a0, s32 a1) {
     func_0028FF80(a0, a1);
 }
 
-static inline s32 func_00348A68_inline(s32 a0) {
-    return func_00348A68(a0);
-}
-
-static inline void func_00290D70_inline(s32 a0) {
-    func_00290D70(a0);
-}
-
 void func_00290F30(s32 arg0, s32 arg1) {
     s32 arg0_ = arg0;
     s8 tmp40;

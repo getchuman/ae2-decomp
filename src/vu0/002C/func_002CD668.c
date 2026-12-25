@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
 s32 func_001D3428(s128, f32, s32, s64 *, s32);
 static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
@@ -26,7 +25,6 @@ static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s12
     return answer;
 }
 s32 func_002812C0(s128, s128, s128, f32);
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 extern s128 D_0051FFF0[];
 
 s32 func_001B79C0(s32);

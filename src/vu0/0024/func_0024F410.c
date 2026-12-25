@@ -4,9 +4,7 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 typedef union { s128 row[4]; f32 f[4][4]; } Matrix;
 extern Matrix D_005D12D0[], D_005D1310;
 extern struct { u8 pad[0x3A710]; f32 m[16]; } D_0048E300;

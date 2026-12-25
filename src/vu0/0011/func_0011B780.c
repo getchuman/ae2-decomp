@@ -5,10 +5,6 @@ typedef struct { s32 w[4]; } Words4;
 s32 func_001DA650(s128);
 s32 func_001FEE58(s32);
 
-static inline s32 func_001FEE58_inline(s32 a0) {
-    return func_001FEE58(a0);
-}
-
 static inline s32 func_001DA650_inline(s128 a0) {
     return func_001DA650(a0);
 }

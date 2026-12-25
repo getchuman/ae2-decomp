@@ -4,9 +4,7 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 extern u8 D_005DFAE0[];
 void func_002C3DF8(void);
 static inline s128 axis_y(void) {

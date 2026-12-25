@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 
 s32 func_0028EE38(s32);
 

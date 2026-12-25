@@ -4,9 +4,7 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 typedef struct { s128 h; s128 a; u8 p[0x1F0]; s32 id, u; s8 on; u8 q[0x117]; s128 b[12]; u8 r[0x10]; } Body;
 extern Body D_005D9F90[];
 

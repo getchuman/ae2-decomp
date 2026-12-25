@@ -17,12 +17,6 @@ s32 func_001A6970(void);
 #include "gs_packet.h"
 extern s32 D_004FAAE0[], D_004FAAF0[];
 
-static inline s64 tex0(s64 tbp, s64 tbw, s64 tw, s64 th) { return (tbp | (th << 30)) | (tbw | (tw << 26)); }
-static inline s64 pos(s32 x, s32 y) { return (y << 20) | (x * 16 + 0x7000); }
-static inline s64 xyz(s32 x, s32 y, s32 z) { return ((s64) z << 32) | (y << 16) | x; }
-static inline s64 xyz2(s32 x, s32 y, s32 z) { return x | (y << 16) | ((s64) z << 32); }
-static inline s64 xyk(s32 x, s32 y) { return (y << 16) | x | 0xFFFFFFFF00000000LL; }
-static inline s64 xy4(s32 x, s32 y) { return (y << 20) | (x << 4) | 0xFFFFFFFF00000000LL; }
 void func_001A76F8(void) {
     s32 w, h, sw, sh, x, y, pal, t;
     s64 lw, lh;

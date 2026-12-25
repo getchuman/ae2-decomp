@@ -3,7 +3,6 @@
 #include "mmi.h"
 
 #include "vu0.h"
-#include "vu0.h"
 extern s128 D_004E61B0[];
 s32 func_0010D290(s32, s32);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);

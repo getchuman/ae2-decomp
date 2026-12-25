@@ -3,14 +3,6 @@
 s32 func_0018F0B0(s32);
 s32 func_00342F38(s128);
 
-static inline s32 func_00342F38_inline(s128 a0) {
-    return func_00342F38(a0);
-}
-
-static inline s32 func_0018F0B0_inline(s32 a0) {
-    return func_0018F0B0(a0);
-}
-
 void func_0018F590(s32 arg0, s128 arg1) {
     s32 temp_s1;
     s128 arg1_ = arg1;

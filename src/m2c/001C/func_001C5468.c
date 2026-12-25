@@ -25,10 +25,6 @@ static inline s32 func_001BB0D0_inline(s32 a0) {
     return func_001BB0D0(a0);
 }
 
-static inline s32 func_001BB0E8_inline(s32 a0) {
-    return func_001BB0E8(a0);
-}
-
 s32 func_001C5468(s32 arg0, s128 arg1) {
     void * var_v0;
     s32 temp_v1;

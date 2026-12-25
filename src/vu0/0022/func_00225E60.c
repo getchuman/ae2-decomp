@@ -6,8 +6,6 @@
 
 s32 func_00249F10(s32);
 s32 func_00249FA0(s32, s32, s32, s32);
-#include "mmi.h"
-#include "vu0.h"
 typedef struct { s64 a, b; } Pair64;
 typedef struct { u8 pad[0xC20]; s128 m[4]; VecInts point; } Thing;
 extern M2C_UNK D_005172C8[], D_00517300[];

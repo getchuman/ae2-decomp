@@ -8,7 +8,6 @@ void func_00221A20(s32, s32);
 void func_0023AF50(s32);
 
 /* The game writes the second half of a handle first. */
-#define copy_handle(to, from) { s64 a_ = ((s64 *) (from))[0]; s64 b_ = ((s64 *) (from))[1]; ((s64 *) (to))[1] = b_; ((s64 *) (to))[0] = a_; }
 void func_0023AEA8(s32 arg0, Handle arg1) {
     s32 i;
     s32 *p;

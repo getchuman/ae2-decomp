@@ -7,8 +7,6 @@ typedef struct { u8 pad0[0x40]; PairList list; } Owner;
 s32 func_001A3108(void);
 void func_001A3110(void);
 
-static inline void pair_list_add(PairList *list, Pair pair) {  }
-
 void func_00346F38(Owner *arg0, s32 arg1) {
     Pair pair;
     PairList *list;

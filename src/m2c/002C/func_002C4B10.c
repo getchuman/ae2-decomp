@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 typedef struct { u8 unk0[0x14]; void (*go)(s32); u8 pad[0x68]; } T;
 extern T D_004D5A60[];
 

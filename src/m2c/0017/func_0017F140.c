@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 extern s32 D_003B3908[];
 
 s32 func_001DA978(s32);

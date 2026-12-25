@@ -4,9 +4,7 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 typedef struct { s128 at[4]; s128 way[4]; s128 p[2]; s32 table, step, left, pAC; } Curve;
 extern u8 D_004FAC60[];
 static inline void curve(Curve *c, s128 p0, s128 p1, s128 p2, s128 p3, s32 kind) {

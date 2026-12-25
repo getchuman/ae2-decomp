@@ -22,9 +22,7 @@ extern s128 D_0048D700;
 typedef struct { s128 r[4]; } M4;
 extern s8 D_0048E580[];
 
-#define PC(x) ({ PU u_; u_.p = (x); u_; })
 #define CPY(d,s) { s64 a=(s)->a[0]; s64 b=(s)->a[1]; (d)->a[1]=b; (d)->a[0]=a; }
-#define CP2(d,s) { s64 b=(s)->a[1]; s64 a=(s)->a[0]; (d)->a[1]=b; (d)->a[0]=a; }
 void func_0025DFE0(s32 arg0) {
     Pair h;
     M4 m;

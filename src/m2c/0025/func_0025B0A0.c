@@ -7,8 +7,6 @@
 s128 func_0024F548(s128);
 void func_0025AEC0(s32, s128, s128, s128, f32);
 void func_0025AFE8(s32, void *);
-#include "mmi.h"
-#include "vu0.h"
 typedef struct { s128 at; s32 kind; u8 pad[0xEC]; } Spot;
 extern Spot D_004C9470[];
 extern s128 D_0051B920[], D_0051B930[], D_0051B940[], D_0051B950[], D_0051B960[], D_0051B970[];

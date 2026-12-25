@@ -15,7 +15,6 @@ extern Handle D_00514500[];
 extern s32 D_00555700[];
 
 /* The game writes the second half of a handle first. */
-#define copy_handle(to, from) { s64 a_ = ((s64 *) (from))[0]; s64 b_ = ((s64 *) (from))[1]; ((s64 *) (to))[1] = b_; ((s64 *) (to))[0] = a_; }
 typedef union { Handle h; s128 v; } HandleBits;
 void func_002173C0(void) {
     if (D_005352CE == 0) {

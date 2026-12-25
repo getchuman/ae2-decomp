@@ -6,7 +6,6 @@ s32 func_001C87E8(s32);
 void *func_001D78A0(void *, s128, s32);
 void func_001C8658(s32, s32);
 #include "gs_packet.h"
-#include "mmi.h"
 
 void func_001D7F60(s32 arg0, f32 arg1) {
     s32 i;

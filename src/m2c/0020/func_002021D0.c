@@ -30,11 +30,6 @@ static inline s32 ball_touches(BoxNode *b) {
     __asm__ volatile("cfc2 %0,$vi18" : "=r"(r));
     return (r & 0x555AAA) == 0;
 }
-static inline s32 height_near(BoxNode *b, f32 y) {
-    if (b->top < y - 10.0f) return 0;
-    if (y + 10.0f < b->bottom) return 0;
-    return 1;
-}
 s32 func_002021D0(BoxNode *b, s128 p, f32 r) {
     if (b == 0) return 0;
     ball_load(p, r);

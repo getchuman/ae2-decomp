@@ -8,10 +8,6 @@ s32 func_0034BE40(s128);
 
 extern f32 D_003B2164[];
 
-static inline s32 func_0034BE40_inline(s128 a0) {
-    return func_0034BE40(a0);
-}
-
 void func_002F3620(s128 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4) {
     s128 tmp67_9;
     s128 tmp67;

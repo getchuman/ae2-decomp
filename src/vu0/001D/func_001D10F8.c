@@ -4,11 +4,9 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
 s32 func_001B7A88(s32, s128, f32);
 s32 func_00281290(s128, s128);
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 s32 func_001B7A88(s32, s128, f32);
 s32 func_001CFDC0(s32, s32);
 s32 func_001D0890(s32, s32);

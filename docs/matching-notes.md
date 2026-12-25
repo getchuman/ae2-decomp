@@ -55,6 +55,15 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   `tools/group_functions.py` (`func_0020FE20`, `func_0011ABB0`). This also shows which functions shared a source file originally.
 - A wrong type of a variable that lives across calls shows as `andi $s0,$v0,0xFFFF`: make it `s32`.
 - `if (r <= 0) r = 1; return r;` and a conditional expression give different branches; try both (`func_003131D0`).
+- **The result type of a call decides the next free register.** After a callee that returns `s32`, the next value goes to
+  `$v1`; after one that returns `void`, to `$v0`. So a register that is off by one can mean a wrong prototype, even where the
+  result is not used. `func_0015CE58`, `func_0015B8D8`
+- **The place of an `f32` among the parameters** does not change the registers but the order in which the caller sets them.
+  Move the `f32` in the prototype if only that order differs. `func_00150950`, `func_00170160`, `func_00177278`
+- **`f(a(), b())`** shows in a draft as two calls and an `f` with one argument, because the result of `b` is still in `$v0`.
+  `func_0017B000`
+- **A variable of the function, not of the block**, when two cases of a `switch` build "the same" vector or offset: both then
+  use one register, and a value stays in it over the calls. `func_00152708`, `func_00175230`
 
 ## Data
 
@@ -167,6 +176,12 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
   `func_00118388`, `func_00110EB0`
 - **`!(a < b)` and `a >= b`** of floats give `bc1f` and `bc1t`. `func_0029E288`
 - **A clamp** is `s32 r = 0; if (x > 0) r = x;`, a decrement with a test `if (--x < 0) { ...; return 1; } return 0;`. `func_001B7FF8`, `func_0030C790`
+- **State machines** (`switch (state)` with a call or two for each state) match almost at once if every case ends with its own
+  `state++; break;`. Drafts join the equal ends of the cases with `goto`; write them out again. `func_00200EE0`, `func_0015FBB0`
+- **`jal` where a tail call is expected**: another path of the same `switch` leaves with `return;` instead of `break;`, or the
+  function starts with `if (x == 0) return;`. `func_0015AEA0`, `func_001471D0`
+- **The sides of an `if`**: the game's first block is the one written first. `!= 0` first or `== 0` first is visible in
+  `beqz`/`bnez` and in which block jumps away. `func_0014B020`, `func_00150950`
 
 ## Loops
 
@@ -302,3 +317,6 @@ Known and unsolved, so that nobody has to find it twice:
 - `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
   `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
+- `lw $3,0($3)` in the place of `lui $3,%hi(table)` in front of a `switch`: an error of the assembler, not of the source. It
+  depends on what stands before the function in the object file and goes away when the function is in one file with a function
+  that stands before it in the game. `func_00177278`, `func_0015D268`

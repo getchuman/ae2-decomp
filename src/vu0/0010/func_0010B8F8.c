@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "script_stack.h"
-#include "vu0.h"
 
 static inline void send_name(s32 who, s128 name, void *m) {
     script_begin();

@@ -2,10 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-#include "common.h"
-#include "m2c_macros.h"
 #include "vu0.h"
-#include "mmi.h"
 #include "handle.h"
 Handle func_00248AC0(s128);
 void func_00249418(s32, s32);

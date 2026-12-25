@@ -6,8 +6,6 @@
 
 s32 func_00221A40(void);
 s32 func_00343410(s32, s128);
-#include "mmi.h"
-#include "vu0.h"
 extern M2C_UNK D_0048E300[];
 extern VecInts D_0048D450[];
 typedef struct { u8 pad0[0x37FF0]; struct { VecInts at, before; u8 pad[0x21E0]; } player[2]; } Arg1;

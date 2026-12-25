@@ -27,8 +27,6 @@ typedef union {
 } DmaTag;
 #define PHYS(x) (((u32) (x) << 4) >> 4)
 #define REF(a, n, i) { p->t.id = 0x30; p->t.addr = PHYS(a); p->t.qwc = n; p->t.vif[0].cmd = 0; p->t.vif[1].cmd = 0x72; p->t.vif[1].imm = i; p->t.vif[1].num = (n) * 16; p++; }
-static inline void ref(DmaTag *p, u32 a, s32 n, s32 im) { p->t.id = 0x30; p->t.addr = a; p->t.qwc = n; p->t.vif[0].cmd = 0; p->t.vif[1].cmd = 0x72; p->t.vif[1].imm = im; p->t.vif[1].num = n * 16; }
-#define REF2(a, n, i) { ref(p, PHYS(a), n, i); p++; }
 s32 func_001A6D18(void) {
     s32 src, w, h, cw, ch, pal, buf, size, i, j, s;
     DmaTag *p;

@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "script_stack.h"
-#include "vu0.h"
 extern s128 D_00511B70[];
 static inline void tell(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
     if (M2C_FIELD(who, s32 *, 0x3C) != 0) {

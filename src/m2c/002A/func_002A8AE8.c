@@ -13,8 +13,6 @@ extern s32 D_005366A4;
 
 s32 func_002A8AE8(s32 arg0) {
 
-
-
     if (M2C_MEMBER(arg0, s32 *, 0x364) != 0x30) {
         return 1;
     }

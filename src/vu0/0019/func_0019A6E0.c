@@ -4,9 +4,7 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 typedef struct { u8 p[0x5C]; s32 on, time; f32 v; } Fade;
 extern Fade D_0053C078;
 

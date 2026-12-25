@@ -4,7 +4,6 @@
 
 #include "any_field.h"
 #include "vu0.h"
-#include "any_field.h"
 typedef struct { s64 id; s64 index; } H2;
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);

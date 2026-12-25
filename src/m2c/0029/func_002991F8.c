@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 static inline s32 same_id(s64 a, s64 b) {
     return (s32) a == (s32) b;
 }

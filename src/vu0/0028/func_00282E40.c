@@ -9,7 +9,6 @@ s32 func_001C87E8(s32);
 void func_001C91E8(s32, f32);
 void func_001C8658(s32, s32);
 #include "gs_packet.h"
-#include "vu0.h"
 extern s128 D_004D1250[], D_003DD250[];
 
 void func_00282E40(s128 color, s32 part, s32 blend, s128 pos, f32 size, f32 angle) {

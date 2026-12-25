@@ -4,9 +4,7 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 typedef struct { s32 at; u16 n; u16 n2; s32 u8; s32 id; s32 flags; s32 u14, u18, u1C; } Item;
 typedef struct { u16 n; u16 u; s32 p; } Out;
 Out *func_001C85A8(void);

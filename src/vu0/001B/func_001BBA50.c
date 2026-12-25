@@ -14,7 +14,6 @@ void func_001C8658(s32, s32);
 s32 func_001C8570(void);
 f32 func_001A2C40(f32);
 #include "gs_packet.h"
-#include "vu0.h"
 extern s32 D_003B2104[], D_003DD3C0[], D_00500E20[], D_2000[];
 extern f32 D_003DD270[];
 extern s32 D_00534EE0;

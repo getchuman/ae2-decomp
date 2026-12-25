@@ -22,8 +22,6 @@ typedef struct { s8 a[0x30]; s32 b[0x5C]; Handle at1A0[6]; Handle at200[6]; s8 c
 typedef struct { f32 f[60]; } Gf;
 /* D_003B20A0 */ extern s8 D_0051BC10[];
 
-static inline f32 aspect(void *g) { return 1.0f / ((Gf *) g)->f[49]; }
-static inline f32 wide(void) { Gf *g = (Gf *) &D_003B20A0; return g->f[49]; }
 void func_0025F160(Obj *arg0) {
     Handle s, h;
     f32 z;

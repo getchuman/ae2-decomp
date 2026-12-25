@@ -4,13 +4,10 @@
 #include "float_minmax.h"
 
 #include "gs_packet.h"
-#include "mmi.h"
-#include "float_minmax.h"
 extern s32 D_00536608;
 
 void *func_00204B18(void *, f32, f32, f32);
 void *func_00204660(void *, f32, f32, f32);
-static inline s32 pack4(s32 r, s32 g, s32 b, s32 a) { return low_word(pextlb(pextlb(a, g), pextlb(b, r))); }
 static inline GsEntry *tile(GsEntry *p, s32 n, f32 x, f32 y, f32 size) {
     if (n % 5 == 0) {
         p = func_00204B18(p, x, y, size);

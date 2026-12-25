@@ -4,8 +4,6 @@
 #include "vu0.h"
 #include "script_stack.h"
 #include "settings.h"
-static inline u8 *element_10(void *base, s32 i) { return (u8 *) base + i * 0x10; }
-static inline u8 *element_4(void *base, s32 i) { return (u8 *) base + i * 0x4; }
 void func_0013DDF8(s32, s128);
 void func_0013E238(s32, s32, s128, s128, s32);
 void func_0013E708(s32, s128);

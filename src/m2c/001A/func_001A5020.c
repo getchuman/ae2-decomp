@@ -2,8 +2,6 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-#include "common.h"
-#include "m2c_macros.h"
 s32 func_00189738(void);
 s32 func_00189810(s32, s32, s32);
 s32 func_00189910(void);

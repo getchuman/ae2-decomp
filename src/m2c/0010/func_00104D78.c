@@ -6,7 +6,6 @@
 #include "any_field.h"
 typedef union { struct { s32 w[4]; } w; s128 q[1]; } Input;
 extern s32 D_00534564;
-#define D_00534564_ (*(f32 *) &D_00534564)
 
 s32 func_001FE678(s32) __attribute__((pure));
 s32 func_001FEE50(s32) __attribute__((pure));

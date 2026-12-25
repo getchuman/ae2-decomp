@@ -3,8 +3,6 @@
 #include "mmi.h"
 
 #include "vu0.h"
-#include "mmi.h"
-#include "vu0.h"
 #include "script_stack.h"
 void func_001C99F0(void *, void *);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);

@@ -37,11 +37,6 @@ static inline s32 height_near(BoxNode *b, s128 p) {
     if (y + 10.0f < b->bottom) return 0;
     return 1;
 }
-static inline s32 ball_hits(BoxNode *b, s128 p, f32 r) {
-    if (b == 0) return 0;
-    ball_load(p, r);
-    return ball_touches(b);
-}
 s32 func_002020C8(BoxNode *b, s128 p, f32 r) {
     s32 n;
     if (b == 0) return 0;

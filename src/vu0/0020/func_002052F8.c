@@ -9,7 +9,6 @@ s32 func_0034BE40(s128);
 void *func_00204018(f32, f32, void *, s32);
 void *func_00204F28(void *);
 #include "gs_packet.h"
-#include "float_minmax.h"
 extern s32 D_00536608;
 extern s32 D_005128F0[], D_00512900[], D_00512910[];
 

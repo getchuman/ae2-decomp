@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "script_stack.h"
-#include "vu0.h"
 
 static inline void tell1(s32 who, s32 message, s128 value) {
     script_begin();

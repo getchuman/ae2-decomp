@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 extern VecUnion D_004EF820[];
 void func_0014EBD8(s32, s32, s128);
 typedef struct { u8 unk0[0x4D0]; s32 c[12]; s32 a[12]; s32 b[12]; } T;

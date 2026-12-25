@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 typedef struct { u8 unk0[0x11D0]; void *who[24]; s32 on[24]; u8 pad[0x60]; s32 wait[24]; } T;
 
 s128 func_001DA888(s32);

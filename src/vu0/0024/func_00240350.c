@@ -4,11 +4,9 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
-#include "vu0.h"
 f32 func_001A2C40(f32);
 extern f32 D_00535598;
 extern f32 D_0053559C;
@@ -28,7 +26,6 @@ typedef struct {
     s64 a, b;
 } Pair64;
 #define copy_pair(to, off) { s64 a_ = M2C_FIELD(arg0, s64 *, off); s64 b_ = M2C_FIELD(arg0, s64 *, off + 8); (to).a = a_; (to).b = b_; }
-#define copy_pair2(to, off) { Pair64 *f_ = &M2C_FIELD(arg0, Pair64 *, off); s64 a_ = f_->a; s64 b_ = f_->b; (to).a = a_; (to).b = b_; }
 
 void func_00240350(s32 arg0) {
     s32 i;

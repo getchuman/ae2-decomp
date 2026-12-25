@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "gs_packet.h"
-#include "gs_packet.h"
 extern u8 D_005E7FB0[];
 void func_0034D208(s32);
 s32 func_001C87E8(s32);

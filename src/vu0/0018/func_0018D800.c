@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 extern VecUnion D_004F8CC0[], D_004F8CD0[];
 
 s32 func_001DA650(s128);

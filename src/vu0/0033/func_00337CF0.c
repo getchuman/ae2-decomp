@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "script_stack.h"
-#include "vu0.h"
 
 static inline s32 send1(s32 who, s32 message, s128 value) {
     s32 answer;

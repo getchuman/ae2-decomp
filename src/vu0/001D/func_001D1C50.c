@@ -10,47 +10,6 @@ extern M2C_UNK D_005032A0[];
 #include "messages.h"
 #include "float_minmax.h"
 
-static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
-    s128 r;
-
-    if (*(s32 *) (who + 0x3C) == 0) {
-        return 0;
-    }
-    script_begin();
-    script_push(script_int(a));
-    script_push(script_int(b));
-    script_push(script_int(c));
-    script_push(script_int(d));
-    script_push(e);
-    script_push(f);
-    r = ((s128 (*)(s32, s32, s128)) SCRIPT_RECEIVER(who))(who, 8, (s128) 0);
-    script_end();
-    return low_word(r);
-}
-
-static inline s32 same_id(s64 a, s64 b) {
-    return (s32) a == (s32) b;
-}
-
-s32 func_001B7A88(s32, s128, f32);
-s32 func_001B7E98(s128);
-s32 func_00281290(s128, s128);
-
-static inline void effect_at(s128 name, s128 pos) {
-    if (vec_is_nonzero(name)) {
-        func_00281290(name, pos);
-    }
-}
-
-static inline void sound_at(s128 name, s128 pos, f32 volume) {
-    s32 id = func_001B7E98(name);
-
-    if (id >= 0) {
-        func_001B7A88(id, pos, volume);
-    }
-}
-
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 s32 func_00192278(s128, s128, s128, s128, f32);
 void func_00192320(s32, s32);
 s32 func_00192388(s32);
@@ -70,39 +29,7 @@ static inline s32 beam(s128 name, s128 at, s128 dir) {
     return func_00192278(name, at, dir, (s128) 0, 1.0f);
 }
 
-static inline s32 beam2(s128 name, s128 at, s128 dir, s128 up, f32 size) {
-    return func_00192278(name, at, dir, up, size);
-}
-
-static inline s32 beam3(s128 name, s128 at, s128 dir, f32 size) {
-    return func_00192278(name, at, dir, (s128) 0, size);
-}
-
-static inline void aim(s32 id, s128 at, s128 dir, f32 size) {
-    func_00192390(id, at, dir, size);
-}
-
-static inline void aim1(s32 id, s128 at, s128 dir) {
-    func_00192390(id, at, dir, 1.0f);
-}
-
 typedef struct { s128 from, dir; } Ray;
-
-static inline s32 beam4(s128 *name, s128 at, s128 dir) {
-    return func_00192278(*name, at, dir, (s128) 0, 1.0f);
-}
-
-static inline s32 beam5(s128 at, s128 name, s128 dir) {
-    return func_00192278(name, at, dir, (s128) 0, 1.0f);
-}
-
-static inline s32 beam6(s128 dir, s128 at, s128 name) {
-    return func_00192278(name, at, dir, (s128) 0, 1.0f);
-}
-
-static inline s32 beam7(s128 name, s128 dir, s128 at) {
-    return func_00192278(name, at, dir, (s128) 0, 1.0f);
-}
 
 void func_001D1C50(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;

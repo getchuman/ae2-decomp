@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 typedef struct { u8 unk0[0xF4]; s32 list[8]; } T;
 
 s32 func_001DA6F8(s32) __attribute__((pure));
