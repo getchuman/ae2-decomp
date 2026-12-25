@@ -9,7 +9,7 @@
 #define pextuw(a, b) ({ s128 r_; __asm__("pextuw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define pextlh(a, b) ({ s128 r_; __asm__("pextlh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define pextuh(a, b) ({ s128 r_; __asm__("pextuh %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
-#define pextlb(a, b) ({ s128 r_; __asm__("pextlb %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
+#define pextlb(a, b) ({ s128 r_; __asm__("pextlb %0,%2,%1" : "=r"(r_) : "r"(b), "r"(a)); r_; }) /* the result takes the register of b */
 #define pextub(a, b) ({ s128 r_; __asm__("pextub %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define ppacw(a, b) ({ s128 r_; __asm__("ppacw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define ppach(a, b) ({ s64 r_; __asm__("ppach %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
@@ -170,6 +170,19 @@ static inline s32 vec_is_zero(s128 v) {
     __asm__("movn %0,$0,%1" : "+r"(r) : "r"(p));
     return r;
 }
+/* v, or d if v is zero: both halves are exchanged under the test of vec_is_zero, and the test stands between them. The compiler has
+   no conditional move of 128 bits, and with one of 64 bits in C it needs a copy of v. Four places in three functions show the
+   block. func_001C28D8 */
+static inline s128 vec_or(s128 v, s128 d) {
+    s64 high_d = pcpyud_a0(d);
+    s64 high = pcpyud_a0(v);
+    s64 p = ppach_0b(pnor_0b(pceqw_0b(v)));
+
+    __asm__("movz %0,%1,%2" : "+r"(v) : "r"(d), "r"(p));
+    __asm__("movz %0,%1,%2" : "+r"(high) : "r"(high_d), "r"(p));
+    return pcpyld(high, v);
+}
+
 /* 1 if two 128-bit values are equal; 213 functions show this sequence. The nor stands directly after the ppach in 494 of 498 places in the
    game; written in C, the compiler moves other instructions in between. func_00130D70 */
 static inline s32 vec_equal(s128 a, s128 b) {
@@ -278,7 +291,8 @@ static inline s128 vec_with_word_x(s128 v, s32 x) {
     __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
     low = prot3w(low);
     high = pcpyud(v, v);
-    return pcpyld(high, low);
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(low), "r"(high));
+    return v;
 }
 
 static inline s128 vec_with_word_y(s128 v, s32 y) {
@@ -332,9 +346,10 @@ static inline f32 vec_w(s128 v) {
 }
 
 /* The vector with y = 0: flat on the ground. On a 128-bit register `and` leaves the upper half alone, and the compiler has
-   no operation of its own for that ("unsupported wide integer operation"); through a union it goes to the stack. */
+   no operation of its own for that ("unsupported wide integer operation"); through a union it goes to the stack. The register
+   is input and output in one: only then does the upper half stay the vector's. */
 static inline s128 vec_drop_y(s128 v) {
-    __asm__("and %0,%1,%2" : "=r"(v) : "r"(v), "r"(0xFFFFFFFFULL));
+    __asm__("and %0,%0,%1" : "+r"(v) : "r"(0xFFFFFFFFULL));
     return v;
 }
 

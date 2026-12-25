@@ -18,7 +18,7 @@ void func_001F99F8(s32 arg0, s32 arg1) {
     matrix_multiply(arg1 + 0x80);
     value1 = M2C_FIELD(temp_s0, f32 *, 0x30);
     matrix_scale(value1);
-    mat_copy_rows(arg1 + 0x100, matrix_top());
+    mat_copy(arg1 + 0x100, matrix_top());
     matrix_pop();
     func_00348A68(arg1 + 0x100);
     temp_f12 = M2C_FIELD(temp_s0, f32 *, 0x34);

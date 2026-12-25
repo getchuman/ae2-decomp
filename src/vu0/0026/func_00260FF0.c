@@ -2,7 +2,6 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-
 #include "handle.h"
 void func_00260F08(s32);
 s32 func_00249F10(s32);

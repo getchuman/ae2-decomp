@@ -9,10 +9,6 @@ s128 func_001DA898(s32);
 
 #define pcpyud_(v) ({ s128 r_; __asm__("pcpyud %0,%1,$0" : "=r"(r_) : "r"(v)); r_; })
 
-static inline void func_0017D4A8_inline(s32 a0, s32 a1, s32 a2, s32 a3) {
-    func_0017D4A8(a0, a1, a2, a3);
-}
-
 void func_0017D520(s32 arg0, s32 arg1, s32 arg2) {
     f32 temp_f21_2;
     f32 temp_a0;

@@ -1,0 +1,17 @@
+#include "common.h"
+#include "mmi.h"
+#include "vu0.h"
+
+extern s128 D_004F7AE0;
+s128 func_001B79C0(s32);
+s32 func_002812C0(s128, s128, s128, f32);
+s32 func_002817C8(s32, s32);
+
+void func_001848A8(s32 arg0, s128 arg1) {
+    s32 i;
+
+    func_001B79C0(0x23);
+    for (i = 0; i < 3; i++) {
+        func_002817C8(func_002812C0(D_004F7AE0, vec_add(arg1, vec_scale(vec_add(vec_random_box(), vec_set(0.0f, 1.0f, 0.0f, 0.0f)), 5.0f)), (s128) 0, random_unit() + 0.5f), i * 10);
+    }
+}

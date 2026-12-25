@@ -34,7 +34,7 @@ void func_001F6E20(u32 arg0, s32 arg1) {
         value3 = M2C_FIELD(arg1, f32 *, 0x70);
         matrix_rotate_x(value3);
         matrix_scale(M2C_FIELD(temp_s2, f32 *, 0x30));
-        mat_copy_rows((void *) (arg1 + 0x80), matrix_top());
+        mat_copy((void *) (arg1 + 0x80), matrix_top());
         matrix_pop();
         func_00348A68(arg1 + 0x80);
         value8 = M2C_FIELD(temp_s2, f32 *, 0x34);

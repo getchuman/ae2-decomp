@@ -44,7 +44,7 @@ s128 func_001DD1D8(s32 arg0, s32 arg1) {
         offset = func_001DA898(arg0);
         matrix_align(offset);
         matrix_scale(1.5f);
-        mat_copy_rows(temp_s1, matrix_top());
+        mat_copy(temp_s1, matrix_top());
         matrix_pop();
         func_00348A68(temp_s1);
     }

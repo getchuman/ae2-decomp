@@ -15,15 +15,6 @@ s32 func_00348628(s32, s32, s128);
 void func_00381B50(s32, f64);
 f64 func_0038F818(f32);
 
-static inline void mat_identity(void *to) {
-    s128 *row = to;
-    s128 t;
-
-    __asm__ volatile("qmfc2 %0,$vf0\n\tprot3w %0,%0\n\tpcpyud %0,$0,%0\n\tsq %0,%4\n\tpcpyud %0,%0,$0\n\tsq %0,%2\n\t"
-                     "prot3w %0,%0\n\tsq %0,%1\n\tprot3w %0,%0\n\tsq %0,%3"
-                     : "=&r"(t), "=m"(row[0]), "=m"(row[1]), "=m"(row[2]), "=m"(row[3]));
-}
-
 typedef struct { s128 r[4]; } M4;
 typedef struct { M4 m; s32 unk40, unk44; f32 unk48; s32 unk4C; u8 pad[0xF0]; } Request;
 typedef struct { M4 m; } Result;

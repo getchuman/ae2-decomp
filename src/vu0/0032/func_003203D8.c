@@ -12,7 +12,6 @@ void func_003203D8(s32 arg0) {
         temp_f0 = D_004DAFC0[0] + 0.026179936f;
         D_004DAFC0[0] = temp_f0;
         if (3.1415926f < temp_f0) {
-            do { } while (0);
             D_004DAFC0[0] = 0.0f;
         }
     }

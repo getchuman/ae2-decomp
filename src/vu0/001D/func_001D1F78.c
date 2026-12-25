@@ -12,20 +12,8 @@ s32 func_00345888(s128);
 
 extern s128 D_005032B0;
 
-static inline s32 func_00345888_inline(s128 a0) {
-    return func_00345888(a0);
-}
-
-static inline void func_001DA8C0_inline(s32 a0, s32 a1) {
-    func_001DA8C0(a0, a1);
-}
-
 static inline s128 func_001DA898_inline(s32 a0) {
     return func_001DA898(a0);
-}
-
-static inline f32 func_001A2D50_inline(f32 a0) {
-    return func_001A2D50(a0);
 }
 
 static inline s32 func_001DA650_inline(s128 a0) {

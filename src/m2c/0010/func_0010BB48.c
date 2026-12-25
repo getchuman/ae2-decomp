@@ -14,6 +14,7 @@ s32 func_0010BB48(s32 arg0) {
 
     temp_s1 = func_001FEE58(arg0);
     temp_v0 = func_001FEE58(arg0);
+    /* matching device: an empty statement, as a debug check that is compiled out would leave. It only changes the order of instructions */
     do { } while (0);
     *(Words8 *)sp0 = *(Words8 *)(temp_v0);
     M2C_FIELD(temp_s1, s128 *, 0) = (s128) M2C_FIELD(sp0, s128 *, 0);

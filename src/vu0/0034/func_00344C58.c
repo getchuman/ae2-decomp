@@ -24,14 +24,6 @@ extern ScriptValue D_004DEA40;
 extern ScriptValue D_004DEA50;
 extern ScriptValue D_004DEA60;
 
-static inline s32 setting_read(ScriptValue *name, s128 *to) {
-    if (func_0019F108(name->q) != 0) {
-        *to = func_0019F128(name->q);
-        return 1;
-    }
-    return 0;
-}
-
 void func_00344C58(s32 arg0) {
     s32 list = func_0019F030(arg0);
 

@@ -1,0 +1,23 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+typedef struct { s32 v; } __attribute__((packed)) Word;
+s32 func_001FE660(s32);
+s32 func_001FEE50(s32) __attribute__((pure));
+s32 func_001FEE58(s32) __attribute__((pure));
+void func_001E32A8(s32, s32);
+
+s32 func_0011EA48(s32 arg0) {
+    s32 owner;
+    s32 work;
+    s32 b;
+    Word in;
+
+    owner = func_001FEE50(arg0);
+    work = func_001FEE58(arg0);
+    b = func_001FE660(owner);
+    in = *(Word *) func_001FEE58(arg0);
+    M2C_FIELD(work, s32 *, 0) = *(s32 *) &in;
+    func_001E32A8(b, 1);
+    return 1;
+}

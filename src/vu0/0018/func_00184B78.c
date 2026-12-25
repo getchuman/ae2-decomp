@@ -16,5 +16,4 @@ s32 func_00184B78(s32 arg0, s32 arg1, s128 arg2) {
     M2C_FIELD(element_10((void *) (temp_a0_2_5), temp_v0), VecUnion *, 0xF0).v = arg2;
     M2C_FIELD(temp_a0_2_5, s32 *, 0x48) = (s32) (1 + temp_v0);
     return temp_v0;
-    do { } while (0);
 }

@@ -19,8 +19,6 @@ typedef union { s128 q; Pair p; s64 d[2]; } VU;
 extern s8 D_004FA540[];
 extern s8 D_004FA550[];
 
-static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
-
 static inline s32 stage_locked(s32 a) {
     if (func_0019BB00() == 5) return -1;
     if (a == 0x2D || a == 0x30 || a == 0x31) return -1;

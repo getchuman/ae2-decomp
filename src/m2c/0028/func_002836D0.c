@@ -18,7 +18,6 @@ extern M2C_UNK D_005D8030[];
 
 s128 func_002836D0(s16 arg0, s128 arg1, s128 arg2, s32 arg3, s128 arg4) {
     void *base_D_004D1290;
-    s32 value2;
     s128 value1;
     void *base_D_005D8030;
     s32 var_s0;
@@ -26,8 +25,6 @@ s128 func_002836D0(s16 arg0, s128 arg1, s128 arg2, s32 arg3, s128 arg4) {
     s32 var_s2;
     s32 var_s3;
 
-    var_s0 = var_s3 * 0x11;
-    var_s0 = 0x10 * var_s3;
     var_s3 = arg3;
     var_s0 = var_s3 * 0x220;
     base_D_005D8030 = D_005D8030;
@@ -35,8 +32,6 @@ s128 func_002836D0(s16 arg0, s128 arg1, s128 arg2, s32 arg3, s128 arg4) {
     func_00392EC4_inline(var_s0, 0, 0x220);
     var_s1 = 2 * var_s3;
     func_001AD330_inline(var_s0, M2C_FIELD((void *)D_0051E360, s128 *, 0), var_s0, (s32) func_00283648);
-    var_s1 = 3;
-    var_s1 *= var_s3;
     var_s2 = 0x50 + var_s0;
     var_s1 = var_s3;
     var_s1 *= 0x60;

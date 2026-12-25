@@ -13,10 +13,6 @@ extern M2C_UNK D_005E7FB0[];
 typedef struct { u8 p0[0xC]; u16 fC; u8 p1[0x2]; } T005FE7E0;
 extern T005FE7E0 D_005FE7E0;
 
-static inline void func_0034E558_inline(s32 a0) {
-    func_0034E558(a0);
-}
-
 s32 func_0034E620(s32 arg0, s32 arg1, s32 arg2) {
     s32 tmp43;
     s128 tmp71;
@@ -29,7 +25,6 @@ s32 func_0034E620(s32 arg0, s32 arg1, s32 arg2) {
     var_s0 = -1;
     tmp43 = M2C_FIELD(arg0, s32 *, 0);
     switch (tmp43) {
-    do { } while (0);
     case 0x4D4959:
         var_v0 = func_0034DF18(arg0, arg1, arg2);
         var_s0 = var_v0;

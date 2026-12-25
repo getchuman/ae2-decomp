@@ -16,28 +16,12 @@ void func_0019BB68(s32);
 void func_0019B9B0(s32);
 s32 func_0024CAA8(s32);
 
-static inline void func_0019B9B0_inline(s32 a0) {
-    func_0019B9B0(a0);
-}
-
-static inline s32 func_0024CAA8_inline(s32 a0) {
-    return func_0024CAA8(a0);
-}
-
 static inline void func_0019BB68_inline(s32 a0) {
     func_0019BB68(a0);
 }
 
-static inline s32 func_0024B140_inline(s32 a0, s32 a1, s128 a2, s32 a3, s32 a4) {
-    return func_0024B140(a0, a1, a2, a3, a4);
-}
-
 static inline void func_0024B670_inline(s32 a0, s128 a1, s32 a2, s128 a3) {
     func_0024B670(a0, a1, a2, a3);
-}
-
-static inline s32 func_00224DB0_inline(s128 a0) {
-    return func_00224DB0(a0);
 }
 
 void func_002658E8(H2 a, s128 arg1, s32 arg2, s128 arg3) {

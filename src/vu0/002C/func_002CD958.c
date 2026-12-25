@@ -25,9 +25,9 @@ void func_002CD958(s32 arg0) {
     func_001C91E8(0x70003290, M2C_MEMBER(var_s1, f32 *, 0x544));
     mat_mul(0x70003250, 0x70003290, 0x70003250);
     mat_mul(0x70003210, var_s1 + 0x1B0, 0x70003250);
-    mat_copy_rows(var_s1 + 0x2A0, 0x70003210);
+    mat_copy(var_s1 + 0x2A0, 0x70003210);
     M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = (s128) M2C_MEMBER(var_s1, s128 *, 0x230);
-    mat_copy_rows(var_s3, 0x70003210);
+    mat_copy(var_s3, 0x70003210);
     var_s0 = var_s1 + 0x70;
     var_s4 = (void *)0x70000000;
     M2C_MEMBER(var_s3, s32 *, 0x44) = (s32) M2C_MEMBER(var_s1, s32 *, 0x22C);

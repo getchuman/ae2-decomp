@@ -14,9 +14,6 @@ extern s8 D_005353C0[], D_005353C8[], D_00517920[];
 
 typedef union { Handle h; s128 v; } HandleBits;
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
-static inline s32 get(s32 n) { Handle *t = D_005BA5C0; return vec_is_nonzero(*(s128 *) &t[n]); }
-static inline s32 get2(s32 *n) { Handle *t = D_005BA5C0; return vec_is_nonzero(*(s128 *) &t[*n]); }
-static inline s128 gg(s32 n) { Handle *t = D_005BA5C0; return *(s128 *) &t[n]; }
 Handle func_00228E10(void) {
     Handle h;
     s32 p;

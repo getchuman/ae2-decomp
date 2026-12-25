@@ -1,11 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "gs_packet.h"
-#include "gs_packet.h"
-static inline void gs_set(GsEntry *p, s64 value, s64 address) { p->l[0] = value; p->l[1] = address; }
-static inline void gs_swap(GsEntry *p, s64 address, s64 value) { p->l[1] = address; p->l[0] = value; }
-static inline GsEntry *gs_put(GsEntry *p, s64 value, s64 address) { p->l[0] = value; p->l[1] = address; return p + 1; }
-static inline void gs_add(GsEntry **p, s64 value, s64 address) { (*p)->l[0] = value; (*p)->l[1] = address; (*p)++; }
 s32 func_001C87E8(s32);
 void func_001C8658(s32, s32);
 void func_0034FAC0(s32 arg0) {

@@ -39,7 +39,7 @@ void func_00137608(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         var_s2 = 0;
     }
-    mat_copy_rows(temp_s3, arg1);
+    mat_copy(temp_s3, arg1);
     if (temp_s4_2 != 0) {
         func_001382E0(arg0 + 0x220, (s32) temp_s3, var_s2);
     } else {

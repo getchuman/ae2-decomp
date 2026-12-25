@@ -36,7 +36,7 @@ void func_00279DF0(void) {
     M2C_FIELD((void *)D_004D0FE0, s128 *, 0x50) = vec_set(0.0f, 0.0f, -1.0f, 0.0f);
     func_001C93B8((s32) (void *)D_004D0E60, vec_set(0.0f, 0.0f, D_0052FBB8, 0.0f));
     func_001C93B8((s32) ((void *)D_004D0E60 + 0x40), vec_set(0.0f, 0.0f, D_0052FBBC, 0.0f));
-    mat_copy_rows((void *)D_004D0E60 + 0x80, 0x70003000);
+    mat_copy((void *)D_004D0E60 + 0x80, 0x70003000);
     func_001C93B8((s32) (void *)D_004D0F20, vec_set(0.0f, D_0052FBC0, 0.0f, 0.0f));
     func_001C93B8((s32) ((void *)D_004D0F20 + 0x40), vec_set(D_0052FBC4, 0.0f, 0.0f, 0.0f));
     func_001C93B8((s32) ((void *)D_004D0F20 + 0x80), vec_set(D_0052FBC8, 0.0f, 0.0f, 0.0f));

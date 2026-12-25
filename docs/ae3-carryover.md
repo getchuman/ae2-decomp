@@ -16,7 +16,8 @@ Compared with [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) at revision
 | `include/common.h` | basic types | comment only |
 
 New here: `tools/game.py` reads `config/versions.json`, `tools/describe_elf.py` reads a new executable,
-`tools/draft_all.sh` and the tools it runs draft and compare many functions at once, and `tests/` checks the tools without
+`tools/draft_all.sh` and the tools it runs draft and compare many functions at once,
+`tools/try_draft.py` measures one draft and tries variants of it, and `tests/` checks the tools without
 the game.
 
 ## Useful later

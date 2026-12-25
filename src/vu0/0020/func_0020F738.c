@@ -8,8 +8,6 @@ extern s128 D_005137C0[];
 extern s128 D_005137D0[];
 extern s128 D_005137E0[];
 typedef struct { s64 id; s64 index; } H2;
-static inline void set(H2 *d, s64 a, s64 b) { d->id = a; d->index = b; }
-static inline void set2(H2 *d, s64 a, s64 b) { d->index = b; d->id = a; }
 H2 func_00248AC0(s128);
 void func_00248FD8(s32, s128);
 void func_00249030(s32, s128);

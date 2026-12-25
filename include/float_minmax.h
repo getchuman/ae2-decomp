@@ -12,8 +12,8 @@ static inline f32 float_abs(f32 x) {
 }
 
 /* matching device: the smaller or larger of two floats in one instruction; 213 functions contain min.s or max.s. The C compiler never
-   uses them for a comparison, so inline assembly in the original is an inference. The <? and >? operators of g++ also give
-   them, in case the source turns out to be C++. */
+   uses them for a comparison, so inline assembly in the original is an inference. The <? and >? operators of g++ would also
+   give them, but the game looks like C (docs/setup.md, "C, not C++"). */
 static inline f32 float_min(f32 a, f32 b) {
     __asm__ volatile("min.s %0,%0,%1" : "=f"(a) : "f"(b), "0"(a));
     return a;

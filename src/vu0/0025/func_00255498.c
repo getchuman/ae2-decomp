@@ -16,16 +16,8 @@ static inline void func_00222BC8_inline(s32 a0, s32 a1) {
     func_00222BC8(a0, a1);
 }
 
-static inline void func_00221D88_inline(s32 a0, s32 a1) {
-    func_00221D88(a0, a1);
-}
-
 static inline void func_00222B10_inline(s32 a0, s128 a1) {
     func_00222B10(a0, a1);
-}
-
-static inline s32 func_00221A48_inline(s128 a0, s128 a1) {
-    return func_00221A48(a0, a1);
 }
 
 void func_00255498(s32 arg0) {

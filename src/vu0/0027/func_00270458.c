@@ -9,20 +9,8 @@ void func_00270598(s32);
 
 extern M2C_UNK D_004CBAF0[];
 
-static inline void func_00270598_inline(s32 a0) {
-    func_00270598(a0);
-}
-
 static inline void func_001C9178_inline(s32 a0, f32 a1) {
     func_001C9178(a0, a1);
-}
-
-static inline f32 func_001A2D50_inline(f32 a0) {
-    return func_001A2D50(a0);
-}
-
-static inline s32 func_0026F8E0_inline(s32 a0) {
-    return func_0026F8E0(a0);
 }
 
 void func_00270458(s32 arg0, s128 arg1, f32 fparg0) {
@@ -68,7 +56,6 @@ void func_00270458(s32 arg0, s128 arg1, f32 fparg0) {
             }
         }
     }
-    do { } while (0);
     M2C_MEMBER(temp_s1, f32 *, 0x218) = var_f1;
     M2C_MEMBER(temp_s1, f32 *, 0x214) = var_f1;
     func_00270598(arg0);

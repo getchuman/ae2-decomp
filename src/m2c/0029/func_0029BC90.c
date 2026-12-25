@@ -8,10 +8,6 @@ extern M2C_UNK D_004D4208[];
 
 typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
-static inline s32 func_00342F38_inline(s128 a0) {
-    return func_00342F38(a0);
-}
-
 static inline s32 func_00342F70_inline(s32 a0) {
     return func_00342F70(a0);
 }

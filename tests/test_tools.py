@@ -1,4 +1,5 @@
 """Tests of the tools with a tiny executable made here, so they need neither the game nor a compiler."""
+import importlib.util
 import json
 import os
 import pathlib
@@ -170,6 +171,16 @@ class Tools(unittest.TestCase):
             for name, lines in code.items()))
         self.run_python("function_signatures.py", self.root / "out.json")
         self.assertEqual(json.loads((self.root / "out.json").read_text())["func_00200020"]["int"], [32, 32])
+
+    @unittest.skipUnless(importlib.util.find_spec("rabbitizer"), "try_draft.py needs rabbitizer")
+    def test_literal_survives_the_cut(self):
+        lines = self.run_python("try_draft.py", "--literal", "3C23D70A", "3FC90FDA", "41200000").stdout.split()
+        self.assertEqual(lines[1::2], ["0.01f", "1.5707963f", "10.0f"])
+
+    @unittest.skipUnless(importlib.util.find_spec("rabbitizer"), "try_draft.py needs rabbitizer")
+    def test_orders_keep_the_other_lines(self):
+        script = "import try_draft; print(sorted(try_draft.orders(list('abcd'), 2, 3)))"
+        self.assertEqual(self.run_python("-c", script).stdout.strip(), repr(["a\\nb\\nc\\nd", "a\\nc\\nb\\nd"]).replace("\\\\", "\\"))
 
 
 if __name__ == "__main__":

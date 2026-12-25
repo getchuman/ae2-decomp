@@ -1,14 +1,14 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-30.09%25-007ec6" alt="NTSC-U: 30.09 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-40.51%25-007ec6" alt="NTSC-U: 40.51 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/named_functions-8.9_%25-2f81f7" alt="Named functions: 8.9 %"></a>
 <a href="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/ultreiagg/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
-A matching decompilation of **Ape Escape 2** for PlayStation 2, in progress. The goal is C and C++ source code
+A matching decompilation of **Ape Escape 2** for PlayStation 2, in progress. The goal is C source code
 that compiles to the same machine code as the game's executable. The tools and the way of working come from Open-Ape's
 [ae3-decomp](https://github.com/Open-Ape/ae3-decomp), which has done this for Ape Escape 3.
 
@@ -17,13 +17,14 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-6,263 of the 9,426 functions match, two thirds of them and 30.09 % of the code. That includes the libraries in the game, in
+6,928 of the 9,426 functions match, almost three quarters of them and 40.51 % of the code. That includes the libraries in the game, in
 [src/lib](src/lib): the core of Lua 4.0, the decompression code of zlib 1.1.3, and parts of Sony's SDK and of the C library.
 157 of the functions are kernel calls of a few instructions each. About 840 functions have a real name, nearly all of
 them library code.
 
 The game's own functions are mostly tidied drafts by m2c: their names are addresses, and many types are guesses. Its
-compiler is known, and what we learned about it is in [docs/matching-notes.md](docs/matching-notes.md).
+compiler is known, and what we learned about it is in [docs/matching-notes.md](docs/matching-notes.md). The original looks
+like a C program, not C++: [docs/setup.md](docs/setup.md#c-not-c) has the evidence.
 
 The badges at the top show the share of code bytes matched in each version, as `tools/progress.py` counts it, and the share
 of functions with a real name. PAL means the English release, `SCES_508.85`. Work on PAL and NTSC-J has not started.
@@ -34,7 +35,7 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 6,263 of 9,426 (66.44 %), 831,360 of 2,762,996 bytes of code (30.09 %) |
+| Functions matched | 6,928 of 9,426 (73.50 %), 1,119,396 of 2,762,996 bytes of code (40.51 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.

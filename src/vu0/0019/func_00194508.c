@@ -4,14 +4,6 @@
 s32 func_00195048(s128);
 f32 func_00197890(s128);
 
-static inline s32 func_00195048_inline(s128 a0) {
-    return func_00195048(a0);
-}
-
-static inline f32 func_00197890_inline(s128 a0) {
-    return func_00197890(a0);
-}
-
 void func_00194508(s128 arg0, f32 fparg0, f32 fparg1) {
     void * temp_v0;
     f32 tmp16;
@@ -27,6 +19,5 @@ void func_00194508(s128 arg0, f32 fparg0, f32 fparg1) {
             tmp16 = func_00197890(arg0);
             M2C_FIELD(temp_v0, f32 *, 0x30) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x30) - tmp16);
         }
-        do { } while (0);
     }
 }

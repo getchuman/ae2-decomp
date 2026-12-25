@@ -265,20 +265,48 @@ static inline void matrix_align(s128 v) {
     vu0_restore_8();
 }
 
-/* The quaternion of a rotation about an axis. The callers give half the angle; func_001C9060 leaves its cosine in x and w and
+/* The quaternion of a rotation about an axis. The half of the angle is taken here and the result is put in the variable
+   of the axis: func_001D8480. func_001C9060 leaves its cosine in x and w and
    its sine in y (a guess from func_001C91B0). */
-static inline s128 quat_axis_angle(s128 axis, f32 half) {
-    s128 r;
-
+static inline s128 quat_axis_angle(s128 axis, f32 angle) {
     __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
     __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
-    func_001C9060(half);
+    func_001C9060(angle * 0.5f);
     __asm__ volatile("qmtc2 %0,$vf2" : : "r"(axis));
     __asm__ volatile("vmuly.xyz $vf1,$vf2,$vf1y");
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(axis));
     __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
     __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return axis;
+}
+
+/* The quaternion that func_001C9060 leaves in the VU0 register vf1: its y is the sine and its x and w are the cosine. */
+static inline s128 rotation(void) {
+    s128 r;
+
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
     return r;
+}
+
+static inline f32 quat_sin(void) {
+    return low_float(prot3w(rotation()));
+}
+
+static inline f32 quat_cos(void) {
+    return low_float(rotation());
+}
+
+/* The rotation q, but by at most the given angle (6 functions; func_002669F0). */
+static inline s128 quat_limit(s128 q, f32 angle) {
+    f32 s, c;
+
+    func_001C9060(angle * 0.5f);
+    s = quat_sin();
+    c = quat_cos();
+    if (c < low_float(prot3w(pcpyud_a0(q)))) {
+        return q;
+    }
+    return vec_with_w(vec_with_length(q, s), c);
 }
 
 /* The top matrix, and the depth as a value. */
