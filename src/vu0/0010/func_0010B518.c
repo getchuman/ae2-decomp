@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 typedef struct { s32 w[12]; } Words12;

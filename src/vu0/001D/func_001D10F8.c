@@ -1,18 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
 s32 func_001B7A88(s32, s128, f32);
 s32 func_00281290(s128, s128);
-s32 func_001B7A88(s32, s128, f32);
 s32 func_001CFDC0(s32, s32);
 s32 func_001D0890(s32, s32);
 void func_002096A8(s32);
 void func_002096B0(s32);
-s32 func_00281290(s128, s128);
 extern s128 D_00503100[];
 static inline void play(s128 name, s128 at) {
     if (vec_is_nonzero(name)) {

@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "any_field.h"
 typedef union { struct { s32 w[4]; } w; s128 q[1]; s32 i[4]; } Input;

@@ -1,9 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
-#include "common.h"
-#include "m2c_macros.h"
 #include "gs_packet.h"
 typedef volatile s32 vs32;
 s32 func_0036A3F8(s32, s32);

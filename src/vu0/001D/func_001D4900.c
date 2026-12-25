@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "script_stack.h"
 static inline s128 vec_direction(s128 v, f32 length) {

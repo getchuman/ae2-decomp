@@ -1,6 +1,5 @@
 #include "common.h"
 #include "m2c_macros.h"
-
 #include "handle.h"
 typedef struct { s32 a[12]; s32 count; s32 b[3]; Handle at[4]; } Row;
 

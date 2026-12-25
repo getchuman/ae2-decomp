@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "matrix_stack.h"
 #include "sprite.h"
 

@@ -1,14 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_002812C0(s128, s128, s128, f32);
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
-s32 func_002812C0(s128, s128, s128, f32);
 s32 func_002812C0(s128, s128, s128, f32);
 void func_00137AE0(s32, s32);
 void func_00137CF8(s32, s128, s32, s32);
@@ -36,7 +31,6 @@ s128 func_0017C778(void);
 s128 func_0017CCA8(s128, s128, f32);
 void func_0017EA30(s128);
 s128 func_001B79C0(s32);
-s32 func_002812C0(s128, s128, s128, f32);
 void func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
 extern s128 D_004F5440[];
 extern s128 D_004F5450[];

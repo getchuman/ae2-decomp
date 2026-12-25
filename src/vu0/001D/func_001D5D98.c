@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "script_stack.h"
 #include "settings.h"
 #include "vu0.h"

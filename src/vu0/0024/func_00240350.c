@@ -1,12 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 f32 func_001A2C40(f32);
 extern f32 D_00535598;
 extern f32 D_0053559C;

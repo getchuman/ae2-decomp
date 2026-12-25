@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
@@ -9,9 +8,6 @@ void func_001C9108(void *, f32);
 void func_001C9178(void *, f32);
 void func_001C91E8(void *, f32);
 extern s128 D_005E12F0[][9];
-void func_001C9108(void *, f32);
-void func_001C9178(void *, f32);
-void func_001C91E8(void *, f32);
 extern s128 D_005E12F0[][9];
 typedef struct { s128 r[4]; } Mat;
 

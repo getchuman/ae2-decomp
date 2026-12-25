@@ -1,14 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
-#include "vu0.h"
 void func_0027A368(s32);
 s32 func_0027FE68(s32, s32, s128);
 #include "any_field.h"

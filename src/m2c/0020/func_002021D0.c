@@ -1,6 +1,5 @@
 #include "common.h"
 #include "m2c_macros.h"
-
 #include "vu0.h"
 extern s128 D_005127A0[];
 

@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 static inline void random_load(void) {
     __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));

@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
 typedef struct { u8 unk0[0x11D0]; void *who[24]; s32 on[24]; u8 pad[0x60]; s32 wait[24]; } T;

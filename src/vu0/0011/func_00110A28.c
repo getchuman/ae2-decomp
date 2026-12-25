@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "script_stack.h"
 s32 func_001FEFB8(s32, s32);
@@ -9,7 +8,6 @@ extern s128 D_004E6490;
 extern s128 D_004E64A0;
 void func_001FEE68(s32, s32);
 s32 func_00110A28(s32, s32);
-s32 func_001FEFB8(s32, s32);
 s32 func_001FEEA8(s32);
 s32 func_001DA978(s32);
 s128 func_001DA888(s32);

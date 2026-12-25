@@ -1,10 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
-#include "common.h"
-#include "m2c_macros.h"
-#include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
 Sprite *func_0018A3F8(s32);

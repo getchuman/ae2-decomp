@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 extern s128 D_00510E30;
 s32 func_00192278(s128, s128, s128, s128, f32);

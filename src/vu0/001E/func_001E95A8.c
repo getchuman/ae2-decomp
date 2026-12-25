@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 s32 func_001D3428(s128, s32, s64 *, s32, f32);
 static inline s32 same_id(s64 a, s64 b) {

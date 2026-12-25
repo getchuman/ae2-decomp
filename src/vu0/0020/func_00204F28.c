@@ -2,7 +2,6 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
-
 #include "gs_packet.h"
 extern s32 D_00536608;
 

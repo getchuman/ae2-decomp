@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 void func_001DFE58(s32, s32);
 s128 func_001E0950(s32, s32, s128);

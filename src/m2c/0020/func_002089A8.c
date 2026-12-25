@@ -1,11 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_001B7A88(s32, s128, f32);
 s32 func_001B7A88(s32, s128, f32);
 s32 func_001C6840(s32, s32, s32);
 s32 func_001C6988(s128);

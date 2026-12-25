@@ -1,6 +1,5 @@
 #include "common.h"
 #include "m2c_macros.h"
-
 #include "handle.h"
 #include "any_field.h"
 Handle func_00228A40(s128);

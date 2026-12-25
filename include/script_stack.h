@@ -14,7 +14,9 @@ typedef struct {
 
 /* A block of globals; what is known of it so far. */
 typedef struct {
-    u8 pad_00[0x44];
+    u8 pad_00[0x3C];
+    s32 unk3C;
+    s32 unk40;
     u32 unk44;             /* 0x44  counts up; taken modulo a period by things that happen now and then (func_0015C5C0) */
     u8 pad_48[0x8];
     s128 random;           /* 0x50  state of the VU0's random number generator, see vu0.h */
@@ -28,9 +30,11 @@ typedef struct {
     u8 pad_A4[0x4];
     s32 unkA8[5];          /* 0xA8  indexed in func_003611C8; the length is only what fits */
     s32 unkBC;
-    u8 pad_C0[0xC];
+    u8 pad_C0[0xB];
+    s8 unkCB;
     s8 unkCC;
-    u8 pad_CD[0x3];
+    s8 unkCD;
+    u8 pad_CE[0x2];
     s32 flags;             /* 0xD0 */
 } Globals;
 

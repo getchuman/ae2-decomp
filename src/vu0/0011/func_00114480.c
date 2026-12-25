@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "ground.h"
 s32 func_001FEFB8(s32, s32);
@@ -33,7 +32,6 @@ static inline void start_move(s32 arg0, s128 to) {
 }
 s32 func_001FE678(s32);
 s128 func_00207D60(s32);
-void func_00207D68(s32, s128);
 void func_00207D88(s32, s128);
 void func_001E1A40(s32, s32, s32);
 static inline void place(s32 owner) {

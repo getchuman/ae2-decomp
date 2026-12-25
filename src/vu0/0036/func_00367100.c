@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "handle.h"
 s32 func_00191560(s32);
 s32 func_001C72A8(void);

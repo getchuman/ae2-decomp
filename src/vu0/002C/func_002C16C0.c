@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 typedef struct { u8 unk0[0x44]; s32 frame; } G44;
 extern s128 D_005DFD40[];

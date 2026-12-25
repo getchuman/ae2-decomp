@@ -1,12 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "messages.h"
-#include "vu0.h"
 #include "float_minmax.h"
-#define Fd(p, off) M2C_FIELD(p, s64 *, off)
 typedef struct { u8 p[0x58]; s8 on; u8 q[0x77]; } Slot;
 typedef struct { f32 a, b; s32 c; s32 id[3]; s32 u[2]; s128 at[3]; } State;
 s128 func_0028EF18(Slot *, s32, s128);

@@ -1,6 +1,5 @@
 #include "common.h"
 #include "m2c_macros.h"
-
 #include "handle.h"
 void func_0024CB90(s32, s32, s128, s128);
 s32 func_00221618();
