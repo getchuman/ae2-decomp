@@ -14,7 +14,9 @@ typedef struct {
 
 /* A block of globals; what is known of it so far. */
 typedef struct {
-    u8 pad_00[0x50];
+    u8 pad_00[0x44];
+    u32 unk44;             /* 0x44  counts up; taken modulo a period by things that happen now and then (func_0015C5C0) */
+    u8 pad_48[0x8];
     s128 random;           /* 0x50  state of the VU0's random number generator, see vu0.h */
     u8 pad_60[0x4];
     s32 unk64;             /* 0x64  some effects stand still while it is not 0 (func_001BC518) */
@@ -25,7 +27,9 @@ typedef struct {
     ScriptStack *script;   /* 0xA0 */
     u8 pad_A4[0x18];
     s32 unkBC;
-    u8 pad_C0[0x10];
+    u8 pad_C0[0xC];
+    s8 unkCC;
+    u8 pad_CD[0x3];
     s32 flags;             /* 0xD0 */
 } Globals;
 
