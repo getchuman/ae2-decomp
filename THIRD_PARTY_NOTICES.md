@@ -69,6 +69,18 @@ On the same date, `sceSifBindRpc.c`, `sceSifGetOtherData.c`, `sceSifInitCmd.c`, 
 RPC and interrupt handling. `_sceCallCode.c` and `sceChstat.c` were adapted from its `sceGetstat.c`.
 `func_003A07A8.c` was written here.
 
+On 2026-12-26, files in `src/lib/sdk/991111-01/` were adapted from ae3-decomp's `src/lib/sdk/991111/`.
+`mpeg_decoder.c`, `mpeg_motion_compensation.c`, `mpeg_motion_references.c`, `mpeg_prepare_motion.c`
+and `mpeg_update_reference.c` use the earlier decoder layout. `ipu_init.c`, `printfloat.c`, `sceCdSync.c`
+and `sceSifLoadIopHeap.c` (from `iop_heap_query.c`) use this game's interrupt handling, printing API,
+polling interval and addresses. `kernel_print.c` was written here.
+
+The controller RPC adaptations on 2026-12-26 from the same source use this game's socket layout, transfer sizes
+and command IDs. They cover `pad_sockets.c`, `scePad2Init.c`, `scePad2Read.c`, `scePad2GetButtonInfo.c`,
+`scePad2LinkDriver.c`, `scePad2GetSide.c` (from `scePad2GetSide2.c`), `sceDbcCreateSocket.c`,
+`sceDbcGetDepNumber.c`, `sceDbcReceiveData.c` and `sceDbcSetWorkAddr.c`. `dbc_send.c` and `sceDbcSRData.c`
+use the packet handling from `sceDbcReceiveData.c`, and `dbc_sockets.c` uses `sceDbcSetWorkAddr.c`.
+
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
 read before the replacement was written; the replacement was worked out and checked against the game's code only.
