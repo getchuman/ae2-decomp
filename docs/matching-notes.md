@@ -75,6 +75,14 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 ## Data
 
+- **A table load in the delay slot of `jr`** can depend on the assembler knowing that the table is larger than the
+  small-data limit. With an unsized external array, the load may precede `jr` and leave a `nop` after it.
+  `TABLE_IN_THIS_FILE` in `include/common.h` supplies a size to the assembler. Mark it as a matching device and explain
+  the evidence for the size. One row can suffice as a hint when the full length is unknown.
+  See `func_0034D820` and the nine accessors in `func_001A42A0.c`.
+- **A clamp with its result in a different register from its first input** can use the independent outputs in
+  `include/motion_step.h`. In `func_001E8E30` and its two neighbours, a volatile field keeps a single store after the
+  branches. This is a matching device. The original qualifier is unknown.
 - `extern T D[];` gives `%hi`/`%lo`; `extern T D;` gives `$gp` for data of up to 8 bytes.
 - **Float constants**: the floats from `D_0052CC00` to `D_00533F14` are the compiler's own (`.lit4`). Write the number, not an
   `extern`: a constant is ordered differently from a load. GCC 2.96 cuts decimals off instead of rounding them, so `0.1f` is
@@ -334,8 +342,6 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
 Known and unsolved, so that nobody has to find it twice:
 
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
-- `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
-  puts the load before the `jr`.
 - `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
   `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
