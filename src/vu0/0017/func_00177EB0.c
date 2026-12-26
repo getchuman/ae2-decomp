@@ -25,7 +25,7 @@ s128 func_0017C778(void);
 void func_0017CA68(s32, s32);
 s128 func_001B79C0(s32);
 void func_002C3A20(s32);
-f32 func_00367A48(f32);
+f32 sinf(f32);
 extern M2C_UNK D_004F67D0[];
 extern M2C_UNK D_004F67E0[];
 extern M2C_UNK D_004F67F0[];
@@ -99,7 +99,7 @@ void func_00177EB0(s32 arg0, s32 arg1) {
             func_001385B0(temp_s1, pcpyld_0b(pextlw_a0(-0.4f)));
         }
         M2C_FIELD(arg1, f32 *, 0x5D4) = (f32) (M2C_FIELD(arg1, f32 *, 0x5D4) * 0.99f);
-        func_001385B0(temp_s1, vec_with_x((s128) 0, func_00367A48((f32) M2C_FIELD(arg1, s32 *, 0x5D0) * 0.1f) * M2C_FIELD(arg1, f32 *, 0x5D4)));
+        func_001385B0(temp_s1, vec_with_x((s128) 0, sinf((f32) M2C_FIELD(arg1, s32 *, 0x5D0) * 0.1f) * M2C_FIELD(arg1, f32 *, 0x5D4)));
         M2C_FIELD(arg1, s32 *, 0x5D0) = (s32) (M2C_FIELD(arg1, s32 *, 0x5D0) + 1);
         temp_v0_2 = M2C_FIELD(arg1, s32 *, 0xC) - 1;
         M2C_FIELD(arg1, s32 *, 0xC) = temp_v0_2;

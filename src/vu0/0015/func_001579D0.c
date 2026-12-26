@@ -18,7 +18,7 @@ s128 func_0017C778(void);
 void func_0017CA68(s32, s32);
 s128 func_0017CAC8(s128, f32);
 s32 func_001DA910(s32, s32);
-f32 func_00367A48(f32);
+f32 sinf(f32);
 
 void func_001579D0(s32 arg0, s32 arg1) {
     s128 at, dir;
@@ -37,7 +37,7 @@ void func_001579D0(s32 arg0, s32 arg1) {
         phase = (f32) M2C_FIELD(arg1, s32 *, 0x414) * 0.05f;
         half = (M2C_FIELD(arg1, f32 *, 0x28) - M2C_FIELD(arg1, f32 *, 0x24)) * 0.5f;
 
-        func_00138408(model, vec_with_y(at, func_00367A48(phase) * half + half + M2C_FIELD(arg1, f32 *, 0x24)));
+        func_00138408(model, vec_with_y(at, sinf(phase) * half + half + M2C_FIELD(arg1, f32 *, 0x24)));
     }
     if (M2C_FIELD(arg1, s32 *, 0x418) != 0) {
         f32 turn;
@@ -47,9 +47,9 @@ void func_001579D0(s32 arg0, s32 arg1) {
         dir = func_0017C3B0(func_0017C778(), at);
         phase = (f32) M2C_FIELD(arg1, s32 *, 0x414) * 0.02f;
         half = (M2C_FIELD(arg1, f32 *, 0x20) - M2C_FIELD(arg1, f32 *, 0x1C)) * 0.5f;
-        dir = vec_scale(dir, func_00367A48(phase) * half + half + M2C_FIELD(arg1, f32 *, 0x1C));
+        dir = vec_scale(dir, sinf(phase) * half + half + M2C_FIELD(arg1, f32 *, 0x1C));
         turn = 3.1415926f / (360.0f / M2C_FIELD(arg1, f32 *, 0x18));
-        dir = func_0017CAC8(dir, turn * func_00367A48((f32) M2C_FIELD(arg1, s32 *, 0x414) * 0.01f));
+        dir = func_0017CAC8(dir, turn * sinf((f32) M2C_FIELD(arg1, s32 *, 0x414) * 0.01f));
         at = vec_add(at, dir);
         func_001398A8(1.0f, model, at, 0);
         func_00139768(model);

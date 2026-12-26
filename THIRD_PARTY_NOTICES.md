@@ -5,6 +5,23 @@
 Ape Escape 2 is a game by Sony Computer Entertainment. Code reconstructed from the retail executables, which also contain
 parts of Sony's SDK, belongs to its copyright holders. The game's binaries and data are not included in this repository.
 
+## Newlib 1.10.0
+
+On 2026-12-26, `e_acos.c` and `e_sqrt.c` in `src/lib/newlib-2002-04/libm` came from
+[`newlib/libm/math` in the Newlib 1.10.0 release](https://sourceware.org/pub/newlib/newlib-1.10.0.tar.gz).
+Only whitespace was adjusted. Each file retains the SunPro notice.
+
+On 2026-12-26, `src/lib/newlib-2002-04/libc/stdlib/mprec_multiply.c` was adapted from David M. Gay's `newlib/libc/stdlib/mprec.c` in [Newlib 1.10.0](https://sourceware.org/pub/newlib/newlib-1.10.0.tar.gz). It builds multadd and pow5mult with the retail powers-of-five table and register constraints for the call sites.
+
+## Newlib 1.9.0
+
+The files `s_isinf.c` and `s_isnan.c` in `src/lib/newlib-2002-04/libm` came from
+`newlib/libm/math` in the same 1.9.0 release linked below. Only whitespace was changed.
+
+On 2026-12-26, `src/lib/newlib-2002-04/libc/stdlib/strtod.c` was adapted from David M. Gay's
+[`newlib/libc/stdlib/strtod.c` in Newlib 1.9.0](https://sourceware.org/pub/newlib/newlib-1.9.0.tar.gz).
+The file selects the round-toward-zero path, retains the AT&T notice and omits the old bug-report address.
+
 ## ae3-decomp
 
 These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-decomp), revision
@@ -129,6 +146,11 @@ and `scePad2InitDmaDBuff.c`. `memory_card_rpc.c` uses `memory_card_rpc.c` and `s
 On 2026-12-26, `src/lib/sdk/991111-01/sceSifCallRpc.c` was adapted from the same ae3-decomp
 revision for AE2's earlier RPC client updates, packet ordering and semaphore setup.
 
+On 2026-12-26, `sf_cos.c`, `sf_sin.c`, `ef_exp.c`, `ef_pow.c` and `ef_rem_pio2.c`
+in `src/lib/newlib-2002-04/libm`
+came from the newlib copy in ae3-decomp revision `a8304c35`. The original notices are
+retained. Trailing whitespace and contact addresses were removed.
+
 On 2026-12-26, `src/lib/newlib-2002-04/libm/sf_ceil.c` was adapted from the adjacent `sf_floor.c`
 for upward rounding. It retains the SunPro notice and uses the same compiler options as `floorf`.
 
@@ -153,6 +175,10 @@ ae3-decomp revision for AE2's decoder layout, interpolation tables and scratch-b
 On 2026-12-26, `InitTLBFunctions.c`, `cmd_sem_init.c` and `sceSifResetIop.c` in
 `src/lib/sdk/991111-01` were adapted from the same ae3-decomp revision for AE2's TLB
 patch layout, disc-command semaphore setup and IOP reset request.
+
+On 2026-12-26, `src/lib/sdk/991111-01/sceTtyWrite.c` was adapted from the same ae3-decomp revision for the AE2 DECI2 state, packet and interrupt handling.
+
+On 2026-12-26, `src/lib/sdk/991111-01/sceIoctl.c` was reconstructed from AE2 retail file RPC code using the packet types and request handling from this project's adaptation of ae3-decomp's `sceIoctl2.c`.
 
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been

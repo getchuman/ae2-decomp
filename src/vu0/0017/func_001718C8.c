@@ -12,7 +12,7 @@ void func_00173B78(s32, s128, s32);
 s128 func_0017EF88(s128);
 s128 func_001B79C0(s32);
 void func_00272058(s32, f32, f32, f32);
-f32 func_00367A48(f32);
+f32 sinf(f32);
 extern s128 D_004F5650[];
 extern s128 D_004F5660[];
 
@@ -36,7 +36,7 @@ void func_001718C8(s32 arg0) {
         }
         now = M2C_FIELD(arg0, s32 *, 0x14A0);
         r = random_unit();
-        wave = func_00367A48(now) * (M2C_FIELD(arg0, s32 *, 0x14A0) * 0.02f + r * 2.9999998f);
+        wave = sinf(now) * (M2C_FIELD(arg0, s32 *, 0x14A0) * 0.02f + r * 2.9999998f);
         func_00138408(who, vec_set(wave, low_float(prot3w(func_001383B8(who))), 0.0f, 0.0f));
         M2C_FIELD(arg0, s32 *, 0x14A0)++;
     }

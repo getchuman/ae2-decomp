@@ -441,6 +441,10 @@ strcpy = 0x0039459C; // type:func size:0x114 called by Lua
 strcspn = 0x003946B0; // type:func size:0x7C called by Lua
 strlen = 0x0039472C; // type:func size:0x138 called by Lua
 strncpy = 0x00394A20; // type:func size:0x1BC called by Lua
+_strtod_r = 0x00394CB8; // type:func size:0xF14 newlib 1.9.0 strtod.c
+strtodf = 0x00395BF8; // type:func size:0x28 newlib 1.9.0 strtod.c
+__mprec_tinytens = 0x0052C540; // five negative powers of ten used by _strtod_r
+__infinity = 0x0052C568; // double positive infinity used on overflow
 strtod = 0x00395BD0; // type:func size:0x24 called by Lua
 vsprintf = 0x003986A0; // type:func size:0x54 called by Lua
 luaO_typenames = 0x0052A6D0; // data of Lua
@@ -451,6 +455,13 @@ luaO_nilobject = 0x005360A0; // data of Lua
 // Library functions and data. Named as in ae3-decomp, whose source for the function is identical here (its file is named), or, without
 // a file, used under that name by such a function.
 _exit = 0x001000B8; // type:func size:0x8
+cosf = 0x00367970; // type:func size:0xD4 newlib sf_cos.c
+sinf = 0x00367A48; // type:func size:0xE8 newlib sf_sin.c
+__ieee754_expf = 0x003682B8; // type:func size:0x254 newlib ef_exp.c
+__ieee754_acos = 0x00367B90; // type:func size:0x724 newlib 1.10.0 e_acos.c
+__ieee754_sqrt = 0x00369170; // type:func size:0x31C newlib 1.10.0 e_sqrt.c
+__ieee754_powf = 0x00368510; // type:func size:0x7E0 newlib ef_pow.c
+__ieee754_rem_pio2f = 0x00368CF0; // type:func size:0x3B0 reduced arguments passed to kernel cosine and sine
 __kernel_cosf = 0x00369490; // type:func size:0x150 kf_cos.c
 __kernel_rem_pio2f = 0x003695E0; // type:func size:0x864 kf_rem_pio2.c
 __kernel_sinf = 0x00369E48; // type:func size:0x104 kf_sin.c
@@ -463,6 +474,7 @@ sceGsResetGraph = 0x0036A158; // type:func size:0x190 sceGsResetGraph.c
 sceGsGetGParam = 0x0036A2E8; // type:func size:0xC
 sceGsResetPath = 0x0036A2F8; // type:func size:0x68 gs_reset_path.c
 sceGsSyncV = 0x0036A360; // type:func size:0x94 sceGsSyncV.c
+sceGsSyncPath = 0x0036A3F8; // type:func size:0x314 DMA, VIF1, VU1 and GIF timeout messages
 memclr = 0x0036A710; // type:func size:0x34
 sceDmaGetChan = 0x0036A748; // type:func size:0x28 sceDmaGetChan.c
 sceDmaReset = 0x0036A770; // type:func size:0xDC sceDmaReset.c
@@ -1028,3 +1040,5 @@ _ratio = 0x0039BCF8; // type:func size:0xCC mprec.h, ratio of _b2d significands
 
 InitTLBFunctions = 0x003A4CF8; // type:func size:0xB4 kernel, ae3-decomp
 cmd_sem_init = 0x0036D710; // type:func size:0x94 CD/DVD RPC, ae3-decomp
+
+sceIoctl = 0x003A1668; // type:func size:0x34C file RPC command 5, adjacent to sceIoctl2

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-f32 func_00367A48(f32);
+f32 sinf(f32);
 
 void func_00150258(s32 arg0) {
     f32 velocity;
@@ -23,8 +23,8 @@ void func_00150258(s32 arg0) {
     position = vec_add(M2C_FIELD(arg0, s128 *, 0x2E0), position);
     M2C_FIELD(arg0, s128 *, 0x2E0) = position;
     M2C_FIELD(arg0, s128 *, 0x310) = vec_add(position, offset);
-    x = func_00367A48((f32) M2C_FIELD(arg0, s32 *, 0x320) * 0.04f) * M2C_FIELD(arg0, f32 *, 0x394);
-    offset = vec_set(x, func_00367A48((f32) M2C_FIELD(arg0, s32 *, 0x320) * 0.1f) * M2C_FIELD(arg0, f32 *, 0x398), 0.0f, 0.0f);
+    x = sinf((f32) M2C_FIELD(arg0, s32 *, 0x320) * 0.04f) * M2C_FIELD(arg0, f32 *, 0x394);
+    offset = vec_set(x, sinf((f32) M2C_FIELD(arg0, s32 *, 0x320) * 0.1f) * M2C_FIELD(arg0, f32 *, 0x398), 0.0f, 0.0f);
     M2C_FIELD(arg0, s128 *, 0x310) = vec_add(M2C_FIELD(arg0, s128 *, 0x310), offset);
     if (M2C_FIELD(arg0, f32 *, 0x35C) <= (f32) M2C_FIELD(arg0, s32 *, 0x320)) {
         M2C_FIELD(arg0, s128 *, 0x300) = vec_with_z((s128) 0, 1.0f);

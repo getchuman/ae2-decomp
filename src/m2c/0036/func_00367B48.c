@@ -1,8 +1,8 @@
 #include "common.h"
 
-f32 func_003682B8(f32);
+f32 __ieee754_expf(f32);
 
-/* expf of newlib: func_003682B8 is __ieee754_expf. */
+/* Newlib expf wrapper. */
 f32 func_00367B48(f32 x) {
-    return func_003682B8(x);
+    return __ieee754_expf(x);
 }

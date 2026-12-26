@@ -4,7 +4,7 @@ void func_001920F0(s32);
 void func_0019BB88(s32);
 s32 func_00351348(void);
 void func_00351380(void);
-s32 func_0036A3F8(s32, s32);
+s32 sceGsSyncPath(s32, s32);
 
 typedef struct { u8 p0[0x30]; s32 f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 p1[0x3C]; s32 f80; } T003B20A0;
 extern T003B20A0 D_003B20A0;
@@ -52,7 +52,7 @@ block_11:
     if (func_00351348() == 0) {
         goto block_13;
     }
-    func_0036A3F8(0, 0);
+    sceGsSyncPath(0, 0);
     func_00351380();
 block_13:
     D_003B20A0.f40 = (s32) D_003B20A0.f3C;

@@ -22,8 +22,8 @@ s32 func_0013ED88(s32) __attribute__((pure));
 s128 func_001B79C0(s32);
 s32 func_001DA910(s32, s32);
 void func_001DAC60(s32);
-f32 func_00367970(f32);
-f32 func_00367A48(f32);
+f32 cosf(f32);
+f32 sinf(f32);
 extern s128 D_004F6B40[];
 extern s128 D_004F6B50[];
 extern s128 D_004F6B60[];
@@ -42,9 +42,9 @@ typedef struct {
 
 s128 func_0017A690(u32 arg0) {
     s32 arg0_ = arg0;
-    Burst *burst = func_001DA910(arg0_, 0);
+    Burst *burst = (Burst *) func_001DA910(arg0_, 0);
     s32 part;
-    s32 self = burst;
+    s32 self = (s32) burst;
     s32 done = 0;
     f32 far;
     s128 tmp41;
@@ -78,8 +78,8 @@ s128 func_0017A690(u32 arg0) {
             {
                 far = M2C_FIELD(self, f32 *, 0x76C) * 0.2f;
             }
-            tmp41 = vec_add(M2C_FIELD(self, s128 *, 0x750), vec_set((-func_00367970(tmp83)) * far, 0.0f, func_00367A48(tmp83) * far, 0.0f));
-            part = &burst->part[i];
+            tmp41 = vec_add(M2C_FIELD(self, s128 *, 0x750), vec_set((-cosf(tmp83)) * far, 0.0f, sinf(tmp83) * far, 0.0f));
+            part = (s32) &burst->part[i];
             func_0013E238(part, arg0_, D_004F6B50[0], D_004F6B60[0], 0);
             func_0013E6E8(part, func_0013E678(self));
             func_0013E860(part, 5.0f);
@@ -95,7 +95,7 @@ s128 func_0017A690(u32 arg0) {
         case 3:
             for (i = 0; i < burst->count; i++)
         {
-            part = &burst->part[i];
+            part = (s32) &burst->part[i];
             if ((func_0013ED88(part) != 0) || ((-10.0f) > low_float(prot3w(func_0013E678(part)))))
             {
                 done++;
@@ -128,7 +128,7 @@ s128 func_0017A690(u32 arg0) {
         case 4:
             for (i = 0; burst->count > i; i++)
         {
-            part = &burst->part[i];
+            part = (s32) &burst->part[i];
             func_0013E948(part, 0, 0);
         }
             if (0 >= (--M2C_FIELD(self, s32 *, 0x738)))
@@ -145,7 +145,7 @@ s128 func_0017A690(u32 arg0) {
             func_0013EC78(part);
             for (i = 0; i < burst->count; i++)
         {
-            func_0013EC78(&burst->part[i]);
+            func_0013EC78((s32) &burst->part[i]);
         }
             func_001DAC60(arg0_);
             break;

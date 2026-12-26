@@ -347,12 +347,18 @@ The assembler can move the load of a double zero into a call's delay slot. With 
 the call and a `nop` in the slot, as in `cvt`, `_vfprintf_r`, `_dtoa_r` and `__fixunssfdi`. This is a matching device.
 The original assembler options are unknown. Passing `-Wa,-O0` did not give the same result.
 
+## Newlib math and conversion routines
+
+- With `-fno-builtin`, `ef_pow.c` and `ef_rem_pio2.c` match the calls to `fabsf`. The double-precision
+  `e_sqrt.c` and `e_acos.c` also need the assembler delay-slot setting above. The whole libm folder matches with both options.
+- Newlib 1.9.0 `strtod.c` with `FLT_ROUNDS` set to 0 gives all three functions. In this version `strtodf`
+  calls `strtod`, which calls `_strtod_r`. The 1.10.0 wrapper calls `_strtod_r` directly.
+
 ## What still differs
 
 Known and unsolved, so that nobody has to find it twice:
 
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
-- The earlier newlib implementation of `_strtod_r` is still missing.
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
 - `lw $3,0($3)` in the place of `lui $3,%hi(table)` in front of a `switch`: an error of the assembler, not of the source. It
   depends on what stands before the function in the object file and goes away when the function is in one file with a function
