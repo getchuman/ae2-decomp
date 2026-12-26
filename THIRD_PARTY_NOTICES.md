@@ -59,6 +59,16 @@ game, `thread_helper.c` is its `topThread.c`, `kernel_calls.c` collects its file
 `kernel_calls_local.c` and `func_003A0838.c` were written here. `include/ee_kernel_traps.h` has helpers for single instructions added. Small parts of
 `src/lib/libc/` repeat newlib and libgcc; their licenses above apply to those parts.
 
+On 2026-12-26, the following files in `src/lib/sdk/991111-01/` were adapted from the same revision of ae3-decomp's
+`src/lib/sdk/991111/` for this game's RPC fields, addresses, semaphore options and error handling:
+`_fs_version.c`, `fs_directory_rpc.c`, `sceClose.c`, `sceFsInit.c`, `sceGetstat.c`, `sceIoctl2.c`, `sceLseek.c`,
+`sceMkdir.c`, `sceOpen.c` and `sceSync.c`.
+
+On the same date, `sceSifBindRpc.c`, `sceSifGetOtherData.c`, `sceSifInitCmd.c`, `_request_bind.c`, `_request_end.c`,
+`_request_rdata.c`, `_sceFs_Rcv_Intr.c` and `_sceSifCmdIntrHdlr.c` were adapted from that directory for this game's
+RPC and interrupt handling. `_sceCallCode.c` and `sceChstat.c` were adapted from its `sceGetstat.c`.
+`func_003A07A8.c` was written here.
+
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
 read before the replacement was written; the replacement was worked out and checked against the game's code only.
