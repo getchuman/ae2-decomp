@@ -228,6 +228,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 ## 128-bit values and the VU0
 
+- Splitting the first assembly statement of `matrix_translate` after `qmtc2` changes which register holds the vector.
+  `matrix_translate_split` matches `func_001CEE60`, `func_001E7FD8` and `func_001EBB88`. In the first, the final
+  `ppacw` of the scale vector also reuses the low input register (`vec_set_low`).
+
 The compiler has no VU0 registers, so inline assembly in the original is certain. How it was cut into functions is a guess.
 
 - **The compiler counts an `asm` statement as one instruction**, however many it holds. The count decides about scheduling, which value gets
@@ -337,13 +341,18 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
   function that goes to the next state at once calls itself with `return` (`func_0010B710`). `func_00105658`
 - **The ground at a position** (`include/ground.h`): two rays, from 5 above to 35 below and the other way round. `func_001217C0`
 
+## Library delay slots
+
+The assembler can move the load of a double zero into a call's delay slot. With `-Wa,-g` it leaves the load before
+the call and a `nop` in the slot, as in `cvt`, `_vfprintf_r`, `_dtoa_r` and `__fixunssfdi`. This is a matching device.
+The original assembler options are unknown. Passing `-Wa,-O0` did not give the same result.
+
 ## What still differs
 
 Known and unsolved, so that nobody has to find it twice:
 
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
-- `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
-  `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
+- The earlier newlib implementation of `_strtod_r` is still missing.
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
 - `lw $3,0($3)` in the place of `lui $3,%hi(table)` in front of a `switch`: an error of the assembler, not of the source. It
   depends on what stands before the function in the object file and goes away when the function is in one file with a function
