@@ -45,12 +45,15 @@ typedef struct {
     u16 field12;
     u16 field14, field16, field18, field1A, field1C, field1E, field20, field22, field24;
     u16 pan;
-    u8 reserved28[4];
+    u16 field28, field2A;
     u16 sample;
     u16 field2E;
-    u8 reserved30[0x14];
+    u16 field30;
+    u16 reserved32;
+    u16 volumeTarget, volumeInitial, volumeRemaining, volumeDuration;
+    u16 panTarget, panInitial, panRemaining, panDuration;
     float delta;
-    u8 reserved48[4];
+    float offset;
     s16 duration;
     u8 key, channel;
     u8 track, kind;

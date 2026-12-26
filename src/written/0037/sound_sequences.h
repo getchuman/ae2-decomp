@@ -9,11 +9,14 @@ typedef struct {
     u8 reserved[0x0c];
     u32 magic;
     int handle;
-    u8 reserved14[12];
+    u32 reserved14;
+    int field18;
+    u32 reserved1C;
     int offset;
     u8 reserved24[12];
     u16 *programs;
-    u8 reserved34[8];
+    u32 reserved34;
+    u16 *modulation;
     u16 *table;
     u8 *sequence;
     u16 *effects;

@@ -1,6 +1,6 @@
 #include "sound_sequences.h"
 
-int func_0037A3B0(void)
+int func_0037A3B0(int slot)
 {
     SoundState *state = func_00378A58();
     int i, index;
