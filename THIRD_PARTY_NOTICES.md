@@ -38,12 +38,15 @@ contain an address, like `D_0053A1C0`, were changed to this game's addresses.
 
 - **[newlib](https://sourceware.org/newlib/)**, state of April 1, 2002, in `src/lib/newlib-2002-04/`, with its headers in `include/newlib/`:
   several permissive licenses, see [COPYING.NEWLIB](src/lib/newlib-2002-04/COPYING.NEWLIB) there and the notice in each file. Unmodified, except
-  `findfp.c` (changed for this project, marked `ae2-decomp:`). ae3-decomp wrote `callocr.c`, `freer.c`, `reallocr.c`, `mprec_log10.c` and
+  the adaptations in `findfp.c`, `vfprintf.c`, `vfscanf.c`, `sscanf.c` and `dtoa.c` to match this game's version. ae3-decomp wrote `callocr.c`, `freer.c`, `reallocr.c`, `mprec_log10.c` and
   `setlocale_r.c`, which build or repeat single parts of newlib's files.
 - **[GCC](https://gcc.gnu.org/)'s libgcc**, of GCC 3.2, by the Free Software Foundation, in `src/lib/libgcc-3.2/`: GNU General Public License, version 2 or any
   later version, with the exception for linking where a file states it. Used here under version 3, the license of this project. The notices stand
   at the top of each file. `fp-bit.c` has a rounding test from GCC 3.3, marked `ae3-decomp:`; `fp-bit-3.3.c` and `fp-bit-3.3.h` are those of GCC
-  3.3. `tconfig.h` and the files for one function each (`dp_*.c`, `fp_*.c`, `_fixsfdi.c`) were written by ae3-decomp and include the others; `_divdi3.c`, `_moddi3.c`,
+  3.3. Changes to the exponent handling and product in `fp-bit.c` are marked `ae2-decomp:`. This project added
+  `dp_unpack_df.c` and `dp_mul_df.c` and reconstructed `fp_pack_sf.c` with the types from `fp-bit.h`.
+  `tconfig.h` and the other single-function wrappers, including `_fixunssfdi.c`, `_floatdidf.c` and `_floatdisf.c`,
+  come from ae3-decomp. This project's wrappers `_divdi3.c`, `_moddi3.c`,
   `_muldi3.c`, `_udivdi3.c` and `_umoddi3.c` were written the same way here.
   `include/gcc/` has ae3-decomp's reduced versions of four of GCC's headers.
 
