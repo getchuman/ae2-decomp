@@ -126,6 +126,9 @@ same ae3-decomp revision for AE2's client versions, socket layout, RPC and compl
 `sceDbcInit.c` and `sceMcInit.c` use their namesakes. `scePad2CreateSocket.c` uses `scePad2CreateSocket.c`
 and `scePad2InitDmaDBuff.c`. `memory_card_rpc.c` uses `memory_card_rpc.c` and `sceMcSync.c`.
 
+On 2026-12-26, `src/lib/sdk/991111-01/sceSifCallRpc.c` was adapted from the same ae3-decomp
+revision for AE2's earlier RPC client updates, packet ordering and semaphore setup.
+
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
 read before the replacement was written; the replacement was worked out and checked against the game's code only.
