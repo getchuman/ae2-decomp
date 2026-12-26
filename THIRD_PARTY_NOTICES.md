@@ -5,6 +5,15 @@
 Ape Escape 2 is a game by Sony Computer Entertainment. Code reconstructed from the retail executables, which also contain
 parts of Sony's SDK, belongs to its copyright holders. The game's binaries and data are not included in this repository.
 
+## GCC frame sorting
+
+On 2026-12-26, `src/lib/libc/eh_sort.c` was adapted from the frame partition and heap sort in
+[GCC 3.0.4, unwind-dw2-fde.c](https://github.com/gcc-mirror/gcc/blob/releases/gcc-3.0.4/gcc/unwind-dw2-fde.c)
+and the sort completion logic in
+[GCC 2.95.3, frame.c](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/frame.c).
+The file retains the GNU GPL version 2 or later notice and GCC linking exception.
+It uses the project's frame structures and the game's fallback when the second allocation fails.
+
 ## Newlib 1.10.0
 
 On 2026-12-26, `e_acos.c` and `e_sqrt.c` in `src/lib/newlib-2002-04/libm` came from

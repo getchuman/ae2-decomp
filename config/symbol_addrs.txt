@@ -1042,3 +1042,5 @@ InitTLBFunctions = 0x003A4CF8; // type:func size:0xB4 kernel, ae3-decomp
 cmd_sem_init = 0x0036D710; // type:func size:0x94 CD/DVD RPC, ae3-decomp
 
 sceIoctl = 0x003A1668; // type:func size:0x34C file RPC command 5, adjacent to sceIoctl2
+_vsprintf_r = 0x003986F8; // type:func size:0x54 FILE setup with reentrancy pointer
+rand = 0x003931E8; // type:func size:0x64 linear congruential generator in the reentrancy structure
