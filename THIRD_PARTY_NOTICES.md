@@ -129,6 +129,31 @@ and `scePad2InitDmaDBuff.c`. `memory_card_rpc.c` uses `memory_card_rpc.c` and `s
 On 2026-12-26, `src/lib/sdk/991111-01/sceSifCallRpc.c` was adapted from the same ae3-decomp
 revision for AE2's earlier RPC client updates, packet ordering and semaphore setup.
 
+On 2026-12-26, `src/lib/newlib-2002-04/libm/sf_ceil.c` was adapted from the adjacent `sf_floor.c`
+for upward rounding. It retains the SunPro notice and uses the same compiler options as `floorf`.
+
+On 2026-12-26, `src/lib/sdk/991111-01/memory_card_maintenance.c` was adapted from ae3-decomp's
+`memory_card_rpc.c` for the AE2 semaphore checks, callback-free requests and return codes.
+
+On 2026-12-26 the `_fixdfdi.c` and `_fixunsdfdi.c` wrappers in `src/lib/libgcc-3.2`
+were added to build the double-to-64-bit integer conversions from the existing GCC source.
+
+On 2026-12-26, `malignr.c` and `extend_top.c` in `src/lib/newlib-2002-04/libc/stdlib`
+were added using Doug Lea's public-domain allocator already in `mallocr.c`. The aligned
+allocation wrapper selects newlib's 32-bit size_t and 64-bit long path. The heap
+extension routine was extracted as a separate function alongside the existing _malloc_r.
+
+On 2026-12-26, `_ulp.c` from ae3-decomp's `src/lib/libc` was added in
+`src/lib/newlib-2002-04/libc/stdlib` alongside `bigint_helpers.c`, reconstructed here
+from the retail high-bit counter and ratio routine using the project's Bigint layout.
+
+On 2026-12-26, `src/lib/sdk/991111-01/mpeg_predict_reference.c` was adapted from the same
+ae3-decomp revision for AE2's decoder layout, interpolation tables and scratch-backed references.
+
+On 2026-12-26, `InitTLBFunctions.c`, `cmd_sem_init.c` and `sceSifResetIop.c` in
+`src/lib/sdk/991111-01` were adapted from the same ae3-decomp revision for AE2's TLB
+patch layout, disc-command semaphore setup and IOP reset request.
+
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
 read before the replacement was written; the replacement was worked out and checked against the game's code only.

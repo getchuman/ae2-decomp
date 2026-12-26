@@ -4,7 +4,7 @@
 extern const char D_0052C610[], D_0052C618[], D_0052C620[];
 extern void (*D_004E4CA8)(int);
 s64 ftoi(u64);
-u64 func_003A6CD8(double);
+u64 __fixunsdfdi(double);
 void kprintf(const char *, ...);
 
 void printfloat(double x)
@@ -27,7 +27,7 @@ void printfloat(double x)
             x = x / 10.0;
         }
     }
-    i = ftoi(func_003A6CD8(x * 1000000.0));
+    i = ftoi(__fixunsdfdi(x * 1000000.0));
     kprintf(D_0052C610, i);
     if (e >= 0)
         kprintf(D_0052C618, e);

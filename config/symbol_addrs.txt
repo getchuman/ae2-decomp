@@ -455,6 +455,7 @@ __kernel_cosf = 0x00369490; // type:func size:0x150 kf_cos.c
 __kernel_rem_pio2f = 0x003695E0; // type:func size:0x864 kf_rem_pio2.c
 __kernel_sinf = 0x00369E48; // type:func size:0x104 kf_sin.c
 fabsf = 0x00369F50; // type:func size:0x28 sf_fabs.c
+ceilf = 0x00367898; // type:func size:0xD8 upward rounding, verified against adapted newlib sf_floor.c
 floorf = 0x00369F78; // type:func size:0xD8
 scalbnf = 0x0036A050; // type:func size:0xC8
 copysignf = 0x0036A118; // type:func size:0x3C sf_copysign.c
@@ -1009,3 +1010,21 @@ mceIntrReadFixAlign = 0x00377840; // type:func size:0x90 Memory card, ae3-decomp
 sceMcWrite = 0x003779F0; // type:func size:0x17C Memory card, ae3-decomp
 sceMcSync = 0x00377BE0; // type:func size:0xE0 Memory card, ae3-decomp
 sceMcInit = 0x003771A0; // type:func size:0x1B4 Memory card, ae3-decomp
+
+sceMcFormat = 0x00378240; // type:func size:0xC8 Memory card, ae3-decomp
+sceMcDelete = 0x00378308; // type:func size:0x128 Memory card, ae3-decomp
+sceMcSetFileInfo = 0x003784E8; // type:func size:0x1D8 Memory card, ae3-decomp
+sceMcUnformat = 0x00378828; // type:func size:0xC8 Memory card, ae3-decomp
+
+__fixdfdi = 0x003A6DF0; // type:func size:0x78 libgcc2.c, double to long long
+__fixunsdfdi = 0x003A6CD8; // type:func size:0x118 libgcc2.c, double to unsigned long long
+
+_memalign_r = 0x00392198; // type:func size:0x1C8 mallocr.c
+__malloc_max_sbrked_mem = 0x004E4498; // data
+__malloc_max_total_mem = 0x004E44A0; // data
+
+_ulp = 0x0039B908; // type:func size:0xD0 mprec.h, ae3-decomp
+_ratio = 0x0039BCF8; // type:func size:0xCC mprec.h, ratio of _b2d significands
+
+InitTLBFunctions = 0x003A4CF8; // type:func size:0xB4 kernel, ae3-decomp
+cmd_sem_init = 0x0036D710; // type:func size:0x94 CD/DVD RPC, ae3-decomp
