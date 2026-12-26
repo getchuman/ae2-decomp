@@ -974,3 +974,38 @@ _sendDataToIPU = 0x00370CA0; // type:func size:0xF0 MPEG decoder, ae3-decomp
 _getpic = 0x003705B8; // type:func size:0x170 MPEG decoder, ae3-decomp
 sceMpegInit = 0x0036FF00; // type:func size:0x9C MPEG decoder, ae3-decomp
 _sequenceHeader = 0x00370DB0; // type:func size:0x124 MPEG decoder, ae3-decomp
+
+_cpr8 = 0x00375908; // type:func size:0x270 MPEG decoder, ae3-decomp
+_dispRefImage = 0x00375D30; // type:func size:0x110 MPEG decoder, ae3-decomp
+_dispRefImageField = 0x00375E40; // type:func size:0x1B8 MPEG decoder, ae3-decomp
+_sceMpegPictureData0 = 0x00373778; // type:func size:0x108 MPEG decoder, ae3-decomp
+_slice0 = 0x003739B0; // type:func size:0x1F0 MPEG decoder, ae3-decomp
+
+_decMB0 = 0x00373C60; // type:func size:0x4A8 MPEG decoder, ae3-decomp
+dmaRefImage = 0x00375FF8; // type:func size:0x154 MPEG decoder, ae3-decomp
+receiveDataFromIPU = 0x00376150; // type:func size:0x70 MPEG decoder, ae3-decomp
+
+_doCSC2 = 0x00376450; // type:func size:0x1B0 MPEG decoder, ae3-decomp
+_sceMpegNextHeader = 0x00374BB0; // type:func size:0x10C MPEG decoder, ae3-decomp
+_sceMpegCscStoreRefImage = 0x00376708; // type:func size:0x274 MPEG decoder, ae3-decomp
+_ch4dma = 0x00376600; // type:func size:0x104 MPEG decoder, ae3-decomp
+
+cdreadstm = 0x0036EF90; // type:func size:0x168 CD/DVD stream, debug string 00529778
+sceCdStRead = 0x0036ED18; // type:func size:0x188 CD/DVD stream, debug string 00529698
+sceDmaPause = 0x0036B180; // type:func size:0x48 DMA transfer, ae3-decomp
+sceDmaSend = 0x0036AA98; // type:func size:0xD8 DMA transfer, ae3-decomp
+sceDmaSendN = 0x0036AB70; // type:func size:0xE4 DMA transfer, ae3-decomp
+sceDmaSendI = 0x0036AC58; // type:func size:0xE4 DMA transfer, ae3-decomp
+sceDmaRecv = 0x0036AD40; // type:func size:0xC4 DMA transfer, ae3-decomp
+sceDmaRecvN = 0x0036AE08; // type:func size:0xEC DMA transfer, ae3-decomp
+sceDmaRecvI = 0x0036AEF8; // type:func size:0xF0 DMA transfer, ae3-decomp
+sceDmaSync = 0x0036AFE8; // type:func size:0xC4 DMA transfer, ae3-decomp
+sceDmaWatch = 0x0036B0B0; // type:func size:0xD0 DMA transfer, ae3-decomp
+
+sceDbcInit = 0x0036BC00; // type:func size:0x194 Controller, ae3-decomp
+scePad2CreateSocket = 0x0036B288; // type:func size:0x148 Controller, ae3-decomp
+
+mceIntrReadFixAlign = 0x00377840; // type:func size:0x90 Memory card, ae3-decomp
+sceMcWrite = 0x003779F0; // type:func size:0x17C Memory card, ae3-decomp
+sceMcSync = 0x00377BE0; // type:func size:0xE0 Memory card, ae3-decomp
+sceMcInit = 0x003771A0; // type:func size:0x1B4 Memory card, ae3-decomp

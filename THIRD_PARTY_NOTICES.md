@@ -104,6 +104,28 @@ for this game's DMA callbacks, IPU registers and decoder layout. `mpeg_create.c`
 `mpeg_dma.c`, `mpeg_get_picture.c` and `mpeg_sequence_header.c` use their namesakes. `mpeg_ipu_reset.c`
 uses `mpeg_decoder.c`.
 
+On 2026-12-26, MPEG reference display and slice decoding in `src/lib/sdk/991111-01/` were adapted
+from the same ae3-decomp revision for the AE2 timestamp interpolation, output checks and interrupt handling.
+`mpeg_display.c` uses `mpeg_display_reference.c` and `mpeg_display_fields.c`. `mpeg_copy_reference.c` and
+`mpeg_picture_data.c` use their namesakes.
+
+On 2026-12-26, MPEG block handling in `src/lib/sdk/991111-01/` was adapted from the same ae3-decomp
+revision to AE2's IPU state, error recovery, DMA tags and block commands. `mpeg_decode_macroblock.c`
+and `mpeg_reference_dma.c` use their namesakes. `func_003732D0.c` uses `mpeg_picture_data.c`.
+
+On 2026-12-26, `src/lib/sdk/991111-01/mpeg_color_conversion.c` and `mpeg_store_reference.c`
+were adapted from their namesakes in the same ae3-decomp revision for the AE2 channel setup and DMA
+interrupt handling. `mpeg_next_header.c` uses `mpeg_decoder.c` for the AE2 start code and callback logic.
+
+On 2026-12-26, `src/lib/sdk/991111-01/dma_transfer.c` was adapted from ae3-decomp's
+`dma_transfer.c`, `WaitDma.c`, `sceDmaSend.c`, `sceDmaSync.c` and `dma_watch.c` for AE2's
+inline timeout loop and transfer addresses. `dma_control.c` adapts `sceDmaPause.c` for AE2's pause sequence.
+
+On 2026-12-26, controller and memory-card routines in `src/lib/sdk/991111-01/` were adapted from the
+same ae3-decomp revision for AE2's client versions, socket layout, RPC and completion polling.
+`sceDbcInit.c` and `sceMcInit.c` use their namesakes. `scePad2CreateSocket.c` uses `scePad2CreateSocket.c`
+and `scePad2InitDmaDBuff.c`. `memory_card_rpc.c` uses `memory_card_rpc.c` and `sceMcSync.c`.
+
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
 read before the replacement was written; the replacement was worked out and checked against the game's code only.
