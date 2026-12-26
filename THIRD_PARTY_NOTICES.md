@@ -81,6 +81,29 @@ and command IDs. They cover `pad_sockets.c`, `scePad2Init.c`, `scePad2Read.c`, `
 `sceDbcGetDepNumber.c`, `sceDbcReceiveData.c` and `sceDbcSetWorkAddr.c`. `dbc_send.c` and `sceDbcSRData.c`
 use the packet handling from `sceDbcReceiveData.c`, and `dbc_sockets.c` uses `sceDbcSetWorkAddr.c`.
 
+On 2026-12-26, `src/lib/sdk/991111-01/` received CD/DVD functions adapted from ae3-decomp's
+`src/lib/sdk/991111/` for Ape Escape 2's command packets, interrupt handling, thread checks and addresses.
+These files are `_sceCd_cd_read_intr.c`, `_sceCd_ncmd_prechk.c`, `_sceCd_scmd_prechk.c`, `cdvd_exit.c`,
+`sceCdInit.c`, `sceCdMmode.c`, `sceCdReadClock.c`, `sceCdDiskReady.c` (from `sceCdDiskReady_old.c`) and
+`sceCdSearchFile.c` (from `sceCdLayerSearchFile.c`). `func_0036E848.c` uses the semaphore call pattern
+from `sceCdReadIOPm.c`.
+
+On 2026-12-26 the MPEG functions in `src/lib/sdk/991111-01/` were adapted from ae3-decomp's
+`src/lib/sdk/991111/` for Ape Escape 2's bit reader, stream callback layout and interrupt handling.
+They include `mpeg_bit_reader.h`, `mpeg_pack_header.c`, `mpeg_system_header.c`, `mpeg_pes_packet.c`,
+`mpeg_demux_ring.c`, `ipu_channel.c`, `mpeg_stream_callbacks.c` (from `mpeg_decoder.c`),
+`func_003769D8.c` (from `mpeg_bit_reader.h`) and `func_00376B08.c` (from `mpeg_pes_packet.c`).
+
+On 2026-12-26 the MPEG decoder files in `src/lib/sdk/991111-01/` were adapted from the same ae3-decomp revision
+for this game's decoder layout, IPU command table and wait loops. `mpeg_motion_vector.c` and `mpeg_extension.c`
+use their namesakes. `mpeg_sequence_extension.c` and `mpeg_picture_extension.c` use `mpeg_decoder.c`.
+`mpeg_ipu_reader.c` uses `mpeg_decoder.c` and `mpeg_motion_vector.c`.
+
+On 2026-12-26, MPEG frame handling in `src/lib/sdk/991111-01/` was adapted from the same ae3-decomp revision
+for this game's DMA callbacks, IPU registers and decoder layout. `mpeg_create.c`, `mpeg_decode_frame.c`,
+`mpeg_dma.c`, `mpeg_get_picture.c` and `mpeg_sequence_header.c` use their namesakes. `mpeg_ipu_reset.c`
+uses `mpeg_decoder.c`.
+
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
 read before the replacement was written; the replacement was worked out and checked against the game's code only.

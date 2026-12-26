@@ -948,3 +948,29 @@ scePad2GetSide = 0x0036B868; // type:func size:0x64 ae3-decomp scePad2GetSide2.c
 scePad2Init = 0x0036B1E0; // type:func size:0x3C ae3-decomp scePad2Init.c
 scePad2LinkDriver = 0x0036B810; // type:func size:0x54 ae3-decomp scePad2LinkDriver.c
 scePad2Read = 0x0036B428; // type:func size:0xD4 ae3-decomp scePad2Read.c
+
+cdvd_exit = 0x0036D7A8; // type:func size:0x80 CD/DVD RPC, ae3-decomp
+sceCdDiskReady = 0x0036E3A8; // type:func size:0x1F8 CD/DVD RPC, ae3-decomp
+sceCdInit = 0x0036E0C8; // type:func size:0x2E0 CD/DVD RPC, ae3-decomp
+sceCdMmode = 0x0036E5A0; // type:func size:0xC4 CD/DVD RPC, ae3-decomp
+sceCdReadClock = 0x0036EB20; // type:func size:0xF8 RTC command, ae3-decomp
+sceCdSearchFile = 0x0036D940; // type:func size:0x2FC CD/DVD RPC, ae3-decomp
+
+_pack_header = 0x0036F790; // type:func size:0x150 PSS packet parser, ae3-decomp
+_PES_packet = 0x0036F950; // type:func size:0x5B0 PSS packet parser, ae3-decomp
+_sceMpegType2id = 0x0036F0F8; // type:func size:0x88 stream id and mask table, ae3-decomp
+sceMpegAddStrCallback = 0x0036F698; // type:func size:0xF4 PSS callback registration, ae3-decomp
+_system_header = 0x0036F8E0; // type:func size:0x6C PSS packet parser, ae3-decomp
+
+_extensionAndUserData = 0x00374D88; // type:func size:0x128 MPEG decoder, ae3-decomp
+_motionVector = 0x00374330; // type:func size:0x14C MPEG decoder, ae3-decomp
+_pictureCodingExtension = 0x00374EB0; // type:func size:0x1F0 MPEG decoder, ae3-decomp
+_sequenceExtension = 0x00371338; // type:func size:0x130 MPEG decoder, ae3-decomp
+
+sceMpegCreate = 0x0036FFA0; // type:func size:0x208 MPEG decoder, ae3-decomp
+_decodeOrSkipFrame = 0x00370728; // type:func size:0x114 MPEG decoder, ae3-decomp
+_decodeOrSkipField = 0x00370888; // type:func size:0x15C MPEG decoder, ae3-decomp
+_sendDataToIPU = 0x00370CA0; // type:func size:0xF0 MPEG decoder, ae3-decomp
+_getpic = 0x003705B8; // type:func size:0x170 MPEG decoder, ae3-decomp
+sceMpegInit = 0x0036FF00; // type:func size:0x9C MPEG decoder, ae3-decomp
+_sequenceHeader = 0x00370DB0; // type:func size:0x124 MPEG decoder, ae3-decomp
