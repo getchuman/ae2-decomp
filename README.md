@@ -3,10 +3,10 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-40.51%25-007ec6" alt="NTSC-U: 40.51 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-43.79%25-007ec6" alt="NTSC-U: 43.79 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
-<a href="#status"><img src="https://img.shields.io/badge/named_functions-8.9_%25-2f81f7" alt="Named functions: 8.9 %"></a>
+<a href="#status"><img src="https://img.shields.io/badge/named_functions-9.7_%25-2f81f7" alt="Named functions: 9.7 %"></a>
 <a href="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
@@ -19,9 +19,9 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-6,928 of the 9,426 functions match, almost three quarters of them and 40.51 % of the code. That includes the libraries in the game, in
+7,108 of the 9,426 functions match, covering 43.79 % of the code. That includes the libraries in the game, in
 [src/lib](src/lib): the core of Lua 4.0, the decompression code of zlib 1.1.3, and parts of Sony's SDK and of the C library.
-157 of the functions are kernel calls of a few instructions each. About 840 functions have a real name, nearly all of
+157 of the functions are kernel calls of a few instructions each. 913 functions have a real name, nearly all of
 them library code.
 
 The game's own functions are mostly tidied drafts by m2c: their names are addresses, and many types are guesses. Its
@@ -37,7 +37,7 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 6,928 of 9,426 (73.50 %), 1,119,396 of 2,762,996 bytes of code (40.51 %) |
+| Functions matched | 7,108 of 9,426 (75.41 %), 1,210,024 of 2,762,996 bytes of code (43.79 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.
