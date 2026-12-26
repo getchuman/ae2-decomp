@@ -3,7 +3,7 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-49.11%25-007ec6" alt="NTSC-U: 49.11 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-50.13%25-007ec6" alt="NTSC-U: 50.13 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/named_functions-10.5_%25-2f81f7" alt="Named functions: 10.5 %"></a>
@@ -19,9 +19,9 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-7,458 of the 9,426 functions match, covering 49.11 % of the code. That includes the libraries in the game, in
+7,515 of the 9,426 functions match, covering 50.13 % of the code. That includes the libraries in the game, in
 [src/lib](src/lib): the core of Lua 4.0, the decompression code of zlib 1.1.3, and parts of Sony's SDK and of the C library.
-157 of the functions are kernel calls of a few instructions each. 987 functions have a real name, nearly all of
+157 of the functions are kernel calls of a few instructions each. 989 functions have a real name, nearly all of
 them library code.
 
 The game's own functions are mostly tidied drafts by m2c: their names are addresses, and many types are guesses. Its
@@ -37,7 +37,7 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
 | Functions | 9,426, with 2,762,996 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 7,458 of 9,426 (79.12 %), 1,356,788 of 2,762,996 bytes of code (49.11 %) |
+| Functions matched | 7,515 of 9,426 (79.73 %), 1,385,212 of 2,762,996 bytes of code (50.13 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.
