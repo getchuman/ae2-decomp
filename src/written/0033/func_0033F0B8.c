@@ -1,0 +1,289 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "vu0.h"
+#include "messages.h"
+#include "float_minmax.h"
+#include "script_stack.h"
+#include "handle.h"
+
+typedef struct { s128 name; s32 map; s32 pad_14[3]; } Place;
+extern Place D_004DE800[];
+extern s32 D_004DE810[];
+/* matching device: let the assembler schedule the table load in a delay slot. */
+TABLE_IN_THIS_FILE(D_004DE810, 0x1A0);
+typedef struct { f32 x, y; s32 on; s32 pad_0C; } Mark;
+typedef struct { s128 at; Mark mark; } Spot;
+typedef struct { u8 pad_000[0x510]; Spot spot[12]; } Menu;
+#define MENU ((Menu *) arg2)
+#define SPAD(off) M2C_MEMBER((void *) 0x70003000, VecUnion *, off)
+static inline s128 vec_float(f32 x) {
+    s128 r;
+
+    r = ppacw_0b(x);
+    return ppacw_0b(r);
+}
+static inline void send_message_12(s32 who, VecUnion *m, s128 value, f32 last) {
+    script_begin();
+    script_push(m[0].v);
+    script_push(m[1].v);
+    script_push(m[2].v);
+    script_push(m[3].v);
+    script_push(value);
+    script_push(vec_float(last));
+    SCRIPT_RECEIVER(who)(who, 12, value);
+    script_end();
+}
+s32 func_00249F10(s32);
+s128 func_00238590(s32);
+static inline void close(s32 window) {
+    if (func_00249F10(window) != 0) {
+        func_00238590(window);
+    }
+}
+s32 func_001DA650(s128);
+s32 func_001DA6F8(s32);
+static inline s32 actor(s128 name) {
+    return func_001DA6F8(func_001DA650(name));
+}
+s32 func_002C3208(void);
+s32 func_003357A8(s32, s128);
+s128 func_001DA898(s32);
+s128 func_001DA888(s32);
+static inline s128 towards40(s128 from, s128 to) {
+    return vec_scale(vec_normalize(vec_sub(to, from)), 39.999997f);
+}
+void func_0032EFB8(s32, f32, f32);
+void func_0019B9B0(s32);
+void func_0019BB68(s32);
+void func_0019E370(s32, s32);
+s128 func_001AD390(s128, s128, s128, s128);
+s128 func_001B79C0(s32);
+void func_001B86E8(s32, s32, s32);
+void func_001C9D38(s32, s32, s128);
+void func_002389C0(s32, s32);
+void func_00238A90(s32, s128);
+void func_00248F48(s32);
+s32 func_002491A0(s32);
+void func_002499A8(s32, s128);
+s32 func_0024B318(s32, s128, s128);
+void func_0024C1D0(s32, s128);
+void func_0024C240(s32, s128);
+void func_0024C828(s32, s128);
+s32 func_0026F598(s32);
+s32 func_0026F938(void);
+s128 func_0026FCD8(s32, s128);
+s128 func_0026FD40(s32, s128);
+s32 func_00270608(s32, s32, f32);
+void func_0032F078(s32);
+s32 func_00333660(s32);
+void func_003336A0(void);
+f32 func_003336B8(s32);
+void func_003358B0(s32, s32);
+s32 func_00337B88(s128);
+s128 func_00337BC8(s32);
+void func_0033C288(s32, s32, s32);
+void func_0033EEF8(s32);
+void func_0033FBB8(s32, s32);
+extern M2C_UNK D_00526490[];
+extern M2C_UNK D_005264A0[];
+extern M2C_UNK D_005264B0[];
+extern M2C_UNK D_005264C0[];
+extern M2C_UNK D_005264D0[];
+extern M2C_UNK D_005264E0[];
+extern M2C_UNK D_005264F0[];
+extern M2C_UNK D_00526500[];
+Handle func_00238348(s128, s128, s128);
+Handle func_00248AC0(s128);
+Handle func_00249260(s32);
+s32 func_00249078(s32, s32);
+
+s32 func_0033F0B8(s32 arg0, s32 arg1, s32 arg2) {
+    Handle first, window, made, part, box;
+    s32 old, i, sign, next, picked;
+    f32 push;
+    s128 at, spot;
+    Mark *q;
+
+    M2C_FIELD(arg2, s32 *, 0x2CC) |= 1;
+    if (M2C_FIELD(arg2, s32 *, 0x2E4) >= 4) {
+        func_0033FBB8(arg0, arg2);
+    }
+    switch (M2C_FIELD(arg2, s32 *, 0x2E4)) {
+    case 0:
+        func_0033C288(0, 1, 1);
+        M2C_FIELD(arg2, s32 *, 0x4FC) = 0;
+        /* fallthrough */
+    case 1:
+        func_003357A8(0x70003210, func_001DA898(actor(M2C_FIELD(arg2, s128 *, 0x270))));
+        SPAD(0x240).v = vec_add(func_001DA888(actor(M2C_FIELD(arg2, s128 *, 0x270))), vec_with_y((s128) 0, 4.9999996f));
+        SPAD(0x240).f[3] = 1.0f;
+        send_message_12(func_002C3208(), (VecUnion *) 0x70003210, (s128) 0, 0.0f);
+        func_001B79C0(0x2069);
+        M2C_FIELD(arg2, s32 *, 0x2E4) = 3;
+        break;
+    case 3:
+        if (func_00337B88(func_00337BC8(0)) != 0) {
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 2;
+        }
+        break;
+    case 2:
+        func_0033EEF8(arg2);
+        first = func_00238348(M2C_FIELD(D_00526490, s128 *, 0), vec_set(0.05f, 0.1f, 0.0f, 0.0f), vec_set(0.9f, 0.2f, 0.0f, 0.0f));
+        copy_handle(arg2 + 0x420, &first);
+        func_00238A90(arg2 + 0x420, M2C_FIELD(D_005264A0, s128 *, 0));
+        func_003336A0();
+        M2C_FIELD(arg2, s32 *, 0x2E4) = 4;
+        /* fallthrough */
+    case 4:
+        old = M2C_FIELD(arg2, s32 *, 0x4FC);
+        func_003358B0(arg2 + 0x510, 0xC);
+        q = &MENU->spot[0].mark;
+        for (i = 0; i < 12; i++, q += 2) {
+            if (q->on != 0) {
+                q->x -= 0.05f;
+                q->y += 0.06f;
+            }
+        }
+        push = func_003336B8(12);
+        if (push != 0.0f) {
+            sign = push < 0.0f ? 1 : -1;
+            M2C_FIELD(arg2, f32 *, 0x4F8) = sign;
+            do {
+                M2C_FIELD(arg2, s32 *, 0x4FC) = (M2C_FIELD(arg2, s32 *, 0x4FC) - sign + 12) % 12;
+            } while (MENU->spot[M2C_FIELD(arg2, s32 *, 0x4FC)].mark.on == 0);
+            if (old != M2C_FIELD(arg2, s32 *, 0x4FC)) {
+                if (func_00249F10(arg2 + 0x400) != 0) {
+                    func_00238590(arg2 + 0x400);
+                    window = func_00238348(D_004DE800[M2C_FIELD(arg2, s32 *, 0x4FC)].name, vec_set(0.05f, 0.85f, 0.0f, 0.0f), vec_set(0.4f, 0.1f, 0.0f, 0.0f));
+                    {
+                        /* matching device: use separate base registers for the two stores. */
+                        s64 a = ((s64 *) &window)[0];
+                        s64 b = ((s64 *) &window)[1];
+
+                        M2C_FIELD(arg2 + 0x400, s64 *, 0) = a;
+                        M2C_FIELD(arg2, long *, 0x408) = b;
+                    }
+                    func_00238A90(arg2 + 0x400, M2C_FIELD(D_005264B0, s128 *, 0));
+                }
+            }
+        }
+        M2C_FIELD(arg2, f32 *, 0x4F8) *= 0.55f;
+        if (float_abs(M2C_FIELD(arg2, f32 *, 0x4F8)) < 0.01f) {
+            M2C_FIELD(arg2, f32 *, 0x4F8) = 0.0f;
+        }
+        {
+            s32 off = M2C_FIELD(arg2, s32 *, 0x4FC) * 0x20 + 0x520;
+            Mark *mark = (Mark *) (arg2 + off);
+
+            func_0032EFB8(arg2 + 0x3E0, mark->x, mark->y);
+        }
+        if (func_00333660(0x6000) != 0) {
+            M2C_FIELD(arg2, s32 *, 0x3C0) = 0;
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 5;
+        }
+        if (func_00333660(0x9000) != 0) {
+            M2C_FIELD(arg2, s32 *, 0x3C0) = 1;
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 5;
+        }
+        break;
+    case 5:
+        if (M2C_FIELD(arg2, s32 *, 0x3C0) == 0) {
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 8;
+        } else {
+            func_003357A8(0x70003210, M2C_FIELD(arg2, s128 *, 0x60));
+            SPAD(0x240).v = vec_add(M2C_FIELD(arg2, s128 *, 0), vec_with_y((s128) 0, 4.9999996f));
+            SPAD(0x240).f[3] = 1.0f;
+            send_message_12(func_002C3208(), (VecUnion *) 0x70003210, (s128) 0, 0.0f);
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 6;
+        }
+        close(arg2 + 0x400);
+        func_0032F078(arg2 + 0x3E0);
+        break;
+    case 6:
+        func_0033C288(1, 1, 1);
+        close(arg2 + 0x420);
+        M2C_FIELD(arg2, s32 *, 0x2E4) = 7;
+        M2C_FIELD(arg2, s32 *, 0x2CC) &= ~1;
+        break;
+    case 7:
+        M2C_FIELD(arg2, s32 *, 0x2E4) = 0;
+        return 1;
+    case 8:
+        at = func_001DA888(actor(M2C_FIELD(arg2, s128 *, 0x3D0)));
+        M2C_FIELD(arg2, s32 *, 0x4F0) = func_0026F938();
+        M2C_FIELD(arg2, s32 *, 0x4F4) = low_word(func_001AD390(M2C_FIELD(D_005264C0, s128 *, 0), (s128) 0, (s128) 0, vec_words(5, 0, 0, 0)));
+        spot = MENU->spot[M2C_FIELD(arg2, s32 *, 0x4FC)].at;
+        func_0026FD40(M2C_FIELD(arg2, s32 *, 0x4F4), vec_with_y(spot, low_float(prot3w(spot)) + 19.999999f));
+        {
+            s128 way = towards40(MENU->spot[M2C_FIELD(arg2, s32 *, 0x4FC)].at, at);
+
+            func_0026FCD8(M2C_FIELD(arg2, s32 *, 0x4F4), vec_add(MENU->spot[M2C_FIELD(arg2, s32 *, 0x4FC)].at, way));
+        }
+        func_00270608(M2C_FIELD(arg2, s32 *, 0x4F4), 0, 0.7f);
+        made = func_00248AC0(M2C_FIELD(D_005264D0, s128 *, 0));
+        {
+            /* matching device: keep the high half in v0 while copying both halves twice. */
+            register s64 b __asm__("$2") = ((s64 *) &made)[1];
+            s64 a = ((s64 *) &made)[0];
+
+            M2C_FIELD(arg2, s64 *, 0x418) = b;
+            M2C_FIELD(arg2, s64 *, 0x410) = a;
+            ((s64 *) &window)[1] = b;
+            ((s64 *) &window)[0] = a;
+        }
+        func_00249078(arg2 + 0x410, 1);
+        func_00248F48(arg2 + 0x410);
+        part = func_00249260((s32) &window);
+        func_002389C0((s32) &part, 0);
+        func_0024C1D0((s32) &part, vec_set(0.17f, 0.35f, 0.0f, 0.0f));
+        func_0024C240((s32) &part, vec_set(0.673416f, 0.601785f, 0.0f, 0.0f));
+        func_0024C828((s32) &part, vec_set(0.07f, 0.1f, 0.0f, 0.0f));
+        func_0024B318((s32) &window, M2C_FIELD(D_005264E0, s128 *, 0), vec_set(0.63f, 0.0f, 0.0f, 0.0f));
+        func_002499A8(arg2 + 0x410, M2C_FIELD(D_005264F0, s128 *, 0));
+        close(arg2 + 0x420);
+        box = func_00238348(D_004DE800[M2C_FIELD(arg2, s32 *, 0x4FC)].name, vec_set(0.2f, 0.05f, 0.0f, 0.0f), vec_set(0.6f, 0.1f, 0.0f, 0.0f));
+        copy_handle(arg2 + 0x400, &box);
+        func_00238A90(arg2 + 0x400, M2C_FIELD(D_00526500, s128 *, 0));
+        M2C_FIELD(arg2, s32 *, 0x2E4) = 9;
+        /* fallthrough */
+    case 9:
+        picked = func_002491A0(arg2 + 0x410);
+        switch (picked) {
+        case 0:
+            break;
+        case 1:
+            M2C_FIELD(arg2, s32 *, 0x504) = 0x64;
+            M2C_FIELD(arg2, s32 *, 0x3C0) = 0;
+            func_001C9D38(9, 0x64, vec_words(0, 2, 0, 0));
+            func_001B86E8(1, 0, M2C_FIELD(arg2, s32 *, 0x504));
+            func_001B79C0(0x39);
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 0xA;
+            break;
+        case 2:
+            M2C_FIELD(arg2, s32 *, 0x3C0) = 1;
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 0xA;
+            break;
+        }
+        break;
+    case 10:
+        if (M2C_FIELD(arg2, s32 *, 0x3C0) == 0) {
+            if (--M2C_FIELD(arg2, s32 *, 0x504) == 0) {
+                M2C_FIELD(arg2, s32 *, 0x2E4) = 0xB;
+            }
+        } else {
+            func_0026F598(M2C_FIELD(arg2, s32 *, 0x4F4));
+            M2C_FIELD(arg2, s32 *, 0x4F4) = -1;
+            func_00270608(M2C_FIELD(arg2, s32 *, 0x4F0), 0, 0.7f);
+            close(arg2 + 0x400);
+            M2C_FIELD(arg2, s32 *, 0x2E4) = 1;
+        }
+        break;
+    case 11:
+        func_0019BB68(D_004DE810[M2C_FIELD(arg2, s32 *, 0x4FC) * 8]);
+        func_0019B9B0(3);
+        func_0019E370(0, 0);
+        return 1;
+    }
+    return 0;
+}
