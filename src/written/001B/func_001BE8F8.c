@@ -3,6 +3,7 @@
 #include "mmi.h"
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
+#include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
 Sprite *func_0018A3F8(s32);
