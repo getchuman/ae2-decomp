@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
+#include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
 Sprite *func_0018A3F8(s32);
