@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+extern float fabsf(float);
 s128 func_001383B8(s32);
 void func_00160B98(s32, s32, s32);
 s128 func_0017C3B0(s128, s128);

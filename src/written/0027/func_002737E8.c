@@ -3,7 +3,7 @@
 #include "float_minmax.h"
 
 void func_0019B358(s32);
-s128 func_001B79C0(s32);
+s32 func_001B79C0(s32);
 s32 func_0026F938(void);
 void func_00271000(s32, s32, f32);
 s32 func_00271098(void);

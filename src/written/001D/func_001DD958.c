@@ -9,7 +9,7 @@ void func_001923B0(s32, s128);
 s32 func_001B7A88(s32, s128, f32);
 s32 func_001DABD0(s128, s128, s128, s128);
 s32 func_001F0DB8(s128, s128, s128, s128, s32, s32, s128, s128);
-s32 func_002812C0(f32, s128, s128, s128);
+s32 func_002812C0(s128, s128, s128, f32);
 
 extern ScriptValue D_00510C30;
 extern ScriptValue D_00510E40;
@@ -100,9 +100,9 @@ s32 func_001DD958(s32 arg0, s32 arg1) {
         M2C_FIELD(arg1, s32 *, 0x38) = func_001DABD0(temp_a0_2, D_00510C30.q, target, direction);
         script_end();
     block_13:
-        func_002812C0(2.0f, D_00510E60.q, M2C_FIELD(arg1, s128 *, 0x10), vec_axis_y());
-        func_002812C0(2.0f, D_00510E70.q, M2C_FIELD(arg1, s128 *, 0x10), vec_axis_y());
-        func_002812C0(2.0f, D_00510E80.q, M2C_FIELD(arg1, s128 *, 0x10), vec_axis_y());
+        func_002812C0(D_00510E60.q, M2C_FIELD(arg1, s128 *, 0x10), vec_axis_y(), 2.0f);
+        func_002812C0(D_00510E70.q, M2C_FIELD(arg1, s128 *, 0x10), vec_axis_y(), 2.0f);
+        func_002812C0(D_00510E80.q, M2C_FIELD(arg1, s128 *, 0x10), vec_axis_y(), 2.0f);
         func_001B7A88(0x1C5, M2C_FIELD(arg1, s128 *, 0x10), 1.0f);
         func_00192320(M2C_FIELD(arg1, s32 *, 0x34), 0);
         M2C_FIELD(arg1, s32 *, 0x34) = 0;

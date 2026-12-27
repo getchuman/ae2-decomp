@@ -13,7 +13,7 @@ s32 func_00185280(s32, s32);
 void func_00185330(s32);
 void func_001857E8(s32, s32);
 void func_00186158(s32, s32);
-void func_001B79C0(s32);
+s32 func_001B79C0(s32);
 s32 func_001DA910(s32, s32);
 void func_001DAC18(s32);
 void func_001DAC60(s32);
