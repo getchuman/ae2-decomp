@@ -259,3 +259,330 @@ void func_002100E0(s32 arg0) {
         break;
     }
 }
+
+
+
+void func_001B82B8(s32);
+void func_001B8488(s32);
+
+extern s128 D_00513D60[];
+extern s128 D_00513D70[];
+extern M2C_UNK D_00513D80[];
+extern M2C_UNK D_00513D90[];
+
+void func_00213938(s32 arg0) {
+    s32 r;
+
+    M2C_FIELD(arg0, u32 *, 0x14)++;
+    switch (M2C_FIELD(arg0, s32 *, 0xC)) {
+    case 0x64:
+        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x14) {
+            func_001B8488(1);
+            func_001B82B8(1);
+            func_0020F0F8(arg0, 0x65);
+        }
+        break;
+    case 0x65:
+        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x32) {
+            func_0020F0F8(arg0, 0x67);
+        }
+        break;
+    case 0x67:
+        {
+            Handle h = func_00248AC0(D_00513D60[0]);
+            s64 a = h.id, b = M2C_FIELD(&h, s64 *, 8);
+            M2C_FIELD(arg0, s64 *, 0x20) = a;
+            M2C_FIELD(arg0, s64 *, 0x28) = b;
+        }
+        func_00249950(arg0 + 0x20, 1);
+        func_00249470(arg0 + 0x20, (s32) D_00513800, 0x140, 0x160, 0x50, 0x20);
+        func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x40, 0x140, 0x20);
+        func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x60, 0x140, 0x20);
+        func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x1A0, 0x180, 0x20);
+        func_00249840(arg0 + 0x20, vec_set(0.04f, 0.03f, 0.0f, 0.0f));
+        func_002498F0(arg0 + 0x20, 2);
+        func_00249030(arg0 + 0x20, vec_set(0.14f, 0.53f, 0.73272f, 0.402767f));
+        func_00248FD8(arg0 + 0x20, vec_set(0.055f, 0.02f, 0.08f, 0.0f));
+        func_002499A8(arg0 + 0x20, D_00513D70[0]);
+        func_0020F0F8(arg0, 0x69);
+        break;
+    case 0x69:
+        r = func_002491A0(arg0 + 0x20);
+        if (r != 0) {
+            switch (r) {
+            case 1:
+                func_00213C60(arg0, 0x2726);
+                break;
+            case 2:
+                func_00213C60(arg0, 0x2725);
+                break;
+            case 3:
+                func_00213C60(arg0, 0x2723);
+                break;
+            case 4:
+                func_0020F0F8(arg0, 0x6B);
+                break;
+            case 5:
+                func_00213C60(arg0, 0x272D);
+                break;
+            }
+        }
+        break;
+    case 0x6B:
+        func_00213C60(arg0, 0x2730);
+        break;
+    case 0x6D:
+        func_00223480((s32) D_00513D80);
+        break;
+    }
+    func_00223480((s32)D_00513D90);
+}
+
+s128 func_00235410(s128, s128);
+void func_00235860(s32, s32, s32, s32, s32);
+extern u8 D_00513B08[];
+extern u8 D_00513B18[];
+extern u8 D_00513B28[];
+extern u8 D_00513B38[];
+extern u8 D_00513B48[];
+
+void func_00211E68(s32 item) {
+    /* The game fills this local command but never submits it. */
+    struct { s32 type; u8 *data; s32 a, b; } command;
+
+    s32 choice;
+    switch (M2C_FIELD(item, s32 *, 0xC)) {
+    case 0x64:
+        func_00235860(1, 1, 0, 0, 0);
+        M2C_FIELD(item, s32 *, 0xC) = 0x67;
+        break;
+    case 0x67:
+        if (M2C_FIELD(item, s32 *, 0x10) == 0x3C) {
+            func_0020F0F8(item, 0x69);
+        }
+        break;
+    case 0x69:
+        choice = M2C_FIELD(item, s32 *, 0xE0);
+        command.type = 2;
+        switch (choice) {
+        case 2: command.data = D_00513B18; break;
+        case 3: command.data = D_00513B28; break;
+        case 4: command.data = D_00513B38; break;
+        case 5: command.data = D_00513B48; break;
+        case 1:
+        default: command.data = D_00513B08; break;
+        }
+        command.a = command.b = 0;
+        func_00235410(vec_words(4, 0, 0, 0), (s128) 0);
+        func_00235410(vec_words(11, 0, 0, 0), (s128) 0);
+        func_0020F0F8(item, 0x6B);
+        break;
+    case 0x6B:
+        func_0020F0F8(item, 0x6D);
+        break;
+    case 0x6D:
+    default:
+        break;
+    }
+}
+
+typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+s32 func_001B83F8(s32);
+s32 func_001B8670(s32);
+s32 func_00224DB0(s128);
+Pair64 func_00238348(s128, s128, s128);
+void func_00238590(s32);
+s32 func_002385D0(s32);
+void func_00238A90(s32, s128);
+s32 func_00249F10(s32);
+void func_0024A138(s32);
+extern s128 D_003EE0B0[];
+extern s128 D_003EE0C0[];
+extern s128 D_005138D0[];
+extern s128 D_005138E0[];
+extern s128 D_005138F0[];
+
+void func_00210390(void *arg0) {
+    Pair64 handle;
+    union { s128 v; s32 w[4]; } result;
+    s32 state;
+    void *slot;
+
+    state = M2C_FIELD(arg0, s32 *, 0xC);
+    switch (state) {
+    case 0x64:
+        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+        func_0020F0F8((s32) arg0, 0x67);
+        break;
+    case 0x67:
+        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+            func_0020F0F8((s32) arg0, 0x69);
+        }
+        break;
+    case 0x69:
+        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+        M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+        M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+        M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+        func_00235860(M2C_FIELD(arg0, s32 *, 0xEC), 1, 0, 0, 0);
+        func_00235410(vec_words(0xB, 0, 0, 0), (s128) 0);
+        func_0020F0F8((s32) arg0, 0x6B);
+        break;
+    case 0x6B:
+        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+            func_0020F0F8((s32) arg0, 0x6D);
+        }
+        break;
+    case 0x6D:
+        func_00235410(vec_words(6, 0, 0, 0), M2C_FIELD((void *)D_005138D0, s128 *, 0));
+        func_0020F0F8((s32) arg0, 0x6F);
+        break;
+    case 0x6F:
+        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x1E) {
+            func_00235410(vec_words(0, 0, 0, 0), (s128) 0);
+            func_00235410(vec_words(5, 0, 0, 0), (s128) 0);
+            func_0020F0F8((s32) arg0, 0x74);
+        }
+        break;
+    case 0x74:
+        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+            handle = func_00238348(M2C_FIELD((void *)D_005138E0, s128 *, 0), M2C_FIELD((void *)D_003EE0B0, s128 *, 0), M2C_FIELD((void *)D_003EE0C0, s128 *, 0));
+            M2C_FIELD(arg0, Pair64 *, 0x30) = handle;
+            func_00238A90((s32) (arg0 + 0x30), M2C_FIELD((void *)D_005138F0, s128 *, 0));
+            func_0020F0F8((s32) arg0, 0x75);
+        }
+        break;
+    case 0x75:
+        if (func_001B8670(1) == 1) {
+            func_001B83F8(1);
+        }
+        slot = arg0 + 0x30;
+        if (func_002385D0((s32) slot) != 0) {
+            if (func_00249F10((s32) slot) != 0) {
+                func_00238590((s32) slot);
+            }
+            func_0024A138((s32) slot);
+            func_0020F0F8((s32) arg0, 0x76);
+            func_00235410(vec_words(1, 0, 0, 0), (s128) 0);
+        }
+        break;
+    case 0x76:
+        result.v = func_00235410(vec_words(3, 0, 0, 0), (s128) 0);
+        if ((s32) result.v == 1) {
+            M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+            func_0020F0F8((s32) arg0, 0x78);
+        }
+        break;
+    case 0x78:
+        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+            func_00213C60((s32) arg0, 0x2725);
+        }
+        break;
+    }
+}
+
+s32 func_001B79C0(s32);
+s128 func_002107A8(s32);
+s32 func_00223810(s32);
+extern s128 D_003EE270[];
+extern s128 D_003EE280[];
+extern s128 D_00513BB0[];
+extern s128 D_00513BC0[];
+extern s32 D_00535248;
+extern s32 D_0053524C;
+
+void func_00212000(s32 arg0) {
+    Pair64 handle;
+    union { s128 v; s32 word[4]; } result;
+    s32 mode;
+    s32 status;
+    s32 state;
+    s32 activeSlot;
+    s32 slot;
+
+    state = M2C_MEMBER(arg0, s32 *, 0xC);
+    switch (state) {
+    case 0x64:
+        D_00535248 = 1;
+        D_0053524C = 0;
+        M2C_MEMBER(arg0, s32 *, 0xE4) = 3;
+        M2C_MEMBER(arg0, s32 *, 0xF8) = 0;
+        M2C_MEMBER(arg0, s32 *, 0xF4) = 0;
+        M2C_MEMBER(arg0, s32 *, 0xF0) = 0;
+        func_00235860(M2C_MEMBER(arg0, s32 *, 0xEC), M2C_MEMBER(arg0, s32 *, 0x1D0), M2C_MEMBER(arg0, s32 *, 0x270), M2C_MEMBER(arg0, s32 *, 0x274), 0);
+        func_0020F0F8(arg0, 0x67);
+        return;
+    case 0x67:
+        if (M2C_MEMBER(arg0, s32 *, 0x10) == 0x3C) {
+            func_0020F0F8(arg0, 0x69);
+        }
+        break;
+    case 0x69:
+        if (M2C_MEMBER(arg0, s32 *, 0xEC) == 1) {
+            func_00235410(vec_words(4, 0, 0, 0), (s128) 0);
+        } else {
+            s128 command = vec_words(6, M2C_MEMBER(arg0, s32 *, 0xE4) - 1, 0, 0);
+            func_00235410(command, func_002107A8(arg0));
+        }
+        func_0020F0F8(arg0, 0x6B);
+        break;
+    case 0x6B:
+        mode = M2C_MEMBER(arg0, s32 *, 0xEC);
+        if (mode == 0) {
+            func_00235410(vec_words(0, 0, 0, 0), (s128)0);
+            func_00235410(vec_words(5, 0, 0, 0), (s128)0);
+            func_00235410(vec_words(9, 0, 0, 0), (s128)0);
+        }
+        handle = func_00238348(M2C_MEMBER((void *)D_00513BB0, s128 *, 0), M2C_MEMBER((void *)D_003EE270, s128 *, 0), M2C_MEMBER((void *)D_003EE280, s128 *, 0));
+        {
+            s64 x = handle.a, y = handle.b;
+            M2C_FIELD(arg0, s64 *, 0x30) = x;
+            M2C_FIELD(arg0, s64 *, 0x38) = y;
+        }
+        func_00238A90(arg0 + 0x30, M2C_MEMBER((void *)D_00513BC0, s128 *, 0));
+        func_0020F0F8(arg0, 0x6D);
+        break;
+    case 0x6D:
+        if (M2C_MEMBER(arg0, s32 *, 0x10) == 0x384) {
+            activeSlot = arg0 + 0x30;
+            if (func_00249F10(activeSlot) != 0) {
+                func_00238590(activeSlot);
+            }
+        }
+        if (M2C_MEMBER(arg0, s32 *, 0x10) >= 0x79) {
+            if (M2C_MEMBER(func_00223810(0), s32 *, 0x60) == 1) {
+                func_00235410(vec_words(1, 0, 0, 0), (s128) 0);
+                func_0020F0F8(arg0, 0x6F);
+            }
+            status = func_001B8670(1);
+            if (status == 1) {
+                func_00235410(vec_words(status, 0, 0, 0), (s128) 0);
+                func_0020F0F8(arg0, 0x6F);
+            }
+        }
+        break;
+    case 0x6F:
+        if (M2C_MEMBER(arg0, s32 *, 0x10) == 1) {
+            func_001B79C0(5);
+        }
+        slot = arg0 + 0x30;
+        if (func_00249F10(slot) != 0) {
+            func_00238590(slot);
+        }
+        result.v = func_00235410(vec_words(3, 0, 0, 0), (s128) 0);
+        if (result.word[0] == 1) {
+            s32 x = result.word[1], y = result.word[2];
+            M2C_MEMBER(arg0, s32 *, 0xF0) = x;
+            M2C_MEMBER(arg0, s32 *, 0xF4) = y;
+            func_0020F0F8(arg0, 0xCB);
+        }
+        break;
+    case 0xCB:
+        D_00535248 = 0;
+        func_00213C60(arg0, 0x2722);
+        break;
+    }
+}

@@ -27,7 +27,7 @@ typedef struct {
     s32 unk7C;
     u8 pad_80[0x20];
     ScriptStack *script;   /* 0xA0 */
-    u8 pad_A4[0x4];
+    ScriptStack *secondary; /* 0xA4  arguments read by func_001B66A8 and func_001B6818 */
     s32 unkA8[5];          /* 0xA8  indexed in func_003611C8; the length is only what fits */
     s32 unkBC;
     u8 pad_C0[0xB];
