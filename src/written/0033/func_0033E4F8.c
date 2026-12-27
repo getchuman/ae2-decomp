@@ -1,0 +1,35 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+
+#include "matrix_stack.h"
+#include "sprite.h"
+Sprite *func_0018A3F8(s32);
+s32 func_0034BE98(s32);
+
+extern M2C_UNK D_00535EC8[];
+
+
+void func_0033E4F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2) {
+    f32 brightness;
+    s32 texture;
+    Sprite *sprite;
+
+    texture = func_0034BE98((s32) (void *)D_00535EC8);
+    brightness = 128.0f;
+    if (arg2 == 0) {
+        brightness = 60.0f;
+    }
+    sprite = func_0018A3F8(0);
+    sprite->unk4 = 1;
+    sprite->unk8 = 1;
+    sprite->unkC = (s16) texture;
+    set_colors(sprite, vec_set(brightness, brightness, brightness, M2C_FIELD(arg0, f32 *, 0x3E0) * 128.0f));
+    sprite->unk80 = 8;
+    sprite->unk82 = (s16) ((arg1 << 9) + 8);
+    sprite->unk84 = 0x1008;
+    sprite->unk86 = 0x208;
+    sprite->unk10 = vec_set(fparg0, fparg1, 0.0f, 0.0f);
+    sprite->unk30 = vec_set(fparg2 * 0.5f, fparg2 * 0.07142857f, 0.0f, 0.0f);
+    sprite->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
+}
