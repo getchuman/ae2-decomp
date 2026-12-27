@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
+#include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
 void func_00187190(void);
