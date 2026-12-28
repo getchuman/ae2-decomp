@@ -11,7 +11,6 @@ void func_0027ADB0(s32, s128, s32);
 s32 func_0027FE68(s32, s32, s128);
 s32 func_00281150(s32, s128);
 
-extern f32 D_0052FBD0;
 
 s128 func_0027A9E8(s32 arg0, s32 arg1, s128 arg2) {
     f32 temp_f0;
@@ -108,7 +107,7 @@ block_21:
     temp_a0 = (void *)(arg0 + 0x90);
     M2C_FIELD(temp_a0, VecUnion *, 0).v = vec_add_xyz(M2C_FIELD(temp_a0, VecUnion *, 0).v, M2C_FIELD(arg0, VecUnion *, 0x10).v);
     M2C_FIELD(arg0, VecUnion *, 0x30).v = vec_add_xyz(M2C_FIELD(arg0, VecUnion *, 0x30).v, M2C_FIELD(temp_a2, VecUnion *, 0xE0).v);
-    temp_v0_2 = vec_scale(M2C_FIELD(arg0, VecUnion *, 0x10).v, ((M2C_FIELD(temp_a2, f32 *, 0x1F0) - 1.0f) * D_0052FBD0) + 1.0f);
+    temp_v0_2 = vec_scale(M2C_FIELD(arg0, VecUnion *, 0x10).v, ((M2C_FIELD(temp_a2, f32 *, 0x1F0) - 1.0f) * 0.1f) + 1.0f);
     M2C_FIELD(arg0, VecUnion *, 0x10).v = temp_v0_2;
     M2C_FIELD(arg0, VecUnion *, 0x10).v = vec_add_xyz(temp_v0_2, M2C_FIELD(arg0, VecUnion *, 0x20).v);
     temp_a1 = (void *)(arg0 + 0x90);

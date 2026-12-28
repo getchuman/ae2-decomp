@@ -25,7 +25,6 @@ typedef struct {
 
 extern Input D_003E01C0;
 extern Cursor D_0054A8D0;
-extern f32 D_0052DDDC, D_0052DDE0, D_0052DDE4;
 s32 func_001B79C0(s32);
 
 void func_001BE780(s32 *index, Item *items, s32 count, f32 unused0, f32 unused1) {
@@ -39,8 +38,8 @@ void func_001BE780(s32 *index, Item *items, s32 count, f32 unused0, f32 unused1)
         if (!(D_003E01C0.held & 0x10)) {
             step = 1;
             if (!(D_003E01C0.held & 0x40)) {
-                if (D_0052DDDC < D_003E01C0.axis) {
-                    if (!(D_0052DDE0 <= D_003E01C0.axis)) {
+                if (-0.8f < D_003E01C0.axis) {
+                    if (!(0.8f <= D_003E01C0.axis)) {
                         step = 0;
                     }
                 } else {
@@ -67,5 +66,5 @@ void func_001BE780(s32 *index, Item *items, s32 count, f32 unused0, f32 unused1)
     }
     D_0054A8D0.y = D_0054A8D0.y * 0.5f + items[*index].y * 0.5f;
     D_0054A8D0.id = items[*index].id;
-    D_0054A8D0.alpha = float_min(D_0054A8D0.alpha + D_0052DDE4, 1.0f);
+    D_0054A8D0.alpha = float_min(D_0054A8D0.alpha + 0.18f, 1.0f);
 }

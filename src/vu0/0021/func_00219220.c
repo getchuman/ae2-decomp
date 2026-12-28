@@ -14,12 +14,6 @@ void WinSetNCal(s32, s32);
 extern M2C_UNK D_003EE820[];
 extern M2C_UNK D_00514A70[];
 extern M2C_UNK D_00514A80[];
-extern f32 D_0052EA08;
-extern f32 D_0052EA0C;
-extern f32 D_0052EA10;
-extern f32 D_0052EA14;
-extern f32 D_0052EA18;
-extern f32 D_0052EA1C;
 
 s32 func_00219220(s32 arg0) {
     u8 sp[0x20];
@@ -29,9 +23,9 @@ s32 func_00219220(s32 arg0) {
     func_00249030((s32) sp, M2C_FIELD((void *)D_003EE820, s128 *, 0));
     func_00249078((s32) sp, 1);
     func_00249260((s32) (sp + 0x10), (s32) sp);
-    WinSetPos((s32) (sp + 0x10), vec_set(D_0052EA08, D_0052EA0C, 0.0f, 0.0f));
-    WinSetSize((s32) (sp + 0x10), vec_set(D_0052EA10, D_0052EA14, 0.0f, 0.0f));
-    WinSetMargin((s32) (sp + 0x10), vec_set(D_0052EA18, D_0052EA1C, 0.0f, 0.0f));
+    WinSetPos((s32) (sp + 0x10), vec_set(0.07f, 0.119999f, 0.0f, 0.0f));
+    WinSetSize((s32) (sp + 0x10), vec_set(0.831494f, 0.750472f, 0.0f, 0.0f));
+    WinSetMargin((s32) (sp + 0x10), vec_set(0.05f, 0.134999f, 0.0f, 0.0f));
     func_002499A8((s32) sp, M2C_FIELD((void *)D_00514A80, s128 *, 0));
     M2C_FIELD(arg0, s64 *, 0) = M2C_FIELD(sp, s64 *, 0x0);
     M2C_FIELD(arg0, s64 *, 8) = M2C_FIELD(sp, s64 *, 0x8);

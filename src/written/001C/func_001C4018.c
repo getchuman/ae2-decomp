@@ -12,16 +12,14 @@ f32 func_001A2C40(f32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
 f32 func_0026FDA8(s32, f32);
-extern f32 D_0052E058, D_0052E05C, D_0052E060, D_0052E064, D_0052E068;
-extern f32 D_0052E06C, D_0052E070, D_0052E074, D_0052E078;
 
 void func_001C4018(Camera *camera, f32 target, f32 time, f32 transition) {
-    f32 blend = (1.0f - func_001A2C40(transition * D_0052E058)) * 0.5f;
+    f32 blend = (1.0f - func_001A2C40(transition * 3.1415926f)) * 0.5f;
     /* Preserve the quarter-turn constant register. */
-    f32 quarter = D_0052E060;
-    f32 angle = time * D_0052E064;
-    f32 y = func_001A2C40(time * D_0052E05C - quarter) * 15.0f + 52.0f;
-    f32 distance = func_001A2C40(time * D_0052E068 - quarter) * 10.0f + 75.0f;
+    f32 quarter = 1.5707963f;
+    f32 angle = time * 0.0017f;
+    f32 y = func_001A2C40(time * -0.0085f - quarter) * 15.0f + 52.0f;
+    f32 distance = func_001A2C40(time * -0.009f - quarter) * 10.0f + 75.0f;
     f32 x = distance * func_001A2C40((angle - quarter) - quarter);
     f32 z = distance * func_001A2C40(angle - quarter);
     s128 offset, base;
@@ -37,7 +35,7 @@ void func_001C4018(Camera *camera, f32 target, f32 time, f32 transition) {
         register s128 hi __asm__("$3");
 
         lo = ppacw(10.0f, zero);
-        hi = pack_pair(time * D_0052E06C, 1.0f);
+        hi = pack_pair(time * 0.95f, 1.0f);
         base = ppacwn(hi, lo);
     }
 
@@ -55,7 +53,7 @@ void func_001C4018(Camera *camera, f32 target, f32 time, f32 transition) {
         register s128 hi __asm__("$3");
 
         lo = ppacw(10.0f, zero);
-        hi = pack_pair(target * D_0052E070, 1.0f);
+        hi = pack_pair(target * 0.95f, 1.0f);
         base = ppacwn(hi, lo);
     }
     {
@@ -63,7 +61,7 @@ void func_001C4018(Camera *camera, f32 target, f32 time, f32 transition) {
         func_0026FD40(camera->id, vec_lerp(camera->target, goal, blend));
     }
     {
-        f32 tilt = func_001A2C40(time * D_0052E074) * D_0052E078;
+        f32 tilt = func_001A2C40(time * 0.009f) * 0.1f;
         func_0026FDA8(camera->id, camera->tilt * (1.0f - blend) + tilt * blend);
     }
 }

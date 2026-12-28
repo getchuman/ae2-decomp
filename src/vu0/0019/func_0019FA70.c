@@ -6,7 +6,6 @@ typedef union {
 } Vector;
 extern s32 D_00534720;
 extern Vector D_003DD270[];
-extern f32 D_0052D998;
 
 s128 func_0019FA70(s32 mode) {
     Vector size;
@@ -22,7 +21,7 @@ s128 func_0019FA70(s32 mode) {
         break;
     case 4:
         size.f[1] = y * 0.75f;
-        size.f[0] = y * 0.75f * D_0052D998;
+        size.f[0] = y * 0.75f * 1.7777777f;
         break;
     }
     return size.v;

@@ -8,7 +8,6 @@ extern s32 D_003E06B0[];
 extern s8 D_00534F00;
 static s8 stages[10] = {9, 0, 10, 0, 11, 0, 12, 0, 13, 0};
 extern s32 D_00534F04, D_005364AC;
-extern f32 D_0052DEC0, D_0052DEC4, D_0052DEC8;
 void func_001BE2B8(s32);
 s32 func_001C9F90(void);
 void func_001C9D38(s32, s32, s128);
@@ -41,12 +40,12 @@ void func_001BFFE0(void) {
         func_001A0C10(0, 0, 0, 0);
     }
     if (func_001C9F90() == 1) {
-        f32 t = float_clamp(D_0054A8D0.frame * D_0052DEC0, 0.0f, 1.0f);
+        f32 t = float_clamp(D_0054A8D0.frame * 0.010101011f, 0.0f, 1.0f);
         func_001B9038(D_003E06B0[0], 1.0f - t);
         if (D_0054A8D0.unk24) {
             /* Preserve the timing of the fade read. */
             f32 value = ((volatile T0054A8D0 *)&D_0054A8D0)->unk18;
-            D_0054A8D0.unk18 = float_min((value + D_0052DEC4) * D_0052DEC8, 1.0f);
+            D_0054A8D0.unk18 = float_min((value + 0.025f) * 1.1f, 1.0f);
         }
     }
     phase = func_001C9F90();

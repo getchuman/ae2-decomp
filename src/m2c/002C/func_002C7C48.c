@@ -7,13 +7,12 @@ void func_00294C80(void);
 s32 func_002C3258(s32);
 void func_002C3AA8(s32);
 
-extern f32 D_00531CDC;
 
 s32 func_002C7C48(s32 arg0) {
     void *temp_v0;
 
     temp_v0 = func_002C3258(0);
-    M2C_FIELD(temp_v0, f32 *, 0x8A4) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x8A4) + D_00531CDC);
+    M2C_FIELD(temp_v0, f32 *, 0x8A4) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x8A4) + 11.9999991f);
     M2C_FIELD(M2C_FIELD(arg0, AnyField *, 0x54).p, s32 *, 0x210) = 1;
     func_002C3AA8(1);
     func_00294C80();

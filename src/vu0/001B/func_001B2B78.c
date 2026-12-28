@@ -17,7 +17,6 @@ typedef struct {
     f32 unk88, unk8C;
 } FloatSprite;
 s32 func_0018A3F8(s32);
-extern f32 D_0052DC64;
 
 void func_001B2B78(s32 unused, FloatSprite *from) {
     FloatSprite *to = (FloatSprite *)func_0018A3F8(0);
@@ -40,7 +39,7 @@ void func_001B2B78(s32 unused, FloatSprite *from) {
     to->unk88 = from->unk88;
     to->unk8C = 0.0f;
     to->unk40.v = vec_set(from->unk40.f[0], from->unk40.f[1], 0.0f, 0.0f);
-    to->unk10.v = vec_set(from->unk10.f[0] + D_0052DC64, from->unk10.f[1] + D_0052DC64, 0.0f, 0.0f);
+    to->unk10.v = vec_set(from->unk10.f[0] + 0.01f, from->unk10.f[1] + 0.01f, 0.0f, 0.0f);
     to->color[0] = 0x40000000;
     to->color[1] = 0x40000000;
     to->color[2] = 0x40000000;

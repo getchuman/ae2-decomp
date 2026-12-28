@@ -3,7 +3,6 @@
 #include "mmi.h"
 
 void func_002ED810(s32, s128);
-extern f32 D_005327A8;
 
 void func_002EDD40(void *arg0, s128 arg1) {
     u8 sp[0x100];
@@ -51,7 +50,7 @@ void func_002EDD40(void *arg0, s128 arg1) {
     M2C_FIELD(sp, f32 *, 0xF0) = M2C_FIELD(arg0, f32 *, 0x43C) * 0.5f;
     M2C_FIELD(sp, f32 *, 0xD4) = M2C_FIELD(arg0, f32 *, 0x440);
     M2C_FIELD(sp, f32 *, 0xD8) = M2C_FIELD(arg0, f32 *, 0x44C);
-    M2C_FIELD(sp, f32 *, 0xDC) = M2C_FIELD(arg0, f32 *, 0x464) * 0.5f * D_005327A8;
+    M2C_FIELD(sp, f32 *, 0xDC) = M2C_FIELD(arg0, f32 *, 0x464) * 0.5f * 0.1f;
     M2C_FIELD(sp, s32 *, 0xEC) = (M2C_FIELD(arg0, s32 *, 0x460) & ~1) | 0x80;
     M2C_FIELD(sp, s32 *, 0xD0) = 0;
     M2C_FIELD(sp, s32 *, 0xE0) = 0;

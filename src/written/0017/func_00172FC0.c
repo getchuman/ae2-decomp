@@ -13,8 +13,6 @@ void func_0013E9D8(s32, s128, s32, s32);
 s128 func_001B79C0(s32);
 void func_0017CA68(s32, s32);
 
-extern f32 D_0052D378;
-extern f32 D_0052D37C;
 extern s128 D_004F5B70[];
 
 void func_00172FC0(s32 arg0, s32 actor) {
@@ -23,7 +21,7 @@ void func_00172FC0(s32 arg0, s32 actor) {
         s128 pos;
         M2C_FIELD(actor, s32 *, 0xA60) = 0;
         pos = func_00138B18(M2C_FIELD(actor, s32 *, 0x404), M2C_FIELD(actor, s128 *, 0xA30));
-        func_0013EB08(actor, pos, 0, 0, 0, 1.0f, D_0052D378, 0.0f);
+        func_0013EB08(actor, pos, 0, 0, 0, 1.0f, 0.2f, 0.0f);
         M2C_FIELD(actor, s32 *, 0x734)++;
         break;
     }
@@ -38,7 +36,7 @@ void func_00172FC0(s32 arg0, s32 actor) {
         one = 0x3F800000;
         packed_interleave_into(axis, one);
         packed_join_to(axis, prot3w(axis), zero);
-        func_0013E848(actor, func_0017CCA8(dir, axis, D_0052D37C));
+        func_0013E848(actor, func_0017CCA8(dir, axis, 0.1f));
         if (!func_0013EBB8(actor)) {
             packed_join_to(axis, prot3w(pextlw(one, high)), zero);
             func_0013E848(actor, axis);

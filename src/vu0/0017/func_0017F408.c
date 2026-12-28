@@ -5,11 +5,10 @@
 s128 func_0017CAC8(s128, f32);
 s128 func_0017E8E0(s128, s128);
 f64 func_00367B30(f64);
-extern f32 D_0052D560;
 
 s128 func_0017F408(s128 pos, s128 move) {
     s128 normal = func_0017E8E0(pos, vec_add(pos, move));
-    f32 angle = D_0052D560;
+    f32 angle = 1.5707961f;
 
     if (vec_is_nonzero(normal)) {
         VecUnion cosine, length;

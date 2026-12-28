@@ -12,13 +12,12 @@ typedef struct {
 extern s128 func_001383B8(void *);
 extern f32 func_00138518(void *);
 extern f32 func_00138580(void *);
-extern f32 D_0052CFE8;
 
 s32 func_00143218(State *s) {
     void *actor = s->actor;
     s32 result = 0;
     /* The original discards this position after the VU0 addition. */
-    (void)vec_add(func_001383B8(actor), vec_with_y(0, D_0052CFE8));
+    (void)vec_add(func_001383B8(actor), vec_with_y(0, 13.9999991f));
     if (s->active && func_00138518(actor) < s->nearLimit) {
         result = 2;
     }

@@ -9,7 +9,6 @@ void func_0026DF30(void);
 void func_00291EF0(void);
 s32 func_002C3258(s32);
 extern s128 D_0051EA60;
-extern f32 D_00530194;
 
 s32 func_00292060(void) {
     s32 temp_s0;
@@ -28,7 +27,7 @@ s32 func_00292060(void) {
     D_005DF470.unk3C = 0;
     goto block_6;
 block_3:
-    func_001AD390(D_0051EA60, vec_add(M2C_FIELD(temp_s2, s128 *, 0x8A0), vec_set(0.0f, 0.0f, D_00530194, 0.0f)), vec_axis_z(), (s128) 0);
+    func_001AD390(D_0051EA60, vec_add(M2C_FIELD(temp_s2, s128 *, 0x8A0), vec_set(0.0f, 0.0f, 16.249999f, 0.0f)), vec_axis_z(), (s128) 0);
     func_0026DF30();
     goto block_7;
 block_6:

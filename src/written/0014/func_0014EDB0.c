@@ -19,7 +19,6 @@ s128 func_0017CB68(s128, s128, s128, f32);
 s32 func_002711C0(void);
 s32 func_002C3208(void);
 
-extern f32 D_0052D0B8, D_0052D0BC, D_0052D0C0;
 
 void func_0014EDB0(s32 state) {
     /* Matching devices: retain conversion factors across calls and schedule
@@ -69,8 +68,8 @@ void func_0014EDB0(s32 state) {
     {
         f32 rand = random_unit();
         f32 max = 90.0f;
-        pi = D_0052D0B8;
-        inv180 = D_0052D0BC;
+        pi = 3.1415926f;
+        inv180 = 0.0055555553f;
         step = 8.0f;
         __asm__("" : "+f"(max) : "f"(pi), "f"(inv180), "f"(step));
         degrees = rand * max;
@@ -119,7 +118,7 @@ void func_0014EDB0(s32 state) {
             hi = pextlw(one, hi);
         }
         __asm__ volatile("" : : "r"(hi) : "memory");
-        tilt = D_0052D0C0;
+        tilt = 0.78539801f;
         {
             s128 axis = por_0b(hi);
             axis = pcpyld(prot3w(axis), zero);

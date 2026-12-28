@@ -59,7 +59,6 @@ extern s32 D_003E06B0[];
 typedef struct { u8 p0[0x36280]; s32 f36280; u8 p1[0x90]; s32 f36314; u8 p2[0x21FC]; s32 f38514; } T0048E300;
 extern T0048E300 D_0048E300;
 extern s32 D_004CB498[];
-extern f32 D_0052F380;
 Pair64 func_0026B108(s32);
 
 void func_00253650(s32 work) {
@@ -142,7 +141,7 @@ void func_00255610(void *arg0) {
                         func_00222BC8(var_a0, 0);
                     }
                     M2C_FIELD(arg0, Pair64 *, 0x3D330) = func_0026B108(func_00224510(0x85));
-                    func_0026B3B8((s32) (arg0 + 0x3D330), vec_set(0.5f, D_0052F380, 0.0f, 0.0f));
+                    func_0026B3B8((s32) (arg0 + 0x3D330), vec_set(0.5f, 0.3f, 0.0f, 0.0f));
                     func_0026B578((s32) (arg0 + 0x3D330), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                     func_0026B5F8((s32) (arg0 + 0x3D330), vec_set(1.0f, 1.0f, 0.0f, 0.0f));
                     func_0026A560((s32) (arg0 + 0x3D330), vec_set(128.0f, 128.0f, 128.0f, 0.0f));

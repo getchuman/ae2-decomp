@@ -9,7 +9,6 @@ s32 func_0018A3F8(s32);
 s32 func_0034BE98(s32);
 extern s32 D_00500EC0[];
 extern Area D_003EC220[];
-extern f32 D_0052DDB0;
 
 void func_001BD6C0(s32 i, f32 x, f32 y) {
     Sprite *sprite = (Sprite *)func_0018A3F8(0);
@@ -23,7 +22,7 @@ void func_001BD6C0(s32 i, f32 x, f32 y) {
     sprite->unk84 = D_003EC220[i].right << 4;
     sprite->unk86 = D_003EC220[i].bottom << 4;
     set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
-    sprite->unk30 = vec_set(0.78125f, D_0052DDB0, 0.0f, 0.0f);
+    sprite->unk30 = vec_set(0.78125f, 0.17857142f, 0.0f, 0.0f);
     sprite->unk50 = vec_set(0.5f, 0.0f, 0.0f, 0.0f);
     sprite->unk10 = vec_set(x, y, 0.0f, 0.0f);
 }

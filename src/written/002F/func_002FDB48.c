@@ -9,8 +9,6 @@ s32 func_0032F250(s32);
 s128 func_00334C68(s32);
 s32 func_00334DB0(s32);
 
-extern f32 D_00532BE0;
-extern f32 D_00532BE4;
 
 void func_002FDB48(s32 arg0, s32 arg1) {
   f32 temp_f0;
@@ -66,9 +64,9 @@ void func_002FDB48(s32 arg0, s32 arg1) {
   }
 
   temp_f0 = M2C_FIELD(temp_s4, f32 *, 0x864);
-  M2C_FIELD(temp_s4, f32 *, 0x864) = (f32) (temp_f0 + ((1.0f - temp_f0) * D_00532BE0));
+  M2C_FIELD(temp_s4, f32 *, 0x864) = (f32) (temp_f0 + ((1.0f - temp_f0) * 0.15000004f));
   block_12:
-  temp_f0_2 = M2C_FIELD(temp_s4, f32 *, 0x868) + D_00532BE4;
+  temp_f0_2 = M2C_FIELD(temp_s4, f32 *, 0x868) + 0.0005f;
 
   M2C_FIELD(temp_s4, f32 *, 0x868) = (f32) float_mod(temp_f0_2, 2.0f);
   block_13:

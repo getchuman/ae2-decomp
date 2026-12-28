@@ -9,7 +9,6 @@ s64 func_00223290(void);
 extern s32 D_004C4580[];
 extern M2C_UNK D_0051B580[];
 extern M2C_UNK D_0051B590[];
-extern f32 D_0052F3AC;
 
 void func_002574A0(s32 arg0) {
     f32 sp[4];
@@ -18,7 +17,7 @@ void func_002574A0(s32 arg0) {
 
     if (D_004C4580[0] == 1) {
         M2C_MEMBER(arg0, s32 *, 0x3D200) = func_00221A48(M2C_FIELD((void *)D_0051B580, s128 *, 0), M2C_FIELD((void *)D_0051B590, s128 *, 0));
-        M2C_FIELD(sp, f32 *, 0x0) = D_0052F3AC;
+        M2C_FIELD(sp, f32 *, 0x0) = 1.5707963f;
         zero = 0.0f;
         M2C_FIELD(sp, f32 *, 0x8) = zero;
         M2C_FIELD(sp, f32 *, 0x4) = zero;

@@ -6,9 +6,6 @@
 s32 func_00224E80(s128);
 void func_002658C0(void);
 
-extern f32 D_0052F538;
-extern f32 D_0052F53C;
-extern f32 D_0052F540;
 
 void func_00265438(s32 arg0) {
     f32 temp_f0;
@@ -25,7 +22,7 @@ void func_00265438(s32 arg0) {
         M2C_FIELD(arg0, u16 *, 0x3588) = 0U;
         break;
     case 0x29B:
-        temp_f0 = M2C_FIELD(arg0, f32 *, 0x3584) - D_0052F538;
+        temp_f0 = M2C_FIELD(arg0, f32 *, 0x3584) - 0.3f;
         M2C_FIELD(arg0, f32 *, 0x3584) = temp_f0;
         decreased = float_clamp(temp_f0, 0.0f, 128.0f);
         M2C_FIELD(arg0, f32 *, 0x3584) = decreased;
@@ -43,10 +40,10 @@ void func_00265438(s32 arg0) {
         }
         break;
     case 0x29D:
-        temp_f1 = M2C_FIELD(arg0, f32 *, 0x3584) + D_0052F53C;
+        temp_f1 = M2C_FIELD(arg0, f32 *, 0x3584) + 0.2f;
         M2C_FIELD(arg0, f32 *, 0x3584) = temp_f1;
         if (M2C_FIELD(arg0, s32 *, 0x3590) == 1) {
-            M2C_FIELD(arg0, f32 *, 0x3584) = (f32) (temp_f1 + D_0052F540);
+            M2C_FIELD(arg0, f32 *, 0x3584) = (f32) (temp_f1 + 0.8f);
         }
         increased = float_clamp(M2C_FIELD(arg0, f32 *, 0x3584), 0.0f, 128.0f);
         M2C_FIELD(arg0, f32 *, 0x3584) = increased;

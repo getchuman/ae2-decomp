@@ -16,7 +16,6 @@ s32 func_00392EC4(s32, s32, s32);
 extern s128 D_003EE430;
 extern s128 D_00514070;
 extern s128 D_00514080;
-extern f32 D_0052E984;
 
 void func_00215F50(void *arg0) {
     u8 sp[0x30];
@@ -35,7 +34,7 @@ void func_00215F50(void *arg0) {
     temp_v0 = func_002284D0(temp_s0);
     temp_s3 = func_00222010(temp_v0);
     func_00392EC4((s32) (sp + 0x20), 0, 0x10);
-    M2C_FIELD(sp, f32 *, 0x20) = D_0052E984;
+    M2C_FIELD(sp, f32 *, 0x20) = 1.5707963f;
     func_00222458(temp_v0, (s32) (sp + 0x20));
     M2C_FIELD(temp_s3, s32 *, 0x44) = func_003480D0(D_00514080);
     M2C_FIELD(temp_s3, s32 *, 0x40) = func_00342F38(D_003EE430);

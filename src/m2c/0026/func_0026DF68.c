@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-extern f32 D_0052F61C;
 extern s32 D_00536634;
 extern M2C_UNK D_005D65B0[];
 
@@ -22,7 +21,7 @@ void *func_0026DF68(s128 arg0, s128 arg1, s16 arg2, s32 arg3) {
     M2C_FIELD(temp_v1, s8 *, 1) = 0;
     M2C_FIELD(temp_v1, s8 *, 2) = arg2;
     M2C_FIELD(temp_v1, u32 *, 0x14) = arg3;
-    M2C_FIELD(temp_v1, f32 *, 8) = (f32) D_0052F61C;
+    M2C_FIELD(temp_v1, f32 *, 8) = (f32) 0.1f;
     M2C_FIELD(temp_v1, s32 *, 0x10) = 0;
     M2C_FIELD(temp_v1, s32 *, 0xC) = 0;
     M2C_FIELD(temp_v1, u8 *, 4) = 1;

@@ -6,7 +6,6 @@
 
 s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
 
-extern f32 D_00531398;
 
 void func_002B3318(s32 arg0) {
     u8 sp[0x20] __attribute__((aligned(16)));
@@ -21,7 +20,7 @@ void func_002B3318(s32 arg0) {
         var_a2 = M2C_FIELD(arg0, s128 *, 0x9B0);
     }
     source = var_a2;
-    var_a2 = vec_add(source, vec_scale(M2C_FIELD(arg0, s128 *, 0x8E0), D_00531398));
+    var_a2 = vec_add(source, vec_scale(M2C_FIELD(arg0, s128 *, 0x8E0), 13.9999991f));
     if (func_001D3CE0(var_a2, vec_add(var_a2, vec_set(0.0f, -20.0f, 0.0f, 0.0f)), (s32) sp, (s32) (sp + 0x10), 7, (u32)arg0) == 0) {
         goto block_6;
     }
