@@ -16,7 +16,7 @@ void func_001A0798(void *, s32, s32, s32, s32, s32);
 void func_001A0830(void *, s32, s32, s32, s32, s32, s32);
 void func_001A0C98(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_001A0E40(void *, s32, s32, s32, s32, s32, s32);
-void func_001A1000(void *, s32, s32, s32, s32);
+void *func_001A1000(void *, s32, s32, s32, s32);
 void func_001A10D0(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_0034B960(s32, s32);
 void func_0034B978(s32, s32);
