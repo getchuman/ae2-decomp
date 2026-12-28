@@ -5,10 +5,6 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 ## Registers and calls
 
-- **An argument that is set before a stored result** (`daddu a0,s0`, then `jal`, then `daddu s3,v0` in its delay slot): the function that gave the
-  result only reads, and is declared `pure`. `func_00114F08`
-- **`bnez` or `beq` with the target's first instruction in its delay slot, where a draft gets `bnel` or `beql`**, and a `jal` after it: the function
-  that is called stands before the caller in the same source file. `func_00114F08`, `func_00236338`, `func_001B8C10`
 - **A `sll` and `sra` by 16 or an `andi` too many** comes from an integer variable that is too narrow: use `s32`. `func_0037B438`
 - **A parameter that is not used still counts.** If the caller sets a register that the callee never reads, declare the
   parameter: it decides which registers the caller has left. `func_0013F3F8`
