@@ -35,6 +35,9 @@ typedef struct {
     int unk148;
     f32 unk14C;
     f32 unk150;
+    u8 pad154[0xC];
+    f32 unk160;
+    f32 unk164;
 } T004DAFC0;
 
 extern T004DAFC0 D_004DAFC0;
