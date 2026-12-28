@@ -9,14 +9,12 @@ extern s32 D_003B2110[];
 extern M2C_UNK D_00526820[];
 extern s32 D_0053672C;
 
-
 void func_00349080(s32 arg0, s32 arg1) {
     void *base;
-    /* Matching device: hold the initial entry and loop limit in a1 and a3. */
-    register void *first __asm__("$5");
+    void *first;
     void *entry;
     s32 i;
-    register s32 count __asm__("$7");
+    s32 count;
     void *rule;
     s128 test;
 
@@ -27,8 +25,8 @@ void func_00349080(s32 arg0, s32 arg1) {
     }
     base = (void *)(D_0053672C + M2C_FIELD(arg0, s32 *, 0x44) * 0xC00);
     first = M2C_FIELD(base, void **, 0x2C);
-    entry = first;
     if (!first) return;
+    entry = first;
     count = M2C_FIELD(base, s32 *, 0x28);
     for (i = 0; i < count; i++, entry += 0x80) {
         rule = (void *)arg1;

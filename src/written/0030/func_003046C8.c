@@ -10,10 +10,9 @@ s32 func_0033ABF8(s32, s32);
 extern M2C_UNK D_00522F60[];
 extern s32 D_00535B60;
 
-
 s128 func_003046C8(s32 arg0, s32 arg1, s128 unused) {
-    /* Matching device: keep the zero result in v0 through both branches and the shared exit. */
-    register s128 var_v0 __asm__("$2");
+    s32 t0;
+    s128 var_v0;
     s32 temp_v0;
     s32 temp_v1;
 
@@ -62,16 +61,15 @@ block_16:
     if (M2C_FIELD(arg1, s32 *, 0x3CC) == 4)
         return 0;
     if (D_00535B60 == 2) {
-        var_v0 = 0;
         if (!temp_v0)
             goto done;
         return vec_with_word_x(0, D_00535B60);
     }
-    var_v0 = 0;
-    if (!temp_v0)
+    t0 = !temp_v0;
+    if (t0)
         goto done;
     return vec_with_word_x(0, 1);
 done:
-    __asm__ volatile("" : : "r"(var_v0));
-    return var_v0;
+
+    return 0;
 }
