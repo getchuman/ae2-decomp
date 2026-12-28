@@ -2,16 +2,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "float_minmax.h"
+
 void func_001AD330(s32, s128, s32, s32);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
 s128 func_0028EF18(s32, s32, s128);
 s32 func_002C3208(void);
 s32 func_00342F38(s128);
 s32 func_003480D0(s128);
-
 typedef struct { s128 a, b, c; } Entry;
 extern Entry D_004D1B00[];
 extern M2C_UNK D_0051E850[];
@@ -20,6 +19,15 @@ extern M2C_UNK D_0051E870[];
 extern M2C_UNK D_0051E880[];
 extern M2C_UNK D_0051E890[];
 extern s32 D_00536660;
+s32 func_001A2BE0(s128);
+s32 func_001DA648(void);
+s128 func_0019F128(s128);
+void func_0019F300(s32, s128, s128);
+s32 func_0019F340(void);
+void func_0019F408(void);
+s32 func_0028EFC0(void);
+s32 func_00291970(s32);
+extern s128 D_0051EA10[], D_0051EA20[], D_0051EA30[], D_0051EA40[], D_0051EA50[];
 
 /* Matching devices: keep the packed parameters in v1 until extracting
    the flag, and hold random range limits in the original FP registers.
@@ -152,4 +160,25 @@ s128 func_0028F0B0(s128 arg0, s128 position, s128 arg2, s32 kind, s128 packed) {
     M2C_FIELD(state, AnyField *, 0).w = func_003480D0(D_004D1B00[kind].b);
     M2C_FIELD(state, s32 *, 4) = func_00342F38(D_004D1B00[kind].c);
     return 0;
+}
+
+void func_00291DA8(void) {
+    s32 done;
+
+    func_0019F300(func_001DA648(), D_0051EA10[0], D_0051EA20[0]);
+    while ((done = func_0019F340()) == 0) {
+        s32 slot = func_0028EFC0();
+        s128 name = func_0019F128(D_0051EA30[0]);
+        s128 pos = func_0019F128(D_0051EA40[0]);
+        s32 kind = func_00291970(low_word(func_0019F128(D_0051EA50[0])));
+        s128 value = vec_words(slot + 0x50, slot, done, done);
+
+        if (func_001A2BE0(name) == 0) {
+            if (slot == 0) {
+                break;
+            }
+            func_0028F0B0(name, pos, 0, kind, value);
+        }
+    }
+    func_0019F408();
 }
