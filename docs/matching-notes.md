@@ -347,6 +347,14 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
   function that goes to the next state at once calls itself with `return` (`func_0010B710`). `func_00105658`
 - **The ground at a position** (`include/ground.h`): two rays, from 5 above to 35 below and the other way round. `func_001217C0`
 
+### Which names to trust
+
+- Names of types and fields are guesses from how a value is used, unless a comment next to them gives evidence such as a text in the game.
+  `unk40` and `pad44` mean that nothing is known.
+- A type defined in one file belongs to that file. `Entry`, `State` or `Object` in two files are two different types.
+- `include/globals/D_XXXXXXXX.h` holds the structure of an object that several files share; use it instead of a structure of your own.
+  Vectors are `VecUnion` (`include/mmi.h`), pairs of 64 bits `Pair64` (`include/pair64.h`), handles `include/handle.h`.
+
 ## Fixed registers and empty assembly
 
 Many files in `src/written` tie variables to registers (`register s32 x __asm__("$4")`) or hold the compiler back with an empty
@@ -354,6 +362,16 @@ Many files in `src/written` tie variables to registers (`register s32 x __asm__(
 
 - Try them last. Look for the reason first: a wrong prototype, a `pure` function, the caller in the same file as the function it calls, a type that is
   too narrow, an inline function, the order of statements.
+- **Write the function again as ordinary C** instead of repairing the converted draft. Most of the fixed registers that were left disappeared that way:
+  - an array index in the loop (`table[i].x`) instead of a pointer that is counted up; the global itself each time instead of a copy;
+  - `switch` instead of labels and `goto`, also with two cases: it decides the order of the comparisons and whether the last call is a jump
+    (`func_00214138`, `func_0022D938`, `func_0014F7C0`);
+  - several short `if (...) return 0;` instead of one flag, or one condition with `||`: try both (`func_0028FEE0`, `func_00286E90`);
+  - a function that calls itself for the last child too, not a loop (`func_001CED48`);
+  - the value of an expression stored in a variable of its own before the call, when the order of the arguments differs (`func_00156C98`).
+- A stack frame that nothing uses can be a local array (`u8 unused[16]`), and a limit is `int_clamp` from `include/float_minmax.h`.
+- `bne` where the C gives `bnel` in front of a call: the called function stands earlier in the same source file. Put both into one file with
+  `tools/group_functions.py`.
 - After a match, take them out again, one after the other. More than a third were not needed: 733 files matched with about 1,700 of 4,126 taken out, 87 files with none.
 - Mark what is left with `matching device:` and say what it does.
 
