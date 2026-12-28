@@ -296,9 +296,9 @@ static inline void mat_identity(void *to) {
     s128 *row = to;
     s128 t;
 
-    __asm__ volatile("qmfc2 %0,$vf0\n\tprot3w %0,%0\n\tpcpyud %0,$0,%0\n\tsq %0,%4\n\tpcpyud %0,%0,$0\n\tsq %0,%2\n\t"
-                     "prot3w %0,%0\n\tsq %0,%1\n\tprot3w %0,%0\n\tsq %0,%3"
-                     : "=&r"(t), "=m"(row[0]), "=m"(row[1]), "=m"(row[2]), "=m"(row[3]));
+    __asm__ volatile("qmfc2 %0,$vf0\n\tprot3w %0,%0\n\tpcpyud %0,$0,%0\n\tsq %0,%1\n\tpcpyud %0,%0,$0\n\tsq %0,%2\n\t"
+                     "prot3w %0,%0\n\tsq %0,%3\n\tprot3w %0,%0\n\tsq %0,%4"
+                     : "=&r"(t), "=m"(row[3]), "=m"(row[1]), "=m"(row[0]), "=m"(row[2]));
 }
 
 #endif
