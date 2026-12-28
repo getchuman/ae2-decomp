@@ -1,33 +1,28 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "gs_packet.h"
 
-void *func_001C8570(void);
-void func_001C8658(s32, s32);
+GsEntry *func_001C8570(void);
+void func_001C8658(GsEntry *, s32);
 
-void func_0034B320(s32 arg0, s32 arg1) {
-    void *packet;
-    /* Matching device: keep the packet length in a0. */
-    register s32 length __asm__("$4");
+void func_0034B320(u32 arg0, u32 arg1) {
+    GsEntry *p = func_001C8570();
 
-    packet = func_001C8570();
-    M2C_FIELD(packet, u64 *, 0x10) = (u64) ((u32) (arg0));
-    M2C_FIELD(packet, u64 *, 0x20) = (u64) ((u32) (arg1));
-    length = 4;
-    M2C_FIELD(packet, s16 *, -0x10) = length;
-    M2C_FIELD(packet, s8 *, -0xD) = 0x10;
-    M2C_FIELD(packet, s8 *, -1) = 0x6C;
-    M2C_FIELD(packet, s8 *, -2) = 3;
-    M2C_FIELD(packet, s16 *, -4) = -0x8000;
-    M2C_FIELD(packet, s64 *, 0) = (s64) (((s64) 0x10000000 << 32) | 0x8002);
-    M2C_FIELD(packet, s64 *, 8) = 0xE;
-    M2C_FIELD(packet, s64 *, 0x18) = 0x1B;
-    M2C_FIELD(packet, s64 *, 0x28) = 0x1A;
-    M2C_FIELD(packet, s8 *, 0x3F) = 0x14;
-    M2C_FIELD(packet, s16 *, 0x3C) = 2;
-    M2C_FIELD(packet, s8 *, -5) = 0;
-    M2C_FIELD(packet, s8 *, 0x33) = 0;
-    M2C_FIELD(packet, s8 *, 0x37) = 0;
-    M2C_FIELD(packet, s8 *, 0x3B) = 0;
-    M2C_FIELD(packet, s8 *, 0x3E) = 0;
-    func_001C8658((s32) (packet + 0x40), 3);
+    p[-1].h[0] = 4;
+    p[-1].b[3] = 0x10;
+    p[-1].b[15] = 0x6C;
+    p[-1].b[14] = 3;
+    p[-1].h[6] = -0x8000;
+    p[-1].b[11] = 0;
+    p[0].l[0] = 0x1000000000008002LL;
+    p[0].l[1] = 0xE;
+    p[1].l[0] = arg0;
+    p[1].l[1] = 0x1B;
+    p[2].l[0] = arg1;
+    p[2].l[1] = 0x1A;
+    p[3].b[3] = 0;
+    p[3].b[7] = 0;
+    p[3].b[11] = 0;
+    p[3].b[15] = 0x14;
+    p[3].b[14] = 0;
+    p[3].h[6] = 2;
+    func_001C8658(p + 4, 3);
 }
