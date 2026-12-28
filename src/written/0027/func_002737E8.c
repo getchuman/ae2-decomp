@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "globals/D_004D08F0.h"
 
 void func_0019B358(s32);
 s32 func_001B79C0(s32);
@@ -11,8 +12,6 @@ s32 func_002C3258(s32);
 
 extern s32 D_003B2104[];
 extern M2C_UNK D_003E01C0[];
-typedef struct { u8 p0[0x8]; s32 f8; s32 fC; } T004D08F0;
-extern T004D08F0 D_004D08F0;
 
 void func_002737E8(s32 arg0) {
     f32 start;
@@ -34,10 +33,10 @@ void func_002737E8(s32 arg0) {
         frames = M2C_MEMBER(arg0, s32 *, 0x240);
     } else if (M2C_MEMBER(temp_a0, s8 *, 0x372) == 0) {
         if (M2C_MEMBER((void *)D_003E01C0, s32 *, 4) & 0x400) {
-            if (func_0026F938() == D_004D08F0.f8) {
+            if (func_0026F938() == D_004D08F0.unk8) {
                 goto block_14;
             }
-            if (func_0026F938() != D_004D08F0.fC) {
+            if (func_0026F938() != D_004D08F0.unkC) {
                 func_0019B358(0);
             } else {
             block_14:

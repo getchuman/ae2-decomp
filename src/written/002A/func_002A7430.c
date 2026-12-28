@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "globals/D_003E0660.h"
 s128 func_00144770(void);
 void func_00192E70(s32);
 void func_0019A6E0(s32, f32);
@@ -27,8 +28,6 @@ void func_002BF078(s32);
 s32 func_002C3C50(void);
 void func_002C3C60(s32, s32);
 
-typedef struct { u8 p0[0x8]; s32 f8; u8 p1[0x4]; } T003E0660;
-extern T003E0660 D_003E0660;
 extern s128 D_0051F320;
 extern s128 D_0051F330;
 extern s128 D_0051F340;
@@ -177,7 +176,7 @@ void func_002A7430(s32 arg0) {
                 if (check) goto change;
                 if (M2C_MEMBER(globals, s32 *, 0x78) != 0x1E) {
                     func_002C3C60(0x32, 1);
-                    D_003E0660.f8--;
+                    D_003E0660.unk8--;
                     func_0029B348(1);
                     flag = M2C_MEMBER(globals, u8 *, 0xCC);
                 }
@@ -194,8 +193,8 @@ void func_002A7430(s32 arg0) {
                     func_001B8488(1);
                     return;
                 } else {
-                    if (D_003E0660.f8 < 0) {
-                        D_003E0660.f8 = 0;
+                    if (D_003E0660.unk8 < 0) {
+                        D_003E0660.unk8 = 0;
                         func_0019B9B0(8);
                         return;
                     }

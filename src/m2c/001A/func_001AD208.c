@@ -1,4 +1,5 @@
 #include "common.h"
+#include "globals/D_003E0660.h"
 
 s32 func_001BB198(s32);
 s32 func_001BB1D8(s32);
@@ -6,8 +7,6 @@ s32 func_001BB1F8(s32);
 s32 func_001BB2A8(s32);
 s32 func_001BB3B8(s32);
 extern s8 D_003B216C[];
-typedef struct { u8 p0[0x4]; s32 f4; u8 p1[0x10]; s32 f18; } T003E0660;
-extern T003E0660 D_003E0660;
 
 s32 func_001AD208(s32 arg0) {
     s32 temp_s1;
@@ -19,7 +18,7 @@ s32 func_001AD208(s32 arg0) {
     temp_s3 = func_001BB1D8(arg0);
     temp_s2 = func_001BB2A8(arg0);
     temp_s4 = func_001BB1F8(arg0);
-    temp_s1 = D_003E0660.f4;
+    temp_s1 = D_003E0660.unk4;
     if (D_003B216C[0] == 0) {
         goto block_3;
     }
@@ -29,7 +28,7 @@ block_3:
         goto block_6;
     }
     var_v0 = 0x1F;
-    if (D_003E0660.f18 < 0x19) {
+    if (D_003E0660.unk18 < 0x19) {
         return var_v0;
     }
 block_6:
@@ -37,7 +36,7 @@ block_6:
         goto block_8;
     }
     var_v0 = 0x1F;
-    if (D_003E0660.f18 < 0x1B) {
+    if (D_003E0660.unk18 < 0x1B) {
         return var_v0;
     }
 block_8:

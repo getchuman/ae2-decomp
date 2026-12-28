@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "globals/D_003DD270.h"
 
 void func_00192E70(s32);
 s32 func_00192E78(void);
@@ -18,8 +19,6 @@ s128 func_001DB980(s32);
 s32 func_001DB9E0(s32);
 void func_00271178(s128);
 
-typedef struct { u8 p0[0x18]; f32 f18; f32 f1C; } T003DD270;
-extern T003DD270 D_003DD270;
 typedef struct { u8 p0[0xE0]; s32 fE0; s32 fE4; s32 fE8; s32 fEC; s32 fF0; s32 fF4; s32 fF8; s32 fFC; s32 f100; s32 f104; f32 f108; f32 f10C; } T004D08F0;
 extern T004D08F0 D_004D08F0;
 
@@ -62,12 +61,12 @@ check_hits:
     D_004D08F0.fFC = func_00198088();
     D_004D08F0.f100 = func_00198048();
     D_004D08F0.f104 = func_00198058();
-    D_004D08F0.f108 = (f32) D_003DD270.f18;
-    D_004D08F0.f10C = (f32) D_003DD270.f1C;
+    D_004D08F0.f108 = (f32) D_003DD270.unk18;
+    D_004D08F0.f10C = (f32) D_003DD270.unk1C;
     func_00192E70(0x2D);
     func_00198098(1, 0xFF, 0);
-    D_003DD270.f18 = 6.7108864e7f;
-    D_003DD270.f1C = 256.0f;
+    D_003DD270.unk18 = 6.7108864e7f;
+    D_003DD270.unk1C = 256.0f;
     D_004D08F0.fF4 = 0x53;
 update_colors:
     if (M2C_MEMBER(&D_003B20A0, s32 *, 0x60) != 0) {
@@ -108,8 +107,8 @@ restore_state:
     }
     func_00192E70(D_004D08F0.fF8);
     func_00198098(D_004D08F0.fFC, D_004D08F0.f100, D_004D08F0.f104);
-    D_003DD270.f18 = (f32) D_004D08F0.f108;
-    D_003DD270.f1C = (f32) D_004D08F0.f10C;
+    D_003DD270.unk18 = (f32) D_004D08F0.f108;
+    D_003DD270.unk1C = (f32) D_004D08F0.f10C;
 mark_inactive:
     D_004D08F0.fF0 = 0;
 tick_counter:

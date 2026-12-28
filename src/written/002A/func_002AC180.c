@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
+#include "globals/D_003B20A0.h"
 
 void func_00194508(s128, f32, f32);
 void func_001945A0(s128);
@@ -10,8 +11,6 @@ void func_001948F8(s128, u32, s32);
 void func_00194930(s128, f32);
 s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
 
-typedef struct { u8 p0[0x60]; s32 f60; s32 f64; } T003B20A0;
-extern T003B20A0 D_003B20A0;
 extern s32 D_00535970;
 extern f32 D_005366B0;
 extern f32 D_005366B4;
@@ -32,8 +31,8 @@ void func_002AC180(s32 arg0) {
     s32 phase;
 
     obj = arg0;
-    if ((D_003B20A0.f60 == 0) && (phase = M2C_FIELD(obj, s32 *, 0xA78), (phase != 0))) {
-        if (!(D_003B20A0.f64 & 1)) {
+    if ((D_003B20A0.unk60 == 0) && (phase = M2C_FIELD(obj, s32 *, 0xA78), (phase != 0))) {
+        if (!(D_003B20A0.flags & 1)) {
             switch (phase) {
             case 1:
                 timer = M2C_MEMBER(obj, f32 *, 0xA7C) - 1.0f;

@@ -3,9 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_scale_from_float.h"
-
-typedef struct { f32 a, b; s32 c; s32 id[3]; s32 u[2]; s128 at[3]; } State;
-extern State D_005DF420;
+#include "globals/D_005DF420.h"
 
 void func_0028FF80(s32 arg0, s32 arg1) {
     s128 offset;
@@ -47,10 +45,10 @@ void func_0028FF80(s32 arg0, s32 arg1) {
     }
     kind = M2C_MEMBER(arg0, s8 *, 0xA);
     if (kind < 3) {
-        matrix_scale(D_005DF420.b + 10.0f);
+        matrix_scale(D_005DF420.unk4 + 10.0f);
         index = M2C_MEMBER(arg0, s32 *, 0x7C);
-        if (D_005DF420.id[index] > 0) {
-            factors = D_005DF420.at[index];
+        if (D_005DF420.unkC[index] > 0) {
+            factors = D_005DF420.unk20[index];
             {
                 register s32 z __asm__("$4") = low_word(factors);
                 register s128 high __asm__("$2") = pcpyud(factors, factors);

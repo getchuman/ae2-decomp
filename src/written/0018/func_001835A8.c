@@ -5,22 +5,7 @@
 #include "vu0.h"
 #include "shape_matrix.h"
 #include "float_minmax.h"
-
-typedef struct {
-    s128 name;             /* 0x00 */
-    s128 texture;          /* 0x10 */
-    VecUnion center;       /* 0x20 */
-    s128 axis;             /* 0x30 */
-    u8 pad_40[0x24];
-    s32 state;             /* 0x64 */
-    u8 pad_68[4];
-    f32 grow;              /* 0x6C */
-    f32 turn;              /* 0x70 */
-    f32 swing;             /* 0x74 */
-    f32 size;              /* 0x78 */
-    u8 pad_7C[0x24];
-    s128 pos;              /* 0xA0 */
-} T005368D0;
+#include "globals/D_005368D0.h"
 
 typedef struct {
     VecUnion m[4];
@@ -40,7 +25,6 @@ void func_001C9380(s32, s128, f32);
 s32 func_00342F38(s128);
 s32 func_003480D0(s128);
 extern s32 D_00534430;
-extern T005368D0 D_005368D0;
 extern s32 D_003B2104[];
 
 void func_001835A8(void) {

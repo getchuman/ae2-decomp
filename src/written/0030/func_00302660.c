@@ -1,9 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "globals/D_004D7260.h"
 
-typedef struct { int kind; u8 pad[0x2C]; } Entry;
-extern Entry D_004D7260[];
 s128 func_0020BE98(s128, s128, s128);
 extern s128 D_00522C60[];
 extern s128 D_00522C70[];

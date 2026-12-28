@@ -1,13 +1,6 @@
 #include "script_stack.h"
+#include "globals/D_0053C078.h"
 
-typedef struct {
-    u8 pad[0x4C];
-    s32 icon, count;
-    u8 pad54[4];
-    f32 slide;
-} Counter;
-
-extern Counter D_0053C078;
 extern char D_00534688[];
 
 s32 func_00394048(char *, char *, ...);

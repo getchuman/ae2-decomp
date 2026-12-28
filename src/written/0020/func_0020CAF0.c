@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "globals/D_003EE4F0.h"
 
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_001C9108(Matrix *, f32);
@@ -10,17 +11,6 @@ void func_001C9178(Matrix *, f32);
 void func_001C91E8(Matrix *, f32);
 void func_0022CFC0(s128, s128);
 
-typedef struct {
-    u8 pad0[0x20];
-    s128 origin;
-    f32 angleX, angleY, angleZ;
-    u8 pad3C[4];
-    s128 start, end, delta;
-    u8 pad70[0x60];
-    s64 fD0, fD8, fE0, fE8, fF0, fF8, f100, f108;
-} T003EE4F0;
-
-extern T003EE4F0 D_003EE4F0;
 extern f32 D_0053525C;
 
 void func_0020CAF0(void) {
@@ -43,14 +33,14 @@ void func_0020CAF0(void) {
     vector = mat_apply(product, axis.v);
     direction.v = vector;
     position = vec_add(state->origin, direction.v);
-    state->fD0 = product[0].a;
-    state->fD8 = product[0].b;
-    state->fE0 = product[1].a;
-    state->fE8 = product[1].b;
-    state->fF0 = product[2].a;
-    state->fF8 = product[2].b;
-    state->f100 = product[3].a;
-    state->f108 = product[3].b;
+    state->unkD0 = product[0].a;
+    state->unkD8 = product[0].b;
+    state->unkE0 = product[1].a;
+    state->unkE8 = product[1].b;
+    state->unkF0 = product[2].a;
+    state->unkF8 = product[2].b;
+    state->unk100 = product[3].a;
+    state->unk108 = product[3].b;
     point.v = position;
     func_0022CFC0(state->origin, position);
 

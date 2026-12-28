@@ -1,14 +1,9 @@
 #include "common.h"
 #include "float_minmax.h"
-
-typedef struct {
-    u8 unk0[0xC];
-    s32 unkC;
-} Work;
+#include "globals/D_003E0660.h"
 
 void func_002466B0(void);
 
-extern Work D_003E0660;
 extern s32 D_003B2118[];
 
 void func_002C3C60(s32 amount, s32 whole) {

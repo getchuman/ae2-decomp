@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "globals/D_0048E300.h"
 
 s128 func_001B79C0(s32);
 void func_0020C308(s32, s32);
@@ -14,8 +15,6 @@ void func_00251170(s32);
 s32 func_002812C0(s128, s128, s128, f32);
 
 extern M2C_UNK D_003EE4F0[];
-typedef struct { u8 p0[0x36280]; s32 f36280; u8 p1[0x6EEC]; s32 f3D170; } T0048E300;
-extern T0048E300 D_0048E300;
 extern s128 D_0051B2A0;
 
 typedef struct {
@@ -79,12 +78,12 @@ void func_00254830(s32 arg0, s32 arg1) {
         func_001B79C0(9);
         func_001B79C0(0x38);
     block_14:
-        if (D_0048E300.f36280 == 1) {
+        if (D_0048E300.unk36280 == 1) {
             goto block_16;
         }
         goto block_22;
     block_16:
-        if (remaining != D_0048E300.f36280) {
+        if (remaining != D_0048E300.unk36280) {
             goto block_19;
         }
         func_001B79C0(0x26);
@@ -96,10 +95,10 @@ void func_00254830(s32 arg0, s32 arg1) {
         func_0020C308((s32) (void *)D_003EE4F0, 0xE2A84);
         return;
     block_22:
-        if (D_0048E300.f36280 != 2) {
+        if (D_0048E300.unk36280 != 2) {
             goto advance;
         }
-        D_0048E300.f3D170 = arg1;
+        D_0048E300.unk3D170 = arg1;
         func_0020C308((s32) (void *)D_003EE4F0, 0xE2A84);
     advance:
         entryOffset += 4;

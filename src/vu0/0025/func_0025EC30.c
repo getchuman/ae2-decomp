@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "globals/D_003E0660.h"
 Handle func_00248AC0(s128);
 void func_00249418(s32, s32);
 void func_00249950(s32, s32);
@@ -25,8 +26,6 @@ extern s128 D_0051BBA0;
 extern M2C_UNK D_0051BBB0[];
 extern s128 D_0051BBC0;
 extern s128 D_0051BBD0;
-typedef struct { u8 p0[0x8E4]; s8 f8E4; s8 f8E5; s8 f8E6; } T003E0660;
-extern T003E0660 D_003E0660;
 
 void func_0025EC30(s32 arg0) {
     s32 r;
@@ -69,11 +68,11 @@ void func_0025EC30(s32 arg0) {
                 func_0025E960(arg0, 0x99A1);
                 break;
             case 2:
-                if (D_003E0660.f8E6 == 0) {
+                if (D_003E0660.unk8E6 == 0) {
                     M2C_FIELD(arg0, s32 *, 0x420) = 1;
-                    func_002605F0(arg0, (s32) D_003E0660.f8E4, D_003E0660.f8E5 - 1);
+                    func_002605F0(arg0, (s32) D_003E0660.unk8E4, D_003E0660.unk8E5 - 1);
                     func_0025E960(arg0, 0x999A);
-                } else if (D_003E0660.f8E6 == 1) {
+                } else if (D_003E0660.unk8E6 == 1) {
                     M2C_FIELD(arg0, s32 *, 0x420) = 2;
                     func_0025E960(arg0, 0x99A2);
                 }

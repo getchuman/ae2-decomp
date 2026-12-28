@@ -1,9 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "globals/D_003E01C0.h"
 
 void func_003308F8(s32);
-typedef struct { u8 p0[0x8]; s64 f8; u8 p1[0x20]; f32 f30; } T003E01C0;
-extern T003E01C0 D_003E01C0;
 extern void *D_00535EC0;
 
 s32 func_0032F680(s32 arg0) {
@@ -22,7 +21,7 @@ s32 func_0032F680(s32 arg0) {
             var_v1 += 4;
         } while (var_v0 != 0);
     }
-    if ((D_003E01C0.f30 != 0.0f) || (D_003E01C0.f8 & 0xFF0)) {
+    if ((D_003E01C0.unk30 != 0.0f) || (D_003E01C0.unk8 & 0xFF0)) {
         M2C_MEMBER(D_00535EC0, s32 *, 0xA00) = 1;
     }
     if (M2C_MEMBER(D_00535EC0, s32 *, 0x20) & 1) {

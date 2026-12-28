@@ -4,12 +4,12 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "globals/D_003E01C0.h"
 s32 func_00281290(s128, s128);
 s32 func_002812C0(s128, s128, s128, f32);
 #include "any_field.h"
 #include "script_stack.h"
 typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
-typedef struct { u8 pad_00[0x7C]; s32 unk7C; f32 unk80; } T003E01C0;
 #define Fq(p, off) M2C_FIELD(p, VecUnion *, off)
 f32 func_001A2C40(f32);
 void func_001AE478(s32, s32);
@@ -32,7 +32,6 @@ void func_0029BC90(s32, s32, s32, f32);
 s32 func_002B8CF0(s32);
 s32 func_002C3258(s32);
 s32 func_002C3A50(void);
-extern T003E01C0 D_003E01C0;
 extern f32 D_00536650;
 extern f32 D_00536654;
 extern Globals D_003B20A0;

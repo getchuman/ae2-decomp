@@ -1,18 +1,6 @@
 #include "float_minmax.h"
-
-typedef struct {
-    s8 state, pattern, port, pad;
-    f32 time, strength;
-} Vibration;
-
-typedef struct {
-    u8 pad[0x14];
-    f32 length;
-    u8 small[8];
-    s32 loop;
-    u8 pad24[0x20];
-    u8 large[0xEC];
-} Pattern;
+#include "globals/D_0054DB90.h"
+#include "globals/D_00552790.h"
 
 typedef struct {
     s32 id, count;
@@ -20,8 +8,6 @@ typedef struct {
 } Motors;
 
 extern s32 D_003B2100[];
-extern Vibration D_00552790[];
-extern Pattern D_0054DB90[];
 extern Motors D_00552850;
 
 s32 func_002711F0(void);
@@ -48,10 +34,10 @@ void func_001C7E78(void) {
     D_00552850.count = 0;
     for (p = 0; p < 2; p++) {
         for (i = 0; i < 16; i++) {
-            Vibration *v = &D_00552790[i];
-            Pattern *pat = &D_0054DB90[v->pattern];
+            T00552790 *v = &D_00552790[i];
+            T0054DB90 *pat = &D_0054DB90[v->item];
             f32 t, value;
-            if ((u8)v->state < 2 || v->port != p || v->state != 2) {
+            if ((u8)v->used < 2 || v->kind != p || v->used != 2) {
                 continue;
             }
             t = v->time / pat->length;
@@ -74,7 +60,7 @@ void func_001C7E78(void) {
                 if (pat->loop) {
                     v->time = 0;
                 } else {
-                    v->state = 0;
+                    v->used = 0;
                 }
             }
             count[p]++;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "globals/D_003B20A0.h"
 
 void func_0018F4E0(void);
 void func_00192528(void);
@@ -45,8 +46,6 @@ s128 func_002C4798(s32);
 void func_00345E80(s32);
 void func_003489A8(void);
 void func_00353398(s32);
-typedef struct { u8 p0[0x60]; s32 f60; s32 f64; u8 p1[0x10]; s32 f78; u8 p2[0x3C]; s32 fB8; s32 fBC; s32 fC0; u8 p3[0x8]; s8 fCC; } T003B20A0;
-extern T003B20A0 D_003B20A0;
 extern s128 D_004FA1A0;
 extern s128 D_004FA1B0;
 extern s32 D_005346F0;
@@ -64,7 +63,7 @@ void func_0019CF50(void) {
 block_3:
     func_0019B6B0();
 block_4:
-    if (!(D_003B20A0.f60 & 2)) {
+    if (!(D_003B20A0.unk60 & 2)) {
         goto block_7;
     }
     func_0019B800();
@@ -85,13 +84,13 @@ block_7:
     func_001D82E0();
     func_0018F4E0();
     func_00345E80(1);
-    if (D_003B20A0.fB8 == 0) {
+    if (D_003B20A0.unkB8 == 0) {
         goto block_9;
     }
     func_001DB098(1, 0xA);
     goto block_12;
 block_9:
-    if (!(D_003B20A0.f64 & 4)) {
+    if (!(D_003B20A0.flags & 4)) {
         goto block_11;
     }
     func_001DB098(0, 2);
@@ -110,7 +109,7 @@ block_12:
 block_14:
     func_0028EB58(4);
     func_001D8298();
-    if (D_003B20A0.fCC == 0) {
+    if (D_003B20A0.unkCC == 0) {
         goto block_16;
     }
     func_001BD328();
@@ -131,14 +130,14 @@ block_16:
     func_001AF3B0();
     func_00193DB0();
     func_001D30E0();
-    if (D_003B20A0.f64 & 0x8001) {
+    if (D_003B20A0.flags & 0x8001) {
         goto block_27;
     }
     var_a0 = 0x10;
-    if (D_003B20A0.f64 & 4) {
+    if (D_003B20A0.flags & 4) {
         goto block_21;
     }
-    if (!(D_003B20A0.f64 & 8)) {
+    if (!(D_003B20A0.flags & 8)) {
         goto block_20;
     }
     func_001DAFF8(0x21, 0);
@@ -146,7 +145,7 @@ block_16:
     goto block_24;
 block_20:
     var_a0 = 0x20;
-    if (!(D_003B20A0.f64 & 0x10)) {
+    if (!(D_003B20A0.flags & 0x10)) {
         goto block_23;
     }
 block_21:
@@ -157,7 +156,7 @@ block_23:
     func_00291050(6);
     func_001D82C0();
 block_24:
-    if (D_003B20A0.f64 != 0) {
+    if (D_003B20A0.flags != 0) {
         goto block_26;
     }
     func_002C4798(6);
@@ -167,19 +166,19 @@ block_26:
     func_00299098(6, 0);
 block_27:
     func_001C4D20();
-    if (D_003B20A0.f64 & 0x8001) {
+    if (D_003B20A0.flags & 0x8001) {
         goto block_46;
     }
-    func_001B6648(D_003B20A0.fBC, D_004FA1A0);
-    func_001B6648(D_003B20A0.fC0, D_004FA1B0);
-    if (D_003B20A0.f64 & 0x20) {
+    func_001B6648(D_003B20A0.unkBC, D_004FA1A0);
+    func_001B6648(D_003B20A0.unkC0, D_004FA1B0);
+    if (D_003B20A0.flags & 0x20) {
         goto block_38;
     }
     var_a0_2 = 0x10;
-    if (D_003B20A0.f64 & 4) {
+    if (D_003B20A0.flags & 4) {
         goto block_34;
     }
-    if (!(D_003B20A0.f64 & 8)) {
+    if (!(D_003B20A0.flags & 8)) {
         goto block_33;
     }
     func_001DAEA0(0x21, 0);
@@ -187,30 +186,30 @@ block_27:
     goto block_38;
 block_33:
     var_a0_2 = 0x20;
-    if (!(D_003B20A0.f64 & 0x10)) {
+    if (!(D_003B20A0.flags & 0x10)) {
         goto block_36;
     }
 block_34:
     func_001DAEA0(var_a0_2, 0);
     goto block_38;
 block_36:
-    if (D_003B20A0.f64 & 0x40) {
+    if (D_003B20A0.flags & 0x40) {
         goto block_39;
     }
     func_001DAEA0(0, 0);
     func_00291050(5);
 block_38:
 block_39:
-    var_v0 = D_003B20A0.f64 & 0x8001;
-    if (D_003B20A0.f64 != 0) {
+    var_v0 = D_003B20A0.flags & 0x8001;
+    if (D_003B20A0.flags != 0) {
         goto block_41;
     }
     func_002C4798(5);
 block_41:
-    if ((D_003B20A0.f64 & 0x8001) == 0) {
+    if ((D_003B20A0.flags & 0x8001) == 0) {
         goto block_43;
     }
-    if (!(D_003B20A0.f64 & 0x24)) {
+    if (!(D_003B20A0.flags & 0x24)) {
         goto block_44;
     }
 block_43:
@@ -223,13 +222,13 @@ block_44:
     func_0027A148(5);
     func_001D8268();
     func_001AF340();
-    if (D_003B20A0.fCC == 0) {
+    if (D_003B20A0.unkCC == 0) {
         goto block_46;
     }
     func_001BD1A0();
 block_46:
     func_001985C0();
-    if (D_003B20A0.f78 != 0x1E) {
+    if (D_003B20A0.type != 0x1E) {
         goto block_48;
     }
     func_0019E678();

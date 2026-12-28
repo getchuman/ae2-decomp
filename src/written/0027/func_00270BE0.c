@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "globals/D_004D08F0.h"
 
 s32 func_001B79C0(s32);
 void func_001C9D38(s32, s32, s128);
@@ -17,8 +18,6 @@ s128 func_00271268(s32);
 void func_002C3A20(s32);
 
 extern M2C_UNK D_004CBAF0[];
-typedef struct { u8 p0[0x8]; s32 f8; u8 p1[0x4]; } T004D08F0;
-extern T004D08F0 D_004D08F0;
 
 s32 func_00270BE0(s32 arg0, void *arg1) {
     /* Mixed member and field accesses preserve the order of the camera state copies. */
@@ -26,14 +25,14 @@ s32 func_00270BE0(s32 arg0, void *arg1) {
     f32 old_a, old_b;
     void *camera;
 
-    camera = (void *)D_004CBAF0 + (D_004D08F0.f8 * 0x270);
+    camera = (void *)D_004CBAF0 + (D_004D08F0.unk8 * 0x270);
     if (arg0 != 0) {
         if (func_00271148() != 0) {
             return -1;
         }
         {
             func_002701D0(-2, 2, arg1);
-            func_00270608(D_004D08F0.f8, 0.0f, 0);
+            func_00270608(D_004D08F0.unk8, 0.0f, 0);
             func_002C3A20(1);
             old_a = M2C_MEMBER(camera, f32 *, 0x214);
             old_b = M2C_MEMBER(camera, f32 *, 0x1DC);

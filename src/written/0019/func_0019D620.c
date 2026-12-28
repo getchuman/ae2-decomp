@@ -1,11 +1,7 @@
 #include "common.h"
 #include "float_minmax.h"
+#include "globals/D_003B20A0.h"
 
-typedef struct {
-    u8 pad0[0x64];
-    s32 flags, next, current;
-} State;
-extern State D_003B20A0;
 extern s32 D_003B2108[];
 
 void func_0019D620(s32 value) {

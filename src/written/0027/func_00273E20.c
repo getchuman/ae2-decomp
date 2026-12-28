@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "globals/D_004D08F0.h"
 
 f32 func_001A2D50(f32);
 s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
@@ -11,8 +12,6 @@ s32 func_002C3208(void);
 s32 func_002C3258(s32);
 
 extern f32 D_003E0230[];
-typedef struct { u8 p0[0x60]; s32 f60; s32 f64; f32 f68; } T004D08F0;
-extern T004D08F0 D_004D08F0;
 extern M2C_UNK D_004D0A70[];
 
 void func_00273E20(s32 arg0) {
@@ -78,8 +77,8 @@ block_4:
     func_002710C8(M2C_MEMBER(arg0, s32 *, 0x58), 0, (s128) 0);
     goto block_8;
 block_7:
-    D_004D08F0.f60 = 0;
-    D_004D08F0.f64 = 0;
+    D_004D08F0.unk60 = 0;
+    D_004D08F0.unk64 = 0;
 block_8:
     temp_f20 = -M2C_MEMBER(arg0, f32 *, 0xA8);
     temp_f21 = M2C_MEMBER(arg0, f32 *, 0xA0);
@@ -157,14 +156,14 @@ block_28:
     var_f2 = 0.85f;
 block_31:
 block_32:
-    temp_a1 = D_004D08F0.f64;
+    temp_a1 = D_004D08F0.unk64;
     if (temp_a1 != 0) {
         goto block_34;
     }
-    temp_a2 = D_004D08F0.f60;
+    temp_a2 = D_004D08F0.unk60;
     goto block_37;
 block_34:
-    if (D_004D08F0.f68 != 0.0f) {
+    if (D_004D08F0.unk68 != 0.0f) {
         goto block_49;
     }
     var_f0_3 = M2C_MEMBER(arg0, f32 *, 0x21C) * var_f2;
@@ -201,11 +200,11 @@ block_47:
     M2C_MEMBER(arg0, f32 *, 0x21C) = var_f0_3;
 block_48:
 block_49:
-    temp_a1_2 = D_004D08F0.f64;
+    temp_a1_2 = D_004D08F0.unk64;
     if (temp_a1_2 != 0) {
         goto block_51;
     }
-    temp_a2_2 = D_004D08F0.f60;
+    temp_a2_2 = D_004D08F0.unk60;
     goto block_67;
 block_51:
     if (M2C_MEMBER(temp_s2, s32 *, 0x97C) != 0) {
@@ -223,7 +222,7 @@ block_51:
     if (temp_s1 == 0x17) {
         goto block_70;
     }
-    if (D_004D08F0.f68 != 0.0f) {
+    if (D_004D08F0.unk68 != 0.0f) {
         goto block_70;
     }
     if (M2C_MEMBER(arg0, s32 *, 0x130) < 0x29) {
@@ -296,7 +295,7 @@ block_70:
 block_75:
     M2C_MEMBER(arg0, s128 *, 0x110) = (s128) M2C_MEMBER(arg0, s128 *, 0x90);
 block_76:
-    temp_f0_5 = M2C_MEMBER(arg0, f32 *, 0x218) + M2C_MEMBER(arg0, f32 *, 0x21C) + D_004D08F0.f68 + 6.2831851f;
+    temp_f0_5 = M2C_MEMBER(arg0, f32 *, 0x218) + M2C_MEMBER(arg0, f32 *, 0x21C) + D_004D08F0.unk68 + 6.2831851f;
     M2C_MEMBER(arg0, f32 *, 0x214) = (f32) (float_mod(temp_f0_5, 6.2831851f));
     return;
 }

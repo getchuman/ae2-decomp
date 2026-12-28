@@ -1,30 +1,9 @@
 #include "common.h"
 #include "float_minmax.h"
 #include "mmi.h"
+#include "globals/D_003B20A0.h"
+#include "globals/D_0054A8D0.h"
 
-typedef struct {
-    u8 pad[0x14];
-    s32 frame;
-    f32 fade;
-    u8 pad1C[8];
-    s32 mode;
-    u8 pad28[8];
-    s32 index;
-    u8 pad34[0x1C];
-    s32 next;
-} Scene;
-
-typedef struct {
-    u8 pad[0x15];
-    s8 active;
-    u8 pad16[0x6E];
-    s32 state;
-    u8 pad88[0x45];
-    s8 flag;
-} Globals;
-
-extern Scene D_0054A8D0;
-extern Globals D_003B20A0;
 extern s32 D_003E06B0[];
 extern s8 D_00534F00;
 static s8 stages[10] = {9, 0, 10, 0, 11, 0, 12, 0, 13, 0};
@@ -49,10 +28,10 @@ void func_001A5918(s32);
 
 void func_001BFFE0(void) {
     s32 phase, start;
-    Scene *scene;
+    T0054A8D0 *scene;
 
     D_0054A8D0.frame++;
-    if (D_0054A8D0.mode == 3 && D_0054A8D0.frame > 0) {
+    if (D_0054A8D0.unk24 == 3 && D_0054A8D0.frame > 0) {
         func_001BE2B8(5);
         return;
     }
@@ -64,10 +43,10 @@ void func_001BFFE0(void) {
     if (func_001C9F90() == 1) {
         f32 t = float_clamp(D_0054A8D0.frame * D_0052DEC0, 0.0f, 1.0f);
         func_001B9038(D_003E06B0[0], 1.0f - t);
-        if (D_0054A8D0.mode) {
+        if (D_0054A8D0.unk24) {
             /* Preserve the timing of the fade read. */
-            f32 value = ((volatile Scene *)&D_0054A8D0)->fade;
-            D_0054A8D0.fade = float_min((value + D_0052DEC4) * D_0052DEC8, 1.0f);
+            f32 value = ((volatile T0054A8D0 *)&D_0054A8D0)->unk18;
+            D_0054A8D0.unk18 = float_min((value + D_0052DEC4) * D_0052DEC8, 1.0f);
         }
     }
     phase = func_001C9F90();
@@ -76,13 +55,13 @@ void func_001BFFE0(void) {
     }
     func_001C77E8();
     scene = &D_0054A8D0;
-    if (scene->mode == 0) {
+    if (scene->unk24 == 0) {
         func_001A4300(stages[D_00534F04]);
         func_001A4340(1, 0);
         func_0019B9B0(11);
         D_00534F04 = (D_00534F04 + 1) % 10;
         return;
-    } else switch (scene->mode) {
+    } else switch (scene->unk24) {
     case 1:
         D_005364AC = 0;
         D_003B20A0.active = 1;
@@ -91,14 +70,14 @@ void func_001BFFE0(void) {
             func_0023B0D8();
             D_003B20A0.flag = 0;
         }
-        if (D_0054A8D0.next) {
+        if (D_0054A8D0.timer) {
             func_0019BC10();
             D_00534F00 = 3;
         } else {
             func_0018DB10(1);
         }
         func_001BCD78();
-        if (D_0054A8D0.next) {
+        if (D_0054A8D0.timer) {
             D_003B20A0.state = 10;
             func_0019BB68(10);
             /* Preserve the transition call. */
@@ -110,7 +89,7 @@ void func_001BFFE0(void) {
         break;
     case 2:
         D_003B20A0.active = 1;
-        scene->index = 0;
+        scene->state = 0;
         func_001BE2B8(3);
         return;
     case 3:

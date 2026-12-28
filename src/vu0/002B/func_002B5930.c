@@ -3,11 +3,10 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "globals/D_003E01C0.h"
 extern f32 D_00535944;
 extern s8 D_00535959;
 extern s128 D_004D5320[];
-typedef struct { u8 unk0[0x76]; s8 unk76; s32 unk78; } S1C0;
-extern S1C0 D_003E01C0;
 
 f32 func_001A2C40(f32);
 s32 func_002AC478(s32, s32);

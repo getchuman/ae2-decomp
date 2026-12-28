@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "globals/D_003E01C0.h"
 
 f32 func_001A2C40(f32);
 s32 func_001B79C0(s32);
@@ -28,8 +29,6 @@ void func_002B95F8(s32);
 u32 func_002C3C30(void);
 f32 func_002C3F00(u32);
 
-typedef struct { u8 p0[0x50]; s128 f50; s128 f60; u8 p1[0x8]; s32 f78; u8 p2[0x4]; f32 f80; } T003E01C0;
-extern T003E01C0 D_003E01C0;
 typedef struct { f32 f0; u8 p0[0x4]; f32 f8; u8 p1[0x4]; } T004D5310;
 extern T004D5310 D_004D5310;
 extern s128 D_004D5320;
@@ -71,12 +70,12 @@ void func_002B9D90(s32 arg0) {
     s32 var_s3;
     s32 var_v0;
 
-    temp_f23 = D_003E01C0.f80;
-    temp_a0 = vec_normalize(D_003E01C0.f50);
-    temp_v1 = vec_normalize(D_003E01C0.f60);
+    temp_f23 = D_003E01C0.unk80;
+    temp_a0 = vec_normalize(D_003E01C0.unk50);
+    temp_v1 = vec_normalize(D_003E01C0.unk60);
     var_f22 = vec_x(vec_dot(temp_a0, temp_v1));
     var_f21 = low_float(pcpyud_a0(vec_cross(temp_a0, temp_v1)));
-    if (D_003E01C0.f78 == 0) {
+    if (D_003E01C0.unk78 == 0) {
         M2C_MEMBER(arg0, s32 *, 0xC40) = 0;
     }
     if ((u32) (M2C_MEMBER(arg0, s32 *, 0x510) - 0x8A) < 2U) {
@@ -211,8 +210,8 @@ block_8:
                     func_002816E0((void *)func_002812C0(D_0051F8F0, (s128) 0, (s128) 0, (random_unit() * 0.1f) + 0.3f), arg0 + 0x6D0, 0, 0, (s128) 0);
                 }
             }
-            if (D_003E01C0.f78 >= (M2C_MEMBER(arg0, s32 *, 0xC40) + 4)) {
-                M2C_MEMBER(arg0, s32 *, 0xC40) = (s32) D_003E01C0.f78;
+            if (D_003E01C0.unk78 >= (M2C_MEMBER(arg0, s32 *, 0xC40) + 4)) {
+                M2C_MEMBER(arg0, s32 *, 0xC40) = (s32) D_003E01C0.unk78;
                 func_002C3C30();
                 if (M2C_MEMBER(arg0, s8 *, 0x10C0) != 0) {
                     func_001B79C0(0x1801);

@@ -1,12 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "globals/D_003E01C0.h"
 
 M2C_UNK func_001B79C0();
 f32 func_003336B8();
 extern void *D_003B3B1C[];
-typedef struct { u8 p0[0x4]; s32 f4; u8 p1[0x8]; } T003E01C0;
-extern T003E01C0 D_003E01C0;
 extern void *D_00535A80;
 
 s32 func_00182958(void) {
@@ -28,7 +27,7 @@ s32 func_00182958(void) {
         }
     }
     var_f20 = func_003336B8(6);
-    if (D_003E01C0.f4 & 0x6000) {
+    if (D_003E01C0.pressed & 0x6000) {
         var_f20 = 1.0f;
         func_001B79C0(0x16);
     }
@@ -48,7 +47,7 @@ block_9:
         M2C_FIELD(temp_s0, u32 *, 0) = int_clamp(temp_a1, 0, 4);
         return 1;
     }
-    if (D_003E01C0.f4 & 0x9008) {
+    if (D_003E01C0.pressed & 0x9008) {
         func_001B79C0(5, temp_a1);
         return 1;
     }

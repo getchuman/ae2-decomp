@@ -4,17 +4,16 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-typedef struct { s128 at; s8 on; s8 u11[0x11F]; } Slot;
-extern Slot D_0054DB90[];
+#include "globals/D_0054DB90.h"
 
 s32 func_001C7A18(s128 *arg0, s32 arg1) {
     s32 n = 0;
     s32 i;
 
     for (i = 0; i < 0x40 && n < arg1; i++) {
-        if (D_0054DB90[i].on != 0) {
+        if (D_0054DB90[i].unk10 != 0) {
             n++;
-            *arg0++ = D_0054DB90[i].at;
+            *arg0++ = D_0054DB90[i].name;
         }
     }
     return n;

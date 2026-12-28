@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "globals/D_003E0660.h"
 s32 func_0019F030(s32);
 void func_0019F088(s32);
 s128 func_0019F128(s128);
@@ -11,8 +12,6 @@ s32 func_001A3868(s32, s32, s32);
 s32 func_00306C98(void);
 void func_00306CD0(s32);
 
-typedef struct { u8 pad[0x290]; s32 times[3]; } Save;
-extern Save D_003E0660;
 typedef struct { s128 f0; s128 f10; s128 f20; s128 f30; u8 gap[0x20]; s128 lists[15], names[15]; } T004D7B70;
 extern T004D7B70 D_004D7B70;
 extern M2C_UNK D_004D84E0[];

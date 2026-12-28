@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "globals/D_005FE7E0.h"
 s128 func_001A41B0(s32);
 void func_001B2608(s32, s128, s32);
 s32 func_0034DAF0(s32, s32, s32);
@@ -10,8 +11,6 @@ void func_0034E558(s32);
 extern s32 D_00535F28;
 extern M2C_UNK D_00535F30[];
 extern M2C_UNK D_005E7FB0[];
-typedef struct { u8 p0[0xC]; u16 fC; u8 p1[0x2]; } T005FE7E0;
-extern T005FE7E0 D_005FE7E0;
 
 s32 func_0034E620(s32 arg0, s32 arg1, s32 arg2) {
     s32 tmp43;
@@ -44,6 +43,6 @@ s32 func_0034E620(s32 arg0, s32 arg1, s32 arg2) {
         tmp38 = M2C_MEMBER(temp_s1, s128 *, 0);
         func_001B2608(D_00535F28, tmp38, var_s0 + 1);
     }
-    D_005FE7E0.fC = (u16) (D_005FE7E0.fC + 1);
+    D_005FE7E0.unkC = (u16) (D_005FE7E0.unkC + 1);
     return var_s0;
 }

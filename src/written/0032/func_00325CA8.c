@@ -1,18 +1,9 @@
 #include "common.h"
 #include "mmi.h"
+#include "globals/D_004DAFC0.h"
 
 void func_00326100(void);
 void func_00326738(s32, s128, s128, s128, s32);
-
-typedef struct {
-    u8 pad[0xC];
-    float offset;
-    u8 reserved[0x24];
-    int timer;
-    u8 gap[0x18];
-    int state;
-} Slide;
-extern Slide D_004DAFC0;
 
 int func_00325CA8(int sprite, int x, int y, int w, int h, int duration, float rate) {
     s128 coords, scale;

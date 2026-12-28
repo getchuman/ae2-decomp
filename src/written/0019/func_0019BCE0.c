@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "globals/D_003E0660.h"
 
 void func_00188D88(void);
 void func_0018A008(void);
@@ -44,8 +45,6 @@ void func_0039CDA0(s32);
 typedef struct { void (*update)(void); u8 unk4[16]; } Entry;
 extern Entry D_003DD038[];
 extern M2C_UNK D_003DD560[];
-typedef struct { u8 p0[0x2C]; s32 f2C; } T003E0660;
-extern T003E0660 D_003E0660;
 extern struct { s32 count; } D_00534734;
 
 s32 func_0019BCE0(void) {
@@ -62,7 +61,7 @@ s32 func_0019BCE0(void) {
     func_003530D0();
     func_001C8510();
     func_001C8DE8();
-    D_003E0660.f2C = (s32) (D_003E0660.f2C + 1);
+    D_003E0660.unk2C = (s32) (D_003E0660.unk2C + 1);
     if (M2C_FIELD(&D_003B20A0, s32 *, 0x70) != 0) {
         func_001A2430();
         if (func_001A2458() == 0) {

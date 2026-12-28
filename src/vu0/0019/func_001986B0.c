@@ -1,10 +1,9 @@
 #include "common.h"
 #include "float_minmax.h"
+#include "globals/D_0053C078.h"
 
 void func_0019AEE0(s32);
 void func_0019B3B0(void);
-typedef struct { s32 f0; s32 f4; u8 p0[0x60]; s32 f68; s32 f6C; f32 f70; } T0053C078;
-extern T0053C078 D_0053C078;
 
 void func_001986B0(void) {
     s8 *var_s0;
@@ -14,20 +13,20 @@ void func_001986B0(void) {
 
     var_s1 = (void *)&D_0053C078;
     var_s0 = (void *)&D_0053C078;
-    if (D_0053C078.f0 > 0) {
-        D_0053C078.f0 = (s32) (D_0053C078.f0 - 1);
+    if (D_0053C078.unk0 > 0) {
+        D_0053C078.unk0 = (s32) (D_0053C078.unk0 - 1);
     }
-    if (D_0053C078.f4 > 0) {
-        D_0053C078.f4 = (s32) (D_0053C078.f4 - 1);
+    if (D_0053C078.unk4 > 0) {
+        D_0053C078.unk4 = (s32) (D_0053C078.unk4 - 1);
     }
-    if (D_0053C078.f68 == 0) {
-        var_f21 = D_0053C078.f70;
+    if (D_0053C078.unk68 == 0) {
+        var_f21 = D_0053C078.unk70;
         var_f20 = 1.0f;
         if (var_f21 < 1.0f) {
-            func_0019AEE0(D_0053C078.f6C);
-            D_0053C078.f70 = float_min(var_f21 + 0.3f, 1.0f);
+            func_0019AEE0(D_0053C078.unk6C);
+            D_0053C078.unk70 = float_min(var_f21 + 0.3f, 1.0f);
         }
     }
-    D_0053C078.f68 = 0;
+    D_0053C078.unk68 = 0;
     func_0019B3B0();
 }

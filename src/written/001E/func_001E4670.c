@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "globals/D_00553730.h"
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
 #include "float_minmax.h"
@@ -34,8 +35,6 @@ extern ScriptValue D_00511800;
 extern ScriptValue D_00511810;
 extern ScriptValue D_00511820;
 extern ScriptValue D_00511830;
-typedef struct { u8 p0[0x10]; f32 f10; f32 f14; u8 p1[0x18]; s32 f30; } T00553730;
-extern T00553730 D_00553730;
 extern f32 D_00553748[];
 
 static inline s32 spawn(s128 zero, s128 a, s128 b, s32 who, s32 index) {
@@ -67,12 +66,12 @@ s32 func_001E4670(s32 arg0, s32 arg1) {
         return -1;
     }
     func_001DA8C0(arg0, 2);
-    M2C_MEMBER(temp_s3, f32 *, 0x48) = (f32) D_00553730.f10;
+    M2C_MEMBER(temp_s3, f32 *, 0x48) = (f32) D_00553730.unk10;
     temp_a0 = M2C_MEMBER(((slot * 4) + (void *)&D_003B20A0), s32 *, 0xA8);
     M2C_MEMBER(arg1, s32 *, 0) = temp_a0;
-    M2C_MEMBER(temp_s3, f32 *, 0x4C) = (f32) (2.0f * D_00553730.f10);
+    M2C_MEMBER(temp_s3, f32 *, 0x4C) = (f32) (2.0f * D_00553730.unk10);
     M2C_MEMBER(arg1, E32 *, 4) = func_00202290(temp_a0, temp_s2);
-    M2C_MEMBER(arg1, s32 *, 0x20) = (s32) D_00553730.f30;
+    M2C_MEMBER(arg1, s32 *, 0x20) = (s32) D_00553730.unk30;
     M2C_MEMBER(arg1, s32 *, 0x24) = 0;
     M2C_MEMBER(arg1, s32 *, 0x28) = 0;
     M2C_MEMBER(arg1, s32 *, 0x2C) = 0;
@@ -86,7 +85,7 @@ s32 func_001E4670(s32 arg0, s32 arg1) {
     M2C_MEMBER(arg1, s32 *, 0x48) = func_00208750(M2C_MEMBER(arg1, E32 *, 0x40), D_00511800.q);
     M2C_MEMBER(arg1, E32 *, 0x4C) = func_00208750(M2C_MEMBER(arg1, E32 *, 0x40), D_00511810.q);
     model = M2C_MEMBER(arg1, E32 *, 0x40);
-    scale = D_00553730.f14;
+    scale = D_00553730.unk14;
     matrix_push();
     matrix_identity();
     matrix_scale(scale);

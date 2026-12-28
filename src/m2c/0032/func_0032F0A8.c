@@ -1,7 +1,5 @@
 #include "common.h"
-
-typedef struct { s32 key; s32 value; s32 a; s32 b; } Entry;
-extern Entry D_004DDA08[];
+#include "globals/D_004DDA08.h"
 
 s32 func_0032F0A8(s32 arg0) {
     s32 i;

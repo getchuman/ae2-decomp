@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "globals/D_00554C20.h"
 s32 func_00192458(s32, s128, f32);
 s32 func_001DA6F8(s32);
 s128 func_001DA980(s32, s32, s128);
@@ -13,9 +14,6 @@ s32 func_00206008(s32, s32);
 s128 func_00207D60(s32);
 s32 func_00208480(s32, s128);
 s32 func_002C3208(void);
-
-typedef struct { u8 p0[0x30]; f32 distance; u8 p1[12]; s128 f40; u8 p2[12]; s32 limit; } T00554C20;
-extern T00554C20 D_00554C20;
 
 /* Matching device: hold the settings address in v0 for the distance
  * check and retain the original saved registers across the calls. */
@@ -44,7 +42,7 @@ s32 func_00205DC0(s32 arg0, s32 arg1) {
     temp_v0 = M2C_FIELD(var_s1, s32 *, 0x74) + var_s0;
     M2C_FIELD(var_s1, s32 *, 0x74) = temp_v0;
     if (temp_v0 == 0) {
-        func_00208480(var_s4, D_00554C20.f40);
+        func_00208480(var_s4, D_00554C20.unk40);
         if (M2C_FIELD(var_s1, s32 *, 0x20) == 0) {
             M2C_FIELD(var_s1, s32 *, 0x20) = func_00192458(0x2553, var_s3, 1.0f);
         }

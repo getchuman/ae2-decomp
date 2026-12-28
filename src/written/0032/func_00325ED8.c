@@ -1,16 +1,9 @@
 #include "common.h"
 #include "mmi.h"
+#include "globals/D_004DAFC0.h"
 
 void func_00326100(void);
 void func_00326738(s32, s128, s128, s128, s32);
-
-typedef struct {
-    u8 pad[0x34];
-    int timer, alpha;
-    u8 reserved[0x14];
-    int state;
-} Fade;
-extern Fade D_004DAFC0;
 
 int func_00325ED8(int sprite, int x, int y, int w, int h, int rate, int duration) {
     s128 coords, scale;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "globals/D_003B20A0.h"
 
 typedef struct {
     u32 kind;
@@ -27,10 +28,6 @@ void func_0035E1A0(s32, s32);
 void func_0035E1C0(s32, s32);
 void func_0035E1E0(s32, s32);
 
-typedef struct { u8 p0[0x7C]; s32 f7C; } T003B20A0;
-extern T003B20A0 D_003B20A0;
-
-
 void func_0035E718(File *file) {
     s32 groups = file->count;
     Group *group;
@@ -49,7 +46,7 @@ void func_0035E718(File *file) {
             switch (entry->kind) {
             case 0x444D53:
             case 0x534D56:
-                index = func_0035E018((s32)file + entry->offset, group->name, D_003B20A0.f7C | 0x80000);
+                index = func_0035E018((s32)file + entry->offset, group->name, D_003B20A0.index | 0x80000);
                 break;
             case 0x504F44:
                 func_0035E1A0(index, (s32)file + entry->offset);

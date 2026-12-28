@@ -4,15 +4,14 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-typedef struct { s128 name; s16 u; s8 v; s8 w[0x1D]; } Item;
-extern Item D_003DC5E0[];
+#include "globals/D_003DC5E0.h"
 
 s32 func_0018EA88(s128 arg0) {
-    Item *p;
+    T003DC5E0 *p;
 
     for (p = D_003DC5E0; vec_is_nonzero(p->name); p++) {
         if (vec_equal(p->name, arg0)) {
-            return p->v;
+            return p->unk12;
         }
     }
     return 0;

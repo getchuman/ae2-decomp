@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "globals/D_003E01C0.h"
 
 static inline u8 *element_4(void *base, s32 i) { return (u8 *) base + i * 0x4; }
 f32 func_001A2C40(f32);
@@ -17,8 +18,6 @@ void func_002C3F98(s32, s32);
 extern s32 D_003B2104[];
 typedef struct { s32 masks[2]; } MaskPair;
 extern MaskPair D_00535930[];
-typedef struct { u8 p0[0x78]; s32 f78; } T003E01C0;
-extern T003E01C0 D_003E01C0;
 extern s128 D_0051EF60;
 
 typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
@@ -95,7 +94,7 @@ block_24:
                             func_00272058(0xF, 0.3f, 15.0f, 0.0f);
                             func_001B79C0(0x1C5);
                         }
-                        M2C_FIELD(arg0, s32 *, 0xC40) = (s32) D_003E01C0.f78;
+                        M2C_FIELD(arg0, s32 *, 0xC40) = (s32) D_003E01C0.unk78;
                         M2C_FIELD(arg0, s32 *, 0x890) = func_002C3C28();
                         goto block_37;
                     }
