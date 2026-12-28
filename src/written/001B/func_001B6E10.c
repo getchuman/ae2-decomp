@@ -50,8 +50,8 @@ extern char D_00534E78[];
 extern s32 D_00536450;
 extern s32 D_0053F5A0[];
 extern u8 D_0053F5C0[];
-extern u8 D_001B76D0[];
 
+s32 func_001B76D0(s32);
 void func_001B7118(void);
 void func_001B7250(s32);
 void func_001B7288(s32, s32);
@@ -117,7 +117,7 @@ void func_001B6E10(void) {
         }
         D_00536450 = func_0039C920(arg);
         func_0039C940(D_00536450, 0);
-        func_0039C800(3, D_001B76D0, -1);
+        func_0039C800(3, func_001B76D0, -1);
         func_0039D668(3);
         func_0037C2B0();
         func_0037C378();

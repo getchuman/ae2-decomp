@@ -1147,3 +1147,6 @@ WinProcGameOver = 0x00268C60; // type:func __FUNCTION__ "WinProcGameOver" at 0x0
 WinProcSprite = 0x002694F0; // type:func __FUNCTION__ "WinProcSprite" at 0x0051D420, m_sp.c line 293
 WinProcTimer = 0x0026C7F8; // type:func __FUNCTION__ "WinProcTimer" at 0x0051D650, m_timer.c line 499
 WinProcCntDown = 0x0026D300; // type:func __FUNCTION__ "WinProcCntDown" at 0x0051D6C0, m_timer.c line 820
+func_001B76D0 = 0x001B76D0; // type:func interrupt handler that wakes the thread of func_001B7678, splat had joined the two
+_sceCd_cbLoop = 0x0036D4D8; // type:func libcdvd, the same code as in ae3-decomp, which has the name
+sceCdInitEeCB = 0x0036D598; // type:func libcdvd, the same code as in ae3-decomp, splat had joined it to _sceCd_cbLoop
