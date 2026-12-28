@@ -8,27 +8,25 @@ extern s128 D_00502070[];
 extern s128 D_00502080[];
 extern s128 D_00502090[];
 
-void func_001C6A58(s128 arg0, s32 arg1, f32 fparg0) {
-    s128 *p;
-    s128 a;
-    s128 b;
-    if (D_003B211C[0] == 0x6F) arg1 = 9;
-    else if (D_003B211C[0] == 0x6E || D_003B211C[0] == 0x70) arg1 = 1;
-    if (arg1 == 6 || arg1 == 0xA) {
-        fparg0 *= 2.0f;
-        p = D_00502060;
-    } else if (arg1 == 4) {
-        p = D_00502070;
-    } else if (arg1 == 9) {
-        fparg0 *= 2.0f;
-        p = D_00502080;
-    } else {
-        p = D_00502090;
-        fparg0 *= 0.29999998211860657f;
+void func_001C6A58(s128 arg0, s32 kind, f32 size) {
+    s128 name;
+
+    if (D_003B211C[0] == 0x6F) {
+        kind = 9;
+    } else if (D_003B211C[0] == 0x6E || D_003B211C[0] == 0x70) {
+        kind = 1;
     }
-    a = *p;
-    b = arg0;
-    /* Matching device: force the return-address restore before the final vector arguments. */
-    __asm__ volatile("" : : : "$31");
-    func_002812C0(a, b, 0, fparg0);
+    if (kind == 6 || kind == 0xA) {
+        name = D_00502060[0];
+        size *= 2.0f;
+    } else if (kind == 4) {
+        name = D_00502070[0];
+    } else if (kind == 9) {
+        name = D_00502080[0];
+        size *= 2.0f;
+    } else {
+        name = D_00502090[0];
+        size *= 0.3f;
+    }
+    func_002812C0(name, arg0, 0, size);
 }
