@@ -14,7 +14,7 @@ void WinSetGroupName(s32, s128);
 extern H2 D_00514120[];
 extern H2 D_00514130[];
 
-H2 func_00216718(s32 arg1, s32 arg2) {
+H2 func_00216718(s32 arg1, s32 arg2, s32 unused) {
     H2 h;
     HU x, y;
     if (arg1 < 0) {

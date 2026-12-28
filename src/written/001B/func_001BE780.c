@@ -28,7 +28,7 @@ extern Cursor D_0054A8D0;
 extern f32 D_0052DDDC, D_0052DDE0, D_0052DDE4;
 s32 func_001B79C0(s32);
 
-void func_001BE780(s32 *index, Item *items, s32 count) {
+void func_001BE780(s32 *index, Item *items, s32 count, f32 unused0, f32 unused1) {
     s32 old, done;
     /* Preserve the step register. */
     register s32 step __asm__("$17");

@@ -11,7 +11,7 @@ extern s32 D_003B2104[];
 extern s32 D_005366EC;
 extern s128 D_005E09F0[];
 
-s128 func_002D7AB8(s32 arg0, s32 arg1) {
+s128 func_002D7AB8(s32 arg0, s32 arg1, s128 unused) {
     s32 value2;
     void *base_D_003B2104 = D_003B2104;
     s32 value1;

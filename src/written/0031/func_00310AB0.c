@@ -7,7 +7,7 @@ void func_00338300(s32, s32, s32);
 void func_00338C00(s32, s32, s32);
 void func_00338C90(s32, s32, s32);
 
-s128 func_00310AB0(s32 arg0, s32 arg1) {
+s128 func_00310AB0(s32 arg0, s32 arg1, s128 unused) {
     f32 a, b, c;
 
     func_00338300(arg0, arg1, 0x3FF);

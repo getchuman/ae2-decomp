@@ -27,7 +27,7 @@ extern s128 D_00526B40;
 extern s128 D_00526B50;
 extern s128 D_00526B60;
 extern s128 D_00526B70;
-void func_00353D50(void);
+void func_00353D50(s32, s32);
 
 void func_00353DA8(void *arg0) {
     s128 temp_s1_2_8_8_6_4;

@@ -94,7 +94,7 @@ typedef struct {
     s64 data[8];
 } Params;
 
-s128 func_00171BC0(s32 arg) {
+s128 func_00171BC0(s32 arg, s128 unused) {
     s128 pair[2];
     s128 entry;
     /* Matching devices. Keep the two packed arguments and the array cursor

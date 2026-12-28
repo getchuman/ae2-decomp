@@ -9,7 +9,7 @@ void func_001A0488(void);
 s32 func_001A0490(s32, s32, s32);
 s32 func_001A0540(s32);
 s32 func_001A0560(void);
-s32 func_001A0568(void);
+s32 func_001A0568(void) __attribute__((pure));
 void func_001A0570(void *, s32, s32, s32, s32, s32);
 void func_001A0700(void *, s32, s32, s32);
 void func_001A0798(void *, s32, s32, s32, s32, s32);
@@ -35,8 +35,7 @@ extern u8 D_003DDD10[];
 s32 func_001A1388(void) {
     s32 buffers[4];
     s32 start;
-    /* Preserve the buffer end and size register. */
-    register s32 end __asm__("$16");
+    s32 end;
 
     func_001A0488();
     buffers[0] = func_001A0540(func_001A0490(0, 0x200, 0x1C0));

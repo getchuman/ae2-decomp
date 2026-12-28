@@ -5,7 +5,7 @@
 
 s128 func_00201708();
 
-void func_00203D18(void *arg0) {
+void func_00203D18(void *arg0, s32 unused) {
     u8 sp[0x100];
     f32 temp_f1;
     s128 temp_a0;

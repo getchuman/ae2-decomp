@@ -5,15 +5,14 @@ typedef struct {
     s32 active, mode;
 } State;
 
-extern State *func_001FEE58(void *);
+extern State *func_001FEE58(void *) __attribute__((pure));
 extern s32 func_001FF128(void *);
 
 s32 func_001171E0(void *object) {
     State *state;
-    /* Matching device: prepare the fallback argument before copying v0. */
-    register State *result __asm__("$2") = func_001FEE58(object);
+    State *result = func_001FEE58(object);
     void *target = object;
-    __asm__("" : "+r"(result) : "r"(target));
+
     state = result;
 
     if (state->active) {

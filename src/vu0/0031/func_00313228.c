@@ -14,7 +14,7 @@ s32 func_00394048(s32, s32);
 extern M2C_UNK D_00524250[];
 extern M2C_UNK D_00524288[];
 
-void func_00313228(s32 arg0, s32 arg1) {
+void func_00313228(void) {
     u8 buf[0x40];
     s32 i;
     f32 *q;

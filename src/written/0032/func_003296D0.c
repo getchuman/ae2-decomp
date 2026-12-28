@@ -56,7 +56,7 @@ static inline void send_message_12(s32 who, VecUnion *m, s128 extra, f32 time) {
     script_end();
 }
 
-s128 func_003296D0(s32 arg0, s32 arg1) {
+s128 func_003296D0(s32 arg0, s32 arg1, s128 unused) {
     s128 temp_v0_3;
     s128 var_v0;
     s32 temp_a0_2;

@@ -13,7 +13,7 @@ void func_0033C1B8(s32, s32);
 void func_00344C50(void);
 extern M2C_UNK D_004D6DE0[];
 
-s128 func_002FFC38(s32 arg0, s32 arg1) {
+s128 func_002FFC38(s32 arg0, s32 arg1, s128 unused) {
     s32 value4;
     s32 value3;
     s32 value2;

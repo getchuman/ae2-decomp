@@ -37,7 +37,7 @@ static inline ScriptValue script_value(s128 v) {
     return r;
 }
 
-void func_001DA1B8(s32 arg0) {
+void func_001DA1B8(s32 arg0, s32 unused) {
     T001DA1B8 *item;
 
     func_001DA170();

@@ -8,7 +8,7 @@ void func_00338730(s32, s32, s32);
 void func_00338768(s32, s32, s32);
 typedef struct { u8 pad[0x3C0]; s32 id[4]; s128 pos; s32 now[4]; u8 pad2[0x60]; s32 b[4]; s32 a; s32 c[4]; f32 x; f32 y; s32 z; } Obj;
 
-s128 func_002EDF88(s32 arg0, Obj *obj) {
+s128 func_002EDF88(s32 arg0, Obj *obj, s128 unused) {
     s32 i;
 
     func_00338300(arg0, (s32) obj, 0);

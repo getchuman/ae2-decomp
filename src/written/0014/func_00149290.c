@@ -31,7 +31,7 @@ extern s128 D_004EECA0;
 #define I(off) M2C_FIELD(state, s32 *, off)
 #define F(off) M2C_FIELD(state, f32 *, off)
 
-s128 func_00149290(s32 arg) {
+s128 func_00149290(s32 arg, s128 unused) {
     s32 state = func_001DA910(arg, 0x770);
     s128 first = 0;
     s128 second = 0;

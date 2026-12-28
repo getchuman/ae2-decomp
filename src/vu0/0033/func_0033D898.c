@@ -18,7 +18,7 @@ void func_001DBA00(s32, s128);
 void func_001DBA10(s32, s128);
 s32 func_001DA978(s32);
 
-s128 func_0033D898(s32 arg0, s32 arg1) {
+s128 func_0033D898(s32 arg0, s32 arg1, s128 unused) {
     s128 v;
     func_00338300(arg0, arg1, 0);
     func_00338640(arg0, arg1, 0);

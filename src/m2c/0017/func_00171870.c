@@ -7,7 +7,7 @@ void func_00345950(s32, s128);
 extern s128 D_004F5630[];
 extern s128 D_004F5640[];
 
-void func_00171870(void) {
+void func_00171870(s32 unused) {
     s32 temp_v0;
 
     temp_v0 = func_0017E9F8(D_004F5630[0]);

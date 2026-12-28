@@ -11,7 +11,7 @@ s32 func_001FEE50(s32) __attribute__((pure));
 s32 func_001FEE58(s32);
 s128 func_00201CE8(s32);
 s32 func_00202290(s32, s128);
-s128 func_0028A338(void);
+s128 func_0028A338(void) __attribute__((pure));
 
 extern f32 D_0053453C;
 
@@ -42,8 +42,7 @@ static inline s32 check_list(s32 var_a0x, u8 *sp) {
 
 s32 func_0010A100(s32 arg0) {
     u8 sp[0x120] __attribute__((aligned(16)));
-    /* Matching device: form the displacement in v1 and truncate each list entry in a0. */
-    register s128 high __asm__("$3");
+    s128 high;
     s128 low;
     s128 temp_v0;
     s32 temp_s1;

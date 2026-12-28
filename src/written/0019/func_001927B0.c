@@ -10,7 +10,7 @@ typedef struct {
 extern Head *D_00536368;
 extern s32 D_00536370;
 
-s32 func_001927B0(s128 arg0) {
+s32 func_001927B0(s128 arg0, s32 unused) {
     s32 i;
     s32 item;
 

@@ -5,7 +5,7 @@
 
 void func_00338300(s32, s32, s32);
 
-s128 func_00310198(s32 arg0, s32 arg1) {
+s128 func_00310198(s32 arg0, s32 arg1, s128 unused) {
     ScriptStack *script;
     s32 flags;
 

@@ -8,7 +8,7 @@ s32 func_0033BA90(s32, s32);
 u32 func_0033BC40(s32, s32);
 void func_0033C378(s32, s32, s32);
 
-s128 func_00305600(s32 arg0, s32 arg1) {
+s128 func_00305600(s32 arg0, s32 arg1, s128 unused) {
     s32 value1;
     s32 temp_s0;
 

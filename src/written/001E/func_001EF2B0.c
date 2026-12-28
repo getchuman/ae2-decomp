@@ -6,23 +6,21 @@
 #include "matrix_stack.h"
 void func_001AD330(s32, s128, s32, s32);
 s32 func_001D3608(s128, s128, f32, s32, s64 *, s32);
-s32 func_001E7200(s32);
+s32 func_001E7200(s32) __attribute__((pure));
 s64 func_001E7280(s32);
-s32 func_001E7330(s32);
+s32 func_001E7330(s32) __attribute__((pure));
 Matrix *func_002087A8(s32);
 
 #include "messages.h"
 #include "mat_apply_in_place.h"
 
-void func_001EF2B0(s32 arg) {
-    /* Matching device: save s0 before the argument copy, and keep the
-     * object in s1 across all three lookups. */
-    register s32 obj __asm__("$17") = arg;
+void func_001EF2B0(s32 arg, s32 unused) {
+    s32 obj = arg;
     s64 list[32];
     u8 msg[0x50] __attribute__((aligned(16)));
-    s32 data = ({ __asm__("" : "+r"(arg) : : "$16"); func_001E7200(arg); });
+    s32 data = func_001E7200(arg);
     s32 part = func_001E7330(obj);
-    s64 owner = ({ __asm__("" : "+r"(obj)); func_001E7280(obj); });
+    s64 owner = func_001E7280(obj);
     s128 origin = mat_apply(func_002087A8(M2C_FIELD(part, s32 *, 8)), vec_unit_w());
     s128 from = origin;
     s128 dir = mat_apply(func_002087A8(M2C_FIELD(part, s32 *, 8)), vec_axis_z());

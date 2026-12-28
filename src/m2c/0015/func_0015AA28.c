@@ -11,7 +11,7 @@ extern s128 D_004F22D0[];
 extern s128 D_004F22E0[];
 extern s128 D_004F22F0[];
 
-s128 func_0015AA28(s32 arg0) {
+s128 func_0015AA28(s32 arg0, s128 unused) {
     void *temp_v0;
 
     temp_v0 = func_001DA910(arg0, 0);

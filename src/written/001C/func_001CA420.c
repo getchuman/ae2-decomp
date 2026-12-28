@@ -27,7 +27,7 @@ void func_00192E70(s32);
 void func_00192068(s32);
 Sprite *func_0018A3F8(s32);
 
-void func_001CA420(void) {
+void func_001CA420(s32 unused) {
     Vertex *base = D_003ED470.points;
     f32 radius;
     /* Preserve the pass register. */

@@ -16,7 +16,7 @@ typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 /* Matching device: preserve the pointer reload after mat_identity and the order of initialization stores.
  * The empty barriers keep these stores separate. The v1 clobber leaves a0 for the matrix temporary. */
-void func_00312DD8(s128 arg0) {
+void func_00312DD8(s128 arg0, s32 unused0, s128 unused1) {
     s128 w;
     s32 temp_a0;
     s32 temp_v0;

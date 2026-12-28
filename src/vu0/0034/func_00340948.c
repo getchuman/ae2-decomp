@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "script_stack.h"
 
-s128 func_00340948(s32 arg0, void *arg1) {
+s128 func_00340948(s32 arg0, void *arg1, s128 unused) {
     f32 temp_f0;
     f32 temp_v1_2;
     temp_v1_2 = low_float(script_arg(1));

@@ -52,7 +52,7 @@ static inline s128 with_unit_z(s128 v, f32 z) {
     return pcpyld(high, v);
 }
 
-s128 func_001504C8(s32 arg) {
+s128 func_001504C8(s32 arg, s128 unused) {
     s32 state = func_001DA910(arg, 0x850);
     s128 first, second, offset = 0;
     s128 forward, up;

@@ -12,7 +12,7 @@ s128 func_00338108(s32, s32);
 void func_00339388(s32, s32, s32);
 s32 func_0033B780(s32);
 
-s128 func_002D6150(s32 arg0, s32 arg1) {
+s128 func_002D6150(s32 arg0, s32 arg1, s128 unused) {
     f32 temp_f15;
     /* Matching device: a0 carries the target across the float test, and
      * v1 holds the offset and then the address of each slot flag. */

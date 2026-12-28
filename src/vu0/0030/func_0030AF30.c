@@ -8,7 +8,7 @@ extern s128 D_005239D0[];
 s32 func_002812C0(s128, s128, s128, f32);
 s128 func_001B79C0(s32);
 
-s128 func_0030AF30(s32 arg0, s32 arg1) {
+s128 func_0030AF30(s32 arg0, s32 arg1, s128 unused) {
     s32 id = low_word(script_arg(2));
 
     if (M2C_FIELD(arg1, s32 *, 0x7C) == 0 && (id == 0x11 || id == 0x12)) {

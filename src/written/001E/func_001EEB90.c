@@ -10,7 +10,7 @@ s32 func_001E7328(s32);
 s32 func_001E7330(s32);
 s32 func_001E74B0(s32);
 void func_001E7520(s32, s128, s128);
-s32 func_001E7540(s32, s32);
+s32 func_001E7540(s32, s32) __attribute__((pure));
 s32 func_001E7548(s32);
 s32 func_001E7578(s32);
 s32 func_001E7610(s32, s32 (*)(s32));
@@ -26,7 +26,7 @@ void *func_002087A8(s32);
 s32 func_001EEB90(s32 obj) {
     f32 step;
     s128 first;
-    register s128 second __asm__("$17");
+    s128 second;
     s32 part;
     s32 body;
     s32 state;
@@ -40,9 +40,8 @@ s32 func_001EEB90(s32 obj) {
     s32 data;
     s32 parts;
 
-    /* Matching device: reserve the first three saved registers in order. */
     s32 count = 4;
-    __asm__("" : "+r"(count), "=r"(work), "=r"(second), "=r"(first));
+
     work = func_001E7540(obj, count);
     data = func_001E7200(obj);
     parts = func_001E7330(obj);
@@ -68,8 +67,6 @@ s32 func_001EEB90(s32 obj) {
                 step = M2C_FIELD(data, f32 *, 0x130) / (f32) (end - start);
                 first = mat_apply(func_002087A8(M2C_FIELD(parts, s32 *, 8)), vec_unit_w());
                 part = M2C_FIELD(parts, s32 *, 0xC);
-                /* Keep s1 live on the nonzero path so the zero assignment
-                 * stays in the branch-likely delay slot. */
 
                 if (part != 0) {
                     second = mat_apply(func_002087A8(part), vec_unit_w());

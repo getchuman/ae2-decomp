@@ -20,7 +20,7 @@ void func_0014C8D8(s32, s32);
 void func_0014F2F0(s32);
 s32 func_001DA910(s32, s32);
 
-s128 func_0014A740(s32 arg0) {
+s128 func_0014A740(s32 arg0, s128 unused) {
     s32 temp_s2;
     u32 temp_v1;
     void *temp_v0;

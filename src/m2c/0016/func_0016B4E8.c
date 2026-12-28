@@ -15,7 +15,7 @@ void func_0016D590(s32, s32);
 void func_00173A28(s32);
 s32 func_001DA910(s32, s32);
 
-s128 func_0016B4E8(s32 arg0) {
+s128 func_0016B4E8(s32 arg0, s128 unused) {
     s32 temp_v0;
     u32 temp_v1;
 

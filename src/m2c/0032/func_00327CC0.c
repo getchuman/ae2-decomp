@@ -14,7 +14,7 @@ void func_00339AB0(s32, s32, s32, s32);
 extern s32 D_003B2104[], D_00536710;
 extern s128 D_004DD780[];
 
-s128 func_00327CC0(s32 arg0, s32 arg1) {
+s128 func_00327CC0(s32 arg0, s32 arg1, s128 unused) {
     if (D_003B2104[0] & 0x1C) {
         return 0;
     }

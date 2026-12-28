@@ -33,7 +33,7 @@ extern char D_004F2E80[]; /* "boss_rex" */
 extern s128 D_004F2E90;
 extern s128 D_004F2EA0;
 
-s128 func_00161F58(s32 arg) {
+s128 func_00161F58(s32 arg, s128 unused) {
     s32 state = func_001DA910(arg, 0x220);
     /* Preserve the resource argument in a2 during the vector copies. */
     register s32 resource __asm__("$6");

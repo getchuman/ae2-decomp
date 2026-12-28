@@ -25,7 +25,7 @@ extern Handle D_005180E0[];
 typedef union { Handle h; s128 v; } HandleBits;
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 
-void func_0022C318(s32 input, s32 value) {
+void func_0022C318(s32 input, s32 value, void *unused0, f32 unused1) {
     s32 arg0;
     /* Matching device: separate the input register lifetimes across initialization. */
     register s32 arg1 __asm__("$19");

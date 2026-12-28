@@ -11,7 +11,7 @@ extern M2C_UNK D_00522F60[];
 extern s32 D_00535B60;
 
 
-s128 func_003046C8(s32 arg0, s32 arg1) {
+s128 func_003046C8(s32 arg0, s32 arg1, s128 unused) {
     /* Matching device: keep the zero result in v0 through both branches and the shared exit. */
     register s128 var_v0 __asm__("$2");
     s32 temp_v0;

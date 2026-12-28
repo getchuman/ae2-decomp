@@ -12,7 +12,7 @@ void func_001DAC18(s32);
 s32 func_001B79C0(s32);
 s32 func_0033ABF8(s32, s32);
 void func_0033A390(s32, s32);
-s128 func_00306A38(s32 arg0, s32 arg1) {
+s128 func_00306A38(s32 arg0, s32 arg1, s128 unused) {
     if (D_00535B60 != 6) {
         return 0;
     }

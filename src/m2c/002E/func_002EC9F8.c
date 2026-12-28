@@ -4,7 +4,7 @@
 void func_00339AB0(s32, s32, s32, s32);
 void func_00345B88(s32, s32);
 
-s128 func_002EC9F8(s32 arg0, s32 arg1) {
+s128 func_002EC9F8(s32 arg0, s32 arg1, s128 unused) {
     s32 i, n;
     s128 r;
     func_00339AB0(arg0, arg1, 0, 0);

@@ -23,7 +23,7 @@ extern T003DD270 D_003DD270;
 typedef struct { u8 p0[0xE0]; s32 fE0; s32 fE4; s32 fE8; s32 fEC; s32 fF0; s32 fF4; s32 fF8; s32 fFC; s32 f100; s32 f104; f32 f108; f32 f10C; } T004D08F0;
 extern T004D08F0 D_004D08F0;
 
-void func_00271D48(void *arg0) {
+void func_00271D48(void *arg0, s32 unused) {
     s64 sp[32];
     VecUnion direction;
     f32 scale;

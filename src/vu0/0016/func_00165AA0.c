@@ -12,7 +12,7 @@ s32 func_001DA910(s32, s32);
 void func_002C4070(void);
 extern s8 D_003E089D[];
 
-s128 func_00165AA0(s32 arg0) {
+s128 func_00165AA0(s32 arg0, s128 unused) {
     s32 temp_s1;
     s32 temp_v0;
 

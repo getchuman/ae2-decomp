@@ -1,5 +1,5 @@
 #include "common.h"
 
-void func_00271538(void) {
+void func_00271538(s32 unused) {
 
 }

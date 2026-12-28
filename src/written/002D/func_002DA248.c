@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "script_stack.h"
 
-s128 func_002DA248(s32 owner, void *self) {
+s128 func_002DA248(s32 owner, void *self, s128 unused) {
     s32 found = 0;
     s128 name;
     void *dest;

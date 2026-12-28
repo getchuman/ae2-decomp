@@ -18,7 +18,7 @@ void func_00208198(s32, Matrix *);
 void func_00207C78(s32, s128, s32, u64);
 void func_00207B78(s32, s128, f32);
 void func_002056A0(s32);
-void func_00205BC0(void);
+void func_00205BC0(s32, s32);
 extern s128 D_005129E0, D_005129F0, D_00512A00, D_00512A10, D_00512A20;
 extern f32 D_00554C20[];
 extern s32 D_00534570;

@@ -21,7 +21,7 @@ void func_0033BF30(s32, s32);
 void func_00345208(s32, s32, s32, f32);
 extern M2C_UNK D_00523C90[];
 
-s128 func_0030C450(s32 arg0, void *arg1) {
+s128 func_0030C450(s32 arg0, void *arg1, s128 unused) {
     f32 temp_f20;
     s128 temp_v0;
     s32 temp_a0;

@@ -3,7 +3,7 @@
 
 extern M2C_UNK D_004D6DE0[];
 
-s128 func_002FFB78(s32 arg0, s32 arg1) {
+s128 func_002FFB78(s32 arg0, s32 arg1, s128 unused) {
     void *base_D_004D6DE0 = D_004D6DE0;
     s32 var_s1;
     s32 var_s2;

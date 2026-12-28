@@ -12,7 +12,7 @@ extern Handle D_0051D6A0[];
 
 typedef union { Handle h; s128 v; } HandleBits;
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
-Handle func_0026CC68(void) {
+Handle func_0026CC68(s32 unused) {
     Handle t;
     HandleBits x, y;
     x.h = D_0051D690[0];

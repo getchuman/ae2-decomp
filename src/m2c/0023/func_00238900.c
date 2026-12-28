@@ -5,7 +5,7 @@ typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_00238310(s32);
 s32 WinGetLocalMem(s32);
 
-void func_00238900(void *arg0, s128 arg1) {
+void func_00238900(void *arg0, s128 arg1, s32 unused) {
     u8 sp[0x10];
     s32 temp_s0;
 

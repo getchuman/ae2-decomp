@@ -31,7 +31,7 @@ extern s128 D_004EF970;
 #define F(off) M2C_FIELD(state, f32 *, off)
 #define Q(off) M2C_FIELD(state, s128 *, off)
 
-s128 func_0014F940(s32 arg) {
+s128 func_0014F940(s32 arg, s128 unused) {
     s32 state = func_001DA910(arg, 0x3A0);
     s32 handle;
     ScriptStack *s;

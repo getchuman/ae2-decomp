@@ -15,7 +15,7 @@ s32 func_003270F8(s32, s32);
 s32 func_00342F38(s128);
 s32 func_00342F70(s32);
 
-s128 func_0030A930(s32 arg0, s32 arg1) {
+s128 func_0030A930(s32 arg0, s32 arg1, s128 unused) {
     ScriptStack *script;
     s128 name;
 
