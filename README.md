@@ -3,7 +3,7 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-74.78%25-007ec6" alt="NTSC-U: 74.78 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-75.42%25-007ec6" alt="NTSC-U: 75.42 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/named_functions-11.5_%25-2f81f7" alt="Named functions: 11.5 %"></a>
@@ -19,7 +19,7 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-8,897 of the 9,426 functions match, covering 74.78 % of the code. That includes the libraries in the game, in
+8,975 of the 9,429 functions match, covering 75.42 % of the code. That includes the libraries in the game, in
 [src/lib](src/lib): the core of Lua 4.0, the decompression code of zlib 1.1.3, and parts of Sony's SDK and of the C library.
 157 of the functions are kernel calls of a few instructions each. 1,088 functions have a real name, nearly all of
 them library code.
@@ -35,9 +35,9 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 |---|---|
 | Base version | `SLUS_206.85` (NTSC-U) |
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
-| Functions | 9,426, with 2,762,996 bytes of code |
+| Functions | 9,429, with 2,762,992 bytes of code |
 | Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 8,897 of 9,426 (94.39 %), 2,066,220 of 2,762,996 bytes of code (74.78 %) |
+| Functions matched | 8,975 of 9,429 (95.19 %), 2,083,976 of 2,762,992 bytes of code (75.42 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.
