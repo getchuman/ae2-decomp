@@ -5,6 +5,12 @@
 Ape Escape 2 is a game by Sony Computer Entertainment. Code reconstructed from the retail executables, which also contain
 parts of Sony's SDK, belongs to its copyright holders. The game's binaries and data are not included in this repository.
 
+## GCC global initialization
+
+On 2026-12-28, the constructor and destructor routines in `src/lib/libgcc-3.2/global_init.c` were reconstructed
+from the retail executable and the `L__main` section of [GCC 3.2 libgcc2.c](src/lib/libgcc-3.2/libgcc2.c).
+The file retains the Free Software Foundation copyright notice and GCC runtime linking exception.
+
 ## GCC frame sorting
 
 On 2026-12-26, `src/lib/libc/eh_sort.c` was adapted from the frame partition and heap sort in
@@ -188,6 +194,11 @@ patch layout, disc-command semaphore setup and IOP reset request.
 On 2026-12-26, `src/lib/sdk/991111-01/sceTtyWrite.c` was adapted from the same ae3-decomp revision for the AE2 DECI2 state, packet and interrupt handling.
 
 On 2026-12-26, `src/lib/sdk/991111-01/sceIoctl.c` was reconstructed from AE2 retail file RPC code using the packet types and request handling from this project's adaptation of ae3-decomp's `sceIoctl2.c`.
+
+On 2026-12-28, `src/lib/sdk/991111-01/func_003762D8.c` was reconstructed from AE2 retail using the transfer layout
+and register definitions in this project's adaptation of ae3-decomp's `mpeg_color_conversion.c`.
+
+On 2026-12-28, `func_00370ED8.c` in `src/lib/sdk/991111-01` was adapted from ae3-decomp's `src/lib/sdk/991111/mpeg_init_sequence.c` for the AE2 decoder layout, buffer allocation and frame setup.
 
 `src/lib/sdk/991111-01/rpc_queues.c` was written here too, starting from m2c's drafts of the game's own machine code. It replaces a file
 adapted from [PS2SDK](https://github.com/ps2dev/ps2sdk) (Academic Free License 2.0) that was in this repository before. That file had been
