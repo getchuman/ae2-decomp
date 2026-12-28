@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001000C0(s32);
+s32 func_001000C8(s32);
 s32 func_001001A8(s32, s32);
 s32 func_001FEEB8(s32, s32, s32, s32, s32, s32);
 extern M2C_UNK D_00533F80[];
@@ -12,5 +12,5 @@ void func_00100210(s32 arg0, s128 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(sp, s128 *, 0x0) = arg1;
     M2C_FIELD(sp, s32 *, 0x10) = arg2;
     M2C_FIELD(sp, s32 *, 0x14) = arg3;
-    func_001FEEB8(arg0, (s32) (void *)D_00533F80, (s32) sp, (s32) (func_001000C0 + 8), (s32) func_001001A8, 0);
+    func_001FEEB8(arg0, (s32) (void *)D_00533F80, (s32) sp, (s32) (func_001000C8), (s32) func_001001A8, 0);
 }

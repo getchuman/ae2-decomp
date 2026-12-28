@@ -1150,3 +1150,6 @@ WinProcCntDown = 0x0026D300; // type:func __FUNCTION__ "WinProcCntDown" at 0x005
 func_001B76D0 = 0x001B76D0; // type:func interrupt handler that wakes the thread of func_001B7678, splat had joined the two
 _sceCd_cbLoop = 0x0036D4D8; // type:func libcdvd, the same code as in ae3-decomp, which has the name
 sceCdInitEeCB = 0x0036D598; // type:func libcdvd, the same code as in ae3-decomp, splat had joined it to _sceCd_cbLoop
+scePad2GetButtonProfile = 0x0036B500; // type:func Controller, ae3-decomp
+scePad2GetState = 0x0036B5F0; // type:func Controller, ae3-decomp
+func_001000C8 = 0x001000C8; // type:func the first function of the game, splat had joined it to the end of the start code
