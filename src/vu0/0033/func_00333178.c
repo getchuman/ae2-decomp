@@ -25,7 +25,7 @@ void func_00333178(f32 fparg0, f32 fparg1, s32 arg0, s32 arg1) {
     }
 }
 
-void func_003332F0(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
+void func_003332F0(f32 fparg0, f32 fparg1, s32 arg0, s32 arg1) {
     s32 temp_s0;
 
     temp_s0 = arg0 & 3;

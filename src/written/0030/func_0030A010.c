@@ -23,7 +23,7 @@ void func_00308660(s32);
 void func_00308690(s32);
 void func_00309DD8(s32);
 s32 func_00309E28(s32, s32);
-void func_003332F0(s32, s32, f32, f32);
+void func_003332F0(f32, f32, s32, s32);
 s32 func_00333660(s32);
 void func_00334FB0(s32, s128);
 void func_00335058(s32);
@@ -153,7 +153,7 @@ checkInput:
             }
         }
         point = func_0020BE98(M2C_FIELD((void *)D_00523910, s128 *, 0), M2C_FIELD((void *)D_00523920, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-        func_003332F0(1, 0x100, low_float(point), low_float(prot3w(point)));
+        func_003332F0(low_float(point), low_float(prot3w(point)), 1, 0x100);
         if (func_00309E28(arg0, M2C_FIELD(arg0, s32 *, 0xEA8)) != 0) {
             shadow = func_0018A3F8(0);
             shadow->unk4 = 1;

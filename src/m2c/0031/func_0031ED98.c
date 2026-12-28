@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_0031EEA0(f32, f32);
-M2C_UNK func_003332F0(M2C_UNK, M2C_UNK, f32, f32);
+M2C_UNK func_003332F0(f32, f32, M2C_UNK, M2C_UNK);
 extern f32 D_003B2164[];
 
 void func_0031ED98(void *arg0) {
@@ -13,7 +13,7 @@ void func_0031ED98(void *arg0) {
     case 4:
         /* fallthrough */
     case 1:
-        func_003332F0(3, 0x200, 0.7f, 0.7f);
+        func_003332F0(0.7f, 0.7f, 3, 0x200);
         if (M2C_FIELD(arg0, s32 *, 0x37B4) != 5) {
             return;
         }

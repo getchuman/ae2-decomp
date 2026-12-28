@@ -12,7 +12,7 @@ void func_00301360(s32, s32);
 f32 func_00301588(s32);
 f32 func_00301590(s32);
 void func_003015C0(s32, s128, s32, s32, s32, f32);
-void func_003332F0(s32, s32, f32, f32);
+void func_003332F0(f32, f32, s32, s32);
 s32 func_00342D70(s32);
 s32 func_00342F38(s128);
 s32 func_003480D0(s128);
@@ -65,7 +65,7 @@ s32 func_002D05F8(s32 arg0) {
             if (mode < 5) {
                 if (mode >= 3) {
                     point = func_0020BE98(M2C_FIELD((void *)D_00520180, s128 *, 0), M2C_FIELD((void *)D_00520190, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-                    func_003332F0(3, 0x100, low_float(point), low_float(prot3w(point)));
+                    func_003332F0(low_float(point), low_float(prot3w(point)), 3, 0x100);
                     /* Matching device: preserve the matrix setup and the subsequent
                      * rotation parameter load on opposite sides of the VU stores. */
                     matrix = (void *)0x70003210;
