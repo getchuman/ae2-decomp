@@ -2,8 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
-
-typedef struct { s64 a, b; } Pair64;
+#include "pair64.h"
 
 Pair64 func_00218DB8(s128);
 s32 func_00218E88(s32);

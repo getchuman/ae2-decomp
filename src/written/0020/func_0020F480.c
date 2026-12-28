@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_001C9108(Matrix *, f32);
 void func_001C9178(Matrix *, f32);
 void func_001C91E8(Matrix *, f32);

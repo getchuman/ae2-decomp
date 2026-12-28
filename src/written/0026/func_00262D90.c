@@ -11,8 +11,6 @@ extern M2C_UNK D_0051C418[];
 extern M2C_UNK D_0051C448[];
 extern M2C_UNK D_0051C460[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_00262D90(s32 arg0, s32 arg1) {
     s128 position;
     s32 index;
@@ -37,7 +35,7 @@ void func_00262D90(s32 arg0, s32 arg1) {
         count = M2C_FIELD(record, s32 *, 4);
         if (count < 0x4650) {
             position = vec_set(M2C_FIELD(arg1, f32 *, 0x10), M2C_FIELD(arg1, f32 *, 0x14), M2C_FIELD(arg1, f32 *, 0x20), M2C_FIELD(arg1, f32 *, 0x24));
-            M2C_FIELD(count * 16 + record, Vector *, 0x10).q = position;
+            M2C_FIELD(count * 16 + record, VecUnion *, 0x10).v = position;
             index = M2C_FIELD(record, s32 *, 4);
             offset = (index >> 3) + 0x46510;
             firstByte = record + offset;

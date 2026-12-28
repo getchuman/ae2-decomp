@@ -12,8 +12,6 @@ extern f32 D_003B2164[];
 extern M2C_UNK D_004D6540[];
 extern M2C_UNK D_004D6550[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_002EF278(s32 arg0, s32 arg1) {
     s32 var_s1;
     u32 temp_v1;
@@ -48,7 +46,7 @@ void func_002EF278(s32 arg0, s32 arg1) {
     temp_v0 = (Sprite *)func_0018A3F8(0);
     temp_v0->unk4 = 1;
     temp_v0->unk8 = 0x2D;
-    temp_v0->unkC = func_0034BE40(M2C_FIELD(((void *)D_004D6540 + (var_s1 << 5)), Vector *, 0).q);
+    temp_v0->unkC = func_0034BE40(M2C_FIELD(((void *)D_004D6540 + (var_s1 << 5)), VecUnion *, 0).v);
     set_colors(temp_v0, color_set(128.0f, 128.0f, 128.0f, 128.0f));
     temp_v0_2 = (void *)D_004D6550 + (var_s1 << 5);
     width = M2C_FIELD(temp_v0_2, u16 *, 0);

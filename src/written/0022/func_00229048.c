@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "handle.h"
 
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
@@ -31,9 +32,7 @@ extern f32 D_005353D4;
 extern f32 D_005353D8;
 extern M2C_UNK D_005BA580[];
 
-typedef struct { s64 id; s64 index; } Pair64;
-
-void func_00229048(Pair64 arg0) {
+void func_00229048(HandleWide arg0) {
     s128 hoisted, axis;
     s128 a;
     s128 b;

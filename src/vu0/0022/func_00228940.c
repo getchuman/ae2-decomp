@@ -1,7 +1,7 @@
 #include "common.h"
 #include "vu0.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 func_00249F10();
 s32 WinGetLocalMem(s32);
 

@@ -1,11 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
-
-typedef union { s128 v; f32 f[4]; } VU;
+#include "mmi.h"
 
 void func_002DE7E8(s32 arg0, s128 arg1, f32 arg2) {
-    VU v;
+    VecUnion v;
 
     v.v = arg1;
 

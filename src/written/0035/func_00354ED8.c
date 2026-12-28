@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "mmi.h"
 static inline u8 *element_4(void *base, s32 i) { return (u8 *) (i * 4 + (s32) base); }
 static inline u8 *element_10(void *base, s32 i) { return (u8 *) base + i * 0x10; }
 s32 func_001842F0(s128);
@@ -34,8 +35,6 @@ extern s128 D_00526D10;
 extern s128 D_00526D20;
 extern s128 D_00526D30;
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_00354ED8(s32 arg0, s32 arg1) {
   s128 temp_a0;
   s128 temp_v0;
@@ -67,10 +66,10 @@ void func_00354ED8(s32 arg0, s32 arg1) {
   func_00184BB0(var_s0, var_s3, D_00526D20);
   func_00184BD0(var_s0, var_s3, (s32) func_00354BA8);
   M2C_FIELD(var_s0, s32 *, 0x7150) = 0;
-  M2C_FIELD(var_s0, Vector *, 0x140).q = func_001DA888(var_s2);
+  M2C_FIELD(var_s0, VecUnion *, 0x140).v = func_001DA888(var_s2);
   temp_v0 = func_001DA898(var_s2);
   temp_a1 = (void *) var_s0 + 0x7260;
-  M2C_FIELD(var_s0, Vector *, 0x150).q = temp_v0;
+  M2C_FIELD(var_s0, VecUnion *, 0x150).v = temp_v0;
   M2C_FIELD(var_s0, s128 *, 0x230) = temp_v0;
   /* The three cleared words are modeled as pointers because the depth load
      can move across their stores. The pointed-to type is unknown. */
@@ -89,7 +88,7 @@ void func_00354ED8(s32 arg0, s32 arg1) {
   M2C_FIELD(temp_a1, s32 *, 0x40) = 0;
   M2C_FIELD(temp_a1, s32 *, 0x44) = 0;
   M2C_FIELD(temp_a1, s32 *, 0x48) = 0;
-  M2C_FIELD(temp_a1, Vector *, 0x20).q = (s128) M2C_FIELD(element_10((void *) D_003B2140[0], temp_v1 + 1), s128 *, 0);
+  M2C_FIELD(temp_a1, VecUnion *, 0x20).v = (s128) M2C_FIELD(element_10((void *) D_003B2140[0], temp_v1 + 1), s128 *, 0);
   M2C_FIELD(var_s0, s32 *, 0x7210) = func_001842F0(temp_a0);
   func_00185DA8(var_s0, 0, 1, D_00526D30);
 }

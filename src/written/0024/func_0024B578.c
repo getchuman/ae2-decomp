@@ -13,7 +13,6 @@ s32 func_0024B0B8(s32);
 extern s128 D_0051AA30;
 extern Handle D_0051AA10[];
 extern Handle D_0051AA20[];
-typedef union { Handle h; s128 v; } HandleBits;
 
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VectorBits;
 

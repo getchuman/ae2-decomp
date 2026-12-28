@@ -10,8 +10,6 @@ s128 func_0026FAF8(void);
 void func_00270598(s32);
 extern M2C_UNK D_004CBAF0[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_00270E38(s32 arg0, s32 arg1) {
     f32 sp0_x;
     f32 temp_f20;
@@ -28,8 +26,8 @@ void func_00270E38(s32 arg0, s32 arg1) {
     destination = (func_0026F8E0(arg1) * 0x270) + (void *)D_004CBAF0;
     temp_s0 = func_0026FAF8();
     eye = func_0026FAD0();
-    M2C_FIELD(destination, Vector *, 0x150).q = eye;
-    M2C_FIELD(destination, Vector *, 0x160).q = temp_s0;
+    M2C_FIELD(destination, VecUnion *, 0x150).v = eye;
+    M2C_FIELD(destination, VecUnion *, 0x160).v = temp_s0;
     M2C_FIELD(destination, f32 *, 0x228) = (f32) M2C_FIELD(source, f32 *, 0x228);
     temp_s0 = vec_sub(temp_s0, eye);
     horizontal = vec_with_y(temp_s0, 0.0f);

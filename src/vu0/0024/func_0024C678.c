@@ -1,8 +1,8 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void WinChkValid(void *);
 s128 func_0024C608(s32);
 s128 WinGetMargin(s32);

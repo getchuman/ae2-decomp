@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "handle.h"
+#include "mmi.h"
 
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
@@ -15,7 +15,7 @@ extern s32 D_005355F0[];
 void func_00194018(s128, f32, f32);
 s32 WinKill(s32);
 
-void WinProcTest(H2 a, s128 arg1, s32 arg2, s128 arg3) {
+void WinProcTest(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     s32 n = func_00249FA0((s32) &a, (s32) D_005355F0, 0x19D, (s32) D_0051A830);
 
     switch (func_0024B140((s32) &a, (s32) D_0048CFC0, arg1, arg2, 3)) {

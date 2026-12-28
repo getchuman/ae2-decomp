@@ -20,8 +20,6 @@ typedef struct { s32 masks[2]; } MaskPair;
 extern MaskPair D_00535930[];
 extern s128 D_0051EF60;
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_0029ACC8(s32 arg0) {
     u8 sp[0x70] __attribute__((aligned(16)));
     f32 dot;
@@ -45,11 +43,11 @@ void func_0029ACC8(s32 arg0) {
                 if ((var_s3 != 1) || (var_f0 = 0.3f, (M2C_FIELD(arg0, s32 *, 0xB14) != 2))) {
                     var_f0 = 1.0f;
                 }
-                temp_v0 = func_001D3CE0(M2C_FIELD(arg0, Vector *, 0xBC0).q, vec_add_xyz(M2C_FIELD(arg0, Vector *, 0xBC0).q, vec_scale(M2C_FIELD(arg0, Vector *, 0xBD0).q, var_f0)), (s32) (sp + 0x10), (s32) (sp + 0x20), M2C_FIELD(element_4((void *) (sp), var_s3), s32 *, 0), (u32)arg0);
+                temp_v0 = func_001D3CE0(M2C_FIELD(arg0, VecUnion *, 0xBC0).v, vec_add_xyz(M2C_FIELD(arg0, VecUnion *, 0xBC0).v, vec_scale(M2C_FIELD(arg0, VecUnion *, 0xBD0).v, var_f0)), (s32) (sp + 0x10), (s32) (sp + 0x20), M2C_FIELD(element_4((void *) (sp), var_s3), s32 *, 0), (u32)arg0);
                 if (temp_v0 != 1) {
                     if (temp_v0 == 2) {
-                        M2C_FIELD(sp, Vector *, 0x30).q = vec_dot(vec_axis_y(), M2C_FIELD(sp, Vector *, 0x20).q);
-                        dot = M2C_FIELD(sp, Vector *, 0x30).f[0];
+                        M2C_FIELD(sp, VecUnion *, 0x30).v = vec_dot(vec_axis_y(), M2C_FIELD(sp, VecUnion *, 0x20).v);
+                        dot = M2C_FIELD(sp, VecUnion *, 0x30).f[0];
                         if (dot < func_001A2C40(1.0471974f)) {
                             goto block_16;
                         }
@@ -58,21 +56,21 @@ void func_0029ACC8(s32 arg0) {
                 }
 block_16:
                 if (temp_v0 == 2) {
-                    var_s0 = M2C_FIELD(sp, Vector *, 0x10).q;
-                    var_s2 = M2C_FIELD(sp, Vector *, 0x20).q;
+                    var_s0 = M2C_FIELD(sp, VecUnion *, 0x10).v;
+                    var_s2 = M2C_FIELD(sp, VecUnion *, 0x20).v;
                     goto block_24;
                 }
-                if (func_001D3CE0(M2C_FIELD(arg0, Vector *, 0x6A0).q, M2C_FIELD(arg0, Vector *, 0xBC0).q, (s32) (sp + 0x40), (s32) (sp + 0x50), 7, 0) == 2) {
-                    var_s0 = M2C_FIELD(sp, Vector *, 0x40).q;
-                    var_s2 = M2C_FIELD(sp, Vector *, 0x50).q;
+                if (func_001D3CE0(M2C_FIELD(arg0, VecUnion *, 0x6A0).v, M2C_FIELD(arg0, VecUnion *, 0xBC0).v, (s32) (sp + 0x40), (s32) (sp + 0x50), 7, 0) == 2) {
+                    var_s0 = M2C_FIELD(sp, VecUnion *, 0x40).v;
+                    var_s2 = M2C_FIELD(sp, VecUnion *, 0x50).v;
 block_24:
                     var_v1 = var_s0;
                 } else {
-                    var_s0 = M2C_FIELD(arg0, Vector *, 0xB90).q;
-                    var_s2 = vec_scale_xyz(M2C_FIELD(arg0, Vector *, 0x8E0).q, -1.0f);
-                    var_v1 = M2C_FIELD(arg0, Vector *, 0xBC0).q;
+                    var_s0 = M2C_FIELD(arg0, VecUnion *, 0xB90).v;
+                    var_s2 = vec_scale_xyz(M2C_FIELD(arg0, VecUnion *, 0x8E0).v, -1.0f);
+                    var_v1 = M2C_FIELD(arg0, VecUnion *, 0xBC0).v;
                 }
-                M2C_FIELD(sp, Vector *, 0x60).q = vec_dot(M2C_FIELD(arg0, Vector *, 0x8E0).q, vec_normalize(vec_with_y(vec_sub(var_v1, M2C_FIELD(arg0, Vector *, 0x8A0).q), 0.0f)));
+                M2C_FIELD(sp, VecUnion *, 0x60).v = vec_dot(M2C_FIELD(arg0, VecUnion *, 0x8E0).v, vec_normalize(vec_with_y(vec_sub(var_v1, M2C_FIELD(arg0, VecUnion *, 0x8A0).v), 0.0f)));
                 if ((*(f32 *)(sp + 0x60)) > 0.5f) {
                     if (func_00285280() > 0) {
                         var_s3 += 1;

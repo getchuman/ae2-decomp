@@ -1,9 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "handle.h"
+#include "mmi.h"
 
-typedef struct { s64 id; s32 index; } H2;
-typedef union { H2 h; s128 v; } HU;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 s32 func_00249F10(s32);
 extern s32 D_003B211C[];
@@ -13,14 +12,14 @@ extern s128 D_004F9850[];
 extern s32 D_00534640[];
 s128 func_0019E8B0(s32);
 void func_00192D80(s128, s128);
-H2 func_00249DA0(s32, s32);
+Handle func_00249DA0(s32, s32);
 typedef struct { u8 p[8]; s128 *e; u8 q[0xC4]; } Ent;
 typedef struct { u8 p[0x18]; u32 n; u8 q[0x14]; Ent *e; } Tab;
 extern Tab D_003DCF30;
 void func_00249CB0(s32);
 
-H2 FntEnum2ListBox(void) {
-    H2 h;
+Handle FntEnum2ListBox(void) {
+    Handle h;
     s32 n;
     u32 i, k;
     Ent *e;

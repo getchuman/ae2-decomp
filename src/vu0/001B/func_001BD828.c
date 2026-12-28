@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "handle.h"
 Sprite *func_0018A3F8(s32);
 f32 func_001BD340(s32);
 f32 func_001BD498(s32, s32);
@@ -12,8 +13,7 @@ s32 func_0034BE98(s32);
 
 extern M2C_UNK D_00500EC0[];
 
-typedef struct { s64 id; s64 index; } Pair64;
-void func_001BD828(Pair64 arg0, s32 arg1, s32 arg2) {
+void func_001BD828(HandleWide arg0, s32 arg1, s32 arg2) {
     f32 temp_f0;
     f32 var_f20;
     Sprite *temp_v0;

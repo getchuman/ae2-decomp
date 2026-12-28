@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
-typedef struct { s64 a, b; } Pair64;
+#include "pair64.h"
 typedef union { Pair64 pair; s128 q; } PackedValue;
 
 s32 func_0019F030(s32);

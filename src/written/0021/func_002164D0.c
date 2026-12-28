@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "handle.h"
+#include "mmi.h"
 
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 Handle func_0024AFB8(Handle, s32);
 s32 func_0024B0B8(Handle);
@@ -45,7 +45,7 @@ void func_002164D0(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         break;
     case 3: {
         s32 n = func_0024B0B8(a);
-        VU v;
+        VecUnion v;
         s32 *end;
         s32 j;
         s32 k, i, m, x;

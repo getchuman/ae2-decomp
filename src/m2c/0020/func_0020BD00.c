@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "handle.h"
+#include "mmi.h"
 
 void WinCreate(s32, s32, s128, s128);
 s32 WinProcDvt();
@@ -12,8 +13,6 @@ extern Handle D_005132B0[];
 extern Handle D_005132C0[];
 extern Handle D_003EDB20[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 void func_0020BD00(void) {
     if (D_00535238 == 0) {
         Handle t;

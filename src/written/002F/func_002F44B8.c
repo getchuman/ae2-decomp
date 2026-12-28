@@ -11,8 +11,6 @@ s32 func_0034BE98(s32);
 extern f32 D_003B2164[];
 extern M2C_UNK D_00521D70[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_002F44B8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     f32 angle;
     f32 scale;
@@ -82,8 +80,8 @@ void func_002F44B8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
         M2C_FIELD(var_s0, s16 *, 0x82) = (s16) ((var_s1 << 0xA) + 8);
         M2C_FIELD(var_s0, s16 *, 0x84) = 0x400;
         M2C_FIELD(var_s0, s16 *, 0x86) = 0x400;
-        M2C_FIELD(var_s0, Vector *, 0x10).q = vec_set(var_f24, var_f23, 0.0f, 0.0f);
-        M2C_FIELD(var_s0, Vector *, 0x30).q = vec_set((scale * 0.125f * var_f22) / D_003B2164[0], scale * 0.14285714f * var_f22, 0.0f, 0.0f);
-        M2C_FIELD(var_s0, Vector *, 0x50).q = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
+        M2C_FIELD(var_s0, VecUnion *, 0x10).v = vec_set(var_f24, var_f23, 0.0f, 0.0f);
+        M2C_FIELD(var_s0, VecUnion *, 0x30).v = vec_set((scale * 0.125f * var_f22) / D_003B2164[0], scale * 0.14285714f * var_f22, 0.0f, 0.0f);
+        M2C_FIELD(var_s0, VecUnion *, 0x50).v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     }
 }

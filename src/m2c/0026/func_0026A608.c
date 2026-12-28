@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 WinGetLocalMem(s32);
 
 s128 func_0026A608(void *arg0, s32 arg1) {

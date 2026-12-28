@@ -1,14 +1,14 @@
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "mmi.h"
 
-typedef union { s128 v; f32 f[4]; } Vec;
 typedef struct {
     s8 type;
     u8 pad;
     s16 id;
     s64 mask;
     u32 a, b;
-    Vec start, end;
+    VecUnion start, end;
     Matrix m;
 } Object;
 
@@ -19,9 +19,9 @@ void func_001C9C38(Matrix *, s32);
 void func_001BA000(Matrix *, s32, s32, s32);
 
 void func_001B9CA8(Object *obj, s32 flag) {
-    Vec hit, normal;
+    VecUnion hit, normal;
     Matrix m, rotation;
-    Vec d1, d2;
+    VecUnion d1, d2;
     f32 a, b, len, scale;
     s32 amount;
     s32 type;

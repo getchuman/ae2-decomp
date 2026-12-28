@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "handle.h"
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
@@ -16,7 +17,6 @@ s32 WinProcDef(s32, s128, s32, s128);
 s32 WinKill(s32);
 extern M2C_UNK D_0048D040[];
 extern M2C_UNK D_0051AA00[];
-typedef struct { s64 id; s64 index; } Pair64;
 
 s32 WinGetLocalMem(s32 arg0) {
     u8 sp[0x10];
@@ -28,7 +28,7 @@ s32 WinGetLocalMem(s32 arg0) {
     return func_00249FA0(temp_s0, (s32) (void *)D_005355F0, 0x355, (s32) (void *)D_0051A9C8);
 }
 
-void WinProcDelay(Pair64 arg0, s128 arg1, s32 arg2, s128 arg3) {
+void WinProcDelay(HandleWide arg0, s128 arg1, s32 arg2, s128 arg3) {
     u8 sp[0x20] __attribute__((aligned(8)));
     s32 temp_v0;
     s32 temp_v0_2;

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "mmi.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 s32 WinProcMcCommand(s32, s128, s32, s128);
 s32 WinPostMsg(s32, s128, s32, s128);
 void WinSetGroupName(s32, s128);

@@ -17,8 +17,6 @@ extern M2C_UNK D_0051EC60[];
 extern M2C_UNK D_0051EC70[];
 extern M2C_UNK D_005DF8A0[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_00297AE0(s32 self) {
     void *model;
     void *name;
@@ -34,16 +32,16 @@ void func_00297AE0(s32 self) {
         mat_set_scale((void *)0x70003210, scale);
         func_001C9178((Matrix *)0x70003250, M2C_MEMBER(self, f32 *, 0x3D0));
         mat_mul((void *)0x70003210, (Matrix *)0x70003250, (void *)0x70003210);
-        M2C_MEMBER((void *)0x70003000, Vector *, 0x240).q = (s128) M2C_MEMBER(self, Vector *, 0x3E0).q;
+        M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).v = (s128) M2C_MEMBER(self, VecUnion *, 0x3E0).v;
         mat_copy(model, (void *)0x70003210);
         if (alternate == 0) {
-            M2C_MEMBER(model, s32 *, 0x40) = func_00342F38(M2C_MEMBER((void *)D_0051EC50, Vector *, 0).q);
+            M2C_MEMBER(model, s32 *, 0x40) = func_00342F38(M2C_MEMBER((void *)D_0051EC50, VecUnion *, 0).v);
             name = (void *)D_0051EC60;
-            M2C_MEMBER(model, s32 *, 0x44) = func_003480D0(M2C_MEMBER(name, Vector *, 0).q);
+            M2C_MEMBER(model, s32 *, 0x44) = func_003480D0(M2C_MEMBER(name, VecUnion *, 0).v);
         } else {
             M2C_MEMBER(model, s32 *, 0x40) = func_00342F38(func_00291EE0());
             name = (void *)D_0051EC70;
-            M2C_MEMBER(model, s32 *, 0x44) = func_003480D0(M2C_MEMBER(name, Vector *, 0).q);
+            M2C_MEMBER(model, s32 *, 0x44) = func_003480D0(M2C_MEMBER(name, VecUnion *, 0).v);
         }
         M2C_MEMBER(model, s32 *, 0x48) = 0;
         M2C_MEMBER(model, s32 *, 0x4C) = 7;

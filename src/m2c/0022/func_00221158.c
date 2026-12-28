@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "mmi.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 Pair64 WinCreate(s32, s128, s128);
 void WinSetRegularDrawKick(Pair64 *, s32, s128);
 void WinSetGroupName(Pair64 *, s128);

@@ -1,7 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
-
-typedef struct { s64 lo, hi; } Pair64;
+#include "pair64.h"
 
 void func_0024A150(s32);
 s32 func_0024B0B8(s32);
@@ -27,8 +26,8 @@ void func_0025D498(s32 obj) {
     for (i = 0; i < 32; i++) {
         func_0024A150((s32) &first);
         {
-            s64 low = first.lo;
-            s64 high = first.hi;
+            s64 low = first.a;
+            s64 high = first.b;
 
             M2C_FIELD(slot, s64 *, 0) = low;
             M2C_FIELD(slot, s64 *, 8) = high;
@@ -41,8 +40,8 @@ void func_0025D498(s32 obj) {
         for (i = 0; i < 32; i++) {
             func_0024A150((s32) buf);
             {
-                s64 low = second.lo;
-                s64 high = second.hi;
+                s64 low = second.a;
+                s64 high = second.b;
 
                 M2C_FIELD(slot, s64 *, 0) = low;
                 M2C_FIELD(slot, s64 *, 8) = high;

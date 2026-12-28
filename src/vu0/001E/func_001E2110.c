@@ -3,7 +3,6 @@
 #include "vu0.h"
 
 s32 func_001C5930(s32, s32, s32);
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 s128 func_001E2110(s32 arg0, s128 arg1, s128 arg2, s32 arg3) {
     s128 sp[12];

@@ -1,13 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "handle.h"
 
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; H2 h; } HU;
+typedef union { s128 v; HandleWide h; } HU;
 s32 WinGetLocalMem(s32);
 
-H2 func_0026A758(H2 *arg1, u32 arg2) {
-    H2 a = *arg1;
+HandleWide func_0026A758(HandleWide *arg1, u32 arg2) {
+    HandleWide a = *arg1;
     HU r;
     s32 n = WinGetLocalMem((s32) &a);
 

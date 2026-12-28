@@ -1,9 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "handle.h"
 
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 extern s32 D_0051ABF0[];
 extern s32 D_005355F0[];
@@ -11,7 +10,7 @@ f32 func_001A2C40(f32);
 f32 func_00223368(void);
 void WinChkValid(s32);
 
-void WinSetShake(H2 a) {
+void WinSetShake(HandleWide a) {
     s32 n = func_00249FA0((s32) &a, (s32) D_005355F0, 0x6EC, (s32) D_0051ABF0);
     f32 x, s, c;
     WinChkValid((s32) &a);

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "handle.h"
+#include "mmi.h"
 
 void WinCreate(s32, s32, s128, s128);
 s32 WinProcMemCardMenu();
@@ -12,8 +13,6 @@ extern Handle D_005157E0[];
 extern Handle D_005157F0[];
 extern Handle D_00555710[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 void func_0021D830(void) {
     if (D_005352F6 == 0) {
         HandleBits x, y;

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "handle.h"
+#include "mmi.h"
 
 void func_00246628(s32);
 void func_002466B0(void);
@@ -17,8 +18,6 @@ extern s128 D_0051D2C0;
 extern Handle D_0051D2A0[];
 extern Handle D_0051D2B0[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 void func_00268DB0(void) {
     Handle t;
     HandleBits x, y;

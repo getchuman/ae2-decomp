@@ -9,8 +9,6 @@ s32 func_001C6450(s32, s128, s128, s128);
 s32 func_002087A8(s32);
 s32 func_002C6738(void);
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 s32 func_001E2E08(s32 arg0, s128 arg1) {
     s128 var_s4;
     s128 var_s6;
@@ -51,7 +49,7 @@ s32 func_001E2E08(s32 arg0, s128 arg1) {
                     var_v0_2 = 0;
                 }
                 M2C_FIELD(var_s2, u64 *, 0x10) = var_v0_2;
-                if (func_001C6450((s32) var_s2, var_s4, var_s6, M2C_FIELD(var_s0, Vector *, 0x10).q) == 0) {
+                if (func_001C6450((s32) var_s2, var_s4, var_s6, M2C_FIELD(var_s0, VecUnion *, 0x10).v) == 0) {
                     var_s3 += 1;
                     var_s0 += 0x30;
                     if (var_s3 >= M2C_FIELD(var_s1, s32 *, 0x114)) {

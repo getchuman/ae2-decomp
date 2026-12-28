@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "screen_point.h"
+#include "pair64.h"
 
 typedef struct {
     s128 unk0;
@@ -59,7 +60,6 @@ typedef struct { u8 p0[0x36280]; s32 f36280; u8 p1[0x90]; s32 f36314; u8 p2[0x21
 extern T0048E300 D_0048E300;
 extern s32 D_004CB498[];
 extern f32 D_0052F380;
-typedef struct { s64 a, b; } Pair64;
 Pair64 func_0026B108(s32);
 
 void func_00253650(s32 work) {

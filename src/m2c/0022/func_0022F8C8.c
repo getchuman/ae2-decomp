@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "any_field.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 s32 func_00221A48(s128, s128);
 void func_00222670(s32, s32);
 void func_002225C0(s32, s32);

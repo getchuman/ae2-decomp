@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "mmi.h"
 
 void func_002ED810(s32, s128);
 extern f32 D_005327A8;
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_002EDD40(void *arg0, s128 arg1) {
     u8 sp[0x100];
@@ -32,10 +32,10 @@ void func_002EDD40(void *arg0, s128 arg1) {
     do {
         temp_v1_2 = M2C_FIELD(var_a2, s32 *, 0);
         var_a2 += 4;
-        temp_v0 = M2C_FIELD(var_a0, Vector *, 0).q;
+        temp_v0 = M2C_FIELD(var_a0, VecUnion *, 0).v;
         var_a0 += 0x10;
         var_a3 -= 1;
-        M2C_FIELD(var_a5, Vector *, 0).q = temp_v0;
+        M2C_FIELD(var_a5, VecUnion *, 0).v = temp_v0;
         var_a5 = (s8 *)((s8 *)var_a5 + 0x10);
         M2C_FIELD(var_a6, s32 *, 0) = temp_v1_2;
         var_a6 = (s8 *)((s8 *)var_a6 + 4);

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "mmi.h"
 
 void func_001C91E8(s32, f32);
 void func_0026DC40(s32);
@@ -9,7 +10,6 @@ void func_002C5D88(s32);
 s128 func_00348628(s32, s32, s128);
 extern M2C_UNK D_004D5E20[];
 extern M2C_UNK D_00520000[];
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_002CD958(s32 arg0) {
     s8 *var_s5;

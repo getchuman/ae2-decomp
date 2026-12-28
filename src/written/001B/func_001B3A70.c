@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "globals/D_003B20A0.h"
+#include "pair64.h"
 
 void func_0018EDB8(s32);
 s32 func_0018F518(s128);
@@ -28,14 +29,12 @@ void func_003516C8(void);
 s32 func_003518C8(s32, s128, s128, s128);
 s32 func_003519E0(s32, s128, s128);
 
-typedef struct { s64 a, b; } Pair;
-
 typedef struct {
     s32 f0, id, f8, fC, f10;
     f32 f14, f18;
     s32 f1C, f20, f24;
     u8 gap[8];
-    Pair box;
+    Pair64 box;
     s128 f40;
     s32 f50;
 } Scene;
@@ -67,7 +66,7 @@ f32 func_001BD340(s32);
 s32 func_001BD358(s32, f32);
 s32 func_001BD3D0(s32, s32, f32);
 void func_001BD458(s32, f32);
-Pair func_001BD4C0(void *, f32, f32, f32);
+Pair64 func_001BD4C0(void *, f32, f32, f32);
 s32 func_001C6808(s32);
 void func_0026CA50(void *, f32);
 void func_0026CBF0(void *, f32);

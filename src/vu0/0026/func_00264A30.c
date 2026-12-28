@@ -46,7 +46,6 @@ M2C_UNK func_00264E80(s32);
 #include "mmi.h"
 #include "vu0.h"
 
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 Handle WinAllocLocalMem(s32, s32);
 s32 WinGetLocalMem(s32);

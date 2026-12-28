@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
+#include "pair64.h"
 
 s32 func_00224510(s32);
 Handle func_0024A138(void);
@@ -24,7 +25,6 @@ extern M2C_UNK D_0051D620[];
 extern M2C_UNK D_0051D630[];
 
 Handle func_0026BA60(s32 kind) {
-    typedef struct { s64 lo, hi; } Pair64;
     union { Pair64 p; s128 v; } color;
     Handle handle;
 

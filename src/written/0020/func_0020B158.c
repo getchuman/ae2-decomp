@@ -17,8 +17,6 @@ extern M2C_UNK D_00513170[];
 extern M2C_UNK D_00513180[];
 extern M2C_UNK D_00513190[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_0020B158(void *arg0) {
     u8 sp[0x1030] __attribute__((aligned(16)));
     s128 temp_a1;
@@ -39,20 +37,20 @@ void func_0020B158(void *arg0) {
     s128 point;
     s32 next;
     register s32 offset __asm__("$2");
-    first = M2C_FIELD((void *)D_00513160, Vector *, 0).q;
-    second = M2C_FIELD((void *)D_00513170, Vector *, 0).q;
+    first = M2C_FIELD((void *)D_00513160, VecUnion *, 0).v;
+    second = M2C_FIELD((void *)D_00513170, VecUnion *, 0).v;
     temp_v0 = func_00192D80(first, second);
     M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
     M2C_FIELD(sp, volatile s32 *, 0x1020) = func_0019F030(temp_v0);
     {
-        Vector *p;
-        Vector *q;
-        q = (Vector *)D_00513190;
-        p = (Vector *)D_00513180;
+        VecUnion *p;
+        VecUnion *q;
+        q = (VecUnion *)D_00513190;
+        p = (VecUnion *)D_00513180;
         /* Keep both resource addresses available before loading either value. */
         __asm__("" : "+r"(q) : "r"(p));
-        first = p->q;
-        second = q->q;
+        first = p->v;
+        second = q->v;
     }
     func_0019F300(M2C_FIELD(sp, s32 *, 0x1020), first, second);
     goto loop_19;
@@ -68,8 +66,8 @@ void func_0020B158(void *arg0) {
             temp_s1 = arg0 + 0x18;
             var_s3 = sp;
             do {
-                temp_a1 = M2C_FIELD(var_s3, Vector *, 0).q;
-                M2C_FIELD(sp, Vector *, 0x1010).q = temp_a1;
+                temp_a1 = M2C_FIELD(var_s3, VecUnion *, 0).v;
+                M2C_FIELD(sp, VecUnion *, 0x1010).v = temp_a1;
                 if (var_s2 == one) {
                     goto block_17;
                 }
@@ -91,7 +89,7 @@ void func_0020B158(void *arg0) {
                     temp_v1 = M2C_FIELD(temp_s1, s32 *, 0);
                     M2C_FIELD(temp_s1, s32 *, 0) = (s32) (temp_v1 + 1);
                     var_a2 = arg0 + (temp_v1 << 5) + 0x20;
-                    M2C_FIELD(var_a2, Vector *, 0).q = M2C_FIELD(sp, Vector *, 0x1010).q;
+                    M2C_FIELD(var_a2, VecUnion *, 0).v = M2C_FIELD(sp, VecUnion *, 0x1010).v;
                     M2C_FIELD(var_a2, u16 *, 0x10) = (u16) M2C_FIELD(arg0, s32 *, 0x1c);
                     goto block_17;
         block_12:
@@ -101,19 +99,19 @@ void func_0020B158(void *arg0) {
                     goto block_16;
         block_14:
                     var_s4 += 1;
-                    M2C_FIELD(sp, s128 *, 0x1000) = M2C_FIELD(sp, Vector *, 0x1010).q;
-                    M2C_FIELD((((s32) M2C_FIELD(arg0, s32 *, 0x1c) * 0x30) + arg0), Vector *, 0x2020).q = M2C_FIELD(sp, Vector *, 0x1010).q;
+                    M2C_FIELD(sp, s128 *, 0x1000) = M2C_FIELD(sp, VecUnion *, 0x1010).v;
+                    M2C_FIELD((((s32) M2C_FIELD(arg0, s32 *, 0x1c) * 0x30) + arg0), VecUnion *, 0x2020).v = M2C_FIELD(sp, VecUnion *, 0x1010).v;
                     goto block_17;
         block_16:
                     index = M2C_FIELD(arg0, s32 *, 0x1c);
                     offset = index * 0x30;
                     temp_v1_2 = (void *)(offset + (s32)arg0);
-                    point = M2C_FIELD(sp, Vector *, 0x1010).q;
+                    point = M2C_FIELD(sp, VecUnion *, 0x1010).v;
                     copy = temp_v1_2;
                     /* Keep distinct address registers for the two copies. */
                     __asm__("" : "+r"(copy));
-                    M2C_FIELD(temp_v1_2, Vector *, 0x2040).q = point;
-                    M2C_FIELD(copy, Vector *, 0x2030).q = point;
+                    M2C_FIELD(temp_v1_2, VecUnion *, 0x2040).v = point;
+                    M2C_FIELD(copy, VecUnion *, 0x2030).v = point;
                     /* Release the copy address register before updating the count. */
                     __asm__("" : : : "$2");
                     next = M2C_FIELD(arg0, s32 *, 0x1c) + 1;

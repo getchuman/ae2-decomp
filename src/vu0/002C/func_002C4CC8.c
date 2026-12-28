@@ -14,7 +14,6 @@ s32 func_002C3258(s32);
 void func_002C3450(void);
 void func_002C3F00(s32);
 extern M2C_UNK D_004D5A78[];
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_002C4CC8(s32 arg0) {
     s32 temp_s1;
@@ -33,7 +32,7 @@ void func_002C4CC8(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x5DC) = -1;
     M2C_FIELD(arg0, s32 *, 0x5E0) = -1;
     M2C_FIELD(arg0, s32 *, 0x5A4) = 0;
-    M2C_FIELD(arg0, Vector *, 0x530).q = 0;
+    M2C_FIELD(arg0, VecUnion *, 0x530).v = 0;
     (*(s32 (**)()) ((void *)D_004D5A78 + (M2C_FIELD(arg0, s32 *, 0x50) << 7)))(arg0);
     func_002C3F00(0);
     func_001B79C0(0x27);

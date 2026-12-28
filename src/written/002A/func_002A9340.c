@@ -31,8 +31,6 @@ extern s32 D_005366A4;
 extern f32 D_005366A8;
 extern M2C_UNK D_005DFB50[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_002A9340(s32 arg0) {
     /* Matching devices: pin the height offset to f5 and preserve the order
        of the two speed loads relative to the flag update. */
@@ -93,10 +91,10 @@ void func_002A9340(s32 arg0) {
             }
         } else {
 choose_view:
-            temp_s1 = M2C_MEMBER(arg0, Vector *, 0x8A0).q;
+            temp_s1 = M2C_MEMBER(arg0, VecUnion *, 0x8A0).v;
             func_001C9178(0x70003210, (random_unit() - 0.5f) * 3.1415926f);
             func_001C91E8(0x70003250, (random_unit() - 0.5f) * 2.5132738f);
-            M2C_MEMBER((void *)D_005DFB50, Vector *, 0).q = vec_add_xyz(temp_s1, mat_apply((void *)0x70003210, mat_apply((void *)0x70003250, vec_sub_xyz(func_0026FB20(-1), temp_s1))));
+            M2C_MEMBER((void *)D_005DFB50, VecUnion *, 0).v = vec_add_xyz(temp_s1, mat_apply((void *)0x70003210, mat_apply((void *)0x70003250, vec_sub_xyz(func_0026FB20(-1), temp_s1))));
             height = low_float(prot3w(temp_s1));
             if (M2C_MEMBER((void *)D_005DFB50, f32 *, 4) < height) {
                 M2C_MEMBER((void *)D_005DFB50, f32 *, 4) = height;
@@ -107,18 +105,18 @@ choose_view:
             D_00535969 = 1;
             D_005366A8 = temp_f0 * 0.5235987f;
             temp_v0 = func_0026FB20(-1);
-            if (func_001D3CE0(temp_v0, M2C_MEMBER((void *)D_005DFB50, Vector *, 0).q, (s32) &focus.v, (s32) &eye.v, 1, 0) == 2) {
+            if (func_001D3CE0(temp_v0, M2C_MEMBER((void *)D_005DFB50, VecUnion *, 0).v, (s32) &focus.v, (s32) &eye.v, 1, 0) == 2) {
                 temp_v1 = vec_sub(temp_v0, focus.v);
                 hitDistance.v = vec_length(temp_v1);
                 if (hitDistance.f[0] > 15.0f) {
-                    M2C_MEMBER((void *)D_005DFB50, Vector *, 0).q = vec_add(focus.v, vec_with_length(temp_v1, 15.0f));
+                    M2C_MEMBER((void *)D_005DFB50, VecUnion *, 0).v = vec_add(focus.v, vec_with_length(temp_v1, 15.0f));
                 } else {
                     D_00535969 = 0;
                 }
             }
         }
     }
-    temp_v0_2 = vec_sub_xyz(M2C_MEMBER(target, Vector *, 0x10).q, M2C_MEMBER(arg0, Vector *, 0x8A0).q);
+    temp_v0_2 = vec_sub_xyz(M2C_MEMBER(target, VecUnion *, 0x10).v, M2C_MEMBER(arg0, VecUnion *, 0x8A0).v);
     temp_s0 = vec_with_y(temp_v0_2, 0.0f);
     direction = vec_normalize(temp_s0);
     func_0029B7B0(arg0, 8, 0.85f);
@@ -131,7 +129,7 @@ choose_view:
     } else {
 check_mode:
         if (mode == 1) {
-            func_0029B688(arg0, M2C_MEMBER(arg0, Vector *, 0xBE0).q, 0.3490658f);
+            func_0029B688(arg0, M2C_MEMBER(arg0, VecUnion *, 0xBE0).v, 0.3490658f);
         }
     }
     distance.v = vec_length(temp_s0);
@@ -143,8 +141,8 @@ check_mode:
     if (D_00535969 != 0) {
         eye.v = func_0026FB20(-1);
         focus.v = func_0026FB60(-1);
-        temp_a0_2 = vec_add(M2C_MEMBER(arg0, Vector *, 0xA90).q, vec_set(0.0f, 8.9999991f, 0.0f, 0.0f));
-        desiredEye.v = M2C_MEMBER((void *)D_005DFB50, Vector *, 0).q;
+        temp_a0_2 = vec_add(M2C_MEMBER(arg0, VecUnion *, 0xA90).v, vec_set(0.0f, 8.9999991f, 0.0f, 0.0f));
+        desiredEye.v = M2C_MEMBER((void *)D_005DFB50, VecUnion *, 0).v;
         {
             register f32 offset __asm__("$f5") = 4.9999996f;
             minHeight = M2C_MEMBER(arg0, f32 *, 0x8A4) + offset;
@@ -189,7 +187,7 @@ store_speed:
         if (D_003B2118[0] != 0x1E) {
             func_001B79C0(0x1142);
         }
-        func_0029A098(arg0, vec_scale(M2C_MEMBER(arg0, Vector *, 0xBE0).q, 1.1f), 0.92f);
+        func_0029A098(arg0, vec_scale(M2C_MEMBER(arg0, VecUnion *, 0xBE0).v, 1.1f), 0.92f);
         M2C_MEMBER(arg0, f32 *, 0x8F0) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8F0) * 0.5f);
         M2C_MEMBER(arg0, f32 *, 0x8F8) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8F8) * 0.5f);
     }

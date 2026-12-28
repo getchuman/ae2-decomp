@@ -15,8 +15,6 @@ void func_0029B4E8(s32, s128);
 
 extern M2C_UNK D_0051FA70[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_002C1550(s32 arg0) {
     VecUnion position;
     s128 direction;
@@ -31,19 +29,19 @@ void func_002C1550(s32 arg0) {
     if (func_0028EBD8(6) != 0) {
         func_0028EC20(6);
     }
-    func_0029B4E8(arg0, M2C_FIELD(arg0, Vector *, 0x8E0).q);
+    func_0029B4E8(arg0, M2C_FIELD(arg0, VecUnion *, 0x8E0).v);
     func_0028EDE8(6, 1);
-    offset.v = vec_scale(M2C_FIELD(arg0, Vector *, 0x8E0).q, 3.9999998f);
+    offset.v = vec_scale(M2C_FIELD(arg0, VecUnion *, 0x8E0).v, 3.9999998f);
     offset.f[1] = 7.9999996f;
-    end = vec_add_xyz(M2C_FIELD(arg0, Vector *, 0x8A0).q, offset.v);
-    start = M2C_FIELD(arg0, Vector *, 0x8A0).q;
+    end = vec_add_xyz(M2C_FIELD(arg0, VecUnion *, 0x8A0).v, offset.v);
+    start = M2C_FIELD(arg0, VecUnion *, 0x8A0).v;
     position.v = end;
     target = por_0b(end);
     result = func_001D3CE0(start, end, (s32) (&hit), (s32) (&normal), 7, 0);
     if (result == 1) {
-        s128 origin = M2C_FIELD(arg0, Vector *, 0x8A0).q;
+        s128 origin = M2C_FIELD(arg0, VecUnion *, 0x8A0).v;
         /* Keep this load before the store to the local position. */
-        direction = M2C_FIELD(arg0, volatile Vector *, 0x8E0).q;
+        direction = M2C_FIELD(arg0, volatile VecUnion *, 0x8E0).v;
         position.v = origin;
     } else {
         direction = M2C_FIELD(arg0, s128 *, 0x8E0);
@@ -51,7 +49,7 @@ void func_002C1550(s32 arg0) {
             position.v = vec_add_xyz(hit, vec_scale(direction, -2.9999998f));
         }
     }
-    func_00286FC8(M2C_FIELD((void *)D_0051FA70, Vector *, 0).q, position.v, direction, 6, vec_set(99999.0f, 100.0f, 0.0f, 0.0f));
+    func_00286FC8(M2C_FIELD((void *)D_0051FA70, VecUnion *, 0).v, position.v, direction, 6, vec_set(99999.0f, 100.0f, 0.0f, 0.0f));
     M2C_FIELD(arg0, s32 *, 0xEC0) = 0x3C;
     func_00271D38(1);
     func_001B79C0(0x872);

@@ -1,13 +1,12 @@
 #include "handle.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "mmi.h"
 
 s32 func_0024B0B8(s32);
 
-typedef union { s128 v; f32 f[4]; } Vector;
-
 void func_0026A8B0(Handle h, s128 value) {
-    Vector components;
+    VecUnion components;
     s32 entry = func_0024B0B8((s32)&h);
 
     components.v = value;

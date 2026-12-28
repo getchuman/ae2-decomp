@@ -1,6 +1,6 @@
 #include "common.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 func_00249F10();
 s32 WinPostMsg(s32, s128, s32, s128);
 extern s128 D_005182B0[];

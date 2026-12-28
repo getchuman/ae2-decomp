@@ -10,8 +10,6 @@ s32 func_002F9B38(s32);
 extern M2C_UNK D_003E01C0[];
 extern void *D_004D9EC8[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_002E86E8(s32 arg0, s32 arg1) {
     void *var_s2;
     s32 index;
@@ -43,8 +41,8 @@ void func_002E86E8(s32 arg0, s32 arg1) {
     if (temp_f3 < var_f1) {
         var_f1 = temp_f3;
     }
-    temp_a0 = vec_normalize(M2C_FIELD(var_s3, Vector *, 0x60).q);
-    M2C_FIELD(var_s3, Vector *, 0x60).q = temp_a0;
+    temp_a0 = vec_normalize(M2C_FIELD(var_s3, VecUnion *, 0x60).v);
+    M2C_FIELD(var_s3, VecUnion *, 0x60).v = temp_a0;
     var_s4 = vec_mul(temp_a0, vec_set(var_f1, var_f1, var_f1, 1.0f));
     temp_a0_2 = M2C_FIELD(var_s0, void **, 4);
     if ((M2C_FIELD(temp_a0_2, s32 *, 0xE8) != 0) && (M2C_FIELD(var_s3, f32 *, 0xC4) != 0.0f) && (M2C_FIELD(var_s0, f32 *, 0x18) > 1.0f)) {
@@ -74,14 +72,14 @@ void func_002E86E8(s32 arg0, s32 arg1) {
                 var_f21 = heading + var_f21;
                 M2C_FIELD(temp_a1, f32 *, 0x98) = (f32) (M2C_FIELD(temp_a1, f32 *, 0x98) + (M2C_FIELD(temp_a1, f32 *, 0x94) * 0.01f));
                 var_f0 = -func_001A2C40(var_f21 - 1.5707963f);
-                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), Vector *, 0xC0).q = vec_scale(vec_set(var_f0, 0.0f, func_001A2C40(var_f21), 1.0f), M2C_FIELD(M2C_FIELD(var_s2, void **, 0x80), f32 *, 0x98));
+                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), VecUnion *, 0xC0).v = vec_scale(vec_set(var_f0, 0.0f, func_001A2C40(var_f21), 1.0f), M2C_FIELD(M2C_FIELD(var_s2, void **, 0x80), f32 *, 0x98));
             }
         }
     } else {
         M2C_FIELD(temp_a0_2, f32 *, 0xEC) = float_max(M2C_FIELD(temp_a0_2, f32 *, 0xEC) - 0.005f, 0);
     }
-    temp_a1_2 = M2C_FIELD(M2C_FIELD(var_s0, void **, 4), Vector *, 0xC0).q;
-    M2C_FIELD(M2C_FIELD(var_s0, void **, 4), Vector *, 0xC0).q = vec_scale(temp_a1_2, M2C_FIELD(M2C_FIELD(var_s0, void **, 4), f32 *, 0xEC));
+    temp_a1_2 = M2C_FIELD(M2C_FIELD(var_s0, void **, 4), VecUnion *, 0xC0).v;
+    M2C_FIELD(M2C_FIELD(var_s0, void **, 4), VecUnion *, 0xC0).v = vec_scale(temp_a1_2, M2C_FIELD(M2C_FIELD(var_s0, void **, 4), f32 *, 0xEC));
     temp_v0_3 = vec_set(0.0f, -M2C_FIELD(var_s0, f32 *, 0x28) * M2C_FIELD(var_s3, f32 *, 0xC4) * 0.5f, 0.0f, 1.0f);
     temp_f1 = M2C_FIELD(var_s0, f32 *, 0x18) - (M2C_FIELD(M2C_FIELD(var_s0, void **, 4), f32 *, 0x40) * 0.1f);
     M2C_FIELD(var_s0, f32 *, 0x18) = temp_f1;
@@ -89,8 +87,8 @@ void func_002E86E8(s32 arg0, s32 arg1) {
         M2C_FIELD(var_s0, f32 *, 0x18) = 0.0f;
     }
     drift = vec_add(temp_v0_3, var_s4);
-    M2C_FIELD(var_s3, Vector *, 0x70).q = drift;
+    M2C_FIELD(var_s3, VecUnion *, 0x70).v = drift;
     temp_v0_5 = vec_add(drift, temp_a1_2);
-    M2C_FIELD(var_s3, Vector *, 0x70).q = temp_v0_5;
+    M2C_FIELD(var_s3, VecUnion *, 0x70).v = temp_v0_5;
     M2C_FIELD(var_s3, f32 *, 0xC0) = vec_x(vec_length(temp_v0_5));
 }

@@ -1,14 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "handle.h"
 
-typedef struct { s64 id; s32 index; } H2;
-typedef union { H2 h; s128 v; } HU;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 s32 func_00249F10(s32);
-H2 WinAllocLocalMem(H2, s32);
-s32 WinGetLocalMem(H2);
+Handle WinAllocLocalMem(Handle, s32);
+s32 WinGetLocalMem(Handle);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
 void func_00223480(s32, ...);
@@ -16,7 +14,7 @@ extern s32 D_003EE2F0[];
 extern s32 D_005136C0[];
 extern s32 D_00513F08[];
 extern s32 D_00513F18[];
-H2 func_0026B108(s32);
+Handle func_0026B108(s32);
 void func_00235410(s128, s128);
 void func_00213EE0();
 void func_002142D0();
@@ -31,8 +29,8 @@ void func_00214458();
 void func_0026B328();
 void func_0020C170();
 
-void WinProcDance(H2 a, s128 arg1, s32 arg2, s128 arg3) {
-    H2 h;
+void WinProcDance(Handle a, s128 arg1, s32 arg2, s128 arg3) {
+    Handle h;
     switch (func_0024B140((s32) &a, (s32) D_003EE2F0, arg1, arg2, 7)) {
     case 2: {
         h = WinAllocLocalMem(a, 0x340);
@@ -58,7 +56,7 @@ void WinProcDance(H2 a, s128 arg1, s32 arg2, s128 arg3) {
         break;
     case 4: {
         s32 n = WinGetLocalMem(a);
-        VU v;
+        VecUnion v;
         s32 k;
         s32 q;
         v.v = arg3;
@@ -75,14 +73,14 @@ void WinProcDance(H2 a, s128 arg1, s32 arg2, s128 arg3) {
     }
     case 5: {
         s32 n = WinGetLocalMem(a);
-        VU v;
+        VecUnion v;
         s32 p;
         v.v = arg3;
         p = n + 0x1E0;
         func_00249F10(p);
         if (M2C_FIELD(n, s32 *, 0x1D0) == 1) {
             h = func_0026B108(func_00224510(v.w[0] == 1 ? 0x76 : 0x77));
-            M2C_FIELD(n, H2 *, 0x1E0) = h;
+            M2C_FIELD(n, Handle *, 0x1E0) = h;
             func_00214458(p);
         } else {
             func_0026B328(p);
@@ -91,7 +89,7 @@ void WinProcDance(H2 a, s128 arg1, s32 arg2, s128 arg3) {
     }
     case 6: {
         s32 n = WinGetLocalMem(a);
-        VU v;
+        VecUnion v;
         v.v = arg3;
         {
             s32 b = M2C_FIELD(n, s32 *, 0xE8) != 0;

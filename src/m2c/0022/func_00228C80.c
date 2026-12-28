@@ -1,6 +1,6 @@
 #include "common.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_00228B88();
 
 void func_00228C80(void *arg0, s32 arg1) {

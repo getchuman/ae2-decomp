@@ -1,6 +1,6 @@
 #include "group_tracks.h"
 
-void func_00346E98(Track *);
+void func_00346E98(GroupTrack *);
 
 void func_003468E8(void)
 {

@@ -18,8 +18,6 @@ s32 func_002C34A0(void);
 extern Handle D_00519C70[];
 extern f32 D_005355A4;
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 typedef union { Handle h; s128 v; s32 w[4]; } Bits;
 void func_002414A8(s32 arg0, u32 arg1, s128 arg2) {
     Bits x;

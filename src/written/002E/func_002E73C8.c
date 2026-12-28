@@ -5,8 +5,6 @@
 f32 func_001A2C40(f32);
 void func_002EA278(s32, s32);
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 s32 func_002E73C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 temp_f20;
     f32 angle;
@@ -49,7 +47,7 @@ block_6:
     }
     temp_f20 = -func_001A2C40(angle - 1.5707963f);
     temp_v0 = vec_set(temp_f20, 0.0f, func_001A2C40(angle), 1.0f);
-    M2C_FIELD(arg1, Vector *, 0x220).q = M2C_FIELD(arg1, Vector *, 0x1E0).q = temp_v0;
+    M2C_FIELD(arg1, VecUnion *, 0x220).v = M2C_FIELD(arg1, VecUnion *, 0x1E0).v = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x68) = 0x2710;
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) | 0x40);
     M2C_FIELD(arg3, s32 *, 0x34) = 1;

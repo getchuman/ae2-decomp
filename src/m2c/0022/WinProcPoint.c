@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "handle.h"
+#include "mmi.h"
 
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
-H2 WinAllocLocalMem(s32, s32);
+HandleWide WinAllocLocalMem(s32, s32);
 s32 WinGetLocalMem(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
@@ -16,11 +16,11 @@ void func_00227EB0(s32);
 void func_00227BC8(s32);
 void func_00227A08(s32);
 
-void WinProcPoint(H2 a, s128 arg1, s32 arg2, s128 arg3) {
+void WinProcPoint(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
 
     switch (func_0024B140((s32) &a, (s32) D_003F05A0, arg1, arg2, 7)) {
     case 2: {
-        H2 h;
+        HandleWide h;
         h = WinAllocLocalMem((s32) &a, 0x3770);
         func_00227730(func_00249FA0((s32) &h, (s32) D_005172C8, 0x1006, (s32) D_00517750), (s32) &a);
         break;
@@ -39,7 +39,7 @@ void WinProcPoint(H2 a, s128 arg1, s32 arg2, s128 arg3) {
         M2C_FIELD(WinGetLocalMem((s32) &a), s128 *, 0x40) = arg3;
         break;
     case 5: {
-        VU v;
+        VecUnion v;
         s32 t;
         s32 n;
         n = WinGetLocalMem((s32) &a);

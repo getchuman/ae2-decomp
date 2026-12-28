@@ -5,11 +5,11 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "globals/D_003E01C0.h"
+#include "pair64.h"
 s32 func_00281290(s128, s128);
 s32 func_002812C0(s128, s128, s128, f32);
 #include "any_field.h"
 #include "script_stack.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 #define Fq(p, off) M2C_FIELD(p, VecUnion *, off)
 f32 func_001A2C40(f32);
 void func_001AE478(s32, s32);

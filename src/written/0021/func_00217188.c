@@ -1,13 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "any_field.h"
-
-typedef struct { s64 id; s64 index; } H2;
+#include "handle.h"
 
 s32 func_00249FA0(s32, s32, s32, s32);
-H2 func_0024AFB8(H2, s32);
+HandleWide func_0024AFB8(HandleWide, s32);
 s32 func_0024B0B8(s32);
-s32 func_0024B140(H2 *, s32, s128, s32, s32);
+s32 func_0024B140(HandleWide *, s32, s128, s32, s32);
 void func_0024B670(s32, s128, s32, s128);
 s32 func_0024B240(void *, s128, s32, s128);
 void func_00223480(s32, ...);
@@ -19,12 +18,12 @@ extern s32 D_005144B0[];
 void func_00217158(s32);
 void func_002170D8(s32, s32);
 
-void func_00217188(H2 a, s128 arg1, s32 arg2, s128 arg3) {
+void func_00217188(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     s32 i;
 
     switch (func_0024B140(&a, (s32) D_003EE6E0, arg1, arg2, 5)) {
     case 2: {
-        H2 h;
+        HandleWide h;
         s32 n;
 
         h = func_0024AFB8(a, 0x4450);

@@ -3,6 +3,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "pair64.h"
 f32 func_001A2D50(f32);
 s128 func_001AD390(s128, s128, s128, s128);
 s32 func_001B7A08(s32, s32, s32);
@@ -50,8 +51,7 @@ extern s128 D_00525600;
 extern s128 D_00525610;
 
 s32 func_0032DDF8(s32 arg0, s32 arg1, s32 arg2) {
-    typedef struct { s64 a, b; } Pair;
-    Pair sp;
+    Pair64 sp;
     /* Matching device: keep the vectors in s0 and v1 and the rotation
        intermediates in their FPU registers. Empty constraints preserve
        the copies at the matrix and vector operations. */
@@ -324,7 +324,7 @@ advance:
             D_003E0A54[M2C_MEMBER(arg2, s32 *, 0x518)] = 1;
         }
         func_0032D8B0((s32) &sp, M2C_MEMBER(arg2, s128 *, 0x500));
-        M2C_MEMBER(arg2, Pair *, 0x560) = sp;
+        M2C_MEMBER(arg2, Pair64 *, 0x560) = sp;
         func_00238A28(arg2 + 0x560);
         M2C_MEMBER(arg1, u32 *, 0x360) = 5U;
         /* fallthrough */

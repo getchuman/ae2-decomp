@@ -6,8 +6,6 @@ s32 func_0020AEE0(s32, s128);
 
 extern f32 D_00535218[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 s128 func_0020AF38(s32 arg0, s128 arg1, s128 arg2, s128 arg3) {
     f32 limit;
     s16 count;
@@ -26,7 +24,7 @@ missing:
     return arg3;
 found:
     M2C_FIELD(arg0, s32 *, 0x11930) = 1;
-    return M2C_FIELD(item, Vector *, 0x10).q;
+    return M2C_FIELD(item, VecUnion *, 0x10).v;
 search:
     i = 0;
     group = (void *) (arg0 + (index << 5) + 0x20);
@@ -37,7 +35,7 @@ search:
     }
     limit = D_00535218[0];
     do {
-        if (vec_equal(arg2, M2C_FIELD(item, Vector *, 0).q)) {
+        if (vec_equal(arg2, M2C_FIELD(item, VecUnion *, 0).v)) {
             if (M2C_FIELD(item, f32 *, 0x10) == limit) {
                 return arg3;
             }

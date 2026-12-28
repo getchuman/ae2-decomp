@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "mmi.h"
 
 void func_002FDAD8(s32, s32);
 s32 func_0032F1D8(s32);
@@ -10,8 +11,6 @@ s32 func_00334DB0(s32);
 
 extern f32 D_00532BE0;
 extern f32 D_00532BE4;
-
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_002FDB48(s32 arg0, s32 arg1) {
   f32 temp_f0;
@@ -48,7 +47,7 @@ void func_002FDB48(s32 arg0, s32 arg1) {
   temp_v0_2 = func_00334C68(arg0 + 0x780);
   active = M2C_FIELD(arg0, void **, 0x730);
   M2C_FIELD(arg0, s32 *, 0x810) = temp_v0;
-  M2C_FIELD(active, Vector *, 0x870).q = temp_v0_2;
+  M2C_FIELD(active, VecUnion *, 0x870).v = temp_v0_2;
   M2C_FIELD(temp_s4, s32 *, 0x86C) = 2;
   return;
   block_8:
@@ -60,7 +59,7 @@ void func_002FDB48(s32 arg0, s32 arg1) {
   temp_v0_4 = func_00334C68(arg0 + 0x780);
   active = M2C_FIELD(arg0, void **, 0x730);
   M2C_FIELD(arg0, s32 *, 0x810) = temp_v0_3;
-  M2C_FIELD(active, Vector *, 0x870).q = temp_v0_4;
+  M2C_FIELD(active, VecUnion *, 0x870).v = temp_v0_4;
   block_10:
   if (arg1 != 0) {
     goto block_12;

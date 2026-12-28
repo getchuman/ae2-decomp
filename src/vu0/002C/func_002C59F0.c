@@ -26,8 +26,6 @@ extern M2C_UNK D_0051FD10[];
 extern M2C_UNK D_0051FD20[];
 extern M2C_UNK D_0051FD30[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 typedef struct {
     u8 pad0[0x40];
     s128 bone;
@@ -67,39 +65,39 @@ void func_002C59F0(void *arg0) {
                 M2C_MEMBER(temp_s2, s32 *, 0x4C) = (s32) (M2C_MEMBER(temp_s2, s32 *, 0x4C) | 0x4000);
             }
             temp_a4 = (u64) ((s64) arg0 << 0x20) >> 0x20;
-            M2C_MEMBER(sp, Vector *, 0x0).q = M2C_MEMBER((void *)D_0051FD00, Vector *, 0).q;
+            M2C_MEMBER(sp, VecUnion *, 0x0).v = M2C_MEMBER((void *)D_0051FD00, VecUnion *, 0).v;
             M2C_MEMBER(sp, s32 *, 0x10) = 0x10;
-            M2C_MEMBER(sp, Vector *, 0x20).q = M2C_MEMBER((void *)D_0051FD10, Vector *, 0).q;
+            M2C_MEMBER(sp, VecUnion *, 0x20).v = M2C_MEMBER((void *)D_0051FD10, VecUnion *, 0).v;
             M2C_MEMBER(sp, s32 *, 0x30) = 0x21;
             M2C_MEMBER(sp, u64 *, 0x18) = temp_a4;
             if (M2C_MEMBER(arg0, s32 *, 0x50) == 4) {
                 M2C_MEMBER(sp, s32 *, 0x30) = 0x31;
             }
-            M2C_MEMBER(sp, Vector *, 0x40).q = (s128) 0;
+            M2C_MEMBER(sp, VecUnion *, 0x40).v = (s128) 0;
             M2C_MEMBER(sp, u64 *, 0x38) = temp_a4;
             func_00349080((s32) temp_s2, (s32) sp);
             temp_a1_2 = D_004D5A10[M2C_MEMBER(arg0, s32 *, 0x50)].bone;
-            M2C_MEMBER(sp, Vector *, 0x60).q = temp_a1_2;
-            if ((s8) M2C_MEMBER(sp, Vector *, 0x60).q != 0) {
+            M2C_MEMBER(sp, VecUnion *, 0x60).v = temp_a1_2;
+            if ((s8) M2C_MEMBER(sp, VecUnion *, 0x60).v != 0) {
                 temp_v0_2 = func_00343410(M2C_MEMBER(temp_s2, s32 *, 0x40), temp_a1_2);
                 temp_f20 = D_004D5A10[M2C_MEMBER(arg0, s32 *, 0x50)].turn;
                 mat_set_scale(0x70003210, (f32) 0.8f);
                 mat_mul(0x70003210, temp_v0_2, 0x70003210);
-                temp_v1_2 = vec_add_xyz(M2C_MEMBER((void *)0x70003000, Vector *, 0x240).q, M2C_MEMBER(arg0, Vector *, 0x250).q);
-                M2C_MEMBER((void *)0x70003000, Vector *, 0x240).q = temp_v1_2;
-                M2C_MEMBER(arg0, Vector *, 0x460).q = temp_v1_2;
+                temp_v1_2 = vec_add_xyz(M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).v, M2C_MEMBER(arg0, VecUnion *, 0x250).v);
+                M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).v = temp_v1_2;
+                M2C_MEMBER(arg0, VecUnion *, 0x460).v = temp_v1_2;
                 func_001C9178(0x70003250, temp_f20);
-                func_00294C20(0x70003210, mat_apply(0x70003250, M2C_MEMBER(arg0, Vector *, 0x280).q), temp_f20);
+                func_00294C20(0x70003210, mat_apply(0x70003250, M2C_MEMBER(arg0, VecUnion *, 0x280).v), temp_f20);
             }
             if (M2C_MEMBER(arg0, s32 *, 0x50) != 1) {
-                func_00348628(0x70003210, (s32) temp_s2, M2C_MEMBER((void *)D_0051FD20, Vector *, 0).q);
-                M2C_MEMBER(arg0, Vector *, 0x4F0).q = (s128) M2C_MEMBER((void *)0x70003000, Vector *, 0x240).q;
-                func_00348628(0x70003210, (s32) temp_s2, M2C_MEMBER((void *)D_0051FD30, Vector *, 0).q);
-                M2C_MEMBER(arg0, Vector *, 0x500).q = (s128) M2C_MEMBER((void *)0x70003000, Vector *, 0x240).q;
+                func_00348628(0x70003210, (s32) temp_s2, M2C_MEMBER((void *)D_0051FD20, VecUnion *, 0).v);
+                M2C_MEMBER(arg0, VecUnion *, 0x4F0).v = (s128) M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).v;
+                func_00348628(0x70003210, (s32) temp_s2, M2C_MEMBER((void *)D_0051FD30, VecUnion *, 0).v);
+                M2C_MEMBER(arg0, VecUnion *, 0x500).v = (s128) M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).v;
             }
             if (((M2C_MEMBER(arg0, s32 *, 0x5C) == 0) || (func_002711C0() == 0) || !(func_00271158() < 0.1f)) && !(M2C_MEMBER(arg0, s32 *, 0x564) & 2) && (func_00347EA0(M2C_MEMBER(temp_s2, s32 *, 0x44), (s32) temp_s2) == 0)) {
                 func_00348A68((s32) temp_s2);
-                func_001B9B30(M2C_MEMBER(arg0, Vector *, 0x10).q, M2C_MEMBER(arg0, f32 *, 0x48), 60.0f);
+                func_001B9B30(M2C_MEMBER(arg0, VecUnion *, 0x10).v, M2C_MEMBER(arg0, f32 *, 0x48), 60.0f);
                 temp_v1_3 = M2C_MEMBER(arg0, s32 *, 0x50);
                 if (temp_v1_3 == 0) {
                     func_002C8018((s32) arg0);

@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "pair64.h"
 s32 func_00281290(s128, s128);
 void func_00137CD0(s32, s128, s32);
 s32 func_00137DE8(s32);
@@ -33,9 +34,6 @@ s32 func_002C3208(void);
 extern s128 D_004F2340[];
 extern s128 D_004F2350[];
 extern s128 D_004F2360[];
-typedef struct {
-    s64 a, b;
-} Pair;
 static inline s32 is_back(s32 who) {
     f32 far = func_00138518(who);
 

@@ -16,8 +16,6 @@ s32 func_002C66B0(void);
 
 extern s32 D_003E08FC[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_001E2B48(s32 arg0) {
     /* The nested routine func_001E2AC8 expects the enclosing frame in v0.
        Matching devices: keep the owner on the stack, pin the two position
@@ -50,7 +48,7 @@ void func_001E2B48(s32 arg0) {
     lift = pcpyld_0b(pextlw_a0(5.0f));
     frameOwner = arg0;
     M2C_FIELD(item, s32 *, 0) = func_002C3208();
-    M2C_FIELD(item, Vector *, 0x20).q = func_002C3370();
+    M2C_FIELD(item, VecUnion *, 0x20).v = func_002C3370();
     temp_s0 = func_002C66B0();
     temp_v0 = func_002C3370();
     if (temp_s0 == 3) {
@@ -58,7 +56,7 @@ void func_001E2B48(s32 arg0) {
     } else {
         var_v0 = temp_v0;
     }
-    M2C_FIELD(item, Vector *, 0x10).q = var_v0;
+    M2C_FIELD(item, VecUnion *, 0x10).v = var_v0;
     rank = 3;
     temp_v0_2 = func_002C3218();
     switch (temp_v0_2) {
@@ -125,7 +123,7 @@ void func_001E2B48(s32 arg0) {
     owner = frameOwner;
     M2C_FIELD(item, volatile s32 *, 8) = rank;
     __asm__ volatile("" ::: "memory");
-    distance = vec_x(vec_distance(M2C_FIELD(owner, s128 *, 0x120), M2C_FIELD(item, Vector *, 0x10).q));
+    distance = vec_x(vec_distance(M2C_FIELD(owner, s128 *, 0x120), M2C_FIELD(item, VecUnion *, 0x10).v));
     M2C_FIELD(frameOwner, void **, 0x110) = item;
     M2C_FIELD(item, f32 *, 4) = distance;
     item = item + 0x30;
@@ -134,11 +132,11 @@ void func_001E2B48(s32 arg0) {
         actor = func_0028EE38(5);
         M2C_FIELD(item, s32 *, 0) = actor;
         if (actor != 0) {
-            first = M2C_FIELD(actor, Vector *, 0x10).q;
-            M2C_FIELD(item, Vector *, 0x20).q = first;
+            first = M2C_FIELD(actor, VecUnion *, 0x10).v;
+            M2C_FIELD(item, VecUnion *, 0x20).v = first;
             priority = 7;
-            second = M2C_FIELD(actor, Vector *, 0x10).q;
-            M2C_FIELD(item, Vector *, 0x10).q = second;
+            second = M2C_FIELD(actor, VecUnion *, 0x10).v;
+            M2C_FIELD(item, VecUnion *, 0x10).v = second;
             M2C_FIELD(item, s32 *, 8) = priority;
             entry = item;
             chain = &frameOwner;
@@ -149,9 +147,9 @@ void func_001E2B48(s32 arg0) {
     other = func_0028EE38(6);
     M2C_FIELD(item, s32 *, 0) = other;
     if (other != 0) {
-        temp_v0_5 = M2C_FIELD(other, Vector *, 0x10).q;
-        M2C_FIELD(item, Vector *, 0x20).q = temp_v0_5;
-        M2C_FIELD(item, Vector *, 0x10).q = vec_add(temp_v0_5, lift);
+        temp_v0_5 = M2C_FIELD(other, VecUnion *, 0x10).v;
+        M2C_FIELD(item, VecUnion *, 0x20).v = temp_v0_5;
+        M2C_FIELD(item, VecUnion *, 0x10).v = vec_add(temp_v0_5, lift);
         if (func_0028EBD8(6) != 0) {
             var_v0_2 = 0;
             if (D_003E08FC[0] != 3) {
@@ -173,8 +171,8 @@ void func_001E2B48(s32 arg0) {
     extra = M2C_FIELD(ownerOrPriority, void **, 0x48);
     if (extra != NULL) {
         M2C_FIELD(item, void **, 0) = extra;
-        temp_v0_7 = M2C_FIELD(extra, Vector *, 0x10).q;
-        M2C_FIELD(item, Vector *, 0x20).q = temp_v0_7;
+        temp_v0_7 = M2C_FIELD(extra, VecUnion *, 0x10).v;
+        M2C_FIELD(item, VecUnion *, 0x20).v = temp_v0_7;
         M2C_FIELD(item, s128 *, 0x10) = vec_add(temp_v0_7, lift);
         ownerOrPriority = M2C_FIELD(ownerOrPriority, s32 *, 0x4C);
         M2C_FIELD(item, s32 *, 8) = ownerOrPriority;

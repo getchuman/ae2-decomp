@@ -1,7 +1,7 @@
 #include "common.h"
 #include "mmi.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void WinPostMsg(Pair64 *, s128, s32, s128);
 extern s128 D_005177A0[];
 

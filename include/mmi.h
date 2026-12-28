@@ -323,6 +323,8 @@ static inline s128 vec_with_word_w(s128 v, s32 w) {
 typedef union {
     s128 v;
     f32 f[4];
+    s32 w[4];
+    s64 d[2];
 } VecUnion;
 
 static inline f32 vec_x(s128 v) {

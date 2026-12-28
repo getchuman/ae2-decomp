@@ -4,7 +4,7 @@
 
 #include "float_minmax.h"
 #include "vu0.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 
 void func_00192BD8(s128);
 void func_0019BBC0(void);

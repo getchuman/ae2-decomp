@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 s128 func_001B79C0(s32);
 s128 func_001DA898(s32);
 s32 func_00281290(s128, s128);
