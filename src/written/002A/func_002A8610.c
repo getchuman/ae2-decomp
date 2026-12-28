@@ -45,16 +45,15 @@ s32 func_002A8610(s32 arg0, s32 arg1) {
         case 6:
             M2C_MEMBER(var_s1, s32 *, 0xA48) = var_s2;
             var_s0 = var_s2 * 4;
+            var_s0 = (var_s0 + var_s2) * 8;
             func_0029BBC8(var_s1, 0x30);
             M2C_MEMBER(var_s1, s32 *, 0xA60) = 0x2D;
             M2C_MEMBER(var_s1, s8 *, 0xA4D) = 1;
             M2C_MEMBER(var_s1, s32 *, 0xA64) = 0;
-            var_s0 = (var_s0 + var_s2) * 8;
             temp_v1 = M2C_MEMBER(var_s3, VecUnion *, 0x10).v;
             var_s0 = (s32) ((void *)D_004D54D0 + var_s0);
             temp_v1 = vec_with_w(temp_v1, 1.0f);
-            /* Matching device: preserve the scheduling of vector construction and the store. */
-            __asm__("" : "+r"(temp_v1));
+
             M2C_MEMBER(var_s1, VecUnion *, 0xA90).v = temp_v1;
             M2C_MEMBER(var_s1, s32 *, 0x10C4) = 0;
             M2C_MEMBER(var_s1, f32 *, 0xA6C) = (f32) ((M2C_MEMBER(var_s0, f32 *, 0x20) - 1.0f) + (random_unit() * 1.5f));

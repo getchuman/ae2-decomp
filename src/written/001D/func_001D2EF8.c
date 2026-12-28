@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "any_field.h"
 
 extern void *D_005364E8;
 extern s32 D_005364EC;
@@ -16,9 +17,7 @@ void func_001D2EF8(s32 arg0, s32 arg1) {
     M2C_MEMBER(temp_a2, s64 *, 0x20) = (s64) M2C_MEMBER(arg0, s64 *, 0x20);
     M2C_MEMBER(temp_a2, s64 *, 0x28) = (s64) M2C_MEMBER(arg0, s64 *, 0x28);
     M2C_MEMBER(temp_a2, s64 *, 0x30) = (s64) M2C_MEMBER(arg0, s64 *, 0x30);
-    /* Matching device: order the tag store after the first seven copies. */
-    __asm__("" : "+r"(temp_a2) : "r"(M2C_MEMBER(arg0, s64 *, 0x38)));
-    M2C_MEMBER(temp_a2, s32 *, 0x40) = arg1;
     M2C_MEMBER(temp_a2, s64 *, 0x38) = (s64) M2C_MEMBER(arg0, s64 *, 0x38);
+    M2C_FIELD(temp_a2, AnyField *, 0x40).w = arg1;
     D_005364EC += 1;
 }

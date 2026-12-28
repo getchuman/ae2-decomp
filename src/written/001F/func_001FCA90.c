@@ -20,6 +20,7 @@ s32 func_003480D0(s128);
 extern s32 D_005365AC;
 
 void func_001FCA90(s32 object, s32 state) {
+    s32 handle;
     s128 effect;
     s128 resource;
     s128 position;
@@ -29,8 +30,7 @@ void func_001FCA90(s32 object, s32 state) {
     s32 config;
     s32 value;
     s32 firstSound;
-    /* Matching device: retain v1 for the divisorOrHandle, a1 for mfhi and a2 for the mode. */
-    register s32 divisorOrHandle __asm__("$3");
+    s32 divisor;
     void *render;
     s32 mode;
     s32 remainder;
@@ -46,10 +46,10 @@ void func_001FCA90(s32 object, s32 state) {
     M2C_FIELD(state, s32 *, 0x10) = param;
     mode = 7;
     M2C_FIELD(state, u64 *, 8) = (u64)(u32)value;
-    divisorOrHandle = (s32) (M2C_FIELD(config, f32 *, 0x40) / M2C_FIELD(config, f32 *, 0x44));
-    M2C_FIELD(state, s32 *, 0x18) = divisorOrHandle;
+    divisor = (s32) (M2C_FIELD(config, f32 *, 0x40) / M2C_FIELD(config, f32 *, 0x44));
+    M2C_FIELD(state, s32 *, 0x18) = divisor;
     value = M2C_FIELD(config, s32 *, 0x3C);
-    remainder = value % divisorOrHandle;
+    remainder = value % divisor;
     M2C_FIELD(state, s32 *, 0x14) = value - remainder;
     M2C_FIELD(state, s128 *, 0x20) = position;
     M2C_FIELD(state, s128 *, 0x30) = position;
@@ -69,9 +69,9 @@ void func_001FCA90(s32 object, s32 state) {
     }
     M2C_FIELD(state, s32 *, 0x190) = func_00192278(M2C_FIELD(config, s128 *, 0x50), position, vec_negate(orientation), (s128) 0, 1.0f);
     soundId = func_001B7E98(M2C_FIELD(config, s128 *, 0x80));
-    divisorOrHandle = -1;
+    handle = -1;
     if (soundId >= 0) {
-        divisorOrHandle = func_001B7A88(soundId, position, 1.0f);
+        handle = func_001B7A88(soundId, position, 1.0f);
     }
-    M2C_FIELD(state, s32 *, 0x194) = divisorOrHandle;
+    M2C_FIELD(state, s32 *, 0x194) = handle;
 }

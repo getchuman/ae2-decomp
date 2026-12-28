@@ -22,8 +22,7 @@ s32 func_002C3AB8(void);
 extern s32 D_003B2104[];
 
 void func_00284B48(s32 arg0) {
-    /* Preserve the original argument and floating-point registers. */
-    register s32 object __asm__("$4");
+    s32 object;
     s32 tint;
     f32 one;
     f32 full;
@@ -50,14 +49,17 @@ block_3:
     if (func_002711C0() == 0) {
         goto block_6;
     }
+
     goto block_9;
 block_6:
     func_00284DA8();
+
     return;
 block_9:
     if (vec_is_nonzero(M2C_FIELD(temp_s0, s128 *, 0xD80)) == 0) {
         goto block_21;
     }
+
     if (D_003B2104[0] & 0x8000) {
         goto block_12;
     }
@@ -68,6 +70,7 @@ block_12:
     if (!(func_00271158() < 0.15f)) {
         goto block_21;
     }
+
     temp_s1 = M2C_FIELD(temp_s0, s32 *, 0xB14) != 5;
     var_v1 = 1;
     if (temp_s1 != 0) {
@@ -78,6 +81,7 @@ block_15:
     if (var_v1 == 0) {
         goto block_19;
     }
+
     func_0028DFD0(temp_s1, M2C_FIELD(temp_s0, s128 *, 0xD80), M2C_FIELD(temp_s0, s32 *, 0xD98), (s32) M2C_FIELD(temp_s0, s8 *, 0xD90), (s32) M2C_FIELD(temp_s0, s8 *, 0xD91));
     if (temp_s1 != 1) {
         goto block_19;
@@ -90,11 +94,13 @@ block_19:
     if (func_002C34B0() != 2) {
         goto block_21;
     }
+
     func_00286750();
 block_21:
     if (func_002C36E8() != 0) {
         goto block_24;
     }
+
     if (M2C_FIELD(arg0, s32 *, 0x210) != 8) {
         goto block_36;
     }
@@ -103,31 +109,30 @@ block_21:
     }
 block_24:
     func_002838D8(arg0, temp_s0);
+
     temp_f2 = M2C_FIELD(temp_s0, f32 *, 0xB58);
-    temp_s1_2 = arg0 + 0x50;
     if (!(temp_f2 > 0.0f)) {
         goto block_28;
     }
-    /* Matching device: materialize both float constants before loading the object argument. */
     one = 1.0f;
     full = 255.0f;
-    __asm__ volatile("" : : "f"(one), "f"(full));
-    object = temp_s1_2;
-    __asm__ volatile("" : : "r"(object));
+    object = arg0 + 0x50;
     temp_f0 = (one - temp_f2) * full;
     tint = M2C_FIELD(temp_s0, s32 *, 0xB5C);
     var_a2 = (u8) temp_f0;
     func_0026DDC8(object, tint, var_a2);
 block_28:
-    if (func_0026DD78(temp_s1_2) != 0) {
+    if (func_0026DD78(arg0 + 0x50) != 0) {
         goto block_36;
     }
+
     if (M2C_FIELD(arg0, s32 *, 0x210) != 3) {
         goto block_31;
     }
     func_002C07B0(temp_s0);
 block_31:
     temp_a0 = M2C_FIELD(temp_s0, s32 *, 0xC0C);
+
     if (temp_a0 < 0) {
         goto block_36;
     }
@@ -141,7 +146,9 @@ block_34:
     if (M2C_FIELD(temp_s0, s32 *, 0xC10) == 0) {
         goto block_36;
     }
+
     func_001C4BB8(temp_a0, var_a1, position);
 block_36:
     return;
+
 }

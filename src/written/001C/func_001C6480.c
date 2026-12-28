@@ -22,11 +22,10 @@ static inline s32 contact_flags(s128 point, s64 *contacts) {
 }
 
 s32 func_001C6480(s128 point) {
+    s128 target;
     s64 contacts[32];
     VecUnion length;
     s128 delta;
-    /* Matching device: keep the target in the register used for the ray end. */
-    register s128 target __asm__("$5");
     f32 range;
 
     if (contact_flags(point, contacts)) return 0;
@@ -36,5 +35,6 @@ s32 func_001C6480(s128 point) {
     delta = vec_sub(target, point);
     length.v = vec_length(delta);
     if (range < length.f[0]) return 0;
-    return func_001D3CE0(point, vec_add(target, vec_only_y(10.0f)), &delta, &delta, 1, 0) == 0;
+    target = vec_add(target, vec_only_y(10.0f));
+    return func_001D3CE0(point, target, &delta, &delta, 1, 0) == 0;
 }
