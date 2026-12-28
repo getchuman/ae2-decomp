@@ -24,8 +24,7 @@ s32 func_002ABFB8(s32 arg0, s128 arg1) {
     s128 value;
     f32 start;
     s32 temp_v0;
-    /* Match the switch index register. */
-    register s32 temp_v0_2 __asm__("$2");
+    s32 temp_v0_2;
     s32 var_a0;
 
     temp_v0 = func_00129D30(func_001FE5B0(), arg1);

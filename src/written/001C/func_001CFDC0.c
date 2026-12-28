@@ -42,13 +42,13 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
     s32 hitB;
     s32 count;
     s32 flags;
-    register s32 mask __asm__("$19");
-    register s32 i __asm__("$20");
+    s32 mask;
+    s32 i;
     register s32 blocked __asm__("$3");
     s64 entry;
     s128 delta, before, after;
     s128 first;
-    register s128 second __asm__("$5");
+    s128 second;
 
     oldA = M2C_FIELD(obj, s128 *, 0x20);
     oldB = M2C_FIELD(obj, s128 *, 0x30);
@@ -60,7 +60,7 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
     }
     if (func_001CFAD8(obj, 0) != 0) return -1;
     {
-        register s32 subject __asm__("$4") = obj;
+        s32 subject = obj;
         __asm__("" : "+r"(subject) : : "$2");
         if (func_001CFAD8(subject, 1) != 0) return -1;
         {
@@ -109,24 +109,24 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
                 pointA = M2C_FIELD(obj, s128 *, 0x20);
             }
             endpoint = pointB;
-            __asm__("" : "+r"(endpoint));
+
             M2C_FIELD(sp, VecUnion *, 0x10).v = vec_distance(pointA, endpoint);
             __asm__ volatile("" : : "m"(M2C_FIELD(sp, VecUnion *, 0x10).v));
             __asm__ volatile("" : : : "memory");
             if ((*(f32 *)(sp + 0x10)) > 7.5f) return -1;
             {
-                register s128 end __asm__("$2") = pointB;
-                __asm__("" : "+r"(end));
+                s128 end = pointB;
+
                 center = vec_scale(vec_add(pointA, end), 0.5f);
                 {
                     f32 one = 1.0f;
                     s32 model = M2C_FIELD(obj, s32 *, 0x78);
                     i = 0;
-                    __asm__("" : : "r"(i), "f"(one));
+
                     midpoint = vec_with_w(center, one);
                     {
                         register s128 position __asm__("$5") = midpoint;
-                        __asm__("" : "+r"(position));
+
                         __asm__("" : : : "$19");
                         mask = 0;
                         func_00207D68(model, position);
@@ -146,7 +146,7 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
                 } while (++i < count);
                 blocked = mask;
 checked:
-                __asm__("" : "+r"(blocked));
+
                 if (blocked) return 1;
                 {
                     before = vec_sub(M2C_FIELD(obj, s128 *, 0x10), M2C_FIELD(obj, s128 *, 0));

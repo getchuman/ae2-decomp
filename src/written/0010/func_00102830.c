@@ -10,7 +10,7 @@ s32 func_00102830(s32 arg0) {
     volatile union { Params words; s64 pair; } saved;
     s32 tmp0;
     /* Matching device: keep the call result in v0 until both words are ready. */
-    register s32 tmp1 __asm__("$2");
+    s32 tmp1;
     s32 tmp2;
     /* Volatile accesses preserve retail load and store order. */
     s32 actor = func_001FEE58(arg0);

@@ -18,7 +18,7 @@ void func_002F50B8(void *arg0) {
     /* Matching device: keep the output cursor and the state reload in their original registers. */
     register u8 *output __asm__("$7");
     s128 vec;
-    register s32 mode __asm__("$4");
+    s32 mode;
     s32 resource;
     s32 initialMode;
     s32 remaining;
@@ -65,7 +65,7 @@ void func_002F50B8(void *arg0) {
             matrix = arg0 + 0x1A80 + index * 0x50;
             func_003350C0(matrix);
             {
-                register void *ptr __asm__("$2");
+                void *ptr;
                 ptr = D_00535A80;
                 mode = M2C_FIELD(ptr, s32 *, 0xA0);
             }

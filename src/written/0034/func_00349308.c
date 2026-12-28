@@ -72,7 +72,7 @@ void func_00349308(s32 packet) {
         }
         {
             s32 test = flags & 0x400;
-            register s32 alternate __asm__("$2");
+            s32 alternate;
             if (test) {
                 __asm__ volatile("" ::: "$2");
                 func_00349218(packet);
@@ -94,7 +94,7 @@ void func_00349308(s32 packet) {
                 do {
                     name = M2C_FIELD(next, s128 *, 0);
                     next += 0x10;
-                    __asm__("" : "+r"(next));
+
                     if (vec_is_zero(name) == 0) {
                         id = func_003480D0(name);
                         if (id >= 0) {

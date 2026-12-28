@@ -20,7 +20,7 @@ void func_00346BD8(Source *source, s128 name)
     /* Matching device: keep separate traversal and group pointers, then
      * reuse the source registers for the track loop. Empty constraints
      * preserve setup before the call and the count load after the stores. */
-    register Slot *base __asm__("$2") = D_005E7D90;
+    Slot *base = D_005E7D90;
     Group *slot = &base->group;
     register Group *group __asm__("$19") = slot;
     register Source *data __asm__("$17") = source;
@@ -30,7 +30,7 @@ void func_00346BD8(Source *source, s128 name)
     register SourceTrack *track __asm__("$16");
     Track *tracks;
     register s32 more __asm__("$2");
-    register s32 offset __asm__("$17");
+    s32 offset;
 
     for (i = 0; i < 16; i++) {
         if (!slot->active) {

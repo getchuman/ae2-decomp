@@ -1,10 +1,10 @@
 #include "vu0.h"
 
-s128 func_001DA888(void);
+s128 func_001DA888(s32);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
 
-void func_001F5B48(void) {
-    s128 center = func_001DA888();
+void func_001F5B48(s32 arg0) {
+    s128 center = func_001DA888(arg0);
     s32 i, j;
     s128 axis = 0x3F800000;
     for (i = -4; i < 4; i++) {

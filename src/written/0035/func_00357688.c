@@ -9,7 +9,7 @@ extern s128 D_00527460, D_00527470, D_00527480, D_00527490, D_005274A0, D_005274
 static inline void attach(s32 part, s128 *name, f32 scale)
 {
     /* Matching device: retain the part in v1 while preparing the name address in v0. */
-    register s32 id __asm__("$3") = part;
+    s32 id = part;
     register s128 *key __asm__("$2") = name;
     __asm__("" : "+r"(key));
     if (id)

@@ -16,9 +16,9 @@ static inline s128 scale_vector(f32 x, f32 y, f32 z, f32 w) {
 
 /* mat_scale with the destination in a2 and source in v1, both pointing to the same matrix. */
 static inline void scale_in_place(void *dst, f32 scale) {
-    register void *to __asm__("$6") = dst;
+    void *to = dst;
     register void *from __asm__("$3") = to;
-    register f32 unit __asm__("$4") = scale;
+    f32 unit = scale;
     s128 a = scale_vector(unit, unit, unit, 1.0f);
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));

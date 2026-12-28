@@ -19,13 +19,13 @@ extern M2C_UNK D_00535528[];
 void func_00236060(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     VecUnion v_0;
     /* Matching device: retain the original registers for texture coordinates and height. */
-    register f32 x __asm__("$f3");
-    register f32 y __asm__("$f2");
+    f32 x;
+    f32 y;
     register f32 w __asm__("$f1");
     f32 temp_f4;
     f32 temp_f5;
     s32 temp_a0_2;
-    register s32 height __asm__("$4");
+    s32 height;
     s32 temp_a0_4;
     s32 temp_a1;
     s32 temp_a1_2;

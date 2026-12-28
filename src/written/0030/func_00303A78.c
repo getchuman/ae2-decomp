@@ -39,7 +39,7 @@ void func_00303A78(int id, void *obj) {
     /* Matching device: keep position pointers in v1 and finish each translation before
        passing the matrix address and loading the corresponding handle. */
     {
-        register s128 *ptr __asm__("$3") = &D_004D7640;
+        s128 *ptr = &D_004D7640;
         a = *ptr;
         mat_translate_value(M, a);
     }

@@ -135,7 +135,7 @@ s32 func_0023E308(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     }
     case 4: {
         s32 n = func_0024B0B8(a);
-        register s32 state __asm__("$2") = M2C_FIELD(n, s32 *, 4);
+        s32 state = M2C_FIELD(n, s32 *, 4);
         if (state == 0) {
             __asm__ volatile("" : : "r"(state));
             __asm__ volatile("" : : : "memory");

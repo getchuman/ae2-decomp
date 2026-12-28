@@ -18,27 +18,27 @@ extern M2C_UNK D_00535ED0[];
  * extraction, scalar moves and packing in retail order. The local prot3w
  * is volatile to preserve the second rotation after the low lane reads. */
 void func_0033EBF0(void *arg0, s32 layerIn) {
-    register s32 arg1 __asm__("$21") = layerIn;
+    s32 arg1 = layerIn;
     f32 angles[2];
     f32 rotation;
     f32 nextPhase;
     register f32 originX __asm__("$f22");
     register f32 step __asm__("$f23");
-    register f32 inset __asm__("$f24");
+    f32 inset;
     f32 wobble;
-    register f32 offset __asm__("$f21");
-    register s128 spacing __asm__("$16");
+    f32 offset;
+    s128 spacing;
     register s128 extent __asm__("$18");
     register f32 width __asm__("$18");
     register s128 origin __asm__("$19");
     register f32 y __asm__("$22");
-    register f32 height __asm__("$23");
-    register s32 i __asm__("$20");
+    f32 height;
+    s32 i;
     register void *angle __asm__("$19");
     s32 layer;
     register s32 color __asm__("$21");
     register s128 zero __asm__("$17");
-    register s128 zw __asm__("$16");
+    s128 zw;
     s128 pos, size, rgba;
     f32 phase;
     f32 unit;

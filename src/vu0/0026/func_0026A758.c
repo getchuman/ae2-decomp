@@ -4,12 +4,12 @@
 
 typedef struct { s64 id; s64 index; } H2;
 typedef union { s128 v; H2 h; } HU;
-s32 func_0024B0B8(s32);
+s32 WinGetLocalMem(s32);
 
 H2 func_0026A758(H2 *arg1, u32 arg2) {
     H2 a = *arg1;
     HU r;
-    s32 n = func_0024B0B8((s32) &a);
+    s32 n = WinGetLocalMem((s32) &a);
 
     switch (arg2) {
     case 0: r.v = vec_set(M2C_FIELD(n, f32 *, 0x140), 0.0f, 0.0f, 0.0f); break;

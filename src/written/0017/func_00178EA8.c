@@ -25,19 +25,19 @@ void func_00178EA8(s32 state) {
     /* Matching devices: hold the conversion factors and step across calls,
      * and keep the direction copy and signed turn in the argument registers. */
     register f32 inv180 __asm__("$f21");
-    register f32 pi __asm__("$f22");
+    f32 pi;
     register f32 turn __asm__("$f12");
     f32 angle;
     s128 target;
     s128 offset;
     s128 candidate;
     s128 heading;
-    register s128 direction __asm__("$4");
+    s128 direction;
     s32 camera;
     s32 actor;
     s32 attempt;
     s32 sign;
-    register f32 step __asm__("$f23");
+    f32 step;
     f32 distance;
 
     attempt = 0;

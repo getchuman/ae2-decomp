@@ -126,9 +126,9 @@ s32 func_001EA678(s32 arg0) {
                 register f32 y __asm__("$2") = float_clamp(low_float(prot3w(position)), M2C_FIELD(sp, f32 *, 0x40), M2C_FIELD(sp, f32 *, 0x44));
                 s128 low;
                 register s128 high __asm__("$2");
-                __asm__("" : "+r"(y));
+
                 low = pextlw(y, position);
-                __asm__("" : "+r"(low));
+
                 high = pcpyud(position, position);
                 __asm__("" : "+r"(high));
                 point = pcpyld(high, low);

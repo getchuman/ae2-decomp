@@ -11,8 +11,7 @@ void func_0026B578(Handle *arg0, s128 arg1) {
     VecUnion v;
     s128 xy;
     void *obj;
-    /* Matching device: reuse a1 for the vector destination before the call. */
-    register void *ptr __asm__("$5");
+    void *ptr;
 
     h = *arg0;
     obj = func_0024B0B8(&h);

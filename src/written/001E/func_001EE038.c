@@ -21,7 +21,7 @@ s32 func_001EE038(s32 arg0) {
     void *temp_s5;
     void *temp_s7;
 
-    temp_s7 = func_001E7200();
+    temp_s7 = func_001E7200(arg0);
     temp_s5 = func_001E7330(arg0);
     temp_s6 = func_001E7280(arg0);
     temp_a0 = mat_apply((void *)func_002087A8(M2C_FIELD(temp_s5, s32 *, 8)), vec_unit_w());

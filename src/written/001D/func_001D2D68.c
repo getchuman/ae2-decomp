@@ -12,8 +12,7 @@ s32 func_001D2D68(s128 start, s128 end, s128 *hit, s128 *normal)
     s128 temp;
     s32 i, status, result = 0;
     Planes *planes = &D_00553720;
-    /* Matching device: preserve the candidate count in s6 during traversal. */
-    register s32 count __asm__("$22") = func_001CE870(D_005364E4, start, end, 0x70001000, 0x400, 0.0f);
+    s32 count = func_001CE870(D_005364E4, start, end, 0x70001000, 0x400, 0.0f);
 
     planes->hit = hit ? hit : &temp;
     planes->normal = normal ? normal : &temp;

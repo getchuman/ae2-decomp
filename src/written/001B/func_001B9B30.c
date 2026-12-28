@@ -19,8 +19,8 @@ void func_001B9B30(s128 position, f32 radius, f32 range) {
      * separate registers while packing the matrix. */
     register s128 normal __asm__("$6");
     register s128 axis __asm__("$2");
-    register f32 unit __asm__("$3");
-    register s128 high __asm__("$4");
+    f32 unit;
+    s128 high;
     register s128 start __asm__("$16");
 
     height = range;

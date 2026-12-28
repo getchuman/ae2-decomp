@@ -10,9 +10,9 @@ void func_00337BE0(s128 name, s32 enabled) {
        its own branch and finish the mask before restoring saved registers. */
     s32 handle = func_0033B780(func_001DA650(name));
     if (handle) {
-        register s32 flags __asm__("$5") = func_001DA8C8(handle);
+        s32 flags = func_001DA8C8(handle);
         register s32 mask __asm__("$3") = 0xEFFFFFFF;
-        register s32 set __asm__("$2");
+        s32 set;
         register s32 target __asm__("$4") = handle;
         if (!enabled) {
             __asm__ volatile("" ::: "$2");

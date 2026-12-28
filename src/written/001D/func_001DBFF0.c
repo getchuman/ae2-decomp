@@ -26,7 +26,7 @@ static inline void *script_pointer(s128 value) {
 
 /* Matching device: vec_negate with the multiplier transferred through v0. */
 static inline s128 negate_direction(s128 v) {
-    register s32 scale __asm__("$2");
+    s32 scale;
     s128 result;
 
     __asm__ volatile("qmtc2 %0,$vf1" : : "r"(v));

@@ -9,9 +9,8 @@ void func_0035CBE8(s32 arg0, s32 arg1) {
     s128 value1;
     void *temp_v0;
 
-    /* Matching device: keep the destination in a1. Volatile preserves the
-     * order of the last scalar store and the three transform loads. */
-    register s32 dst __asm__("$5") = arg1;
+    /* Matching device: volatile preserves the order of the last scalar store and the three transform loads. */
+    s32 dst = arg1;
     s32 mat = arg1 + 0x80;
     temp_v0 = (void *)(arg0 + 0x1D0);
     M2C_FIELD(dst, f32 *, 0x30) = (f32) M2C_FIELD(temp_v0, f32 *, 0x30);

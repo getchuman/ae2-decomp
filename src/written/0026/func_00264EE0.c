@@ -41,7 +41,7 @@ void func_00264EE0(void *arg0) {
     s128 left;
     /* Matching devices: the quad pointer stays in a2 and the command
        in s0. Preserve the midpoint spill before setting up the quad. */
-    register Vector *quad __asm__("$6");
+    Vector *quad;
     VecUnion other;
     s128 center;
     s128 temp_a2;
@@ -108,9 +108,9 @@ void func_00264EE0(void *arg0) {
                     left = func_002289A8((s32) (arg0 + 0x450));
                     center = vec_add(vec_scale(vec_add(left, func_002289A8((s32) (arg0 + 0x460))), 0.5f), vec_set(0.0f, 10.0f, 0.0f, 0.0f));
                     point.v = center;
-                    __asm__ volatile("" ::: "memory");
+
                     quad = storage;
-                    __asm__("" : "+r"(quad));
+
                     color = vec_set(128.0f, 128.0f, 128.0f, 128.0f);
                     storage[1].w[0] = M2C_FIELD(record, s32 *, 0x10);
                     storage[2].q = center;

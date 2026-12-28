@@ -8,7 +8,6 @@ Sprite *func_0018A3F8(s32);
 extern f32 D_003B2164[];
 extern void *D_00535C38;
 
-
 void func_00323700(s32 arg0) {
     typedef struct { s128 data[3]; } ColorTable;
     extern ColorTable D_005250F0;
@@ -16,7 +15,7 @@ void func_00323700(s32 arg0) {
     /* matching device: keep the threshold and current value in f0 and f1. */
     register f32 upper __asm__("$f0");
     f32 lower;
-    register f32 value __asm__("$f1");
+    f32 value;
     f32 width;
     f32 y;
     f32 x;
@@ -60,9 +59,9 @@ void func_00323700(s32 arg0) {
             register s128 *color __asm__("$3");
             register int offset __asm__("$2") = index * 16;
             register int attribute4 __asm__("$3") = 1;
-            register int attribute8 __asm__("$4") = 2;
-            register int texture __asm__("$5") = -1;
-            register s64 alpha __asm__("$6") = 0x44;
+            int attribute8 = 2;
+            int texture = -1;
+            s64 alpha = 0x44;
             __asm__("" : "+r"(offset), "+r"(attribute4), "+r"(attribute8), "+r"(texture), "+r"(alpha));
             sprite->unk4 = attribute4;
             color = (s128 *)((u8 *)&palette + offset);

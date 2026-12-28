@@ -11,9 +11,9 @@ typedef struct {
 s32 func_001A3F50(Table *table, s32 *counts) {
     s32 i, j;
     /* Match the final count cursor in v1. */
-    register s32 *limit __asm__("$3");
+    s32 *limit;
     /* Retain the offset across count reads. */
-    register s32 off __asm__("$7");
+    s32 off;
     /* Match the extra count base register. */
     register s32 *extra __asm__("$11") = counts + 3;
     /* Keep a second base for the initial count check. */

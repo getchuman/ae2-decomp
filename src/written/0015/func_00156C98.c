@@ -24,8 +24,8 @@ void func_00156C98(State *s) {
         register s32 height __asm__("$16");
         register s128 low __asm__("$3");
         s128 *base;
-        register s128 start __asm__("$4");
-        register s128 end __asm__("$5");
+        s128 start;
+        s128 end;
         s128 position;
 
         func_00158CE8(actor);

@@ -28,11 +28,11 @@ void func_00303830(s32 arg0, s32 arg1)
     register s32 menu __asm__("$19") = arg1;
     s32 old;
     s32 current = -1;
-    register s32 i __asm__("$20");
-    register s32 off __asm__("$17");
+    s32 i;
+    s32 off;
     Choice *c;
     Pair *pair;
-    register Pair entry __asm__("$18");
+    Pair entry;
 
     if (M2C_FIELD(menu, s32 *, 0x2E4)) current = M2C_FIELD(menu, s32 *, 0x3F0);
 
@@ -47,13 +47,13 @@ void func_00303830(s32 arg0, s32 arg1)
         }
         {
             register s32 base __asm__("$2") = off + menu;
-            register s32 enabled __asm__("$3") = M2C_FIELD(base, s32 *, 0x5B8);
+            s32 enabled = M2C_FIELD(base, s32 *, 0x5B8);
             if (!enabled) continue;
         }
         if (c->handle < 0) {
             register s32 idx __asm__("$3");
-            register u64 low __asm__("$5");
-            register u64 high __asm__("$4");
+            u64 low;
+            u64 high;
             high = pair->words.second;
             low = pair->words.first;
             entry.words.first = low;
@@ -96,6 +96,6 @@ void func_00303830(s32 arg0, s32 arg1)
     {
         s32 handle = func_00345888(current == 1 ? D_004D7600[0] : D_004D7600[1]);
         M2C_FIELD(menu, s32 *, 0x590) = handle;
-        __asm__("" ::: "memory");
+
     }
 }

@@ -22,7 +22,7 @@ void func_0020B778(s32 obj, s128 arg) {
     count = M2C_FIELD(obj, s32 *, 0x18);
     for (i = 0; i < count; i++) {
         entry = obj + 0x20 + i * 0x20;
-        __asm__ volatile("" : : : "memory");
+
         if (vec_equal(first, M2C_FIELD(entry, s128 *, 0))) {
             item = obj + M2C_FIELD(entry, s16 *, 0x10) * 0x30 + 0x2020;
             limit = M2C_FIELD(entry, s16 *, 0x12);
@@ -156,7 +156,7 @@ s32 func_0020B850(H2 a, s128 arg1, s32 arg2, s128 arg3) {
             return func_0024B670((s32) &a, arg1, arg2, arg3);
         } else {
             v.v = arg3;
-            __asm__ volatile("" : : "m"(v) : "memory");
+
             idx = 0;
             count = M2C_FIELD(n, s32 *, 0x18);
             if (count > 0) {

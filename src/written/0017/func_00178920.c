@@ -17,7 +17,7 @@ void func_00178920(s32 actor) {
     s128 pos;
     s32 owner;
     /* Matching device: reserve s2 ahead of the parameter store. */
-    register s32 keep __asm__("$18");
+    s32 keep;
 
     __asm__("" : "+r"(actor), "=r"(keep) : : "memory");
     params.actor = actor;

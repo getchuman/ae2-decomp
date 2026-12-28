@@ -67,13 +67,13 @@ GsEntry *func_001CCBB8(GsEntry *p, f32 end) {
     finalX = func_001A2C40(finalAngle) * 512.0f * finalRadius;
     finalY = func_001A2C40(finalAngle - 0x1.921fb4p+0f) * 448.0f * finalRadius;
     {
-        register u32 pos __asm__("$3") = (u32)((finalX + 2048.0f) * 16.0f);
+        u32 pos = (u32)((finalX + 2048.0f) * 16.0f);
         p->h[0] = pos;
         pos = (u32)((finalY + 2048.0f) * 16.0f);
         p->h[1] = pos;
     }
     {
-        register s32 val __asm__("$2") = -1;
+        s32 val = -1;
         p->w[1] = val;
         val = 5;
         __asm__("" : "+r"(val));

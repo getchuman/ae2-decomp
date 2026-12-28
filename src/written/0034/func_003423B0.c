@@ -54,7 +54,7 @@ static inline s128 local_vec_with_y(s128 v, f32 value) {
 
 static inline void scale_at(void *in_to, void *in_from, s128 a) {
     register void *to __asm__("$5") = in_to;
-    register void *from __asm__("$2") = in_from;
+    void *from = in_from;
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
     __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
@@ -71,7 +71,7 @@ static inline s128 blend(s128 a, s128 b, f32 t) {
         __asm__ volatile("mfc1 %0,%1\n\tqmtc2 %0,$vf4" : "=r"(bits) : "f"(t));
     }
     {
-        register s32 bits __asm__("$3");
+        s32 bits;
 
         __asm__ volatile("mfc1 %0,%1\n\tqmtc2 %0,$vf3" : "=r"(bits) : "f"(rest));
     }

@@ -96,7 +96,7 @@ void func_002A9BA8(s32 object) {
     s32 last;
     s32 remaining;
     s32 temp_v1;
-    register s32 choice __asm__("$18");
+    s32 choice;
 
     temp_s0 = func_001AD208(M2C_MEMBER(&D_003B20A0, s32 *, 0x78));
     last = func_001BB2A8(M2C_MEMBER(&D_003B20A0, s32 *, 0x78)) >= (temp_s0 - 1);
@@ -404,7 +404,7 @@ block_89:
         goto block_95;
     }
     {
-        register s32 enabled __asm__("$16") = 1;
+        s32 enabled = 1;
         func_0019D620(1);
         D_00535968 = enabled;
     }

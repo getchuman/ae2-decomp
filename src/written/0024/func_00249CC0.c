@@ -14,14 +14,12 @@ void func_00249CC0(void) {
     void *base;
     u32 itemCount;
     void *item;
-    /* Matching device: preserve the byte fill in a0. */
-    register s32 fill __asm__("$4");
+    s32 fill;
     void *entry;
     void *flags;
     void *tail;
     base = D_005C2720;
-    /* Matching device: retain one shared base for the three initialization loops. */
-    __asm__("" : "+r"(base));
+
     M2C_FIELD(base, s32 *, 4) = 0x800;
     M2C_FIELD(base, s32 *, 0xC) = 1;
     M2C_FIELD(base, s32 *, 8) = 1;

@@ -21,11 +21,17 @@ import compare_obj
 from compare_drafts import compiler_command, toolchain
 from draft_vectors import helper_headers
 from game import setting
-from symbols import BASEROM, BUILD_DIR, ROOT, function_name
+from symbols import ADDRESS_NAME, BASEROM, BUILD_DIR, ROOT, function_name, named_addresses
 
 NAME = function_name()
 DEFINITION = re.compile(rf"(?m)^(?!static\b)\w[^;{{}}()]*\b({NAME})\([^;{{}}]*\)\s*\{{")
 MAX_TRIES = 256
+
+
+def address(name):
+    """The address of a function in the base version: from func_XXXXXXXX, or from config/symbol_addrs.txt for a real name"""
+    m = ADDRESS_NAME.match(name)
+    return int(m[1], 16) if m else named_addresses()[name]
 
 
 def chunks(text):
@@ -89,7 +95,7 @@ def merge(texts, names):
                 variants[k].append(chunk)
     for k in variants:  # a full parameter list says more than an empty one
         variants[k].sort(key=lambda c: k[0] == "prototype" and bool(re.search(r"\(\s*\);", c)))
-    functions = sorted((k for k in order if k[0] == "function"), key=lambda k: int(k[1][-8:], 16))
+    functions = sorted((k for k in order if k[0] == "function"), key=lambda k: address(k[1]))
     defined = {k[1] for k in functions}
     for k in [k for k in order if k[0] == "prototype" and k[1] in defined]:
         at = next(i for i, f in enumerate(functions) if f[1] == k[1])
@@ -158,9 +164,9 @@ def main():
             break
     else:
         sys.exit(f"{' '.join(names)}: not all match, missing {sorted(wanted - best)}; declared differently: {[k[1] for k in differing]}")
-    first = min(wanted, key=lambda n: int(n[-8:], 16))
+    first = min(wanted, key=address)
     kind = "vu0" if helper_headers(text) else "m2c"
-    target = ROOT / "src" / kind / first[5:9] / f"{first}.c"
+    target = ROOT / "src" / kind / f"{address(first):08X}"[:4] / f"{first}.c"
     print(f"{target.relative_to(ROOT)}: {' '.join(sorted(wanted))}")
     if "-n" not in sys.argv:
         for path in old:

@@ -46,7 +46,7 @@ Work *func_001E7540(s32, s32);
 
 s32 func_001EADA8(s32 obj) {
     /* Save s0 and s1 before copying the owner, as in the original prologue. */
-    register s32 count __asm__("$5") = 4;
+    s32 count = 4;
     Work *w;
     s32 data, state, body;
     s32 frame;
@@ -76,13 +76,13 @@ s32 func_001EADA8(s32 obj) {
         } else {
             /* Keep the effect address across the position query and pack
                the up vector before loading the scale into f12. */
-            register s128 *id __asm__("$16") = &D_00511BF0;
+            s128 *id = &D_00511BF0;
             s128 p = func_00207D60(body);
             s128 key;
-            __asm__("" : "+r"(id));
+
             key = *id;
             {
-                register s128 up __asm__("$6") = pcpyud_a0(vec_unit_w());
+                s128 up = pcpyud_a0(vec_unit_w());
                 __asm__ volatile("" : "+r"(up) : : "$f12");
                 w->effect = (void *)func_00192278(key, p, up, 0, 2.0f);
             }

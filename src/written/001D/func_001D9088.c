@@ -31,13 +31,13 @@ s32 func_001D9088(s32 unused, Motion *m) {
     m->pos = vec_add(m->pos, m->velocity);
     if (func_001D3CE0(pos, m->pos, 0, 0, 1, 0) == 2) {
         /* Matching device: keep the two positive halves in the same
-           register and form the negative Y component with neg.s. */
-        register f32 half __asm__("$f0") = 0.5f;
-        register f32 zero __asm__("$f1") = 0.0f;
-        register f32 down __asm__("$f2");
-        register s128 high __asm__("$4");
-        register s128 low __asm__("$3");
-        __asm__("" : "+f"(half), "+f"(zero));
+           and form the negative Y component with neg.s. */
+        register f32 half = 0.5f;
+        f32 zero = 0.0f;
+        f32 down;
+        s128 high;
+        s128 low;
+
         down = -half;
         high = pack_pair(half, zero);
         low = pack_pair(half, down);
@@ -53,8 +53,8 @@ s32 func_001D9088(s32 unused, Motion *m) {
             func_00208198(m->item, NULL);
             {
                 /* The axis clear uses v0 after the matrix reset. */
-                register s128 clear __asm__("$2") = 0;
-                __asm__("" : "+r"(clear));
+                s128 clear = 0;
+
                 m->axis = clear;
             }
         }
@@ -67,11 +67,11 @@ s32 func_001D9088(s32 unused, Motion *m) {
         {
             /* Keep the float transfer and packed translation in v1 and v0. */
             f32 height = 4.0f;
-            register f32 y __asm__("$3");
+            f32 y;
             register s128 up __asm__("$2");
             __asm__("" : "+f"(height));
             y = height;
-            __asm__("" : "+r"(y));
+
             up = pcpyld_0b(pextlw_a0(y));
             __asm__("" : "+r"(up));
             matrix_translate(up);

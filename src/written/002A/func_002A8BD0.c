@@ -42,15 +42,13 @@ extern M2C_UNK D_0051F3D0[];
 extern M2C_UNK D_0051F3E0[];
 
 void func_002A8BD0(s32 arg0, s32 arg1) {
-    /* Matching devices: keep the sound table and stage in fixed registers.
-       The final barrier prevents the first stage call becoming a tail call. */
     f32 var_f0;
     s128 motion;
     s128 bias;
     s32 mode;
     s32 limit;
     s32 state;
-    register void *globals __asm__("$16");
+    void *globals;
     void *params;
     void *receiver;
 
@@ -204,7 +202,7 @@ block_53:
     goto block_56;
 block_55:
     {
-        register s32 *sounds __asm__("$5") = D_004D5660;
+        s32 *sounds = D_004D5660;
         sounds += random_below(3);
         func_001B79C0(*sounds);
     }
@@ -242,17 +240,17 @@ block_65:
 restore:
     globals = &D_003B20A0;
     {
-        register s32 mask __asm__("$3") = ~4;
+        s32 mask = ~4;
         M2C_MEMBER(globals, E32 *, 0x64) &= mask;
     }
     func_00192E70(0);
     func_00199AF8(1);
     func_00246710(M2C_MEMBER(receiver, VecUnion *, 0).v);
     {
-        register s32 stage __asm__("$16") = M2C_MEMBER(globals, s32 *, 0x78);
+        s32 stage = M2C_MEMBER(globals, s32 *, 0x78);
         if (stage == 0x17) {
             func_0019D840(M2C_MEMBER((void *)D_0051F3D0, VecUnion *, 0).v);
-            __asm__("" ::: "memory");
+
         } else if (stage == 0x1A) {
             func_0019D840(M2C_MEMBER((void *)D_0051F3E0, VecUnion *, 0).v);
         }

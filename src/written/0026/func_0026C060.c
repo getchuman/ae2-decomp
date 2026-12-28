@@ -25,7 +25,7 @@ void func_0026C060(s32 arg0, s32 arg1) {
     Pair64 c_A0;
     /* Matching device: keep the handle address in s2 and use the original registers
      * and volatile accesses for the first and last returned pairs. */
-    register void *handle __asm__("$18") = (void *) arg1;
+    void *handle = (void *) arg1;
     s32 slot;
     s32 next;
     s32 remaining;
@@ -135,7 +135,7 @@ void func_0026C060(s32 arg0, s32 arg1) {
     }
     c_A0 = func_0026BCA8(arg0, 8);
     {
-        register s64 a_ __asm__("$3") = M2C_FIELD(&c_A0, volatile s64 *, 0);
+        s64 a_ = M2C_FIELD(&c_A0, volatile s64 *, 0);
         register s64 b_ __asm__("$4") = M2C_FIELD(&c_A0, volatile s64 *, 8);
         M2C_FIELD(arg0, volatile s32 *, 0x30C) = 1;
         M2C_FIELD(arg0, s64 *, 0x2d0) = a_;

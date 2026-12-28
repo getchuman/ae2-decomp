@@ -35,7 +35,7 @@ void func_002DC670(s32 arg0) {
     register s128 scaledNormal __asm__("$3");
     s128 pos;
     s128 delta;
-    register f32 speed __asm__("$f0");
+    f32 speed;
     register s32 segment __asm__("$17");
     void *body;
     void *target;

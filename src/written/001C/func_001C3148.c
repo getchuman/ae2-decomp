@@ -15,20 +15,20 @@ s128 func_001C3148(s32 arg0, s128 arg1) {
     s128 v;
     /* Match the register allocation of the packed coordinates and cast endpoints. */
     register s128 copy __asm__("$3");
-    register s128 upper __asm__("$5");
+    s128 upper;
     register s128 updated __asm__("$16");
     register f32 w __asm__("$5");
-    register s128 rotated __asm__("$3");
+    s128 rotated;
     register f32 one __asm__("$f1");
     register f32 xOut __asm__("$f1");
     register s32 normal __asm__("$7");
-    register f32 x __asm__("$f1");
+    f32 x;
     register f32 z __asm__("$f2");
     f32 range;
     register f32 period __asm__("$f0");
-    register f32 rx __asm__("$f4");
-    register f32 rz __asm__("$f1");
-    register f32 y __asm__("$4");
+    f32 rx;
+    f32 rz;
+    f32 y;
     register s128 top __asm__("$4");
     register s128 bottom __asm__("$5");
     register s128 high __asm__("$10");
@@ -47,7 +47,7 @@ s128 func_001C3148(s32 arg0, s128 arg1) {
         period = low_float(pcpyud_a0(pos));
         __asm__("prot3w %0,%1" : "=r"(rotated) : "r"(pos));
         y = low_float(rotated);
-        __asm__("" : "+r"(y));
+
         range = 255.0f;
         z = period + range;
         x += range;
@@ -55,9 +55,9 @@ s128 func_001C3148(s32 arg0, s128 arg1) {
         __asm__("" : "+f"(x), "+f"(z), "+f"(period));
         rx = float_mod(x, period);
         rz = float_mod(z, period);
-        __asm__("" : "+f"(rx), "+f"(rz));
+
         z = rz;
-        __asm__("" : "+f"(z));
+
         one = 1.0f;
         __asm__ volatile("" : "+f"(one));
         w = one;

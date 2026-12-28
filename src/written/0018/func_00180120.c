@@ -4,7 +4,7 @@
 
 void func_00180120(s32 arg0, s32 arg1, s128 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 fparg1, f32 fparg2) {
     /* Matching device: retain two zero vectors for the packing operations. */
-    register s128 a __asm__("$2");
+    s128 a;
     register s128 b __asm__("$5");
     s128 unit;
     s32 offset;

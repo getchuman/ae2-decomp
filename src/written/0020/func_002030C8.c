@@ -8,7 +8,7 @@ typedef struct {
 s32 func_002030C8(Bounds *a, Bounds *b)
 {
     s32 i;
-    register s32 result __asm__("$2") = 0;
+    s32 result = 0;
 
     if (b->top + 5.0f < a->bottom || a->top + 5.0f < b->bottom)
     {

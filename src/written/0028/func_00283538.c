@@ -8,15 +8,13 @@ typedef struct { u8 p[0x43]; s8 enabled; s32 threshold; u8 tail[0x18]; } Entry;
 extern Entry D_004D1290[13];
 
 void func_00283538(s32 arg0, s32 arg1) {
-    /* Matching device: separate the original table base from the pointer
-     * stepping through the enabled bytes in v1. */
-    register u8 *entries __asm__("$4");
+    u8 *entries;
     s32 level;
     T003E0660 *state;
     u8 *first;
     s32 i;
     s8 enabled;
-    register void *flag __asm__("$3");
+    void *flag;
 
     level = arg0;
     if (level == 0x1E) {
@@ -46,7 +44,7 @@ void func_00283538(s32 arg0, s32 arg1) {
 update:
     state = &D_003E0660;
     first = (u8 *) D_004D1290;
-    __asm__("" : "+r"(first));
+
     flag = first + 0x43;
     for (i = 0; i < 13; i++) {
         enabled = 0;

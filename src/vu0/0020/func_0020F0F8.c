@@ -16,9 +16,9 @@ void func_00249030(s32, s128);
 void func_00248FD8(s32, s128);
 void func_00249840(s32, s128);
 Handle func_00249260(s32);
-void func_0024C1D0(Handle *, s128);
-void func_0024C240(Handle *, s128);
-void func_0024C828(Handle *, s128);
+void WinSetPos(Handle *, s128);
+void WinSetSize(Handle *, s128);
+void WinSetMargin(Handle *, s128);
 void func_002499A8(s32, s128);
 s32 func_002491A0(s32);
 void func_00213C60(s32, s32);
@@ -75,9 +75,9 @@ void func_0020F858(s32 arg0) {
         func_00249840((s32) (arg0 + 0x20), vec_set(0.035f, 0.035f, 0.0f, 0.0f));
         {
         Handle h = func_00249260((s32) (arg0 + 0x20));
-        func_0024C1D0(&h, vec_set(0.22f, 0.57f, 0.0f, 0.0f));
-        func_0024C240(&h, vec_set(0.520955f, 0.350169f, 0.0f, 0.0f));
-        func_0024C828(&h, vec_set(0.025f, 0.04f, 0.0f, 0.0f));
+        WinSetPos(&h, vec_set(0.22f, 0.57f, 0.0f, 0.0f));
+        WinSetSize(&h, vec_set(0.520955f, 0.350169f, 0.0f, 0.0f));
+        WinSetMargin(&h, vec_set(0.025f, 0.04f, 0.0f, 0.0f));
         }
         func_0020F0F8(arg0, 0x69);
         func_002499A8((s32) (arg0 + 0x20), D_00513820[0]);

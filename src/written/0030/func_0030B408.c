@@ -86,8 +86,7 @@ s128 func_0030B408(int id, void *obj, s128 arg) {
             F(0x74) = F(0x78) = 1.0f;
             func_002816E0(func_002812C0(D_00523B80[0], V(0x40), 0, 2.0f), &V(0x40), 0, 0, 0);
             {
-                /* Matching device: check the existing sound handle in v1. */
-                register int sound __asm__("$3") = I(0x24);
+                int sound = I(0x24);
                 if (sound >= 0)
                     I(0x24) = func_001B7A08(0x870, 0x1000, 0x1000);
             }

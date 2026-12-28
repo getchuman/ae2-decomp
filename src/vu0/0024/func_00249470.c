@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 s32 func_00249F10(s32);
-s32 func_0024B0B8(s32);
+s32 WinGetLocalMem(s32);
 #include "handle.h"
 Handle func_0026AC68(s32, s32, s32, s32, s32);
 void func_0026ABF8(s32, s128);
@@ -19,7 +19,7 @@ typedef struct { u8 h[0x1C0]; s16 unk1C0; s32 count; u8 h2[8]; Handle at[8][4]; 
 void func_00249470(Handle arg0, s32 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5) {
     s32 on = func_00249F10((s32) &arg0);
     if (on == 1) {
-        Body *o = (Body *) func_0024B0B8((s32) &arg0);
+        Body *o = (Body *) WinGetLocalMem((s32) &arg0);
         if (o->count < 8) {
             Handle h;
             h = o->at[o->count][0] = func_0026AC68(arg1, arg2, arg3, arg4, arg5);

@@ -83,7 +83,7 @@ s32 func_001DD958(s32 arg0, s32 arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         target = M2C_FIELD(arg1, s128 *, 0x10);
         direction = vec_normalize_xz(vec_sub(target, M2C_FIELD(arg1, s128 *, 0)));
-        __asm__("" : "+r"(direction));
+
         temp_v1_2 = M2C_FIELD(arg1, s32 *, 0x30);
         if (temp_v1_2 == 0) {
             M2C_FIELD(arg1, s32 *, 0x38) = func_001F0DB8(0, target, direction, D_00510E40.q, 0, 3, 0, 0);

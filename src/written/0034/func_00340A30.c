@@ -51,16 +51,14 @@ extern s128 D_005265B0;
         f32 temp_f0;
         s128 temp_s0;
         s128 temp_v1_8;
-    /* Matching device: register pins and empty asm retain the vector store order
-     * and the branch-likely in the flag toggle. */
-        register s128 temp_v1_9 __asm__("$3");
+        register s128 temp_v1_9;
         s32 temp_a0_2;
         s32 temp_a0_3;
         s32 temp_s5;
-        register s32 temp_v1_10 __asm__("$3");
+        s32 temp_v1_10;
         s32 var_s0;
         s32 var_v0;
-        register s32 var_v0_2 __asm__("$2");
+        s32 var_v0_2;
         void *temp_v0;
 
         var_s0 = 0;
@@ -201,14 +199,12 @@ block_58:
                 goto block_64;
             }
             {
-                register s32 mask __asm__("$4") = 0x40000000;
+                s32 mask = 0x40000000;
 
-                __asm__("" : "+r"(mask) : : "memory");
                 temp_v1_10 = M2C_FIELD(arg1, s32 *, 0x2CC);
                 var_v0_2 = temp_v1_10 & mask;
-                __asm__("" : "+r"(var_v0_2));
+
                 if (var_v0_2) {
-                    __asm__("" : : "r"(var_v0_2));
                     var_v0_2 = temp_v1_10 & 0xBFFFFFFF;
                 } else {
                     var_v0_2 = temp_v1_10 | mask;

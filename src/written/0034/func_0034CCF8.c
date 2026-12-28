@@ -9,7 +9,6 @@ void func_0034C960(s32, s32, s32, s32, s32);
 extern M2C_UNK D_005E7FB0[];
 extern s32 D_005FE7E8[];
 
-
 void func_0034CCF8(s32 arg0, s32 arg1, s32 arg2) {
     /* Matching device: the repeated assignment before clamping keeps the original
        stack spills. Pins preserve the GS register packing, and the empty barrier
@@ -99,7 +98,7 @@ void func_0034CCF8(s32 arg0, s32 arg1, s32 arg2) {
                 }
                 width = (u32) (M2C_FIELD(offset, u16 *, 0) + 0x3F) >> 6;
                 {
-                    register s32 low __asm__("$5") = format < 19;
+                    s32 low = format < 19;
                     format = format < 21;
                     if (format) {
                         if (!low) {
@@ -126,9 +125,9 @@ void func_0034CCF8(s32 arg0, s32 arg1, s32 arg2) {
     }
     {
         register u64 tex __asm__("$2") = M2C_FIELD(texture, u64 *, 0x10);
-        register u64 base __asm__("$5") = start & 0x3FFF;
-        register u64 mask __asm__("$4") = ~0x3FFF;
-        register u16 copy __asm__("$3") = start;
+        u64 base = start & 0x3FFF;
+        u64 mask = ~0x3FFF;
+        u16 copy = start;
         tex = (tex & mask) | base;
         M2C_FIELD(texture, u16 *, 0x50) = copy;
         M2C_FIELD(texture, GsEntry *, 0x10).l[0] = tex;

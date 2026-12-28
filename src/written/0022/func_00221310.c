@@ -59,7 +59,7 @@ void func_00221310(s32 arg0) {
             {
                 /* Keep both zero arguments ahead of the three output pointers. */
                 register s32 port __asm__("$4") = 0;
-                register s32 slot __asm__("$5") = 0;
+                s32 slot = 0;
                 __asm__ volatile("" : "+r"(port), "+r"(slot));
                 func_00377D18(port, slot, arg0 + 0x1C, arg0 + 0x24, arg0 + 0x20);
             }

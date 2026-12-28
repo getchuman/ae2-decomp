@@ -28,7 +28,6 @@ Slot *func_00194370(s128 id, Pair pair, f32 x, f32 y) {
     }
     slot = func_00195048(id);
     if (slot->flags) {
-        /* Match the ID spill on the busy path. */
         volatile s128 busy = id;
         return 0;
     }
@@ -36,9 +35,8 @@ Slot *func_00194370(s128 id, Pair pair, f32 x, f32 y) {
     func_00194508(id, x, y);
     func_00194F00(slot);
     {
-        /* Match the two halves of the pair copy. */
-        register s64 a __asm__("$3") = pair.a;
-        register s64 b __asm__("$4");
+        s64 a = pair.a;
+        s64 b;
         slot->pair.a = a;
         b = ((volatile Pair *)&pair)->b;
         ((volatile Slot *)slot)->reset = 0;

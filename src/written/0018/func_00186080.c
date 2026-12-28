@@ -12,7 +12,7 @@ s32 func_00186080(u8 *actor, s32 index, s32 id, s128 pos) {
     s32 offset = index * 4;
     State *state = (State *)(actor + 8);
     /* Materialize the slot displacement separately as in retail. */
-    register s32 delta __asm__("$2") = offset + 0x7190;
+    s32 delta = offset + 0x7190;
     s32 *slot = (s32 *)((u8 *)state + delta);
     if (*slot == -1) {
         *slot = func_001B7A88(id, pos, 1.0f);

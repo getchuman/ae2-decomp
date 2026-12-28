@@ -60,7 +60,7 @@ block_9:
     temp_s0 = mat_apply((void *)func_002087A8(M2C_FIELD(arg0, s32 *, 0x18)), vec_unit_w());
     func_001B7A88(0x1C5, temp_s0, 1.0f);
     key = M2C_FIELD((void *)D_005129B0, s128 *, 0);
-    __asm__ volatile("" : : "r"(key));
+
     func_002812C0(key, temp_s0, vec_axis_y(), 2.0f);
     key = M2C_FIELD((void *)D_005129C0, s128 *, 0);
     __asm__ volatile("" : : "r"(key));

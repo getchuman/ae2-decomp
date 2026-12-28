@@ -17,7 +17,7 @@ s32 func_001E4110(s32 arg0, f32 fparg0) {
     var_f22 = fparg0;
     high = D_003E0664[0] >= 3;
     /* Matching device: materialize the mode test before branching. */
-    __asm__("" : "+r"(high));
+
     if (!high) {
         var_f20 = (f32) M2C_FIELD(arg0, s32 *, 0x128) * 0.01f;
     } else {

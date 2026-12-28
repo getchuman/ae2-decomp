@@ -80,7 +80,7 @@ void func_002FE1A0(void *arg0) {
             func_00394048(sp, (void *)D_00522750, M2C_FIELD(temp_s1, s32 *, 0));
             func_0022C550(M2C_FIELD(temp_s1, s128 *, 0x20), func_001A41B0(sp));
             /* Matching device: keep this state transition separate from case 2. */
-            __asm__ volatile("");
+
             M2C_FIELD(temp_s0, s32 *, 0x880) = 4;
             break;
         case 4:

@@ -36,15 +36,15 @@ void func_002ED350(s32 arg0, s32 arg1, f32 fparg0) {
     register s128 position __asm__("$3");
     s32 temp_a0;
     s32 temp_v0;
-    register s32 temp_v0_2 __asm__("$2");
-    register void *mat __asm__("$2");
+    s32 temp_v0_2;
+    void *mat;
     s32 item;
     s32 state;
     s32 var_s3;
 
-    register s32 remaining __asm__("$22");
+    s32 remaining;
     s32 var_s7;
-    register s128 result __asm__("$3");
+    s128 result;
 
     s128 offset;
 
@@ -64,7 +64,7 @@ void func_002ED350(s32 arg0, s32 arg1, f32 fparg0) {
             if (func_003357A8(0x70003210, func_001DA898(item)) != 0) {
                 mat = (void *)0x70003210;
                 result = mat_apply(mat, M2C_FIELD(state, s128 *, 0x400));
-                __asm__("" : "+r"(result));
+
                 origin = vec_add_xyz(origin, result);
             } else {
                 origin = vec_add_xyz(origin, M2C_FIELD(state, s128 *, 0x400));
@@ -95,7 +95,6 @@ void func_002ED350(s32 arg0, s32 arg1, f32 fparg0) {
                 var_f27 = func_001A2C40(angle);
                 var_f26 = func_001A2C40(angle - var_f29);
                 if (var_s7 > 0) {
-
                     var_s3 = var_s7;
                     do {
                         var_f22 = elevation - var_f29;

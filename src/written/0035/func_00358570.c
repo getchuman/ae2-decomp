@@ -22,7 +22,6 @@ extern u32 D_003B20E4[];
 extern ScriptValue D_00527660;
 extern ScriptValue D_00527670;
 
-
 #define RECEIVE(o) M2C_FIELD(o, s128 (**)(void *, s32, s128), 0x38)
 
 /* Matching device: as in vec_equal, preserve nor after ppach. The shift
@@ -65,7 +64,7 @@ void func_00358570(void *arg0, s32 arg1) {
     register s128 movement __asm__("$2");
     s128 direction;
     s128 heading;
-    register s128 delta __asm__("$6");
+    s128 delta;
     s32 frame;
     s32 timer;
     s32 remaining;

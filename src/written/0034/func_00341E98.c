@@ -68,8 +68,8 @@ void func_00341E98(s32 unused, s128 position, s128 orientation, s32 actor, s32 c
     f32 minDistance;
     f32 nearest;
     s128 axis;
-    register s128 sample __asm__("$2");
-    register s128 cursor __asm__("$3");
+    s128 sample;
+    s128 cursor;
     s32 targetAddr;
     register s32 remaining __asm__("$21");
 
@@ -109,10 +109,10 @@ void func_00341E98(s32 unused, s128 position, s128 orientation, s32 actor, s32 c
             }
         } else {
             register void *base __asm__("$18") = (void *)0x70000000;
-            register void *top __asm__("$5") = (void *)0x70003000;
+            void *top = (void *)0x70003000;
             s128 *rotate;
             register s128 *parent __asm__("$16");
-            register s128 *local __asm__("$17");
+            s128 *local;
             register s32 zero __asm__("$22");
             __asm__("" : "+r"(top), "+r"(base));
             scratch = base;

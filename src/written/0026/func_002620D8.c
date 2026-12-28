@@ -74,7 +74,7 @@ void func_002620D8(s32 arg0) {
          * stays in a branch-likely delay slot. Neither constraint emits code
          * or uses the contents of the register in the game logic. */
         register s32 keep __asm__("$16");
-        __asm__("" : "=r"(keep));
+
         if (M2C_MEMBER(arg0, s32 *, 0xC) == 0x3C) {
             __asm__ volatile("" : : "r"(keep));
             goto restart;

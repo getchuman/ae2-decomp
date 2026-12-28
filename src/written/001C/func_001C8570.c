@@ -13,7 +13,7 @@ extern Chain D_00552868;
 void func_001C8570(void) {
     Chain *c = &D_00552868;
     /* Preserve the current pointer register. */
-    register s128 *p __asm__("$2") = c->current;
+    s128 *p = c->current;
     s128 *tag = p - 1;
     s128 zero;
     /* Matching device: clear a separate full-width register before updating the chain. */

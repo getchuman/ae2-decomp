@@ -8,10 +8,9 @@ extern s32 D_00536528;
 typedef struct { f32 r; f32 x, y, dx, dy, c; } Item;
 typedef struct { Item t[8]; s32 pad[4]; s32 n; s32 q[3]; } Group;
 static inline void step(Group *g) {
-    /* Matching device: separate the count check in v0 from the countdown in v1. */
-    register s32 j __asm__("$3");
+    s32 j;
     Item *p;
-    register s32 count __asm__("$2") = g->n;
+    s32 count = g->n;
     if (count <= 0) return;
     j = count;
     p = g->t;

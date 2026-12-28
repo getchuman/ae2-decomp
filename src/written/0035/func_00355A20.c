@@ -30,7 +30,6 @@ extern M2C_UNK D_00527300[];
 extern M2C_UNK D_00527310[];
 extern M2C_UNK D_00527320[];
 
-
 /* Select a new animation, update the pending transition and reset its timer.
  * Matching device: keep the state dispatch tree and its out-of-line handlers
  * separate. Register bindings and empty constraints preserve the call setup
@@ -48,10 +47,10 @@ void func_00355A20(s32 actor, s32 requested) {
     s32 animation;
     register s32 object __asm__("$4");
     register s32 state __asm__("$3");
-    register s32 duration __asm__("$7");
+    s32 duration;
     register s32 repeat __asm__("$6");
     register f32 weight __asm__("$f12");
-    register s32 slot __asm__("$5");
+    s32 slot;
     register s32 transition __asm__("$2");
     void *work;
     void *params;
@@ -185,7 +184,7 @@ state5:
 
 state13:
     slot = 0x10;
-    __asm__("" : "+r"(slot) : : "$f12","$6","$7");
+
     func_003558A8(object, slot, 1, 0xA, 0.0f);
     transition = 0xE;
 
@@ -229,7 +228,7 @@ state7:
 
 state17:
     slot = 0xD;
-    __asm__("" : "+r"(slot) : : "$f12","$6","$7");
+
     func_003558A8(object, slot, 1, 0xA, 0.0f);
     transition = 3;
     M2C_FIELD(actor, s32 *, 0x7174) = transition;
@@ -247,7 +246,7 @@ state15:
 
 state8:
     slot = 0xC;
-    __asm__("" : "+r"(slot) : : "$f12","$6","$7");
+
     func_003558A8(object, slot, 1, 0xA, 0.0f);
     transition = 3;
     M2C_FIELD(actor, s32 *, 0x7174) = transition;

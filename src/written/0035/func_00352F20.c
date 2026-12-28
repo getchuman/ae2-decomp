@@ -17,10 +17,10 @@ void func_00352F20(Queue *queue)
     register u32 addr __asm__("$16") = (u32)queue->buckets[queue->active];
     register u32 address __asm__("$3");
     register Quad *ptr __asm__("$16");
-    register s128 next __asm__("$5");
-    register s128 current __asm__("$6");
+    s128 next;
+    s128 current;
     s32 i;
-    register u64 step __asm__("$7");
+    u64 step;
 
     FlushCache(0);
     address = (addr << 4) >> 4;

@@ -24,7 +24,6 @@ extern M2C_UNK D_00526BC0[];
 extern M2C_UNK D_00526BD0[];
 extern M2C_UNK D_00526BE0[];
 
-
 void func_003546A0(s32 arg0, s32 arg1) {
     s128 matrix[4];
     /* Matching device: preserve the three matrix rows in the EE argument
@@ -43,7 +42,7 @@ void func_003546A0(s32 arg0, s32 arg1) {
     delta = vec_distance(M2C_FIELD(func_002C3208(), s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x140));
     state = M2C_FIELD(arg0, s32 *, 0x7150);
     /* Matching device: schedule the distance store after the state read. */
-    __asm__("" : "+r"(state) : "r"(delta));
+
     distance.v = delta;
     switch (state) {
     case 1:

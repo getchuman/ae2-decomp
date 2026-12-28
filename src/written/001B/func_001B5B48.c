@@ -9,8 +9,7 @@ extern void func_001B6648(void *, s128);
 extern void *D_003B215C[];
 
 s128 func_001B5B48(void *obj, s32 event) {
-    /* Keep the packed result word in s3 across the handler. */
-    register s32 result __asm__("$19") = 0;
+    s32 result = 0;
     void **id = func_001DA910(obj, 16);
     switch (event) {
     case 1:

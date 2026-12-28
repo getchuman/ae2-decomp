@@ -8,7 +8,6 @@ Sprite *func_0018A3F8(s32);
 extern f32 D_003B2164[];
 extern M2C_UNK D_004DAAA4[];
 
-
 void func_00326738(s32 arg0, s128 arg1, s128 arg2, s128 arg3, s32 arg4) {
     s128 size;
     Sprite *sprite;
@@ -19,7 +18,7 @@ void func_00326738(s32 arg0, s128 arg1, s128 arg2, s128 arg3, s32 arg4) {
     sprite->unk8 = arg4;
     texture = *(s32 *) ((void *)D_004DAAA4 + (arg0 * 8));
     /* Matching device: keep the full texture index load before narrowing to s16. */
-    __asm__("" : "+r"(texture));
+
     sprite->unkC = texture;
     set_colors(sprite, arg3);
     sprite->unk80 = low_word(arg2) * 16 + 8;

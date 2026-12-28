@@ -37,8 +37,7 @@ void func_001A2260(char *path) {
         return;
     }
     {
-        /* Preserve the copy block size for the read loop. */
-        register s32 limit __asm__("$20") = 0x10000;
+        s32 limit = 0x10000;
         do {
             size = func_003A1138(input, data, 0x10000);
             if (size > 0) {

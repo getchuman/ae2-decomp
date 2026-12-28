@@ -22,7 +22,7 @@ void func_003412D8(s32 arg0, s32 arg1) {
     register f32 ratio __asm__("$f0");
     f32 componentY, distance;
     register f32 angle __asm__("$f0");
-    register s32 dest __asm__("$4");
+    s32 dest;
     register s128 side __asm__("$4");
     s128 origin;
     s128 direction;

@@ -28,8 +28,7 @@ void func_0023A888(s32 obj) {
     func_0019F300(stream, D_005193F0, D_00519400);
     func_0019F340();
     {
-        /* Matching device: keep the format buffer address in s3 across iterations. */
-        register s128 *buf __asm__("$19") = &text;
+        s128 *buf = &text;
 
         for (i = 0; i < 256; i++) {
             text = 0;

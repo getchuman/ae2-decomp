@@ -31,7 +31,6 @@ extern M2C_UNK D_005269F0[];
 extern M2C_UNK D_00526A00[];
 extern M2C_UNK D_00526A10[];
 
-
 /* Matching device: keep the handle on the stack. Pinned operands, temporary
 pointers and empty asm preserve the order of the lookup loads, vector
 comparison and selection of the first call argument. */
@@ -45,7 +44,7 @@ void func_00351B38(s32 arg0) {
     s128 direction;
     s128 vector;
     s128 target;
-    register s128 key __asm__("$3");
+    s128 key;
     s128 name;
     s32 stream;
     s32 index;
@@ -64,12 +63,12 @@ void func_00351B38(s32 arg0) {
             position.f[3] = 10.0f;
             name = func_0019F128(M2C_FIELD((void *)D_00526970, s128 *, 0));
             {
-                register s128 pos __asm__("$6") = position.v;
-                register s32 candidate __asm__("$9") = 2;
-                register s128 tag __asm__("$8");
+                s128 pos = position.v;
+                s32 candidate = 2;
+                s128 tag;
                 register s128 data __asm__("$7");
                 register s32 alt __asm__("$4");
-                register s128 cmp __asm__("$3");
+                s128 cmp;
                 register s128 value __asm__("$5");
                 __asm__("" : "+r"(pos), "+r"(candidate) : : "memory");
                 tag = M2C_FIELD((void *)D_00526980, s128 *, 0);
@@ -82,7 +81,7 @@ void func_00351B38(s32 arg0) {
                 cmp = pand(cmp, name);
                 tag = pceqw(tag, cmp);
                 {
-                    register s64 mask __asm__("$8") = ~ppach_0b(tag);
+                    s64 mask = ~ppach_0b(tag);
                     __asm__("" : "+r"(mask) : : "$5");
                     value = name;
                     __asm__("" : "+r"(value), "+r"(mask));
@@ -110,7 +109,7 @@ void func_00351B38(s32 arg0) {
         {
             s128 prop = func_0019F128(M2C_FIELD((void *)D_00526A10, s128 *, 0));
             register f32 one __asm__("$f0") = 1.0f;
-            __asm__("" : "+f"(one));
+
             func_003519E0(3, prop, vec_with_w(vector, one));
         }
     }

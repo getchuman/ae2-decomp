@@ -37,7 +37,7 @@ void func_0025D498(s32 obj) {
         slot += 16;
     }
     {
-        register Pair64 *buf __asm__("$18") = &second;
+        Pair64 *buf = &second;
         slot = (void *) obj + 0x3AF70;
         for (i = 0; i < 32; i++) {
             func_0024A150((s32) buf);
@@ -52,7 +52,7 @@ void func_0025D498(s32 obj) {
         }
     }
     {
-        register s128 *start __asm__("$2") = D_0048E300;
+        s128 *start = D_0048E300;
 
         positions = start + 1;
     }

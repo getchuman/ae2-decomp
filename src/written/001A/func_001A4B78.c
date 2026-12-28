@@ -34,8 +34,7 @@ typedef struct {
 
 void func_001A4B78(s32 stream) {
     Thread thread;
-    /* Match the stack register. */
-    register s32 stack __asm__("$2");
+    s32 stack;
 
     D_0053480C = func_001A4330() >= 9 ? 20 : 60;
     if (func_001A4330() == 15) {

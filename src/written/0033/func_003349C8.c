@@ -74,6 +74,6 @@ s128 func_003349C8(s32 index) {
         return vec_set(0.0f, -1.0f, 0.0f, 1.0f);
     }
     __asm__("" :: "r"(base));
-    __asm__ volatile("");
+
     return 0;
 }

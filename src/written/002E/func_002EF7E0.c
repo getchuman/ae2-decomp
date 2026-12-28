@@ -53,7 +53,7 @@ dispatch:
         h_ = func_00238348(M2C_FIELD(data, s128 *, 0), first, second);
         {
             register s64 b __asm__("$4") = h_.b;
-            register s64 a __asm__("$3") = h_.a;
+            s64 a = h_.a;
             M2C_FIELD(offset, Pair64 *, 0).b = b;
             M2C_FIELD(offset, Pair64 *, 0).a = a;
         }
@@ -72,7 +72,7 @@ dispatch:
         if (func_00333520(0, 0x6000) != 0) {
             s32 index = slot * 0x10 + 0x90;
             /* Keep the index calculation separate from the base address. */
-            __asm__ volatile("" : "+r"(index));
+
             slot = arg0 + index;
             if (func_00249F10(slot) != 0) {
                 func_00238590(slot);

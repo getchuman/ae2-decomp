@@ -49,8 +49,7 @@ void func_001D7578(void)
     func_0019F408();
     if (!count) return;
     pool = func_001A3868(count * (s32)sizeof(Swarm), D_00504DC0, D_0053479C);
-    /* Matching device: separate the allocation result from the loop cursor. */
-    __asm__("" : "+r"(pool));
+
     D_00536524 = pool;
     for (i = 0; i < count; i++) {
         swarm = &pool[i];

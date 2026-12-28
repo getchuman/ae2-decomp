@@ -10,7 +10,6 @@ typedef struct { u8 p0[0xC4]; f32 fC4; } T003B20A0;
 extern T003B20A0 D_003B20A0;
 extern M2C_UNK D_00525218[];
 
-
 void func_00326E68(s32 arg0, s128 color, s32 arg2, f32 startX, f32 y, f32 width, f32 height, f32 spacing) {
     int test;
     s32 layer;
@@ -32,7 +31,7 @@ void func_00326E68(s32 arg0, s128 color, s32 arg2, f32 startX, f32 y, f32 width,
             if ((u32) (ch - 0x30) < 0xAU) {
                 digit = (s8) ch - 0x30;
                 /* Matching device: preserve the subtraction before division and take the remainder in v1. */
-                __asm__("" : "+r"(digit));
+
                 {
                     register int rem __asm__("$3") = digit % 10;
                     __asm__("" : "+r"(rem));

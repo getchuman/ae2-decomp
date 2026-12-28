@@ -46,14 +46,14 @@ void func_00347470(Track *arg, float time) {
     register Track *track __asm__("$7") = arg;
     register Frame *a __asm__("$3") = track->a;
     register s128 *out __asm__("$5") = track->outA;
-    register Frame *b __asm__("$12") = track->b;
-    register Frame *c __asm__("$13") = track->c;
-    register int next __asm__("$4") = frame + 1;
+    Frame *b = track->b;
+    Frame *c = track->c;
+    int next = frame + 1;
     register int u __asm__("$11") = frame << 3;
-    register int v __asm__("$10") = next << 3;
+    int v = next << 3;
     int i;
     register s128 *left __asm__("$9") = ((Frame *)(u + (int)a))->data;
-    register s128 *right __asm__("$3") = ((Frame *)(v + (int)a))->data;
+    s128 *right = ((Frame *)(v + (int)a))->data;
 
     time -= (float)frame;
     __asm__ volatile("qmtc2 %0,$vf1" : : "r"(time));
@@ -107,7 +107,7 @@ void func_00347470(Track *arg, float time) {
         }
         i = 0;
         if (i < track->countC) {
-            register s128 *r __asm__("$4") = right + 1;
+            s128 *r = right + 1;
             register s128 *l __asm__("$3") = left + 1;
             int limit;
             do {
@@ -121,7 +121,7 @@ void func_00347470(Track *arg, float time) {
             } while (i < limit);
         }
     } else {
-        register s128 *src __asm__("$6") = track->fallback;
+        s128 *src = track->fallback;
         int limit;
         i = 0;
         if (i < track->countC) {

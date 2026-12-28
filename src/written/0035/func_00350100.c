@@ -6,15 +6,14 @@ s32 func_001C87E8(s32);
 void func_001C8658(s32, s32);
 
 void func_00350100(s32 index, s64 arg1, s64 arg2, u32 arg3, u32 arg4, u32 arg5) {
-    /* Matching device: keep the texture address and its TEX0 pair in separate registers. */
-    register GsEntry *t __asm__("$3");
-    register s32 part __asm__("$3");
+    GsEntry *t;
+    s32 part;
     s64 tex0;
-    register s64 tex1 __asm__("$4");
-    register s64 mip __asm__("$3");
+    s64 tex1;
+    s64 mip;
     GsEntry *p;
-    register s32 offset __asm__("$16");
-    register s32 base __asm__("$17");
+    s32 offset;
+    s32 base;
 
     base = (s32)D_005E7FB0;
     func_0034D208(index);

@@ -11,9 +11,8 @@ s128 func_002005E8(s32);
 void func_0033BCA0(s32 arg0, s32 arg1) {
     s32 fl = M2C_FIELD(arg1, s32 *, 0x2C4);
     f32 k, s;
-    /* Matching device: keep zero in f1 until the first call. */
-    register f32 zero __asm__("$f1");
-    register f32 speed __asm__("$f0");
+    f32 zero;
+    f32 speed;
     s32 r;
     M2C_FIELD(arg1, s32 *, 0x2C4) = fl & ~0x60;
     if ((fl & 8) && (M2C_FIELD(arg1, s32 *, 0x2B8) & 1)) return;

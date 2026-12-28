@@ -27,9 +27,9 @@ void func_0014EDB0(s32 state) {
     register f32 angle __asm__("$f12");
     f32 side;
     register f32 inv180 __asm__("$f21");
-    register f32 pi __asm__("$f22");
-    register f32 step __asm__("$f23");
-    register s128 direction __asm__("$4");
+    f32 pi;
+    f32 step;
+    s128 direction;
     f32 degrees;
     s128 target;
     s128 target2;
@@ -67,8 +67,8 @@ void func_0014EDB0(s32 state) {
     offset = vec_scale(heading, distance);
     candidate = vec_add(func_001383B8(actor), offset);
     {
-        register f32 rand __asm__("$f1") = random_unit();
-        register f32 max __asm__("$f0") = 90.0f;
+        f32 rand = random_unit();
+        f32 max = 90.0f;
         pi = D_0052D0B8;
         inv180 = D_0052D0BC;
         step = 8.0f;
@@ -104,8 +104,8 @@ void func_0014EDB0(s32 state) {
          * and its register reuse around the delta and tilt loads. */
         register s128 delta __asm__("$5");
         register s128 ret __asm__("$2") = func_0017C3B0(position, func_0017C778());
-        register s128 zero __asm__("$3") = 0;
-        register f32 tilt __asm__("$f12");
+        s128 zero = 0;
+        f32 tilt;
         register s128 hi __asm__("$6");
         register s128 upper __asm__("$4") = pcpyud(zero, zero);
 
@@ -115,13 +115,13 @@ void func_0014EDB0(s32 state) {
 
         __asm__ volatile("" : : "r"(delta) : "memory");
         {
-            register s32 one __asm__("$2") = 0x3F800000;
+            s32 one = 0x3F800000;
             hi = pextlw(one, hi);
         }
         __asm__ volatile("" : : "r"(hi) : "memory");
         tilt = D_0052D0C0;
         {
-            register s128 axis __asm__("$4") = por_0b(hi);
+            s128 axis = por_0b(hi);
             axis = pcpyld(prot3w(axis), zero);
             vector = func_0017CB68(axis, delta, axis, tilt);
         }

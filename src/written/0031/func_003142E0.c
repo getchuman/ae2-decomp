@@ -10,7 +10,6 @@ s32 func_00348A68(s32);
 extern M2C_UNK D_00524410[];
 extern s32 D_00535A80;
 
-
 void func_003142E0(s32 arg0) {
     u8 sp[0x140];
     s128 vector;
@@ -22,7 +21,7 @@ void func_003142E0(s32 arg0) {
     s32 base;
     void *output;
     /* Matching device: keep the initial offset in v0 and the final address in a0. */
-    register s32 offset __asm__("$2");
+    s32 offset;
 
     object = arg0;
     if (func_00317D80(arg0) == 0) {

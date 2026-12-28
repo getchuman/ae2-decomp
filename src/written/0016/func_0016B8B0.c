@@ -50,6 +50,4 @@ block_8:
     }
     func_00170680(arg1);
     func_001718C8(arg1);
-    /* Matching device: preserve the final call and its return sequence. */
-    __asm__ volatile("");
 }

@@ -3,7 +3,7 @@
 s32 func_00286178(s32 arg0) {
     s32 k = arg0;
     /* Matching device: keep the early return value in v0. */
-    register s32 result __asm__("$2") = 0;
+    s32 result = 0;
     if (k == 0) {
         goto done;
     }

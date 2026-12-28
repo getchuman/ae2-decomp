@@ -22,7 +22,7 @@ s32 func_002D2370(s32 arg0) {
     s128 temp_v0;
     s32 previous;
     /* Keep the initial navigation flags live across the drawing calls. */
-    register s32 available __asm__("$17");
+    s32 available;
     s32 next, current, flags;
     s32 temp_v0_2;
     void *temp_s3;

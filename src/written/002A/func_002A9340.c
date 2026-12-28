@@ -92,7 +92,6 @@ void func_002A9340(s32 arg0) {
                 goto choose_view;
             }
         } else {
-
 choose_view:
             temp_s1 = M2C_MEMBER(arg0, Vector *, 0x8A0).q;
             func_001C9178(0x70003210, (random_unit() - 0.5f) * 3.1415926f);
@@ -166,7 +165,6 @@ check_mode:
     }
     temp_f1 = M2C_MEMBER(arg0, f32 *, 0x524);
     if ((M2C_MEMBER(params, f32 *, 0x14) <= temp_f1) && (temp_f1 < M2C_MEMBER(params, f32 *, 0x18))) {
-        __asm__("" ::: "memory");
         var_f0 = D_00536694;
         goto store_speed;
     } else if (M2C_MEMBER(params, f32 *, 0x18) < temp_f1) {

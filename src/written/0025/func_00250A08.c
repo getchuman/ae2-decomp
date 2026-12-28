@@ -20,7 +20,7 @@ extern s32 D_004C4580[];
 
 void func_00250A08(s32 object) {
     /* Matching device: keep the object in s2, separate from the handle. */
-    register s32 arg0 __asm__("$18") = object;
+    s32 arg0 = object;
     volatile s128 position;
     Pair64 h;
     s32 handle;

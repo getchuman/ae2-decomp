@@ -12,7 +12,7 @@ s32 func_001D5A50(s32 arg0, s32 receiver, s32 source) {
     s32 n, i;
     /* Matching devices: keep the advancing pointer in v1, retain the
      * full-width key load and form the message flags in two stages. */
-    register s64 *cursor __asm__("$3");
+    s64 *cursor;
     VecUnion distance;
     s128 up;
 
@@ -27,12 +27,12 @@ s32 func_001D5A50(s32 arg0, s32 receiver, s32 source) {
         cursor = list;
         do {
             s64 key = *cursor;
-            __asm__("" : "+r"(key));
+
             cursor++;
             if ((s32) key == receiver) {
-                register s32 flags __asm__("$6") = 0x10000;
-                register s32 first __asm__("$3") = 0;
-                register s32 kind __asm__("$4") = 0x15;
+                s32 flags = 0x10000;
+                s32 first = 0;
+                s32 kind = 0x15;
                 __asm__("" : "+r"(first), "+r"(kind), "+r"(flags));
                 flags |= 5;
                 M2C_FIELD(source, s128 *, 0x10) = up;

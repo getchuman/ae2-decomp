@@ -153,7 +153,7 @@ block_40:
     vy = M2C_MEMBER(arg0, f32 *, 0x84);
     temp_f1 = float_abs(vy);
     /* Keep the height load after the velocity updates, in the branch delay slot. */
-    __asm__ volatile("" ::: "memory");
+
     y = M2C_MEMBER(arg0, f32 *, 0x64);
     if (!(temp_f1 < 0.1f)) {
         goto block_45;

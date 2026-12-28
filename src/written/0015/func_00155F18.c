@@ -47,7 +47,7 @@ static inline void advance_effect(s32 effect, s32 count, s32 t, s32 actor) {
     register s32 kind __asm__("$9") = 9;
     register s32 next __asm__("$6");
     register s128 point __asm__("$3");
-    register f32 remaining __asm__("$f0");
+    f32 remaining;
     M2C_FIELD(effect, s32 *, 0x6C) = prior;
     __asm__("" : "+r"(prior) : : "memory");
     next = prior;
@@ -55,7 +55,7 @@ static inline void advance_effect(s32 effect, s32 count, s32 t, s32 actor) {
     M2C_FIELD(effect, s32 *, 0) = kind;
     remaining = count - next;
     point = M2C_FIELD(actor, s128 *, 0x440);
-    __asm__("" : "+r"(point));
+
     M2C_FIELD(effect, s128 *, 0x10) = point;
     M2C_FIELD(effect, f32 *, 0x5C) = remaining * 0.125f;
 }

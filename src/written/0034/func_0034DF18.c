@@ -39,7 +39,7 @@ typedef struct { u16 width, height, format; u8 pad[10]; } Image;
  * The no-register path retains a separate test for multiple image levels. */
 s32 func_0034DF18(void *input, s32 groupId, s32 flags) {
     register s32 group __asm__("$16") = groupId;
-    register s32 args __asm__("$18") = flags;
+    s32 args = flags;
     void *file = input;
     volatile s32 index;
     Texture *slot;
@@ -70,7 +70,7 @@ s32 func_0034DF18(void *input, s32 groupId, s32 flags) {
     raw *= 8;
     __asm__ volatile("" : "+m"(index), "+r"(file));
     {
-        register s32 base __asm__("$4") = index;
+        s32 base = index;
         register s32 levels __asm__("$3") = M2C_FIELD(file, u16 *, 0x20);
         count = levels;
         __asm__("" : "+r"(count));
@@ -92,7 +92,7 @@ s32 func_0034DF18(void *input, s32 groupId, s32 flags) {
     if (M2C_FIELD(file, volatile u16 *, 0x24)) {
         void *reg;
         register s32 nregs __asm__("$5");
-        register void *start __asm__("$2");
+        void *start;
         s32 bytes;
         s32 imageCount = M2C_FIELD(file, u16 *, 0x20);
         if (M2C_FIELD(file, u16 *, 0x22)) bytes = imageCount * 16 + 16;
@@ -151,7 +151,7 @@ check:
     if (count) {
         register s16 *address __asm__("$18") = (void *)slot + 0x68;
         Image *image = images;
-        register s32 remaining __asm__("$20") = count;
+        s32 remaining = count;
         do {
             s32 size = func_0034D830(image->format, image->width, image->height);
             image++;
@@ -163,7 +163,7 @@ check:
     }
     if (M2C_FIELD(file, u16 *, 0x22)) {
         palette = func_0034D830(images[i].format, images[i].width, images[i].height);
-        __asm__("" : "+r"(i) : "r"(palette));
+
         palAddr = i * 2;
         palAddr += (s32)slot;
         M2C_FIELD(palAddr, s16 *, 0x68) = offset;

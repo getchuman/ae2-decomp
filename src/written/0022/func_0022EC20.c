@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
-#include "ee_sqrt.h"
+#include "float_minmax.h"
 
 f32 func_001A2C40(f32);
 f32 func_002232C0(void);
@@ -44,7 +44,7 @@ void func_0022EC20(void *arg0) {
     M2C_MEMBER(direction, f32 *, 4) = dirY;
     M2C_MEMBER(direction, f32 *, 8) = dirZ;
     M2C_MEMBER(direction, s32 *, 0xC) = 0;
-    invLength = 1.0f / ee_sqrt((dirX * dirX) + (dirY * dirY) + (dirZ * dirZ));
+    invLength = 1.0f / float_sqrt((dirX * dirX) + (dirY * dirY) + (dirZ * dirZ));
     scale = D_00535464;
     dirZ *= invLength;
     dirX *= invLength;

@@ -31,7 +31,7 @@ void func_00178D00(State *s, f32 amount) {
     s32 mode;
     /* Match the two comparisons emitted by the three-way switch. */
     register s32 belowTwo __asm__("$2");
-    register s32 one __asm__("$3");
+    s32 one;
 
     args.state = s;
     args.amount = amount;

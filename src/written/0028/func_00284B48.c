@@ -24,9 +24,9 @@ extern s32 D_003B2104[];
 void func_00284B48(s32 arg0) {
     /* Preserve the original argument and floating-point registers. */
     register s32 object __asm__("$4");
-    register s32 tint __asm__("$5");
-    register f32 one __asm__("$f0");
-    register f32 full __asm__("$f1");
+    s32 tint;
+    f32 one;
+    f32 full;
     f32 temp_f0;
     f32 temp_f2;
     s128 var_a1;

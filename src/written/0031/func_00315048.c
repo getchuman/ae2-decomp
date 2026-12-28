@@ -13,8 +13,7 @@ void func_00315048(void *matrix) {
     void *obj = M2C_FIELD(D_004D9EC8[0], void **, 0x84);
     f32 z = 1.0f, xy = 1.0f;
     f32 speed;
-    /* Matching device: keep the case 2 scale adjustment in f1. */
-    register f32 t __asm__("$f1");
+    f32 t;
 
     if ((u32)mode - 1 < 2 || mode == 5 ||
         (speed = M2C_FIELD(D_004D9EC8[0], f32 *, 0x98)) < 0.001f) {

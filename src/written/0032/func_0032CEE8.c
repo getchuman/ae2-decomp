@@ -7,8 +7,7 @@ s32 func_0032CEE8(s32 group, s32 id, s32 side, s32 index, s32 includeFive, s32 i
 {
     s32 value;
     s32 i;
-    /* matching device: retain a2 for the number of qualifying entries. */
-    register s32 count __asm__("$6");
+    s32 count;
     void *entry;
     u8 *cursor;
 

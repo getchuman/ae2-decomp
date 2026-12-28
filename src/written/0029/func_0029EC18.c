@@ -17,7 +17,7 @@ void func_0029EC18(s32 arg0) {
     register s32 six __asm__("$2");
     s32 twelve;
     register s32 two __asm__("$6");
-    register f32 temp_f4 __asm__("$f4");
+    f32 temp_f4;
     register s32 one __asm__("$6");
     f32 temp_f6;
     register f32 scale __asm__("$f9");
@@ -31,9 +31,9 @@ void func_0029EC18(s32 arg0) {
     f32 velY;
     f32 velX;
     f32 velZ;
-    register f32 frac __asm__("$f12");
+    f32 frac;
     s32 active;
-    register s32 status __asm__("$6");
+    s32 status;
 
     active = (M2C_MEMBER(arg0, u64 *, 0x498) & (0xFFFFULL << 32)) != 0;
     status = M2C_MEMBER(arg0, s32 *, 0x510);
@@ -117,7 +117,6 @@ block_15:
 block_19:
     frac = 1.4f;
     one = 1;
-    __asm__ volatile("" : "+r"(one), "+f"(frac));
 
     var_a0 = arg0;
     __asm__ volatile("" : "+r"(var_a0));

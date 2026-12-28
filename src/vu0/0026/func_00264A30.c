@@ -48,10 +48,10 @@ M2C_UNK func_00264E80(s32);
 
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
-Handle func_0024AFB8(s32, s32);
-s32 func_0024B0B8(s32);
+Handle WinAllocLocalMem(s32, s32);
+s32 WinGetLocalMem(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
-void func_0024B670(s32, s128, s32, s128);
+void WinProcDef(s32, s128, s32, s128);
 s32 func_00224DB0(s128);
 extern s32 D_004CB700[];
 extern s32 D_0051CAB0[];
@@ -149,18 +149,18 @@ void func_00264D48(s32 arg0) {
     }
 }
 
-s32 func_00265610(Handle a, s128 arg1, s32 arg2, s128 arg3) {
+s32 WinProcStaffRoll(Handle a, s128 arg1, s32 arg2, s128 arg3) {
 
     switch (func_0024B140((s32) &a, (s32) D_004CB700, arg1, arg2, 4)) {
     case 2: {
         Handle h;
-        h = func_0024AFB8((s32) &a, 0x35D0);
+        h = WinAllocLocalMem((s32) &a, 0x35D0);
         func_00264AF0(func_00249FA0((s32) &h, (s32) D_0051CAB0, 0x4C2, (s32) D_0051CB90));
         break;
     }
     case 0: {
         s32 n;
-        n = func_0024B0B8((s32) &a);
+        n = WinGetLocalMem((s32) &a);
         M2C_FIELD(n, s32 *, 0)++;
         switch (M2C_FIELD(n, u16 *, 0x22)) {
         case 0:
@@ -187,14 +187,14 @@ s32 func_00265610(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     }
     case 3: {
         s32 n;
-        n = func_0024B0B8((s32) &a);
+        n = WinGetLocalMem((s32) &a);
         func_00264D48(n);
         func_00264AF0(n);
         return 0;
     }
     case 1: {
         s32 n;
-        func_00264D48(func_0024B0B8((s32) &a));
+        func_00264D48(WinGetLocalMem((s32) &a));
         n = func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f));
         M2C_FIELD(n, s32 *, 8) = 0xFFFA;
         M2C_FIELD(n, s32 *, 4) = 3;
@@ -202,5 +202,5 @@ s32 func_00265610(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         break;
     }
     }
-    func_0024B670((s32) &a, arg1, arg2, arg3);
+    WinProcDef((s32) &a, arg1, arg2, arg3);
 }

@@ -40,9 +40,9 @@ s32 func_00114378(s32 arg0) {
     {
         /* Matching device: share v0 and keep the comparison live into the
          * true arm to put the zero vector in the beql delay slot. */
-        register s64 equal __asm__("$2") = vec_equal(M2C_FIELD(actor, s128 *, 0x20), D_004E6870);
+        s64 equal = vec_equal(M2C_FIELD(actor, s128 *, 0x20), D_004E6870);
         s32 test = (s32)equal;
-        register s128 selected __asm__("$2");
+        s128 selected;
         __asm__("" : : "r"(test));
         if (test) {
             __asm__ volatile("" : : "r"(test));

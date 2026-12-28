@@ -26,7 +26,7 @@ void func_0023F268(s32 arg0) {
     register s64 var_v1 __asm__("$3");
 
     /* Retail uses the untouched stack slots for out-of-range indices. */
-    __asm__("" : "=m"(c_0), "=m"(c_10), "=m"(c_20));
+
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x94);
     if (M2C_FIELD(arg0, s32 *, 0x98C) != 0x67) {
         goto block_2;

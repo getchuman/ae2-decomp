@@ -11,8 +11,7 @@ extern f32 D_005D6654[];
 extern f32 D_005D6664[];
 
 void func_002754A8(void *state) {
-    /* Matching device: reserve a1 for the object and v1 for the timer. */
-    register void *arg0 __asm__("$5") = state;
+    void *arg0 = state;
     s32 stage;
     f32 target;
     f32 dy;
@@ -24,7 +23,7 @@ void func_002754A8(void *state) {
     f32 current;
     f32 threshold;
     s32 mode;
-    register s32 timer __asm__("$3");
+    s32 timer;
 
     stage = D_003B211C[0];
     height = M2C_FIELD(arg0, f32 *, 0x94);

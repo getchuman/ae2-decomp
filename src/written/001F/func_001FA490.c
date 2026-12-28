@@ -11,7 +11,7 @@ void func_001FA490(void *obj) {
     s128 hit, normal;
     s128 delta, old, offset, rebound, pos;
     /* Matching device: the step passes through v0 before the VU0 add. */
-    register s128 step __asm__("$2");
+    s128 step;
     s32 result, sound;
     f32 radius;
     void *params = M2C_FIELD(obj, void **, 0);

@@ -17,7 +17,7 @@ s128 func_0016A200(s32 arg0, s128 arg1) {
     f32 temp_f12;
     s128 temp_a1;
     /* Matching device: build the first Y vector in v1 and a0, then preserve the loop vector in s1. */
-    register s128 var_s1 __asm__("$17");
+    s128 var_s1;
     s32 temp_v0;
     s32 var_fp;
     s32 var_s0;
@@ -27,7 +27,7 @@ s128 func_0016A200(s32 arg0, s128 arg1) {
     void *temp_a3;
     s128 low;
     register s128 zero __asm__("$3");
-    register s128 high __asm__("$4");
+    s128 high;
     f32 *scales;
     s128 *positions;
     s32 *ids;

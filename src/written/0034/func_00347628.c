@@ -18,7 +18,6 @@ extern s128 D_003DD3C0[];
                      "vmaddaz.xyzw ACC,$vf23,$vf" #in "z\n\t" \
                      "vmaddw.xyzw $vf" #out ",$vf24,$vf" #in "w")
 
-
 static inline void shade(s128 normal) {
     __asm__ volatile("qmtc2 %0,$vf4" : : "r"(normal));
     __asm__ volatile("vmulax.xyzw ACC,$vf18,$vf4x\n\t"
@@ -63,7 +62,7 @@ static inline void put_vertex(GsEntry *p, s128 pos, int skip) {
  * the fallback color and the texture state across packet allocation. */
 void func_00347628(void *track, s128 *source) {
     Color fallback;
-    register s128 *list __asm__("$2");
+    s128 *list;
     struct { s128 *textures; int last; } state;
     s128 *light;
     s128 *positions, *normals, *colors, *uv;
@@ -71,9 +70,9 @@ void func_00347628(void *track, s128 *source) {
     register s64 count __asm__("$18");
     register int *face __asm__("$19");
     GsEntry *tag, *p;
-    register s128 *matrix __asm__("$2");
-    register s128 *first __asm__("$2");
-    register s128 *second __asm__("$3");
+    s128 *matrix;
+    s128 *first;
+    s128 *second;
 
     register s64 hi __asm__("$4");
     register s64 lo __asm__("$3");
@@ -101,7 +100,6 @@ void func_00347628(void *track, s128 *source) {
     __asm__ volatile("lqc2 $vf29,%0" : : "m"(first[16]));
     second = D_003DD300;
     __asm__ volatile("lqc2 $vf30,%0" : : "m"(second[17]));
-
 
     light = func_00352280(source[3]);
     __asm__ volatile("lqc2 $vf18,%0" : : "m"(light[0]));
@@ -132,8 +130,8 @@ void func_00347628(void *track, s128 *source) {
         int missing;
         int texture = face[2];
         int *idx;
-        register int j __asm__("$8");
-        register int previous __asm__("$3") = state.last;
+        int j;
+        int previous = state.last;
         if (texture != -1 && texture != previous) {
             int id;
             if (tag != p) tag->l[0] |= count;

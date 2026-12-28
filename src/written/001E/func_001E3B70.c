@@ -23,7 +23,7 @@ s32 func_001E3B70(s32 arg0, s32 arg1, s32 arg2) {
     s128 temp_s2;
     s32 temp_s1;
     /* Matching device: hold the settings in s4 and the countdown in s3 across calls. */
-    register s32 settings __asm__("$20");
+    s32 settings;
     s32 temp_s5;
     s32 temp_s6;
     s32 i;

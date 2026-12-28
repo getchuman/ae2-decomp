@@ -26,7 +26,7 @@ void func_002AC180(s32 arg0) {
     f32 timer;
     f32 remaining;
     f32 offset;
-    register f32 next __asm__("$f2");
+    f32 next;
     f32 size;
     s32 obj;
     s32 phase;

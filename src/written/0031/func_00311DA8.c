@@ -15,8 +15,7 @@ s32 func_0033A3B8(s32, s32);
 void func_0033C248(s32, s32);
 
 s128 func_00311DA8(s32 owner, s32 arg1, s128 arg2) {
-    /* matching device: keep the first argument in s2 across calls. */
-    register s32 arg0 __asm__("$18") = owner;
+    s32 arg0 = owner;
     f32 sp0_x;
     f32 sp10_x;
     f32 temp_f1;

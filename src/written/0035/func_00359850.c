@@ -14,7 +14,7 @@ void func_00359850(s32 arg0) {
     f32 phase = M2C_FIELD(arg0, f32 *, 0xC) * 0.392699f;
     f32 x = func_001A2C40(phase - 1.5707963f);
     register f32 z __asm__("$f20") = func_001A2C40(phase);
-    register f32 r __asm__("$f21") = func_001A2C40(M2C_FIELD(arg0, f32 *, 0x34) - 1.5707963f);
+    f32 r = func_001A2C40(M2C_FIELD(arg0, f32 *, 0x34) - 1.5707963f);
     f32 w;
     s128 v;
     void *basis;

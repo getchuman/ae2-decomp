@@ -26,13 +26,13 @@ void func_003434E0(int model, int root) {
     u8 list[64];
     int i;
     register int j __asm__("$6");
-    register int k __asm__("$4");
-    register int limit __asm__("$9");
-    register int count __asm__("$10") = 1;
+    int k;
+    int limit;
+    int count = 1;
     register u8 *items __asm__("$4");
     s128 *mat;
     u8 *node;
-    register u8 *tree __asm__("$13") = M2C_FIELD(D_00536720 + (model << 6), u8 **, 0x14);
+    u8 *tree = M2C_FIELD(D_00536720 + (model << 6), u8 **, 0x14);
     list[0] = root;
     i = root + 1;
     items = tree + 16;
@@ -44,12 +44,12 @@ void func_003434E0(int model, int root) {
         j = 0;
         if (count > 0) {
             register u8 *curr __asm__("$8") = node;
-            register s128 *matrix __asm__("$4") = mat;
+            s128 *matrix = mat;
             do {
                 register u8 *item __asm__("$2") = list + j++;
                 __asm__("" : "+r"(curr) : "r"(j) : "memory");
                 if (M2C_FIELD(curr, s8 *, 0x11) == *item) {
-                    register u8 *entries __asm__("$5");
+                    u8 *entries;
                     apply_parent(matrix);
                     __asm__("" : : "r"(count) : "$5");
                     k = 0;

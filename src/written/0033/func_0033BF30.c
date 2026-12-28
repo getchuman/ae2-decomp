@@ -18,7 +18,7 @@ void func_0033BF30(s32 arg0, s32 arg1) {
     s32 temp_v0;
     /* matching device: keep the mode and restore flag live across both checks. */
     register s32 mode __asm__("$18");
-    register s32 restore __asm__("$21");
+    s32 restore;
     s32 var_v0;
     register s32 flags;
     /* matching device: load the mask in v1 alongside the flags. */

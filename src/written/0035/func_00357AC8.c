@@ -59,11 +59,11 @@ s128 func_00357AC8(s32 id, s32 message) {
     s32 state = actor + 0x7260;
     register s128 zero __asm__("$2");
     register s128 high __asm__("$4");
-    register s32 code __asm__("$3");
+    s32 code;
     switch (message) {
     case 1:
         {
-            register s32 owner __asm__("$4") = actor;
+            s32 owner = actor;
             __asm__("" : "+r"(owner) : : "$5");
             func_00357190(owner, id);
         }
@@ -113,11 +113,11 @@ s128 func_00357AC8(s32 id, s32 message) {
             s32 part = kind & 0xFF;
             if (!part) {
                 register s32 result __asm__("$2") = func_001851A8(actor, tick);
-                register s32 damage __asm__("$16") = result;
+                s32 damage = result;
                 if (damage <= 0) return 0;
                 __asm__("" : : "r"(result));
                 {
-                    register s32 owner __asm__("$4") = actor;
+                    s32 owner = actor;
                     __asm__("" : "+r"(owner) : : "$5");
                     func_00185FD0(owner, 0x24B9);
                 }
@@ -198,8 +198,8 @@ s128 func_00357AC8(s32 id, s32 message) {
         dir = vec_normalize(vec_sub(M2C_MEMBER(receiver, s128 *, 0x10), M2C_MEMBER(actor, s128 *, 0x140)));
         source = func_001DA978(FIELD(actor, 0x7214));
         {
-            register s32 first __asm__("$4") = 0;
-            __asm__("" : "+r"(first));
+            s32 first = 0;
+
             if (hit(receiver, first, source, 0x16, 0x10005, M2C_MEMBER(actor, s128 *, 0x140), dir) == 3)
                 func_00185FD0(actor, 0x24A2);
         }
@@ -207,7 +207,7 @@ s128 func_00357AC8(s32 id, s32 message) {
     }
     case 4:
         {
-            register s32 owner __asm__("$4") = actor;
+            s32 owner = actor;
             __asm__("" : "+r"(owner) : : "$5");
             func_001857E8(owner, id);
         }
@@ -242,12 +242,12 @@ s128 func_00357AC8(s32 id, s32 message) {
         high = pcpyud(zero, zero);
         code = 1;
     pack:
-        __asm__("" : "+r"(zero));
+
         return pcpyld(high, prot3w(pextlw(code, zero)));
     }
     case 60: {
         s32 mat = func_00184D20(actor + 0x1D0, script_arg_of(D_003B2140[0], 0));
-        register s128 base __asm__("$3") = (s128)0;
+        s128 base = (s128)0;
         return vec_with_word_x(base, mat);
     }
     case 62: {
@@ -255,7 +255,7 @@ s128 func_00357AC8(s32 id, s32 message) {
         if (health <= 0) break;
         __asm__ volatile("" ::: "$2", "$4", "$5");
         {
-            register s32 owner __asm__("$4") = actor;
+            s32 owner = actor;
             __asm__("" : "+r"(owner) : : "$5");
             func_00355A20(owner, 0xC);
         }

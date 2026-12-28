@@ -36,7 +36,7 @@ s32 func_001A4D20(s32 stream, s32 buffer) {
     s32 src, dst;
     s32 amount;
     /* Keep both transfer lengths in the same saved register. */
-    register s32 moved __asm__("$16");
+    s32 moved;
     s32 paused = 0;
     s32 started = 0;
     s32 remaining = func_00189738();

@@ -30,7 +30,7 @@ s128 func_00151150(s32 arg0, s128 arg1) {
      * allocation and keep the two stores in their original order. */
     register s32 id __asm__("$10");
     register s32 mode __asm__("$9");
-    register s128 zero __asm__("$2");
+    s128 zero;
     s128 zeroHigh;
     s32 state;
     s32 handle;
@@ -55,7 +55,7 @@ s128 func_00151150(s32 arg0, s128 arg1) {
     {
         register s128 r __asm__("$6");
         register s128 q __asm__("$2");
-        register s128 right __asm__("$8");
+        s128 right;
         register s128 left __asm__("$7");
         s128 lo;
         register s128 lo2 __asm__("$3");

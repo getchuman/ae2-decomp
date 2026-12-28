@@ -1,4 +1,4 @@
-#include "ee_sqrt.h"
+#include "float_minmax.h"
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
@@ -25,13 +25,13 @@ static inline s128 normalize_target(s128 a) {
 
 #define set_y(v, y) ({ \
     register s128 high __asm__("$2"); \
-    register s128 low __asm__("$3"); \
+    s128 low; \
     __asm__ volatile("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(y)); \
     __asm__ volatile("pcpyud %0,%1,%1" : "=r"(high) : "r"(v)); \
     pcpyld(high, low); \
 })
 #define flat_y(v, y) ({ \
-    register s128 high __asm__("$2"); \
+    s128 high; \
     register s128 low __asm__("$3"); \
     __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(y)); \
     __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v)); \
@@ -47,7 +47,7 @@ void func_00353748(u8 *actor, u8 *state) {
     f32 currentY;
 
     s128 target;
-    register s128 forward __asm__("$17");
+    s128 forward;
     register s128 initial __asm__("$2");
     s128 previous;
     register s128 direction __asm__("$16");
@@ -103,7 +103,7 @@ block_17:
     direction = delta;
 block_18:
     direction = vec_normalize(direction);
-    __asm__("" : "+r"(direction));
+
     rotated = prot3w(direction);
     if (low_float(rotated) > 0.5f) {
         direction = set_y(direction, 0.5f);
@@ -140,7 +140,7 @@ block_18:
         currentY += 0.01f;
     else
         currentY = targetY;
-    heading = vec_scale(heading, ee_sqrt(1.0f - (currentY * currentY)));
+    heading = vec_scale(heading, float_sqrt(1.0f - (currentY * currentY)));
     direction = vec_normalize(vec_with_y(heading, currentY));
     __asm__("" : "+r"(direction));
     __asm__("" ::: "$17");

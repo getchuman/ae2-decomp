@@ -51,7 +51,7 @@ void func_0030E438(int id, void *obj, s128 pos, s128 dir, s128 rot) {
         s128 query;
         start = CORNERS[i];
         /* Matching device: keep the two reads of the corner separate. */
-        __asm__("" : "+r"(start));
+
         query = vec_sub(start, down);
         if (!func_001D2D68(CORNERS[i], query, &hit, &normal))
             mask |= 1 << i;

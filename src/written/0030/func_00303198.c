@@ -34,7 +34,7 @@ void func_00303198(int arg0, int layer) {
     float x, y, w, h, gx, gy, dx, dy, px, py, sx, sy;
     float offset, shift, col;
     register float row __asm__("$f22");
-    register int j __asm__("$18");
+    int j;
     int id, i, next, columns, count, selected;
     Sprite *sprite;
     s128 a, b, c, d, hi, one;

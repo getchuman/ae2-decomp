@@ -33,7 +33,7 @@ void func_0030DF30(int id, void *obj) {
     s128 point, hit, normal, other;
     s128 delta, end;
     /* Matching device: keep the selected axis in v0 for the scale operation. */
-    register s128 axis __asm__("$2");
+    s128 axis;
     func_0030EC98(obj, 1);
     if (F(int, 0xBC))
         return;
@@ -45,7 +45,7 @@ void func_0030DF30(int id, void *obj) {
             s128 low;
             register void *matrix __asm__("$16") = M;
             mask = 0;
-            __asm__("" : "+r"(matrix));
+
             for (i = 0; i < 4; i++) {
                 corners[i] = vec_mul(EXTENT, D_004D8530[i]);
                 point = F(s128, 0);
@@ -64,7 +64,7 @@ void func_0030DF30(int id, void *obj) {
                 s128 query;
                 start = CORNERS[i];
                 /* Matching device: keep the two reads of the corner separate. */
-                __asm__("" : "+r"(start));
+
                 query = SUB(start, down);
                 if (!func_001D2D68(CORNERS[i], query, &hit, &normal))
                     mask |= 1 << i;

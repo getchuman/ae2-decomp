@@ -18,8 +18,7 @@ void func_002C5E08(s32 arg0, s128 arg1) {
     s32 temp_s0;
     s32 flag;
     s32 mask;
-    /* Matching device: keep the last loop mask in s5. */
-    register s32 bit __asm__("$21");
+    s32 bit;
     s64 *var_s3;
     void *var_v0;
 

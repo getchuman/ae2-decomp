@@ -30,7 +30,6 @@ extern s128 D_00528450;
 extern s128 D_00528460;
 void func_003627B8(void *, s32);
 
-
 void func_00363C40(void *arg0, s32 arg1) {
     s128 angle;
     s128 firstName;
@@ -45,12 +44,12 @@ void func_00363C40(void *arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_4;
-    register s32 secondHandle __asm__("$4");
+    s32 secondHandle;
     s32 firstHandle;
     void *state;
     void *temp_v0_5;
 
-    register Globals *g __asm__("$17") = &D_003B20A0;
+    Globals *g = &D_003B20A0;
     state = arg0 + 0x7260;
     origin = func_001DA888(arg1);
     angle = func_001DA898(arg1);
@@ -83,7 +82,7 @@ void func_00363C40(void *arg0, s32 arg1) {
     M2C_FIELD(state, s32 *, 0x60) = firstHandle;
 
     {
-        register Globals *second __asm__("$3") = &D_003B20A0;
+        Globals *second = &D_003B20A0;
         secondName = script_arg_of(second->script, 3);
     }
     M2C_FIELD(state, s128 *, 0x40) = secondName;
@@ -93,9 +92,9 @@ void func_00363C40(void *arg0, s32 arg1) {
         secondHandle = 0;
     }
     {
-        register s128 position __asm__("$6");
-        register Globals *last __asm__("$2") = &D_003B20A0;
-        register ScriptStack *stack __asm__("$5") = last->script;
+        s128 position;
+        Globals *last = &D_003B20A0;
+        ScriptStack *stack = last->script;
         position = origin;
         M2C_FIELD(state, s32 *, 0x6C) = 0;
         M2C_FIELD(state, s32 *, 0x1C) = 0;

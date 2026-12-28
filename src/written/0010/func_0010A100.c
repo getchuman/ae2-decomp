@@ -20,7 +20,7 @@ static inline s32 check_list(s32 var_a0x, u8 *sp) {
     s32 temp_v0_3;
     s32 var_s2;
     s32 var_s3;
-    register s64 temp_a0 __asm__("$4");
+    s64 temp_a0;
     void *var_s1;
     var_s3 = 0;
     temp_v0_2 = func_001D3428(0.0f, func_00201CE8(var_a0x), 0x80, (s32) sp, 0x20);

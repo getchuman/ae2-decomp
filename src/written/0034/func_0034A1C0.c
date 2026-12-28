@@ -8,9 +8,9 @@ extern s128 D_003DD2A0[];
 /* Matching device: alternate pinned addresses for the individual VU0 loads.
    Volatile writes keep the final VIF command after the quadword clear. */
 void func_0034A1C0(s128 *source) {
-    register s128 *p __asm__("$2") = func_001C8570();
+    s128 *p = func_001C8570();
     register s128 *even __asm__("$4");
-    register s128 *odd __asm__("$3");
+    s128 *odd;
 
     M2C_FIELD(p, s16 *, -0x10) = 0x11;
     M2C_FIELD(p, s8 *, -1) = 0x6C;
@@ -67,7 +67,7 @@ void func_0034A1C0(s128 *source) {
     p += 3;
 
     {
-        register s128 zero __asm__("$5") = 0;
+        s128 zero = 0;
         ((volatile GsEntry *)p)->q = zero;
     }
     ((GsEntry *)p)->b[11] = 0x14;

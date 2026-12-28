@@ -34,7 +34,6 @@ void func_0016FEC8(s32 arg) {
 
     part = state + 0xD40;
     if (M2C_FIELD(state, s32 *, 0x1470) != 0) {
-        __asm__("" : : "r"(part));
         if ((M2C_FIELD(state, s32 *, 0x1478) == 0) && (M2C_FIELD(state, s32 *, 0x1494) != 0)) {
             rate = random_unit();
             frame = (f32)D_003B20A0.unk44;
@@ -79,7 +78,7 @@ void func_0016FEC8(s32 arg) {
         }
     } else {
         s32 initial;
-        register s32 actor __asm__("$4");
+        s32 actor;
         __asm__("" : : "r"(part));
         initial = M2C_FIELD(state, s32 *, 0x64);
         /* Match the full-width MMI clear after the actor address is available. */

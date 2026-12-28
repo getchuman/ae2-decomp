@@ -25,7 +25,7 @@ void func_001E15E8(void)
 {
     s128 name[6];
     s32 i;
-    register s32 j __asm__("$18");
+    s32 j;
     Lift *lift;
     Line *line;
     register Entry *entry __asm__("$16");

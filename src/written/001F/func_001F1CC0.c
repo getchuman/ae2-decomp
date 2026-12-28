@@ -19,8 +19,7 @@ f32 func_00207D80(s32);
 
 void func_001F1CC0(s32 arg0, s128 arg1, s128 arg2, f32 fparg0) {
     f32 temp_f0_2;
-    /* Matching device: place the wrapped angle in f12 before saving it. */
-    register f32 temp_f12 __asm__("$f12");
+    f32 temp_f12;
     f32 temp_f21;
     f32 temp_f23;
     f32 temp_v1;

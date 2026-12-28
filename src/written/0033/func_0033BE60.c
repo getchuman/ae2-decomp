@@ -7,15 +7,14 @@ static inline void func_00345208_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_0
 
 void func_0033BE60(s32 arg0, s32 arg1) {
     /* Matching device: preserve argument registers across the flag tests. */
-    register s32 temp_a2 __asm__("$6");
-    register s32 temp_a3 __asm__("$7");
+    s32 temp_a2;
+    s32 temp_a3;
     s32 one;
     s128 value;
     register s32 mask __asm__("$4");
     temp_a3 = M2C_FIELD(arg1, s32 *, 0x2B8);
     mask = 0x04000000;
     if (temp_a3 >= 0) {
-        __asm__("" : "+r"(mask));
         if (!(M2C_FIELD(arg1, s32 *, 0x2C0) & 0x800000)) {
             return;
         }

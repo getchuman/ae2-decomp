@@ -19,7 +19,7 @@ void func_002FC890(void *arg0) {
     u8 sp[0x140] __attribute__((aligned(16)));
     /* Matching device: pin list, check, and transform registers. Empty
      * barriers preserve scheduling of initialization and matrix stores. */
-    register void *var_a3 __asm__("$7");
+    void *var_a3;
     s128 temp_a0;
     s128 temp_a0_2;
     s128 temp_a1;

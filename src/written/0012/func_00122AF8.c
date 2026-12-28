@@ -18,7 +18,7 @@ s32 func_00122AF8(s32 arg0) {
     s32 r = 0;
     Params g;
     /* Match the saved parameter cursor. */
-    register Params *q __asm__("$18") = &g;
+    Params *q = &g;
     s32 mode, object;
     s128 value;
     s32 obj;

@@ -20,10 +20,9 @@ typedef struct {
 } Orbit;
 
 s128 func_0016A3D0(s32 arg0) {
-
     /* Matching devices: pin angle and vector temporaries and use empty
      * barriers to retain the original FP and VU instruction order. */
-    register f32 radius __asm__("$f20");
+    f32 radius;
     s128 pos;
     s32 state;
     s32 i;
@@ -62,13 +61,13 @@ s128 func_0016A3D0(s32 arg0) {
     }
     {
         register f32 rot __asm__("$f2") = 6.0f;
-        __asm__ volatile("" : "+f"(rot));
+
         {
             s128 dist = vec_sub(M2C_FIELD(state, s128 *, 0x40), M2C_FIELD(state, s128 *, 0));
             f32 pi = D_0052D2E0;
             f32 factor = D_0052D2E4;
             register f32 negative __asm__("$f12") = -rot;
-            register f32 result __asm__("$f12") = negative * pi;
+            f32 result = negative * pi;
             M2C_FIELD(state, s128 *, 0x40) = vec_add(func_0017CB18(result * factor, dist), M2C_FIELD(state, s128 *, 0));
         }
     }

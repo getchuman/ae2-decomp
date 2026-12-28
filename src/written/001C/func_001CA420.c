@@ -31,7 +31,7 @@ void func_001CA420(void) {
     Vertex *base = D_003ED470.points;
     f32 radius;
     /* Preserve the pass register. */
-    register s32 i __asm__("$21");
+    s32 i;
     s32 j;
 
     if (D_003ED470.type == 10) {
@@ -43,7 +43,7 @@ void func_001CA420(void) {
         s32 active;
         Vertex *p;
         /* Match the packed blue and alpha register. */
-        register s128 high __asm__("$17");
+        s128 high;
         /* Match the constant channel register. */
         register f32 white __asm__("$18");
 

@@ -57,7 +57,7 @@ s32 func_00206720(s32 object, s32 self) {
         M2C_MEMBER(self, s32 *, 0x10) = func_001DA650(other);
     } else {
         /* Preserve the separate zero assignment for an absent script value. */
-        register s32 unused __asm__("$2") = 0;
+        s32 unused = 0;
         __asm__("" : "+r"(unused));
         M2C_MEMBER(self, s32 *, 0x10) = unused;
     }

@@ -31,9 +31,9 @@ void func_002E86E8(s32 arg0, s32 arg1) {
     s32 var_s1;
     s32 var_s3;
     void *temp_a0_2;
-    register void *temp_a1 __asm__("$5");
+    void *temp_a1;
     void *temp_v0;
-    register f32 heading __asm__("$f2");
+    f32 heading;
 
     var_s0 = arg0;
     temp_v0 = M2C_FIELD(var_s0, void **, 4);

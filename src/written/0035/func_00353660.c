@@ -24,7 +24,7 @@ void func_00353660(Packet *packet)
     u32 depth = packet->depth;
     register s32 index __asm__("$5") = 4094 - (depth >> 12);
     register Packet *p __asm__("$5");
-    register Packet *next __asm__("$6");
+    Packet *next;
 
     if (index <= 0) index = 1;
     else if (index > 4094) index = 4094;

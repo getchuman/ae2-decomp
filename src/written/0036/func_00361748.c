@@ -31,7 +31,6 @@ void func_00361690(s32);
 
 extern M2C_UNK D_00528020[];
 
-
 s128 func_00361748(s32 arg0, s32 arg1) {
     /* Matching device: pins preserve the action check and response registers.
        Empty asm keeps the direction and first message argument live across the position load. */
@@ -57,11 +56,11 @@ s128 func_00361748(s32 arg0, s32 arg1) {
         func_00361458(actor);
         return 0;
     case 8: {
-        register s32 action __asm__("$3") = M2C_MEMBER(actor, s32 *, 0x7150);
+        s32 action = M2C_MEMBER(actor, s32 *, 0x7150);
         s32 effect, damage, mask;
         void *state, *settings;
         register s128 zero __asm__("$2");
-        register s128 high __asm__("$4");
+        s128 high;
         register s32 code __asm__("$3");
         if (!action) break;
         {

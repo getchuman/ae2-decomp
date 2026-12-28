@@ -23,10 +23,10 @@ void func_0028A4A8(void *arg0) {
     VecUnion sp30;
     VecUnion sp40;
     /* Matching devices: retain the vector copies in v1 and a0 and the threshold in f1. */
-    register s128 copy __asm__("$3");
+    s128 copy;
     VecUnion sp50;
     void *effect;
-    register f32 temp_f1 __asm__("$f1");
+    f32 temp_f1;
     f32 var_f0;
     f32 var_f1;
     f32 var_f2;

@@ -35,7 +35,7 @@ void func_00189BE8(Quad *q, u16 z) {
     /* Matching devices. The vertex and draw cursors reuse v1. The empty
      * asms retain the second depth mask and schedule the address conversion. */
     GsEntry *p;
-    register Draw *draw __asm__("$3");
+    Draw *draw;
     s32 offset;
     s32 index;
     u64 addr;

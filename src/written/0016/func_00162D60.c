@@ -68,7 +68,7 @@ static inline s128 with_unit_z(s128 v, s32 z) {
 }
 
 static inline s128 with_unit_y(s128 v, s32 y) {
-    register s128 high __asm__("$7") = pcpyud(v, v);
+    s128 high = pcpyud(v, v);
     s128 low = pextlw(y, v);
     return pcpyld(high, low);
 }
@@ -76,7 +76,7 @@ static inline s128 with_unit_y(s128 v, s32 y) {
 void func_00162D60(s32 arg0, s32 state) {
     /* Pinned temporaries preserve GPR allocation for packed vectors. */
     f32 speed;
-    register s128 velocity __asm__("$4");
+    s128 velocity;
     register s128 low __asm__("$2");
     register s32 self __asm__("$4");
     f32 height;
@@ -91,7 +91,7 @@ void func_00162D60(s32 arg0, s32 state) {
     s128 origin;
     s128 direction;
     s128 start;
-    register s128 scratch __asm__("$3");
+    s128 scratch;
     register s128 scaled __asm__("$3");
     s128 position;
     s128 target;

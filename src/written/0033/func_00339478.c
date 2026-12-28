@@ -20,7 +20,7 @@ void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 act
     volatile s128 origin;
     s128 translation;
     s128 delta;
-    register s128 result __asm__("$3");
+    s128 result;
     register s128 *scratch __asm__("$2");
     int flags = M2C_FIELD(actor, int *, 0x2DC);
     if (!matrix) {
@@ -30,7 +30,7 @@ void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 act
         origin = matrix[3];
         mat_copy(PARENT, matrix);
         {
-            register s128 unit __asm__("$3") = vec_unit_w();
+            s128 unit = vec_unit_w();
             __asm__("" : "+r"(unit) : : "$2");
             scratch = (s128 *)0x70003000;
             scratch[36] = unit;
@@ -75,7 +75,7 @@ void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 act
         }
         result = vec_add_xyz(delta, origin);
     }
-    __asm__("" : "+r"(result) : : "$2");
+
     scratch = (s128 *)0x70003000;
     scratch[40] = result;
     __asm__ volatile("" ::: "$2");

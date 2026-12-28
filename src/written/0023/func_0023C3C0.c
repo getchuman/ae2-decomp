@@ -23,8 +23,8 @@ void func_0023C3C0(s32 arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_a0;
-    /* Matching device: keep the selected handle in the original register pair. */
-    register s64 var_v0 __asm__("$2");
+    /* Matching device: keep the selected handle in the original pair. */
+    register s64 var_v0;
     register s64 var_v1 __asm__("$3");
 
     M2C_FIELD(arg0, s32 *, 0xB5C) = (s32) M2C_FIELD(arg0, s32 *, 0xB50);

@@ -20,7 +20,7 @@ typedef struct {
 s32 func_001AA028(Video *video, Stamp *input) {
     /* Matching devices: retain the ring base and live offsets in their
      * allocated registers. Volatile writes preserve stamp reset order. */
-    register s32 used __asm__("$5");
+    s32 used;
     s32 position;
     s32 capacity;
     s32 bytes;
@@ -34,7 +34,7 @@ s32 func_001AA028(Video *video, Stamp *input) {
     s32 index;
     s32 more;
     Stamp *stamp;
-    register s32 delta __asm__("$4");
+    s32 delta;
 
     s32 current = video->next;
 
@@ -48,9 +48,9 @@ s32 func_001AA028(Video *video, Stamp *input) {
         stamp = &stamps[index];
         length = stamp->len;
         if ((length != 0) && (input->len != 0)) {
-            register Stamp *ring __asm__("$25") = stamps;
-            register s64 empty __asm__("$15") = -1;
-            __asm__("" : "+r"(ring));
+            Stamp *ring = stamps;
+            s64 empty = -1;
+
             do {
                 register s32 sum __asm__("$2");
                 position = stamp->pos;

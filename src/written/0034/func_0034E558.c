@@ -41,7 +41,7 @@ void func_0034E558(s32 index) {
             addr = M2C_FIELD(slot, volatile u16 *, 0x50);
             __asm__("" : "+r"(addr) : "r"(base));
             tex |= base;
-            __asm__("" : "+r"(tex));
+
             slot->block = block;
             slot->tex0 = tex;
         }

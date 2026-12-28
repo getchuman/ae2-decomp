@@ -41,16 +41,16 @@ void func_001BDA10(s32 arg0) {
             /* Matching devices: the original retained separate copies of
              * the rectangle address for these four halfword loads. Keep
              * their registers and shift order with empty constraints. */
-            register s64 blend __asm__("$9") = 0x44;
-            register s32 base __asm__("$3") = (s32)D_003EC250;
+            s64 blend = 0x44;
+            s32 base = (s32)D_003EC250;
             register s32 start __asm__("$2");
             register s32 a __asm__("$8");
             register s32 b __asm__("$7");
             register s32 c __asm__("$3");
             register u16 u __asm__("$5");
-            register u16 v __asm__("$4");
+            u16 v;
             register u16 width __asm__("$6");
-            register u16 height __asm__("$2");
+            u16 height;
             offset = arg0 * 0x10;
             __asm__("" : "+r"(offset), "+r"(base));
             a = base + offset;

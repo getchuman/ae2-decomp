@@ -26,7 +26,7 @@ static inline void scale_matrix(s128 *matrix, s128 scale)
 
 /* Matching device: like mat_mul, with distinct copies of the stack address for input and output. */
 #define compose(left, matrix, reg) do { \
-    register s128 *dest __asm__("$3") = matrix; \
+    s128 *dest = matrix; \
     register s128 *src __asm__(reg) = matrix; \
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" \
                      : : "m"((left)[0]), "m"((left)[1]), "m"((left)[2]), "m"((left)[3]), "r"(dest), "r"(src)); \
@@ -45,7 +45,7 @@ void func_00348C88(s32 id, Part *part, s32 a, s32 b)
         scale_matrix(to, part->local.scale);
         compose(part->transform, matrix, "$2");
     } else {
-        register s128 *copy __asm__("$2") = matrix;
+        s128 *copy = matrix;
         __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3"
                          : : "m"(part->transform[0]), "m"(part->transform[1]), "m"(part->transform[2]), "m"(part->transform[3]), "r"(copy));
         __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(copy) : "memory");

@@ -57,11 +57,10 @@ Handle func_0026BA60(s32 kind) {
     func_0026A560(&handle, color.v);
 
     {
-        /* Matching device: keep the zero pair across both calls and reuse a1 for the low pair. */
-        register f32 half __asm__("$2");
-        register f32 zero __asm__("$3");
-        register s128 high __asm__("$16");
-        register s128 low __asm__("$5");
+        f32 half;
+        f32 zero;
+        s128 high;
+        s128 low;
         half = 0.5f;
         zero = 0.0f;
         high = ppacw(zero, zero);

@@ -26,7 +26,6 @@ void func_0035D380(s32);
 extern M2C_UNK D_00527CC0[];
 extern M2C_UNK D_00527CD0[];
 
-
 s128 func_0035D418(s32 arg0, s32 arg1) {
     /* Matching device: pins and empty asm retain the state and owner
      * addresses and the order of packing response codes. */
@@ -34,8 +33,8 @@ s128 func_0035D418(s32 arg0, s32 arg1) {
     s128 delta;
     s32 matrix;
     s128 direction;
-    register s128 high __asm__("$4");
-    register s128 zero __asm__("$2");
+    s128 high;
+    s128 zero;
     s32 action;
     s32 source;
     s32 actor;
@@ -60,9 +59,8 @@ s128 func_0035D418(s32 arg0, s32 arg1) {
         func_0035D078(actor);
         return 0;
     case 0x8: {
-        register s32 state __asm__("$3") = actor + 0x7260;
+        s32 state = actor + 0x7260;
         if (M2C_FIELD(actor, s32 *, 0x7154) > 0) {
-            __asm__("" : "+r"(state));
             if (M2C_FIELD(state, s32 *, 0x60) == 0) {
                 ScriptStack *stack = D_003B20A0.script;
                 sender = low_word(script_arg_of(stack, 1));
@@ -145,8 +143,8 @@ pack_response:
         break;
     }
     case 0x4: {
-        register s32 object __asm__("$4") = actor;
-        register s32 owner __asm__("$5") = arg0;
+        s32 object = actor;
+        s32 owner = arg0;
         __asm__("" : "+r"(owner));
         func_001857E8(object, owner);
         func_0035D380(actor);

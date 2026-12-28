@@ -15,11 +15,11 @@ s128 func_001DD060(void *object, s32 command)
     s32 result = 0;
     s32 *actor = func_001DA910(object, 16);
     ScriptStack *stack;
-    /* Match the register allocation for the two script argument lookups. */
-    register ScriptStack *source __asm__("$6");
+    /* Match the allocation for the two script argument lookups. */
+    register ScriptStack *source;
     s128 zero;
     s128 *first;
-    register s128 *second __asm__("$5");
+    s128 *second;
     register s32 index __asm__("$3");
 
     switch (command) {

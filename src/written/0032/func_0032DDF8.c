@@ -49,7 +49,6 @@ extern s128 D_005255F0;
 extern s128 D_00525600;
 extern s128 D_00525610;
 
-
 s32 func_0032DDF8(s32 arg0, s32 arg1, s32 arg2) {
     typedef struct { s64 a, b; } Pair;
     Pair sp;
@@ -81,10 +80,10 @@ s32 func_0032DDF8(s32 arg0, s32 arg1, s32 arg2) {
     register f32 targetHeading __asm__("$f1");
     f32 var_f1_2;
     f32 var_f1_3;
-    register f32 wrappedYaw __asm__("$f1");
+    f32 wrappedYaw;
     f32 delta;
     register f32 yawStep __asm__("$f0");
-    register f32 wrappedTurn __asm__("$f1");
+    f32 wrappedTurn;
     f32 var_f20;
     f32 heading;
     s128 temp_a0_5;

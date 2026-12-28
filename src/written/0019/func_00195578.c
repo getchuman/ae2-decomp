@@ -34,11 +34,9 @@ void func_0024B240(void *, s128, s32, s128);
 
 void func_00195578(Window *w) {
     Line *lines = D_003DCF04[w->index].lines;
-    /* Match the first line conversion register. */
-    register f32 initial __asm__("$f2") = lines[1].height;
+    f32 initial = lines[1].height;
     f32 first;
-    /* Preserve the first scale product in the return register. */
-    register f32 scaled __asm__("$f0");
+    f32 scaled;
     f32 height;
     u32 lineHeight;
     Message msg;

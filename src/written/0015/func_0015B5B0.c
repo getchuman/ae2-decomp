@@ -30,7 +30,7 @@ void func_0015B5B0(s32 arg0, s32 arg1) {
     s128 temp_s0;
     s128 point;
     register s128 deltaVec __asm__("$17");
-    register s128 target __asm__("$17");
+    s128 target;
     s32 actor;
     s32 temp_v0_5;
     s32 index;

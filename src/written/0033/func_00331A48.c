@@ -24,7 +24,7 @@ void func_00331A48(s32 arg0) {
     f32 temp_f20;
     f32 temp_f2;
     /* Matching device: keep the blend in f3 across the first update. */
-    register f32 temp_f3 __asm__("$f3");
+    f32 temp_f3;
     f32 temp_f4;
     register f32 component __asm__("$f2");
     u32 phase;

@@ -23,8 +23,7 @@ typedef struct {
 void func_0019F440(Channel *);
 
 s32 func_0019F670(Animation *a) {
-    /* Match the channel index register and increasing traversal. */
-    register s32 i __asm__("$18") = 0;
+    register s32 i = 0;
     Channel *ch;
 
     ch = a->channels;

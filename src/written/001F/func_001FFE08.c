@@ -17,9 +17,8 @@ extern s32 func_001FFA10(void *, f32);
 s32 func_001FFE08(u8 *path, f32 distance) {
     Curve *curve;
     f32 speed, length;
-    /* Match the per-step constants computed inside the loop. */
-    register f32 step __asm__("$f12");
-    register f32 zero __asm__("$f3");
+    f32 step;
+    f32 zero;
     s128 tangent;
     for (;;) {
         curve = (Curve *)(path + 0x20);

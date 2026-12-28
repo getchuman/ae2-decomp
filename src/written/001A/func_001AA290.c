@@ -33,7 +33,7 @@ s32 func_001AA290(Video *v, Stamp *out) {
     s32 pos, used;
     s32 next;
     register s32 sema __asm__("$4");
-    register s32 count __asm__("$5");
+    s32 count;
 
     address -= (((state >> 16) & 3) + ((state >> 8) & 15)) * 16;
     count = v->count;

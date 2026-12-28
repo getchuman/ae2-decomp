@@ -12,7 +12,6 @@ void func_00338768(s32, s32, s32);
 
 extern M2C_UNK D_004DE4D0[];
 
-
 s128 func_0033E798(s32 arg0, s32 arg1, s128 arg2) {
     /* Matching device: the enum separates the alias set for status stores
      * and the pins preserve the stack lookup and loop registers. */
@@ -34,7 +33,7 @@ s128 func_0033E798(s32 arg0, s32 arg1, s128 arg2) {
     func_00338768(arg0, arg1, 2);
     {
         register Globals *base __asm__("$2") = &D_003B20A0;
-        register ScriptStack *stack __asm__("$5") = base->script;
+        ScriptStack *stack = base->script;
         M2C_FIELD(arg1, s128 *, 0x3D0) = script_arg_of(stack, 3);
     }
     ids = (void *)D_004DE4D0;

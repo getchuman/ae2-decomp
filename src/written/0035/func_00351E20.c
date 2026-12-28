@@ -25,11 +25,11 @@ s128 *func_00351E20(s128 *out, s128 position, s32 rotateToCamera) {
     f32 one;
     f32 initial;
     s128 pair;
-    register int mode __asm__("$4");
+    int mode;
     volatile int rotate;
     register void *presetColor __asm__("$2");
     f32 innerRadius;
-    register f32 full __asm__("$f4");
+    f32 full;
     f32 distance;
     f32 intensity;
     s128 ambientColor;
@@ -38,16 +38,16 @@ s128 *func_00351E20(s128 *out, s128 position, s32 rotateToCamera) {
     s32 flags;
     register s32 kind __asm__("$5");
     s32 haveAmbient;
-    register s32 offset __asm__("$19");
+    s32 offset;
     register s32 index __asm__("$22");
-    register void *light __asm__("$3");
+    void *light;
     void *ambientLight;
 
     haveAmbient = 0;
     rotate = rotateToCamera;
     func_00351A48(out);
     initial = 1.0f;
-    __asm__("" : "+f"(initial));
+
     pair = ppacw(initial, initial);
     multiplier = ppacwn(({ mode = D_00535F5C; pair; }), pair);
     if (mode != 1) {
@@ -60,7 +60,7 @@ checkPreset:
         goto preset2;
 dynamic:
         {
-            register int attenuation __asm__("$23");
+            int attenuation;
             int lights = (int)D_005FF440;
             one = initial;
             __asm__("" : "+f"(initial));
@@ -161,7 +161,7 @@ finish:
     M2C_FIELD(out, VecUnion *, 0x70).v = vec_with_w(ambientColor, 1.0f);
     __asm__("" ::: "memory");
     if (rotate != 0) {
-        register s128 *x __asm__("$2");
+        s128 *x;
         register s128 *y __asm__("$3");
         __asm__ volatile("lqc2 $vf1,%0" : : "m"(out[0]));
         __asm__ volatile("lqc2 $vf2,%0" : : "m"(out[1]));

@@ -32,7 +32,7 @@ void func_0020D048(void) {
     register u32 current __asm__("$9");
     u32 var_v0;
     /* Retail reuses a scratch vector. The loop overwrites it before any result is consumed. */
-    __asm__("" : "=m"(sp0));
+
     func_00229690(state->f50, state->f40);
     if (state->f110 < 0xA) {
         state->f114 = (f32) D_00535254;

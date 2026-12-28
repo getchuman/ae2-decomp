@@ -15,9 +15,9 @@ s32 func_0036A2E8(void);
 void func_001A0830(GsMode *mode, s32 base, s32 format, s32 width, s32 height, s32 x, s32 y) {
     /* Matching devices: keep the CRT parameters and standard in the argument
      * registers and test the standard after writing the buffer configuration. */
-    register Crt *crt __asm__("$5") = (Crt *)func_0036A2E8();
+    Crt *crt = (Crt *)func_0036A2E8();
     u64 display;
-    register s32 ntsc __asm__("$4");
+    s32 ntsc;
 
     mode->pmode = 0x8063;
     if (crt->interlace) {
@@ -68,7 +68,7 @@ void func_001A0830(GsMode *mode, s32 base, s32 format, s32 width, s32 height, s3
     }
     {
         /* Matching device: keep the shared store in v1. */
-        register u64 result __asm__("$3") = display;
+        u64 result = display;
         __asm__("" : "+r"(result));
         mode->display1 = result;
     }

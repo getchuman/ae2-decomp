@@ -31,12 +31,12 @@ s32 func_002E43F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a0;
     s32 flags;
     s32 temp_s0;
-    register s32 state __asm__("$3");
+    s32 state;
     s32 var_s3;
     s32 selection;
     s32 var_s7;
     s32 var_v0;
-    register u32 player __asm__("$6");
+    u32 player;
     void *entity;
     void *target;
 
@@ -75,7 +75,7 @@ block_6:
     }
     if (flags & 0x400000) {
         /* Keep this priority case as a branch before the conditional moves. */
-        __asm__ volatile("");
+
         selection = 3;
         goto block_19;
     }

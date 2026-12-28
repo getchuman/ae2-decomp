@@ -106,7 +106,7 @@ void func_00312DD8(s128 arg0) {
         M2C_MEMBER(temp_v0_5, s32 *, 0x68) = 0;
         M2C_MEMBER(temp_v0_5, s32 *, 0x58) = 0;
         M2C_MEMBER(temp_s1, f32 *, 0x14) = (f32) 3.1415926f;
-        __asm__ volatile("" : : : "memory");
+
         M2C_MEMBER(temp_s1, s32 *, 0x68) = 0;
         __asm__ volatile("" : : : "memory");
         M2C_MEMBER(temp_s1, void **, 0) = temp_v0_5;

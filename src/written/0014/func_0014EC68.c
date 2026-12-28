@@ -25,7 +25,7 @@ void func_0014EC68(State *s, s32 mode) {
     }
     {
         register void *right __asm__("$2") = s->right;
-        register void *arg __asm__("$4") = right;
+        void *arg = right;
         if (right) {
             func_00280FD8(arg);
         }

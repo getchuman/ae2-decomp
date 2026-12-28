@@ -14,8 +14,7 @@ s128 func_0017F620(s128 point, f32 scale) {
     s128 axis;
     s128 origin;
     s32 mode;
-    /* Matching device: schedule the second mode test constant in v1. */
-    register s32 three __asm__("$3");
+    s32 three;
 
     mode = func_002C3218();
     origin = func_0017C778();

@@ -16,8 +16,7 @@ void func_0018F0F0(void) {
     f32 lastFrame;
     f32 frame;
     s128 direction;
-    /* Matching device: retain the unit vector in s2 across calls. */
-    register s128 up __asm__("$18");
+    s128 up;
     s128 translation;
     s32 current;
     s32 mode;

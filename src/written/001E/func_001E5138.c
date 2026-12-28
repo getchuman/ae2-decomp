@@ -40,9 +40,9 @@ void func_001E5138(s32 arg0, s32 arg1) {
         shift = pcpyld_0b(pextlw_a0((1.0f - func_001A2C40(scale * 3.1415926f)) * -2.0f));
         factor = (1.0f - func_001A2C40(scale * 4.7123886f)) * 5.0f;
         /* Matching device: copy the vertical offset into v1 after the call. */
-        __asm__("" : "+r"(shift));
+
         {
-            register s128 lift __asm__("$3") = shift;
+            s128 lift = shift;
             shift = vec_add(lift, vec_scale(M2C_MEMBER(arg1, s128 *, 0x10), factor));
         }
         M2C_MEMBER(arg1, s32 *, 0x30) = (s32) ((f32) M2C_MEMBER((void *)D_00553730, s32 *, 0x24) * 0.75f);
@@ -86,7 +86,7 @@ void func_001E5138(s32 arg0, s32 arg1) {
         scale = scale * (scale * scale * (scale * 3.0f));
         jitterA = vec_scale(vec_random(), scale);
         /* Matching device: reload the scale separately for each random direction. */
-        __asm__("" : "+f"(scale));
+
         jitterB = vec_scale(vec_random(), scale);
         M2C_MEMBER(arg1, s128 *, 0xF0) = vec_add(M2C_MEMBER(arg1, s128 *, 0xF0), jitterA);
         M2C_MEMBER(arg1, s128 *, 0x100) = vec_add(M2C_MEMBER(arg1, s128 *, 0x100), jitterB);

@@ -7,7 +7,7 @@
 static inline void scale_in_place(void *dst, f32 x, f32 y, f32 z, f32 w) {
     register void *to __asm__("$5");
     register void *from __asm__("$2");
-    register s128 low __asm__("$3"), high __asm__("$4");
+    s128 low, high __asm__("$4");
 
     __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(x), "r"(y));
     __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(z), "r"(w));
@@ -20,7 +20,6 @@ static inline void scale_in_place(void *dst, f32 x, f32 y, f32 z, f32 w) {
     __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
     __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((s128 *) to)[3]));
 }
-
 
 void func_001D3118(s32, s128, s32, s32, u64);
 s32 func_001DA978(s32);

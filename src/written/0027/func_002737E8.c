@@ -21,7 +21,7 @@ void func_002737E8(s32 arg0) {
     f32 start;
     register f32 pi __asm__("$f1");
     f32 temp_f0;
-    register f32 adjusted __asm__("$f0");
+    f32 adjusted;
     f32 weight;
     f32 turn;
     f32 temp_f0_3;
@@ -55,10 +55,10 @@ void func_002737E8(s32 arg0) {
             }
         }
         {
-            register s32 flag __asm__("$3") = M2C_MEMBER(arg0, s8 *, 0x23C);
+            s32 flag = M2C_MEMBER(arg0, s8 *, 0x23C);
             if ((flag == 1) && (0.3f < M2C_MEMBER((void *)D_003E01C0, f32 *, 0x30))) {
                 frames = M2C_MEMBER(arg0, s32 *, 0x240);
-                __asm__ volatile("" : : "r"(frames));
+
                 if (frames >= 11) {
                     frames = 10;
                     M2C_MEMBER(arg0, s32 *, 0x240) = 10;

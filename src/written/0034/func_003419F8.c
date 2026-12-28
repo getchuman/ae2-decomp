@@ -62,12 +62,11 @@ void func_003419F8(s32 arg0, s32 arg1) {
                     temp_s0 = vec_scale(vec_normalize(M2C_FIELD(arg1, s128 *, 0x3F0)), M2C_FIELD(arg1, f32 *, 0xC4));
                     func_001C9B50(0x70003210, vec_normalize(vec_cross(temp_s0, vec_axis_y())), temp_s0, vec_axis_y());
                     {
-                        register void *scratch __asm__("$4") = (void *)0x70003000;
-                        register void *dest __asm__("$3");
-                        /* Matching device: keep the scratchpad base and a separate copy destination. */
-                        __asm__("" : "+r"(scratch));
+                        void *scratch = (void *)0x70003000;
+                        void *dest;
+
                         M2C_FIELD(scratch, VecUnion *, 0x240).v = temp_s2;
-                        __asm__("" : "+r"(transform) : : "memory");
+
                         dest = (void *)transform;
                         M2C_FIELD(scratch, f32 *, 0x24C) = 1.0f;
                         mat_copy(dest, (void *)0x70003210);

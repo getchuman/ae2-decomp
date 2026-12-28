@@ -14,7 +14,7 @@ void func_00361690(s32 arg0) {
     f32 nearW = 10.0f, farW = 8.0f;
     /* Matching device: keep the two partial vectors in v0 and v1. */
     register s128 first __asm__("$2");
-    register s128 second __asm__("$3");
+    s128 second;
 
     first = ppacw(nearW, a);
     second = ppacw(farW, b);

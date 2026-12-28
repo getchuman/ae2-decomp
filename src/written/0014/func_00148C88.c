@@ -24,7 +24,7 @@ s128 func_00148C88(State *s) {
     for (;;) {
         f32 angle;
         /* Keep the loop test out of the increment delay slot. */
-        __asm__ volatile("");
+
         if (i >= 4) goto done;
         /* Match the return-value move in the branch delay slot. */
         __asm__ volatile("" : : : "$2");
@@ -36,7 +36,6 @@ s128 func_00148C88(State *s) {
                 __asm__ volatile("");
                 d = 0x1.657180p-2f;
             } else {
-                __asm__ volatile("");
                 d = -0x1.657180p-2f;
             }
             result = func_0017CAC8(result, d);

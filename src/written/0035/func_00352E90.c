@@ -7,7 +7,7 @@ void func_00352E90(u32 *table) {
     u32 slot = (u32)table + table[4] * 4;
     register u32 raw __asm__("$5") = *(u32 *)slot;
     register u32 addressBits __asm__("$2") = (raw << 4) >> 4;
-    register u32 entry __asm__("$5") = addressBits | 0x30000000;
+    u32 entry = addressBits | 0x30000000;
     u32 first = 0;
     s32 left = 0xFFE;
 

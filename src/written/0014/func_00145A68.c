@@ -36,7 +36,7 @@ void func_00145A68(s32 arg0, void *arg1) {
     s32 delay;
     u32 state;
     register u32 next __asm__("$2");
-    register s32 enable __asm__("$4");
+    s32 enable;
 
     state = M2C_FIELD(arg1, u32 *, 8);
     actor = M2C_FIELD(arg1, s32 *, 0);
@@ -66,7 +66,7 @@ void func_00145A68(s32 arg0, void *arg1) {
         } else if (D_003E0664[0] >= 3) {
             next = M2C_FIELD(arg1, u32 *, 8) + 1;
             enable = 1;
-            __asm__ volatile("" : : "r"(enable));
+
             M2C_FIELD(arg1, u32 *, 8) = next;
             func_001B83F8(enable);
             break;

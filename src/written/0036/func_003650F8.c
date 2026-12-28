@@ -61,7 +61,7 @@ void func_003650F8(Instance *obj)
             }
             {
                 /* Retain the scaled offset in v0 before adding the model base. */
-                register s32 off __asm__("$2") = g->offset * 16;
+                s32 off = g->offset * 16;
                 extend_bounds((void *)((s32)model + off));
             }
             i++;

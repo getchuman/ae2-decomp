@@ -23,6 +23,6 @@ void func_0017C2E8(s32 first) {
         func_00281290(effect[0], pos);
         actor += 0x730;
         more = actor < end;
-        __asm__("" : "+r"(more));
+
     } while (more);
 }

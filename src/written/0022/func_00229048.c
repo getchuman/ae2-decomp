@@ -38,7 +38,7 @@ void func_00229048(Pair64 arg0) {
     s128 a;
     s128 b;
     /* Match scheduling of the Z axis construction and the destination pointer. */
-    register s128 high __asm__("$5");
+    s128 high;
     s128 low;
     u8 sp[0xA0] __attribute__((aligned(16)));
     s8 *var_a1;
@@ -46,7 +46,7 @@ void func_00229048(Pair64 arg0) {
     f32 temp_f20_2;
     f32 temp_f21;
     f32 var_f2;
-    register s128 *var_a0 __asm__("$4");
+    s128 *var_a0;
     s128 temp_v0_2;
     s128 temp_v0_3;
     s128 temp_v1_2;

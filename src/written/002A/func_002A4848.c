@@ -24,9 +24,9 @@ void func_002A4848(s32 arg0) {
     /* Matching device: retain a0 for the cue, v1 for the timer and v0
      * for its next value. Empty barriers preserve branch delay slots. */
     register s32 cue __asm__("$4");
-    register s32 next __asm__("$2");
+    s32 next;
     s32 flag;
-    register s32 timer __asm__("$3");
+    s32 timer;
 
     timer = M2C_MEMBER(arg0, s32 *, 0x10C8);
     if (timer > 0) {

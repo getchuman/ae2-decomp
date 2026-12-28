@@ -24,7 +24,7 @@ s32 func_0033DFE0(s32 arg0, s32 task, s32 work) {
     f32 opacity;
     f32 phase;
     f32 wrapped;
-    register f32 x __asm__("$f1");
+    f32 x;
     f32 y;
     s128 projected;
     s32 remaining;
@@ -98,7 +98,7 @@ found:
         M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = vec_add(func_001DA888(target), vec_with_y((s128) 0, 10.0f));
         projected = func_00335FB0(0x70003210);
         x = low_float(projected);
-        __asm__("" : "+f"(x));
+
         y = low_float(prot3w(projected));
         status = low_word(prot3w(pcpyud_a0(projected)));
         M2C_MEMBER(work, s32 *, 0x3C8) = status;

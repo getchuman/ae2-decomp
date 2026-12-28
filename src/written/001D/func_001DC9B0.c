@@ -18,18 +18,18 @@ void func_001DC9B0(s32 arg0) {
     s128 position;
     s128 direction;
     /* Matching device: widen the handle in s0 before pushing it. */
-    register s32 id __asm__("$16");
-    register u64 wide __asm__("$16");
-    register s128 handle __asm__("$16");
+    s32 id;
+    u64 wide;
+    s128 handle;
 
     id = func_001DA978(func_001DA6F8(M2C_FIELD(arg0, s32 *, 0xC)));
-    __asm__("" : "+r"(id));
+
     position = mat_apply(func_002087A8(M2C_FIELD(arg0, s32 *, 4)), vec_unit_w());
     direction = mat_apply(func_002087A8(M2C_FIELD(arg0, s32 *, 4)), vec_axis_z());
     script_begin();
     wide = (u64)(u32)id;
     __asm__("pcpyld %0,%2,%1" : "=r"(handle) : "r"(wide), "r"(0));
-    __asm__("" : "+r"(handle));
+
     script_push(handle);
     func_001DABD0((s128) 0, D_00510D00.q, position, vec_axis_y());
     script_end();

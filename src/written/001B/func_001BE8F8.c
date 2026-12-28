@@ -33,7 +33,7 @@ void func_001BE8F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     s128 temp_s0;
     s128 position;
     /* Matching devices: pin the opacity and GS ALPHA values for the sprite loop. */
-    register s32 opacity __asm__("$18");
+    s32 opacity;
     s32 cursor;
     s32 entry;
     s32 i;

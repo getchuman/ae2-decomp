@@ -38,7 +38,7 @@ s32 func_0034DAF0(void *file, s32 group, s32 args) {
     Texture *slot;
 
     s32 index;
-    register s32 tw __asm__("$8");
+    s32 tw;
     register s32 th __asm__("$10");
     u16 width, height;
     if (length < 0x10) return -1;
@@ -70,11 +70,11 @@ s32 func_0034DAF0(void *file, s32 group, s32 args) {
     height = M2C_FIELD(header, u16 *, 0x16);
     M2C_FIELD(slot, u16 *, 0x4C) = width;
     M2C_FIELD(slot, u16 *, 0x4E) = height;
-    __asm__ volatile("" ::: "memory");
+
     /* Texture dimensions are positive. Round each base-two logarithm up. */
     tw = leading_sign_bits(width);
     th = leading_sign_bits(height);
-    __asm__("" : "+r"(tw), "+r"(th));
+
     th = 30 - th;
     tw = 30 - tw;
     if ((1 << tw) ^ width) tw++;

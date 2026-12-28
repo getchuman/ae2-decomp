@@ -37,16 +37,15 @@ extern ScriptValue D_00527430;
 extern ScriptValue D_00527440;
 extern M2C_UNK D_00527450[];
 
-
 typedef union { f32 f; s32 w; ScriptStack *script; } Scalar;
 
 void func_00357190(s32 arg0, s32 arg1) {
     f32 scale;
-    register s128 name __asm__("$4");
-    register s128 dir __asm__("$7");
+    s128 name;
+    s128 dir;
     s128 temp_a3;
     register s128 high __asm__("$7");
-    register s128 zero __asm__("$16");
+    s128 zero;
     register s32 one __asm__("$17");
     s128 angle;
     s128 angleCopy;
@@ -56,7 +55,7 @@ void func_00357190(s32 arg0, s32 arg1) {
     register s32 temp_v0_11 __asm__("$2");
     s32 settings;
     s32 temp_v0_2;
-    register s32 handle __asm__("$2");
+    s32 handle;
     s32 noName;
     void *state;
     void *otherReceiver;

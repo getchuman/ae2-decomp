@@ -44,8 +44,8 @@ s32 func_001F1F68(s32 actor) {
     s128 sp30;
     f32 bottom;
     f32 top;
-    register s128 horizontal __asm__("$16");
-    register s128 delta __asm__("$3");
+    s128 horizontal;
+    s128 delta;
     f32 minDistance;
     f32 x;
     f32 height;
@@ -55,8 +55,8 @@ s32 func_001F1F68(s32 actor) {
     f32 z;
     f32 var_f0;
     f32 turn;
-    register f32 angle __asm__("$f1");
-    register s128 temp_a0 __asm__("$4");
+    f32 angle;
+    s128 temp_a0;
     s128 origin;
     s128 point;
     s128 position;
@@ -71,7 +71,7 @@ s32 func_001F1F68(s32 actor) {
     s32 target;
     s32 work;
     s32 object;
-    register s32 var_v1 __asm__("$3");
+    s32 var_v1;
 
     target = func_001E7540(actor, 4);
     work = func_001E7200(actor);
@@ -145,7 +145,7 @@ block_31:
     delta = vec_sub(M2C_FIELD(target, s128 *, 0), position);
     {
         /* vec_drop_y with the mask in a0. */
-        register u64 mask __asm__("$4") = 0xFFFFFFFFULL;
+        u64 mask = 0xFFFFFFFFULL;
         height = low_float(prot3w(delta));
         horizontal = delta;
         __asm__("and %0,%0,%1" : "+r"(horizontal) : "r"(mask));

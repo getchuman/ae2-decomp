@@ -54,7 +54,6 @@ extern M2C_UNK D_005267D0[];
 extern M2C_UNK D_00535F08[];
 extern M2C_UNK D_00535F10[];
 
-
 /* Matching device: keep the owner and stream on the stack, and preserve the
    two-half copy of the initial key. Register pins and empty asm reproduce
    the load order and keep the entry counts live for both loop tests. */
@@ -93,8 +92,8 @@ void func_00348170(s32 source, s32 arg1) {
     stream = func_0019F030(source);
     __asm__ volatile("" ::: "memory");
     {
-        register s128 *name __asm__("$2") = (s128 *)D_005266A0;
-        register s128 key __asm__("$5");
+        s128 *name = (s128 *)D_005266A0;
+        s128 key;
         __asm__ volatile("" : "+r"(name));
         key = rootKey.q;
         __asm__ volatile("" : "+r"(name), "+r"(key) : : "memory");

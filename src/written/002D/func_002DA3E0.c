@@ -32,11 +32,11 @@ void func_002DA3E0(s32 arg0, s32 arg1) {
     /* Matching device: retain the two heading components and scalar
      * temporaries in their original FPU registers. Volatile preserves
      * the separate sign checks after updating the angle. */
-    register f32 z __asm__("$f20");
-    register f32 x __asm__("$f21");
+    f32 z;
+    f32 x;
     f32 temp_f0;
     f32 temp_f0_2;
-    register f32 temp_f0_3 __asm__("$f0");
+    f32 temp_f0_3;
     f32 temp_f1;
     register f32 one __asm__("$f0");
     f32 temp_f1_2;

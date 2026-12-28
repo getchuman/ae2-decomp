@@ -37,6 +37,6 @@ s32 func_00246848(s32 arg0, s32 arg1) {
     }
 
     /* Keep the output pointer move after the last store. */
-    __asm__ volatile("");
+
     return arg0;
 }

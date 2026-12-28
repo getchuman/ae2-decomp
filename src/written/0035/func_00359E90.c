@@ -14,9 +14,9 @@ extern s128 D_003DD3C0[];
 /* Matching device: preserve VU0 matrix registers across packet allocation.
    Pins and the final barrier reproduce the VIF command setup. */
 void func_00359E90(s128 *source) {
-    register s128 *matrix __asm__("$2");
-    register s128 *first __asm__("$2");
-    register s128 *second __asm__("$3");
+    s128 *matrix;
+    s128 *first;
+    s128 *second;
     GsEntry *p;
 
     __asm__ volatile("lqc2 $vf17,%0" : : "m"(source[0]));
@@ -51,9 +51,9 @@ void func_00359E90(s128 *source) {
     __asm__ volatile("sqc2 $vf29,%0" : "=m"(p[4].q));
     __asm__ volatile("sqc2 $vf30,%0" : "=m"(p[5].q));
     {
-        register s128 zero __asm__("$5");
+        s128 zero;
         register s32 imm __asm__("$4");
-        register s32 cmd __asm__("$3");
+        s32 cmd;
         __asm__ volatile("" ::: "$3", "$4", "$5");
         imm = 4;
         zero = 0;

@@ -6,8 +6,7 @@ void func_001C8658(s32, s32);
 void func_00364E00(u64 left, u64 top, u64 width, u64 height, u64 alpha) {
     u64 y, x;
     GsEntry *p;
-    /* Matching device: preserve the second test value across packet allocation. */
-    register u64 end __asm__("$16");
+    u64 end;
     u64 tag;
 
     end = 0x50000;

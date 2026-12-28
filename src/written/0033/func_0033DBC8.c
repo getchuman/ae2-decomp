@@ -8,8 +8,7 @@ s32 func_0033A3B8(s32, s32);
 
 s128 func_0033DBC8(s32 arg0, s32 arg1, s128 arg2) {
     s32 temp_v1;
-    /* Matching device: use v0 for both state comparisons. */
-    register s32 first __asm__("$2");
+    s32 first;
 
     func_0033A368(arg0, arg1);
     first = func_0033A3B8(arg0, arg1) & 2;

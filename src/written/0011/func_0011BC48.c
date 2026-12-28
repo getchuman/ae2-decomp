@@ -55,7 +55,7 @@ s32 func_0011BC48(s32 arg0, s32 inputFlags) {
     s32 flags;
     s32 oldState;
     s32 nextPhase;
-    register s32 nextState __asm__("$18");
+    s32 nextState;
     s32 extra;
     s32 firstCheck;
     s32 secondCheck;

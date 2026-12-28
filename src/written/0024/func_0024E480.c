@@ -20,7 +20,7 @@ static inline s128 lateral(f32 x) {
 static inline s128 other_side(f32 x) {
     f32 value = x;
     register s128 low __asm__("$4");
-    register s128 high __asm__("$7");
+    s128 high;
     __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(value), "r"(0.0f) : "$f0");
     __asm__("ppacw %0,%1,%1" : "=r"(high) : "r"(0.0f));
     __asm__ volatile("nop");

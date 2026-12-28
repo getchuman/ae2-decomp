@@ -28,15 +28,15 @@ u64 func_0034BF38(s32);
 s128 func_0034D2A0(s32 index, s32 width, s32 height)
 {
     register s32 w __asm__("$16") = width;
-    register s32 h __asm__("$17") = height;
+    s32 h = height;
     register s32 x __asm__("$3");
     register s32 y __asm__("$4");
     register s32 signX __asm__("$8");
     register s32 signY __asm__("$7");
     s32 biasY;
     register s32 biasX __asm__("$9");
-    register u64 tex1 __asm__("$2") = func_0034BF38(index);
-    register u64 l __asm__("$5") = tex1 >> 19;
+    u64 tex1 = func_0034BF38(index);
+    u64 l = tex1 >> 19;
     f32 fy;
     register f32 fx __asm__("$f1");
     s32 k;
@@ -47,11 +47,10 @@ s128 func_0034D2A0(s32 index, s32 width, s32 height)
     s32 inverse;
 
     tex1 <<= 20;
-    __asm__("" : "+r"(h) : "r"(tex1), "r"(l));
+
     EXPONENT(h, fy, y, signY, biasY);
-    __asm__("" : "+r"(w) : "r"(y));
+
     EXPONENT(w, fx, x, signX, biasX);
-    __asm__("" : "+r"(y), "+r"(l), "+r"(tex1) : "r"(x));
 
     inverse = ~y;
     __asm__ volatile("");

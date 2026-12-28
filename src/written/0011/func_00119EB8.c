@@ -17,9 +17,8 @@ s32 func_00119EB8(s32 arg0) {
     s32 owner = func_001FEE50(arg0);
     s32 actor = func_001FEE58(arg0);
     s32 motion = func_001FE678(owner);
-    /* Matching device: keep the effect pointer in s0 across the motion getter, then load a0. */
-    register s128 *basis __asm__("$16");
-    register s128 effect __asm__("$4");
+    s128 *basis;
+    s128 effect;
     s128 position;
     s32 id;
 

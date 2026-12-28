@@ -8,7 +8,7 @@ void func_0020F098(void *, s128);
 
 void func_0020EDC8(s32 arg0, s32 arg1) {
     /* Retain a single spacing value across the digit placement calls. */
-    register f32 spacing __asm__("$f20") = 90.0f;
+    f32 spacing = 90.0f;
     Pair64 c_0;
     Pair64 c_10;
     Pair64 c_20;

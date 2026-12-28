@@ -20,13 +20,13 @@ void func_00331F50(s128 name, s128 position, s32 frame, s32 unusedLayer, f32 opa
     s128 half;
     register s32 zBits __asm__("$5");
     register s32 wBits __asm__("$8");
-    register s32 x __asm__("$7");
+    s32 x;
     register s32 w __asm__("$9");
-    register s32 h __asm__("$10");
+    s32 h;
     register s128 zw __asm__("$6");
     register s128 zeros __asm__("$5");
     Sprite *sprite;
-    register s32 texture __asm__("$2");
+    s32 texture;
     register s32 zero __asm__("$3");
 
     sprite = func_0018A3F8(0);

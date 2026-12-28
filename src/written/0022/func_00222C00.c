@@ -43,7 +43,7 @@ void func_00222C00(s32 arg0) {
     Matrix turn, tilt, m, out, flat;
     s32 item = func_00221FE8(arg0, D_00516B10, 0x37C);
     /* Match the halfword loads around the two drawing passes. */
-    register s32 flag __asm__("$3");
+    s32 flag;
     s32 other;
     Draw draw;
 

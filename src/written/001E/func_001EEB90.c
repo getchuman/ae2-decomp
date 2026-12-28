@@ -25,23 +25,23 @@ void *func_002087A8(s32);
 
 s32 func_001EEB90(s32 obj) {
     f32 step;
-    register s128 first __asm__("$18");
+    s128 first;
     register s128 second __asm__("$17");
     s32 part;
     s32 body;
     s32 state;
     s32 end;
     s32 start;
-    register s128 direction __asm__("$22");
+    s128 direction;
     s32 endFrame;
     s32 repeats;
     s32 frame;
-    register s32 work __asm__("$16");
+    s32 work;
     s32 data;
     s32 parts;
 
     /* Matching device: reserve the first three saved registers in order. */
-    register s32 count __asm__("$5") = 4;
+    s32 count = 4;
     __asm__("" : "+r"(count), "=r"(work), "=r"(second), "=r"(first));
     work = func_001E7540(obj, count);
     data = func_001E7200(obj);
@@ -70,9 +70,8 @@ s32 func_001EEB90(s32 obj) {
                 part = M2C_FIELD(parts, s32 *, 0xC);
                 /* Keep s1 live on the nonzero path so the zero assignment
                  * stays in the branch-likely delay slot. */
-                __asm__("" : "=r"(second));
+
                 if (part != 0) {
-                    __asm__("" :  : "r"(second));
                     second = mat_apply(func_002087A8(part), vec_unit_w());
                 } else {
                     second = (s128)0;

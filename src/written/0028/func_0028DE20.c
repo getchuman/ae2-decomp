@@ -43,7 +43,7 @@ s128 func_0028DE20(s32 arg0) {
                     if (D_003E08FC[0] == 2) {
                         enabled = (u32)(temp_a2 - 0x16) < 3U;
                         /* Keep the range test separate from its inversion. */
-                        __asm__("" : "+r"(enabled));
+
                         enabled = !enabled;
                     }
                     if (enabled != 0) {

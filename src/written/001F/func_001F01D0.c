@@ -126,19 +126,19 @@ block_9:
         one = 0x3F800000;
         high = ppacw(one, zero);
         temp_s0 = ppacwn(high, low);
-        __asm__("" : "+r"(temp_s0), "+r"(one) : : "memory");
+
         packed = pextlw_a0(one);
         temp_s2 = pcpyld_0b(packed);
     }
-    __asm__("" : "+r"(temp_s2) : : "memory");
+
     {
         register s128 lhs __asm__("$3") = M2C_FIELD(state, Vector *, 0).q;
         __asm__("" : "+r"(lhs));
         lhs = quat_mul(lhs, M2C_FIELD(state, Vector *, 0x20).q);
-        __asm__("" : "+r"(lhs));
+
         M2C_FIELD(state, Vector *, 0).q = lhs;
     }
-    __asm__ volatile("" : : : "memory");
+
     {
         s128 rhs = M2C_FIELD(state, Vector *, 0x30).q;
         __asm__("" : "+r"(rhs));
@@ -180,7 +180,7 @@ block_9:
     }
     effect = D_005120C0;
     temp_a2_2 = vec_axis_y();
-    __asm__("" : : : "$f12");
+
     scale = 1.0f;
     M2C_FIELD(state, s32 *, 0x40) = func_00192278(scale, effect, temp_s0_2, temp_a2_2, (s128) 0);
     M2C_FIELD(state, s32 *, 0x44) = start_sound(D_005120D0, temp_s0_2);
@@ -220,7 +220,7 @@ block_23:
         goto block_25;
     }
     effect = D_00512110;
-    __asm__("" : "+r"(effect));
+
     temp_v0_6 = func_00192278(1.0f, effect, temp_s0_3, vec_axis_y(), (s128) 0);
     M2C_FIELD(state, s32 *, 0x40) = temp_v0_6;
     var_a0 = temp_v0_6;

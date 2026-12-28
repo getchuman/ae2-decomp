@@ -53,10 +53,9 @@ void func_002838D8(s32 arg0, s32 arg1) {
     s32 type;
     s32 temp_s0;
     s32 partMatrix;
-    /* Matching device: keep the matrix and its owner in s0 and s1.
-       The union accesses preserve the translation store before rotation. */
-    register s32 matrix __asm__("$16");
-    register s32 owner __asm__("$17");
+    /* Matching device: the union accesses preserve the translation store before rotation. */
+    s32 matrix;
+    s32 owner;
     s32 model;
     s32 temp_v0_2;
     s32 kind;

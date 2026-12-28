@@ -27,8 +27,8 @@ void func_00354A38(s32 object, s32 input) {
     s32 slot;
     s32 state;
     s32 i;
-    register s32 slots __asm__("$21");
-    register s32 at __asm__("$22");
+    s32 slots;
+    s32 at;
     void *params;
 
     s32 mode;
@@ -48,11 +48,10 @@ void func_00354A38(s32 object, s32 input) {
                 f32 left;
                 register f32 right __asm__("$5");
                 lane = -0.4f;
-                __asm__("" : "+f"(lane));
+
                 zero = (s128) 0;
                 low = pcpyud(zero, zero);
                 start = (s128) 0;
-                __asm__("" : "+r"(start), "+f"(lane), "+r"(low));
 
                 left = lane;
                 __asm__("" : "+r"(left), "+r"(low));
@@ -67,9 +66,9 @@ void func_00354A38(s32 object, s32 input) {
                 end = (s128) 0;
                 slots = 3;
                 at = 0;
-                __asm__("" : "+r"(at) : "r"(slots), "r"(end));
+
                 high = prot3w(pextlw(right, high));
-                __asm__("" : "+r"(high) : "r"(at));
+
                 end = pcpyld(high, end);
                 do {
                     if (frame == at) {
@@ -106,7 +105,7 @@ void func_00354A38(s32 object, s32 input) {
                     i += 1;
                     {
                         register s32 step __asm__("$4") = savedStep;
-                        __asm__("" : "+r"(step));
+
                         at += step;
                     }
                 } while (i < count);

@@ -11,8 +11,8 @@ char *func_003942B4(char *, s32);
 /* Matching device: the same pmaxw low-word extraction as int_max, with
  * the scalar result reusing the input register. */
 static inline s32 nonnegative(s32 value) {
-    register s32 r __asm__("$2");
-    register s128 wide __asm__("$3");
+    s32 r;
+    s128 wide;
     __asm__ volatile("pmaxw %1,%2,%3\n\tsll %0,%1,0" : "=r"(r), "=&r"(wide) : "r"(value), "r"(0));
     return r;
 }

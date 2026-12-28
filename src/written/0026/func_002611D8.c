@@ -48,7 +48,7 @@ void func_002611D8(s32 arg0, s32 arg1) {
     void *src;
     register s128 low __asm__("$3");
     s128 high;
-    register f32 zero __asm__("$19") = 0.0f;
+    f32 zero = 0.0f;
 
     func_00221A20(arg0, 0x90);
     /* Keep the object header loads and the handle copy ahead of the timing inputs. */

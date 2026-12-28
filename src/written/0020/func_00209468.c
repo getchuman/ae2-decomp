@@ -23,7 +23,7 @@ s32 func_00209468(s128 arg0, s128 arg1, s128 arg2, s128 arg3) {
     s128 temp_v0_2;
     register s128 temp_v0_3 __asm__("$2");
     register s32 result __asm__("$2");
-    register s128 name __asm__("$5");
+    s128 name;
     register s32 state __asm__("$2");
     s32 temp_v0_7;
     void *temp_s2;
@@ -78,7 +78,7 @@ s32 func_00209468(s128 arg0, s128 arg1, s128 arg2, s128 arg3) {
     func_003495C8(temp_v0_7, 700.0f);
     func_00207D00((s32) temp_v0);
     result = (s32) temp_v0;
-    __asm__("" : "+r"(result));
+
     if (vec_equal(M2C_FIELD((void *)D_00512CC0, s128 *, 0), pand(pceqb_a0(pceqb_a0(M2C_FIELD((void *)D_00512CC0, s128 *, 0))), arg0)) != 0) {
         M2C_FIELD(temp_v0, s32 *, 0xBC) = 0;
         M2C_FIELD(temp_v0, s32 *, 0x7C) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x7C) | 0xB00);

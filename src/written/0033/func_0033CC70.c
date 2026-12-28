@@ -25,7 +25,7 @@ s32 func_0033CC70(s32 arg0, s32 arg1, void *arg2) {
     void *prev;
     void *names2;
     void *names;
-    register s32 offset __asm__("$22");
+    s32 offset;
 
     count = 0;
     if (M2C_FIELD(arg2, s32 *, 0x2BC) & 2) {

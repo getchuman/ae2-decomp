@@ -71,7 +71,7 @@ loop_5:
         }
         {
             register T005D9F50 *table __asm__("$2");
-            register s32 flag __asm__("$3") = M2C_FIELD(flags, s32 *, var_a1 * 0x10);
+            s32 flag = M2C_FIELD(flags, s32 *, var_a1 * 0x10);
             table = D_005D9F50;
             __asm__("" : "+r"(table));
             if (flag == 0) {

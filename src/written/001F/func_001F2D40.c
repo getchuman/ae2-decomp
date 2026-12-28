@@ -30,7 +30,7 @@ s32 func_001F2D40(void *obj) {
     void *actor;
     s128 pos;
     /* Match the distance register. */
-    register f32 distance __asm__("$f1");
+    f32 distance;
 
     /* Matching devices: reserve s0 when setting the size to order the saves,
      * and keep obj and the distance bits live through argument setup. */
@@ -51,7 +51,7 @@ s32 func_001F2D40(void *obj) {
     pos = s->pos;
     {
         s128 v = vec_distance_xz(pos, func_00207D60(actor));
-        register f32 bits __asm__("$3") = low_float(v);
+        f32 bits = low_float(v);
         __asm__ volatile("" : "+r"(bits));
         distance = bits;
     }

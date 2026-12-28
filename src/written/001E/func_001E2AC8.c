@@ -12,14 +12,14 @@ s32 func_001E2AC8(s32 arg0) {
     register void *temp_a2 __asm__("$6");
     void *temp_a2_2;
     register void *owner __asm__("$5");
-    __asm__("" : "=r"(chain));
+
     temp_a2 = chain;
     __asm__("" : "+r"(temp_a2));
     saved_chain = chain;
     __asm__("" ::: "memory");
     owner = M2C_FIELD(temp_a2, void **, 0);
     sp10_x = vec_x(vec_distance(M2C_FIELD(owner, s128 *, 0x120), M2C_FIELD(arg0, s128 *, 0x10)));
-    __asm__("" ::: "memory");
+
     temp_a2_2 = M2C_FIELD(temp_a2, void **, 0);
     M2C_FIELD(arg0, f32 *, 4) = sp10_x;
     if (sp10_x < M2C_FIELD(M2C_FIELD(temp_a2_2, void **, 0x110), f32 *, 4)) {

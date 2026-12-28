@@ -58,7 +58,7 @@ s32 func_00182E98(Event *arg0) {
     s32 sound;
     s32 mode;
     /* Match the actor index register. */
-    register s32 actor __asm__("$18");
+    s32 actor;
     void *handle;
 
     D_005368D0.event = arg0;

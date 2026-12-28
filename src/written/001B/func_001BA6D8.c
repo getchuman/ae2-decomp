@@ -19,8 +19,8 @@ void func_001BA6D8(Queue *queue, s128 *source, s32 size, u32 key) {
     s32 count = size >> 4;
     s32 i;
     s128 *dest;
-    register Node *prev __asm__("$5");
-    register Node *p __asm__("$4");
+    Node *prev;
+    Node *p;
 
     node->size = size;
     node->key = key;

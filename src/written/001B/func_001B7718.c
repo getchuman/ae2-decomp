@@ -10,8 +10,8 @@ s32 func_001B7718(s128 pos, s32 *levels, f32 volume) {
     f32 max = 400.0f;
     register f32 radius __asm__("$f4") = float_clamp(value + base, 0.0f, max);
     f32 pan;
-    register f32 scale __asm__("$f2");
-    register f32 left __asm__("$f1");
+    f32 scale;
+    f32 left;
     register f32 right __asm__("$f3");
     s32 a, b;
     register f32 r __asm__("$f0");

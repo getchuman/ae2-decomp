@@ -56,8 +56,8 @@ s32 func_001F2668(s32 actor) {
     s32 data;
     s32 query;
     s32 flags;
-    register s32 test __asm__("$2");
-    register s32 timer __asm__("$3");
+    s32 test;
+    s32 timer;
     s32 temp_v0;
     s32 entry;
     s32 owner;
@@ -111,10 +111,8 @@ check_distance:
     if (distance < M2C_FIELD(data, f32 *, 0xC0)) {
         goto reset_timer;
     }
-    /* Matching device: retain the test in v0 until the timer is loaded
-     * into v1 in the branch-likely delay slot. */
     test = func_001E7298(actor);
-    __asm__("" : "+r"(test));
+
     if (test != 0) {
         goto reset_timer;
     }
@@ -125,8 +123,7 @@ reset_timer:
     goto refresh_query;
 check_timer:
     timer = M2C_FIELD(work, s32 *, 0x28);
-    __asm__("" : "+r"(timer));
-    __asm__("" : : "r"(test));
+
     if (D_00534568 >= timer) {
         goto refresh_query;
     }

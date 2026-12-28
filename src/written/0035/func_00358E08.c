@@ -25,14 +25,14 @@ s128 func_00358E08(s32 arg0, s32 arg1) {
      * script argument registers. Volatile stores and barriers preserve the
      * update order in messages 0x37 and 0x39. */
     register s32 code __asm__("$3");
-    register s128 zero __asm__("$2");
+    s128 zero;
     f32 scale;
     s128 temp_a0_2;
     s128 position;
     s128 direction;
     s128 temp_v0_2;
     s128 unit;
-    register s128 high __asm__("$4");
+    s128 high;
     s32 temp_a1;
     s32 temp_a1_2;
     s32 temp_s0;

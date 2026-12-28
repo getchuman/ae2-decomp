@@ -17,7 +17,7 @@ void func_001CDD60(s32 *out, s32 depth, s32 pc, s32 *stack) {
 
     /* Register bindings reproduce the cache lookup and decoder allocation. */
     while (pc && depth) {
-        register s32 byteOffset __asm__("$3") = ((pc >> 2) & 255) * sizeof(Frame);
+        s32 byteOffset = ((pc >> 2) & 255) * sizeof(Frame);
         Frame *f = (Frame *)(byteOffset + (u32)D_00552B20);
 
         if (f->pc != pc) {

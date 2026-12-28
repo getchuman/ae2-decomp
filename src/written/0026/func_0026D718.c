@@ -54,7 +54,7 @@ void func_0026D718(void) {
 
     /* Retail only writes the stack slot for IDs 0x74, 0x76 and 0x77.
      * Model its incoming contents for the remaining path. */
-    __asm__("" : "=m"(sp0));
+
     id = func_0019BB78();
     func_0019C480(D_0051D770);
     if (id == 0x74) {

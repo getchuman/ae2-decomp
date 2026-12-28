@@ -6,7 +6,7 @@ f32 func_00333B88(s32 arg0) {
      * fill the branch delay slot, and keep the positive result in f1. */
     f32 direction;
     register f32 positive __asm__("$f1");
-    register s32 blocked __asm__("$2");
+    s32 blocked;
 
     direction = 0.0f;
     if (arg0 == 1) {

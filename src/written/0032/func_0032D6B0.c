@@ -13,7 +13,6 @@ void func_00348A68(s32);
 void func_00348FE8(s32);
 extern s32 D_003B2104[];
 
-
 s128 func_0032D6B0(s32 arg0, s32 arg) {
     /* Matching device: keep the object in s1 and compute the second work area address separately. */
     register s32 arg1 __asm__("$17") = arg;
@@ -48,7 +47,7 @@ s128 func_0032D6B0(s32 arg0, s32 arg) {
         func_00348FE8(arg1 + 0x3C0);
         y = 2.0f;
         /* Matching device: load the vertical offset before loading the position. */
-        __asm__("" : "+f"(y));
+
         func_001B9B30(vec_add_to_y(M2C_FIELD(arg1, s128 *, 0), y), 6.9999996f, 50.0f);
     }
     return 0;

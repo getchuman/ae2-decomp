@@ -4,7 +4,7 @@
 
 #include "vu0.h"
 #include "ground.h"
-#include "ee_sqrt.h"
+#include "float_minmax.h"
 
 s32 func_00192278(s128, s128, s128, s128, f32);
 /* Matching device: the inline wrapper keeps the effect arguments in their original order. */
@@ -50,7 +50,7 @@ s32 func_00111520(s32 arg0) {
     {
         f32 distance = vec_x(vec_distance(M2C_FIELD(work, s128 *, 0), M2C_FIELD(work, s128 *, 0x10)));
         span = end - start;
-        frames = (s32) ee_sqrt(distance * 66.66667f);
+        frames = (s32) float_sqrt(distance * 66.66667f);
     }
     M2C_FIELD(work, s32 *, 0x30) = mid + frames - span;
     M2C_FIELD(work, s32 *, 0x2C) = mid;

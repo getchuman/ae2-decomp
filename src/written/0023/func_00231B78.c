@@ -6,10 +6,10 @@ void func_00231B50(s32, s32, s32, s32);
 
 void func_00231B78(s32 arg0, s32 arg1) {
     u8 sp[0x10];
-    /* Matching devices: preserve coordinate load order and register allocation. */
-    register f32 x __asm__("$f2");
-    register f32 y __asm__("$f0");
-    register f32 z __asm__("$f3");
+    /* Matching devices: preserve coordinate load order and allocation. */
+    register f32 x;
+    f32 y;
+    f32 z;
     f32 temp_f1;
     f32 temp_f1_2;
     f32 var_f20;

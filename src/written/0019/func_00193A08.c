@@ -42,7 +42,7 @@ void func_00193A08(s32 index, s32 id) {
     volatile s128 key;
     /* Preserve the data cursor register. */
     u8 *data;
-    register u8 *cursor __asm__("$17");
+    u8 *cursor;
     s128 *name;
     Node *node;
     u32 i;

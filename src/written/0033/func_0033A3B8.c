@@ -50,7 +50,7 @@ s32 func_0033A3B8(s32 id, s32 actor) {
         break;
     case 19:
         {
-            register s32 bits __asm__("$3") = FIELD(0x2C0);
+            s32 bits = FIELD(0x2C0);
             register s32 filter __asm__("$2") = 0x10000200;
             if (!(bits & filter)) return 0;
             __asm__ volatile("" : : "r"(filter));
@@ -71,10 +71,10 @@ s32 func_0033A3B8(s32 id, s32 actor) {
             int count = func_001D3608(from, to, 0.49999999f, 0x10, hits, 32);
             s64 *p = hits;
             if (count > 0) {
-                register s32 key __asm__("$5") = (s32)self;
+                s32 key = (s32)self;
                 int left = count;
                 do {
-                    register s64 hit __asm__("$2") = *p;
+                    s64 hit = *p;
 
                     if ((s32)hit == key) found = 1;
                     ++p;
@@ -119,8 +119,8 @@ s32 func_0033A3B8(s32 id, s32 actor) {
     func_0033B098(id, actor);
     if (mode == 0) {
         if (FIELD(0x2B8) & 0x1000000) {
-            register u32 flag __asm__("$2") = FIELD(0x2B4) & 1;
-            __asm__("" : "+r"(flag));
+            u32 flag = FIELD(0x2B4) & 1;
+
             result = !flag;
         } else result = 1;
     }

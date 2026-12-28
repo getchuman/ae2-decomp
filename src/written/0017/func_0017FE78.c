@@ -13,12 +13,12 @@ void func_0017FE78(s128 pos) {
     if (obj != NULL) {
         /* Keep the return value in v0 until the direction argument is ready. */
         s128 p;
-        register s128 other __asm__("$2");
+        s128 other;
         register s128 d __asm__("$5");
         register s128 forward __asm__("$6");
         register s128 high __asm__("$7");
         s128 zero;
-        register s32 unit __asm__("$2");
+        s32 unit;
 
         func_002C3D58();
         p = func_001DA888(obj);

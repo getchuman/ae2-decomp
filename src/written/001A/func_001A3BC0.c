@@ -5,7 +5,7 @@
 extern u32 D_005347A8;
 
 void func_001A3BC0(void *data, void *heap) {
-    register s32 used __asm__("$2");
+    s32 used;
     void *link;
     void *block;
     void *after;

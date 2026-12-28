@@ -30,12 +30,12 @@ s32 func_001EC5E0(s32 obj) {
     register s32 w __asm__("$22");
     s32 data, state, body, frame;
     s128 final;
-    /* Matching device: preserve the save order and register lifetimes across
+    /* Matching device: preserve the save order and lifetimes across
      * the ground probes. The first constraint reserves w before the call. */
-    register s32 count __asm__("$5") = 4;
+    register s32 count = 4;
     __asm__("" : "+r"(count), "=r"(w) : : "$16", "$17", "$18");
     w = func_001E7540(obj, count);
-    __asm__("" : "+r"(w));
+
     data = func_001E7200(obj);
     state = func_001E74B0(obj);
     body = func_001E7328(obj);
@@ -43,10 +43,10 @@ s32 func_001EC5E0(s32 obj) {
     if (state == 0) {
         s32 owner, flags, out;
         s128 dir;
-        register s128 target __asm__("$6");
-        register s128 pos __asm__("$20");
-        register s128 tmp __asm__("$3");
-        register s128 side __asm__("$21");
+        s128 target;
+        s128 pos;
+        s128 tmp;
+        s128 side;
 
         func_001E7228(obj);
         owner = func_001E7218(obj);
@@ -66,9 +66,9 @@ s32 func_001EC5E0(s32 obj) {
             tmp = mat_apply_in_place(matrix_top(), dir);
             matrix_pop();
         }
-        __asm__("" : "+r"(tmp));
+
         side = tmp;
-        __asm__("" : "+r"(side));
+
         pos = func_00207D60(body);
         __asm__("" : "+r"(pos));
         {
@@ -80,7 +80,7 @@ s32 func_001EC5E0(s32 obj) {
         /* Keep the first ground store ahead of the lateral offset. */
         __asm__ volatile("" ::: "memory");
         target = vec_add(M2C_FIELD(w, s128 *, 0), vec_scale(side, 15.0f));
-        __asm__("" : "+r"(target));
+
         M2C_FIELD(w, s128 *, 0x10) = target;
         {
             s128 hit, normal;
@@ -88,10 +88,10 @@ s32 func_001EC5E0(s32 obj) {
             pos = func_00202818(owner, M2C_FIELD(w, s128 *, 0), target, out ? out : (s32)&hit, (s32)&normal);
         }
         {
-            register s128 end __asm__("$4");
-            __asm__("" : "+r"(pos));
+            s128 end;
+
             end = ground_from(pos, 35.0f);
-            __asm__("" : "+r"(end));
+
             M2C_FIELD(w, s128 *, 0x10) = end;
         }
         M2C_FIELD(w, s128 *, 0x20) = vec_random_xz();
@@ -111,7 +111,7 @@ s32 func_001EC5E0(s32 obj) {
         /* Parabolic height peaks at 15 halfway through the move. */
         v = (t - 0.5f) * 2.0f;
         square = v * v;
-        __asm__("" : "+f"(square) : "f"(v));
+
         height = (1.0f - square) * 15.0f;
         __asm__("" : "+f"(height));
         pos = vec_add(pos, vec_only_y(height));

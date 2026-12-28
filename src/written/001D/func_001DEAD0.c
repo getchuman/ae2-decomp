@@ -31,8 +31,8 @@ void func_001DEAD0(s32 arg0, s32 arg1) {
     f32 magnitude = float_abs(M2C_FIELD(arg1, f32 *, 8));
     f32 limit = 0.1f;
     /* Matching device: set up v0 and s2 alongside the magnitude test. */
-    register void *first __asm__("$2") = D_00511040;
-    register Scratch *stack __asm__("$18") = SCRATCH;
+    void *first = D_00511040;
+    Scratch *stack = SCRATCH;
 
     if (!(magnitude < limit)) {
         /* Matching device: keep the scratchpad base live through the lookups. */

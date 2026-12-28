@@ -20,14 +20,14 @@ void func_00330CC0(s32 arg0, s128 origin, f32 speed, f32 acceleration, f32 decay
     void *timer;
     void *current;
 
-    register f32 rate __asm__("$f8") = 0.02f;
+    f32 rate = 0.02f;
     index = 0;
     bound = 0x10;
     timer = (void *)arg0 + 0x30;
     current = (void *)arg0 + 0x20;
     offset = 0;
     do {
-        register s32 delay __asm__("$2") = ((Timer *)timer)->delay;
+        s32 delay = ((Timer *)timer)->delay;
         s32 previous = delay;
         __asm__("" : "+r"(delay));
         ((Timer *)timer)->delay = delay - 1;

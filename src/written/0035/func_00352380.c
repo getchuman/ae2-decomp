@@ -25,7 +25,7 @@ void func_00352380(void)
     for (i = 0; i < 96; ++i, ++p) {
         if (p->enabled) {
             register s128 position __asm__("$4");
-            register s32 type __asm__("$2");
+            s32 type;
             mat_identity(m);
             position = p->position;
             translation.v = position;

@@ -28,7 +28,7 @@ s32 func_00142BB0(s32 arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 odd;
     /* Matching devices: pin the table base and result, and preserve both
      * address calculations before the first lookup. */
-    register s32 result __asm__("$17");
+    s32 result;
 
     actor = M2C_FIELD(arg0, s32 *, 0);
     current = func_00142AB0(arg0);
@@ -54,7 +54,7 @@ s32 func_00142BB0(s32 arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     {
         register s32 *base __asm__("$16");
-        register s32 *pair __asm__("$17");
+        s32 *pair;
         s32 *first;
         base = (s32 *)D_003B25B0;
         offset = index * 8;

@@ -16,8 +16,7 @@ extern M2C_UNK D_0051E4C0[];
 s128 func_00286FC8(s128 arg0, s128 arg1, s128 arg2, s32 arg3, s128 arg4) {
     s32 (*temp_v0_5)(s32, s128, s128);
     f32 temp_f1;
-    /* Match the shared register and store order for the two flags. */
-    register s32 one __asm__("$6");
+    register s32 one;
     s32 temp_a1;
     s32 temp_v0;
     s32 var_v1;

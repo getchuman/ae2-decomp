@@ -20,7 +20,7 @@ void func_001D8BA0(s32 owner, List *list) {
         if (i == count) {
             func_001DA8D0(owner, 1);
             /* The notification is a normal call with a shared epilogue. */
-            __asm__ volatile("");
+
             return;
         }
         entry = func_001DA6F8(list->ids[i++]);

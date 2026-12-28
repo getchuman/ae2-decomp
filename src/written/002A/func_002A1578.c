@@ -62,12 +62,12 @@ void func_002A1578(s32 arg0) {
     s32 var_s1;
     s8 var_v0;
     void *temp_a0_2;
-    register void *dst __asm__("$5");
+    void *dst;
     register u64 shiftedObject __asm__("$22");
-    register s32 second __asm__("$23");
+    s32 second;
     void *temp_a3;
 
-    register f32 zero __asm__("$f24") = 0.0f;
+    f32 zero = 0.0f;
     var_s1 = arg0 + 0x790;
     temp_a3 = M2C_MEMBER(arg0, void **, 0x7D0);
     script_begin();

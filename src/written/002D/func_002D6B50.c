@@ -22,20 +22,20 @@ s128 func_002D6B50(s32 arg0, s32 arg1, s128 arg2) {
     s64 temp_v0_2;
     s32 var_a0;
     /* Keep both masks ahead of the loop pointers, matching the original scheduling. */
-    register s32 inactive __asm__("$21");
-    register s32 mask __asm__("$21");
+    s32 inactive;
+    s32 mask;
     s32 var_s3;
     s32 var_s3_2;
     s32 var_v0;
     void *temp_a1;
     void *temp_s2;
     void *temp_s7;
-    register void *var_s0 __asm__("$16");
-    register void *var_s0_2 __asm__("$16");
+    void *var_s0;
+    void *var_s0_2;
     void *var_s0_3;
     void *var_s1;
-    register void *var_s2 __asm__("$18");
-    register void *var_s2_2 __asm__("$18");
+    void *var_s2;
+    void *var_s2_2;
     func_00339388(arg0, arg1, 0);
     var_s1 = M2C_FIELD(arg1, void **, 0x3C0);
     if (var_s1 != NULL) {

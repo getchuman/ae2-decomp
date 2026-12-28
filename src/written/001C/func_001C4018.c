@@ -18,7 +18,7 @@ extern f32 D_0052E06C, D_0052E070, D_0052E074, D_0052E078;
 void func_001C4018(Camera *camera, f32 target, f32 time, f32 transition) {
     f32 blend = (1.0f - func_001A2C40(transition * D_0052E058)) * 0.5f;
     /* Preserve the quarter-turn constant register. */
-    register f32 quarter __asm__("$f21") = D_0052E060;
+    f32 quarter = D_0052E060;
     f32 angle = time * D_0052E064;
     f32 y = func_001A2C40(time * D_0052E05C - quarter) * 15.0f + 52.0f;
     f32 distance = func_001A2C40(time * D_0052E068 - quarter) * 10.0f + 75.0f;

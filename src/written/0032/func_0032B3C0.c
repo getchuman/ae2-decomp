@@ -431,7 +431,7 @@ s32 func_0032B3C0(s32 arg0, s32 arg1) {
         }
     accept:
         found = 1;
-        __asm__("" : "+r"(found));
+
         goto done;
     skip:
         candidate += 1;

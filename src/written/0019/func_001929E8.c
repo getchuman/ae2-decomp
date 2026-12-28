@@ -30,9 +30,9 @@ void func_001929E8(void) {
     u8 lookup[256];
     Entry *entries = (Entry *)(D_00536364 + D_00536378->offset);
     /* Keep the current entry in v1. */
-    register Entry *p __asm__("$3");
-    register s32 offset __asm__("$3");
-    register s32 i __asm__("$16");
+    Entry *p;
+    s32 offset;
+    s32 i;
     /* Preserve the lookup result in v0. */
     register s32 index __asm__("$2");
     func_00192840(lookup);

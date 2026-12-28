@@ -28,7 +28,7 @@ s128 func_003533D0(s32 id)
     {
         /* Matching device: keep both element addresses live before updating the queue. */
         register Packet *packet __asm__("$2");
-        register s32 *slot __asm__("$3");
+        s32 *slot;
         packet = &base[i];
         slot = (s32 *)((i << 2) + (s32)ids);
         count++;

@@ -37,8 +37,8 @@ void func_00199C68(void) {
         f32 angle = ((D_003B20A0.unk44 * 4 + i * 150) % 360) * 0x1.921fb4p+1f * 0x1.6c16c0p-8f;
         f32 wave = func_001A2C40(angle - 0x1.921fb4p+0f);
         /* Match per-iteration loads instead of keeping both constants live across calls. */
-        register f32 scale __asm__("$f1") = 0x1.47ae14p-8f;
-        register f32 spacing __asm__("$f2") = 0.0625f;
+        f32 scale = 0x1.47ae14p-8f;
+        f32 spacing = 0.0625f;
         f32 offset;
         s128 pos, size;
         __asm__("" : "+f"(scale), "+f"(spacing));

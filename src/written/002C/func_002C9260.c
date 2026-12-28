@@ -27,7 +27,7 @@ void func_002C9260(void *arg0) {
     s128 low;
     /* Matching device: preserve the division registers and the unsigned conversion sequence. */
     register u32 ticks __asm__("$2");
-    register u32 half __asm__("$3");
+    u32 half;
     register u32 period __asm__("$5");
 
     object = func_002C3258(0);

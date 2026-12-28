@@ -44,7 +44,7 @@ void func_00148498(s32 arg0, s32 arg1, f32 fparg0) {
     s128 position;
     s32 offset;
     s32 index;
-    register s32 actor __asm__("$18");
+    s32 actor;
 
     actor = M2C_FIELD(arg0, s32 *, 0);
     center = func_00148A20();
@@ -148,10 +148,10 @@ block_22:
     vec = M2C_FIELD((offset + arg0), s128 *, 0x140);
     rate = M2C_FIELD(((index * 4) + arg0), f32 *, 0x2A0);
     a = actor;
-    __asm__ volatile("" : "+r"(a));
+
     func_00148370(a, vec, -1, 8, rate);
     func_00137AE0(actor, M2C_FIELD(arg0, s32 *, 0x324));
-    __asm__ volatile("");
+
 block_23:
 block_24:
     return;

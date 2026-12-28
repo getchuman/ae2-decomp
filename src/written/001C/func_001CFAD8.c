@@ -32,7 +32,7 @@ s32 func_001CFAD8(s32 arg0, s32 arg1) {
     s128 next;
     s128 bounce;
     s128 velocity;
-    register s128 correction __asm__("$4");
+    s128 correction;
     s128 position;
     s128 target;
     s32 result;

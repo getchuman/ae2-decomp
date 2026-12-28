@@ -21,7 +21,7 @@ void func_00266538(s32 arg0) {
     /* Matching device: retain both halves of the packed argument and its X value across calls. */
     register s32 five __asm__("$19");
     register s128 low __asm__("$16");
-    register s128 high __asm__("$18");
+    s128 high;
     s128 unit;
     s128 data;
     s128 zero;
@@ -38,8 +38,7 @@ void func_00266538(s32 arg0) {
     data = M2C_FIELD((void *)D_0051CF80, s128 *, 0);
     /* Preserve the load order before packing the first argument vector. */
     five = 5;
-    __asm__ volatile("" : "+r"(five));
-    __asm__("" : : "r"(data));
+
     high = pcpyud(low, low);
     id = low_word(func_001AD390(data, unit, zero, pcpyld(high, prot3w(pextlw(five, low)))));
     M2C_FIELD(arg0, s32 *, 0x14) = id;

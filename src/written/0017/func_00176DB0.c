@@ -36,10 +36,8 @@ extern M2C_UNK D_004F65C0[];
 extern M2C_UNK D_004F65D0[];
 
 void func_00176DB0(s32 arg0, s32 arg1, s32 arg2) {
-    /* Matching device: retain the direction offset in v1, the adjusted
-     * position in s0 and the scale in f12 across the vector operations. */
-    register s128 position __asm__("$16");
-    register f32 factor __asm__("$f12");
+    s128 position;
+    f32 factor;
     s32 actor;
     s32 temp_v0;
 
@@ -76,8 +74,8 @@ void func_00176DB0(s32 arg0, s32 arg1, s32 arg2) {
             position = vec_scale(func_0017C3B0(position, func_0017C778()), 10.0f);
             {
                 s128 origin = func_001383B8(actor);
-                register s128 offset __asm__("$3") = position;
-                __asm__("" : "+r"(offset));
+                s128 offset = position;
+
                 position = vec_add(origin, offset);
             }
         } else if (func_00138518(actor) < 30.0f) {
@@ -87,8 +85,8 @@ void func_00176DB0(s32 arg0, s32 arg1, s32 arg2) {
             position = vec_scale(func_0017C3B0(position, func_0017C778()), 30.0f);
             {
                 s128 origin = func_001383B8(actor);
-                register s128 offset __asm__("$3") = position;
-                __asm__("" : "+r"(offset));
+                s128 offset = position;
+
                 position = vec_add(origin, offset);
             }
         }
@@ -131,8 +129,7 @@ void func_00176DB0(s32 arg0, s32 arg1, s32 arg2) {
         }
         position = vec_add(func_001383B8(actor), vec_only_y(1.0f));
         factor = 0.2f;
-        __asm__("" : "+f"(factor));
-        __asm__ volatile("" : "+r"(position) : : "memory");
+
         func_00179DE8(arg1, position, M2C_FIELD(arg1, f32 *, 0x520) * factor);
         if (((u32) D_003B20E4[0] % 15U) == 0) {
             func_00272058(0x14, 2.0f, 14.0f, 0.0f);

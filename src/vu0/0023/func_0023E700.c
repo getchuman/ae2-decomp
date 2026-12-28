@@ -4,11 +4,11 @@
 #include "mmi.h"
 #include "vu0.h"
 
-Handle func_0024CB90(s32, s128, s128);
-s32 func_0023E308();
-void func_0024C158(s32, s32, s128);
-void func_0024C020(s32, s128);
-s32 func_0024B240(s32, s128, s32, s128);
+Handle WinCreate(s32, s128, s128);
+s32 WinProcOption();
+void WinSetRegularDrawKick(s32, s32, s128);
+void WinSetGroupName(s32, s128);
+s32 WinPostMsg(s32, s128, s32, s128);
 extern s128 D_00519A40;
 extern s128 D_00519A50;
 extern u16 D_00535576;
@@ -27,12 +27,12 @@ void func_0023E700(s32 arg0) {
         x.h = D_00519A20[0];
         y.h = D_00519A30[0];
 
-        t = func_0024CB90((s32) func_0023E308, x.v, y.v);
+        t = WinCreate((s32) WinProcOption, x.v, y.v);
         copy_handle(p, &t);
 
-        func_0024C158((s32) &t, 0, 0);
-        func_0024C020((s32) &t, D_00519A40);
+        WinSetRegularDrawKick((s32) &t, 0, 0);
+        WinSetGroupName((s32) &t, D_00519A40);
         D_00535576 = 1;
     }
-    func_0024B240((s32) D_005C2700, D_00519A50, 6, vec_words(arg0, 0, 0, 0));
+    WinPostMsg((s32) D_005C2700, D_00519A50, 6, vec_words(arg0, 0, 0, 0));
 }

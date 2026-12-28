@@ -21,7 +21,7 @@ void func_002B3700(s32 arg0, f32 fparg0) {
     s128 effect;
     s128 lo;
     s128 hi;
-    register s32 mode __asm__("$2");
+    s32 mode;
 
     temp_v0 = func_002B3668(arg0);
     if (temp_v0 == 6) {

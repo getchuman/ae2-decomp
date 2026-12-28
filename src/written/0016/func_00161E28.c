@@ -20,7 +20,7 @@ void func_00161E28(s32 arg0) {
     s128 rotated;
     register f32 height __asm__("$5");
     register s128 xy __asm__("$4");
-    register s128 zw __asm__("$3");
+    s128 zw;
     s128 adjusted;
 
     state = M2C_FIELD(arg0, s32 *, 4);

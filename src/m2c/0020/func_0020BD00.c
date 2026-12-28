@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 #include "handle.h"
 
-void func_0024CB90(s32, s32, s128, s128);
-s32 func_0020B850();
-void func_0024C158(s32, s32, s128);
-void func_0024C020(s32, s128);
+void WinCreate(s32, s32, s128, s128);
+s32 WinProcDvt();
+void WinSetRegularDrawKick(s32, s32, s128);
+void WinSetGroupName(s32, s128);
 extern s128 D_005132D0;
 extern u16 D_00535238;
 extern Handle D_005132B0[];
@@ -25,9 +25,9 @@ void func_0020BD00(void) {
     one = 1;
     D_00535238 = one;
     p = D_003EDB20;
-        func_0024CB90((s32) &t, (s32) func_0020B850, x.v, y.v);
+        WinCreate((s32) &t, (s32) WinProcDvt, x.v, y.v);
         copy_handle(p, &t);
-        func_0024C158((s32) &t, 0, 0);
-        func_0024C020((s32) &t, D_005132D0);
+        WinSetRegularDrawKick((s32) &t, 0, 0);
+        WinSetGroupName((s32) &t, D_005132D0);
     }
 }

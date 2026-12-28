@@ -5,9 +5,9 @@ GsEntry *func_001CCB48(GsEntry *packet, u32 color) {
      * numbers and depth in t0, t2 and t1 through the paired writes. */
     register GsEntry *p __asm__("$4") = packet;
     GsEntry *end;
-    register s64 firstCode __asm__("$8");
-    register s32 z __asm__("$9");
-    register s64 lastCode __asm__("$10");
+    s64 firstCode;
+    s32 z;
+    s64 lastCode;
 
     p->l[0] = 0x46;
     p->l[1] = 0;

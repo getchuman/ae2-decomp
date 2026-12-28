@@ -7,7 +7,7 @@ s32 func_002DED88(s128, s128, s128, s32, s32, f32, f32);
 
 s32 func_002DDAE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Keep the true value live across both conditional moves. */
-    register s32 yes __asm__("$23");
+    s32 yes;
     f32 temp_f0;
     f32 temp_f3;
     f32 var_f21;

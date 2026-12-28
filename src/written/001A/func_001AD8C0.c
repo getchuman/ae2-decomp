@@ -48,14 +48,14 @@ static inline f32 wrap(f32 a) {
     return float_mod(a, 0x1.921fb4p+2f);
 }
 
-/* Matching device. The truncated value stays in a floating-point register. */
+/* The truncated value stays in a floating-point register. */
 static inline f32 truncate_angle(f32 a) {
     f32 result;
     __asm__ volatile("cvt.w.s %0,%1\n\tcvt.s.w %0,%0" : "=&f"(result) : "f"(a));
     return result;
 }
 
-/* Track rotations of both sticks. Register bindings match the counters and quadrant checks. */
+/* Track rotations of both sticks. */
 void func_001AD8C0(s32 index) {
     Stick *s = (Stick *)(D_0053EAF0 + index * 0x240);
     Output *out = (Output *)(D_003E01F0 + index * 0x90);
@@ -63,8 +63,8 @@ void func_001AD8C0(s32 index) {
 
     for (i = 1; i >= 0; i--, out++, s++) {
         f32 angle = stick_angle(s->x, -s->y);
-        register s32 move __asm__("$7") = 0;
-        register s32 tick __asm__("$8") = 0;
+        s32 move = 0;
+        s32 tick = 0;
 
         if (s->active > 0.0f) {
             if (!s->tracking) {
@@ -80,12 +80,12 @@ void func_001AD8C0(s32 index) {
                 s->timer = 30;
                 continue;
             } else {
-                register s32 segment __asm__("$5") = (s32)truncate_angle(wrap(angle + 0x1.921fb4p+3f - s->offset) * 0x1.45f30ap-1f);
+                s32 segment = (s32)truncate_angle(wrap(angle + 0x1.921fb4p+3f - s->offset) * 0x1.45f30ap-1f);
 
                 s32 old = s->segment;
                 if (old != segment) {
                     s32 delta;
-                    register s32 limit __asm__("$6") = 3;
+                    s32 limit = 3;
 
                     if (old == limit && segment == 0) {
                         delta = 1;

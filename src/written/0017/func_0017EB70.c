@@ -8,7 +8,7 @@ void func_0017EB70(s128 arg0) {
 
     if (who != 0) {
         VecUnion m[4], at;
-        register s32 msg __asm__("$5");
+        s32 msg;
 
         at.v = arg0;
         mat_translation(m, &at.v);

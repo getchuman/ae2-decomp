@@ -23,7 +23,7 @@ void func_00168780(s32 arg0, s128 arg1) {
     f32 temp_f21;
     f32 temp_f22;
     s128 temp_s0;
-    register s128 diff __asm__("$4");
+    s128 diff;
     s128 temp_s0_2;
     s128 position;
     s128 rotated;

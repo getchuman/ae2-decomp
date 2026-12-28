@@ -65,7 +65,7 @@ block_11:
     func_0013D278(arg0, 0x14);
 block_15:
     {
-        register s32 one __asm__("$4") = 1;
+        s32 one = 1;
         s32 value = 3;
         if (M2C_FIELD(temp_s1, s32 *, 4)) value = one;
         temp_v1_2 = 0;

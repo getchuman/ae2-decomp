@@ -69,12 +69,11 @@ extern s128 D_005235D0;
 extern M2C_UNK D_005235E0[];
 extern s32 D_0053479C;
 
-
 void func_00306CD8(s32 input) {
     /* Matching device: keep the object and list cursors in saved registers.
        The loop counter in s3 is separate from the array subscript so the
        compiler walks the array with a pointer. */
-    register s32 obj __asm__("$20") = input;
+    s32 obj = input;
     s32 handle;
     int i;
     s32 base;
@@ -84,7 +83,7 @@ void func_00306CD8(s32 input) {
     s32 reader;
     s32 storage;
     s32 group;
-    register s32 pairs __asm__("$17");
+    s32 pairs;
     register s32 counter __asm__("$19");
     void *entries;
     void *first;

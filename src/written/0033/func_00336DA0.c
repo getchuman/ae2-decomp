@@ -27,8 +27,8 @@ s128 func_00336DA0(s32 owner, s32 arg1, s128 arg2) {
     s8 *values;
     s8 *names;
     s8 *keys;
-    register f32 weight __asm__("$f12");
-    register s32 model __asm__("$4");
+    f32 weight;
+    s32 model;
     register s32 key __asm__("$5");
     void *globals;
     register s32 missing __asm__("$4");
@@ -37,7 +37,7 @@ s128 func_00336DA0(s32 owner, s32 arg1, s128 arg2) {
     s128 empty;
     s32 flags;
     s32 mode;
-    register s32 remaining __asm__("$19");
+    s32 remaining;
     s32 index;
 
     func_00338300(arg0, arg1, 0x3FF);
@@ -65,12 +65,11 @@ s128 func_00336DA0(s32 owner, s32 arg1, s128 arg2) {
         s8 *start = (void *)D_004DE500;
         keys = (void *)D_004DE4D0;
         globals = &D_003E0660;
-        __asm__("" : "+r"(keys));
-        __asm__("" : "+r"(globals));
+
         names = start;
         empty = (s128) 0;
         remaining = 0xB;
-        __asm__("" : "+r"(names));
+
     loop_10:
         name = M2C_FIELD(names, s128 *, 0);
         names = (s8 *)((s8 *)names + 0x10);
@@ -85,9 +84,9 @@ s128 func_00336DA0(s32 owner, s32 arg1, s128 arg2) {
         }
     }
     {
-        register s32 action __asm__("$6") = 10;
-        register s32 a __asm__("$4");
-        register s32 b __asm__("$5");
+        s32 action = 10;
+        s32 a;
+        s32 b;
         __asm__ volatile("" : "+r"(action) : : "$4", "$5");
         a = arg0;
         b = arg1;
@@ -102,12 +101,12 @@ s128 func_00336DA0(s32 owner, s32 arg1, s128 arg2) {
         __asm__ volatile("" : "+r"(lane));
         {
             register s128 zero __asm__("$6") = (s128)0;
-            register s128 high __asm__("$3");
+            s128 high;
             register s128 low __asm__("$6");
             __asm__("" : "+r"(zero) : : "$4","$5");
             model = arg0;
             high = pcpyud(zero, zero);
-            __asm__("" : "+r"(zero), "+r"(high));
+
             low = pextlw(lane, zero);
             low = prot3w(low);
             func_003380C8(model, 1, pcpyld(high, low));

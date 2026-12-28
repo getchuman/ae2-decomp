@@ -12,13 +12,12 @@ extern M2C_UNK D_00522A10[];
 extern M2C_UNK D_00522A20[];
 extern M2C_UNK D_00522A30[];
 
-
 void func_00301360(s32 arg0, s32 arg1) {
     /* Matching device: keep the name in the first argument register and startX across the loops. */
     register s8 *name __asm__("$4");
     f32 width;
     f32 extra;
-    register f32 startX __asm__("$f23");
+    f32 startX;
     f32 x;
     s32 column;
     s32 row;
@@ -44,7 +43,7 @@ void func_00301360(s32 arg0, s32 arg1) {
     step = 0.25f;
     extra = 0.01f;
     /* Matching device: schedule the constants before loading startX. */
-    __asm__("" : "+r"(arg0) : "f"(width), "f"(extra), "r"(step));
+
     startX = M2C_MEMBER(arg0, f32 *, 0x74C);
     for (row = 0; row < 4; row++) {
         x = startX;

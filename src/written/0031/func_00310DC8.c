@@ -64,7 +64,7 @@ void func_00310DC8(s32 arg0, s32 arg1, s32 stop) {
                 }
                 {
                     /* Matching device: the scale uses the copy of the limit in f0. */
-                    register f32 f __asm__("$f0") = limit;
+                    f32 f = limit;
                     VEC(0x3C0) = vec_scale(axis, f);
                     if (speed < 0.0f)
                         VEC(0x3C0) = vec_scale(VEC(0x3C0), -1.0f);

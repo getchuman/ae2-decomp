@@ -5,14 +5,14 @@ void func_001A64D0(u32 packet, u32 data, s32 format, s32 width, s32 height) {
     /* Matching devices: keep loop bounds and packet constants in the
      * registers used across the 16-by-16 tile transfers. */
     s32 rows = height >> 4;
-    register s32 columns __asm__("$18") = width >> 4;
+    s32 columns = width >> 4;
     u32 p = ((packet << 4) >> 4) | 0x20000000;
     s32 i, j, inner;
-    register s32 outer __asm__("$14");
+    s32 outer;
     register u64 dir __asm__("$12");
 
     if (format == 0) {
-        register u64 gifTag __asm__("$8") = 0x1000000000000002ULL;
+        u64 gifTag = 0x1000000000000002ULL;
         register u64 dmaTag __asm__("$7") = 0x10000003;
 
         M2C_FIELD(p, u64 *, 0) = dmaTag;
@@ -29,16 +29,15 @@ void func_001A64D0(u32 packet, u32 data, s32 format, s32 width, s32 height) {
         if (columns > 0) {
             outer = 0;
             do {
-
                 if (rows > 0) {
-                    register u64 dtag __asm__("$25");
-                    register u64 gtag __asm__("$24");
-                    register u64 ad __asm__("$15");
+                    u64 dtag;
+                    u64 gtag;
+                    u64 ad;
                     u64 outer64;
-                    register u64 xy __asm__("$13");
-                    register u64 trx __asm__("$11");
-                    register u64 image __asm__("$8");
-                    register u32 dataTag __asm__("$6");
+                    u64 xy;
+                    u64 trx;
+                    u64 image;
+                    u32 dataTag;
 
                     dtag = 0x10000004;
                     gtag = 0x1000000000000002ULL;

@@ -59,7 +59,7 @@ void func_0034B5A0(void) {
         do {
             register int y __asm__("$2") = i / 16 * 8 + 0x7B0;
             register int x __asm__("$3") = i % 16 * 8;
-            register int y0 __asm__("$4");
+            int y0;
             register int y1 __asm__("$6");
             __asm__("" : "+r"(y), "+r"(x));
             y <<= 4;
@@ -74,8 +74,8 @@ void func_0034B5A0(void) {
                 __asm__("" : "+r"(y1), "+r"(y));
                 y0 = y - 16;
                 if (count) {
-                    register int x0 __asm__("$2");
-                    register int x1 __asm__("$3");
+                    int x0;
+                    int x1;
                     register int left __asm__("$2") = x + 0x710;
                     __asm__("" : "+r"(left));
                     left <<= 4;

@@ -16,12 +16,12 @@ void func_002B6CE8(s32 arg0, s32 arg1) {
     f32 var_f3;
     s32 temp_a1;
     /* Matching device: preserve the separate lower and upper table addresses,
-     * the loop counter, and the float load order with register constraints,
+     * the loop counter, and the float load order with constraints,
      * empty barriers and volatile reads. */
-    register s32 temp_v0 __asm__("$2");
-    register void *upper __asm__("$4");
-    register void *ranges __asm__("$3");
-    register void *angles __asm__("$2");
+    register s32 temp_v0;
+    void *upper;
+    void *ranges;
+    void *angles;
     s32 temp_v1;
     f32 one;
     s32 temp_v1_2;

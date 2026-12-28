@@ -14,8 +14,8 @@ typedef union { s128 q; f32 f[4]; } Vector;
 
 void func_00235AD0(s32 parent, s32 self) {
     /* Matching devices: retain the original argument/vector registers and stack spills. */
-    register s32 arg1 __asm__("$6") = self;
-    register s32 arg0 __asm__("$7") = parent;
+    s32 arg1 = self;
+    s32 arg0 = parent;
     volatile s128 scratch[2];
     s128 prev;
     f32 temp_f1;

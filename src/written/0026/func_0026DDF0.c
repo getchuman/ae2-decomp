@@ -9,7 +9,7 @@ void func_001C9178(s128 *, f32);
 s128 func_0026DDF0(s128 x, s128 y, f32 angle) {
     /* Preserve the two input vectors across the angle test in their original registers. */
     register s128 a __asm__("$16") = x;
-    register s128 b __asm__("$17") = y;
+    s128 b = y;
     VecUnion side;
     s128 fb = vec_with_y(b, 0.0f);
     s128 fa = vec_with_y(a, 0.0f);

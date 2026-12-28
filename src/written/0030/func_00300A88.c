@@ -10,8 +10,7 @@ s32 func_00300A88(s32 menu, s32 index, s128 input) {
     s32 result;
     f32 x, y;
     f32 *point;
-    /* Matching device: form the entry offset in v0 before adding the menu base. */
-    register s32 off __asm__("$2");
+    s32 off;
 
     if (index == 0) {
         y = low_float(prot3w(input));

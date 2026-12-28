@@ -4,7 +4,7 @@ f32 func_00333E00(s32 arg0) {
     f32 angle;
     /* Matching devices: keep the analog result in f23 and separate the two
        controller reads. The original mask test includes xori with zero. */
-    register f32 direction __asm__("$f23");
+    f32 direction;
 
     direction = 0.0f;
     if (arg0 == 1) return direction;
@@ -14,7 +14,7 @@ f32 func_00333E00(s32 arg0) {
             register s32 flags __asm__("$2") = initial->mask.word & 0xF0;
             __asm__("xori %0,%0,0" : "+r"(flags));
             D_00536718 = flags == 0 ? 0 : D_00536718;
-            __asm__("" ::: "memory");
+
         }
         __asm__("" : "+f"(direction));
         if ((D_003E01C0.f35 != 0) || (D_003E01C0.mask.word & 0xF0)) {

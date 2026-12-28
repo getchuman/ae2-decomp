@@ -6,8 +6,7 @@ void func_003434E0(s32, s32);
 
 void func_00343638(s32 index, s128 name, BoneMatrix *matrix) {
     BoneMatrix tmp;
-    /* Matching device: keep the scratchpad base in s2 across calls. */
-    register BoneMatrix *matrices __asm__("$18") = BONE_MATRICES;
+    BoneMatrix *matrices = BONE_MATRICES;
     s32 bone = func_00343328(index, name);
 
     func_001C99F0(&tmp, &matrices[bone]);

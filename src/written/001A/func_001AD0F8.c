@@ -23,7 +23,7 @@ void func_001AD0F8(void) {
     s32 choice;
     f32 scale;
     register s32 zero __asm__("$4");
-    register f32 other __asm__("$f13");
+    f32 other;
     s32 index;
     register s32 sentinel __asm__("$2");
 
@@ -39,7 +39,7 @@ void func_001AD0F8(void) {
         other = 0x1.8edb6c0000000p-1f;
         sentinel = -1;
         /* Match the two independent loads of -1. */
-        __asm__("" : "+r"(sentinel));
+
         if (choice != sentinel) {
             scale = 0.03125f;
         }

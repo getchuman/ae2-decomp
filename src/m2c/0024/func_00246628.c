@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_00249F10(s32);
-s32 func_0024B240(s32, s128, s32, s128);
+s32 WinPostMsg(s32, s128, s32, s128);
 extern M2C_UNK D_0048CC70[];
 extern s128 D_0051A1E0[];
 extern s128 D_0051A1F0[];
@@ -30,7 +30,7 @@ block_3:
 block_6:
     var_v0 = (void *)D_0051A1F0;
 block_7:
-    func_0024B240((s32) base_D_0048CC70, *var_v0, 6, 0);
+    WinPostMsg((s32) base_D_0048CC70, *var_v0, 6, 0);
     return;
 block_9:
     return;

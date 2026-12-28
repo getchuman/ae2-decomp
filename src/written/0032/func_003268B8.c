@@ -14,39 +14,39 @@ extern s32 D_004DAAA4[];
  * to get the retail order of transfers out of the FPU. */
 void func_003268B8(s32 id, s128 pos, s128 uv, s128 arg3, s32 arg4)
 {
-    register s32 arg0 __asm__("$18") = id;
-    register s128 arg1 __asm__("$17") = pos;
-    register s128 arg2 __asm__("$16") = uv;
+    s32 arg0 = id;
+    s128 arg1 = pos;
+    s128 arg2 = uv;
     register s128 upper __asm__("$5");
     register u32 x __asm__("$4");
-    register u32 y __asm__("$16");
+    u32 y;
     register u32 w __asm__("$7");
     register u32 h __asm__("$5");
-    register f32 px __asm__("$6");
-    register f32 py __asm__("$f0");
-    register s128 size __asm__("$17");
+    f32 px;
+    f32 py;
+    s128 size;
     register s128 lo __asm__("$4");
     register s128 hi __asm__("$5");
     register f32 sx __asm__("$4");
-    register f32 sy __asm__("$6");
-    register f32 width __asm__("$f1");
-    register f32 height __asm__("$f0");
-    register f32 scale __asm__("$f2");
+    f32 sy;
+    f32 width;
+    f32 height;
+    f32 scale;
     Sprite *sprite;
 
     sprite = func_0018A3F8(0);
     sprite->unk4 = 1;
     sprite->unk8 = arg4;
     {
-        register s32 tex __asm__("$3") = D_004DAAA4[arg0 * 2];
-        __asm__("" : "+r"(tex));
+        s32 tex = D_004DAAA4[arg0 * 2];
+
         sprite->unkC = tex;
     }
     set_colors(sprite, arg3);
 
     py = low_float(prot3w(arg1));
     px = low_float(arg1);
-    __asm__("" : "+r"(px));
+
     upper = pcpyud_a0(arg2);
     w = low_word(upper);
     py += py;

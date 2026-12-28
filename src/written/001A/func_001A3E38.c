@@ -27,10 +27,10 @@ void func_001A3E38(s32 *counts, s32 list) {
                 /* Matching device: reuse v0 for the slot and keep the second
                  * offset in a0 until after loading the count. */
                 register s32 off __asm__("$2") = k * 4;
-                register s32 extra __asm__("$4") = off + 48;
+                s32 extra = off + 48;
                 register s32 *slot __asm__("$2") = (s32 *)((s32)counts + off);
                 s32 count = *slot;
-                __asm__("" : "+r"(extra) : "r"(count));
+
                 *slot = count + 1;
                 if (flagged != 0) {
                     (*(s32 *)((s32)totals + extra))++;

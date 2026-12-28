@@ -18,8 +18,7 @@ s128 func_001C5C50(s32 object, s128 start, s128 end) {
     f32 planeDot;
     f32 startDot;
     f32 *component;
-    /* Matching device: keep the current component in f0 during the scan. */
-    register f32 value __asm__("$f0");
+    f32 value;
     f32 largest;
     s128 normal;
     s128 point;

@@ -22,7 +22,6 @@ void func_00345B88(s32, s32);
 extern s32 D_003B2104[];
 extern M2C_UNK D_00503330[];
 
-
 /* Matching device: EE register assignments and empty constraints preserve the
  * repeated flags tests in branch delay slots and the packed scale setup. */
 void func_00339AB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -31,12 +30,12 @@ void func_00339AB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     register s128 var_a1 __asm__("$5");
     s32 (*temp_v0)(s32, s32, s32);
     s32 temp_a0;
-    register s32 temp_a0_2 __asm__("$4");
+    s32 temp_a0_2;
     s32 temp_a0_3;
     s32 temp_s0;
     s32 var_a2;
     register s32 var_s0 __asm__("$16");
-    register s32 var_v0 __asm__("$2");
+    s32 var_v0;
     u64 var_a4;
     s32 var_a0;
     s32 var_a3;

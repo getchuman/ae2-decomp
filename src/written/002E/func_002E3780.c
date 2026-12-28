@@ -15,7 +15,7 @@ void func_002E3780(void *arg0, void *arg1, void *arg2, f32 fparg0, f32 fparg1, f
      * v1 and a0. The constant one and node0 use v1 on separate paths. */
     register void *node0 __asm__("$3");
     register s32 one __asm__("$3");
-    register void *node1 __asm__("$4");
+    void *node1;
     f32 temp_f0;
     f32 temp_f20;
     f32 temp_f20_2;
@@ -24,7 +24,7 @@ void func_002E3780(void *arg0, void *arg1, void *arg2, f32 fparg0, f32 fparg1, f
     f32 var_f0_2;
     f32 var_f0_3;
     f32 var_f1;
-    register s32 flags __asm__("$2");
+    s32 flags;
 
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) & ~0x20);
     func_00318468((s32)D_004D9EC8[M2C_FIELD(arg0, s32 *, 0x44)], 0x2710);

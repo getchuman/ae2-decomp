@@ -6,8 +6,7 @@ extern s32 D_00535BFC;
 extern void *D_00535C38;
 
 void func_0031C6B8(s32 arg0, s32 arg1) {
-    /* matching device: keep the entry pointer in a0 during the final stores. */
-    register void *entry __asm__("$4");
+    void *entry;
     void *target;
 
     M2C_MEMBER(D_00535C38, u32 *, 0x34) = -1;

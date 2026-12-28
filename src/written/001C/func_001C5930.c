@@ -57,24 +57,24 @@ s32 func_001C5930(s32 arg0, s32 arg1, s32 arg2) {
     void *rng;
     s128 basisX;
     register s128 offset __asm__("$23");
-    register s32 offX __asm__("$8");
+    s32 offX;
     register s32 axisX __asm__("$3");
     register s32 other __asm__("$4");
-    register s8 *table __asm__("$2");
+    s8 *table;
     register s32 offZ __asm__("$6");
     s32 axisZ;
     register u8 *dz __asm__("$10");
-    register s8 *vecZ __asm__("$4");
+    s8 *vecZ;
     register s8 *vecX __asm__("$3");
     register u8 *dx __asm__("$7");
-    register u8 *px __asm__("$5");
-    register u8 *pz __asm__("$9");
+    u8 *px;
+    u8 *pz;
     s32 axis;
     s32 area;
     s32 index;
-    register s32 cursor __asm__("$19");
+    s32 cursor;
     s32 accepted;
-    register s32 output __asm__("$16");
+    s32 output;
 
     area = arg0;
     output = arg1;
@@ -130,7 +130,7 @@ s32 func_001C5930(s32 arg0, s32 arg1, s32 arg2) {
     startZ = *(f32 *)pz;
     extentZ = *(f32 *)dz;
     /* Preserve the output and RNG pointer lifetimes up to loop entry. */
-    __asm__ volatile("" : "+r"(output) : "r"(rng));
+
     do {
         do {
             position = add_offset(vec_add(scale_a0(basisX, startX + (extentX * draw(rng))), scale_a0(basisZ, startZ + (extentZ * draw(rng)))), offset);

@@ -36,7 +36,7 @@ void func_00273E20(s32 arg0) {
     f32 temp_f21;
 
     f32 var_f0_2;
-    register f32 var_f0_3 __asm__("$f0");
+    f32 var_f0_3;
     f32 var_f1;
     register f32 var_f1_2 __asm__("$f1");
     f32 var_f20;
@@ -143,7 +143,7 @@ block_24:
 block_26:
     var_f0_2 *= var_f1_2;
     /* Keep the product separate from its offset. */
-    __asm__("" : "+f"(var_f0_2));
+
     var_f2 = var_f0_2 + var_f2_2;
     goto block_31;
 block_28:

@@ -14,7 +14,7 @@
     })
 
 #define SCALE_Z(a,b) ({ s128 r_; \
-    register f32 fz __asm__("$2"); \
+    f32 fz; \
     __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); \
     fz = (b); \
     __asm__ volatile("ctc2 %0,$vi21" : : "r"(fz)); \
@@ -40,7 +40,7 @@ s32 func_001D2D68(s128, s128, s128 *, s128 *);
 extern s128 D_00512760[];
 
 static inline s32 skip_area(s32 area, s64 *entries) {
-    register s64 *list __asm__("$18");
+    s64 *list;
     s32 i = 0;
     s32 flags = 0;
     s32 result;
@@ -54,7 +54,7 @@ static inline s32 skip_area(s32 area, s64 *entries) {
         do {
             s64 entry = *(volatile s64 *)list++;
             s32 mask = func_001DB9E0((s32)entry);
-            register s32 bit __asm__("$3") = mask & 1;
+            s32 bit = mask & 1;
 
             mask &= 2;
             if (mask) { result = 0; goto done; }
@@ -73,8 +73,8 @@ void func_001F5720(Grid *grid) {
     f32 low, high;
     s128 out;
     f32 endX, endZ;
-    register f32 z __asm__("$f20");
-    register f32 x __asm__("$18");
+    f32 z;
+    f32 x;
 
     grid->count = 0;
     if (skip_area(grid->area, list)) return;
@@ -83,8 +83,8 @@ void func_001F5720(Grid *grid) {
     endZ = low_float(pcpyud_a0(end));
     x = low_float(start);
     while (x < endX && grid->count < 32) {
-        register f32 z0 __asm__("$5") = low_float(pcpyud_a0(start));
-        __asm__("" : "+r"(z0));
+        f32 z0 = low_float(pcpyud_a0(start));
+
         z = z0;
         while (z < endZ && grid->count < 32) {
             s128 pos;
@@ -99,19 +99,18 @@ void func_001F5720(Grid *grid) {
 
             pos = pcpyld(upper, pextlw(mid, pos));
             if (func_002020C8(grid->area, pos, 0.0f)) {
-                register s128 top __asm__("$4");
-                register s128 bottom __asm__("$5");
-                register s128 up __asm__("$2");
-                register s128 copy __asm__("$3");
-                register f32 h __asm__("$f0") = high;
+                s128 top;
+                s128 bottom;
+                s128 up;
+                s128 copy;
+                f32 h = high;
                 register s128 *dst __asm__("$6") = &out;
 
-                register f32 lo __asm__("$f1") = low;
+                f32 lo = low;
                 up = pcpyud(pos, pos);
                 /* Preserve both copies of ZW across the vertical cast. */
                 __asm__ volatile("por %0,$0,%1" : "=r"(copy) : "r"(up));
 
-                __asm__ volatile("" : "+f"(h), "+f"(lo) : "r"(copy));
                 top = pcpyld(up, pextlw(h + 10.0f, pos));
                 bottom = pcpyld(copy, pextlw(lo - 10.0f, pos));
                 if (func_001D2D68(top, bottom, dst, dst) != 2) {

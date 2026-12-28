@@ -4,7 +4,7 @@
 static inline f32 component_w(s128 v)
 {
     register s128 lane __asm__("$2") = prot3w(pcpyud_a0(v));
-    register s32 word __asm__("$3");
+    s32 word;
     union { f32 f; s32 i; } result;
 
     __asm__("sll %0,%1,0" : "=r"(word) : "r"(lane));

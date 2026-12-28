@@ -1,7 +1,6 @@
-#include "low_dword.h"
+#include "mmi.h"
 #include "common.h"
 #include "m2c_macros.h"
-#include "mmi.h"
 
 #include "vu0.h"
 #include "script_stack.h"
@@ -59,7 +58,7 @@ static inline s128 with_y(s128 x, f32 y) {
 
 void func_001FA0E0(s32 arg0, s32 arg1) {
     u32 shape = arg1 + 0x80;
-    s64 owner = low_dword(script_arg(3));
+    s64 owner = low_long(script_arg(3));
     s128 target = script_arg(0);
     s32 kind = low_word(script_arg(2));
     s128 name = script_arg(1);

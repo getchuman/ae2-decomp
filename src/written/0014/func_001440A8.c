@@ -4,10 +4,9 @@ s32 func_001429B0(s32);
 s128 func_00142B98(s32);
 
 s32 func_001440A8(s32 actor, s32 step, s32 dir) {
-    /* Keep direction in s0 and update the index in the return register. */
-    register s32 forward __asm__("$16") = dir;
+    s32 forward = dir;
     s32 reduced;
-    register s32 index __asm__("$2");
+    s32 index;
     s32 even;
     s32 wrapped;
 

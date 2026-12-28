@@ -28,7 +28,6 @@ extern M2C_UNK D_00522F70[];
 extern M2C_UNK D_00522F80[];
 extern u32 D_00535B60;
 
-
 void func_00304868(s32 arg0, s32 arg1) {
     s32 temp_a0;
     s32 temp_v0;
@@ -36,7 +35,7 @@ void func_00304868(s32 arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a0;
     /* Matching device: retain the separate v0 and v1 flag and mask values in case 3. */
-    register s32 mask __asm__("$3");
+    s32 mask;
     register s32 var_v0 __asm__("$2");
 
     temp_v1 = M2C_FIELD(arg1, s32 *, 0x3CC);

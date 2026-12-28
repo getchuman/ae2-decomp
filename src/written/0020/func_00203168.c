@@ -23,7 +23,7 @@ Bounds *func_00203168(List *list, Bounds *a, Bounds *b)
     Link *link;
     Bounds *result;
     s32 i;
-    register Bounds *out __asm__("$2");
+    Bounds *out;
     f32 first, second;
 
     for (link = a->links; link; link = link->next) {

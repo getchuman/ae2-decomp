@@ -28,10 +28,9 @@ void func_00172FC0(s32 arg0, s32 actor) {
         break;
     }
     case 1: {
-        /* Keep the Z axis construction in the original packed registers. */
         s128 zero = 0;
-        register s128 high __asm__("$18");
-        register s128 axis __asm__("$5");
+        s128 high;
+        s128 axis;
         s32 one;
         s128 dir = func_0013E6B0(actor);
         packed_upper_to(axis, zero);

@@ -37,13 +37,11 @@ extern s128 D_0051C7B0;
 extern s32 D_00535750;
 
 typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-/* Matching device: finish the slot offset before adding the pool base. */
 static inline void *slot(void *pool, s32 offset) {
-    register s32 index __asm__("$2") = offset;
+    s32 index = offset;
     return pool + index;
 }
 
-/* Register assignments preserve the float division and handle copy order. */
 Handle func_00263988(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Handle c_0;
     Handle c_10;
@@ -65,7 +63,7 @@ Handle func_00263988(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_s0;
     s32 temp_s1_2;
     s32 temp_s3;
-    register s32 period __asm__("$18");
+    s32 period;
     s32 temp_v0_3;
     s32 temp_v1;
     s32 var_s0;
@@ -76,8 +74,8 @@ Handle func_00263988(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     c_0 = func_0024A138();
     temp_v1 = M2C_FIELD(arg1, s32 *, 0x480);
     if (temp_v1 < 0x100) {
-        register f32 fraction __asm__("$f0") = (f32) temp_v1;
-        register f32 divisor __asm__("$f1") = 25.0f;
+        f32 fraction = (f32) temp_v1;
+        f32 divisor = 25.0f;
         temp_v0 = vec_sub(M2C_FIELD(arg1, Vector *, 0x34E0).q, M2C_FIELD(arg1, Vector *, 0x34D0).q);
         fraction /= divisor;
         v_40.v = temp_v0;
@@ -88,7 +86,7 @@ Handle func_00263988(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             c_50 = func_00228A40(temp_a1);
             temp_v0_2 = slot((void *) arg1, M2C_FIELD(arg1, s32 *, 0x480) * 0x10 + 0x490);
             {
-                register s64 first __asm__("$5") = c_50.id;
+                s64 first = c_50.id;
                 s64 second = ((s64 *) &c_50)[1];
                 ((s64 *) temp_v0_2)[1] = second;
                 ((s64 *) temp_v0_2)[0] = first;

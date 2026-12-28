@@ -27,10 +27,10 @@ s32 func_002E3318(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     VecUnion sp0;
     f32 initialSpeed;
     f32 speed;
-    register s32 ret __asm__("$2");
+    s32 ret;
     s32 temp_v0_2;
     f32 factor;
-    register s32 base __asm__("$4");
+    s32 base;
     f32 time;
     s32 var_a0;
     s32 slot;
@@ -132,16 +132,16 @@ late:
     /* Matching device: keep v0 live across both tests so that clearing the
      * return value is confined to taken delay slots. The value is used
      * only by empty constraints. Stage a0 before loading the index. */
-    __asm__("" : "=r"(ret));
+
     if (M2C_MEMBER(arg2, f32 *, 0x24) != M2C_MEMBER(arg2, f32 *, 0x2C)) {
         goto done;
     }
-    __asm__ volatile("" : : "r"(ret));
+
     if (!(speed <= 0.0f)) {
         goto done;
     }
     base = arg0;
-    __asm__ volatile("" : : "r"(ret));
+
     factor = func_00318890(base, 7);
     if ((s32) (M2C_MEMBER(M2C_MEMBER(arg0, void **, 0), f32 *, 0x3C) * (2.0f - factor) * 5.0f) >= (var_a0 = M2C_MEMBER(arg3, s32 *, 0x30))) {
         goto block_32;

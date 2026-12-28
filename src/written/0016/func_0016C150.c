@@ -91,7 +91,7 @@ extern s128 D_004F4C70;
 /* Matching devices: construct the third vector argument in a2 on each call
    and retain the mode across the update in s3. */
 static inline s128 axis_z(s128 zero, f32 z) {
-    register s128 high __asm__("$6");
+    s128 high;
     packed_upper_to(high, zero);
     high = pextlw(z, high);
     high = prot3w(high);

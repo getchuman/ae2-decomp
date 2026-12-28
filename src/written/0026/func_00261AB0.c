@@ -97,8 +97,8 @@ void func_00261AB0(void *arg0) {
     case 0x6B:
         func_00257668();
         {
-            register s32 keep __asm__("$16");
-            __asm__ volatile("" : "=r"(keep));
+            s32 keep;
+
             if (M2C_FIELD(arg0, s32 *, 0xC) == 5) {
                 func_001C9F70();
             }
@@ -118,11 +118,9 @@ void func_00261AB0(void *arg0) {
     case 0x6F:
         func_00257668();
         {
-            register s32 keep __asm__("$16");
-            __asm__ volatile("" : "=r"(keep));
-            if (func_0025E5F8() == *(s32 *) ((void *)D_0048DD8C + (M2C_FIELD(arg0, s32 *, 0x448) * 4))) {
-                __asm__ volatile("" : : "r"(keep));
+            s32 keep;
 
+            if (func_0025E5F8() == *(s32 *) ((void *)D_0048DD8C + (M2C_FIELD(arg0, s32 *, 0x448) * 4))) {
                 goto restart;
             }
         }
@@ -170,8 +168,8 @@ void func_00261AB0(void *arg0) {
                 break;
             }
             {
-                register s32 keep __asm__("$16");
-                __asm__ volatile("" : "=r"(keep));
+                s32 keep;
+
                 if (func_0025E5F8() == 0xB54) {
                     __asm__ volatile("" : : "r"(keep));
                     __asm__ volatile("");

@@ -21,7 +21,7 @@ void func_0020B038(s32 arg0) {
     /* Matching devices: preserve the loop registers and the unused s0 save. */
     register s32 again __asm__("$3");
     u8 sp[0x100];
-    register s32 limit __asm__("$2");
+    s32 limit;
     register s32 i __asm__("$4");
     s32 id;
     s32 context;

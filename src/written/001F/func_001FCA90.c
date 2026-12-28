@@ -32,8 +32,8 @@ void func_001FCA90(s32 object, s32 state) {
     /* Matching device: retain v1 for the divisorOrHandle, a1 for mfhi and a2 for the mode. */
     register s32 divisorOrHandle __asm__("$3");
     void *render;
-    register s32 mode __asm__("$6");
-    register s32 remainder __asm__("$5");
+    s32 mode;
+    s32 remainder;
 
     render = (void *)(state + 0x50);
     resource = script_arg(0);

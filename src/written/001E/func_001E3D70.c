@@ -24,8 +24,7 @@ extern f32 D_0053455C;
 
 static inline s32 extended(void) {
     s32 value = D_003E0660.f4 >= 3;
-    /* Matching device: keep the comparison result in a separate register. */
-    __asm__("" : "+r"(value));
+
     return value;
 }
 

@@ -28,7 +28,7 @@ void func_00193E90(s32 index) {
     /* Matching device: form the byte offset in a0 before adding the table base. */
     register u32 off __asm__("$4");
     Node *p;
-    register Entry *e __asm__("$17");
+    Entry *e;
     /* Match the initial entry address calculation. */
     Entry *base = D_003DCEE0;
     register Entry *current __asm__("$3");

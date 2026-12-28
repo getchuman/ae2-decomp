@@ -11,8 +11,7 @@ s32 func_002B4C78(void);
 extern M2C_UNK D_003E01C0[];
 
 void func_002B4960(s32 arg0) {
-    /* Matching device: retain the selected slot and counter in s0, and read the old counter into v0. */
-    register s32 slot __asm__("$16");
+    s32 slot;
     s32 index;
 
     if (M2C_FIELD((void *)D_003E01C0, s64 *, 0) & ((s64) 0xF000 << 32)) {
@@ -44,7 +43,7 @@ selected:
                 }
             } else {
                 if (M2C_FIELD(arg0, s8 *, 0xB3F) == 0) {
-                    register s32 previous __asm__("$2");
+                    s32 previous;
                     previous = M2C_FIELD(arg0, s32 *, 0xB70);
 
                     slot = previous + 1;

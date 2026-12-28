@@ -47,7 +47,7 @@ void func_00272460(void *arg0) {
     f32 temp_f2;
     f32 angle;
     f32 var_f4;
-    register s128 look __asm__("$3");
+    s128 look;
     s128 temp_a0;
     s128 temp_a1;
     s128 position;
@@ -150,9 +150,9 @@ done:
         focus = M2C_FIELD(arg0, void **, 0x140);
         if (focus != NULL) {
             temp_v0_4 = vec_add(M2C_FIELD(focus, Vector *, 0x10).q, vec_only_y(9.9999991f));
-            __asm__("" : "+r"(temp_v0_4));
+
             look = position;
-            __asm__("" : "+r"(look));
+
             M2C_FIELD(arg0, Vector *, 0xA0).q = vec_normalize(vec_with_y(vec_sub(temp_v0_4, look), 0.0f));
             if (M2C_FIELD(arg0, s32 *, 0x13C) == 3) {
                 temp_a1 = vec_with_y(vec_sub(vec_set(D_004D08F0.f170, 0.0f, D_004D08F0.f174, 1.0f), ({ packed_move(look, position); look; })), 0.0f);

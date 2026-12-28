@@ -4,10 +4,10 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_0024CB90(s32, s32, s128, s128);
+void WinCreate(s32, s32, s128, s128);
 s32 func_002658E8();
-void func_0024C158(s32, s32, s128);
-void func_0024C020(s32, s128);
+void WinSetRegularDrawKick(s32, s32, s128);
+void WinSetGroupName(s32, s128);
 s32 func_0024B318(s32, s128, s128);
 extern s128 D_0051CC20;
 extern s128 D_0051CC30;
@@ -21,8 +21,8 @@ void func_00265A88(s32 arg0) {
     HandleBits x, y;
     x.h = D_0051CC00[0];
     y.h = D_0051CC10[0];
-    func_0024CB90((s32) &t, (s32) func_002658E8, x.v, y.v);
-    func_0024C158((s32) &t, 0, 0);
-    func_0024C020((s32) &t, D_0051CC20);
+    WinCreate((s32) &t, (s32) func_002658E8, x.v, y.v);
+    WinSetRegularDrawKick((s32) &t, 0, 0);
+    WinSetGroupName((s32) &t, D_0051CC20);
     func_0024B318((s32) &t, D_0051CC30, vec_words(arg0, 0, 0, 0));
 }

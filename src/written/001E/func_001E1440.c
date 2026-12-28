@@ -16,7 +16,7 @@ s32 func_001E1440(s32 arg0) {
     s128 var_s2;
     /* Matching devices: keep the selection mask in a0, reload the list
        across the RNG step and preserve the initial index comparison. */
-    register s32 mask __asm__("$4");
+    s32 mask;
     s32 temp_v0;
     s32 var_s1;
     s32 var_s4;
@@ -57,7 +57,7 @@ block_4:
     var_s0 = D_00536570;
     var_s1 = 0;
     var_s3 = var_s0;
-    __asm__("" : "+r"(var_s1));
+
     if (var_s4 == var_s1) {
         goto loop_6;
     }

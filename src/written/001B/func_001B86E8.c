@@ -15,8 +15,7 @@ Channel *func_001B80F8(s32);
 void func_0037CD00(s32, s32, s32);
 
 void func_001B86E8(s32 id, s32 volume, s32 frames) {
-    /* Match the saved channel pointer. */
-    register Channel *ch __asm__("$18") = func_001B80F8(id);
+    Channel *ch = func_001B80F8(id);
 
     s32 zero = 0;
     s32 maxVolume = 127;

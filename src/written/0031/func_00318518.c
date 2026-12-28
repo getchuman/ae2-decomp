@@ -15,8 +15,7 @@ void func_00318518(void) {
             int offset;
             M2C_MEMBER(p, s32 *, 0x58) = 0;
             offset = ((index % 5) * 0x130 + (index / 5) * 0x15790 + 0x153B0);
-            /* Matching device: finish the indexed offset before adding the base. */
-            __asm__("" : "+r"(offset));
+
             x = M2C_MEMBER(p, f32 *, 0x54) * M2C_MEMBER(D_00535A80 + offset, f32 *, 0);
             M2C_MEMBER(p, f32 *, 0x50) = x;
             x = float_clamp(x, 0.0f, 500.0f);

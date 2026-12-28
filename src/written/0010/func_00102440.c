@@ -65,9 +65,8 @@ s32 func_00102440(s32 arg0, s32 arg1) {
     }
     if (state == 0) {
         if (M2C_FIELD(work, s32 *, 0xD0) != 0 && time < 0x40) {
-            /* Matching device: both interpolation products use the second float register. */
             f32 a = time;
-            register f32 t __asm__("$f1") = 0.015625f;
+            f32 t = 0.015625f;
 
             t = (a + 1.0f) * t;
             t = (1.0f - func_001A2C40(t * 3.1415926f)) * 0.5f;

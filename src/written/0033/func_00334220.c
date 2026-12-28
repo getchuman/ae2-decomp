@@ -109,7 +109,7 @@ f32 func_00334220(s32 player, s32 arg0) {
                         }
                     }
                 }
-                __asm__("" :: "r"(buttons));
+
             }
             if (direction != 0.0f) {
                 func_001B79C0(0x16);

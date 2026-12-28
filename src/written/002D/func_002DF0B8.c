@@ -12,7 +12,7 @@ s32 func_002DF0B8(s128 arg0, s128 arg1, s128 arg2, f32 fparg0) {
     s128 fromA, fromB;
     f32 a, b;
     register s128 len __asm__("$3");
-    register s32 result __asm__("$2");
+    s32 result;
     register s128 closest __asm__("$6");
 
     delta = vec_sub(arg2, arg1);

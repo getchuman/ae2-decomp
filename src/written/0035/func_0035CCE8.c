@@ -1,8 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-/* Matching device: the enum separates the alias set for the owner field.
- * Keep the two global lookups in their original registers. */
+/* Matching device: the enum separates the alias set for the owner field. */
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
 s32 func_001842F0(s128);
@@ -25,10 +24,9 @@ extern M2C_UNK D_005277C0[];
 extern s128 D_00527C50;
 extern s128 D_00527C60;
 
-
 void func_0035CCE8(s32 arg0, s32 arg1) {
-    register Globals *g __asm__("$18") = &D_003B20A0;
-    register Globals *later __asm__("$16");
+    Globals *g = &D_003B20A0;
+    Globals *later;
     s128 name;
     s128 value2;
     s128 angle;

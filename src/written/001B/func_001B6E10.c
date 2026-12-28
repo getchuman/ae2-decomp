@@ -82,8 +82,8 @@ void func_0039D668(s32);
 
 void func_001B6E10(void) {
     Thread thread;
-    /* Match the thread argument and sound table register allocation. */
-    register Thread *arg __asm__("$4");
+    /* Match the thread argument and sound table allocation. */
+    register Thread *arg;
     Semaphore sema;
     Sound *s;
     Sound *source;
@@ -92,7 +92,7 @@ void func_001B6E10(void) {
     Group *g;
     File *file;
     s32 index, n, count;
-    register s32 first __asm__("$14");
+    s32 first;
 
     func_001B7118();
     if (D_00534E74 == 0) {
@@ -111,8 +111,8 @@ void func_001B6E10(void) {
         thread.size = 0x1000;
         thread.priority = 2;
         {
-            /* Match the register for the thread GP value. */
-            register void *gp __asm__("$7") = D_00534BF0;
+            /* Match the for the thread GP value. */
+            register void *gp = D_00534BF0;
             thread.gp = gp;
         }
         D_00536450 = func_0039C920(arg);

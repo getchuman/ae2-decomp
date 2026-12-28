@@ -33,12 +33,12 @@ extern ScriptValue D_004F7BA0;
 
 void func_001857E8(s32 arg0, s32 arg1) {
     u8 sp[0xE0] __attribute__((aligned(16)));
-    /* Matching device: preserve EE register allocation for the motion call,
+    /* Matching device: preserve EE allocation for the motion call,
      * flag updates and the two successive loops. */
-    register s32 motion __asm__("$4");
-    register s128 name __asm__("$3");
-    register s32 flags __asm__("$2");
-    register s32 none __asm__("$22");
+    register s32 motion;
+    s128 name;
+    s32 flags;
+    s32 none;
     register s32 alternate __asm__("$20");
     s128 zero;
     s128 row0, row1, row2;
@@ -54,7 +54,7 @@ void func_001857E8(s32 arg0, s32 arg1) {
     s32 temp_v0_6;
     s32 temp_v1;
     s32 var_s3;
-    register s32 var_s5_2 __asm__("$21");
+    s32 var_s5_2;
     s64 temp_s0_2;
     s64 temp_s0_3;
     s64 temp_s1;

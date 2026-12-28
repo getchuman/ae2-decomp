@@ -41,7 +41,7 @@ s32 func_001E2E08(s32 arg0, s128 arg1) {
                 var_s2 = (void *)var_s1 + 0x30;
                 var_s7 = var_s1 + 0xC;
                 var_s5 = var_s2;
-                __asm__("" : "+r"(var_s5));
+
             loop_7:
                 M2C_FIELD(var_s5, f32 *, 0xC) = (f32) M2C_FIELD(element_4((void *) (var_s7), M2C_FIELD(var_s0, s32 *, 8)), f32 *, 0);
                 temp_v0 = func_002C6738();

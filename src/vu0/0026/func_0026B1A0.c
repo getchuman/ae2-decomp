@@ -5,7 +5,7 @@
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
 s32 func_00249F10(s32);
-s32 func_0024B0B8(s32);
+s32 WinGetLocalMem(s32);
 s32 func_0026AC68(s32, s32, s32, s32, s32, s32, ...);
 
 s32 func_0026B1A0(s32 arg0, s32 arg1) {
@@ -22,11 +22,11 @@ s32 func_0026B1A0(s32 arg0, s32 arg1) {
     void *var_a0;
 
     copy_pair(sp, arg1);
-    temp_s1 = func_0024B0B8((s32) sp);
+    temp_s1 = WinGetLocalMem((s32) sp);
     func_00249F10((s32) sp);
     func_0026AC68((s32) (sp + 0x10), temp_s1 + 0x15C, (s32) M2C_FIELD(temp_s1, u16 *, 0x16C), (s32) M2C_FIELD(temp_s1, u16 *, 0x16E), (s32) M2C_FIELD(temp_s1, u16 *, 0x170), (s32) M2C_FIELD(temp_s1, u16 *, 0x172));
     func_00249F10((s32) (sp + 0x10));
-    temp_v0 = func_0024B0B8((s32) (sp + 0x10));
+    temp_v0 = WinGetLocalMem((s32) (sp + 0x10));
     temp_v1 = M2C_FIELD(temp_s1, s128 *, 0x20);
     var_a0 = temp_v0 + 0x60;
     M2C_FIELD(temp_v0, s128 *, 0x20) = temp_v1;

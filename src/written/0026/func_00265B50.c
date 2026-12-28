@@ -73,14 +73,14 @@ void func_00265B50(void *arg0) {
     s32 temp_v0_3;
     s32 temp_v1;
     register s32 timer __asm__("$3");
-    register s32 limit __asm__("$2");
+    s32 limit;
     s128 scale, low, high;
-    register s32 keep __asm__("$16");
+    s32 keep;
     register f32 zero __asm__("$3");
     register s32 one __asm__("$4");
     register s32 obj __asm__("$4");
     s32 var_s0;
-    register s64 var_v0_2 __asm__("$2");
+    s64 var_v0_2;
     register s64 var_v1 __asm__("$3");
 
     func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f));
@@ -122,23 +122,23 @@ void func_00265B50(void *arg0) {
      * branches restore it. Keep the timer and call arguments in order. */
     case 0x79:
         func_00223480((s32) (void *)D_00535768);
-        __asm__("" : "=r"(keep));
+
         timer = M2C_FIELD(arg0, s32 *, 8);
         __asm__ volatile("" : : "r"(timer));
         limit = 0x78;
         goto check_time;
     case 0x83:
         func_00223480((s32) (void *)D_0051CC60);
-        __asm__("" : "=r"(keep));
+
         timer = M2C_FIELD(arg0, s32 *, 8);
-        __asm__ volatile("" : : "r"(timer));
+
         limit = 0x78;
         goto check_time;
     case 0x8D:
         func_00223480((s32) (void *)D_0051CC70);
-        __asm__("" : "=r"(keep));
+
         timer = M2C_FIELD(arg0, s32 *, 8);
-        __asm__ volatile("" : : "r"(timer));
+
         limit = 0x3C;
 check_time:
         if (timer == limit) {
@@ -149,9 +149,9 @@ check_time:
         }
         break;
     case 0x97:
-        __asm__("" : "=r"(keep));
+
         timer = M2C_FIELD(arg0, s32 *, 8);
-        __asm__ volatile("" : : "r"(timer));
+
         limit = 0x3C;
         if (timer == limit) {
             __asm__ volatile("" : : "r"(keep));
@@ -190,7 +190,7 @@ start_99:
         __asm__("ppacw %0,%1,%1" : "=r"(high) : "r"(zero));
         __asm__ volatile("nop");
         __asm__("ppacw %0,%2,%1" : "=r"(scale) : "r"(low), "r"(high));
-        __asm__ volatile("" : : "r"(scale) : "memory");
+
         func_0026B3B8((s32) (arg0 + 0x30), scale);
         __asm__ volatile("nop");
         __asm__("ppacw %0,%1,%1" : "=r"(scale) : "r"(high));
@@ -230,7 +230,6 @@ start_99:
                 }
             }
         } else {
-
             func_00265B40((s32) arg0, 0x9C);
         }
         break;
@@ -251,7 +250,6 @@ start_99:
             if (M2C_FIELD(arg0, s8 *, 0x40) == 1) {
                 func_00265B40((s32) arg0, 0x65);
             } else {
-
                 func_00265B40((s32) arg0, 0xA6);
             }
         }

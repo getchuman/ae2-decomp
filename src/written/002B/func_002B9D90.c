@@ -254,12 +254,12 @@ block_84:
 
                 obj = arg0;
                 if (var_s3 == 0) {
-                    register s32 anim __asm__("$5") = M2C_MEMBER(arg0, s32 *, 0x510);
-                    register f32 speed __asm__("$f12") = 1.0f;
+                    s32 anim = M2C_MEMBER(arg0, s32 *, 0x510);
+                    f32 speed = 1.0f;
 
                     __asm__ volatile("" : "+r"(anim), "+f"(speed));
                     {
-                        register s32 count __asm__("$6") = 30;
+                        s32 count = 30;
                         __asm__ volatile("" : "+r"(anim), "+r"(count));
                         func_0029BC90(obj, anim - 1, count, speed);
                     }

@@ -57,14 +57,12 @@ s32 func_001B8120(s32 channel, s32 id, s32 mode) {
     func_00394048(p, D_00534EA0, t->name);
     func_00394048(&o->bank, D_00534EA8, t->name);
     {
-        /* Match the format argument register. */
-        register s32 index __asm__("$7") = t->index;
+        s32 index = t->index;
         name = 0;
         func_00393F20(&name, 16, D_00534EB0, index);
     }
     {
-        /* Match the formatted name register. */
-        register s128 value __asm__("$2") = name;
+        s128 value = name;
         o->name = value;
     }
     handle = func_001B73E0(o, mode);

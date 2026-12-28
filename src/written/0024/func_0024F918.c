@@ -29,8 +29,7 @@ void func_0024F918(s32 arg0) {
     case 0:
         if (far < 1.3f) {
             s32 left;
-            /* Matching device: vec_with_x writes its packed result back to v0. */
-            register s128 pos __asm__("$2");
+            s128 pos;
             s128 high;
 
             M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, s32 *, 0xC), s32 *, 0xA8), s32 *, 0x1D98) = func_0025E5F8();

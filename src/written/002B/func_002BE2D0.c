@@ -49,7 +49,7 @@ void func_002BE2D0(s32 arg0) {
     s128 var_v0;
     register s32 initialAction __asm__("$5");
     s32 currentAction;
-    register s32 endAction __asm__("$5");
+    s32 endAction;
     s32 action;
     f32 y;
     s32 temp_a2;

@@ -101,12 +101,12 @@ s128 func_00171BC0(s32 arg) {
      * in their original registers. The empty constraints and volatile stores
      * preserve the order of the IDs, call setup and counter initialization. */
     register s32 task __asm__("$5");
-    register s128 asset __asm__("$6");
+    s128 asset;
     s32 state = func_001DA910(arg, 0x1700);
     Params *params = (Params *)low_word(script_arg_of(D_003B2140[0], 0));
     register s32 *owner __asm__("$12");
     s32 handle, i, p, q;
-    register s128 *second __asm__("$20");
+    s128 *second;
     s128 model;
     s128 zero;
 

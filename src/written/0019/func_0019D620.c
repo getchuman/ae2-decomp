@@ -9,7 +9,7 @@ extern s32 D_003B2108[];
 
 void func_0019D620(s32 input) {
     /* Keep the current value in a1. */
-    register s32 value __asm__("$5") = input;
+    s32 value = input;
     /* Match the packed clamp register. */
     register s128 bound __asm__("$6");
     if (!value) {
@@ -19,7 +19,7 @@ void func_0019D620(s32 input) {
     if (!(D_003B20A0.flags & 1)) {
         /* Preserve the original clamp constants in v1 and a0. */
         register s32 lower __asm__("$3") = 1;
-        register s32 upper __asm__("$4") = 9999;
+        s32 upper = 9999;
         do {
             bound = pmaxw(value, lower);
         } while (0);
@@ -36,7 +36,7 @@ void func_0019D620(s32 input) {
             __asm__("" : "+r"(result));
             next = result + 1;
             D_003B20A0.current = result;
-            __asm__("" : "+r"(next));
+
             D_003B20A0.next = next;
             __asm__("" : : "r"(next));
         }

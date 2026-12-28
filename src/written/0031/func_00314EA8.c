@@ -29,8 +29,7 @@ void func_00314EA8(void) {
         int offset = col * 0x130 + row * 0x15790 + 0x153B0;
         void *obj = p->obj;
         p++;
-        /* Matching device: finish calculating the offset before adding the base. */
-        __asm__("" : "+r"(offset));
+
         M2C_FIELD(base + offset, f32 *, 0) =
             M2C_FIELD(obj, f32 *, 0x50) / M2C_FIELD(obj, f32 *, 0x54);
     }

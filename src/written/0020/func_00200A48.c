@@ -14,7 +14,7 @@ s32 func_00200A48(s32 arg0, s32 arg1) {
     s128 temp_s2;
     /* Matching device: hold the old object in s0, its field at 0x54 in s3,
      * and the unchanged return path in v0 before comparing the new ID. */
-    register s32 temp_s3 __asm__("$19");
+    s32 temp_s3;
     s32 replacement;
     register s32 result __asm__("$2");
 

@@ -25,7 +25,7 @@ void func_002832B0(void) {
     s32 id;
     /* Matching device: retain the selected value and slot base in v0 and a1. */
     register s32 value __asm__("$2");
-    register s32 base __asm__("$5");
+    s32 base;
     s32 var_a3;
     s32 i;
     s32 state;
@@ -110,7 +110,7 @@ void func_002832B0(void) {
     table = D_004D1290;
     func_00286E10();
     /* Preserve the unadjusted table base across the callback lookup. */
-    __asm__("" : "+r"(table));
+
     temp_v0 = M2C_FIELD(state, s32 *, 0xB14);
     if (table[temp_v0].callback) {
         temp_a0 = func_002C3258(0);

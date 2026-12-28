@@ -34,8 +34,8 @@ s32 func_00348A68(Request *req) {
      * Empty asm marks v0 dead and keeps the rejection paths separate. */
     register s32 rejected __asm__("$3");
     register s128 *out __asm__("$4");
-    register s32 size __asm__("$5");
-    register Model *model __asm__("$5") = D_0053672C;
+    s32 size;
+    Model *model = D_0053672C;
     register s32 offset __asm__("$2") = req->model * 0xC00;
     model = (Model *)((s32)model + offset);
     if (M2C_FIELD(model, s32 *, 0x14) != 4) return -1;
@@ -63,7 +63,7 @@ s32 func_00348A68(Request *req) {
         size = item->count;
         out = item->matrices;
         {
-            register s128 *src __asm__("$3");
+            s128 *src;
             if (size > 0) {
                 s128 *p = out;
                 register s32 left __asm__("$4") = size;

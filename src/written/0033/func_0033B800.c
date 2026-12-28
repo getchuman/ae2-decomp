@@ -28,9 +28,9 @@ void func_0033B800(s32 arg0, s32 arg1, f32 width, f32 depth, f32 range) {
     direction = func_001DA898(arg0);
     zero = (s128)0;
     {
-        register s128 high __asm__("$3") = pcpyud(zero, zero);
+        s128 high = pcpyud(zero, zero);
         register s128 low __asm__("$2") = pextlw(-300.0f, zero);
-        __asm__("" : "+r"(high), "+r"(low));
+
         high = pcpyld(high, low);
         __asm__("" : "+r"(high));
         end = vec_add_xyz(origin, high);
@@ -42,7 +42,7 @@ void func_0033B800(s32 arg0, s32 arg1, f32 width, f32 depth, f32 range) {
         /* vec_scale from vu0.h with the scalar moved through a1. */
         register f32 amount __asm__("$5");
         s128 offset;
-        register f32 half __asm__("$f0") = 0.49999998f;
+        f32 half = 0.49999998f;
         __asm__("" : "+f"(half) : "r"(hit[1]));
         __asm__ volatile("qmtc2 %0,$vf1" : : "r"(hit[1]));
         amount = half;
@@ -57,7 +57,7 @@ void func_0033B800(s32 arg0, s32 arg1, f32 width, f32 depth, f32 range) {
     func_003357A8(0x70003210, normal);
     {
         f32 one = 1.0f;
-        register f32 none __asm__("$f3") = 0.0f;
+        f32 none = 0.0f;
         __asm__("" : "+f"(one));
         fade = one;
         M2C_MEMBER(0x70003000, s128 *, 0x240) = vec_with_w(hit[0], one);
@@ -73,7 +73,7 @@ void func_0033B800(s32 arg0, s32 arg1, f32 width, f32 depth, f32 range) {
                 base = orig;
                 __asm__("" : "+f"(base), "+f"(height));
                 base = fabsf(base - height) / range;
-                __asm__("" : "+f"(base));
+
                 fade = float_clamp(one - base, none, one);
                 if (fade <= 0.3f) {
                     return;
@@ -85,14 +85,14 @@ void func_0033B800(s32 arg0, s32 arg1, f32 width, f32 depth, f32 range) {
         register f32 y __asm__("$f2") = 4.0f;
         register f32 x __asm__("$f0") = width * fade;
         register f32 z __asm__("$f3") = depth * fade;
-        register f32 w __asm__("$f1") = 1.0f;
+        f32 w = 1.0f;
         __asm__("" : "+f"(x), "+f"(y), "+f"(z), "+f"(w));
         {
             /* vec_set from mmi.h with pinned inputs and its original pipeline nop. */
-            register s128 low __asm__("$3");
+            s128 low;
             register s128 high __asm__("$4");
             register f32 ry __asm__("$5") = y;
-            register f32 rz __asm__("$2") = z;
+            f32 rz = z;
             register f32 rx __asm__("$4") = x;
             register f32 rw __asm__("$5");
             __asm__("" : "+r"(ry), "+r"(rz), "+r"(rx));
@@ -109,7 +109,7 @@ void func_0033B800(s32 arg0, s32 arg1, f32 width, f32 depth, f32 range) {
         }
     }
     {
-        register void *src __asm__("$2") = dst;
+        void *src = dst;
         __asm__("" : "+r"(dst), "+r"(src), "+r"(scale));
         mat_scale(dst, src, scale);
     }

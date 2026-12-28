@@ -12,10 +12,9 @@ s32 func_00185FF8(u8 *actor, s32 index, s32 id) {
     s32 offset = index * 4;
     State *state = (State *)(actor + 8);
     /* Materialize the slot displacement separately as in retail. */
-    register s32 delta __asm__("$2") = offset + 0x7190;
+    s32 delta = offset + 0x7190;
     s32 *slot = (s32 *)((u8 *)state + delta);
-    /* Use v1 for the invalid handle. */
-    register s32 invalid __asm__("$3") = -1;
+    s32 invalid = -1;
     if (*slot == invalid) {
         *slot = func_001B7A88(id, *(s128 *)(actor + 0x140), 1.0f);
     } else {

@@ -51,7 +51,7 @@ void func_00326C80(s32 arg0) {
         register f32 spacing __asm__("$f16");
         f32 height;
         char *buf = sp;
-        register s32 count __asm__("$2") = D_004DB160.count;
+        s32 count = D_004DB160.count;
         register s32 small __asm__("$2");
         zero = 0.0f;
         spacing = zero;
@@ -81,7 +81,7 @@ void func_00326C80(s32 arg0) {
 
     {
         T004DB1B0 *other = &D_004DB1B0;
-        register const char *fmt __asm__("$5") = D_00535E50;
+        const char *fmt = D_00535E50;
 
         sprintf(sp, fmt, other->count);
 

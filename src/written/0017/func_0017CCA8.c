@@ -60,7 +60,8 @@ s128 func_0017CCA8(s128 from, s128 to, f32 step) {
     /* Keep Z in s2. Only the path that also tests the target vector
        needs another extraction before the yaw calculation. */
     if (component(fromY) + lane(fromZ) == 0.0f ||
-        ({ __asm__("" : "+r"(fromZ)); component(toY) + component(toZ); }) == 0.0f) {
+        ({
+component(toY) + component(toZ); }) == 0.0f) {
         pitch = 0;
     }
     a = direction_angle(lane(fromZ), low_float(from));

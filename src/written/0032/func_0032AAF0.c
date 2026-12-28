@@ -84,7 +84,7 @@ s32 func_0032AAF0(s32 arg0, s32 arg1) {
         }
         entry = M2C_FIELD(((candidate * 4) + (void *)D_004D9EC8), void **, 0);
         {
-            register s32 flags __asm__("$3") = M2C_FIELD(entry, s32 *, 0xB4);
+            s32 flags = M2C_FIELD(entry, s32 *, 0xB4);
             if (flags & 0x8000) goto skip;
         }
         details = entry + 0x460;

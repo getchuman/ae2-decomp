@@ -13,7 +13,7 @@ static inline u32 vpu_stat(void) {
 }
 
 s32 func_001A0250(s32 poll) {
-    register u32 raw __asm__("$6");
+    u32 raw;
     u32 count = 0;
     s32 result = 0;
 

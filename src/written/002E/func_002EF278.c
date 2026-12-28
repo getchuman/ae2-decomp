@@ -19,8 +19,7 @@ void func_002EF278(s32 arg0, s32 arg1) {
     u32 temp_v1;
     s32 height, width;
     Sprite *temp_v0;
-    /* Match the texture table pointer register. */
-    register void *temp_v0_2 __asm__("$2");
+    void *temp_v0_2;
 
     temp_v1 = M2C_FIELD(arg0, u32 *, 0x120);
     var_s1 = 0;

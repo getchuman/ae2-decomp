@@ -30,7 +30,7 @@ extern M2C_UNK D_00520500[];
 s32 func_002D3260(s32 arg0) {
     /* Named registers, ordered lookup and split vector packing preserve retail scheduling. */
     register f32 x __asm__("$f20");
-    register f32 origin_x __asm__("$f21");
+    f32 origin_x;
     f32 y;
     f32 scale;
     s128 origin;

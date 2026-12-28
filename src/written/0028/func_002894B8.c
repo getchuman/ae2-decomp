@@ -11,7 +11,7 @@ s128 func_002894B8(s128 arg0, s128 arg1, s128 arg2, f32 fparg0, f32 fparg1) {
     /* Matching devices: preserve the intermediate stack stores and the registers
      * used for the phase comparison, half-pi and the packed vector. */
     volatile s128 sp0;
-    register f32 cmp __asm__("$f25");
+    f32 cmp;
     f32 phase;
     f32 angle;
     register f32 halfPi __asm__("$f21");

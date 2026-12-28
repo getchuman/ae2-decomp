@@ -93,7 +93,7 @@ s128 func_003644C0(s32 id, s32 message) {
         s32 amount;
         register s128 zero __asm__("$2");
         register s128 high __asm__("$4");
-        register s32 code __asm__("$3");
+        s32 code;
         if (action == 0xFF || action == 0x17 || action == 0x16 ||
             FIELD(state, 0x70) > 0 || !FIELD(state, 0x78)) {
             if (type == 9) {
@@ -114,12 +114,12 @@ s128 func_003644C0(s32 id, s32 message) {
         }
         if (kind & 0x100) {
             register s32 result __asm__("$2") = func_001851A8(actor, tick);
-            register s32 damage __asm__("$16") = result;
+            s32 damage = result;
             s32 settings;
             if (damage <= 0) return 0;
             {
-                register s32 owner __asm__("$4");
-                register s32 effect __asm__("$5");
+                s32 owner;
+                s32 effect;
                 __asm__("" : : "r"(result));
                 owner = actor;
                 __asm__("" : "+r"(owner) : : "$5");
@@ -172,7 +172,7 @@ s128 func_003644C0(s32 id, s32 message) {
         high = pcpyud(zero, zero);
         code = 2;
     pack:
-        __asm__("" : "+r"(zero));
+
         return pcpyld(high, prot3w(pextlw(code, zero)));
     }
     case 4:
@@ -182,10 +182,10 @@ s128 func_003644C0(s32 id, s32 message) {
     case 14: {
         register ScriptStack *stack __asm__("$5") = D_003B2140[0];
         s32 index = stack->saved[stack->depth - 1];
-        register s128 key __asm__("$4") = D_00528490[0];
+        s128 key = D_00528490[0];
         register s128 *first __asm__("$3") = &stack->stack[index];
         if (vec_equal(*first, key)) {
-            register s32 next __asm__("$2") = index + 1;
+            s32 next = index + 1;
             register s128 *second __asm__("$2") = &stack->stack[next];
             s128 out = *second;
             s32 mat = func_00184D20(actor + 0x1D0, D_005284A0[0]);

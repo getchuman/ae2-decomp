@@ -6,7 +6,7 @@
 
 s32 func_00362678(void *arg0, f32 fparg0) {
     /* Matching device: keep the adjusted position in v1. */
-    register s128 adjusted __asm__("$3");
+    s128 adjusted;
     s128 offset;
     f32 height;
     s128 scaled;

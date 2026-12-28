@@ -25,8 +25,8 @@ void func_002B1CD8(void *arg0) {
     /* Matching device: keep separate argument registers for the downward
      * offset and the positions fed into the collision tests. Empty constraints
      * keep those copies and the flag initialization in the original order. */
-    register s128 tmp __asm__("$4");
-    register s128 down __asm__("$5");
+    s128 tmp;
+    s128 down;
     s128 high;
     s128 low;
     register s128 zero __asm__("$2");
@@ -37,12 +37,12 @@ void func_002B1CD8(void *arg0) {
     packed_join_to(downOffset, downOffset, low);
     packed_upper_to(high, zero);
     down = downOffset;
-    __asm__("" : "+r"(down));
+
     low = pextlw(6.499999f, zero);
     upOffset = pcpyld(high, low);
 
     tmp = vec_add_xyz(vec_add_xyz(M2C_FIELD(arg0, s128 *, 0x8A0), M2C_FIELD(arg0, s128 *, 0x8F0)), M2C_FIELD(arg0, s128 *, 0x830));
-    __asm__("" : "+r"(tmp));
+
     reset = 0;
     __asm__ volatile("" : : "r"(reset));
     temp_a0 = vec_add(tmp, pcpyld_0b(pextlw_a0(M2C_FIELD(arg0, f32 *, 0xA08))));

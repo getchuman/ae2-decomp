@@ -19,16 +19,15 @@ extern s128 D_00521DE0;
 extern void *D_00535A80;
 
 void func_002F52B0(void *arg0) {
-    /* Matching device: hold the high handle half in a0 while v1 and t0 track the state pointer. */
-    register s64 hi __asm__("$4");
+    s64 hi;
     s64 lo;
     Handle first;
     Handle second;
     s128 left;
     s128 right;
     void *slot;
-    register void *src __asm__("$3");
-    register void *state __asm__("$8");
+    void *src;
+    void *state;
 
     state = D_00535A80;
     if (M2C_FIELD(state, s32 *, 0xA0) != 0) {

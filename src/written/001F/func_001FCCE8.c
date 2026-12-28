@@ -33,8 +33,7 @@ void func_001FCCE8(void *obj, State *s) {
     count = func_001D3608(s->origin, s->position, 32, hits, 32, p->radius);
     target = func_002C3208();
     for (i = 0; i < count; i++) {
-        /* Keep the complete 64-bit hit in v0. */
-        register s64 hit __asm__("$2") = hits[i];
+        s64 hit = hits[i];
         if ((s32)hit == target) {
             s128 pos;
             s32 sound, active;

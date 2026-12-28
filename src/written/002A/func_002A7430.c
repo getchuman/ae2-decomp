@@ -38,7 +38,7 @@ void func_002A7430(s32 arg0) {
     f32 temp_f0;
     /* Matching devices: keep the height in f0 and the transition flag in a0.
        The empty constraints separate vector setup and the global reloads. */
-    register f32 height __asm__("$f0");
+    f32 height;
     f32 temp_f0_2;
     f32 temp_f0_3;
     f32 temp_f2;
@@ -169,8 +169,8 @@ void func_002A7430(s32 arg0) {
                 }
             }
             if (transition != 0) {
-                register void *globals __asm__("$16") = &D_003B20A0;
-                register s32 flag __asm__("$4");
+                void *globals = &D_003B20A0;
+                s32 flag;
 
                 s32 check = M2C_MEMBER(globals, s8 *, 0xCC);
                 flag = M2C_MEMBER(globals, u8 *, 0xCC);
@@ -183,8 +183,7 @@ void func_002A7430(s32 arg0) {
                 }
                 if (flag) {
                 change:
-                    __asm__("" ::: "memory");
-                    __asm__("" ::: "$2");
+
                     destination = func_0019E790(M2C_MEMBER(&D_003B20A0, s32 *, 0x78));
                     if (M2C_MEMBER(&D_003B20A0, s32 *, 0x7C) == 0x5C) {
                         destination = 0x5B;

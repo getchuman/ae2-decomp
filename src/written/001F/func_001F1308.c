@@ -29,12 +29,12 @@ extern M2C_UNK D_005122B0[];
 void func_001F1308(s32 arg0) {
     s128 point;
     register s32 actor __asm__("$4");
-    register s128 *next __asm__("$5");
+    s128 *next;
     s128 *value;
-    register s32 live __asm__("$3");
+    s32 live;
     s32 match;
     s8 *source;
-    register s128 key __asm__("$6");
+    s128 key;
     register s128 payload __asm__("$5");
     register s32 matched __asm__("$7");
     s32 sound;
@@ -76,16 +76,16 @@ void func_001F1308(s32 arg0) {
             matched = 1;
         }
         if (matched != 0) {
-            register s128 pos __asm__("$17") = func_00207D60(func_001E7328(arg0));
+            s128 pos = func_00207D60(func_001E7328(arg0));
             point = mat_apply((void *)func_002087A8(M2C_FIELD(func_001E7330(arg0), s32 *, 4)), vec_unit_w());
             {
                 s128 effect = M2C_FIELD((void *)D_00512290, s128 *, 0);
-                __asm__ volatile("" : "+r"(effect));
+
                 func_002812C0_inline(effect, point, vec_axis_y(), 1.5f);
             }
             {
                 s128 effect = M2C_FIELD((void *)D_005122A0, s128 *, 0);
-                __asm__ volatile("" : "+r"(effect));
+
                 func_002812C0_inline(effect, pos, vec_axis_y(), 1.5f);
             }
             sound = func_001B7E98(M2C_FIELD((void *)D_005122B0, s128 *, 0));
@@ -93,7 +93,7 @@ void func_001F1308(s32 arg0) {
                 register f32 amount __asm__("$f12");
                 payload = point;
                 amount = 2.0f;
-                __asm__ volatile("" : "+r"(payload), "+f"(amount));
+
                 actor = sound;
                 if (sound >= 0) {
                     func_001B7A88(actor, payload, amount);

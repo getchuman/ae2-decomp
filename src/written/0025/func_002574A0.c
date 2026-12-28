@@ -14,8 +14,7 @@ extern f32 D_0052F3AC;
 void func_002574A0(s32 arg0) {
     f32 sp[4];
     s32 offset;
-    /* Matching device: use one floating-point zero for the two angle stores. */
-    register f32 zero __asm__("$f0");
+    f32 zero;
 
     if (D_004C4580[0] == 1) {
         M2C_MEMBER(arg0, s32 *, 0x3D200) = func_00221A48(M2C_FIELD((void *)D_0051B580, s128 *, 0), M2C_FIELD((void *)D_0051B590, s128 *, 0));

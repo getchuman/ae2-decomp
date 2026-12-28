@@ -23,8 +23,7 @@ void func_001B8D70(s128 *, s32);
 
 void func_001B9090(void) {
     s32 pos, next, size, count;
-    /* Preserve the state register. */
-    register s32 state __asm__("$3");
+    s32 state;
 
     if (D_005486B8.state >= 3) {
         func_001C75E0();
@@ -67,8 +66,7 @@ void func_001B9090(void) {
         }
         func_001B89C0(D_00540680, D_005486B8.base + pos, count);
         {
-            /* Match the counter register. */
-            register s32 total __asm__("$3") = D_005486B8.total;
+            s32 total = D_005486B8.total;
             D_005486B8.total = total + count;
         }
     }

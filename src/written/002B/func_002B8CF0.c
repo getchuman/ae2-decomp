@@ -13,8 +13,7 @@ extern M2C_UNK D_0051F890[];
 s32 func_002B8CF0(void *arg0) {
     f32 current;
     s32 state;
-    /* Matching device: retain the selector in a1 while calculating its byte offset. */
-    register s32 selector __asm__("$5");
+    s32 selector;
     s32 offset;
     s32 item;
 

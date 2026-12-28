@@ -21,9 +21,8 @@ void func_002ADF60(s32 arg0) {
     f32 angle;
     s128 motion;
     s128 adjusted;
-    /* Matching devices: retain the vector in a0 across the dot product,
-       and use volatile for the Z component transfer before clearing 0x570. */
-    register s128 speed __asm__("$4");
+    /* Matching device: use volatile for the Z component transfer before clearing 0x570. */
+    s128 speed;
     s32 count;
 
     if (M2C_MEMBER(arg0, s32 *, 0x510) == 0x75) {
@@ -38,7 +37,7 @@ void func_002ADF60(s32 arg0) {
                     M2C_MEMBER(arg0, f32 *, 0x9A0) = (f32) (2.0f * M2C_MEMBER(arg0, f32 *, 0x8F0));
                     M2C_MEMBER(arg0, f32 *, 0x9A8) = (f32) (2.0f * M2C_MEMBER(arg0, f32 *, 0x8F8));
                     speed = M2C_MEMBER(arg0, VecUnion *, 0x9A0).v;
-                    __asm__("" : "+r"(speed));
+
                     if (vec_x(vec_dot(vec_normalize(speed), M2C_MEMBER(arg0, VecUnion *, 0x8E0).v)) < 0.0f) {
                         M2C_MEMBER(arg0, f32 *, 0x9A0) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8E0) * 1.3999999f);
                         M2C_MEMBER(arg0, f32 *, 0x9A8) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8E8) * 1.3999999f);
@@ -47,7 +46,7 @@ void func_002ADF60(s32 arg0) {
                     }
                 }
                 speed = M2C_MEMBER(arg0, VecUnion *, 0x9A0).v;
-                __asm__("" : "+r"(speed));
+
             check_length:
                 if (vec_x(vec_length(speed)) < 1.3999999f) {
                     adjusted = vec_with_length(speed, 1.3999999f);

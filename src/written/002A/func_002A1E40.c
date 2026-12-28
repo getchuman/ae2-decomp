@@ -18,7 +18,7 @@ s32 func_002A1E40(s32 arg0) {
         return 1;
     }
     {
-        register s32 receiver __asm__("$4") = p;
+        s32 receiver = p;
         register void (*receive)(s32, s32, s128) __asm__("$2") = M2C_FIELD(p, void (**)(s32, s32, s128), 0x38);
         receive(receiver, 0x11, (s128)0);
         func_001B79C0(0xD0);

@@ -21,8 +21,7 @@ extern M2C_UNK D_004E6F00[];
 extern M2C_UNK D_004E6F10[];
 
 s32 func_0011E2D0(s32 arg0, s32 arg1) {
-    /* Matching device: load the effect vector into a0 before building the Y axis. */
-    register s128 basis __asm__("$4");
+    s128 basis;
     s128 temp_a1;
     s32 temp_a0;
     s32 temp_s0_2;

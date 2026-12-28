@@ -4,7 +4,6 @@
 
 #include "vu0.h"
 #include "float_minmax.h"
-#include "low_dword.h"
 #include "script_stack.h"
 
 s32 func_00130090(s32, s128);
@@ -69,7 +68,7 @@ void func_001F8D20(s32 arg0, s32 arg1) {
     s128 target = script_arg(0);
     s32 kind = low_word(script_arg(2));
     s128 name = script_arg(1);
-    s64 owner = low_dword(script_arg(3));
+    s64 owner = low_long(script_arg(3));
 
     f32 distance;
     u32 item = func_00130090(D_005365A4, name);

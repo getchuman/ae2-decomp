@@ -1,7 +1,6 @@
-#include "low_dword.h"
+#include "mmi.h"
 #include "common.h"
 #include "m2c_macros.h"
-#include "mmi.h"
 #include "vu0.h"
 s32 func_0012EBB0(s32, s128);
 s32 func_00192278(s128, f32, s128, s128, s128);
@@ -25,7 +24,7 @@ static inline f32 random_between(f32 low, f32 high) {
 
 void func_001F7680(s32 arg0, s32 arg1) {
     s32 shape = arg1 + 0xC0;
-    s64 mask = low_dword(script_arg(3));
+    s64 mask = low_long(script_arg(3));
     s32 target = low_word(script_arg(2));
     s32 param = (s32)(s64)script_arg(1);
     s32 data = func_0012EBB0(D_0053659C, script_arg(0));

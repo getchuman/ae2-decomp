@@ -32,12 +32,12 @@ void func_00192618(void) {
     /* Match the header register across handler initialization. */
     register Header *h __asm__("$6");
     /* Match the name cursor register. */
-    register s128 *names __asm__("$4");
+    s128 *names;
     s32 i;
     /* Match the initial handler count register. */
-    register s32 n __asm__("$3");
+    s32 n;
     /* Preserve a separate header cursor in a3. */
-    register Header *source __asm__("$7");
+    Header *source;
     /* Match the section boundary calculation in v0. */
     register s128 *end __asm__("$2");
 

@@ -13,19 +13,18 @@ void func_0035EDB0(s32 arg0) {
     VecUnion matrix[4];
     s128 position;
     s128 translation;
-    /* Matching device: keep the handle in v0 before the two calls. */
-    register s32 handle __asm__("$2");
+    s32 handle;
 
     if (M2C_FIELD(arg0, s32 *, 0x7304) == 0) {
         handle = M2C_FIELD(arg0, s32 *, 0x717C);
-        __asm__("" : : "r"(handle));
+
         if (handle != 0) {
             func_00280FA0(handle);
             M2C_FIELD(arg0, s32 *, 0x717C) = 0;
         }
     } else {
         handle = M2C_FIELD(arg0, s32 *, 0x717C);
-        __asm__("" : : "r"(handle));
+
         if (handle == 0) {
             mat_identity(matrix);
             position = M2C_FIELD(arg0, s128 *, 0x140);

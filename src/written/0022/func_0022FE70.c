@@ -14,8 +14,7 @@ void func_0022FE70(Pad *self) {
     f32 phase[2];
     s32 i;
     u8 *old;
-    /* Keep the timer base in t1 for the second loop, matching the original. */
-    register s32 clock __asm__("$9");
+    s32 clock;
 
     func_00392EC4(dir, 0, sizeof(dir));
     func_00392EC4(phase, 0, sizeof(phase));

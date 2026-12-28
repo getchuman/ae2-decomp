@@ -14,11 +14,11 @@ extern ScriptValue D_004F68E0;
 void func_00178A18(s32 arg0) {
     /* Matching device: hold the object in t1 and its argument cursor in t2,
        and form the a3 offset address before loading the actor. */
-    register s32 object __asm__("$9") = arg0;
+    s32 object = arg0;
     s32 copy;
     s32 actor;
     s128 position;
-    register ScriptValue *offset __asm__("$7") = &D_004F68E0;
+    ScriptValue *offset = &D_004F68E0;
     copy = object;
     __asm__("" : "+r"(offset) : "r"(object));
     actor = M2C_FIELD(object, s32 *, 0);
@@ -31,7 +31,7 @@ void func_00178A18(s32 arg0) {
         *depth = index;
     }
     { ScriptStack *s = D_003B20A0.script;
-        register s32 *cursor __asm__("$10") = &s->top;
+        s32 *cursor = &s->top;
         s->stack[(*cursor)++] = script_int((s32) &copy);
     }
     position = func_00138B18(actor, offset->q);

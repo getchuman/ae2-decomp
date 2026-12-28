@@ -125,7 +125,7 @@ void func_00361E48(s32 actor, s32 state) {
     case 1:
         func_00361E20();
         anim1 = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(anim1));
+
         anim1->id = 2;
         anim1->mode = state;
         anim1->rate = 1.0f;
@@ -156,9 +156,7 @@ void func_00361E48(s32 actor, s32 state) {
         goto setAnimation;
     case 8:
         anim8 = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(anim8));
-        __asm__("" : "+r"(anim8));
-        __asm__ volatile("");
+
         id8 = 6;
         mode8 = 2;
         anim8->id = id8;
@@ -176,9 +174,9 @@ void func_00361E48(s32 actor, s32 state) {
         blendAnim = (void *)actor + 0x1D0;
         __asm__("" : "+r"(blendAnim));
         __asm__("" : "+r"(blendAnim));
-        __asm__ volatile("");
+
         rateBlend = 1.f;
-        __asm__("" : "+f"(rateBlend) : : "memory");
+
         old11 = blendAnim->id;
         oldTime = blendAnim->time;
         blendStep = 0.1f;
@@ -330,7 +328,7 @@ blend:
         M2C_FIELD(control, volatile s32 *, 0x78) = 1;
         func_00272058(0x28, 2.0f, 4.0f, 0.5f);
         anim19 = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(anim19));
+
         time19 = 46.0f;
         anim19->id = 0x11;
         anim19->mode = 1;
@@ -353,7 +351,7 @@ blend:
         nextState = 0x15;
 setAnimation:
         animation->id = animId;
-        __asm__ volatile("" ::: "memory");
+
         animation->mode = setMode;
         animation->rate = setRate;
         M2C_FIELD(actor, volatile s32 *, 0x7174) = nextState;

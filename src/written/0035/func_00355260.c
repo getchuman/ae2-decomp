@@ -36,7 +36,7 @@ extern s128 D_00526D90[];
 static inline s128 response(s32 value) {
     /* Matching device: pin the response construction registers. */
     register s128 zero __asm__("$2") = (s128)0;
-    register s128 high __asm__("$4") = pcpyud(zero, zero);
+    s128 high = pcpyud(zero, zero);
     register s32 code __asm__("$3") = value;
     return pcpyld(high, prot3w(pextlw(code, zero)));
 }
@@ -47,7 +47,7 @@ s128 func_00355260(s32 id, s32 message) {
     case 1:
         {
             /* Matching device: keep the actor argument ahead of the id move. */
-            register s32 owner __asm__("$4") = actor;
+            s32 owner = actor;
             __asm__("" : "+r"(owner));
             func_00354ED8(owner, id);
         }

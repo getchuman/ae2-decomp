@@ -9,17 +9,17 @@ s128 func_00311C00(s32 arg0, s32 arg1, s128 arg2) {
     /* Matching device: pins and empty asm keep the two mask tests in order.
      * The retail flag test includes xori with zero, as in func_003336B8. */
     register s32 flags __asm__("$3");
-    register s32 yes __asm__("$5");
+    s32 yes;
     register s32 check __asm__("$4");
-    register s32 other __asm__("$2");
-    register s32 var_a2 __asm__("$6");
-    register s32 var_a3 __asm__("$7");
+    s32 other;
+    s32 var_a2;
+    s32 var_a3;
     s32 actor;
     register s32 mode __asm__("$17");
     s32 intensity;
     s32 round_down;
-    register s32 next __asm__("$4");
-    register s64 mask __asm__("$3");
+    s32 next;
+    s64 mask;
     register s32 flag __asm__("$3");
     register s32 a0 __asm__("$4");
     register s32 a1 __asm__("$5");

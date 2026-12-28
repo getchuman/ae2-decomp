@@ -36,7 +36,7 @@ s32 func_0018ECB8(s128 key) {
             D_005345B0 = e;
             D_005345A4 = id;
             {
-                register s32 offset __asm__("$4") = id + 0x530;
+                s32 offset = id + 0x530;
                 flag = D_003E066E + offset;
             }
             /* Matching device: retain id in v1 through the flag address calculation. */

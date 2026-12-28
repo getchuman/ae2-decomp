@@ -51,7 +51,7 @@ void func_00314948(void *obj) {
     int mode;
     void *out;
     /* Matching device: keep the second matrix destination in v1. */
-    register void *dest __asm__("$3");
+    void *dest;
 
     F(0xD8) = func_00336210(F(0xD8) + func_003361C8(F(0xD4), F(0xD8)) * 0.25f);
     mat_translate_value(trans, V(0x90));
@@ -60,10 +60,10 @@ void func_00314948(void *obj) {
     mat_set_scale(scale, 1.0f);
     /* Matching device: use base registers for the matrix stores. */
     out = draw.m;
-    __asm__("" : "+r"(out));
+
     mat_mul(out, trans, rot);
     dest = draw.m;
-    __asm__("" : "+r"(dest));
+
     mat_mul(dest, draw.m, scale);
     I(0) = I(4);
     if (!(I(8) & 1)) {

@@ -102,9 +102,9 @@ void func_0035AC50(s32 arg0, s32 arg1) {
         anim = (void *)arg0 + 0x1D0;
         __asm__("" : "+r"(anim));
         __asm__("" : "+r"(anim));
-        __asm__ volatile("");
+
         rate = 1.f;
-        __asm__("" : "+f"(rate));
+
         prev2 = anim->id;
         mode = 1;
         frame2 = anim->time;
@@ -282,9 +282,9 @@ finish:
         break;
     case 5:
         rate = 1.f;
-        __asm__("" : "+f"(rate));
+
         anim = (void *)arg0 + 0x1D0;
-        __asm__("" : "+r"(anim));
+
         __asm__("" : "+r"(anim));
         __asm__ volatile("");
         prev3 = anim->id;
@@ -355,8 +355,8 @@ finish:
         func_001B79C0(0x183);
         {
             register f32 a __asm__("$f12") = 3.1f;
-            register f32 b __asm__("$f13") = 6.83f;
-            register f32 c __asm__("$f14");
+            f32 b = 6.83f;
+            f32 c;
             c = 2.0f;
             func_00272058(0x46, a, b, c);
         }
