@@ -8,7 +8,7 @@ void func_0026AA20(s32, s128);
 void func_0026A918(s32, s32, s128);
 void func_0026A688(s32, s128);
 void func_0026CF28(s32);
-s32 func_0024CAA8(s32);
+s32 WinKill(s32);
 typedef struct { s64 a[2]; } Pair;
 
 void func_0026D1B8(s32 arg0, Pair arg1) {
@@ -24,5 +24,5 @@ void func_0026D1B8(s32 arg0, Pair arg1) {
     }
     func_0026CF28(arg0);
     if (M2C_FIELD(arg0, s32 *, 0xC) == 0x50)
-        func_0024CAA8((s32) (&arg1));
+        WinKill((s32) (&arg1));
 }

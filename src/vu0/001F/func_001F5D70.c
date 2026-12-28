@@ -9,7 +9,7 @@ static inline void random_load(void) {
 static inline void random_save(void) {
     __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
 }
-s32 func_003931E8(void);
+s32 rand(void);
 
 s128 func_001DA888(s32);
 
@@ -17,7 +17,7 @@ void func_001F5D70(s32 arg0, s32 arg1) {
     random_load();
     M2C_FIELD(arg1, s128 *, 0) = func_001DA888(arg0);
     {
-        f32 size = (f32) func_003931E8() * (1.0f / 2147483648.0f) * 3.8f;
+        f32 size = (f32) rand() * (1.0f / 2147483648.0f) * 3.8f;
         size += 0.2f;
         M2C_FIELD(arg1, f32 *, 0x20) = size;
     }

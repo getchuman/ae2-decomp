@@ -15,7 +15,7 @@ typedef struct {
 
 /*
  * A handle copied to another place: the first half is read first, the second half is stored first (func_0025DFE0,
- * func_0024CF28). A plain assignment gives another order.
+ * CWin_ReadDVT). A plain assignment gives another order.
  */
 #define copy_handle(to, from)             \
     {                                     \

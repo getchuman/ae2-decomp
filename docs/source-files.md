@@ -19,7 +19,9 @@ and of these 92 functions. `tools/source_names.py` prints the list again.
 - A name from an inline function would be that function's name, not the caller's. Nothing here looks like it, as every
   function has only one name.
 
-The code keeps its `func_` names for now.
+The code uses these names (`config/symbol_addrs.txt`, with the address of the string that proves each). `WinProcMemSeq` is the name of a
+function in two files, so it is static there; both carry the name of their file: `WinProcMemSeq_m_card` and
+`WinProcMemSeq_m_staff_roll`.
 
 | File | First to last function with a name | Functions from first to last | Lines |
 |---|---|---:|---|
@@ -45,97 +47,97 @@ The code keeps its `func_` names for now.
 
 Together 516 functions. In address order the names are:
 
-| Function | File | Line | Original name |
+| Address | File | Line | Original name |
 |---|---|---:|---|
-| `func_00193CB8` | `g_font.c` | 399 | `FntEnum2ListBox` |
-| `func_00194F00` | `g_font.c` | 1306 | `_FntMsgReq` |
-| `func_00195840` | `g_font.c` | 1645 | `push_1byte_code` |
-| `func_001958C0` | `g_font.c` | 1664 | `scan_1byte_code` |
-| `func_0020B528` | `m_dvt.c` | 852, 858 | `CDvt_OnOpen` |
-| `func_0020B850` | `m_dvt.c` | 986, 1040, 1042 | `WinProcDvt` |
-| `func_0020E920` | `m_brief.c` | 2449 | `WinProcFireScore` |
-| `func_00214520` | `m_brief.c` | 5241 | `WinProcDance` |
-| `func_002164D0` | `m_brief.c` | 6412 | `WinProcScore` |
-| `func_00217188` | `m_card.c` | 1152 | `WinProcMemCardLoad` |
-| `func_002174F0` | `m_card.c` | 1306, 1465, 1501, 1543, 1856, 1927, 1998, 2428 | `WinProcMcCommand` |
-| `func_0021A208` | `m_card.c` | 4345 | `CMemCardMenu_Regular` |
-| `func_0021D2B8` | `m_card.c` | 5771 | `WinProcMemCardMenu` |
-| `func_0021DAF0` | `m_card.c` | 6074 | `WinProcBrief` |
-| `func_00220F88` | `m_card.c` | 7802 | `WinProcMemSeq` |
-| `func_00221618` | `m_card_save.c` | 359 | `WinProcMemCardSave` |
-| `func_00225950` | `m_common.c` | 3098 | `AutoModel_Alloc` |
-| `func_00225DC8` | `m_common.c` | 3192 | `AutoModel_SetL2W_Matrix` |
-| `func_00225E60` | `m_common.c` | 3204 | `AutoModel_IsClipIn` |
-| `func_002260B0` | `m_common.c` | 3218 | `AutoModel_DrawKick` |
-| `func_00228310` | `m_common.c` | 4102 | `WinProcPoint` |
-| `func_00228E10` | `m_eff.c` | 96, 112 | `SH_PARTICLE_Alloc` |
-| `func_00228F88` | `m_eff.c` | 123 | `SH_PARTICLE_SetPos` |
-| `func_00228FF0` | `m_eff.c` | 132 | `SH_PARTICLE_SetType` |
-| `func_00229048` | `m_eff.c` | 141 | `SH_PARTICLE_Exe` |
-| `func_0022A668` | `m_etc.c` | 603 | `WinProcSaruRadar` |
-| `func_0022C6E0` | `m_etc.c` | 1500 | `WinProcCommonSprite` |
-| `func_002352B8` | `m_bon_editor.c` | 2243 | `WinProcDanceApp` |
-| `func_00236060` | `m_msg.c` | 500 | `CMesWin_OnGetTexInfo` |
-| `func_00237678` | `m_msg.c` | 1367 | `WinProcMes` |
-| `func_0023AA78` | `m_msg.c` | 3302, 3305 | `CFontStyle_OnOpen` |
-| `func_0023AC50` | `m_msg.c` | 3361 | `WinProcFontStyle` |
-| `func_0023E308` | `m_option.c` | 1487 | `WinProcOption` |
-| `func_00242FB8` | `m_pause.c` | 2566 | `WinProcPauseMenu` |
-| `func_00244348` | `m_pause.c` | 3451 | `WinProcBrokenBis` |
-| `func_00245BF0` | `m_pause.c` | 4194 | `WinProcMechaInfo` |
-| `func_00247090` | `m_query_win.c` | 421 | `WinProcQuery` |
-| `func_0024A218` | `m_win.c` | 270 | `cbEnumGWinEnumByGroup` |
-| `func_0024A360` | `m_win.c` | 336 | `cbEnumPostMsg` |
-| `func_0024A480` | `m_win.c` | 413 | `WinProcTest` |
-| `func_0024AFB8` | `m_win.c` | 818 | `WinAllocLocalMem` |
-| `func_0024B058` | `m_win.c` | 832 | `WinFreeLocalMem` |
-| `func_0024B0B8` | `m_win.c` | 844, 853 | `WinGetLocalMem` |
-| `func_0024B1B0` | `m_win.c` | 890 | `WinProcDefDestruct` |
-| `func_0024B240` | `m_win.c` | 927 | `WinPostMsg` |
-| `func_0024B408` | `m_win.c` | 1045 | `WinProcDelay` |
-| `func_0024B670` | `m_win.c` | 1125 | `WinProcDef` |
-| `func_0024BCD0` | `m_win.c` | 1324 | `WinSetProc` |
-| `func_0024BD50` | `m_win.c` | 1345 | `WinSetPreProc` |
-| `func_0024BDB8` | `m_win.c` | 1356 | `WinChkValid` |
-| `func_0024BE08` | `m_win.c` | 1365 | `WinSetNameID` |
-| `func_0024BE70` | `m_win.c` | 1382 | `WinAllocSpBMP` |
-| `func_0024BFA8` | `m_win.c` | 1405 | `WinGetSpBMP` |
-| `func_0024C020` | `m_win.c` | 1423, 1432 | `WinSetGroupName` |
-| `func_0024C0F8` | `m_win.c` | 1448 | `WinGetGroupName` |
-| `func_0024C158` | `m_win.c` | 1466 | `WinSetRegularDrawKick` |
-| `func_0024C1D0` | `m_win.c` | 1503 | `WinSetPos` |
-| `func_0024C240` | `m_win.c` | 1530 | `WinSetSize` |
-| `func_0024C2B0` | `m_win.c` | 1558 | `WinGetPosView` |
-| `func_0024C320` | `m_win.c` | 1574 | `WinGetPos` |
-| `func_0024C380` | `m_win.c` | 1590 | `WinGetSizeView` |
-| `func_0024C3E0` | `m_win.c` | 1608 | `WinSetSizeView` |
-| `func_0024C450` | `m_win.c` | 1625 | `WinGetSize` |
-| `func_0024C4B0` | `m_win.c` | 1645 | `WinSetPriority` |
-| `func_0024C528` | `m_win.c` | 1668 | `WinGetPriority` |
-| `func_0024C588` | `m_win.c` | 1682 | `WinSetAlpha` |
-| `func_0024C710` | `m_win.c` | 1755 | `WinSetShadowAjust` |
-| `func_0024C778` | `m_win.c` | 1772 | `WinSetShake` |
-| `func_0024C828` | `m_win.c` | 1807 | `WinSetMargin` |
-| `func_0024C890` | `m_win.c` | 1825 | `WinGetMargin` |
-| `func_0024C8F0` | `m_win.c` | 1839 | `WinSetNCal` |
-| `func_0024CAA8` | `m_win.c` | 1923 | `WinKill` |
-| `func_0024CB28` | `m_win.c` | 1942 | `WinKillDelay` |
-| `func_0024CB90` | `m_win.c` | 1965 | `WinCreate` |
-| `func_0024CEA8` | `m_win.c` | 2071 | `WinDvt` |
-| `func_0024CF28` | `m_win.c` | 2087 | `CWin_ReadDVT` |
-| `func_0025CD20` | `m_rope.c` | 7541 | `WinProcEditor` |
-| `func_0025E218` | `m_rope.c` | 8251 | `WinProcEne` |
-| `func_00262A90` | `m_rope.c` | 10984 | `CRope_RecordOnReset` |
-| `func_00262BB0` | `m_rope.c` | 11031 | `CRope_ReqLoadPkt` |
-| `func_00262D90` | `m_rope.c` | 11096 | `CRope_ReqSavePkt` |
-| `func_00262F50` | `m_rope.c` | 11128 | `CRope_ReqSave2File` |
-| `func_00263008` | `m_rope.c` | 11153 | `CRope_ReqLoadFromFile` |
-| `func_002632B0` | `m_rope.c` | 11325 | `WinProcRope` |
-| `func_00264EE0` | `m_staff_roll.c` | 1002 | `CStaffRoll_MsgAccept` |
-| `func_00265610` | `m_staff_roll.c` | 1218 | `WinProcStaffRoll` |
-| `func_00266250` | `m_staff_roll.c` | 1697 | `WinProcMemSeq` |
-| `func_00267948` | `m_game_over.c` | 725, 751, 779 | `cbGameOverSP` |
-| `func_00268C60` | `m_game_over.c` | 1461 | `WinProcGameOver` |
-| `func_002694F0` | `m_sp.c` | 293 | `WinProcSprite` |
-| `func_0026C7F8` | `m_timer.c` | 499 | `WinProcTimer` |
-| `func_0026D300` | `m_timer.c` | 820 | `WinProcCntDown` |
+| `00193CB8` | `g_font.c` | 399 | `FntEnum2ListBox` |
+| `00194F00` | `g_font.c` | 1306 | `_FntMsgReq` |
+| `00195840` | `g_font.c` | 1645 | `push_1byte_code` |
+| `001958C0` | `g_font.c` | 1664 | `scan_1byte_code` |
+| `0020B528` | `m_dvt.c` | 852, 858 | `CDvt_OnOpen` |
+| `0020B850` | `m_dvt.c` | 986, 1040, 1042 | `WinProcDvt` |
+| `0020E920` | `m_brief.c` | 2449 | `WinProcFireScore` |
+| `00214520` | `m_brief.c` | 5241 | `WinProcDance` |
+| `002164D0` | `m_brief.c` | 6412 | `WinProcScore` |
+| `00217188` | `m_card.c` | 1152 | `WinProcMemCardLoad` |
+| `002174F0` | `m_card.c` | 1306, 1465, 1501, 1543, 1856, 1927, 1998, 2428 | `WinProcMcCommand` |
+| `0021A208` | `m_card.c` | 4345 | `CMemCardMenu_Regular` |
+| `0021D2B8` | `m_card.c` | 5771 | `WinProcMemCardMenu` |
+| `0021DAF0` | `m_card.c` | 6074 | `WinProcBrief` |
+| `00220F88` | `m_card.c` | 7802 | `WinProcMemSeq` |
+| `00221618` | `m_card_save.c` | 359 | `WinProcMemCardSave` |
+| `00225950` | `m_common.c` | 3098 | `AutoModel_Alloc` |
+| `00225DC8` | `m_common.c` | 3192 | `AutoModel_SetL2W_Matrix` |
+| `00225E60` | `m_common.c` | 3204 | `AutoModel_IsClipIn` |
+| `002260B0` | `m_common.c` | 3218 | `AutoModel_DrawKick` |
+| `00228310` | `m_common.c` | 4102 | `WinProcPoint` |
+| `00228E10` | `m_eff.c` | 96, 112 | `SH_PARTICLE_Alloc` |
+| `00228F88` | `m_eff.c` | 123 | `SH_PARTICLE_SetPos` |
+| `00228FF0` | `m_eff.c` | 132 | `SH_PARTICLE_SetType` |
+| `00229048` | `m_eff.c` | 141 | `SH_PARTICLE_Exe` |
+| `0022A668` | `m_etc.c` | 603 | `WinProcSaruRadar` |
+| `0022C6E0` | `m_etc.c` | 1500 | `WinProcCommonSprite` |
+| `002352B8` | `m_bon_editor.c` | 2243 | `WinProcDanceApp` |
+| `00236060` | `m_msg.c` | 500 | `CMesWin_OnGetTexInfo` |
+| `00237678` | `m_msg.c` | 1367 | `WinProcMes` |
+| `0023AA78` | `m_msg.c` | 3302, 3305 | `CFontStyle_OnOpen` |
+| `0023AC50` | `m_msg.c` | 3361 | `WinProcFontStyle` |
+| `0023E308` | `m_option.c` | 1487 | `WinProcOption` |
+| `00242FB8` | `m_pause.c` | 2566 | `WinProcPauseMenu` |
+| `00244348` | `m_pause.c` | 3451 | `WinProcBrokenBis` |
+| `00245BF0` | `m_pause.c` | 4194 | `WinProcMechaInfo` |
+| `00247090` | `m_query_win.c` | 421 | `WinProcQuery` |
+| `0024A218` | `m_win.c` | 270 | `cbEnumGWinEnumByGroup` |
+| `0024A360` | `m_win.c` | 336 | `cbEnumPostMsg` |
+| `0024A480` | `m_win.c` | 413 | `WinProcTest` |
+| `0024AFB8` | `m_win.c` | 818 | `WinAllocLocalMem` |
+| `0024B058` | `m_win.c` | 832 | `WinFreeLocalMem` |
+| `0024B0B8` | `m_win.c` | 844, 853 | `WinGetLocalMem` |
+| `0024B1B0` | `m_win.c` | 890 | `WinProcDefDestruct` |
+| `0024B240` | `m_win.c` | 927 | `WinPostMsg` |
+| `0024B408` | `m_win.c` | 1045 | `WinProcDelay` |
+| `0024B670` | `m_win.c` | 1125 | `WinProcDef` |
+| `0024BCD0` | `m_win.c` | 1324 | `WinSetProc` |
+| `0024BD50` | `m_win.c` | 1345 | `WinSetPreProc` |
+| `0024BDB8` | `m_win.c` | 1356 | `WinChkValid` |
+| `0024BE08` | `m_win.c` | 1365 | `WinSetNameID` |
+| `0024BE70` | `m_win.c` | 1382 | `WinAllocSpBMP` |
+| `0024BFA8` | `m_win.c` | 1405 | `WinGetSpBMP` |
+| `0024C020` | `m_win.c` | 1423, 1432 | `WinSetGroupName` |
+| `0024C0F8` | `m_win.c` | 1448 | `WinGetGroupName` |
+| `0024C158` | `m_win.c` | 1466 | `WinSetRegularDrawKick` |
+| `0024C1D0` | `m_win.c` | 1503 | `WinSetPos` |
+| `0024C240` | `m_win.c` | 1530 | `WinSetSize` |
+| `0024C2B0` | `m_win.c` | 1558 | `WinGetPosView` |
+| `0024C320` | `m_win.c` | 1574 | `WinGetPos` |
+| `0024C380` | `m_win.c` | 1590 | `WinGetSizeView` |
+| `0024C3E0` | `m_win.c` | 1608 | `WinSetSizeView` |
+| `0024C450` | `m_win.c` | 1625 | `WinGetSize` |
+| `0024C4B0` | `m_win.c` | 1645 | `WinSetPriority` |
+| `0024C528` | `m_win.c` | 1668 | `WinGetPriority` |
+| `0024C588` | `m_win.c` | 1682 | `WinSetAlpha` |
+| `0024C710` | `m_win.c` | 1755 | `WinSetShadowAjust` |
+| `0024C778` | `m_win.c` | 1772 | `WinSetShake` |
+| `0024C828` | `m_win.c` | 1807 | `WinSetMargin` |
+| `0024C890` | `m_win.c` | 1825 | `WinGetMargin` |
+| `0024C8F0` | `m_win.c` | 1839 | `WinSetNCal` |
+| `0024CAA8` | `m_win.c` | 1923 | `WinKill` |
+| `0024CB28` | `m_win.c` | 1942 | `WinKillDelay` |
+| `0024CB90` | `m_win.c` | 1965 | `WinCreate` |
+| `0024CEA8` | `m_win.c` | 2071 | `WinDvt` |
+| `0024CF28` | `m_win.c` | 2087 | `CWin_ReadDVT` |
+| `0025CD20` | `m_rope.c` | 7541 | `WinProcEditor` |
+| `0025E218` | `m_rope.c` | 8251 | `WinProcEne` |
+| `00262A90` | `m_rope.c` | 10984 | `CRope_RecordOnReset` |
+| `00262BB0` | `m_rope.c` | 11031 | `CRope_ReqLoadPkt` |
+| `00262D90` | `m_rope.c` | 11096 | `CRope_ReqSavePkt` |
+| `00262F50` | `m_rope.c` | 11128 | `CRope_ReqSave2File` |
+| `00263008` | `m_rope.c` | 11153 | `CRope_ReqLoadFromFile` |
+| `002632B0` | `m_rope.c` | 11325 | `WinProcRope` |
+| `00264EE0` | `m_staff_roll.c` | 1002 | `CStaffRoll_MsgAccept` |
+| `00265610` | `m_staff_roll.c` | 1218 | `WinProcStaffRoll` |
+| `00266250` | `m_staff_roll.c` | 1697 | `WinProcMemSeq` |
+| `00267948` | `m_game_over.c` | 725, 751, 779 | `cbGameOverSP` |
+| `00268C60` | `m_game_over.c` | 1461 | `WinProcGameOver` |
+| `002694F0` | `m_sp.c` | 293 | `WinProcSprite` |
+| `0026C7F8` | `m_timer.c` | 499 | `WinProcTimer` |
+| `0026D300` | `m_timer.c` | 820 | `WinProcCntDown` |

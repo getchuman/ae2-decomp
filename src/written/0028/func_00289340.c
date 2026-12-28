@@ -1,0 +1,20 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "vu0.h"
+
+void func_002862F8(s32, s32);
+
+extern s32 D_00536650;
+
+void func_00289340(s32 arg0, s128 arg1) {
+  s128 temp_v1;
+  temp_v1 = vec_scale(arg1, 2.9999998f);
+  M2C_FIELD(arg0, s128 *, 0x3F0) = temp_v1;
+  M2C_FIELD(arg0, s32 *, 0x2FC) = 0x78;
+  M2C_FIELD(arg0, s32 *, 0x304) = 0;
+  M2C_FIELD(arg0, f32 *, 0x308) = (f32) 1.0471974f;
+  M2C_FIELD(arg0, s32 *, 0x2E4) = 0xF0;
+  M2C_FIELD(arg0, s32 *, 0x2E0) = 0xF0;
+  func_002862F8(8, 1);
+  D_00536650 = 0;
+}

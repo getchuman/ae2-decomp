@@ -5,7 +5,7 @@
 #include "vu0.h"
 
 s32 func_00249260(s32, s32);
-s32 func_0024C528(s32);
+s32 WinGetPriority(s32);
 Handle func_0026CC68(void);
 void func_0026CBA8(void *, s32);
 void func_0026CB58(s32, f32);
@@ -27,7 +27,7 @@ void func_0025F160(Obj *arg0) {
     f32 z;
     s32 i;
     func_00249260((s32) &s, (s32) arg0 + 0x30);
-    z = 0x10001 - func_0024C528((s32) &s);
+    z = 0x10001 - WinGetPriority((s32) &s);
     for (i = 0; i < 6; i++) {
         h = arg0->at1A0[i] = func_0026CC68();
         func_0026CBA8(&h, 3);

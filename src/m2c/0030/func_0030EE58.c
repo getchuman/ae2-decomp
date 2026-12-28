@@ -2,7 +2,7 @@
 
 s32 func_002C3218(void);
 
-s32 func_0030EE58(void) {
+s32 func_0030EE58(void *obj) {
     s32 var_a0;
 
     var_a0 = 0;

@@ -16,7 +16,7 @@ extern s128 D_0048C220[];
 extern s128 D_0048C230[];
 s32 func_0024A170(s128);
 Pair64 func_00238348(s128, s128, s128);
-s32 func_0024C4B0(Pair64 *, s32);
+s32 WinSetPriority(Pair64 *, s32);
 void func_00238890(Pair64 *, s32, s128);
 extern s32 D_00535534;
 extern s32 D_00535538;
@@ -36,7 +36,7 @@ void func_00239210(void) {
         }
         h = func_00238348(D_005192D0[0], D_0048C1E0[0], D_0048C1F0[0]);
         D_005C26E0.p = h;
-        func_0024C4B0(&h, D_00535538);
+        WinSetPriority(&h, D_00535538);
         D_00535534 = 1;
         D_00535538 -= 5;
         break;
@@ -46,7 +46,7 @@ void func_00239210(void) {
         func_00238590(&D_005C26E0.p);
         h = func_00238348(D_005192E0[0], D_0048C200[0], D_0048C210[0]);
         D_005C26E0.p = h;
-        func_0024C4B0(&h, D_00535538);
+        WinSetPriority(&h, D_00535538);
         func_00238890(&h, 5, 0);
         D_00535538 -= 5;
         D_00535534 = 2;
@@ -57,7 +57,7 @@ void func_00239210(void) {
         func_00238590(&D_005C26E0.p);
         h = func_00238348(D_005192F0[0], D_0048C220[0], D_0048C230[0]);
         D_005C26E0.p = h;
-        func_0024C4B0(&h, D_00535538);
+        WinSetPriority(&h, D_00535538);
         func_00238890(&h, 8, 0);
         D_00535534 = 0;
         break;

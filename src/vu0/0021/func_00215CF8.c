@@ -12,7 +12,7 @@ s32 func_002152D8(s32);
 void func_002153E8(s32);
 s128 func_002289A8(s32);
 s32 func_00249F10(s32);
-s32 func_0024B0B8(s32);
+s32 WinGetLocalMem(s32);
 extern M2C_UNK D_00554EB0[];
 
 void func_00215CF8(u32 arg0) {
@@ -51,7 +51,7 @@ void func_00215CF8(u32 arg0) {
         }
     case 0x6B:
         func_00249F10((s32) (void *)D_00554EB0);
-        if (M2C_FIELD(func_0024B0B8((void *)D_00554EB0), s32 *, 0x1D0) == 1) {
+        if (M2C_FIELD(WinGetLocalMem((void *)D_00554EB0), s32 *, 0x1D0) == 1) {
             func_00214948_inline(arg0, 0x99397);
             return;
         }

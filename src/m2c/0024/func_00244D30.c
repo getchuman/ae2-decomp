@@ -4,11 +4,11 @@
 
 Handle func_0024A150(void);
 s32 func_00249F10(s32);
-void func_0024CB90(s32, s32, s128, s128);
-s32 func_00244348();
-void func_0024C158(s32, s32, s128);
-void func_0024C020(s32, s128);
-s32 func_0024B0B8(s32);
+void WinCreate(s32, s32, s128, s128);
+s32 WinProcBrokenBis();
+void WinSetRegularDrawKick(s32, s32, s128);
+void WinSetGroupName(s32, s128);
+s32 WinGetLocalMem(s32);
 extern s128 D_00519F90;
 extern u32 D_003B20E4[];
 extern u32 D_005355C8;
@@ -32,10 +32,10 @@ Handle func_00244D30(s32 arg1, Handle a, s32 arg3) {
     if (arg3 == 0) f = 0;
     x.h = D_00519F70[0];
     y.h = D_00519F80[0];
-    func_0024CB90((s32) &h, (s32) func_00244348, x.v, y.v);
-    func_0024C158((s32) &h, 0, 0);
-    func_0024C020((s32) &h, D_00519F90);
-    n = func_0024B0B8((s32) &h);
+    WinCreate((s32) &h, (s32) WinProcBrokenBis, x.v, y.v);
+    WinSetRegularDrawKick((s32) &h, 0, 0);
+    WinSetGroupName((s32) &h, D_00519F90);
+    n = WinGetLocalMem((s32) &h);
     M2C_FIELD(n, s32 *, 4) = arg1;
     M2C_FIELD(n, s16 *, 0x30) = f;
     M2C_FIELD(n, Handle *, 0x10) = a;

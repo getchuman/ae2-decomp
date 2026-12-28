@@ -3,10 +3,10 @@
 #include "handle.h"
 
 s32 func_00249F10(s32);
-void func_0024CB90(s32, s32, s128, s128);
-s32 func_0025CD20();
-void func_0024C158(s32, s32, s128);
-void func_0024C020(s32, s128);
+void WinCreate(s32, s32, s128, s128);
+s32 WinProcEditor();
+void WinSetRegularDrawKick(s32, s32, s128);
+void WinSetGroupName(s32, s128);
 extern s128 D_0051BA40;
 extern Handle D_005D1410[];
 extern Handle D_0051BA20[];
@@ -19,8 +19,8 @@ void func_0025CE78(void) {
     if (func_00249F10((s32) D_005D1410) == 0) {
     x.h = D_0051BA20[0];
     y.h = D_0051BA30[0];
-    func_0024CB90((s32) D_005D1410, (s32) func_0025CD20, x.v, y.v);
-    func_0024C158((s32) D_005D1410, 0, 0);
-    func_0024C020((s32) D_005D1410, D_0051BA40);
+    WinCreate((s32) D_005D1410, (s32) WinProcEditor, x.v, y.v);
+    WinSetRegularDrawKick((s32) D_005D1410, 0, 0);
+    WinSetGroupName((s32) D_005D1410, D_0051BA40);
     }
 }

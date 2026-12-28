@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 void func_0013E710(s32, s128);
-f32 func_00367A48(f32);
+f32 sinf(f32);
 
 void func_0017BCE0(s32 arg0) {
     f32 temp_f20;
@@ -24,5 +24,5 @@ void func_0017BCE0(s32 arg0) {
         var_f20 = 15.9999991f;
     }
     temp_f20 = (var_f20 - var_f21) * 0.5f;
-    func_0013E710(arg0, vec_with_y(((s128) 0), (func_00367A48((f32) M2C_FIELD(arg0, s32 *, 0x73C) / (var_f2 * 10.0f)) * temp_f20) + temp_f20 + var_f21));
+    func_0013E710(arg0, vec_with_y(((s128) 0), (sinf((f32) M2C_FIELD(arg0, s32 *, 0x73C) / (var_f2 * 10.0f)) * temp_f20) + temp_f20 + var_f21));
 }

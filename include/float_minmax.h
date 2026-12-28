@@ -49,6 +49,14 @@ static inline f32 angle_wrap(f32 x) {
     return float_mod(x + 3.1415926f, 6.2831851f) - 3.1415926f;
 }
 
+/* matching device: a square root with sqrt.s in inline assembly. The compiler puts two nop before its own sqrt.s and a check of the
+   result with a call of sqrtf after it. 12 functions of the game have neither, so inline assembly in the original is an
+   inference; ae3-decomp has a helper for it as well. func_0022DA00 */
+static inline f32 float_sqrt(f32 x) {
+    __asm__ volatile("sqrt.s %0,%1" : "=f"(x) : "f"(x));
+    return x;
+}
+
 /* The smaller or larger of two whole numbers. The compiler makes slt and movn from a comparison, never pminw; its built-in
    functions for these instructions add moves that the game does not have. In the 233 uses the 128-bit result is in a register
    of its own, and the result is not in the register of an operand. func_001C7BB0, func_002890A0 */

@@ -4,15 +4,15 @@
 #include "mmi.h"
 #include "vu0.h"
 
-Handle func_0024CB90(s32, s128, s128);
-s32 func_00247090();
-s32 func_0024B0B8(s32);
-void func_0024C158(s32, s32, s128);
+Handle WinCreate(s32, s128, s128);
+s32 WinProcQuery();
+s32 WinGetLocalMem(s32);
+void WinSetRegularDrawKick(s32, s32, s128);
 Handle func_00238348(s128, s128, s128);
 s32 func_00249F10(s32);
 void func_00238BD8(s32, void *);
 void func_002389C0(s32, u16);
-void func_0024C828(s32, s128);
+void WinSetMargin(s32, s128);
 Handle func_0022CC88(s128, s128, s128);
 Handle func_0026B108(s32);
 s32 func_00224510(s32);
@@ -36,11 +36,11 @@ extern s8 D_0051A5B0[];
 typedef union { Handle h; s128 v; } HandleBits;
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 Handle func_00248AC0(s128 arg1) {
-    Handle t = func_0024CB90((s32) func_00247090, vec_set(0.5f, 0.5f, 0.0f, 0.0f), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    s32 o = func_0024B0B8((s32) &t);
+    Handle t = WinCreate((s32) WinProcQuery, vec_set(0.5f, 0.5f, 0.0f, 0.0f), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    s32 o = WinGetLocalMem((s32) &t);
     s32 i;
     VU a, b;
-    func_0024C158((s32) &t, 0, 0);
+    WinSetRegularDrawKick((s32) &t, 0, 0);
     M2C_FIELD(o, s32 *, 0) = 0;
     M2C_FIELD(o, s16 *, 0x1B0) = 0;
     M2C_FIELD(o, s32 *, 0xA0) = 0;
@@ -53,7 +53,7 @@ Handle func_00248AC0(s128 arg1) {
     func_00249F10(o + 0x30);
     func_00238BD8(o + 0x30, &t);
     func_002389C0(o + 0x30, 1);
-    func_0024C828(o + 0x30, vec_set(0.06999999284744263f, 0.1f, 0.06999999284744263f, 0.0f));
+    WinSetMargin(o + 0x30, vec_set(0.06999999284744263f, 0.1f, 0.06999999284744263f, 0.0f));
     M2C_FIELD(o, Handle *, 0x20) = func_0022CC88(D_0051A570, D_0051A580, vec_set(1.1999999284744263f, 1.1999999284744263f, 0.0f, 0.0f));
     M2C_FIELD(o, Handle *, 0x40) = func_0026B108(func_00224510(0x4D));
     func_0026B3B8(o + 0x40, vec_set(0.5f, 0.5f, 0.0f, 0.0f));

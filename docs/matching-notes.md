@@ -5,6 +5,11 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 ## Registers and calls
 
+- **An argument that is set before a stored result** (`daddu a0,s0`, then `jal`, then `daddu s3,v0` in its delay slot): the function that gave the
+  result only reads, and is declared `pure`. `func_00114F08`
+- **`bnez` or `beq` with the target's first instruction in its delay slot, where a draft gets `bnel` or `beql`**, and a `jal` after it: the function
+  that is called stands before the caller in the same source file. `func_00114F08`, `func_00236338`, `func_001B8C10`
+- **A `sll` and `sra` by 16 or an `andi` too many** comes from an integer variable that is too narrow: use `s32`. `func_0037B438`
 - **A parameter that is not used still counts.** If the caller sets a register that the callee never reads, declare the
   parameter: it decides which registers the caller has left. `func_0013F3F8`
 - **A constant goes through an inline function** when it is loaded again before every call instead of being kept in `$f20`
@@ -42,7 +47,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **A value shared by two paths** is often an expression written twice in the source. `func_0030CE60`
 - **`return;` directly after a call in a branch** gives `j f` there, too. `func_002F54E8`
 - **A `(u32)` value handed to an `s64` parameter** gives `dsll32`/`dsrl32` before the call. `func_001FD6A8`
-- **An argument that the game calculates before a branch** is calculated there in the source as well, in a local before the `if`. `func_00214520`
+- **An argument that the game calculates before a branch** is calculated there in the source as well, in a local before the `if`. `WinProcDance`
 - **An argument set before `matrix_push`** is a value read into a local first. `func_001FD840`
 - **The callee's return type** decides whether the caller goes on in `$v0` or `$v1`. `func_002602A8`
 - A small getter (`return obj->field;`) was declared `__attribute__((pure))`. In `x = getter(a); g(a);` the argument of the next call is then
@@ -75,6 +80,14 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 ## Data
 
+- **A table load in the delay slot of `jr`** can depend on the assembler knowing that the table is larger than the
+  small-data limit. With an unsized external array, the load may precede `jr` and leave a `nop` after it.
+  `TABLE_IN_THIS_FILE` in `include/common.h` supplies a size to the assembler. Mark it as a matching device and explain
+  the evidence for the size. One row can suffice as a hint when the full length is unknown.
+  See `func_0034D820` and the nine accessors in `func_001A42A0.c`.
+- **A clamp with its result in a different register from its first input** can use the independent outputs in
+  `include/motion_step.h`. In `func_001E8E30` and its two neighbours, a volatile field keeps a single store after the
+  branches. This is a matching device. The original qualifier is unknown.
 - `extern T D[];` gives `%hi`/`%lo`; `extern T D;` gives `$gp` for data of up to 8 bytes.
 - **Float constants**: the floats from `D_0052CC00` to `D_00533F14` are the compiler's own (`.lit4`). Write the number, not an
   `extern`: a constant is ordered differently from a load. GCC 2.96 cuts decimals off instead of rounding them, so `0.1f` is
@@ -89,7 +102,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **A last call that is a real call** (`jal`, not `j`) with nothing visible after it: the source had a statement there that left no
   code. In zlib's `zcfree` it is `if (opaque) return;` after `free(ptr);`.
 - **Copies of structures**: 8 bytes aligned to 4 give `ldl/ldr/sdl/sdr` (`func_00346F38`), two `s64` give `ld/ld/sd/sd`
-  (`func_0024C0F8`), 64 bytes give eight pairs of `ld/sd` (`matrix_push`).
+  (`WinGetGroupName`), 64 bytes give eight pairs of `ld/sd` (`matrix_push`).
 - **A value read again after a store** means that the store may have changed it. GCC assumes that a store of one type leaves
   other types alone. In `matrix_push` the depth is read again after the copy, so the matrix type has to contain an `s32`.
 - **A global as an object**: `extern s128 D_x;`, or a structure for one with several fields. As an untyped array with casts,
@@ -100,7 +113,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **An element of a table, with the base added first** (`addu` with the table before the index), is an accessor function that
   returns the address. `func_003570E8`, `func_0035CC40`
 - **`move $a0,$sp`** is the address of a local structure. m2c takes the stores before the call for more arguments; the
-  drafting tools correct that. `func_00100D78`, `func_0024BCD0`
+  drafting tools correct that. `func_00100D78`, `WinSetProc`
 - **A constant table** is an array of structures, and a search in it a `for` with `break`. `func_00191C98`
 - **Long rows of stores are in the order of the fields.** The compiler mixes the stores of a block, so the order of the instructions, which a
   draft follows, is not the order of the source. Sorting the constants by their offset matched functions of up to 5 KB at once. Single
@@ -117,8 +130,8 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **Pointer or number**: a field read as `void *` and a store of an `s32` cannot be the same data for GCC, so the load may pass the store. When
   only a load and a store have changed places, try the other type for the field. `func_0035EFD8`
 - **A global of which the game keeps the address and adds the offset itself** (`lui`, `addiu`, then `lw 0x44(reg)`) is reached through a local
-  pointer that is set in the block that uses it. `func_00267948`, `func_00327E58`
-- **A global loaded again before every use**, with nothing between that could change it, is `volatile`. `func_0024C778`
+  pointer that is set in the block that uses it. `cbGameOverSP`, `func_00327E58`
+- **A global loaded again before every use**, with nothing between that could change it, is `volatile`. `WinSetShake`
 - **Do not tidy the numbers of a draft.** `0.017453291f`, `3.1415926f` and `6.2831851f` have the bits of the game, the rounded forms do not.
 - **The exact decimal of a float can come out one bit too low**, also because of the cutting. Take the shortest number between it and the
   next float: `0.01f` for `0x3C23D70A`, `1.5707963f` for `0x3FC90FDA`. A comparison of the object alone does not show such a difference,
@@ -130,7 +143,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **The result of a multimedia instruction in the register of the second operand** (`pextlb v0,a0,v0`): the operands are listed the other way
   round in the helper's `asm` statement. `pextlb` in `include/mmi.h`, `func_001D7F60`
 - **The address of a table loaded before its index** (`lui`/`addiu` before `lw`), in a loop that searches it: a local pointer to the table,
-  set directly before the loop. An index that is stored only behind the loop is still the global in the source. `func_00228E10`
+  set directly before the loop. An index that is stored only behind the loop is still the global in the source. `SH_PARTICLE_Alloc`
 - **`nop`, `por $x, $0, $y`, `sq`** after a vector was stored: the source builds the same vector again for each use. `func_00248AC0`
 - **Zeros in a row** come out in the order of the source more often than other stores. `func_0029BC90`
 - **An argument loaded before stores that stand above the call in the draft**: the stores belong to a small inline function that takes the argument.
@@ -177,7 +190,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - "Value or default" is an inline function with `?:`. `func_002DFC40`, `func_002FBC88`
 - **`x = cond ? 0x99 : 0x98;`** loads both constants in the order of the game where a default with an `if` behind it does not. `func_002B7DD8`
 - **Which cases of a `switch` end with `return` and which with `break`** decides about the saved registers of the whole function, also far away
-  from the case. Try the combinations when only `$s` registers are swapped. `func_00214520`
+  from the case. Try the combinations when only `$s` registers are swapped. `WinProcDance`
 - **The order of the cases in the source** is the order of their blocks in the code, whatever their numbers are.
 - **`if (!(a) && b == 0) { ... } else { x = 0; }`** gives two `bnel` with the store in both delay slots; the same condition the other way round, with
   the short branch first, gives a `b` over the long one. Try both orders. `func_002AFB78`
@@ -201,6 +214,9 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 ## Loops
 
+- **Two copies of one start value in a loop**: a variable that is set before the loop and again inside it (`z = base + 0xAC;`) keeps a register
+  of its own, and the compiler does not turn `row + z` into a pointer that steps. Declared inside the loop, it disappears. `func_0023CAF8`
+- **The order of the pointers in the header of a `for`** (`i = 0, c = ..., b = ...; i++, b++, c++`) is the order of the instructions.
 - **Write a `for` loop with an index**: `for (i = 0; i < n; i++) table[i].x = 0;`. The compiler makes the walking pointer
   itself. A draft with a pointer that grows by the size of an element seldom matches. `func_001B84D8`, `func_002F96F8`
 - **Count upwards.** The compiler turns a counter round when the body does not use it; the game then shows `bgez` and a
@@ -231,6 +247,9 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
 - **Each row of a matrix is a memory operand of its own** in `mat_copy`, `mat_mul`, `mat_apply` and `mat_set_scale`, for loading and for
   storing. In a loop over matrices the walking pointer then points at the last operand (`func_00255498`). With one operand for the whole matrix the
   address gets another register. `func_002815A8`, `func_0028B368`
+- **Splitting the first assembly statement of `matrix_translate` after `qmtc2` changes which register holds the vector.**
+  `matrix_translate_split` matches `func_001CEE60`, `func_001E7FD8` and `func_001EBB88`. In the first, the final
+  `ppacw` of the scale vector also reuses the low input register (`vec_set_low`).
 - **An output of an `asm` can take the register of an input.** `"=&r"` prevents that; which register comes out also depends
   on how many operands name the address. `matrix_identity` needs one memory operand for each row.
 - **`vec_set`** has a statement for each instruction and a `nop` of its own. Two vectors that share halves are still two whole
@@ -290,19 +309,22 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   first. `func_001AD7C0`, `func_001E8E18`. For `abs.s` the constant of a comparison is loaded after it in 90 places and before it in 12: `float_abs`
   for the first, `fabsf` for the second. `func_001539B8`, `func_00148F20`
 
+- **`sqrt.s`** (`float_sqrt` in `include/float_minmax.h`): the compiler adds two `nop` before its own and a test of the result after it. 12 functions
+  have neither. `func_0022DA00`, `func_00111520`
+
 ## Handles of the menus
 
 The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `include/handle.h`: an `s64` and an index, 16 bytes. The names are guesses.
 
 - **Handles are passed by value.** The sign in the callee: `daddu sN,a0`, a copy with two `ld` and two `sd` to the stack, then the address of
-  the copy. A draft has a pointer there. `func_002492D0`, `func_00267948`
-- **Functions that make a handle return the structure**, not a number. `func_0024AFB8`, `func_0026B1A0`
+  the copy. A draft has a pointer there. `func_002492D0`, `cbGameOverSP`
+- **Functions that make a handle return the structure**, not a number. `WinAllocLocalMem`, `func_0026B1A0`
 - **Constant handles** come from memory as one 128-bit value and are read as a structure: a union of both. `func_00228A40`, `func_00216718`
 - **Adding to a list** is `list->items[list->count] = handle; list->count++;`. `func_00214BF8`
 - **Locals belong to the case that uses them.** With one set of locals for the whole `switch` the stack is laid out differently.
 - **The order in which a handle is copied**: a plain assignment, or `copy_handle(to, from)` when the first half is read first and the second
-  is stored first. `func_0024CF28`, `func_0023ADE0`
-- **A node of a menu** is made by `func_0024CB90(&handle, function, x, y)`, where `x` and `y` are constant handles passed as 128-bit values,
+  is stored first. `CWin_ReadDVT`, `func_0023ADE0`
+- **A node of a menu** is made by `WinCreate(&handle, function, x, y)`, where `x` and `y` are constant handles passed as 128-bit values,
   through one union each. The locals lie on the stack in the order of their declaration. `func_00263480`, `func_0020BD00`
 
 ## Structures
@@ -329,15 +351,34 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
   function that goes to the next state at once calls itself with `return` (`func_0010B710`). `func_00105658`
 - **The ground at a position** (`include/ground.h`): two rays, from 5 above to 35 below and the other way round. `func_001217C0`
 
+## Fixed registers and empty assembly
+
+Many files in `src/written` tie variables to registers (`register s32 x __asm__("$4")`) or hold the compiler back with an empty
+`__asm__("" : ...)`. The code they give is right, but the original source had no such thing, so they mark places where the C is not understood yet.
+
+- Try them last. Look for the reason first: a wrong prototype, a `pure` function, the caller in the same file as the function it calls, a type that is
+  too narrow, an inline function, the order of statements.
+- After a match, take them out again, one after the other. More than a third were not needed: 733 files matched with about 1,700 of 4,126 taken out, 87 files with none.
+- Mark what is left with `matching device:` and say what it does.
+
+## Library delay slots
+
+The assembler can move the load of a double zero into a call's delay slot. With `-Wa,-g` it leaves the load before
+the call and a `nop` in the slot, as in `cvt`, `_vfprintf_r`, `_dtoa_r` and `__fixunssfdi`. This is a matching device.
+The original assembler options are unknown. Passing `-Wa,-O0` did not give the same result.
+
+## Newlib math and conversion routines
+
+- With `-fno-builtin`, `ef_pow.c` and `ef_rem_pio2.c` match the calls to `fabsf`. The double-precision
+  `e_sqrt.c` and `e_acos.c` also need the assembler delay-slot setting above. The whole libm folder matches with both options.
+- Newlib 1.9.0 `strtod.c` with `FLT_ROUNDS` set to 0 gives all three functions. In this version `strtodf`
+  calls `strtod`, which calls `_strtod_r`. The 1.10.0 wrapper calls `_strtod_r` directly.
+
 ## What still differs
 
 Known and unsolved, so that nobody has to find it twice:
 
 - `vec_set` with the constant loaded again for the second vector (`func_00302498`).
-- `lw`, `lh` or `lbu` with `%lo` in the delay slot of `jr` (`func_001A4260`, `func_0034D820`; 24 functions): here the compiler
-  puts the load before the `jr`.
-- `nop` after a call with the constant `0.0` as an argument, where the zero is loaded just before the call (`cvt` at 00397670; four functions of newlib with 15 KB:
-  `cvt`, `_vfprintf_r`, `_dtoa_r`, `_strtod_r`; also `__fixunssfdi`). Here the assembler moves the zero behind the call. No option or spelling is known.
 - `DIntr`: everything but the last branch is reached with `goto` and an aligned loop.
 - `lw $3,0($3)` in the place of `lui $3,%hi(table)` in front of a `switch`: an error of the assembler, not of the source. It
   depends on what stands before the function in the object file and goes away when the function is in one file with a function

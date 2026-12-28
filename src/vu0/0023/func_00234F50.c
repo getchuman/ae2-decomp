@@ -11,10 +11,10 @@ s32 func_00394048(s32, s32, s32);
 void func_002331B0(s32, s32);
 Handle func_0024A150(void);
 s32 func_002233D0(void);
-void func_0024CB90(s32, s32, s128, s128);
-s32 func_002352B8(Handle *, s128, s32, s128);
-void func_0024C158(s32, s32, s128);
-void func_0024C020(s32, s128);
+void WinCreate(s32, s32, s128, s128);
+s32 WinProcDanceApp(Handle *, s128, s32, s128);
+void WinSetRegularDrawKick(s32, s32, s128);
+void WinSetGroupName(s32, s128);
 void func_00234A00(s32);
 extern s128 D_00518CD0;
 extern s8 D_005354E8[];
@@ -70,9 +70,9 @@ void func_00234F50(s32 arg0) {
         HandleBits x, y;
         x.h = D_00518CB0[0];
         y.h = D_00518CC0[0];
-        func_0024CB90((s32) &g, (s32) func_002352B8, x.v, y.v);
-        func_0024C158((s32) &g, 0, 0);
-        func_0024C020((s32) &g, D_00518CD0);
+        WinCreate((s32) &g, (s32) WinProcDanceApp, x.v, y.v);
+        WinSetRegularDrawKick((s32) &g, 0, 0);
+        WinSetGroupName((s32) &g, D_00518CD0);
     }
     func_00234A00(arg0);
 }

@@ -82,3 +82,68 @@ s32 func_001141D0(s32 arg0) {
     }
     return state;
 }
+
+s32 func_001E4548(s32, f32);
+s32 func_001FE670(s32);
+s128 func_002C3370(void);
+
+s32 func_00114F08(s32 arg0) {
+    f32 distance;
+    s128 pos;
+    s32 work;
+    s32 cmd;
+    s32 owner;
+    s32 current;
+    s32 result;
+    s32 action;
+    s32 state;
+    s32 move;
+    s32 flags;
+
+    owner = func_001FEE50(arg0);
+    work = func_001FEE58(arg0);
+    current = func_001FE5C0(owner);
+    state = func_001FF128(arg0);
+    if (state == 5) {
+        move = 0;
+        cmd = low_word(script_arg(2));
+        if (cmd != 0x15) {
+            move = cmd != 0x17;
+        }
+        if ((move != 0) && (vec_equal(M2C_FIELD(current, s128 *, 0x20), D_004E6760[0]) != 0)) {
+            if (cmd != 8) {
+                func_00113138(owner);
+                M2C_FIELD(work, s32 *, 0x28) |= 4;
+            }
+        } else {
+            flags = 0x80;
+            action = low_word(script_arg(2));
+            if (action != 8) {
+                flags = 0x12;
+                if (action != 7) {
+                    flags = 2;
+                    if ((u32) (action - 3) >= 2U) {
+                        if (action == 1) {
+                            pos = func_002C3370();
+                            distance = low_float(vec_distance_xz(pos, mat_apply((void *) func_002087A8(M2C_FIELD(func_001FE690(owner), s32 *, 0)), vec_unit_w())));
+                            result = func_001E4548(func_001FE670(owner), distance);
+                            flags = 0xC;
+                            if (result != 2) {
+                                flags = (result == 1) ? 4 : 2;
+                            }
+                        } else {
+                            flags = 4;
+                        }
+                    }
+                }
+            }
+            M2C_FIELD(work, s32 *, 0x28) |= flags;
+        }
+        if (cmd == 0xB) {
+            M2C_FIELD(work, s32 *, 0x28) |= 0x100;
+        }
+        state = 4;
+        M2C_FIELD(work, s128 *, 0x10) = (s128) script_arg(5);
+    }
+    return state;
+}

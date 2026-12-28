@@ -368,10 +368,13 @@ unpack_d (FLO_union_type * src, fp_number_type * dst)
   else if (exp == EXPMAX)
     {
       /* Huge exponent*/
+      /* ae2-decomp: the EE version also sets a finite exponent here. */
+      dst->normal_exp = EXPBIAS;
       if (fraction == 0)
 	{
 	  /* Attached to a zero fraction - means infinity */
 	  dst->class = CLASS_INFINITY;
+          dst->fraction.ll = IMPLICIT_1;
 	}
       else
 	{
@@ -670,10 +673,12 @@ _fpmul_parts ( fp_number_type *  a,
        Assuming a widening multiply from DImode to TImode is not
        available, build one by hand.  */
     {
-      USItype nl = a->fraction.ll;
-      USItype nh = a->fraction.ll >> BITS_PER_SI;
-      USItype ml = b->fraction.ll;
-      USItype mh = b->fraction.ll >> BITS_PER_SI;
+      /* ae2-decomp: four calls to __muldi3 multiply 32-bit halves held
+         in 64-bit variables. The masks and shifts are visible in dpmul. */
+      UDItype nl = a->fraction.ll & 0xffffffffULL;
+      UDItype nh = a->fraction.ll >> BITS_PER_SI;
+      UDItype ml = b->fraction.ll & 0xffffffffULL;
+      UDItype mh = b->fraction.ll >> BITS_PER_SI;
       UDItype pp_ll = (UDItype) ml * nl;
       UDItype pp_hl = (UDItype) mh * nl;
       UDItype pp_lh = (UDItype) ml * nh;
@@ -683,11 +688,11 @@ _fpmul_parts ( fp_number_type *  a,
       UDItype ps_hh__ = pp_hl + pp_lh;
       if (ps_hh__ < pp_hl)
 	res2 += (UDItype)1 << BITS_PER_SI;
-      pp_hl = (UDItype)(USItype)ps_hh__ << BITS_PER_SI;
+      pp_hl = ps_hh__ << BITS_PER_SI;
       res0 = pp_ll + pp_hl;
       if (res0 < pp_ll)
 	res2++;
-      res2 += (ps_hh__ >> BITS_PER_SI) + pp_hh;
+      res2 += ((ps_hh__ >> BITS_PER_SI) & 0xffffffffULL) + pp_hh;
       high = res2;
       low = res0;
     }

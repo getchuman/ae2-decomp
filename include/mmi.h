@@ -145,6 +145,10 @@
 #define NEEDS_128_BITS(v) typedef char needs_128_bits[sizeof(v) == 16 ? 1 : -1]
 #define low_word(v) ({ s32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
 #define low_float(v) ({ f32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
+/* The low 64 bits of a 128-bit value.
+   matching device: the compiler does not write "or rd, rs, $0" for this, and no form in C gives it. The game has it 15 times in 10 functions,
+   always with a value that is 128 bits wide: from lq or qmfc2, a parameter, or a register that qfsrv uses next. func_001F6250 */
+#define low_long(v) ({ s64 r_; NEEDS_128_BITS(v); __asm__("or %0,%1,$0" : "=r"(r_) : "r"(v)); r_; })
 /* all ones if the vector is not zero, else 0. 298 functions show this block, always with these six instructions.
    The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference. The conditional
    move belongs to it: written as an if, the compiler moves other instructions in between. */

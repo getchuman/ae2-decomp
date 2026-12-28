@@ -5,11 +5,11 @@
 typedef struct { s64 id; s32 index; } H2;
 typedef union { H2 h; s128 v; } HU;
 typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
-s32 func_0024B0B8(H2);
+s32 WinGetLocalMem(H2);
 void func_0026B578(H2, s128);
 
 void func_0026A918(H2 a, s32 arg1, s128 arg2) {
-    s32 n = func_0024B0B8(a);
+    s32 n = WinGetLocalMem(a);
     VU v;
     f32 x;
     v.v = arg2;

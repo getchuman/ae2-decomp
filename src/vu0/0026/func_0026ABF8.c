@@ -3,11 +3,11 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_0024B0B8(s32);
+s32 WinGetLocalMem(s32);
 #include "handle.h"
 
 void func_0026ABF8(Handle arg0, s128 arg1) {
-    s32 o = func_0024B0B8((s32) &arg0);
+    s32 o = WinGetLocalMem((s32) &arg0);
     VecUnion v;
     s128 *p;
     v.v = arg1;

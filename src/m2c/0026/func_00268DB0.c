@@ -7,10 +7,10 @@ void func_002466B0(void);
 void func_00350968(s32);
 void func_00192BD8(s128);
 void func_001B58B0(s32);
-void func_0024CB90(s32, s32, s128, s128);
-s32 func_00268C60();
-void func_0024C158(s32, s32, s128);
-void func_0024C020(s32, s128);
+void WinCreate(s32, s32, s128, s128);
+s32 WinProcGameOver();
+void WinSetRegularDrawKick(s32, s32, s128);
+void WinSetGroupName(s32, s128);
 extern s128 D_0051D280;
 extern s128 D_0051D290;
 extern s128 D_0051D2C0;
@@ -30,7 +30,7 @@ void func_00268DB0(void) {
     func_00192BD8(D_0051D290);
     x.h = D_0051D2A0[0];
     y.h = D_0051D2B0[0];
-    func_0024CB90((s32) &t, (s32) func_00268C60, x.v, y.v);
-    func_0024C158((s32) &t, 0, 0);
-    func_0024C020((s32) &t, D_0051D2C0);
+    WinCreate((s32) &t, (s32) WinProcGameOver, x.v, y.v);
+    WinSetRegularDrawKick((s32) &t, 0, 0);
+    WinSetGroupName((s32) &t, D_0051D2C0);
 }

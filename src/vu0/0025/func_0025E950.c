@@ -12,9 +12,9 @@ void func_002492D0(s32, s128);
 void func_00249840(s32, s128);
 void func_00249898(s32);
 void func_002499A8(s32, s128);
-void func_0024C1D0(s32, s128);
-void func_0024C240(s32, s128);
-void func_0024C828(s32, s128);
+void WinSetPos(s32, s128);
+void WinSetSize(s32, s128);
+void WinSetMargin(s32, s128);
 void func_0025E960(s32, s32);
 extern M2C_UNK D_0051BC30[];
 extern M2C_UNK D_0051BC40[];
@@ -89,9 +89,9 @@ void func_0025FA20(s32 arg0) {
             func_00248FD8(temp_s2, vec_set(0.07f, 0.015f, 0.085f, 0.0f));
             func_00249840(temp_s2, vec_set(0.035f, 0.035f, 0.0f, 0.0f));
             g_ = func_00249260(temp_s2);
-            func_0024C1D0((s32) &g_, vec_set(0.24f, 0.52f, 0.0f, 0.0f));
-            func_0024C240((s32) &g_, vec_set(0.468184f, 0.429319f, 0.0f, 0.0f));
-            func_0024C828((s32) &g_, vec_set(0.045f, 0.015f, 0.0f, 0.0f));
+            WinSetPos((s32) &g_, vec_set(0.24f, 0.52f, 0.0f, 0.0f));
+            WinSetSize((s32) &g_, vec_set(0.468184f, 0.429319f, 0.0f, 0.0f));
+            WinSetMargin((s32) &g_, vec_set(0.045f, 0.015f, 0.0f, 0.0f));
             func_002499A8(temp_s2, M2C_FIELD((void *)D_0051BC80, s128 *, 0));
             func_0025E950(arg0, 0x69);
         }

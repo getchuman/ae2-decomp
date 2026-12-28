@@ -18,8 +18,7 @@ Known libraries that the game was linked with. Everything here is checked by `to
 **Where the sources come from.** Except Lua, zlib and the files that [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) lists as written
 here, all come from [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) (Ape Escape 3), which has them from newlib and GCC or reconstructed
 them. Ape Escape 2 is older, so not every one fits: only files whose functions are identical here are included. newlib and libgcc are older
-in this game than in their folder's name; the files are those that did not change in between, except `findfp.c` with a change marked
-`ae2-decomp:`.
+in this game than in their folder's name; the files are those that did not change in between, with local changes identified in the third-party notices.
 
 **Addresses in names.** A name like `D_0053A1C0` holds the address in this game. The addresses of Ape Escape 3 were replaced by comparing the
 compiled code with the game: every reference of all files together has to lead to one address per name.
@@ -29,5 +28,4 @@ one shared macro (`include/ee_kernel_traps.h`). The number identifies the call, 
 the same order. `config/original_asm.txt` lists the stubs, and `tools/progress.py` says how many of the matched functions they are.
 
 **Left out for now.** `DIntr` (003A5420) differs in its last
-branch. Kernel call 0 (0039C700) is not included, because the compiler writes the number 0 with another instruction. newlib's `vfprintf`, `dtoa`, `vfscanf` and `strtod`
-differ in the same detail, see [matching-notes.md](../../docs/matching-notes.md). `abort` (00391D70) is identical too, but the split joins it with the function after it, `atexit`.
+branch. Kernel call 0 (0039C700) is not included, because the compiler writes the number 0 with another instruction. For the assembler option used by the other conversions, see [matching-notes.md](../../docs/matching-notes.md). `abort` (00391D70) is identical too, but the split joins it with the function after it, `atexit`.

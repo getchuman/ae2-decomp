@@ -20,4 +20,12 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 #define NULL 0
 #endif
 
+/*
+ * matching device: tells the assembler the size of a table that the original has in the same source file as the function. Without a size
+ * the assembler takes an unknown symbol for small data and leaves the load `lw reg,%lo(table)(reg)` in front of a jal; when it knows that the
+ * table is large, it moves the load into the delay slot, as in the game. The contents are not here. ae3-decomp declares such data without
+ * contents (`const State D_X;`), but here the size then comes after the code and has no effect. 9 functions show it: func_002605F0
+ */
+#define TABLE_IN_THIS_FILE(table, size) __asm__(".extern " #table "," #size)
+
 #endif

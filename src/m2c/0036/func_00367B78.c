@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_00369170(s32);
+f64 __ieee754_sqrt(f64);
 
-s32 func_00367B78(s32 arg0) {
-    return func_00369170(arg0);
+f64 func_00367B78(f64 x) {
+    return __ieee754_sqrt(x);
 }

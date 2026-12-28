@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001958C0(s32, s32);
+void scan_1byte_code(s32, s32);
 void func_00195CE8(s32);
 void func_00196A90(s32);
 extern M2C_UNK D_003DCEE0[];
@@ -24,7 +24,7 @@ void func_00193DB0(void) {
                     for (var_s1 = 0; var_s1 < 3; var_s1++) {
                         func_00195CE8((s32) var_s0);
                         temp_a1 = var_s1;
-                        func_001958C0((s32) var_s0, temp_a1);
+                        scan_1byte_code((s32) var_s0, temp_a1);
                     }
                     if (M2C_FIELD(var_s0, s32 *, 0x70) != 0) {
                         func_00196A90((s32) var_s0);

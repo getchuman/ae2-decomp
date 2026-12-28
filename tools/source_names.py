@@ -50,9 +50,9 @@ def run(line, registers):
 def calls(text, strings):
     lines, function, registers = text.split("\n"), None, {}
     for number, line in enumerate(lines):
-        start = re.match(r"glabel func_([0-9A-F]{8})", line)
-        if start:
-            function, registers = start.group(1), {}
+        if line.startswith("glabel "):  # the name may be func_XXXXXXXX or a real one: the address stands in the first instruction
+            start = re.search(r"/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/", "\n".join(lines[number:number + 4]))
+            function, registers = start.group(1) if start else None, {}
             continue
         if not re.search(rf"\bjal\s+func_{CALL}\b", line):
             run(line, registers)
@@ -69,7 +69,7 @@ def main():
         sys.exit(__doc__)
     strings = Strings(Elf(pathlib.Path(sys.argv[1]).read_bytes()))
     for function, file, line, name in calls(pathlib.Path(sys.argv[2] if len(sys.argv) == 3 else "asm/1000.s").read_text(), strings):
-        print(f"func_{function}  {file or '?':16} {line or '?':>6}  {name or '?'}")
+        print(f"{function}  {file or '?':16} {line or '?':>6}  {name or '?'}")
 
 
 if __name__ == "__main__":
