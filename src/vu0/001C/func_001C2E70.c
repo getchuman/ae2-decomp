@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
+
 extern s128 D_00501ED0;
 void func_001C2D68(s32);
 void func_00207D88(s32, s128);
@@ -74,6 +75,19 @@ static inline void update_position(s32 arg0) {
     func_00207D68(M2C_FIELD(arg0, s32 *, 0x40), pcpyld(upper, updated));
 }
 
+typedef struct {
+    u8 pad[0x40];
+    void *model;
+    u8 reserved[0x14];
+    s32 state, frame;
+} Actor;
+
+extern void func_002096A8(void *);
+extern void func_002096B0(void *);
+extern void func_001C2B20(Actor *);
+extern s32 func_001C2BC0(Actor *, s128);
+extern s64 func_001C3148(Actor *, s128);
+
 s32 func_001C2E70(s32 arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x5C) == 0) {
         func_00208480(M2C_FIELD(arg0, s32 *, 0x40), D_00501ED0);
@@ -90,4 +104,35 @@ s32 func_001C2E70(s32 arg0) {
     }
     func_00208198(M2C_FIELD(arg0, s32 *, 0x40), 0);
     return 1;
+}
+
+void func_001C3350(Actor *a, s128 pos) {
+    s32 step;
+    func_002096A8(a->model);
+    func_001C2B20(a);
+    for (;;) {
+        /* Reuse the object argument across state dispatch. */
+        Actor *current = a;
+        if (a->state == 0) {
+            step = func_001C2BC0(current, pos);
+        } else if (a->state == 1) {
+            /* Preserve the separate middle state call. */
+            do {
+
+                step = func_001C2E70(a);
+            } while (0);
+        } else {
+            step = func_001C3148(current, pos);
+        }
+        if (!step) {
+            break;
+        }
+        a->frame = 0;
+        a->state += step;
+    }
+    /* Preserve the final frame update before the tail call. */
+    do {
+        a->frame++;
+    } while (0);
+    func_002096B0(a->model);
 }

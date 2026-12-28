@@ -1,34 +1,22 @@
 #include "common.h"
+#include "m2c_macros.h"
 
-typedef struct { s32 result; } State;
-typedef struct { u8 bytes[4]; } Bytes;
+typedef struct {
+    s32 word;
+} __attribute__((packed)) Args;
+s32 func_001FEE58(s32) __attribute__((pure));
+void func_00104768(s32, s128, s32);
+s32 func_001E44B8(s32);
 
-extern void *func_001FEE58(void *);
-extern void func_00104768(void *, s128, s32);
-extern s32 func_001E44B8(s32);
+s32 func_0011ECE0(s32 arg0) {
+    s32 self = func_001FEE58(arg0);
+    Args args = *(Args *)func_001FEE58(arg0);
 
-s32 func_0011ECE0(void *obj) {
-    /* Keep the packed copy in memory until consumed. */
-    volatile union {
-        Bytes bytes;
-        s32 word[1];
-    } p;
-    s32 mode;
-    s32 flags;
-    State *s = func_001FEE58(obj);
-
-    /* Empty asms match the object move, flag branch and epilogue scheduling. */
-    p.bytes = *(Bytes *)func_001FEE58(obj);
-    __asm__("" : "+r"(obj));
-    func_00104768(obj, 0, p.word[0]);
-    flags = p.word[0] & 4;
-    __asm__ volatile("" : : "r"(flags));
-    mode = 0;
-    if (flags) {
-        mode = 1;
-        __asm__("" : : "r"(mode));
+    func_00104768(arg0, 0, args.word);
+    if (args.word & 4) {
+        M2C_FIELD(self, s32 *, 0) = func_001E44B8(1);
+    } else {
+        M2C_FIELD(self, s32 *, 0) = func_001E44B8(0);
     }
-    s->result = func_001E44B8(mode);
-    __asm__ volatile("" : : "r"(s));
     return 1;
 }
