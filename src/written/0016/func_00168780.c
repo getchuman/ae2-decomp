@@ -26,13 +26,11 @@ void func_00168780(s32 arg0, s128 arg1) {
     s128 diff;
     s128 temp_s0_2;
     s128 position;
-    s128 rotated;
     s32 object;
     s32 actor;
     s32 count;
     s32 i;
-    /* Matching device: preserve the vector registers assigned to both differences. */
-    register s128 move __asm__("$16");
+    s128 move;
     actor = M2C_FIELD(arg0, s32 *, 0);
     temp_s0 = func_00138B18(actor, M2C_FIELD((void *)D_004F3ED0, s128 *, 0));
     angle = func_0017C5F8(func_0017C3B0(temp_s0, func_00138B18(actor, M2C_FIELD((void *)D_004F3EE0, s128 *, 0))), M2C_FIELD(arg0, s128 *, 0xB80));
@@ -43,10 +41,10 @@ void func_00168780(s32 arg0, s128 arg1) {
         object = objects[i];
         position = func_001DA888(object);
         diff = vec_sub(position, func_00138B18(actor, M2C_FIELD((void *)D_004F3F00, s128 *, 0)));
-        rotated = func_0017CAC8(diff, angle * temp_f22 * temp_f21);
-        temp_s0_2 = vec_add(rotated, func_00138B18(actor, M2C_FIELD((void *)D_004F3F10, s128 *, 0)));
+        move = func_0017CAC8(diff, (angle * temp_f22) * temp_f21);
+        temp_s0_2 = vec_add(move, func_00138B18(actor, M2C_FIELD((void *) D_004F3F10, s128 *, 0)));
         move = vec_sub(temp_s0_2, func_001DA888(object));
-        __asm__ volatile("" : "+r"(move));
+
         func_0017EE48(object, vec_add(arg1, move));
     }
 }

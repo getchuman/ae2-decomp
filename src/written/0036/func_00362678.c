@@ -5,7 +5,6 @@
 #include "vu0.h"
 
 s32 func_00362678(void *arg0, f32 fparg0) {
-    /* Matching device: keep the adjusted position in v1. */
     s128 adjusted;
     s128 offset;
     f32 height;
@@ -27,9 +26,8 @@ s32 func_00362678(void *arg0, f32 fparg0) {
     if (radius < distance.f[0]) {
         offset = vec_sub(position, center.v);
         height = M2C_MEMBER(arg0, f32 *, 0x144);
-        scaled = vec_scale(offset, radius / distance.f[0]);
-        adjusted = vec_add(center.v, scaled);
-        __asm__("" : "+r"(adjusted));
+        adjusted = vec_add(center.v, vec_scale(offset, radius / distance.f[0]));
+
         M2C_MEMBER(arg0, VecUnion *, 0x140).v = ((vec_with_y((adjusted), height)));
         return 1;
     }

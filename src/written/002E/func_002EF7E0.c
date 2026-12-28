@@ -42,17 +42,16 @@ dispatch:
     case 0: {
         s128 first = vec_set(0.15f, 0.4f, 0.0f, 0.0f);
         s128 second = vec_set(0.7f, 0.4f, 0.0f, 0.0f);
-        /* Matching device: retain the unsigned base and the order of the two returned halves. */
         u32 base = arg0;
         void *data;
         Pair64 h_;
         offset = slot * 0x10;
         data = (void *)D_004D6620 + offset;
 
-        offset = base + (offset + 0x90);
         h_ = func_00238348(M2C_FIELD(data, s128 *, 0), first, second);
+        offset = base + (offset + 0x90);
         {
-            register s64 b __asm__("$4") = h_.b;
+            s64 b = h_.b;
             s64 a = h_.a;
             M2C_FIELD(offset, Pair64 *, 0).b = b;
             M2C_FIELD(offset, Pair64 *, 0).a = a;

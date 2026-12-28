@@ -29,13 +29,11 @@ extern f32 D_00535250;
 
 void func_0020D6F0(void) {
     union { s128 v; s32 w[4]; } sp0;
-    /* Retain the fade calculation in the original FPU registers. */
-    register f32 frames __asm__("$f3");
-    register f32 rate __asm__("$f0");
+    f32 frames;
+    f32 rate;
     f32 zero;
     f32 full;
     f32 factor;
-    f32 var_f3;
     s32 temp_v0;
 
     switch (D_003EE4F0.f8) {
@@ -63,15 +61,15 @@ void func_0020D6F0(void) {
         full = 100.0f;
         frames = (f32)temp_v0;
         zero = 0.0f;
-        var_f3 = full - frames * rate;
+        frames = full - (frames * rate);
         D_003EE4F0.f11C = temp_v0;
-        if (var_f3 < zero) {
-            var_f3 = zero;
+        if (frames < zero) {
+        frames = zero;
         }
         factor = 0.01f;
-        var_f3 = var_f3 * factor;
-        D_003DD270.f10 = (f32) (var_f3 * 256.0f);
-        D_003DD270.f14 = (f32) (var_f3 * 224.0f);
+        frames = frames * factor;
+        D_003DD270.f10 = (f32) (frames * 256.0f);
+        D_003DD270.f14 = (f32) (frames * 224.0f);
         func_0019FAE8(0);
         func_00192E70(0x6E);
         if (D_003EE4F0.f11C == 0x3C) {

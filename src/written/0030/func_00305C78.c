@@ -7,12 +7,10 @@
 #define POS M2C_MEMBER(obj, s128 *, 0x1E0)
 
 s32 func_00305C78(void *obj, int decay) {
-    /* Matching device: keep the scale input in v1 and a distinct exit for the stopped case. */
-    register s128 v __asm__("$3");
+    s128 v;
 
     if (!decay) {
-        v = vec_with_y(vec_random(), 0.0f);
-        POS = vec_scale(v, SPEED);
+        POS = vec_scale(vec_with_y(vec_random(), 0.0f), SPEED);
         SPEED += (0.49999998f - SPEED) * 0.15000004f;
     } else if (SPEED > 0.001f) {
         SPEED *= 0.85f;

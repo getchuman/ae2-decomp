@@ -28,12 +28,11 @@ void func_00254830(s32 arg0, s32 arg1) {
     s32 offset;
     void *position;
     s32 j;
-    /* Matching device: reuse a2 for the comparison in the count loop. */
-    register s32 one __asm__("$6");
+    s32 one;
     s32 remaining;
     s32 entryOffset;
     s32 i;
-    u16 state;
+    s64 state;
 
     offset = arg1 * 0x2200 + 0x37FE0;
     position = (void *)(arg0 + offset);

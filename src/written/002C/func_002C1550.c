@@ -18,14 +18,13 @@ extern M2C_UNK D_0051FA70[];
 typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_002C1550(s32 arg0) {
-    /* Matching device: retain the packed endpoint in v0 for the copy to a1. */
     VecUnion position;
     s128 direction;
     VecUnion offset;
     s128 hit;
     s128 normal;
     s128 start;
-    register s128 end __asm__("$2");
+    s128 end;
     s128 target;
     s32 result;
 
@@ -40,7 +39,7 @@ void func_002C1550(s32 arg0) {
     start = M2C_FIELD(arg0, Vector *, 0x8A0).q;
     position.v = end;
     target = por_0b(end);
-    result = func_001D3CE0(start, target, (s32) &hit, (s32) &normal, 7, 0);
+    result = func_001D3CE0(start, end, (s32) (&hit), (s32) (&normal), 7, 0);
     if (result == 1) {
         s128 origin = M2C_FIELD(arg0, Vector *, 0x8A0).q;
         /* Keep this load before the store to the local position. */

@@ -2,7 +2,7 @@
 #include "mmi.h"
 
 typedef union { s64 halves[2]; s128 v; } Key;
-Key *func_0024A150(Key *);
+void func_0024A150(Key *);
 void func_0025E538(Key *);
 
 void func_0025D908(void *obj, Key *source) {
@@ -17,9 +17,8 @@ void func_0025D908(void *obj, Key *source) {
     i = 0;
     do {
         if (vec_equal(slot->v, key.v)) {
-            /* Matching device: preserve the register order of the two key halves. */
-            register s64 first __asm__("$2");
-            register s64 second __asm__("$3");
+            s64 first;
+            s64 second;
             func_0025E538(slot);
             func_0024A150(&blank);
             first = blank.halves[0];

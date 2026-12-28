@@ -39,20 +39,17 @@ s32 func_001B8A98(void) {
         func_001B8A30(D_00540680, 0x8000);
         func_001C7048(D_00540680, p->length);
         func_001B89C0(D_00540680, p->address, p->length);
-        mask = 1ULL << voice;
         {
-            /* Match the buffered byte count register. */
-            register s32 n __asm__("$3") = p->length;
+            s32 n = p->length;
             p->remaining = n;
         }
         func_0037DBB0(&p->voice);
         func_0037DDF0(p->output);
         {
-            /* Preserve the pitch argument register. */
-            register s32 rate __asm__("$5") = 44100;
-            func_0037DD78(mask, rate);
+            s32 rate = 44100;
+            func_0037DD78(1ULL << voice, rate);
         }
-        func_0037DCF0(mask, p->volume, p->volume);
+        func_0037DCF0(1ULL << voice, p->volume, p->volume);
         p->state = 1;
         p->cursor = 0;
     }

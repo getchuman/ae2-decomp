@@ -3,7 +3,7 @@
 
 typedef struct { s64 lo, hi; } Pair64;
 
-s32 func_0024A150(s32);
+void func_0024A150(s32);
 s32 func_0024B0B8(s32);
 s32 func_0024DC20(s32);
 s32 func_0025D780(s32, s32, s32, s32);
@@ -23,12 +23,11 @@ void func_0025D498(s32 obj) {
     s32 child;
     s128 *positions;
 
-    /* Matching device: keep low handle words and table base in v0, second buffer address in s2. */
     slot = (void *) obj + 0x3AD70;
     for (i = 0; i < 32; i++) {
         func_0024A150((s32) &first);
         {
-            register s64 low __asm__("$2") = first.lo;
+            s64 low = first.lo;
             s64 high = first.hi;
 
             M2C_FIELD(slot, s64 *, 0) = low;
@@ -42,7 +41,7 @@ void func_0025D498(s32 obj) {
         for (i = 0; i < 32; i++) {
             func_0024A150((s32) buf);
             {
-                register s64 low __asm__("$2") = second.lo;
+                s64 low = second.lo;
                 s64 high = second.hi;
 
                 M2C_FIELD(slot, s64 *, 0) = low;
@@ -87,7 +86,6 @@ void func_0025D498(s32 obj) {
             other = func_0025D858(obj, 0x9C);
             func_0025E578(&other, M2C_FIELD(entry, s128 *, 0));
             child = func_0024B0B8((s32) &other);
-            /* Preserve the vector store before loading the next scalar. */
             M2C_FIELD(child, volatile s128 *, 0x70) = M2C_FIELD(entry, s128 *, 0x20);
             M2C_FIELD(child, f32 *, 0x80) = M2C_FIELD(entry, volatile f32 *, 0x30);
             break;

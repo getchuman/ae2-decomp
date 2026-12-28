@@ -8,14 +8,13 @@ s128 func_001DBA18(s32);
 
 s128 func_001C5F40(s128 point) {
     s64 contacts[32];
-    /* Matching device: keep the contact cursor in s2. */
-    register s64 *p __asm__("$18");
+    s64 *p;
     s32 count = func_001D3428(point, 0x80, contacts, 32, 0.0f);
     s32 i, id;
     f32 y;
 
-    p = contacts;
     i = 0;
+    p = contacts;
     for (;;) {
         if (i == count) return 0;
         id = (s32)*p++;

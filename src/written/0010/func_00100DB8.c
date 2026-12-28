@@ -18,6 +18,7 @@ f32 func_00207D80(s32) __attribute__((pure));
 s32 func_00208480(s32, s128);
 
 s32 func_00100DB8(s32 arg0) {
+    s128 t0;
     union { Words12 words; s128 v[3]; } params;
     s128 *p;
     s32 self = func_001FEE50(arg0);
@@ -25,8 +26,7 @@ s32 func_00100DB8(s32 arg0) {
     s32 work = func_001FEE58(arg0);
     s32 speeds = func_001FE5C0(self);
     s32 body = func_001FE678(self);
-    /* Matching device: keep the ground probe result in a0 through the distance calculation. */
-    register s128 target __asm__("$4");
+    s128 target;
     s128 dir;
     f32 distance;
     f32 z, x, yaw, delta, diff;
@@ -37,7 +37,8 @@ s32 func_00100DB8(s32 arg0) {
     target = find_ground(params.v[0], 35.0f);
     M2C_FIELD(work, s128 *, 0x10) = target;
     M2C_FIELD(work, s128 *, 0x20) = p[1];
-    distance = vec_x(vec_distance(M2C_FIELD(work, s128 *, 0), target));
+    t0 = target;
+    distance = vec_x(vec_distance(M2C_FIELD(work, s128 *, 0), t0));
     M2C_FIELD(work, f32 *, 0x30) = func_00207D80(body);
     dir = p[1];
     z = low_float(pcpyud_a0(dir));

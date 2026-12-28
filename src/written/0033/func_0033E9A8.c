@@ -11,13 +11,11 @@ void func_0033EBF0(s32, s32);
 
 extern M2C_UNK D_004DE800[];
 
-
 s128 func_0033E9A8(s32 arg0, s32 arg1, s128 arg2) {
     s8 *table;
     f32 w;
     s32 offset;
-    /* Matching device: load the count in a1 before setting up a0. */
-    register s32 count __asm__("$5");
+    s32 count;
     f32 depth;
     f32 phase;
     f32 size;
@@ -29,17 +27,16 @@ s128 func_0033E9A8(s32 arg0, s32 arg1, s128 arg2) {
     s32 index;
     void *item;
 
-
     state = arg1;
     func_00339AB0(arg0, arg1, 0, 0);
     if (M2C_FIELD(state, s32 *, 0x2E4) == 4) {
         index = 0;
         count = 0x28;
         func_003332F0(3, count, 0.75f, 0.9f);
-        tau = 6.2831851f;
         func_0033EBF0(state, 0x64);
         w = 1.0f;
         table = (void *)D_004DE800;
+        tau = 6.2831851f;
         item = (void *)(state + 0x528);
         do {
             phase = 3.141593f - (((f32) (index - M2C_FIELD(state, s32 *, 0x4FC)) - M2C_FIELD(state, f32 *, 0x4F8)) * tau * 0.08333333f);

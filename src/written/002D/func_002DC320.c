@@ -13,8 +13,7 @@ void func_002DC320(s32 arg0) {
     s32 temp_a4;
     s32 temp_v0;
     s32 temp_v1;
-    /* Matching device to put the flag copy in the floating-point branch delay slot. */
-    register s32 mask __asm__("$2");
+    s64 mask;
 
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x84), s32 *, 0x68) = 0;
     temp_v0 = func_00317FB0();
