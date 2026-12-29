@@ -16,10 +16,10 @@ extern s32 D_004D5858[];
 extern s32 D_004D5858[];
 extern M2C_UNK D_004D5858[];
 s128 func_001A41B0(s32);
-s32 func_001C8280(f32, s128, s32);
+s32 func_001C8280(s128, f32, s32);
 
 void func_002B3F70(s32 arg0, s32 arg1, f32 arg2) {
     if ((u32) arg1 < 0x11) {
-        func_001C8280(arg2, func_001A41B0(D_004D5858[arg1 * 2]), 0);
+        func_001C8280(func_001A41B0(D_004D5858[arg1 * 2]), arg2, 0);
     }
 }

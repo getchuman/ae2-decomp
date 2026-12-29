@@ -17,7 +17,7 @@ f32 func_00138500(s32, s128);
 void func_00138FA8(s32, s32);
 void func_001395D8(s32, s128, f32);
 void func_00139768(s32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139980(s32);
 s32 func_00139998(s32);
 s128 func_001399B0(s32);
@@ -99,7 +99,7 @@ void func_0014C990(s32 arg0) {
     case 4:
         temp_s0 = vec_with_y(func_0017C778(), 110.0f);
         if (func_0017E918(temp_s0, vec_with_y(func_001383B8(temp_s2), 110.0f)) == 0) {
-            func_001398A8(temp_s2, func_0017C778(), 1, M2C_FIELD(arg0, f32 *, 0x60));
+            func_001398A8(temp_s2, func_0017C778(), M2C_FIELD(arg0, f32 *, 0x60), 1);
             func_00138FA8(temp_s2, 0);
             M2C_FIELD(arg0, u32 *, 8) = M2C_FIELD(arg0, u32 *, 8) + 1;
             break;
@@ -146,7 +146,7 @@ void func_0014C990(s32 arg0) {
         if (func_00137DE8(temp_s2) == 0) {
             temp_s0_2 = M2C_FIELD(arg0, s128 *, 0x5C0);
             func_00137CF8(temp_s2, M2C_FIELD(arg0, s128 *, 0x270), 3, 0xA);
-            func_001398A8(temp_s2, temp_s0_2, 0, M2C_FIELD(arg0, f32 *, 0x60));
+            func_001398A8(temp_s2, temp_s0_2, M2C_FIELD(arg0, f32 *, 0x60), 0);
             func_00138470(temp_s2, vec_with_z((s128) 0, 1.0f));
             M2C_FIELD(arg0, u32 *, 8) = M2C_FIELD(arg0, u32 *, 8) + 1;
             break;

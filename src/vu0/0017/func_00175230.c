@@ -38,7 +38,7 @@ s32 func_0017E9F8(s128);
 s32 func_001BCD90(void);
 s128 func_001DA888(s32);
 void func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
-void func_00139858(s32, f32, s128, s32);
+void func_00139858(s32, s128, f32, s32);
 extern s128 D_004F6430[];
 
 void func_00175230(s32 arg0, s32 arg1) {
@@ -68,7 +68,7 @@ void func_00175230(s32 arg0, s32 arg1) {
             if (func_00137DE8(who) == 0) {
                 func_001788B8(arg1);
             }
-            func_00139858(who, rate, to, 0);
+            func_00139858(who, to, rate, 0);
             func_00138FA8(who, 0);
             func_0013EB08(ball, to, 0.0f, 0.0f, M2C_FIELD(arg1, f32 *, 0x5C) / rate, 0, 0, 0);
             func_0017A2C0(arg1);
@@ -111,7 +111,7 @@ void func_00175230(s32 arg0, s32 arg1) {
         break;
     case 6:
         to = func_001DA888(func_0017E9F8(D_004F6430[0]));
-        func_00139858(who, 2.0f * M2C_FIELD(arg1, f32 *, 0x68), to, 0);
+        func_00139858(who, to, 2.0f * M2C_FIELD(arg1, f32 *, 0x68), 0);
         func_00138FA8(who, 0);
         func_00137CF8(who, M2C_FIELD(arg1, s128 *, 0x110), -1, 0xA);
         func_00137C10(who);

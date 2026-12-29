@@ -12,7 +12,7 @@ s32 func_00137E30(s32, s32);
 s128 func_001383B8(s32);
 void func_00139740(s32, s128);
 s32 func_001397C8(s32, s128, f32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 s32 func_00139998(s32);
 void func_0013D2D8(s32);
 void func_00156708(s32, s32, s32, s32);
@@ -70,7 +70,7 @@ void func_001553C0(s32 arg0, s32 arg1) {
 
         func_001397C8(who, to, 4.0f);
         if (func_00137DE8(who) == 0) {
-            func_001398A8(who, to, 0, M2C_FIELD(arg1, f32 *, 0x44));
+            func_001398A8(who, to, M2C_FIELD(arg1, f32 *, 0x44), 0);
             {
                 register s32 a2 __asm__("$6");
                 register s32 a3 __asm__("$7");

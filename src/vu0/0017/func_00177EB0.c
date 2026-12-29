@@ -13,7 +13,7 @@ s32 func_001385B0(s32, s128);
 void func_00138FA8(s32, s32);
 void func_00139768(s32);
 s32 func_001397C8(s32, s128, f32);
-void func_00139858(s32, s128, s32, f32);
+void func_00139858(s32, s128, f32, s32);
 s32 func_00139998(s32);
 void func_0013D420(s32, s128, s128, s128);
 void func_0013D548(s32, s128);
@@ -105,7 +105,7 @@ void func_00177EB0(s32 arg0, s32 arg1) {
         M2C_FIELD(arg1, s32 *, 0xC) = temp_v0_2;
         if (temp_v0_2 <= 0) {
             func_00137CF8(temp_s1, M2C_FIELD(arg1, s128 *, 0x170), 1, 0xA);
-            func_00139858(temp_s1, M2C_FIELD(arg1, s128 *, 0x5C0), 0, 1.0f);
+            func_00139858(temp_s1, M2C_FIELD(arg1, s128 *, 0x5C0), 1.0f, 0);
             func_00138FA8(temp_s1, 0);
             M2C_FIELD(arg1, u32 *, 8) = (u32) (M2C_FIELD(arg1, u32 *, 8) + 1);
             return;

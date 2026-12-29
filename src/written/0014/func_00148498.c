@@ -13,7 +13,7 @@ f32 func_00138518(s32);
 f32 func_00138548(s32, s128);
 s32 func_00138F50(s32);
 void func_00138FA8(s32, s32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139938(s32, s128, s128, s32, f32);
 void func_00139980(s32);
 s32 func_00139998(s32);
@@ -89,7 +89,7 @@ block_10:
     if (arg1 != 0) {
         goto block_12;
     }
-    func_001398A8(actor, position, 0, fparg0);
+    func_001398A8(actor, position, fparg0, 0);
     func_00138FA8(actor, 0);
     goto block_13;
 block_12:

@@ -10,7 +10,7 @@ f32 func_00138500(s32, s128);
 s128 func_00138B18(s32, s128);
 s32 func_00138ED0(s32);
 void func_00138FA8(s32, s32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139A10(s32, f32, f32);
 f32 func_00139A80(s32);
 s32 func_0013CFE0(s32);
@@ -45,7 +45,7 @@ void func_00146500(s32 arg0, s32 arg1) {
         temp_s0 = func_00148C88(arg1);
         func_00139A10(temp_s1, 20.0f, 2.4f);
         temp_f20 = func_00138500(temp_s1, temp_s0);
-        func_001398A8(temp_s1, temp_s0, 1, temp_f20 / func_00139A80(temp_s1));
+        func_001398A8(temp_s1, temp_s0, temp_f20 / func_00139A80(temp_s1), 1);
         func_00138FA8(temp_s1, 0);
         func_001482C8(temp_s1, M2C_FIELD(arg1, s128 *, 0x210), 1, M2C_FIELD(arg1, f32 *, 0x2D4));
         func_00137DC8(temp_s1, 0x29);

@@ -9,7 +9,7 @@ s128 func_001383C0(s32);
 f32 func_00138500(s32, s128);
 s32 func_001385D0(s32, f32);
 void func_00139580(s32, f32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139A10(s32, f32, f32);
 f32 func_00139A80(s32);
 s32 func_00139A98(s32);
@@ -50,7 +50,7 @@ void func_001478C0(s32 arg0) {
     case 0:
         func_00139A10(temp_s1, M2C_FIELD(arg0, f32 *, 0x84), M2C_FIELD(arg0, f32 *, 0x88));
         temp_f20 = func_00138500(temp_s1, temp_s2);
-        func_001398A8(temp_s1, temp_s2, 0, temp_f20 / (func_00139A80(temp_s1) * 0.5f));
+        func_001398A8(temp_s1, temp_s2, temp_f20 / (func_00139A80(temp_s1) * 0.5f), 0);
         func_00281290(M2C_FIELD((void *)D_004EEB20, s128 *, 0), func_001383B8(temp_s1));
         if (random_below(2) != 0) {
             pick_ = 0x304;

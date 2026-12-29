@@ -9,7 +9,7 @@ s32 func_00137DE8(s32);
 s32 func_00137DF0(s32);
 s128 func_001383B8(s32);
 s128 func_00138468(s32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 s32 func_00139998(s32);
 s32 func_0013A8C0(s32, s128, f32);
 void func_0013B070(s32, s128);
@@ -45,7 +45,7 @@ void func_0015BF90(s32 arg0, s32 arg1) {
         break;
     case 1:
         if (func_00137DF0(actor)) {
-            func_001398A8(actor, func_0017C778(), 1, M2C_FIELD(arg1, f32 *, 0x28));
+            func_001398A8(actor, func_0017C778(), M2C_FIELD(arg1, f32 *, 0x28), 1);
             func_001B79C0(M2C_FIELD(arg1, s32 *, 0x674));
             M2C_FIELD(arg1, s32 *, 8)++;
         }

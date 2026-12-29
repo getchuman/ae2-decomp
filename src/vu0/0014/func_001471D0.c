@@ -26,7 +26,7 @@ s32 func_00138F50(s32);
 void func_00138FA8(s32, s32);
 s32 func_00139518(s32, f32);
 void func_00139740(s32, s128);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139980(s32);
 void func_00139A10(s32, f32, f32);
 f32 func_00139A80(s32);
@@ -80,7 +80,7 @@ void func_001471D0(s32 arg0) {
             func_00148428(who);
             func_00139A10(who, M2C_FIELD(arg0, f32 *, 0x68), M2C_FIELD(arg0, f32 *, 0x6C));
             far = func_00138500(who, goal);
-            func_001398A8(who, goal, 1, far / (func_00139A80(who) * 0.5f));
+            func_001398A8(who, goal, far / (func_00139A80(who) * 0.5f), 1);
             func_00138FA8(who, 0);
             M2C_FIELD(arg0, s32 *, 0x3D4) = 0;
             func_00281290(D_004EEAC0[0], func_001383B8(who));

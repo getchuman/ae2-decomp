@@ -10,7 +10,7 @@ s128 func_001383B8(s32);
 f32 func_00138548(s32, s128);
 s32 func_00138F50(s32);
 void func_00139768(s32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 s32 func_0013D1E0(s32);
 s128 func_0017C3B0(s128, s128);
 f32 func_0017C4C0(s128, s128);
@@ -76,7 +76,7 @@ void func_0015B5B0(s32 arg0, s32 arg1) {
         }
     }
     if (2.9999998f <= func_0017C4C0(func_001383B8(actor), deltaVec)) {
-        func_001398A8(actor, deltaVec, 0, temp_f21);
+        func_001398A8(actor, deltaVec, temp_f21, 0);
         {
             s32 offset = index * 0x10 + 0x1A0;
             action = (void *)(arg1 + offset);
