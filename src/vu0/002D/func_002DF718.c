@@ -75,7 +75,7 @@ void func_001C8260(s128, s32);
 void func_002F9548(void);
 
 /* Starts one of three actions (0 to 2) of an object, and returns 0 when it does not take place. angle is where the hit comes from. */
-s32 func_002DF718(Actor *self, s32 kind, f32 angle) {
+s32 func_002DF718(Actor *self, f32 angle, s32 kind) {
     s32 number = -1;
 
     if (func_002F9B38(self->unk88) == 0) {
