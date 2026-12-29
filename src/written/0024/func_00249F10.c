@@ -15,11 +15,9 @@ typedef union {
     u32 index;
 } Key;
 
-s32 func_00249F10(Pair64 *handle) {
+s32 func_00249F10(Key key) {
     Table *table = &D_005C2720;
-    Key key;
 
-    key.pair = *handle;
     if (func_0024A170(key.v)) {
         return 0;
     }

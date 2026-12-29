@@ -6,8 +6,7 @@
 typedef union { s128 v; HandleWide h; } HU;
 s32 WinGetLocalMem(s32);
 
-HandleWide func_0026A758(HandleWide *arg1, u32 arg2) {
-    HandleWide a = *arg1;
+HandleWide func_0026A758(HandleWide a, u32 arg2) {
     HU r;
     s32 n = WinGetLocalMem((s32) &a);
 

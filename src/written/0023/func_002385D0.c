@@ -1,4 +1,5 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "pair64.h"
@@ -6,8 +7,7 @@
 s32 func_00249F10(Pair64 *);
 void *func_0024B0B8(Pair64 *);
 
-s32 func_002385D0(Pair64 *arg0) {
-    Pair64 id = *arg0;
+s32 func_002385D0(Handle id) {
     s32 valid = func_00249F10(&id);
 
     if (valid != 1) {

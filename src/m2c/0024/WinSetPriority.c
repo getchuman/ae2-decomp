@@ -1,4 +1,5 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "pair64.h"
 
@@ -7,8 +8,7 @@ void WinChkValid(Pair64 *);
 extern M2C_UNK D_005355F0[];
 extern M2C_UNK D_0051ABA8[];
 
-s32 WinSetPriority(Pair64 *arg0, s32 arg1) {
-    Pair64 c = *arg0;
+s32 WinSetPriority(Handle c, s32 arg1) {
     s32 p;
 
     p = func_00249FA0(&c, (s32) (void *)D_005355F0, 0x66D, (s32) (void *)D_0051ABA8);

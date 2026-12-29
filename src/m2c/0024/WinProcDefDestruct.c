@@ -1,4 +1,5 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "pair64.h"
 
@@ -10,8 +11,7 @@ void func_0024A7F0(Pair64 *);
 extern M2C_UNK D_005355F0[];
 extern M2C_UNK D_0051A9D8[];
 
-void WinProcDefDestruct(Pair64 *arg0) {
-    Pair64 c = *arg0;
+void WinProcDefDestruct(Handle c) {
     s32 p;
 
     p = func_00249FA0(&c, (s32) (void *)D_005355F0, 0x37A, (s32) (void *)D_0051A9D8);
