@@ -155,8 +155,8 @@ typedef struct {
 
 static inline f32 random_unit(void) {
     f32 r;
-    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
-    __asm__ volatile("vrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvsubw.x $vf1,$vf1,$vf0w\n\tqmfc2 %0,$vf1" : "=r"(r));
+    __asm__ volatile("lqc2 $vf13,80(%0)\n\tvrinit R,$vf13x" : : "r"(&D_003B20A0));
+    __asm__ volatile("vrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvsubw.x $vf1,$vf1,$vf0w\n\tqmfc2 %0,$vf1" : "=r"(r));
     __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
     return r;
 }
