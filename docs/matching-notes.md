@@ -408,3 +408,12 @@ Known and unsolved, so that nobody has to find it twice:
 - `lw $3,0($3)` in the place of `lui $3,%hi(table)` in front of a `switch`: an error of the assembler, not of the source. It
   depends on what stands before the function in the object file and goes away when the function is in one file with a function
   that stands before it in the game. `func_00177278`, `func_0015D268`
+
+### Order of stores with equal constants
+
+The first scheduling pass prefers, among stores that are ready together, the one that uses a register for the last time. A constant used twice
+(`= 1`, `= -1`) is one register, so its second store in the source is moved to the front and its first store stays where it was written. When the
+game shows `unk50 = 1` first and `unk3C = 1` later, the source has them the other way round (func_0026F210).
+
+A value built in two statements (`blend = 0xFF - x; blend <<= 56;`) counts more uses of the variable than one expression. That decides which value
+gets a saved register and which constant is not kept in one (func_001936B8).
