@@ -37,7 +37,9 @@ typedef struct {
     s32 unk124;
     u8 pad128[0xC];
     s32 unk134;
-    u8 pad138[0xA4];
+    u8 pad138[0x18];
+    s128 unk150;
+    u8 pad160[0x7C];
     u32 unk1DC;
     s32 unk1E0;
     s16 unk1E4;
