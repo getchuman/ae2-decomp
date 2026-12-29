@@ -417,3 +417,6 @@ game shows `unk50 = 1` first and `unk3C = 1` later, the source has them the othe
 
 A value built in two statements (`blend = 0xFF - x; blend <<= 56;`) counts more uses of the variable than one expression. That decides which value
 gets a saved register and which constant is not kept in one (func_001936B8).
+
+A load from a table that is declared `const` does not depend on stores through other pointers, so it does not hold them back in the schedule.
+Where a small load stands too early or too late among stores to a union, `extern const` for its source can be the whole difference (func_00249DA0).
