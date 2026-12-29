@@ -74,7 +74,7 @@ void func_00363F70(s32 arg0) {
     case 17:
     case 18:
     {
-        if (func_003625F0(arg0) == 2 || func_00362678(arg0, 0.0f)) {
+        if (func_003625F0(arg0) == 2 || func_00362678((void *) arg0, 0.0f)) {
             func_00361E48(arg0, 0x13);
             func_00281290(D_00528470[0], M2C_FIELD(arg0, s128 *, 0x140));
         }
