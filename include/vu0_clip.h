@@ -49,6 +49,10 @@ void func_0034A520(Triangles *);
 extern s128 D_003DD300[];
 extern s128 D_003DD3C0[];
 
+/* The low half of a value spread to twice the size, with zeros between. */
+#define pextlb_0(v) ({ s128 r_; __asm__("pextlb %0,$0,%1" : "=r"(r_) : "r"(v)); r_; })
+#define pextlh_0(v) ({ s128 r_; __asm__("pextlh %0,$0,%1" : "=r"(r_) : "r"(v)); r_; })
+
 /* Waits for the end of the VU0 program and reads what it leaves in its register 15. */
 static inline s32 vu0_wait(void) {
     s32 r = 0;
@@ -157,6 +161,42 @@ static inline s64 gif_tag(s32 count, s64 prim) {
 static inline void triangles_set_size(Triangles *packet, s32 size) {
     packet->link.link.tag = (size + 1) | 0x20000000;
     packet->link.link.vif = (size + 1) | 0x50000000;
+}
+
+/* The corners that are left go into a packet, and the pointer moves to the place for the next one. A macro, because the same steps
+   as an inline function give other registers. matching device: the second load of the loop as inline assembly. */
+#define TRIANGLES_DRAW(p_, texture, list) {        \
+    Value *to, *from;                              \
+    s32 found, k;                                  \
+                                                   \
+    triangles_start(p_, texture, list);            \
+    to = p_->values;                               \
+    vu0_join();                                    \
+    vu0_status();                                  \
+    {                                              \
+        s32 offset = VU0_VALUE(8)->w * 16;         \
+                                                   \
+        found = VU0_VALUE(offset)->w;              \
+        from = VU0_VALUE(0x10);                    \
+        from = (Value *) ((s32) from + offset);    \
+    }                                              \
+    for (k = 0; k < found; k++) {                  \
+        s128 a = from[1].q;                        \
+        s128 b = quad_get(&from[2]);               \
+                                                   \
+        to[0].q = a;                               \
+        to[1].q = b;                               \
+        from += 3;                                 \
+        to += 2;                                   \
+    }                                              \
+    if (found == 0) {                              \
+        p_ = (Triangles *) p_->gif;                \
+    } else {                                       \
+        triangles_set_size(p_, found * 2);         \
+        p_->gif[1] = 0x51;                         \
+        p_->gif[0] = gif_tag(found, 0xCA);         \
+        p_ = (Triangles *) &p_->values[found * 2]; \
+    }                                              \
 }
 
 #endif
