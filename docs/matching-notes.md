@@ -434,3 +434,45 @@ Where a small load stands too early or too late among stores to a union, `extern
 - A constant that is held in a variable and used once is loaded right before that use, wherever the source sets it. When the game loads it earlier,
   the variable is set more than once in the function: it is an earlier variable that is used again (func_002B3B38).
 - Two stores to one object that keep the order of the source among other stores that moved are `volatile` (func_001AE478).
+
+### Which load waits for which store
+
+Two accesses of different types do not wait for each other; an access through a union waits for everything, and everything waits for it. In a run of
+loads and stores that has the right instructions in a wrong order, try this before anything else.
+
+- A load that comes too early, before a store of another type: write the store through a union (`((Value *) p)->l = x`). func_001B0258, func_0024F0A0
+- A load that comes too late: use the plain types on both sides. With `s128` stores into the memory of the VU0, natural code matched where every
+  arrangement of union stores failed. func_001B0258
+- A load from an `extern const` object passes every store. func_001DF9D0
+- `&array[i]` through `(s128 *) (i * size + address)`: `sizeof` is unsigned and joins the sum in another order; `(s32) sizeof(X)` keeps it. func_0024F0A0
+
+### Constants in front of a loop
+
+The compiler moves a constant out of a loop only when its life times its uses is large enough for the length of the loop. A constant that is used
+in the next instruction has a life of 1 and stays inside a long loop.
+
+- When the game has it in front of the loop, the constant was set a few statements earlier: a variable of its own (`s64 bits = prim << 47;`,
+  `corners = 4;` before other work), or the parameter of an inline function. func_001B1200
+- When the game has the address made again at each use (`lui $at; ori $at; addu`), the element was read by a small inline function that takes the
+  index; written directly, the uses share one register. func_001B0258
+- An address that is written once as a number (`lui $at; sd`) although a base register holds the same number: that store was in an inline function.
+
+### Who gets the register
+
+A value that lives across the function gets its register in the order of `floor_log2(uses) * uses / length of life`. The dumps `.19.lreg` and `.20.greg`
+show the numbers and the order. Two values that are exchanged often differ by a few percent: one more statement inside the life of one of them is
+enough. In func_001B1A28 two instructions of assembly had to be two statements instead of one. The register of a value also tells which variable it is:
+a value that sits in the register of an earlier one is often the same variable, used again (func_001CA8C0, func_0020DC78).
+
+### 128-bit values in several steps
+
+- `color = pextlb_0b(x); color = pextlh_0b(color);` as two statements and as one nested expression give different registers. func_001B0800
+- Pairs of `sq` next to each other that the scheduler never separates are one statement with two instructions. func_001B0258
+- `a.f[3] = b.f[3] = c.f[3] = 0.0f;` keeps the zero in a floating-point register; separate statements store `$zero`. func_00231CB8
+- An `asm volatile` with operands makes the compiler forget which constants are in registers, one without operands does not. A constant that is loaded
+  twice around such a statement shows which form it was. func_001B0800
+
+### Functions of one source file
+
+The compiler knows which registers a function changes when that function comes earlier in the same source file. Values stay in temporary registers across
+such a call, and delay slots and branches after it change. When only that is wrong, put the function in one file with the function it calls.
