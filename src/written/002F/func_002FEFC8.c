@@ -17,7 +17,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
     switch (kind) {
     case 0:
         for (i = 0; i < 8; i++) {
-            if (D_003E0660.unk2F7[i]) {
+            if (D_003E0660.finds.unk03[i]) {
                 count++;
             }
         }
@@ -29,7 +29,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         break;
     case 1:
         for (i = 0; i < 50; i++) {
-            if (D_003E0660.unk2FF[i]) {
+            if (D_003E0660.finds.unk0B[i]) {
                 count++;
             }
         }
@@ -41,7 +41,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         break;
     case 2:
         for (i = 0; i < 4; i++) {
-            if (D_003E0660.unk331[i]) {
+            if (D_003E0660.finds.unk3D[i]) {
                 count++;
             }
         }
@@ -53,7 +53,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         break;
     case 3:
         for (i = 0; i < 17; i++) {
-            if (D_003E0660.unk335[i]) {
+            if (D_003E0660.finds.unk41[i]) {
                 count++;
             }
         }
@@ -65,7 +65,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         break;
     case 4:
         for (i = 0; i < 50; i++) {
-            if (D_003E0660.unk346[i]) {
+            if (D_003E0660.finds.unk52[i]) {
                 count++;
             }
         }
@@ -77,7 +77,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         break;
     case 5:
         for (i = 0; i < 50; i++) {
-            if (D_003E0660.unk378[i]) {
+            if (D_003E0660.finds.unk84[i]) {
                 count++;
             }
         }
@@ -89,7 +89,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         break;
     case 6:
         for (i = 0; i < 26; i++) {
-            if (D_003E0660.unk3C5[i]) {
+            if (D_003E0660.finds.unkD1[i]) {
                 count++;
             }
         }
@@ -113,7 +113,7 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         break;
     case 8:
         for (i = 0; i < 27; i++) {
-            if (D_003E0660.unk3AA[i]) {
+            if (D_003E0660.finds.unkB6[i]) {
                 count++;
             }
         }

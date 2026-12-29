@@ -375,6 +375,17 @@ Many files in `src/written` tie variables to registers (`register s32 x __asm__(
 - After a match, take them out again, one after the other. More than a third were not needed: 733 files matched with about 1,700 of 4,126 taken out, 87 files with none.
 - Mark what is left with `matching device:` and say what it does.
 
+## Structures inside structures, and loops that start in the middle
+
+- The compiler keeps the place of an array in a structure in two parts: a multiple of 16 and a rest from 0 to 15. The parts of all structures around
+  the array are added up on their own. So an address that is formed as `self + 0x1B` and then `+ 0xC00` shows how deep the array is: a rest of 16 or more
+  needs another structure around it. In `func_00306490` three levels give every address of the function.
+- An array of one element that is copied by a loop over one element is formed in the same way; a plain field is not. `func_00306490`
+- `break` within the first statements of a `for` loop, before anything is called: the whole beginning of the loop goes to its end and is
+  repeated in front of it for the first round. Constants are then not moved out of the loop. With `continue` or `return` this does not happen.
+  `func_002ABCD0`
+- `switch` with `case 0` to `case 7` tests the lower limit on its own; `if (n >= 0 && n < 8)` gives one `sltiu`. `func_00236E20`
+
 ## Library delay slots
 
 The assembler can move the load of a double zero into a call's delay slot. With `-Wa,-g` it leaves the load before
