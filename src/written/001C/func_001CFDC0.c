@@ -44,7 +44,7 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
     s32 flags;
     s32 mask;
     s32 i;
-    register s32 blocked __asm__("$3");
+    s32 blocked;
     s64 entry;
     s128 delta, before, after;
     s128 first;

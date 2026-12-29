@@ -19,7 +19,7 @@ static inline void update_position(s32 arg0) {
     /* Match the register allocation of the packed coordinates and cast endpoints. */
     register s128 copy __asm__("$3");
     s128 upper;
-    register s128 updated __asm__("$16");
+    s128 updated;
     f32 w;
     s128 rotated;
     register f32 one __asm__("$f1");

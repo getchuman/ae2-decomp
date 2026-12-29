@@ -65,7 +65,7 @@ extern s128 D_004F0BD0[];
 void func_00155950(u32 arg0, s32 arg1) {
     /* Matching device: keep the actor in s3 and the case 2 limit in v0. */
     s128 length;
-    register s32 who __asm__("$19") = M2C_FIELD(arg1, s32 *, 0);
+    s32 who = M2C_FIELD(arg1, s32 *, 0);
     s32 boss = func_001DA910(M2C_FIELD(arg1, s32 *, 0x438), 0);
 
     switch (M2C_FIELD(arg1, u32 *, 8)) {

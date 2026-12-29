@@ -69,12 +69,11 @@ void func_002C2DE0(s32 item, s32 state) {
         return;
     }
     {
-        /* Matching device: preserve the EE argument setup order on the tail call. */
-        register f32 y __asm__("$f13");
-        register f32 z __asm__("$f14");
-        register s32 b __asm__("$5");
-        register s32 c __asm__("$6");
-        register s32 d __asm__("$7");
+        f32 y;
+        f32 z;
+        s32 b;
+        s32 c;
+        s32 d;
 
         y = -1.0f;
         M2C_MEMBER(state, s32 *, 0x1D0) = -1;

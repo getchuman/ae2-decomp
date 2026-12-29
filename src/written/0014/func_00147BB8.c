@@ -41,7 +41,7 @@ void func_00147BB8(s32 state)
     s32 usePlayer;
     s32 who = M2C_FIELD(state, s32 *, 0);
     /* Keep the upper bound in v1 for the random interval. */
-    register s32 upper __asm__("$3");
+    s32 upper;
     s32 i;
     s32 kind;
 

@@ -45,15 +45,13 @@ extern void func_001A95B0(s128 *, u32, s32, s32);
 #define REG(addr) (*(volatile u32 *)(addr))
 
 s32 func_001A98C8(Video *v) {
-    /* Match the active status register. */
-    register s32 active __asm__("$3");
+    s32 active;
     s32 added = 0;
     /* Preserve the DMA control word. */
-    register u32 control __asm__("$21");
+    u32 control;
     s32 pos, consumed, count, i;
-    /* Keep the ring position in its saved register. */
     s32 end;
-    register s32 start __asm__("$16");
+    s32 start;
 
     func_0039CB60(v->semaphore);
     active = v->active;
@@ -84,8 +82,7 @@ s32 func_001A98C8(Video *v) {
     v->size += count;
     if (v->size) {
         if (added) {
-            /* Match the address mask result. */
-            register u32 bits __asm__("$2") = control & 0x0FFFFFFF;
+            u32 bits = control & 0x0FFFFFFF;
             control = bits | 0x30000000;
         }
         func_001A9548(control | 0x100);

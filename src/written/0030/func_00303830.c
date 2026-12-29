@@ -46,7 +46,7 @@ void func_00303830(s32 arg0, s32 arg1)
             c->handle = -1;
         }
         {
-            register s32 base __asm__("$2") = off + menu;
+            s32 base = off + menu;
             s32 enabled = M2C_FIELD(base, s32 *, 0x5B8);
             if (!enabled) continue;
         }

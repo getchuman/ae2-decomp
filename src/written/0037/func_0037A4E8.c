@@ -9,7 +9,7 @@ int func_0037A4E8(int group, int priority, int bank) {
     register int index __asm__("$16");
     int first, second;
     u32 age1, age2;
-    register Voice *v __asm__("$3");
+    Voice *v;
     register int result __asm__("$2");
 
     state = func_00378A58();

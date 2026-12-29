@@ -21,7 +21,6 @@ void func_002893A8(s32 arg0) {
     s32 none = -1;
 
     temp_s0 = func_002C3258(0);
-    /* Matching device: preserve the result before setting up the next call. */
     __asm__ volatile("" : "+r"(temp_s0));
     func_002862F8(8, 0);
     D_00536650 = 0;
@@ -39,12 +38,11 @@ void func_002893A8(s32 arg0) {
     func_002812C0(M2C_FIELD((void *)D_0051E560, s128 *, 0), M2C_FIELD(arg0, s128 *, 0x330), temp_s0_2, 0.7f);
     M2C_FIELD(arg0, s32 *, 0x1D0) = -1;
     {
-        /* Matching device: preserve the argument setup before the tail call. */
-        register f32 x __asm__("$f12") = 0.0f;
-        register s32 arg1 __asm__("$5") = 0;
-        register s32 arg2 __asm__("$6") = 0;
-        register s32 arg3 __asm__("$7") = 1;
-        register f32 z __asm__("$f14") = 0.0f;
+        f32 x = 0.0f;
+        s32 arg1 = 0;
+        s32 arg2 = 0;
+        s32 arg3 = 1;
+        f32 z = 0.0f;
         func_0026DA30(arg0 + 0x50, arg1, arg2, arg3, x, -1.0f, z, 0);
     }
 }

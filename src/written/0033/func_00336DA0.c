@@ -100,7 +100,7 @@ s128 func_00336DA0(s32 owner, s32 arg1, s128 arg2) {
         register s32 lane __asm__("$2") = 0;
         __asm__ volatile("" : "+r"(lane));
         {
-            register s128 zero __asm__("$6") = (s128)0;
+            s128 zero = (s128)0;
             s128 high;
             register s128 low __asm__("$6");
             __asm__("" : "+r"(zero) : : "$4","$5");

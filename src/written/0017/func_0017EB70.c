@@ -19,7 +19,7 @@ void func_0017EB70(s128 arg0) {
         {
             /* Expand script_begin to keep the stack top in a3. */
             ScriptStack *s = D_003B20A0.script;
-            register s32 top __asm__("$7") = s->top;
+            s32 top = s->top;
             s->saved[s->depth++] = top;
         }
         script_push(m[0].v);

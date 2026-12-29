@@ -88,8 +88,7 @@ s32 func_0010F698(s32 arg0, s32 arg1) {
             {
                 s128 *ptr = D_004E6350;
                 s128 pos = func_00207D60(body);
-                /* Matching device: load the effect name before building the up vector. */
-                register s128 effectName __asm__("$4") = ptr[0];
+                s128 effectName = ptr[0];
 
                 work[1] = func_00192278(effectName, pos, vec_axis_y(), 1.0f, 0);
             }

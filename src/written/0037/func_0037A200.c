@@ -7,8 +7,7 @@ int func_0037A200(Track *t)
     u16 *table;
     int result;
     u8 command;
-    /* matching device: keep the sequence and later program offset in a1. */
-    register u8 *sequence __asm__("$5");
+    u8 *sequence;
 
     if (t->bank < 1 || t->bank >= 128)
         return -1;
@@ -42,7 +41,7 @@ int func_0037A200(Track *t)
         ctx->channels = channels;
     } else {
         int program;
-        register int offset __asm__("$5");
+        int offset;
         ctx->channels = sequence;
         t->channel = t->field50 & 15;
         table = ((BankHeader *)ctx->data)->programs;

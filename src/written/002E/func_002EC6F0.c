@@ -56,8 +56,8 @@ s128 func_002EC6F0(s32 arg0, s32 arg1, s128 unused) {
             {
                 s128 value;
                 /* Preserve the load order of the two coordinates. */
-                register f32 x __asm__("$f12");
-                register f32 y __asm__("$f13");
+                f32 x;
+                f32 y;
                 s32 id;
 
                 value = func_001DA888((void *)arg0);

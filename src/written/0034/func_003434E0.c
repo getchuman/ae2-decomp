@@ -61,7 +61,7 @@ void func_003434E0(int model, int root) {
                         }
                     }
                     {
-                        register u8 *slot __asm__("$2") = entries + k;
+                        u8 *slot = entries + k;
                         *slot = i;
                     }
                     count++;

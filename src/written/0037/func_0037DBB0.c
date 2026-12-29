@@ -30,11 +30,11 @@ int func_0037DBB0(Command *cmd) {
     }
     {
         /* Matching device: preserve the argument registers while packing the three command words. */
-        register u32 b __asm__("$10") = cmd->b;
+        u32 b = cmd->b;
         u32 c = cmd->c;
         register u32 d __asm__("$9") = cmd->d;
-        register u32 mid __asm__("$6");
-        register u32 a __asm__("$7") = cmd->a;
+        u32 mid;
+        u32 a = cmd->a;
         mid = (b >> 8) & 0xFFFF;
         packed1 = (index << 24) | (flags & 0xFF0000);
         a &= 0xFFFFFF;

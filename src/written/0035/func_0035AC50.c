@@ -354,7 +354,7 @@ finish:
         func_001B79C0(0x281);
         func_001B79C0(0x183);
         {
-            register f32 a __asm__("$f12") = 3.1f;
+            f32 a = 3.1f;
             f32 b = 6.83f;
             f32 c;
             c = 2.0f;

@@ -26,7 +26,7 @@ void func_00178A18(s32 arg0) {
         ScriptStack *s = D_003B20A0.script;
         register s32 top __asm__("$11") = s->top;
         register s32 *depth __asm__("$8") = &s->depth;
-        register s32 index __asm__("$5") = *depth;
+        s32 index = *depth;
         s->saved[index++] = top;
         *depth = index;
     }

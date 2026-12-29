@@ -149,7 +149,7 @@ check:
     i = 0;
     total = 0;
     if (count) {
-        register s16 *address __asm__("$18") = (void *)slot + 0x68;
+        s16 *address = (void *)slot + 0x68;
         Image *image = images;
         s32 remaining = count;
         do {

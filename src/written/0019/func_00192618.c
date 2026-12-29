@@ -39,7 +39,7 @@ void func_00192618(void) {
     /* Preserve a separate header cursor in a3. */
     Header *source;
     /* Match the section boundary calculation in v0. */
-    register s128 *end __asm__("$2");
+    s128 *end;
 
     D_00536364 = func_001A28D8(D_004F9750);
     h = D_00536364;

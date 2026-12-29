@@ -46,7 +46,7 @@ s128 func_0033FE08(s32 arg0, s32 arg1, s128 unused) {
     s32 options;
     s128 secondaryName;
     s32 flags;
-    register s32 active __asm__("$2");
+    s32 active;
     s32 complete;
     s32 temp_v0_2;
     s32 temp_v0_3;

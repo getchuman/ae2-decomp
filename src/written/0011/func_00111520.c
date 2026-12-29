@@ -78,8 +78,7 @@ s32 func_00111520(s32 arg0) {
     name = D_004E65F0;
     {
         s128 up = vec_axis_y();
-        /* Matching device: load the scale in f12 before preparing the position and flags. */
-        register f32 size __asm__("$f12") = 1.0f;
+        f32 size = 1.0f;
         effect = func_00192278_inline(name, pos, up, (s128) 0, size);
     }
     M2C_FIELD(work, s32 *, 0x3C) = 0;

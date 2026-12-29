@@ -20,7 +20,7 @@ s128 func_001DD060(void *object, s32 command)
     s128 zero;
     s128 *first;
     s128 *second;
-    register s32 index __asm__("$3");
+    s32 index;
 
     switch (command) {
     case 1:
