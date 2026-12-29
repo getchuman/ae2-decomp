@@ -74,6 +74,14 @@ static inline void long_set(Value *to, s64 value) {
     to->l = value;
 }
 
+static inline void quad_set(Value *to, s128 value) {
+    __asm__ volatile("sq %1,%0" : "=m"(*to) : "r"(value));
+}
+
+static inline void quad_set_two(Value *to, s128 a, s128 b) {
+    __asm__ volatile("sq %2,%0\n\tsq %3,%1" : "=m"(to[0]), "=m"(to[1]) : "r"(a), "r"(b));
+}
+
 static inline s128 quad_get(Value *from) {
     s128 r;
 
@@ -191,6 +199,42 @@ static inline void triangles_set_size(Triangles *packet, s32 size) {
         p_->gif[0] = gif_tag(found, prim);         \
         p_ = (Triangles *) &p_->values[found * 2]; \
     }                                              \
+}
+
+/* The same with the place in the texture, three quadwords per corner. */
+#define TRIANGLES_DRAW_TEXTURED(p_, texture, list, tag) { \
+    Value *to, *from;                                     \
+    s32 found, k;                                         \
+                                                          \
+    triangles_start(p_, texture, list);                   \
+    to = p_->values;                                      \
+    vu0_join();                                           \
+    vu0_status();                                         \
+    {                                                     \
+        s32 offset = VU0_VALUE(8)->w * 16;                \
+                                                          \
+        found = VU0_VALUE(offset)->w;                     \
+        from = VU0_VALUE(0x10);                           \
+        from = (Value *) ((s32) from + offset);           \
+    }                                                     \
+    for (k = 0; k < found; k++) {                         \
+        s128 a = from[0].q;                               \
+        s128 b = from[1].q;                               \
+        s128 c = from[2].q;                               \
+                                                          \
+        quad_set_two(to, a, b);                           \
+        quad_set(&to[2], c);                              \
+        from += 3;                                        \
+        to += 3;                                          \
+    }                                                     \
+    if (found == 0) {                                     \
+        p_ = (Triangles *) p_->gif;                       \
+    } else {                                              \
+        triangles_set_size(p_, found * 3);                \
+        ((Value *) &p_->gif[1])->l = 0x512;               \
+        ((Value *) &p_->gif[0])->l = found | tag;         \
+        p_ = (Triangles *) &p_->values[found * 3];        \
+    }                                                     \
 }
 
 #endif
