@@ -4,7 +4,7 @@
 #include "globals/D_003DD270.h"
 #include "float_minmax.h"
 
-/* The handler table in the data gives the names "Sprite", "SpriteY" and "Cylinder". All other names are guesses. */
+/* The handler table in the data (D_004D0AD0) gives the names "Line" (also "Model"), "Sprite", "SpriteY" and "Cylinder". All other names are guesses. */
 typedef struct {
     VecUnion position, texture, color;
 } Corner;
@@ -133,6 +133,31 @@ typedef struct {
     VecUnion places[1]; /* 0x90 */
 } Cylinder;
 
+/* The same for the function 0027B018, from 0x64 on with other values */
+typedef struct {
+    u8 pad0[8];
+    s32 active;       /* 0x08 */
+    s128 (*handler)(Particle *, s32, s128); /* 0x0C */
+    VecUnion speed;   /* 0x10 */
+    s128 unk20;
+    VecUnion position; /* 0x30 */
+    Emitter *emitter; /* 0x40 */
+    s32 time;         /* 0x44 */
+    f32 size;         /* 0x48 */
+    f32 unk4C;
+    f32 alpha;        /* 0x50 */
+    f32 unk54;
+    f32 unk58;
+    f32 unk5C;
+    u8 pad60[2];
+    u8 count;         /* 0x62 */
+    u8 last;          /* 0x63 */
+    u8 pad64[0xC];
+    f32 noise;        /* 0x70 */
+    u8 pad74[0xC];
+    VecUnion places[2]; /* 0x80 */
+} Trail;
+
 /* Matrices in the scratchpad */
 typedef struct {
     u8 pad0[0x210];
@@ -193,13 +218,13 @@ static inline void triangles_start_front(Triangles *packet, s128 texture, Entry 
     entry->link.next = PHYSICAL(next);
 }
 
-/* v with another w. As vec_with_w, but the upper half and the result get registers of their own. */
+/* v with another w. As vec_with_w, but the upper half stays in one register. */
 static inline s128 vec_with_new_w(s128 v, f32 w) {
-    s128 high, r;
+    s128 high;
     __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(v), "r"(w));
     __asm__("prot3w %0,%1" : "=r"(high) : "r"(high));
-    __asm__("pcpyld %0,%1,%2" : "=r"(r) : "r"(high), "r"(v));
-    return r;
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
 }
 
 /* 0, 1, 0, 0 */
@@ -743,7 +768,7 @@ s128 func_0027EC08(Cylinder *self, s32 message, s128 data) {
         Entry *list = func_00352DE8(1);
         Corner *corners;
         Triangles *packet;
-        s128 upper, lower;
+        s128 upper, lower, color;
         s32 i, extra;
 
         if (self->active == 0) {
@@ -764,8 +789,10 @@ s128 func_0027EC08(Cylinder *self, s32 message, s128 data) {
             half.f[2] = near * (D_003DD270.unk0 + D_003DD270.unk4) / (D_003DD270.unk4 * (D_003DD270.unk0 - D_003DD270.unk4));
             half.f[3] = near / D_003DD270.unk4;
         }
-        corners[1].color.v = corners[0].color.v = vec_to_int(vec_clamp(vec_with_new_w(emitter->color.v, emitter->color.f[3] * self->alpha), 0.0f, 255.0f));
-        corners[3].color.v = corners[2].color.v = vec_to_int(vec_clamp(vec_with_new_w(emitter->unkB0.v, emitter->unkB0.f[3] * self->alpha), 0.0f, 255.0f));
+        color = vec_with_new_w(emitter->color.v, emitter->color.f[3] * self->alpha);
+        corners[1].color.v = corners[0].color.v = vec_to_int(vec_clamp(color, 0.0f, 255.0f));
+        color = vec_with_new_w(emitter->unkB0.v, emitter->unkB0.f[3] * self->alpha);
+        corners[3].color.v = corners[2].color.v = vec_to_int(vec_clamp(color, 0.0f, 255.0f));
         corners[0].texture.v = D_004D0E20[0];
         corners[1].texture.v = D_004D0E20[1];
         corners[2].texture.v = D_004D0E20[2];
@@ -873,6 +900,224 @@ s128 func_0027EC08(Cylinder *self, s32 message, s128 data) {
             }
             upper = next_upper;
             lower = next_lower;
+        }
+        func_0034A520(packet);
+        break;
+    }
+    }
+    return 0;
+}
+
+/* How the places are used: 1 = two ends of a line, 2 = one after the other */
+static inline s32 trail_kind(Trail *self) {
+    return self->count < 3 ? 1 : 2;
+}
+
+/* The particle "Line": a line through the places. The table also has it as "Model". */
+s128 func_0027B018(Trail *self, s32 message, s128 data) {
+    Emitter *emitter = self->emitter;
+    Owner *owner = emitter->owner;
+
+    switch (message) {
+    case 1:
+        func_0027A3F0((Particle *) self, data, self->places);
+        if (self->count == 2) {
+            RANDOM_IN(self->size, emitter->size);
+        }
+        {
+            f32 r = random_unit();
+
+            self->unk4C = ((emitter->unk1B0[1] - emitter->unk1B0[0]) * r + emitter->unk1B0[0]) * 0.1f;
+        }
+        RANDOM_IN(self->noise, emitter->turn);
+        return self->places[0].v;
+    case 5:
+        if (self->active == 0) {
+            return 0;
+        }
+        if (self->time < self->unk54) {
+            self->alpha += self->unk5C;
+        } else {
+            self->alpha += self->unk58;
+        }
+        self->alpha = float_clamp(self->alpha, 0.0f, 2.0f);
+        if (vec_is_zero(emitter->target.v)) {
+            s128 speed;
+            s32 kind;
+            VecUnion *places;
+
+            if (self->count < 3) {
+                self->size = self->size * FACTOR(emitter->growth) + self->unk4C;
+                self->unk4C *= emitter->unk1B8;
+            } else {
+                self->size = 1.0f;
+            }
+            if (self->noise != 0.0f) {
+                speed = vec_add(self->speed.v, vec_mul(self->speed.v, vec_scale(vec_random_box(), self->noise)));
+            } else {
+                speed = self->speed.v;
+            }
+            kind = trail_kind(self);
+            places = self->places;
+            if (kind == 0) {
+                places[0].v = vec_add_xyz(places[0].v, speed);
+            } else if (kind == 1) {
+                places[0].v = vec_add_xyz(places[0].v, speed);
+                places[1].v = vec_sub_xyz(places[0].v, vec_with_length(speed, self->size));
+            } else {
+                s128 place = places[self->last].v;
+
+                self->last = (self->last + 1) % self->count;
+                places[self->last].v = vec_add_xyz(place, speed);
+            }
+            self->position.v = vec_add_xyz(self->position.v, emitter->drift);
+            self->speed.v = vec_scale(self->speed.v, FACTOR(emitter->unk1F0));
+            self->speed.v = vec_add_xyz(self->speed.v, self->unk20);
+            if (particle_bounce((Particle *) self, emitter, &self->places[self->last])) {
+                return 0;
+            }
+        } else {
+            Emitter *target = func_00281150(owner, emitter->target.v);
+            VecUnion *place;
+            s128 to, at, step, first;
+            s32 i;
+
+            if (target == NULL) {
+                to = vec_unit_w();
+            } else {
+                to = vec_add_xyz(target->position, vec_mul(target->spread, vec_random()));
+            }
+            to = vec_add_xyz(to, target->offset);
+            first = vec_add_xyz(vec_add_xyz(emitter->position, emitter->offset), vec_mul(emitter->spread, vec_random()));
+            place = &self->places[self->count - 1];
+            place->v = at = first;
+            step = vec_scale(vec_sub(to, at), 1.0f / (self->count - 1));
+            for (i = self->count - 2; i >= 0; i--) {
+                s128 off = 0;
+
+                at = vec_add_xyz(at, step);
+                if (self->noise != 0.0f && i > 0) {
+                    off = vec_scale(vec_random_box(), self->noise);
+                }
+                place--;
+                place->v = vec_add_xyz(at, off);
+            }
+            self->speed.v = 0;
+            self->last = self->count - 1;
+            self->size = 1.0f;
+        }
+        self->noise *= FACTOR(emitter->unk1FC);
+        particle_end((Particle *) self, emitter, &self->places[self->last]);
+        return 0;
+    case 2:
+        self->active = 0;
+        owner->finished++;
+        func_0027A368((Particle *) self);
+        break;
+    case 4: {
+        Entry *list = func_00352DE8(1);
+        Corner *corners;
+        Triangles *packet;
+        s128 at, shade, step;
+        s32 i, index, extra;
+
+        if (self->active == 0) {
+            return 0;
+        }
+        if ((u32) func_0034A5C8() < self->count * 0x30 + 0x4000) {
+            D_00535864 = 1;
+            return 0;
+        }
+        packet = func_0034A510();
+        corners = CORNERS;
+        shade = vec_with_new_w(emitter->color.v, emitter->color.f[3] * self->alpha);
+        step = vec_with_new_w(emitter->step.v, emitter->step.f[3] * self->alpha);
+        shade = vec_clamp(shade, 0.0f, 255.0f);
+        mat_set_scale(MATRICES->place, owner->scale);
+        if (emitter->unk17 == 0) {
+            MATRICES->place[3] = self->position.v;
+        } else {
+            MATRICES->place[3] = owner->position;
+        }
+        vu0_set_matrix(MATRICES->place);
+        index = self->last;
+        at = self->places[index].v;
+        extra = emitter->flags & 0x40 ? 3 : 0;
+        for (i = 0; i < self->count - 1; i++) {
+            s128 next, next_shade, texture;
+            Value *source, *from;
+            s32 k;
+
+            index = (self->count + index - 1) % self->count;
+            next = self->places[index].v;
+            next_shade = vec_clamp(vec_add(shade, step), 0.0f, 255.0f);
+            corners[0].position.v = at;
+            corners[0].color.v = vec_to_int(shade);
+            corners[1].position.v = next;
+            corners[1].color.v = vec_to_int(next_shade);
+            source = (Value *) CORNERS;
+            from = VU0_VALUE(0);
+            *(s128 *) from = vec_words(2, 0, 0, 0);
+            from = VU0_VALUE(0x10);
+            for (k = 0; k < 2; k++) {
+                s128 a = source[0].q;
+                s128 b = source[1].q;
+                s128 c = source[2].q;
+
+                quad_set_two(from, a, b);
+                quad_set(&from[2], c);
+                source += 3;
+                from += 3;
+            }
+            __asm__ volatile("qmtc2 $0,$vf9");
+            __asm__ volatile("sync");
+            __asm__ volatile("vnop\n\tvcallms 0x0");
+            texture = func_003533D0(-1);
+            if (!vu0_wait()) {
+                s32 found;
+                Value *out;
+
+                triangles_start_front(packet, texture, list);
+                out = ((Triangles *) (extra * 16 + (s32) packet))->values;
+                vu0_join();
+                vu0_status();
+                {
+                    s32 offset = VU0_VALUE(8)->w * 16;
+
+                    found = VU0_VALUE(offset)->w;
+                    from = VU0_VALUE(0x10);
+                    from = (Value *) ((s32) from + offset);
+                }
+                for (k = 0; k < found; k++) {
+                    s128 a = from[0].q;
+                    s128 b = from[1].q;
+                    s128 c = from[2].q;
+
+                    quad_set_two(out, a, b);
+                    quad_set(&out[2], c);
+                    from += 3;
+                    out += 3;
+                }
+                triangles_set_size(packet, found * 3 + extra);
+                packet = (Triangles *) packet->gif;
+                if (extra) {
+                    ENTRY(packet)->l[0] = 0x2000000000000001LL;
+                    ENTRY(packet)->l[1] = 0xEE;
+                    packet = (Triangles *) (ENTRY(packet) + 1);
+                    ENTRY(packet)->l[0] = 0x51001;
+                    ENTRY(packet)->l[1] = 0x47;
+                    packet = (Triangles *) (ENTRY(packet) + 1);
+                    ENTRY(packet)->l[0] = D_004D0BD0[emitter->blend];
+                    ENTRY(packet)->l[1] = 0x42;
+                    packet = (Triangles *) (ENTRY(packet) + 1);
+                }
+                ENTRY(packet)->l[0] = found | (s64) emitter->flags << 47 | 0x3000400000008000LL;
+                ENTRY(packet)->l[1] = 0x512;
+                packet = (Triangles *) (ENTRY(packet) + 1);
+                packet = (Triangles *) (ENTRY(packet) + found * 3);
+            }
+            at = next;
+            shade = next_shade;
         }
         func_0034A520(packet);
         break;
