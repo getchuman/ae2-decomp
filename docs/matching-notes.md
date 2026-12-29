@@ -504,7 +504,12 @@ a value that sits in the register of an earlier one is often the same variable, 
 
 ### Functions of one source file
 
-The compiler knows which registers a function changes when that function comes earlier in the same source file. Values stay in temporary registers across
-such a call, and delay slots and branches after it change. When only that is wrong, put the function in one file with the function it calls.
-func_0027BE90 differed only in one empty delay slot until func_0027A3F0, which it calls in that branch, stood in the same file. The handlers of one
-table and the functions they call are the first candidates.
+The compiler treats a call differently when it has already compiled the called function in the same source file. Delay slots, branch-likely
+forms and the choice between equal registers around the call change. Which registers the called function uses makes no difference: tests with
+empty functions in its place gave the same code, also for void functions and small setters.
+
+When only such spots are wrong, put the function in one file with the functions it calls. The original files are contiguous ranges of
+addresses, so try the nearest neighbours first; `tools/group_functions.py` joins them. func_0027BE90 differed only in one empty delay slot until
+func_0027A3F0, which it calls in that branch, stood in the same file. In older code, register pins, empty `asm` statements and helper variables
+often only imitate this effect, and they can go once the neighbours are together. A small accessor declared `__attribute__((pure))` has the same
+effect as its definition.
