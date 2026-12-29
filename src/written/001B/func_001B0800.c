@@ -25,8 +25,8 @@ void func_001B0800(Shape *shape) {
         vu0_set_matrix((s128 *) 0x70003000);
     }
     count = shape->count;
-    color = pextlb_0(shape->color);
-    color = pextlh_0(color);
+    color = pextlb_0b(shape->color);
+    color = pextlh_0b(color);
     points = shape->points;
     VU0_VALUE(0)->l = count;
     VU0_VALUE(4)->w = 1;
@@ -35,7 +35,7 @@ void func_001B0800(Shape *shape) {
         VU0_VALUE(0x30)[i * 3].q = color;
     }
     if (!vu0_clip()) {
-        TRIANGLES_DRAW(packet, texture, list);
+        TRIANGLES_DRAW(packet, texture, list, 0xCA);
     }
     func_0034A520(packet);
 }

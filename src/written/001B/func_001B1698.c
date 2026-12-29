@@ -26,8 +26,8 @@ void func_001B1698(Circle *circle) {
 
     vu0_set_matrix((s128 *) 0x70003000);
     count = circle->count;
-    color = pextlb_0(circle->color);
-    color = pextlh_0(color);
+    color = pextlb_0b(circle->color);
+    color = pextlh_0b(color);
     VU0_VALUE(0)->l = count + 1;
     VU0_VALUE(4)->w = 1;
     radius = circle->radius;
@@ -42,7 +42,7 @@ void func_001B1698(Circle *circle) {
         VU0_VALUE(0x30)[i * 3].q = color;
     }
     if (!vu0_clip()) {
-        TRIANGLES_DRAW(packet, texture, list);
+        TRIANGLES_DRAW(packet, texture, list, 0xCA);
     }
     func_0034A520(packet);
 }

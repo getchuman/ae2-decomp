@@ -49,10 +49,6 @@ void func_0034A520(Triangles *);
 extern s128 D_003DD300[];
 extern s128 D_003DD3C0[];
 
-/* The low half of a value spread to twice the size, with zeros between. */
-#define pextlb_0(v) ({ s128 r_; __asm__("pextlb %0,$0,%1" : "=r"(r_) : "r"(v)); r_; })
-#define pextlh_0(v) ({ s128 r_; __asm__("pextlh %0,$0,%1" : "=r"(r_) : "r"(v)); r_; })
-
 /* Waits for the end of the VU0 program and reads what it leaves in its register 15. */
 static inline s32 vu0_wait(void) {
     s32 r = 0;
@@ -72,6 +68,10 @@ static inline s32 vu0_status(void) {
 
     __asm__ volatile("cfc2.i %0,$15" : "+r"(r));
     return r;
+}
+
+static inline void long_set(Value *to, s64 value) {
+    to->l = value;
 }
 
 static inline s128 quad_get(Value *from) {
@@ -135,24 +135,18 @@ static inline void triangles_start(Triangles *packet, s128 texture, Entry *list)
     packet->texture = texture;
     packet->link.v = 0;
     far = VU0_VALUE(0xC)->w;
-    packet->link.link.tag = 0x20000000;
     if (far > 0xFFFFFF) {
         far = 0xFFFFFF;
     }
     packet->link.link.depth = far;
+    packet->link.link.tag = 0x20000000;
     __asm__ volatile("sync\n\tvnop\n\tvcallms 0x1B8" : :);
     entry_add(list, (Entry *) packet);
 }
 
-/* The first quadword of the corners to draw; how many there are is at the same offset from the start of the memory. */
-static inline Value *vu0_corners(s32 offset) {
-    Value *from = VU0_VALUE(0x10);
-
-    return (Value *) ((s32) from + offset);
-}
-
 static inline s64 gif_tag(s32 count, s64 prim) {
-    s64 tag = count | prim << 47;
+    s64 bits = prim << 47;
+    s64 tag = count | bits;
 
     return tag | 0x2000400000008000LL;
 }
@@ -165,7 +159,7 @@ static inline void triangles_set_size(Triangles *packet, s32 size) {
 
 /* The corners that are left go into a packet, and the pointer moves to the place for the next one. A macro, because the same steps
    as an inline function give other registers. matching device: the second load of the loop as inline assembly. */
-#define TRIANGLES_DRAW(p_, texture, list) {        \
+#define TRIANGLES_DRAW(p_, texture, list, prim) {  \
     Value *to, *from;                              \
     s32 found, k;                                  \
                                                    \
@@ -194,7 +188,7 @@ static inline void triangles_set_size(Triangles *packet, s32 size) {
     } else {                                       \
         triangles_set_size(p_, found * 2);         \
         p_->gif[1] = 0x51;                         \
-        p_->gif[0] = gif_tag(found, 0xCA);         \
+        p_->gif[0] = gif_tag(found, prim);         \
         p_ = (Triangles *) &p_->values[found * 2]; \
     }                                              \
 }

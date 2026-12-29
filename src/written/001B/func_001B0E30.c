@@ -39,8 +39,8 @@ void func_001B0E30(Bolt *bolt) {
     vu0_set_matrix((s128 *) 0x70003000);
     distance.v = vec_distance(bolt->from, bolt->to);
     count = distance.f[0] / bolt->spacing;
-    color = pextlb_0(bolt->color);
-    color = pextlh_0(color);
+    color = pextlb_0b(bolt->color);
+    color = pextlh_0b(color);
     if (count < 2) {
         count = 2;
     } else if (count > 32) {
@@ -56,7 +56,7 @@ void func_001B0E30(Bolt *bolt) {
         t += step;
     }
     if (!vu0_clip()) {
-        TRIANGLES_DRAW(packet, texture, list);
+        TRIANGLES_DRAW(packet, texture, list, 0xCA);
     }
     func_0034A520(packet);
 }
