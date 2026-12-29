@@ -2,7 +2,6 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-#include "object_scale.h"
 
 void func_001C9178(s32, f32);
 int func_001D3118(void *, s128, void *, int, u64);
@@ -33,14 +32,7 @@ void func_00314600(void *obj) {
             func_001C9178(m, -M2C_MEMBER(obj, f32 *, 0x94));
         }
         mat_mul(M, M, R);
-        /* Matching device: keep the scale vector in v1 and the destination in a1. */
-        {
-            register void *out __asm__("$5");
-            register s128 v __asm__("$3");
-            v = vec_set(35.0f, 30.0f, 10.0f, 0.0f);
-            out = M;
-            scale_in_place(out, v);
-        }
+        mat_scale(M, M, vec_set(35.0f, 30.0f, 10.0f, 0.0f));
         mat_copy(B, M);
         {
             void *m;

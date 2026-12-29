@@ -38,12 +38,7 @@ s128 func_002D9D90(s32 arg0, s32 arg1, s128 arg2) {
         if ((func_00339FC0() == 0) || !(M2C_FIELD(arg1, s32 *, 0x2BC) & 0x0B800000)) {
             mode = (!(M2C_FIELD(arg1, s32 *, 0x2B8) & 0x08000000)) ? 0x31 : 0x14;
         }
-        {
-            /* Matching device: use a separate v1 copy of the matrix destination. */
-            register void *dest __asm__("$3") = object;
-            __asm__ volatile("" : "+r"(dest));
-            mat_scale(dest, (void *)(arg1 + 0x130), M2C_FIELD(arg1, s128 *, 0x7C0));
-        }
+        mat_scale((void *)(arg1 + 0x3C0), (void *)(arg1 + 0x130), M2C_FIELD(arg1, s128 *, 0x7C0));
         M2C_FIELD(object, s32 *, 0x44) = func_003480D0(M2C_FIELD(arg1, s128 *, 0x680));
         M2C_FIELD(object, f32 *, 0x48) = (f32) M2C_FIELD(arg1, f32 *, 0x7A8);
         M2C_FIELD(object, s32 *, 0x40) = (s32) M2C_FIELD(arg1, s32 *, 0x7D0);

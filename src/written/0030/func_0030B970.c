@@ -14,33 +14,39 @@ s32 func_00348A68(s32);
 
 extern M2C_UNK D_004D81A0[];
 
-#include "object_scale.h"
+typedef struct {
+    /* 0x00 */ s128 unk0, unk10;
+    /* 0x20 */ s32 model;
+    /* 0x24 */ s32 pad24[7];
+    /* 0x40 */ s128 position, rotation;
+    /* 0x60 */ s32 unk60;
+    /* 0x64 */ s32 kind;
+    /* 0x68 */ f32 unk68;
+    /* 0x6C */ s32 unk6C;
+    /* 0x70 */ VecUnion size;
+    /* 0x80 */ s32 unk80, unk84, unk88;
+} Item;
 
-s128 func_0030B970(s32 arg0, s32 arg1, s128 arg2) {
+s128 func_0030B970(s32 arg0, Item *item, s128 arg2) {
     u8 sp[0x150];
     s128 var_v0;
-    f32 w;
     f32 scale;
     s32 kind;
 
     var_v0 = (s128) 0;
-    if (M2C_FIELD(arg1, s32 *, 0x80) != 0) {
+    if (item->unk80 != 0) {
         return var_v0;
     }
-    if (M2C_FIELD(arg1, s32 *, 0x88) != 2) {
+    if (item->unk88 != 2) {
         return var_v0;
     }
-    M2C_FIELD(sp, s128 *, 0x140) = M2C_FIELD(arg1, s128 *, 0x40);
+    M2C_FIELD(sp, s128 *, 0x140) = item->position;
     mat_translation((void *) 0x70003210, (sp + 0x140));
-    /* Matching device: separate the scale calculation from the translation. */
-    do {
-        w = 1.0f;
-        scale = M2C_FIELD(arg1, f32 *, 0x70) * M2C_FIELD(arg1, f32 *, 0x74);
-        scale_in_place((void *) 0x70003210, scale_vector(scale, scale, scale, w));
-    } while (0);
-    func_001C93B8(0x70003250, M2C_FIELD(arg1, s128 *, 0x50));
+    scale = item->size.f[0] * item->size.f[1];
+    mat_scale((void *) 0x70003210, (void *) 0x70003210, vec_set(scale, scale, scale, 1.0f));
+    func_001C93B8(0x70003250, item->rotation);
     mat_mul((void *) 0x70003210, (void *) 0x70003210, (void *) 0x70003250);
-    kind = *(s32 *) ((void *)D_004D81A0 + (M2C_FIELD(arg1, s32 *, 0x64) * 0x30));
+    kind = *(s32 *) ((void *)D_004D81A0 + (item->kind * 0x30));
     if (kind == 0) {
         goto copy_matrix;
     }
@@ -50,9 +56,9 @@ s128 func_0030B970(s32 arg0, s32 arg1, s128 arg2) {
     goto apply_matrix;
 copy_matrix:
     mat_copy(sp, (void *) 0x70003210);
-    M2C_FIELD(sp, s32 *, 0x44) = func_003480D0(M2C_FIELD(arg1, s128 *, 0));
-    M2C_FIELD(sp, s32 *, 0x40) = func_00342F38(M2C_FIELD(arg1, s128 *, 0x10));
-    M2C_FIELD(sp, f32 *, 0x48) = M2C_FIELD(arg1, f32 *, 0x68);
+    M2C_FIELD(sp, s32 *, 0x44) = func_003480D0(item->unk0);
+    M2C_FIELD(sp, s32 *, 0x40) = func_00342F38(item->unk10);
+    M2C_FIELD(sp, f32 *, 0x48) = item->unk68;
     M2C_FIELD(sp, s32 *, 0x4C) = 7;
     func_00342D70((s32) sp);
     if (func_00347EA0(M2C_FIELD(sp, s32 *, 0x44), (s32) sp) != 0) {
@@ -61,9 +67,9 @@ copy_matrix:
     func_00348A68((s32) sp);
     goto finish;
 apply_matrix:
-    func_00345B88(M2C_FIELD(arg1, s32 *, 0x20), 0x70003210);
+    func_00345B88(item->model, 0x70003210);
 finish:
-    func_001DA890(arg0, M2C_FIELD(arg1, s128 *, 0x40));
+    func_001DA890(arg0, item->position);
     var_v0 = (s128) 0;
 
     return var_v0;

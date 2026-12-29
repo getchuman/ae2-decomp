@@ -248,12 +248,14 @@ static inline s128 vec_random_box(void) {
     return r;
 }
 
-/* The first three rows of a matrix times x, y and z of a vector */
+/* The first three rows of a matrix times x, y and z of a vector. One statement for each multiplication: func_00314600, func_003371F8 */
 static inline void mat_scale(void *to, void *from, s128 a) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
-    __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
-    __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : : "m"(((s128 *) to)[0]), "m"(((s128 *) to)[1]), "m"(((s128 *) to)[2]), "m"(((s128 *) to)[3]));
+    __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x");
+    __asm__ volatile("vmuly.xyz $vf2,$vf2,$vf5y");
+    __asm__ volatile("vmulz.xyz $vf3,$vf3,$vf5z");
+    __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((s128 *) to)[3]) : : "memory");
 }
 
 /* A matrix that scales by s in all three directions. In all 37 functions that have it the seven instructions stand together, in this
