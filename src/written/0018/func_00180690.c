@@ -136,7 +136,7 @@ void func_001806E8(s128 position, f32 scale, f32 brightness, Color color, Color 
             s32 found, size;
 
             line_start(packet, texture, list);
-            place = &((Triangles *) (extra * 16 + (s32) packet))->values;
+            place = ((Triangles *) (extra * 16 + (s32) packet))->values;
             vu0_join();
             vu0_status();
             {
