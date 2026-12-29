@@ -4,8 +4,8 @@
 #include "globals/D_003DD270.h"
 #include "float_minmax.h"
 
-/* The handler table in the data (D_004D0AD0) gives the names "Line" (also "Model"), "SprLine", "Sprite", "SpriteY" and "Cylinder". All other
-   names are guesses. */
+/* The handler table in the data (D_004D0AD0) gives the names "Line" (also "Model"), "SprLine", "Sprite", "SpriteY", "Cylinder" and
+   "EmitConst". All other names are guesses. */
 typedef struct {
     VecUnion position, texture, color;
 } Corner;
@@ -19,18 +19,22 @@ typedef struct {
     s128 matrix[4]; /* 0x60 */
     u8 padA0[0x10];
     f32 unkB0;
-    u8 padB4[8];
+    u8 padB4[4];
+    s32 started;      /* 0xB8 */
     s32 finished;     /* 0xBC */
     u8 padC0[0x20];
     f32 scale; /* 0xE0 */
 } Owner;
 
 typedef struct {
-    u8 pad0[0x16];
+    u8 pad0[0x14];
+    s8 unk14;
+    u8 pad15;
     s8 unk16;
     s8 unk17;
-    u8 pad18[8];
-    s128 position;    /* 0x20 */
+    f32 unk18;
+    f32 unk1C;
+    VecUnion position; /* 0x20 */
     u8 pad30[0x10];
     s128 matrix[4];   /* 0x40 */
     s128 spread;      /* 0x80 */
@@ -40,9 +44,7 @@ typedef struct {
     VecUnion step;    /* 0xC0 */
     s128 offset;      /* 0xD0 */
     s128 drift;       /* 0xE0 */
-    u8 padF0[0x20];
-    s128 unk110;
-    s128 unk120;
+    s128 unkF0[4];
     VecUnion target;  /* 0x130 */
     u8 pad140[0x20];
     s32 texture;      /* 0x160 */
@@ -52,13 +54,15 @@ typedef struct {
     s16 unk174;
     s16 blend;        /* 0x176 */
     u32 flags;        /* 0x178 */
-    u8 count;         /* 0x17C */
-    u8 pad17D[3];
+    s32 count;        /* 0x17C */
     s16 columns;      /* 0x180 */
     s16 rows;         /* 0x182 */
     f32 rate[2];      /* 0x184 */
     s32 frames;       /* 0x18C */
-    u8 pad190[0x14];
+    f32 unk190;
+    u8 pad194[4];
+    f32 unk198;
+    u8 pad19C[8];
     f32 size[2];      /* 0x1A4 */
     f32 growth;       /* 0x1AC */
     f32 unk1B0[2];
@@ -98,7 +102,7 @@ struct Particle {
     f32 unk54;
     f32 unk58;
     f32 unk5C;
-    u8 pad60[2];
+    u16 unk60;
     u8 count;         /* 0x62 */
     u8 last;          /* 0x63 */
     f32 unk64;
@@ -111,6 +115,43 @@ struct Particle {
     f32 wave[2];      /* 0x88 */
     VecUnion places[1]; /* 0x90 */
 };
+
+/* The same for the function 0027A9E8, from 0x70 on with other values */
+typedef struct {
+    u8 pad0[8];
+    s32 active;       /* 0x08 */
+    s128 (*handler)(Particle *, s32, s128); /* 0x0C */
+    VecUnion speed;   /* 0x10 */
+    s128 unk20;
+    VecUnion position; /* 0x30 */
+    Emitter *emitter; /* 0x40 */
+    s32 time;         /* 0x44 */
+    f32 size;         /* 0x48 */
+    f32 unk4C;
+    f32 alpha;        /* 0x50 */
+    f32 unk54;
+    f32 unk58;
+    f32 unk5C;
+    u8 pad60[0x10];
+    Emitter *child;   /* 0x70 */
+    u8 pad74[0xC];
+    f32 unk80;
+    f32 unk84;
+    f32 unk88;
+    f32 unk8C;
+    VecUnion places[1]; /* 0x90 */
+} Carrier;
+
+/* What a kind of particle needs */
+typedef struct {
+    char name[16];
+    s32 size;         /* 0x10: without the places */
+    s32 unk14;
+    s128 (*handler)(Particle *, s32, s128); /* 0x18 */
+    s32 unk1C;
+} Kind;
+
+extern Kind D_004D0AD0[8];
 
 /* The same for the function 0027EC08, from 0x68 on with other values */
 typedef struct {
@@ -187,7 +228,9 @@ Emitter *func_00281150(Owner *, s128);
 void func_001C9108(void *, f32);
 void func_001C9AF0(void *, s128, s128);
 void func_0027A368(Particle *);
-void func_0027ADB0(Particle *, s128, s32);
+void *func_0027A238(s32);
+s32 func_0019BB00(void);
+s32 func_0027FE68(Emitter *, s32, s128);
 s32 func_0034A5C8(void);
 f32 func_001A2C40(f32);
 void func_001C91E8(void *, f32);
@@ -249,6 +292,29 @@ static inline s128 vec_unit_y(void) {
 /* The change for each frame is given as a factor for ten frames. */
 #define FACTOR(x) (((x) - 1.0f) * 0.1f + 1.0f)
 
+/* Starts a particle at a place, for the emitter that belongs to an event of the first one. */
+void func_0027ADB0(Particle *self, s128 place, s32 event) {
+    Emitter *emitter = self->emitter;
+    VecUnion name;
+    Emitter *child;
+    Particle *particle;
+
+    name.v = emitter->unkF0[event];
+    child = func_00281150(emitter->owner, name.v);
+    if (child != NULL) {
+        particle = func_0027A238(D_004D0AD0[7].size + emitter->count * 16);
+        if (particle != NULL) {
+            child->owner = emitter->owner;
+            particle->emitter = child;
+            particle->unk60 = self->unk60;
+            particle->handler = D_004D0AD0[7].handler;
+            particle->handler(particle, 1, place);
+            particle->emitter = emitter;
+            emitter->owner->started++;
+        }
+    }
+}
+
 /* Lets a particle bounce on the floor. When it is still too fast it ends; then the result is 1. */
 static inline s32 particle_bounce(Particle *self, Emitter *emitter, VecUnion *place) {
     if (emitter->bounce > 0.0f) {
@@ -258,7 +324,7 @@ static inline s32 particle_bounce(Particle *self, Emitter *emitter, VecUnion *pl
             place->f[1] = emitter->floor - base;
             self->speed.f[1] *= -emitter->bounce;
             if (self->speed.f[1] > emitter->unk1D4) {
-                if (!vec_equal(emitter->unk110, 0) && random_unit() < emitter->chance) {
+                if (!vec_equal(emitter->unkF0[2], 0) && random_unit() < emitter->chance) {
                     func_0027ADB0(self, place->v, 2);
                 }
                 self->handler(self, 2, 0);
@@ -333,11 +399,87 @@ void func_0027A3F0(Particle *self, s128 data, VecUnion *places) {
 /* Ends a particle when its time is over or it has become too small. */
 static inline void particle_end(Particle *self, Emitter *emitter, VecUnion *place) {
     if (--self->time <= 0 || self->size <= 0.0f) {
-        if (self->time <= 0 && !vec_equal(emitter->unk120, 0)) {
+        if (self->time <= 0 && !vec_equal(emitter->unkF0[3], 0)) {
             func_0027ADB0(self, place->v, 3);
         }
         self->handler(self, 2, 0);
     }
+}
+
+/* The particle "EmitConst": it is not drawn itself but carries another emitter along. */
+s128 func_0027A9E8(Carrier *self, s32 message, s128 data) {
+    Emitter *emitter = self->emitter;
+
+    switch (message) {
+    case 1: {
+        Emitter *child = func_00281150(emitter->owner, emitter->unkF0[1]);
+
+        if (child == NULL) {
+            self->child = NULL;
+            break;
+        }
+        if (child->unk16 == 0) {
+            func_0019BB00();
+        }
+        self->child = child;
+        func_0027A3F0((Particle *) self, data, self->places);
+        self->unk80 = self->unk84 = (f32) self->time + 1.0f;
+        self->unk88 = 0.0f;
+        self->unk8C = child->unk198;
+        self->size = 1.0f;
+        return self->places[0].v;
+    }
+    case 5:
+        if (self->active == 0) {
+            return 0;
+        }
+        if (self->time < self->unk54) {
+            self->alpha += self->unk5C;
+        } else {
+            self->alpha += self->unk58;
+        }
+        self->alpha = float_clamp(self->alpha, 0.0f, 2.0f);
+        {
+            VecUnion *place = self->places;
+
+            place->v = vec_add_xyz(place->v, self->speed.v);
+        }
+        self->position.v = vec_add_xyz(self->position.v, emitter->drift);
+        self->speed.v = vec_scale(self->speed.v, FACTOR(emitter->unk1F0));
+        self->speed.v = vec_add_xyz(self->speed.v, self->unk20);
+        if (particle_bounce((Particle *) self, emitter, self->places)) {
+            return 0;
+        }
+        if (--self->time <= 0 || self->size <= 0.0f) {
+            self->handler((Particle *) self, 2, 0);
+            return 0;
+        }
+        if (self->child != NULL) {
+            Emitter *child = self->child;
+            s128 position = child->position.v;
+
+            child->position.v = vec_add(position, self->places[0].v);
+            child->unk14 = 2;
+            child->unk190 = self->unk88;
+            child->unk198 = self->unk8C;
+            child->unk18 = self->unk80;
+            child->unk1C = self->unk84;
+            func_0027FE68(child, 5, 0);
+            child->unk14 = 0;
+            child->position.v = position;
+            self->unk88 = child->unk190;
+            self->unk8C = child->unk198;
+        }
+        return 0;
+    case 4:
+        return 0;
+    case 2:
+        self->active = 0;
+        emitter->owner->finished++;
+        func_0027A368((Particle *) self);
+        break;
+    }
+    return 0;
 }
 
 /* The particle "Sprite": a square that always faces the camera, with the places it had before. */
@@ -813,10 +955,10 @@ s128 func_0027EC08(Cylinder *self, s32 message, s128 data) {
             if (target == NULL) {
                 to = vec_unit_w();
             } else {
-                to = vec_add_xyz(target->position, vec_mul(target->spread, vec_random()));
+                to = vec_add_xyz(target->position.v, vec_mul(target->spread, vec_random()));
             }
             to = vec_add_xyz(to, target->offset);
-            at = vec_add_xyz(vec_add_xyz(emitter->position, emitter->offset), vec_mul(emitter->spread, vec_random()));
+            at = vec_add_xyz(vec_add_xyz(emitter->position.v, emitter->offset), vec_mul(emitter->spread, vec_random()));
             self->places[0].v = at;
             self->direction = vec_normalize(vec_sub(to, at));
             length.v = vec_length(vec_sub(to, at));
@@ -1054,10 +1196,10 @@ s128 func_0027B018(Trail *self, s32 message, s128 data) {
             if (target == NULL) {
                 to = vec_unit_w();
             } else {
-                to = vec_add_xyz(target->position, vec_mul(target->spread, vec_random()));
+                to = vec_add_xyz(target->position.v, vec_mul(target->spread, vec_random()));
             }
             to = vec_add_xyz(to, target->offset);
-            first = vec_add_xyz(vec_add_xyz(emitter->position, emitter->offset), vec_mul(emitter->spread, vec_random()));
+            first = vec_add_xyz(vec_add_xyz(emitter->position.v, emitter->offset), vec_mul(emitter->spread, vec_random()));
             place = &self->places[self->count - 1];
             place->v = at = first;
             step = vec_scale(vec_sub(to, at), 1.0f / (self->count - 1));
