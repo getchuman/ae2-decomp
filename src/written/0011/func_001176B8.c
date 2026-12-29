@@ -14,7 +14,7 @@ s32 func_001176B8(s32 arg0) {
     saved.words = *(Params *)func_001FEE58(arg0);
     M2C_FIELD(actor, s32 *, 0x24) = 0;
     /* Preserve the order of the quadword load and word clears. */
-    tmp2 = *(volatile s128 *)&saved.q[0];
+    tmp2 = *(s128 *)&saved.q[0];
     M2C_FIELD(actor, s32 *, 0x20) = 0;
     M2C_FIELD(actor, s128 *, 0) = tmp2;
     return 1;

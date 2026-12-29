@@ -180,11 +180,11 @@ block_36:
     }
     func_00100210(arg0, M2C_FIELD(stats, s128 *, 0x2C0), 0, 0);
     axis = pcpyud_0b(prot3w(vec_unit_w()));
-    M2C_FIELD(work, volatile s128 *, 0x70) = axis;
+    M2C_FIELD(work, s128 *, 0x70) = axis;
     axis_half(axis);
-    M2C_FIELD(work, volatile s128 *, 0x50) = axis;
+    M2C_FIELD(work, s128 *, 0x50) = axis;
     axis_rotate(axis);
-    M2C_FIELD(work, volatile s128 *, 0x40) = axis;
+    M2C_FIELD(work, s128 *, 0x40) = axis;
     axis_rotate(axis);
     M2C_FIELD(work, volatile s128 *, 0x60) = axis;
     goto block_44;

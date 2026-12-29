@@ -148,7 +148,7 @@ void func_002A2760(s32 arg0) {
     if (D_00535940 == 0.0f || (D_00535940 > 0.0f && dot < 0.0f)) {
         func_002A2398(0, 0);
     } else if (D_003E01C4[0] & 0xA00) {
-        M2C_FIELD(arg0, volatile s32 *, 0x510) = 0;
+        M2C_FIELD(arg0, s32 *, 0x510) = 0;
         func_002AC478(arg0, 1);
     }
 }

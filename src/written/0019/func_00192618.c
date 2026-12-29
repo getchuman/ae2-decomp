@@ -48,7 +48,6 @@ void func_00192618(void) {
     D_0053636C = names;
     n = h->count;
     end = names + n;
-    __asm__("" : "+r"(end));
     D_00536370 = end;
     i = 0;
     /* Keep the header live in a2 at loop entry. */

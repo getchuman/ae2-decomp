@@ -33,7 +33,7 @@ static inline void update_position(s32 arg0) {
     f32 rz;
     f32 y;
     register s128 top __asm__("$4");
-    register s128 bottom __asm__("$5");
+    s128 bottom;
     s128 high;
 
     pos = vec_add(M2C_FIELD(arg0, s128 *, 0x60), M2C_FIELD(arg0, s128 *, 0x90));
@@ -68,7 +68,6 @@ static inline void update_position(s32 arg0) {
     /* Reserve v1 so the lower endpoint uses the original upper lanes in t2. */
     __asm__("pcpyld %0,%1,%2" : "=r"(bottom) : "r"(high), "r"(pextlw(-40.0f,v)) : "$3");
     /* Keep the original position live across the segment test. */
-    __asm__("" : "+r"(pos));
     func_001D3CE0(top, bottom, (s32) at, normal, 7, 0);
     upper = pcpyud(pos, pos);
     updated = pextlw(low_float(prot3w(at[0])), pos);

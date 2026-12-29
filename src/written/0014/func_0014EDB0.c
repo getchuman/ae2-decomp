@@ -71,7 +71,6 @@ void func_0014EDB0(s32 state) {
         pi = 3.1415926f;
         inv180 = 0.0055555553f;
         step = 8.0f;
-        __asm__("" : "+f"(max) : "f"(pi), "f"(inv180), "f"(step));
         degrees = rand * max;
     }
     while (!func_0014DE70(candidate) && attempt < 99) {
