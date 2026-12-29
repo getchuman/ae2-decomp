@@ -101,14 +101,6 @@ u32 func_002535C0(World *);
 void func_00253608(World *);
 s32 func_0025E5F8(void);
 
-/* (0, 0, 0, 1). As a function, it is evaluated before the other arguments of func_0020BE98. */
-static inline s128 unit_w(void) {
-    s128 r;
-
-    __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r));
-    return r;
-}
-
 /* Works out the matrix that hangs a side on its rope: point 2 and 3 of the rope give the place and the slope. The last 16 matrices are
    kept. */
 void func_0024E680(World *self, s32 index) {

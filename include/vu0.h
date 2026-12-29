@@ -133,6 +133,13 @@ static inline void mat_copy(void *to, void *from) {
 }
 /* vf0: 0, 0, 0, 1 */
 #define vec_unit_w() ({ s128 r_; __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r_)); r_; })
+/* The same as a function: as an argument of a call it is evaluated before the other arguments. func_0025F598, func_00254FD0 */
+static inline s128 unit_w(void) {
+    s128 r;
+
+    __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r));
+    return r;
+}
 /* The y axis (0, 1, 0, 0) and the z axis (0, 0, 1, 0), made from it. The second instruction is volatile too: the game never moves
    another instruction in between, as 59 functions show. */
 static inline s128 vec_axis_y(void) {

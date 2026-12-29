@@ -62,14 +62,6 @@ void func_00254DB8(void);
 void func_00254F40(World *, Mark *, s32);
 s32 func_002812C0(s128, s128, s128, f32);
 
-/* (0, 0, 0, 1). As a function, it is evaluated before the other arguments of func_0020BE98. */
-static inline s128 unit_w(void) {
-    s128 r;
-
-    __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r));
-    return r;
-}
-
 /* One step of a mark above one of the two sides. */
 void func_00254FD0(World *self, Mark *mark) {
     VecUnion m[4];

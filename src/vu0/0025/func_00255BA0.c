@@ -38,14 +38,6 @@ void func_00223480(char *, ...);
 f32 func_0024D938(void);
 void func_0024F410(void);
 
-/* (0, 0, 0, 1). As a function, it is evaluated before the other arguments of func_0020BE98. */
-static inline s128 unit_w(void) {
-    s128 r;
-
-    __asm__ volatile("qmfc2 %0,$vf0" : "=r"(r));
-    return r;
-}
-
 void func_00255BA0(void) {
 }
 
