@@ -12,7 +12,7 @@ extern M2C_UNK D_004C6380[];
 extern f32 D_00535654;
 extern f32 D_00535658;
 
-void func_0024FAE0(s32 arg0, s32 arg1, f32 fparg0) {
+void func_0024FAE0(s32 arg0, f32 fparg0, s32 arg1) {
     VecUnion offset;
     VecUnion distance;
     s128 temp_v0;
