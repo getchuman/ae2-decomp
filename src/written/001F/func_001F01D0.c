@@ -5,7 +5,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "mat_apply_in_place.h"
-s32 func_00192278(f32, s128, s128, s128, s128);
+s32 func_00192278(s128, s128, s128, f32, s128);
 void func_00192320(s32, s32);
 void func_00192390(s32, s128, s128, f32);
 void func_001923B0(s32, s128);
@@ -180,7 +180,7 @@ block_9:
     temp_a2_2 = vec_axis_y();
 
     scale = 1.0f;
-    M2C_FIELD(state, s32 *, 0x40) = func_00192278(scale, effect, temp_s0_2, temp_a2_2, (s128) 0);
+    M2C_FIELD(state, s32 *, 0x40) = func_00192278(effect, temp_s0_2, temp_a2_2, scale, (s128) 0);
     M2C_FIELD(state, s32 *, 0x44) = start_sound(D_005120D0, temp_s0_2);
     goto block_15;
 block_14:
@@ -219,7 +219,7 @@ block_23:
     }
     effect = D_00512110;
 
-    temp_v0_6 = func_00192278(1.0f, effect, temp_s0_3, vec_axis_y(), (s128) 0);
+    temp_v0_6 = func_00192278(effect, temp_s0_3, vec_axis_y(), 1.0f, (s128) 0);
     M2C_FIELD(state, s32 *, 0x40) = temp_v0_6;
     var_a0 = temp_v0_6;
 block_25:

@@ -6,9 +6,9 @@
 #include "ground.h"
 #include "float_minmax.h"
 
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 /* Matching device: the inline wrapper keeps the effect arguments in their original order. */
-static inline s32 func_00192278_inline(s128 a0, s128 a1, s128 a2, s128 a3, f32 a4) { return func_00192278(a0, a1, a2, a3, a4); }
+static inline s32 func_00192278_inline(s128 a0, s128 a1, s128 a2, s128 a3, f32 a4) { return func_00192278(a0, a1, a2, a4, a3); }
 s32 func_001FE630(s32) __attribute__((pure));
 s32 func_001FE678(s32) __attribute__((pure));
 s32 func_001FE690(s32) __attribute__((pure));

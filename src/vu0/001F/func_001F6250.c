@@ -4,7 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 s32 func_0012E210(s32, s128) __attribute__((pure));
-s32 func_00192278(f32, s128, s128, s128, s128);
+s32 func_00192278(s128, s128, s128, f32, s128);
 s32 func_00192458(s32, s128, f32);
 s32 func_001B7A88(s32, s128, f32);
 s32 func_001B7E98(s128);
@@ -153,7 +153,7 @@ void func_001F6250(s32 arg0, s32 arg1) {
     if (number >= 0) {
         ((func_001B7A88(number, temp_s3, 1.0f)));
     }
-    M2C_FIELD(arg1, s32 *, 0x1C4) = func_00192278(1.0f, M2C_FIELD(item, s128 *, 0x80), temp_s3, vec_negate(temp_s4), (s128) 0);
+    M2C_FIELD(arg1, s32 *, 0x1C4) = func_00192278(M2C_FIELD(item, s128 *, 0x80), temp_s3, vec_negate(temp_s4), 1.0f, (s128) 0);
     v348_ = M2C_FIELD(item, s128 *, 0xE0);
     v133_ = v348_;
     number = func_001B7E98((v133_));

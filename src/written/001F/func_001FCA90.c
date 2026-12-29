@@ -5,7 +5,7 @@
 #include "script_stack.h"
 #include "vu0.h"
 s32 func_00130F78(s32, s128);
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 s32 func_001B7A88(s32, s128, f32);
 static inline s32 func_001B7A88_inline(s32 a0, s128 a1, f32 a2) { return func_001B7A88(a0, a1, a2); }
 s32 func_001B7E98(s128);
@@ -67,7 +67,7 @@ void func_001FCA90(s32 object, s32 state) {
     if (firstSound >= 0) {
         func_001B7A88_inline(firstSound, position, 1.0f);
     }
-    M2C_FIELD(state, s32 *, 0x190) = func_00192278(M2C_FIELD(config, s128 *, 0x50), position, vec_negate(orientation), (s128) 0, 1.0f);
+    M2C_FIELD(state, s32 *, 0x190) = func_00192278(M2C_FIELD(config, s128 *, 0x50), position, vec_negate(orientation), 1.0f, (s128) 0);
     soundId = func_001B7E98(M2C_FIELD(config, s128 *, 0x80));
     handle = -1;
     if (soundId >= 0) {

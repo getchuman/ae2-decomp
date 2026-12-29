@@ -7,7 +7,7 @@ s32 func_002816E0(s32, s32, s32, s32, s128);
 extern void *D_00536350;
 extern s32 D_00536354;
 
-s32 func_00192278(s128 arg0, s128 arg1, s128 arg2, s128 arg3, f32 fparg0) {
+s32 func_00192278(s128 arg0, s128 arg1, s128 arg2, f32 fparg0, s128 arg3) {
     s32 temp_v0;
     s32 temp_v0_2;
     void *temp_s0;

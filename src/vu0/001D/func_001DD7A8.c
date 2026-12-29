@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 extern s128 D_00510E30;
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 static inline f32 VEC_X(s128 v) {
     VecUnion u;
 
@@ -24,7 +24,7 @@ s32 func_001DD7A8(s32 arg0, s32 arg1) {
         s128 kind = D_00510E30;
         s128 pos = M2C_FIELD(arg1, s128 *, 0);
 
-        M2C_FIELD(arg1, s32 *, 0x34) = func_00192278(kind, pos, vec_axis_y(), (s128) 0, 1.0f);
+        M2C_FIELD(arg1, s32 *, 0x34) = func_00192278(kind, pos, vec_axis_y(), 1.0f, (s128) 0);
     }
     M2C_FIELD(arg1, s32 *, 0x38) = 0;
     M2C_FIELD(arg1, s128 *, 0x20) = vec_random_xz();

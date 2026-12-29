@@ -6,9 +6,9 @@ typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 #include "script_stack.h"
 #include "vu0.h"
 #include "model_scale.h"
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 /* Matching device: isolate the float constants in these two calls. */
-static inline s32 func_00192278_inline(s128 a0, s128 a1, s128 a2, s128 a3, f32 a4) { return func_00192278(a0, a1, a2, a3, a4); }
+static inline s32 func_00192278_inline(s128 a0, s128 a1, s128 a2, s128 a3, f32 a4) { return func_00192278(a0, a1, a2, a4, a3); }
 s32 func_00192458(s32, s128, f32);
 static inline s32 func_00192458_inline(s32 a0, s128 a1, f32 a2) { return func_00192458(a0, a1, a2); }
 s128 func_001DA888(s32);

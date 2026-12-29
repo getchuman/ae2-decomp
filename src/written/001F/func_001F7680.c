@@ -3,7 +3,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 s32 func_0012EBB0(s32, s128);
-s32 func_00192278(s128, f32, s128, s128, s128);
+s32 func_00192278(s128, s128, s128, f32, s128);
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
 s32 func_001B7A88(s32, s128, f32);
@@ -89,5 +89,5 @@ void func_001F7680(s32 arg0, s32 arg1) {
         func_001B7A88(id, soundPos, 1.0f);
     }
     soundPos = vec_negate(M2C_FIELD(arg1, s128 *, 0x50));
-    M2C_FIELD(arg1, s32 *, 0x204) = func_00192278(M2C_FIELD(data, s128 *, 0xA0), 1.0f, M2C_FIELD(arg1, s128 *, 0x40), soundPos, (s128)0);
+    M2C_FIELD(arg1, s32 *, 0x204) = func_00192278(M2C_FIELD(data, s128 *, 0xA0), M2C_FIELD(arg1, s128 *, 0x40), soundPos, 1.0f, (s128)0);
 }
