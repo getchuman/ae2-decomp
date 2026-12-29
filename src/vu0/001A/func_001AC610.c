@@ -6,17 +6,6 @@ s32 func_002C3258(s32);
 void func_0029BC90(s32, s32, f32, s32);
 extern s128 D_003DFF60[];
 
-/* Four random numbers from 0 to 1, less 1 in x, y and z */
-static inline s128 random_vector(void) {
-    s128 r;
-
-    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
-    __asm__ volatile("vrinit R,$vf13x\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tlui $2,0xBF80\n\tvrnext.y $vf1,R\n\tvrnext.y $vf1,R\n\tctc2 $2,$vi21\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.w $vf1,R\n\tvrnext.w $vf1,R\n\tvaddi.xyz $vf1,$vf1,I" : : : "$2");
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
-    return r;
-}
-
 void func_001AC610(void) {
     D_003DFF60[11] = vec_scale(random_vector(), 0.01f);
     D_003DFF60[12] = vec_scale(random_vector(), 3.141592f);

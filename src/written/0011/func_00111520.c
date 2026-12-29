@@ -25,6 +25,19 @@ extern s128 D_004E65D0;
 extern s128 D_004E65E0;
 extern s128 D_004E65F0;
 
+/* matching device: vec_scale in five statements instead of three. The compiler counts statements when it gives out registers, and
+   here it needs a higher count; what the original has instead is not known. */
+static inline s128 vec_scale_steps(s128 a, f32 b) {
+    s128 r;
+
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("ctc2 %0,$vi21" : : "r"(b));
+    __asm__ volatile("vnop");
+    __asm__ volatile("vmuli.xyzw $vf1,$vf1,I");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
+    return r;
+}
+
 s32 func_00111520(s32 arg0) {
     s128 hit, normal;
     s32 self = func_001FEE50(arg0);
@@ -39,7 +52,7 @@ s32 func_00111520(s32 arg0) {
     s32 out, duration, start, mid, end, span, frames, effect;
 
     M2C_FIELD(work, s128 *, 0) = pos;
-    target = vec_add(pos, vec_scale(dir, 600.0f));
+    target = vec_add(pos, vec_scale_steps(dir, 600.0f));
     out = work + 0x20;
     target = func_00202818(owner, pos, target, out ? out : (s32) &hit, (s32) &normal);
     M2C_FIELD(work, s128 *, 0x10) = find_ground(target, 35.0f);
