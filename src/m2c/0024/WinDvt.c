@@ -1,6 +1,6 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
-#include "pair64.h"
 
 s32 func_00249F10();
 s32 func_00249FA0(s32, s32, s32, s32);
@@ -8,13 +8,12 @@ void WinChkValid(s32);
 extern M2C_UNK D_005355F0[];
 extern M2C_UNK D_00535630[];
 
-void WinDvt(void *arg0, s128 arg1) {
-    u8 sp[0x10];
+void WinDvt(Handle handle, s128 arg1) {
     s32 temp_s0;
 
-    if ((*(Pair64 *)sp = *(Pair64 *)((s8 *)arg0 + 0), func_00249F10((s32) sp)) == 1) {
-        temp_s0 = func_00249FA0((s32) sp, (s32) (void *)D_005355F0, 0x817, (s32) (void *)D_00535630);
-        WinChkValid((s32) sp);
+    if (func_00249F10((s32) &handle) == 1) {
+        temp_s0 = func_00249FA0((s32) &handle, (s32) (void *)D_005355F0, 0x817, (s32) (void *)D_00535630);
+        WinChkValid((s32) &handle);
         M2C_FIELD(temp_s0, s128 *, 0x20) = arg1;
     }
 }

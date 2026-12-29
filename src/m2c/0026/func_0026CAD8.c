@@ -1,17 +1,16 @@
 #include "common.h"
-#include "pair64.h"
+#include "handle.h"
 
 s32 func_00249F10(s32);
 s32 WinGetLocalMem(s32);
 s128 func_0026A560(s32, s128);
 
-void func_0026CAD8(void *arg0, s128 arg1) {
-    u8 sp[0x10];
+void func_0026CAD8(Handle handle, s128 arg1) {
     s32 var_s0;
     s32 var_s1;
 
     var_s1 = 0x1F;
-    var_s0 = (*(Pair64 *)sp = *(Pair64 *)((s8 *)arg0 + 0), WinGetLocalMem((s32) sp)) + 0x20;
+    var_s0 = WinGetLocalMem((s32) &handle) + 0x20;
     do {
         if (func_00249F10(var_s0) != 0) {
             func_0026A560(var_s0, arg1);

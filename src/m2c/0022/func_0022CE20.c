@@ -1,13 +1,12 @@
 #include "common.h"
-#include "pair64.h"
+#include "handle.h"
 
 s32 func_00249F10();
 s32 WinPostMsg(s32, s128, s32, s128);
 extern s128 D_005182A0[];
 
-void func_0022CE20(void *arg0) {
-    u8 sp[0x10];
-    if ((*(Pair64 *)sp = *(Pair64 *)((s8 *)arg0 + 0), func_00249F10((s32) sp)) == 1) {
-        WinPostMsg((s32) sp, D_005182A0[0], 6, 0);
+void func_0022CE20(Handle handle) {
+    if (func_00249F10((s32) &handle) == 1) {
+        WinPostMsg((s32) &handle, D_005182A0[0], 6, 0);
     }
 }

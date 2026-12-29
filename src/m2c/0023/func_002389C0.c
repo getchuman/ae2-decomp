@@ -1,23 +1,22 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
-#include "pair64.h"
 
 void func_00238310(s32);
 s32 func_00249F10();
 s32 WinGetLocalMem(u32);
 
-void func_002389C0(void *arg0, u16 arg1) {
+void func_002389C0(Handle handle, u16 arg1) {
     s32 value2;
     s32 value1;
-    u8 sp[0x10];
     s32 temp_s0;
 
-    if (1 != (*(Pair64 *)sp = *(Pair64 *)((s8 *)arg0 + 0), func_00249F10((s32) sp))) {
+    if (1 != func_00249F10((s32) &handle)) {
         return;
     }
-    value2 = (s32) sp;
+    value2 = (s32) &handle;
     temp_s0 = WinGetLocalMem(value2);
-    value1 = (s32) sp;
+    value1 = (s32) &handle;
     func_00238310(value1);
     M2C_FIELD(temp_s0, s16 *, 0x84) = (s16) (arg1 & 0xFFFF);
 }

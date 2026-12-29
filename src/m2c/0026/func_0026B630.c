@@ -1,16 +1,15 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
-#include "pair64.h"
 
 s32 WinGetLocalMem(s32);
 
-void func_0026B630(void *arg0, f32 fparg0) {
-    u8 sp[0x10];
+void func_0026B630(Handle handle, f32 fparg0) {
     f32 var_f20;
     s32 temp_v0;
 
     var_f20 = fparg0;
-    temp_v0 = (*(Pair64 *)sp = *(Pair64 *)(0 + (s8 *)arg0), WinGetLocalMem((s32) sp));
+    temp_v0 = WinGetLocalMem((s32) &handle);
     if (var_f20 < 1.0f) {
         var_f20 = 1.0f;
     } else if (var_f20 > 65534.0f) {
