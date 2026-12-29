@@ -34,7 +34,8 @@ void func_001B1200(Ring *ring) {
 
     for (i = 0; i < ring->count; i++) {
         func_001C8ED8(i * step - ring->angle);
-        __asm__ volatile("vmove.yw $vf1,$vf0\n\tsqc2 $vf1,%0" : "=m"(circle[i]));
+        __asm__ volatile("vmove.yw $vf1,$vf0");
+        __asm__ volatile("sqc2 $vf1,%0" : "=m"(circle[i]));
     }
     CIRCLE[i] = *circle;
     list = func_00352DE8(1);
