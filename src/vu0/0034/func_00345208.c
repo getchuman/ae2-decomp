@@ -2,19 +2,26 @@
 
 typedef struct {
     u8 pad[0x10];
-    s32 flags;
+    s32 flags;        /* 0x10 */
     s32 unk14;
-    s32 resource;
+    s32 resource;     /* 0x18 */
     s16 unk1C;
     s16 size;
-    u8 pad20[0x70];
+    u8 pad20[0x10];
+    s32 unk30;
+    u8 pad34[0xC];
+    s32 unk40;
+    s32 unk44;
+    f32 unk48;
+    u8 pad4C[0x44];
 } Slot;
 
 typedef struct { s64 halves[2]; } Pair;
 typedef union { Pair pair; s128 value; } Name;
 
-void func_00345208(s32, s32, f32, s32);
-void func_00345440(s32, s32);
+void func_00344AF0(s32 *);
+s32 func_0035DBF0(s32);
+s32 func_0035DDD8(s32, s32);
 s32 func_0035DAB8(s128);
 s32 func_0035DC70(s32);
 s32 func_0035DC90(s32);
@@ -28,6 +35,32 @@ extern Pair D_00526650;
 static inline s32 matches(s128 pattern, s128 name) {
     s128 mask = pceqb_a0(pceqb_a0(pattern));
     return vec_equal(pattern, pand(mask, name));
+}
+
+void func_00345208(s32 index, s32 arg1, f32 value, s32 kind) {
+    Slot *slot;
+    s32 resource;
+
+    if (index >= 0) {
+        slot = &D_005E12A0[index];
+        resource = slot->resource;
+        func_0035DBF0(resource);
+        func_00344AF0(&slot->unk30);
+        slot->unk44 = func_0035DDD8(resource, arg1);
+        slot->unk48 = value;
+        slot->unk40 = arg1;
+        slot->unk30 = kind;
+        slot->flags |= 8;
+    }
+}
+
+void func_00345440(s32 index, s32 flags) {
+    Slot *slot;
+
+    if (index >= 0) {
+        slot = &D_005E12A0[index];
+        slot->flags |= flags;
+    }
 }
 
 void func_00345610(s32 index, s128 name) {
@@ -56,8 +89,6 @@ void func_00345610(s32 index, s128 name) {
     }
     switch (func_0035DC90(slot->resource)) {
     case 2:
-        /* Matching device: keep name live into this case for the branch-likely delay slot. */
-        __asm__("" : : "r"(name));
         func_00345440(index, 0x10);
         func_00345208(index, 0, 1.0f, 3);
         break;
