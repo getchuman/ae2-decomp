@@ -116,21 +116,13 @@ static inline void entry_add(Entry *list, Entry *packet) {
     }
 }
 
-/* The product of the view matrix and the matrix in $vf17 to $vf20, and the scale and the middle of the screen. */
-static inline void vu0_set_view(void) {
-    __asm__ volatile("lqc2 $vf21,%0\n\tlqc2 $vf22,%1\n\tlqc2 $vf23,%2\n\tlqc2 $vf24,%3" : : "m"(D_003DD3C0[0]), "m"(D_003DD3C0[1]), "m"(D_003DD3C0[2]), "m"(D_003DD3C0[3]));
-    __asm__ volatile("vmulax.xyzw ACC,$vf21,$vf17x\n\tvmadday.xyzw ACC,$vf22,$vf17y\n\tvmaddaz.xyzw ACC,$vf23,$vf17z\n\tvmaddw.xyzw $vf25,$vf24,$vf17w");
-    __asm__ volatile("vmulax.xyzw ACC,$vf21,$vf18x\n\tvmadday.xyzw ACC,$vf22,$vf18y\n\tvmaddaz.xyzw ACC,$vf23,$vf18z\n\tvmaddw.xyzw $vf26,$vf24,$vf18w");
-    __asm__ volatile("vmulax.xyzw ACC,$vf21,$vf19x\n\tvmadday.xyzw ACC,$vf22,$vf19y\n\tvmaddaz.xyzw ACC,$vf23,$vf19z\n\tvmaddw.xyzw $vf27,$vf24,$vf19w");
-    __asm__ volatile("vmulax.xyzw ACC,$vf21,$vf20x\n\tvmadday.xyzw ACC,$vf22,$vf20y\n\tvmaddaz.xyzw ACC,$vf23,$vf20z\n\tvmaddw.xyzw $vf28,$vf24,$vf20w");
-    __asm__ volatile("lqc2 $vf29,256(%0)" : : "r"(D_003DD300));
-    __asm__ volatile("lqc2 $vf30,272(%0)" : : "r"(D_003DD300));
-}
-
 /* The product of the view matrix and a matrix, and the scale and the middle of the screen, for the VU0 programs. */
 static inline void vu0_set_matrix(s128 *matrix) {
     __asm__ volatile("lqc2 $vf17,%0\n\tlqc2 $vf18,%1\n\tlqc2 $vf19,%2\n\tlqc2 $vf20,%3" : : "m"(matrix[0]), "m"(matrix[1]), "m"(matrix[2]), "m"(matrix[3]));
-    vu0_set_view();
+    __asm__ volatile("lqc2 $vf21,%0\n\tlqc2 $vf22,%1\n\tlqc2 $vf23,%2\n\tlqc2 $vf24,%3" : : "m"(D_003DD3C0[0]), "m"(D_003DD3C0[1]), "m"(D_003DD3C0[2]), "m"(D_003DD3C0[3]));
+    __asm__ volatile("vmulax.xyzw ACC,$vf21,$vf17x\n\tvmadday.xyzw ACC,$vf22,$vf17y\n\tvmaddaz.xyzw ACC,$vf23,$vf17z\n\tvmaddw.xyzw $vf25,$vf24,$vf17w\n\tvmulax.xyzw ACC,$vf21,$vf18x\n\tvmadday.xyzw ACC,$vf22,$vf18y\n\tvmaddaz.xyzw ACC,$vf23,$vf18z\n\tvmaddw.xyzw $vf26,$vf24,$vf18w\n\tvmulax.xyzw ACC,$vf21,$vf19x\n\tvmadday.xyzw ACC,$vf22,$vf19y\n\tvmaddaz.xyzw ACC,$vf23,$vf19z\n\tvmaddw.xyzw $vf27,$vf24,$vf19w\n\tvmulax.xyzw ACC,$vf21,$vf20x\n\tvmadday.xyzw ACC,$vf22,$vf20y\n\tvmaddaz.xyzw ACC,$vf23,$vf20z\n\tvmaddw.xyzw $vf28,$vf24,$vf20w");
+    __asm__ volatile("lqc2 $vf29,256(%0)" : : "r"(D_003DD300));
+    __asm__ volatile("lqc2 $vf30,272(%0)" : : "r"(D_003DD300));
 }
 
 /* Starts the program that clips; the value is not 0 when nothing is left. */

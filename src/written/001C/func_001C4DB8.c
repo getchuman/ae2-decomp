@@ -47,14 +47,6 @@ static inline f32 clamp_to(f32 low, f32 high, f32 x) {
     return float_clamp(x, low, high);
 }
 
-/* The rows one at a time, not in one statement as in vu0_set_matrix. */
-static inline void matrix_load(s128 *matrix) {
-    __asm__ volatile("lqc2 $vf17,%0" : : "m"(matrix[0]));
-    __asm__ volatile("lqc2 $vf18,%0" : : "m"(matrix[1]));
-    __asm__ volatile("lqc2 $vf19,%0" : : "m"(matrix[2]));
-    __asm__ volatile("lqc2 $vf20,%0" : : "m"(matrix[3]));
-}
-
 /* Draws the trails: each is a band between two curves, and it fades towards its start. */
 void func_001C4DB8(void) {
     VectorCurve first, second;
@@ -79,8 +71,7 @@ void func_001C4DB8(void) {
             second.keys = trail->edges[1];
             func_0018D120(&second);
             mat_identity(matrix);
-            matrix_load(matrix);
-            vu0_set_view();
+            vu0_set_matrix(matrix);
             corners[0].position.v = trail->edges[0][0].value;
             corners[3].position.v = trail->edges[1][0].value;
             corners[0].color.v = trail->colors[0].v;
