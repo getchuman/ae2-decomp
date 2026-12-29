@@ -435,6 +435,12 @@ Where a small load stands too early or too late among stores to a union, `extern
   the variable is set more than once in the function: it is an earlier variable that is used again (func_002B3B38).
 - Two stores to one object that keep the order of the source among other stores that moved are `volatile` (func_001AE478).
 
+### Loops that copy one value
+
+`for (i = 0; i < count; i++) places[i].v = value;` with a signed `count` counts down in the game when the compiler knows that `count` is not negative,
+for example `count = kind == 4 ? 1 : self->count;` with an unsigned byte. The same choice as `count = 1; if (...) count = ...` gives another delay
+slot in front of the loop. func_0027A3F0
+
 ### Which load waits for which store
 
 Two accesses of different types do not wait for each other; an access through a union waits for everything, and everything waits for it. In a run of
@@ -457,12 +463,30 @@ in the next instruction has a life of 1 and stays inside a long loop.
   index; written directly, the uses share one register. func_001B0258
 - An address that is written once as a number (`lui $at; sd`) although a base register holds the same number: that store was in an inline function.
 
+A fixed address, such as one in the scratchpad, has three forms in the game:
+
+- `lui at` with the offset in the load or store itself, also inside a loop: one pointer for the whole function (`Band *band = BAND;`), and every access
+  through it. The compiler puts the constant into the 32-bit accesses before it looks at the loop. An access through the macro itself is moved out of
+  the loop.
+- The address in a register that is set after the other constants of the loop: an index in the source (`&band->corners[side]`), not a pointer that is
+  counted up. The compiler makes the pointer itself, and its start comes last.
+- The address in a register that is set before them: a pointer in the source, counted up.
+
 ### Who gets the register
 
 A value that lives across the function gets its register in the order of `floor_log2(uses) * uses / length of life`. The dumps `.19.lreg` and `.20.greg`
 show the numbers and the order. Two values that are exchanged often differ by a few percent: one more statement inside the life of one of them is
 enough. In func_001B1A28 two instructions of assembly had to be two statements instead of one. The register of a value also tells which variable it is:
 a value that sits in the register of an earlier one is often the same variable, used again (func_001CA8C0, func_0020DC78).
+
+- Without inline assembly in between, a pointer that is copied into a second variable at once (`first = &a[i]; source = first;`) becomes one register.
+  Any other statement between the two, such as `size = 3;`, keeps both.
+- 128-bit values count twice when registers are given out. Two values that are nearly equal in line can change places through one to three
+  instructions more in the life of one of them.
+- A result that ends in another register than the value it is made from (`cfc2 v0; andi v1,v0`) although the first is not used again: the first is a
+  variable that is used in several places of the function.
+- Two sums of the same three values (`a & b & c` and `a | b | c`) in two branches: the first step of both inside the branches, the last value and the
+  last step after them. The order of the first two steps decides which register is reused.
 
 ### 128-bit values in several steps
 
@@ -472,7 +496,15 @@ a value that sits in the register of an earlier one is often the same variable, 
 - An `asm volatile` with operands makes the compiler forget which constants are in registers, one without operands does not. A constant that is loaded
   twice around such a statement shows which form it was. func_001B0800
 
+- Which statement of a group of inline assembly is `volatile` decides what the compiler may move past it. In a helper that reads a flag of the VU0, the
+  waiting instructions and the read belong into the statement that is the barrier.
+- `vec_set` contains a `nop` that nothing passes: what stands before the `nop` in the game was written before the `vec_set`.
+- An addition that is the same in both branches of an `if` can stand once after it, although the slot of the branch holds a copy of its first
+  instruction.
+
 ### Functions of one source file
 
 The compiler knows which registers a function changes when that function comes earlier in the same source file. Values stay in temporary registers across
 such a call, and delay slots and branches after it change. When only that is wrong, put the function in one file with the function it calls.
+func_0027BE90 differed only in one empty delay slot until func_0027A3F0, which it calls in that branch, stood in the same file. The handlers of one
+table and the functions they call are the first candidates.
