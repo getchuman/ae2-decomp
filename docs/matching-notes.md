@@ -420,3 +420,14 @@ gets a saved register and which constant is not kept in one (func_001936B8).
 
 A load from a table that is declared `const` does not depend on stores through other pointers, so it does not hold them back in the schedule.
 Where a small load stands too early or too late among stores to a union, `extern const` for its source can be the whole difference (func_00249DA0).
+
+### Registers around inline assembly (func_00365F90)
+
+- Where an `asm volatile` ends decides what may start in the same cycle. `sync`, `vnop` and `vcallms` in one `asm` or in three moves the
+  instructions after them and, through that, the registers. Try the grouping before changing the C code around it.
+- A limit such as `if (far > max) far = max;` gets v0 for the variable and v1 for the test only when the variable is local to the block. A variable
+  shared with another block gets v1.
+- Two constants kept in registers during a loop get them in the order in which their lives end up shorter: the constant whose store comes later in
+  the source gets the first saved register. Swap the two stores when only these registers are exchanged.
+- A test such as `flags & 2` that stands before the copy of the loop counter was computed in its own statement in front of the loop.
+- A search loop whose test the compiler copies to the front: `while (1)` with the insertion and the `break` inside the loop is not copied.
