@@ -3,7 +3,7 @@
 
 s32 func_00138E40(s32, s128);
 s128 func_001B79C0(s32);
-void func_00345208(s32, s32, s32, f32);
+void func_00345208(s32, s32, f32, s32);
 void func_00345B88(s32, s32);
 void func_00345D00(s32);
 extern s128 D_004F55A0[];
@@ -23,7 +23,7 @@ void func_00171060(s32 arg0) {
         func_00345D00(*var_s0);
         temp_a0 = *var_s0;
         var_s0 = (s32 *)((s8 *)var_s0 + 4);
-        func_00345208(temp_a0, 0, 1, 1.0f);
+        func_00345208(temp_a0, 0, 1.0f, 1);
     } while (var_s1 >= 0);
     func_001B79C0(M2C_FIELD(arg0, s32 *, 0x53C));
 }

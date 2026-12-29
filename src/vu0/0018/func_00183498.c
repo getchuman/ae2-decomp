@@ -4,7 +4,7 @@
 
 s128 func_001AD390(s128, s128, s128, s128);
 s32 func_0026F598(s32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 extern s128 D_004F79A0;
 extern s128 D_004F79C0;
 extern s128 D_004F79E0;
@@ -16,7 +16,7 @@ void func_00183498(void) {
     temp_s1 = D_005368D0.unk60;
     temp_v0 = low_word(func_001AD390(D_004F79E0, D_004F79A0, D_004F79C0, vec_words(5, 0, 0, 0)));
     D_005368D0.unk60 = temp_v0;
-    func_00270608(temp_v0, 0, 0.9f);
+    func_00270608(temp_v0, 0.9f, 0);
     func_0026F598(temp_s1);
     D_005368D0.unkB0 = vec_set(-15.0f, 10.0f, -15.0f, 1.0f);
 }

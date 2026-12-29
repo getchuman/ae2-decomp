@@ -17,7 +17,7 @@ s32 func_00138ED0(s32);
 void func_00138FA8(s32, s32);
 void func_00139768(s32);
 void func_00139798(s32);
-void func_001398D0(f32, s32, s128, s32);
+void func_001398D0(s32, s128, f32, s32);
 void func_001399C8(s32, f32, f32);
 void func_00139A40(s32, f32, f32);
 f32 func_00139A80(s32);
@@ -156,7 +156,7 @@ void func_00175DD8(s32 arg0, s32 arg1) {
             }
             destination = func_0017D058(goal);
         }
-        func_001398D0(func_00139A80(actor), actor, destination, 1);
+        func_001398D0(actor, destination, func_00139A80(actor), 1);
         func_00138FA8(actor, 0);
         func_001791A0(arg1, 7);
         func_001B79C0(0x171);

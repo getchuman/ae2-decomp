@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 s32 func_001D3CE0(s128, s128, void *, void *, s32, s64);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_002812C0(s128, s128, s128, f32);
 s32 func_002816E0(s32, s32, s32, s32, s128);
 void func_002871C0(s32);
@@ -30,7 +30,7 @@ void func_0028B5D0(void *arg0) {
         position.v = M2C_FIELD(arg0, s128 *, 0x330);
         velocity.v = M2C_FIELD(arg0, s128 *, 0x3F0);
         if (M2C_FIELD(arg0, s32 *, 0x2E4) == M2C_FIELD(arg0, s32 *, 0x2E0)) {
-            func_00272058(0x16, 0.4f, 10.5f, 0.3f);
+            func_00272058(0.4f, 10.5f, 0.3f, 0x16);
         }
         if (0.8f < random_unit()) {
             func_002812C0(M2C_FIELD((void *)D_0051E670, s128 *, 0), position.v, (s128) 0, (random_unit() * 1.5f) + 1.0f);

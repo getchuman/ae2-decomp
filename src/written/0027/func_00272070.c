@@ -7,7 +7,7 @@
 s128 func_0026FB20(s32);
 void func_00272160(s32, s32, f32, f32, f32);
 
-void func_00272070(s32 arg0, s128 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+void func_00272070(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, s32 arg0, s128 arg1) {
     s128 eye;
     f32 attenuation;
     f32 radius;

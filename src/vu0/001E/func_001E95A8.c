@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-s32 func_001D3428(s128, s32, s64 *, s32, f32);
+s32 func_001D3428(s128, f32, s32, s64 *, s32);
 static inline s32 same_id(s64 a, s64 b) {
     return (s32) a == (s32) b;
 }
@@ -19,7 +19,7 @@ s32 func_001E95A8(s32 arg0, s128 dir) {
     s32 n, i;
 
     at = vec_add(vec_add(at, vec_with_length(dir, r + r)), vec_only_y(r));
-    n = func_001D3428(at, 0xF, list, 32, r);
+    n = func_001D3428(at, r, 0xF, list, 32);
     for (i = 0; i < n; i++) {
         s64 t = list[i];
 

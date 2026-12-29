@@ -18,7 +18,7 @@ void func_00138FA8(s32, s32);
 void func_00139740(s32, s128);
 void func_00139768(s32);
 void func_00139798(s32);
-void func_001398D0(s32, s128, s32, f32);
+void func_001398D0(s32, s128, f32, s32);
 void func_00139980(s32);
 void func_001399C8(s32, f32, f32);
 f32 func_00139A80(s32);
@@ -40,7 +40,7 @@ s128 func_0017C778(void);
 void func_0017CA68(s32, s32);
 s128 func_0017CAC8(s128, f32);
 s128 func_001B79C0(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s128 func_0017C3B0(s128, s128);
 extern s128 D_004F2AF0[];
 extern s128 D_004F2B00[];
@@ -108,7 +108,7 @@ void func_0015FBB0(s32 arg0, s32 arg1) {
     case 2:
         if (func_00137E30(who, 0x30) != 0) {
             func_001399C8(who, M2C_FIELD(arg1, f32 *, 0xCC), M2C_FIELD(arg1, f32 *, 0xD0));
-            func_001398D0(who, M2C_FIELD(arg1, s128 *, 0x770), 1, func_00139A80(who) * 0.5f);
+            func_001398D0(who, M2C_FIELD(arg1, s128 *, 0x770), func_00139A80(who) * 0.5f, 1);
             func_00138FA8(who, 0);
             func_00281290(D_004F2AF0[0], func_001383B8(who));
             func_0013D420(who, D_004F2B00[0], D_004F2B10[0], D_004F2B20[0]);
@@ -149,7 +149,7 @@ void func_0015FBB0(s32 arg0, s32 arg1) {
         if (func_00137E30(who, 0x17) != 0) {
             func_00160F60(arg1);
             func_001399C8(who, M2C_FIELD(arg1, f32 *, 0xD4), M2C_FIELD(arg1, f32 *, 0xD8));
-            func_001398D0(who, M2C_FIELD(arg1, s128 *, 0x770), 1, func_00139A80(who) + low_float(prot3w(func_001383B8(who))) / M2C_FIELD(arg1, f32 *, 0xD4) * 0.5f);
+            func_001398D0(who, M2C_FIELD(arg1, s128 *, 0x770), func_00139A80(who) + low_float(prot3w(func_001383B8(who))) / M2C_FIELD(arg1, f32 *, 0xD4) * 0.5f, 1);
             func_00281290(D_004F2B60[0], func_001383B8(who));
             func_0013D420(who, D_004F2B70[0], D_004F2B80[0], D_004F2B90[0]);
             func_00137AE0(who, M2C_FIELD(arg1, s32 *, 0x630));
@@ -163,7 +163,7 @@ void func_0015FBB0(s32 arg0, s32 arg1) {
         if (func_00139AC8(who) != 0) {
             func_00139980(who);
             func_00139798(who);
-            func_00272058(0x1E, 0.99999995f, 12.0f, 0.0f);
+            func_00272058(0.99999995f, 12.0f, 0.0f, 0x1E);
             func_00161808(1);
             func_0013D548(who, D_004F2BA0[0]);
             func_00281290(D_004F2BB0[0], func_001383B8(who));

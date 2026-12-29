@@ -8,7 +8,7 @@ extern M2C_UNK D_004D4220[];
 s128 func_002AC610(s32, s32, f32, f32);
 s32 func_0029BBC8(s32, s32);
 s32 func_002AC478(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_002AC438(s32, s32);
 
 s32 func_002A11F0(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
@@ -29,7 +29,7 @@ s32 func_002A11F0(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fp
             func_002AC438(g, 1);
             M2C_FIELD(g, s32 *, 0x510) = 0;
             func_002AC478(g, 2);
-            func_0029BC90(g, 9, 0, 1.0f);
+            func_0029BC90(g, 9, 1.0f, 0);
             M2C_FIELD(g, f32 *, 0x9A0) = M2C_FIELD(g, f32 *, 0x8E0) * -0.2f;
             M2C_FIELD(g, f32 *, 0x9A8) = M2C_FIELD(g, f32 *, 0x8E8) * -0.2f;
             M2C_FIELD(g, VecUnion *, 0x8F0).v = M2C_FIELD(g, VecUnion *, 0x9A0).v;

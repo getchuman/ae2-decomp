@@ -11,7 +11,7 @@ void func_00338300(s32, s32, s32);
 void func_00338C00(s32, s32, s32);
 void func_00338C90(s32, s32, s32);
 void func_0033A298(s32, s32, s128);
-void func_00345208(s32, s32, s32, f32);
+void func_00345208(s32, s32, f32, s32);
 
 extern struct { u8 pad[0x1C]; s32 field; } D_003E0660;
 extern M2C_UNK D_004DE470[];
@@ -56,7 +56,7 @@ s128 func_00336DA0(s32 owner, s32 arg1, s128 arg2) {
             key = 0;
             weight = 0.0f;
         block_6:
-            func_00345208(model, key, mode, weight);
+            func_00345208(model, key, weight, mode);
         }
         M2C_FIELD(arg1, s32 *, 0x3C0) = 0;
         M2C_FIELD(arg1, s32 *, 0x3C4) = 0;

@@ -10,7 +10,7 @@ s128 func_0013E6A8(s32);
 s32 func_0013E748(s32, s128);
 s32 func_0013E948(s32, s128, s32);
 void func_0013EAC8(s32, f32);
-void func_0013EB08(s32, s128, s32, s32, s32, f32, f32, f32);
+void func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
 s32 func_0013EBB8(s32);
 void func_0013EBE8(s32, s128, s128, f32);
 void func_0013ECC0(s32);
@@ -54,7 +54,7 @@ s128 func_0017B778(s32 arg0) {
         case 1:
             M2C_FIELD(temp_v0, s128 *, 0x30) = (s128) 0;
             M2C_FIELD(temp_v0, s128 *, 0x10) = (s128) M2C_FIELD(temp_v0, s128 *, 0x40);
-            func_0013EB08((s32) temp_v0, func_00138B18(M2C_FIELD(temp_v0, s32 *, 0x404), D_004F6D20.q), 0, 0, 0, 0.0f, 0.08f, 0.0f);
+            func_0013EB08((s32) temp_v0, func_00138B18(M2C_FIELD(temp_v0, s32 *, 0x404), D_004F6D20.q), 0.0f, 0.08f, 0.0f, 0, 0, 0);
             M2C_FIELD(temp_v0, s32 *, 0x76C) = 0;
             M2C_FIELD(temp_v0, s32 *, 0x774) = 0;
             M2C_FIELD(temp_v0, s32 *, 0x770) = 1;
@@ -117,7 +117,7 @@ s128 func_0017B778(s32 arg0) {
             M2C_FIELD(temp_v0, s128 *, 0x30) = (s128) 0;
             M2C_FIELD(temp_v0, s128 *, 0x10) = (s128) M2C_FIELD(temp_v0, s128 *, 0x40);
             M2C_FIELD(temp_v0, s32 *, 0x770) = 0;
-            func_0013EB08((s32) temp_v0, M2C_FIELD(temp_v0, s128 *, 0x740), 0, 0, 0, 1.0f, 0.08f, 0.0f);
+            func_0013EB08((s32) temp_v0, M2C_FIELD(temp_v0, s128 *, 0x740), 1.0f, 0.08f, 0.0f, 0, 0, 0);
             func_0013ECC0((s32) temp_v0);
             M2C_FIELD(temp_v0, u32 *, 0x734) = (u32) (M2C_FIELD(temp_v0, u32 *, 0x734) + 1);
             break;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_002707B0(s32, s32);
 s32 func_002711C0(void);
 s32 func_002C3208(void);
@@ -12,9 +12,9 @@ s32 func_00135E70(s32 arg0) {
         func_002707B0(0, func_002C3208());
     }
     if (func_003814F8(arg0) != 0) {
-        func_00270608(-2, 0, ((f32) func_003818F8(arg0, 1)));
+        func_00270608(-2, ((f32) func_003818F8(arg0, 1)), 0);
     } else {
-        func_00270608(-2, 0, 0.0f);
+        func_00270608(-2, 0.0f, 0);
     }
     return 0;
 }

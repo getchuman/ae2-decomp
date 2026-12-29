@@ -12,7 +12,7 @@ void func_00200470(s32, f32);
 s128 func_002005E8(s32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 f32 func_00336210(f32);
 s32 func_0033B780(s32);
 
@@ -90,7 +90,7 @@ block_15:
     point = vec_add(M2C_FIELD(arg1, s128 *, 0x3F0), vec_set(offsetX, 0.0f, -M2C_FIELD(arg1, f32 *, 0x46C) * func_001A2C40(M2C_FIELD(arg1, f32 *, 0x464) - 1.5707963f), 1.0f));
     func_0026FCD8(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(point, vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D8), 0.0f, 1.0f)));
     func_0026FD40(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(M2C_FIELD(arg1, s128 *, 0x3F0), vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D0), 0.0f, 1.0f)));
-    func_00270608(M2C_FIELD(arg1, s32 *, 0x3E4), 0, M2C_FIELD(arg1, f32 *, 0x3C0));
+    func_00270608(M2C_FIELD(arg1, s32 *, 0x3E4), M2C_FIELD(arg1, f32 *, 0x3C0), 0);
     goto block_33;
 block_16:
     if (temp_a0 != 0) {
@@ -131,7 +131,7 @@ block_31:
     M2C_FIELD(arg1, s128 *, 0x410) = point;
     func_0026FCD8(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(M2C_FIELD(arg1, s128 *, 0), vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D8), 0.0f, 1.0f)));
     func_0026FD40(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(point, vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D0), 0.0f, 1.0f)));
-    func_00270608(M2C_FIELD(arg1, s32 *, 0x3E4), 0, M2C_FIELD(arg1, f32 *, 0x3C0));
+    func_00270608(M2C_FIELD(arg1, s32 *, 0x3E4), M2C_FIELD(arg1, f32 *, 0x3C0), 0);
     temp_a0_3 = M2C_FIELD(arg1, s32 *, 0xBC);
     if (temp_a0_3 == 0) {
         goto block_33;

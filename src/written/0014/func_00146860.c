@@ -10,7 +10,7 @@ void func_00138F70(s32);
 void func_00138FA0(s32);
 void func_00138FA8(s32, s32);
 void func_00139450(s32, s32, s32);
-void func_001398D0(s32, s128, s32, f32);
+void func_001398D0(s32, s128, f32, s32);
 void func_00139A10(s32, f32, f32);
 f32 func_00139A80(s32);
 s32 func_00139AC8(s32);
@@ -94,7 +94,7 @@ void func_00146860(s32 arg0, s32 arg1) {
         func_0013B5E8(actor, 30.0f);
         func_00281290(M2C_FIELD((void *)D_004EEA30, s128 *, 0), func_001383B8(actor));
         func_00139A10(actor, 30.0f, 2.0f);
-        func_001398D0(actor, (s128) 0, 1, func_00139A80(actor));
+        func_001398D0(actor, (s128) 0, func_00139A80(actor), 1);
         func_00138FA8(actor, 0);
         M2C_FIELD(arg1, u32 *, 8)++;
         break;

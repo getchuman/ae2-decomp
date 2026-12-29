@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-void func_00345208(s32, s32, s32, f32);
-static inline void func_00345208_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_00345208(a0, a1, a2, a3); }
+void func_00345208(s32, s32, f32, s32);
+static inline void func_00345208_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_00345208(a0, a1, a3, a2); }
 void func_00345398(s32, f32);
 f32 func_003453C0(s32);
 f32 func_003453E8(s32);

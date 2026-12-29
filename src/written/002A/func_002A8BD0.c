@@ -30,7 +30,7 @@ void func_00246710(s128);
 s32 func_0028EC20(s32);
 void func_0029A098(s32, s128, f32);
 s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002A8AE8(s32);
 void func_002C4070(void);
 void func_00351A00(void);
@@ -70,7 +70,7 @@ block_6:
         goto block_8;
     }
     func_0029BBC8(arg0, 0x11);
-    func_0029BC90(arg0, 0xBD, 5, 1.0f);
+    func_0029BC90(arg0, 0xBD, 1.0f, 5);
     goto finish;
 block_8:
     if (M2C_MEMBER(arg0, s8 *, 0x37A) != 0) {

@@ -6,7 +6,7 @@ typedef struct {
 
 s32 func_00343328(s32, s128);
 
-void func_00342FC0(s32 index, s128 name, Sample *out, f32 time) {
+void func_00342FC0(f32 time, s32 index, s128 name, Sample *out) {
     Animation *anim = &D_00536720[index];
     s32 frames = anim->frames;
     s32 bone = func_00343328(index, name);

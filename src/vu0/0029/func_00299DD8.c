@@ -6,7 +6,7 @@
 
 typedef struct { s128 name; s128 unk10; } Name20;
 extern Name20 D_004D1FC0[];
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 
 void func_00299DD8(s32 arg0) {
     s32 state = M2C_FIELD(arg0, s32 *, 0x364);
@@ -32,7 +32,7 @@ void func_00299DD8(s32 arg0) {
         for (i = 0; i < 0xF0; i++) {
             if (vec_equal(D_004D1FC0[i].name, name)) {
                 if (M2C_FIELD(arg0, s32 *, 0x510) != i) {
-                    func_0029BC90(arg0, i, 6, 1.0f);
+                    func_0029BC90(arg0, i, 1.0f, 6);
                     M2C_FIELD(arg0, f32 *, 0x524) = when;
                     if (when > M2C_FIELD(arg0, f32 *, 0x52C)) {
                         M2C_FIELD(arg0, f32 *, 0x524) = when - M2C_FIELD(arg0, f32 *, 0x52C);

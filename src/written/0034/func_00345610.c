@@ -13,7 +13,7 @@ typedef struct {
 typedef struct { s64 halves[2]; } Pair;
 typedef union { Pair pair; s128 value; } Name;
 
-void func_00345208(s32, s32, s32, f32);
+void func_00345208(s32, s32, f32, s32);
 void func_00345440(s32, s32);
 s32 func_0035DAB8(s128);
 s32 func_0035DC70(s32);
@@ -59,11 +59,11 @@ void func_00345610(s32 index, s128 name) {
         /* Matching device: keep name live into this case for the branch-likely delay slot. */
         __asm__("" : : "r"(name));
         func_00345440(index, 0x10);
-        func_00345208(index, 0, 3, 1.0f);
+        func_00345208(index, 0, 1.0f, 3);
         break;
     case 1:
         func_00345440(index, 0x20);
-        func_00345208(index, 0, 3, 1.0f);
+        func_00345208(index, 0, 1.0f, 3);
         break;
     }
 }

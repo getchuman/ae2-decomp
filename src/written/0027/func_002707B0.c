@@ -14,7 +14,7 @@ s128 func_0026FB60(s32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
 s32 func_002701D0(s32, s32, s32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_00270768(f32);
 s32 func_002A32A8(void);
 s32 func_002A3310(s32);
@@ -56,7 +56,7 @@ void func_002707B0(s32 arg0, s32 arg1) {
             direction = pcpyud_a0(direction);
             func_0026FCD8(D_004D08F0.fC, offset);
             func_0026FD40(D_004D08F0.fC, target);
-            func_00270608(D_004D08F0.fC, 0, 0.8f);
+            func_00270608(D_004D08F0.fC, 0.8f, 0);
             func_002701D0(D_004D08F0.fC, 0, arg1);
             camera = (void *)D_004CBAF0 + (D_004D08F0.fC * 0x270);
             temp_f20 = -low_float(direction);

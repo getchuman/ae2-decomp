@@ -74,7 +74,7 @@ s32 func_0026F598(s32);
 s32 func_0026F938(void);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_0032F078(s32);
 s32 func_00333660(s32);
 void func_003336A0(void);
@@ -220,7 +220,7 @@ s32 func_0033F0B8(s32 arg0, s32 arg1, s32 arg2) {
 
             func_0026FCD8(M2C_FIELD(arg2, s32 *, 0x4F4), vec_add(MENU->spot[M2C_FIELD(arg2, s32 *, 0x4FC)].at, way));
         }
-        func_00270608(M2C_FIELD(arg2, s32 *, 0x4F4), 0, 0.7f);
+        func_00270608(M2C_FIELD(arg2, s32 *, 0x4F4), 0.7f, 0);
         made = func_00248AC0(M2C_FIELD(D_005264D0, s128 *, 0));
         {
             /* matching device: keep the high half in v0 while copying both halves twice. */
@@ -274,7 +274,7 @@ s32 func_0033F0B8(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             func_0026F598(M2C_FIELD(arg2, s32 *, 0x4F4));
             M2C_FIELD(arg2, s32 *, 0x4F4) = -1;
-            func_00270608(M2C_FIELD(arg2, s32 *, 0x4F0), 0, 0.7f);
+            func_00270608(M2C_FIELD(arg2, s32 *, 0x4F0), 0.7f, 0);
             close(arg2 + 0x400);
             M2C_FIELD(arg2, s32 *, 0x2E4) = 1;
         }

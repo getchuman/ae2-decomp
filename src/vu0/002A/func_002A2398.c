@@ -5,7 +5,7 @@
 
 s128 func_002A2570(s32, s128);
 void func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_002C3AC8(s32);
 void func_002AE690(s32, s32);
 extern u8 D_004D4220[];
@@ -103,7 +103,7 @@ s32 func_002A2398(s32 start, s32 target) {
         M2C_FIELD(self, s128 *, 0x7F0) = back;
         M2C_FIELD(self, s128 *, 0x8E0) = back;
         func_0029BBC8(self, 0x13);
-        func_0029BC90(self, 0x71, 4, 1.75f);
+        func_0029BC90(self, 0x71, 1.75f, 4);
         func_002C3AC8(1);
     } else {
         func_002AE690(self, 4);

@@ -8,7 +8,7 @@ static inline u8 *element_4(void *base, s32 i) { return (u8 *) base + i * 0x4; }
 f32 func_001A2C40(f32);
 s128 func_001B79C0(s32);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_002812C0(s128, s128, s128, f32);
 s32 func_00285280(void);
 void func_00285880(void);
@@ -89,7 +89,7 @@ block_24:
                         if (var_s6 == 0) {
                             var_s6 = 1;
                             func_002812C0(D_0051EF60, temp_s0, var_s2, 1.0f);
-                            func_00272058(0xF, 0.3f, 15.0f, 0.0f);
+                            func_00272058(0.3f, 15.0f, 0.0f, 0xF);
                             func_001B79C0(0x1C5);
                         }
                         M2C_FIELD(arg0, s32 *, 0xC40) = (s32) D_003E01C0.unk78;

@@ -4,7 +4,7 @@
 s128 func_0016A658(s32, s32);
 s128 func_0017C378(s128, s128);
 f32 func_0017C480(s128, s128);
-s128 func_0017CB18(f32, s128);
+s128 func_0017CB18(s128, f32);
 s32 func_001DA910(s32, s32);
 
 extern f32 D_0052D2D4;
@@ -53,7 +53,7 @@ s128 func_0016A3D0(s32 arg0) {
                 f32 pi = D_0052D2D4;
                 rad = angle * pi;
 
-                pos = vec_add(func_0017CB18(rad * factor, diff), M2C_FIELD(state, s128 *, 0x40));
+                pos = vec_add(func_0017CB18(diff, rad * factor), M2C_FIELD(state, s128 *, 0x40));
             }
         }
         ((Orbit *)state)->points[i] = pos;
@@ -68,7 +68,7 @@ s128 func_0016A3D0(s32 arg0) {
             f32 factor = D_0052D2E4;
             register f32 negative __asm__("$f12") = -rot;
             f32 result = negative * pi;
-            M2C_FIELD(state, s128 *, 0x40) = vec_add(func_0017CB18(result * factor, dist), M2C_FIELD(state, s128 *, 0));
+            M2C_FIELD(state, s128 *, 0x40) = vec_add(func_0017CB18(dist, result * factor), M2C_FIELD(state, s128 *, 0));
         }
     }
     return 0;

@@ -5,7 +5,7 @@
 #include "script_stack.h"
 void func_001C99F0(void *, void *);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
-s32 func_001D3428(s128, s32, s32, s32, f32);
+s32 func_001D3428(s128, f32, s32, s32, s32);
 static inline s32 same_id(s64 a, s64 b) { return (s32) a == (s32) b; }
 
 /* Does the line meet something that is the thing `want`? The thing `skip` does not count. */
@@ -23,7 +23,7 @@ static inline s32 line_meets(s128 from, s128 to, s128 *hit, u64 skip, u32 want) 
             *hit = to;
         }
         p = list;
-        n = func_001D3428(*hit, 0x10, (s32) p, 0x20, 0.1f);
+        n = func_001D3428(*hit, 0.1f, 0x10, (s32) p, 0x20);
         i = 0;
         if (n > 0) {
             do {

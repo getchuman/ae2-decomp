@@ -8,7 +8,7 @@
 s32 func_001B79C0(s32);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
 void func_0029B688(s32, s128, f32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002A11F0(s32, s32, f32, f32, f32, f32);
 
 extern s32 D_003E01C4[];
@@ -122,7 +122,7 @@ block_7:
     if (M2C_MEMBER(arg0, s32 *, 0x510) == 0x6C) {
         goto block_10;
     }
-    func_0029BC90(arg0, 0x6C, 8, 0.5f);
+    func_0029BC90(arg0, 0x6C, 0.5f, 8);
 block_10:
     M2C_MEMBER(arg0, f32 *, 0x534) = (f32) (D_00535940 + 0.8f);
     frame = M2C_MEMBER(arg0, f32 *, 0x524);
@@ -155,7 +155,7 @@ block_19:
     temp_f0 = float_clamp(M2C_MEMBER(arg0, f32 *, 0xA00) + (step * 0.1f), -temp_f2, zero2);
     M2C_MEMBER(arg0, f32 *, 0xA00) = temp_f0;
     M2C_MEMBER(arg0, f32 *, 0x9EC) = (f32) (M2C_MEMBER(arg0, f32 *, 0x9EC) + temp_f0);
-    func_0029BC90(arg0, 0x6D, 0xC, 0.5f);
+    func_0029BC90(arg0, 0x6D, 0.5f, 0xC);
     if (M2C_MEMBER(arg0, s8 *, 0x53A) == 0) {
         if (!(M2C_MEMBER(arg0, f32 *, 0x9EC) <= zero)) {
             goto block_29;
@@ -203,7 +203,7 @@ block_25:
     if (M2C_MEMBER(arg0, s32 *, 0x510) == 0x6B) {
         goto block_27;
     }
-    func_0029BC90(arg0, 0x6B, 8, 0.5f);
+    func_0029BC90(arg0, 0x6B, 0.5f, 8);
 block_27:
     M2C_MEMBER(arg0, s32 *, 0x9E4) = 0;
 block_28:

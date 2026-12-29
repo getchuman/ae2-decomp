@@ -8,7 +8,7 @@ void func_0026D988(void *);
 static inline void func_0026D988_inline(s32 a0) { func_0026D988(a0); }
 void func_0026DA00(s32, s128);
 static inline void func_0026DA00_inline(s32 a0, s128 a1) { func_0026DA00(a0, a1); }
-void func_0026DA30(s32, s32, f32, s32, s32, f32, f32, u16);
+void func_0026DA30(s32, s32, s32, s32, f32, f32, f32, u16);
 s128 func_00283648(u16, s32, s128);
 s32 func_00392EC4(s32, s32, s32);
 static inline s32 func_00392EC4_inline(s32 a0, s32 a1, s32 a2) { return func_00392EC4(a0, a1, a2); }

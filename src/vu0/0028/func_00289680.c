@@ -28,7 +28,7 @@ s32 func_00286158(s32);
 void func_00286320(s32, s32);
 void func_002871C0(s32);
 s128 func_002894B8(s128, s128, s128, f32, f32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002B8CF0(s32);
 s32 func_002C3258(s32);
 s32 func_002C3A50(void);
@@ -111,9 +111,9 @@ void func_00289680(s32 arg0) {
             func_001B7CE0(M2C_FIELD(who, s32 *, 0x105C), (spin - 1.0f) * 1.3f + 1.0f);
         }
         if (M2C_FIELD(who, s32 *, 0x510) != 0xA1 && M2C_FIELD(who, s32 *, 0x364) == 0) {
-            func_0029BC90(who, 0xA1, 5, 1.0f);
+            func_0029BC90(who, 0xA1, 1.0f, 5);
         } else if (M2C_FIELD(who, s32 *, 0x364) == 7 && M2C_FIELD(who, s32 *, 0x510) == 0x10) {
-            func_0029BC90(who, 0xA5, 5, 1.0f);
+            func_0029BC90(who, 0xA5, 1.0f, 5);
         }
         if (M2C_FIELD(who, s32 *, 0x510) == 0xA1 || M2C_FIELD(who, s32 *, 0x510) == 0xA5) {
             M2C_FIELD(who, f32 *, 0x530) = spin * 0.6f + 0.8f;

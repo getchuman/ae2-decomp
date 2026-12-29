@@ -16,7 +16,7 @@ void func_001B86E8(s32, s32, s32);
 void func_001BD010(void);
 void func_001C9D38(s32, s32, s128);
 void func_00246628(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_00281290(s128, s128);
 s32 func_002812C0(s128, s128, s128, f32);
 s32 func_00298140(void);
@@ -69,7 +69,7 @@ void func_002A7430(s32 arg0) {
                     __asm__("" : "+r"(temp_v0));
                     temp_s0 = vec_add(M2C_MEMBER(arg0, s128 *, 0x6A0), vec_with_y(temp_v0, -4.9999996f));
                     M2C_MEMBER(arg0, s8 *, 0x10C0) = 0;
-                    func_00272058(0xD, 0.5f, 12.0f, 0.0f);
+                    func_00272058(0.5f, 12.0f, 0.0f, 0xD);
                     func_002812C0(D_0051F320, temp_s0, (s128) 0, 1.0f);
                     func_002812C0(D_0051F330, temp_s0, (s128) 0, 1.5f);
                     func_002812C0(D_0051F340, temp_s0, (s128) 0, 0.8f);

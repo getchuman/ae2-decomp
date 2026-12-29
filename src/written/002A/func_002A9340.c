@@ -15,7 +15,7 @@ s128 func_0026FB60(s32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
 f32 func_0026FDA8(s32, f32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_00270E38(s32, s32);
 void func_0029A098(s32, s128, f32);
 void func_0029B688(s32, s128, f32);
@@ -77,7 +77,7 @@ void func_002A9340(s32 arg0) {
         if (func_0026F938() != M2C_MEMBER(arg0, s32 *, 0xFEC)) {
             D_005366A4 = func_0026F938();
             func_00270E38(-1, M2C_MEMBER(arg0, s32 *, 0xFEC));
-            func_00270608(M2C_MEMBER(arg0, s32 *, 0xFEC), 0, 0.0f);
+            func_00270608(M2C_MEMBER(arg0, s32 *, 0xFEC), 0.0f, 0);
         }
         temp_f2 = M2C_MEMBER(params, f32 *, 0x1C);
         D_00536694 = temp_f2;

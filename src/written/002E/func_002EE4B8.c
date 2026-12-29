@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00345208(s32, s32, s32, f32);
+void func_00345208(s32, s32, f32, s32);
 s32 func_00345888(s128);
 void func_00345B60(s32);
 void func_00345C60(s32, s32);
@@ -24,6 +24,6 @@ void func_002EE4B8(s32 arg0, Actor *self, s32 slot) {
     self->effects[slot] = func_0035DEF8(self->name);
     func_00345C60(self->handles[slot], 2);
     func_00345D00(self->handles[slot]);
-    func_00345208(self->handles[slot], 0, 1, 1.0f);
+    func_00345208(self->handles[slot], 0, 1.0f, 1);
     self->starts[slot] = self->time;
 }

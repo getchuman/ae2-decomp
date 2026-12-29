@@ -14,7 +14,7 @@ void func_00198078(s32);
 s32 func_00198088(void);
 void func_00198098(s32, s32, s32);
 s128 func_001C5838(s128);
-s32 func_001D3428(s128, s32, s64 *, s32, f32);
+s32 func_001D3428(s128, f32, s32, s64 *, s32);
 s128 func_001DB980(s32);
 s32 func_001DB9E0(s32);
 void func_00271178(s128);
@@ -38,7 +38,7 @@ void func_00271D48(void *arg0, s32 unused) {
     if (M2C_MEMBER(&D_003B20A0, s32 *, 0x7C) == 0) {
         goto done;
     }
-    count = func_001D3428(M2C_MEMBER(arg0, s128 *, 0x150), 0x80, sp, 0x20, 0.0f);
+    count = func_001D3428(M2C_MEMBER(arg0, s128 *, 0x150), 0.0f, 0x80, sp, 0x20);
     if (count == 0) {
         goto check_hits;
     }

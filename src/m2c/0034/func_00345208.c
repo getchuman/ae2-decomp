@@ -6,7 +6,7 @@ s32 func_0035DBF0(s32);
 s32 func_0035DDD8(s32, s32);
 extern M2C_UNK D_005E12A0[];
 
-void func_00345208(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
+void func_00345208(s32 arg0, s32 arg1, f32 fparg0, s32 arg2) {
     s32 temp_s1;
     s32 temp_v0;
     void *temp_s0;

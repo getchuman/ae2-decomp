@@ -3,7 +3,7 @@
 #include "m2c_macros.h"
 
 s128 func_00138B18(s32, s128);
-void func_0013EB08(s32, s128, s32, s32, s32, f32, f32, f32);
+void func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
 s128 func_0013E6B0(s32);
 s128 func_0017CCA8(s128, s128, f32);
 void func_0013E848(s32, s128);
@@ -21,7 +21,7 @@ void func_00172FC0(s32 arg0, s32 actor) {
         s128 pos;
         M2C_FIELD(actor, s32 *, 0xA60) = 0;
         pos = func_00138B18(M2C_FIELD(actor, s32 *, 0x404), M2C_FIELD(actor, s128 *, 0xA30));
-        func_0013EB08(actor, pos, 0, 0, 0, 1.0f, 0.2f, 0.0f);
+        func_0013EB08(actor, pos, 1.0f, 0.2f, 0.0f, 0, 0, 0);
         M2C_FIELD(actor, s32 *, 0x734)++;
         break;
     }

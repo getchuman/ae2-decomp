@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 void func_001B7AF0(s32);
-void func_0026DA30(s32, s32, s32, s32, s32, f32, f32, f32);
+void func_0026DA30(s32, s32, s32, s32, f32, f32, f32, s32);
 void func_00280FA0(s32);
 s32 func_002812C0(s128, s128, s128, f32);
 void func_002862F8(s32, s32);
@@ -45,6 +45,6 @@ void func_002893A8(s32 arg0) {
         register s32 arg2 __asm__("$6") = 0;
         register s32 arg3 __asm__("$7") = 1;
         register f32 z __asm__("$f14") = 0.0f;
-        func_0026DA30(arg0 + 0x50, arg1, arg2, arg3, 0, x, -1.0f, z);
+        func_0026DA30(arg0 + 0x50, arg1, arg2, arg3, x, -1.0f, z, 0);
     }
 }

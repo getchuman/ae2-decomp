@@ -9,7 +9,7 @@ void func_001945A0(s128);
 void func_00194860(s128, s32, s32);
 void func_001948F8(s128, u32, s32);
 void func_00194930(s128, f32);
-s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
 
 extern s32 D_00535970;
 extern f32 D_005366B0;
@@ -98,7 +98,7 @@ void func_002AC180(s32 arg0) {
         offset = (0.0225f - (D_005366B4 * 0.0225f * 0.85f)) * 3.0f;
         func_00194508(M2C_FIELD(obj, s128 *, 0xA80), D_005366B0 + offset, offset + 0.4f);
         if (D_00535970 >= 0) {
-            func_00224820(vec_set(D_005366B0 - 0.045f, 0.44999996f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), D_00535970, 0x1E, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1, 0.0f);
+            func_00224820(vec_set(D_005366B0 - 0.045f, 0.44999996f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), D_00535970, 0x1E, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
         }
         M2C_FIELD(obj, s32 *, 0xA78) = phase;
     }

@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 extern s128 D_00526C10[], D_00526C20[], D_00526C30[], D_00526C40[];
-s32 func_00184C58(void *, s32, f32);
+s32 func_00184C58(void *, f32, s32);
 s32 func_00185FF8(u8 *, s32, s32);
 void func_00186158(void *, s32);
 s32 func_001F7578(s128, s128, s128, s128, s32, s32, s32);
@@ -31,7 +31,7 @@ void func_00354BA8(void *obj, void *anim)
         return;
     switch (I(anim, 0x18)) {
     case 6:
-        if (func_00184C58(anim, 1, 1.0f) == 2) {
+        if (func_00184C58(anim, 1.0f, 1) == 2) {
             I(anim, 0x18) = 0;
             F(anim, 0x30) = 0;
             I(anim, 0x24) = 0;
@@ -65,7 +65,7 @@ void func_00354BA8(void *obj, void *anim)
         }
         break;
     case 7:
-        func_00184C58(anim, 1, 1.0f);
+        func_00184C58(anim, 1.0f, 1);
         if (F(anim, 0x30) == 40.0f) {
             s32 effect = I(obj, 0x7178);
             void *state = obj + 0x7260;
@@ -99,7 +99,7 @@ void func_00354BA8(void *obj, void *anim)
             I(obj, 0x7178) = 0;
         }
         func_00186158(obj, 0);
-        if (func_00184C58(anim, 1, 1.0f) == 2) {
+        if (func_00184C58(anim, 1.0f, 1) == 2) {
             I(anim, 0x18) = 0;
             F(anim, 0x30) = 0;
             I(anim, 0x24) = 0;

@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 void func_0026D988(s32);
-void func_0026DA30(s32, s32, s32, s32, s32, f32, f32, f32);
+void func_0026DA30(s32, s32, s32, s32, f32, f32, f32, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline void func_0026DA30_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7) { func_0026DA30(a0, a1, a2, a3, a4, a5, a6, a7); }
+static inline void func_0026DA30_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7) { func_0026DA30(a0, a1, a2, a3, a5, a6, a7, a4); }
 s32 func_00342F38(s128);
 s32 func_003480D0(s128);
 extern s128 D_004D1FC0;

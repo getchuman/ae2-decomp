@@ -7,11 +7,11 @@ static inline s32 same_id(s64 a, s64 b) {
     return (s32) a == (s32) b;
 }
 
-s32 func_001D3428(s128, s32, s32, s32, f32);
+s32 func_001D3428(s128, f32, s32, s32, s32);
 
 void func_002991F8(s32 arg0, s128 arg1, s32 arg2, f32 arg3) {
     s64 list[32];
-    s32 n = func_001D3428(arg1, 0x10, list, 32, arg3);
+    s32 n = func_001D3428(arg1, arg3, 0x10, list, 32);
     s32 i;
 
     for (i = 0; i < n; i++) {

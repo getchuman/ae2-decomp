@@ -24,7 +24,7 @@ s32 func_0026F938(void);
 s128 func_0026FB20(s32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_00270E38(s32, s32);
 void func_00280FD8(s32);
 s32 func_00281290(s128, s128);
@@ -265,7 +265,7 @@ advance:
         direction = vec_add(M2C_MEMBER(arg2, s128 *, 0), offset);
         __asm__("" : : "r"(direction));
         func_0026FCD8(M2C_MEMBER(arg2, s32 *, 0x574), pcpyld(pcpyud(direction, direction), pextlw(low_float(prot3w(M2C_MEMBER(arg2, s128 *, 0))) + 15.9999991f, direction)));
-        func_00270608(M2C_MEMBER(arg2, s32 *, 0x574), 0, 0.9f);
+        func_00270608(M2C_MEMBER(arg2, s32 *, 0x574), 0.9f, 0);
         temp_a0_5 = M2C_MEMBER(arg2, s128 *, 0x540);
         if (vec_is_nonzero(temp_a0_5) != 0) {
             func_001C6CF0(temp_a0_5);
@@ -351,7 +351,7 @@ advance:
             func_00270E38(temp_a0_6, -2);
             func_0026F598(M2C_MEMBER(arg2, s32 *, 0x574));
             M2C_MEMBER(arg2, s32 *, 0x574) = -1;
-            func_00270608(-2, 0, 0.9f);
+            func_00270608(-2, 0.9f, 0);
         }
         M2C_MEMBER(arg1, u32 *, 0x360) = 7U;
         break;

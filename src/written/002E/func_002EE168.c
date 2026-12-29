@@ -8,7 +8,7 @@ void func_001D3118(s32, s128, s32, s32, u64);
 s128 func_001DA888(s32);
 s32 func_001DA8C8(s32);
 s32 func_001DA978(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 void func_002EE4B8(s32, s32, s32);
 void func_00339388(s32, s32, s32);
 s32 func_0033B780(s32);
@@ -61,7 +61,7 @@ s128 func_002EE168(s32 arg0, s32 arg1, s128 arg2) {
             state = (s32 *)(base + delta);
             switch (*state) {
             case 1:
-                func_00272058(M2C_FIELD(arg1, s32 *, 0x47C), M2C_FIELD(arg1, f32 *, 0x474), M2C_FIELD(arg1, f32 *, 0x478), 0.0f);
+                func_00272058(M2C_FIELD(arg1, f32 *, 0x474), M2C_FIELD(arg1, f32 *, 0x478), 0.0f, M2C_FIELD(arg1, s32 *, 0x47C));
                 func_002EE4B8(arg0, arg1, i);
                 *state = 2;
                 /* fall through */

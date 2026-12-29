@@ -6,7 +6,7 @@
 #include "pair64.h"
 
 s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
-void func_0029A098(f32, s32, s128);
+void func_0029A098(s32, s128, f32);
 
 void func_0029B4E8(s32 arg0, s128 arg1) {
     VecUnion v_0;
@@ -24,6 +24,6 @@ void func_0029B4E8(s32 arg0, s128 arg1) {
             var_f3 = 0.0f;
         }
         var_f3 = float_clamp(var_f3 - 1.4999999f, -1.4999999f, -0.49999998f);
-        func_0029A098(0.85f, arg0, vec_set(low_float(arg1) * var_f3, 0.0f, low_float(pcpyud_a0(arg1)) * var_f3, 0.0f));
+        func_0029A098(arg0, vec_set(low_float(arg1) * var_f3, 0.0f, low_float(pcpyud_a0(arg1)) * var_f3, 0.0f), 0.85f);
     }
 }

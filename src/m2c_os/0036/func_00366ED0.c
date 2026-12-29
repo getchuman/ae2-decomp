@@ -5,7 +5,7 @@ M2C_UNK func_00191490();
 M2C_UNK func_0019A748();
 M2C_UNK func_00243368();
 M2C_UNK func_0026F598();
-M2C_UNK func_00270608(M2C_UNK, M2C_UNK, f32);
+M2C_UNK func_00270608(M2C_UNK, f32, M2C_UNK);
 M2C_UNK func_002C3A20();
 M2C_UNK func_002C3A60();
 M2C_UNK func_00366B48();
@@ -22,7 +22,7 @@ void func_00366ED0(void *arg0) {
     D_003B2170[0] = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     func_00191490();
-    func_00270608(-2, 0, 0.9f);
+    func_00270608(-2, 0.9f, 0);
     func_00366B98();
     func_00366B48();
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x7C);

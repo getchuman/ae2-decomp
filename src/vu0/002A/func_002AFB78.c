@@ -8,7 +8,7 @@ void func_001AE3F8(s32, s32);
 s32 func_002711C0(void);
 void func_0029B688(s32, s128, f32);
 s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_0029BDD8(s32, s32, s32, s32, f32);
 s32 func_002AD5E0(s32);
 s128 func_002AE690(s32, s32);
@@ -60,7 +60,7 @@ void func_002AFB78(s32 arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x510) == 0x73 && M2C_FIELD(arg0, s8 *, 0x538) != 0) {
         func_0029BBC8(arg0, 7);
-        func_0029BC90(arg0, 0x10, 3, 0.25f);
+        func_0029BC90(arg0, 0x10, 0.25f, 3);
         M2C_FIELD(arg0, s32 *, 0x968) = 0x63;
     }
     if (M2C_FIELD(arg0, s32 *, 0x364) == 9) {
@@ -70,7 +70,7 @@ void func_002AFB78(s32 arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x510) == 0xF) {
         if (M2C_FIELD(arg0, s8 *, 0x538) != 0) {
-            func_0029BC90(arg0, 0x10, 6, 0.25f);
+            func_0029BC90(arg0, 0x10, 0.25f, 6);
             func_002B3700(arg0, 0.6f);
         } else {
             if (vec_x(vec_length(M2C_FIELD(arg0, s128 *, 0x8F0))) > 0.1f) {
@@ -95,7 +95,7 @@ void func_002AFB78(s32 arg0) {
         M2C_FIELD(arg0, f32 *, 0x8F8) *= rest;
         func_0029BBC8(arg0, 7);
         if (M2C_FIELD(arg0, s32 *, 0x510) == 0x11) {
-            func_0029BC90(arg0, 0x10, 0xA, 0.25f);
+            func_0029BC90(arg0, 0x10, 0.25f, 0xA);
         }
         M2C_FIELD(arg0, f32 *, 0x530) = 0.25f;
     } else if (func_002711C0() != 0) {
@@ -108,7 +108,7 @@ void func_002AFB78(s32 arg0) {
 
         func_0029BBC8(arg0, 8);
         if (M2C_FIELD(arg0, s32 *, 0x510) == 0x10 || M2C_FIELD(arg0, s32 *, 0x510) == 0xA5) {
-            func_0029BC90(arg0, 0x11, 0xA, 0.25f);
+            func_0029BC90(arg0, 0x11, 0.25f, 0xA);
         }
         M2C_FIELD(arg0, f32 *, 0x530) = float_max(push * 0.9f, 1.0f);
         M2C_FIELD(arg0, s128 *, 0x8F0) = vec_add(M2C_FIELD(arg0, s128 *, 0x8F0), vec_scale(vec_scale(vec_normalize(D_004D5310), M2C_FIELD(arg0, f32 *, 0x388) * push), M2C_FIELD(arg0, f32 *, 0x38C)));

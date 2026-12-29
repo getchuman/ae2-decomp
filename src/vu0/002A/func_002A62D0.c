@@ -6,7 +6,7 @@
 s128 func_001B79C0(s32);
 s32 func_002812C0(s128, s128, s128, f32);
 s32 func_002816E0(s32, s32, s32, s32, s128);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_002AC438(s32, s32);
 void func_002AC748(s32);
 void func_002B39A8(s32, f32, f32, f32);
@@ -18,7 +18,7 @@ void func_002A62D0(s32 arg0) {
     if (M2C_MEMBER(arg0, s32 *, 0x510) == 0xC8) {
         M2C_MEMBER(arg0, s32 *, 0x380) = 0x3C;
         if (M2C_MEMBER(arg0, s8 *, 0x538) != 0) {
-            func_0029BC90(arg0, 0xC9, 3, 1.0f);
+            func_0029BC90(arg0, 0xC9, 1.0f, 3);
             func_001B79C0(0x1813);
             func_002AC438(arg0, 1);
             M2C_MEMBER(arg0, VecUnion *, 0x9B0).v = (s128) M2C_MEMBER(arg0, VecUnion *, 0x8A0).v;

@@ -11,7 +11,7 @@ typedef struct {
 } Four;
 
 f32 func_001A2C40(f32);
-s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
 s32 func_00300A88(s32, s32, s128);
 extern s32 D_003B2104[];
 extern Point D_004D70E0[4], D_004D7100[4];
@@ -38,8 +38,7 @@ void func_002FF878(s32 self) {
         if ((mask >> i) & 1) {
             s128 step = vec_scale(vec_set(D_004D7100[i].x, D_004D7100[i].y, 0.0f, 1.0f), scale);
 
-            func_00224820(vec_add_xyz(vec_set(D_004D70E0[i].x, D_004D70E0[i].y, 0.0f, 1.0f), step), vec_set(1.0f, 1.0f, 0.0f, 1.0f), 0x25, 0x200,
-                          vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1, angles.a[i]);
+            func_00224820(vec_add_xyz(vec_set(D_004D70E0[i].x, D_004D70E0[i].y, 0.0f, 1.0f), step), vec_set(1.0f, 1.0f, 0.0f, 1.0f), 0x25, 0x200, angles.a[i], vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
         }
     }
 }

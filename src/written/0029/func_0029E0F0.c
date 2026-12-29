@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_0026DA30(s32, s32, s32, s32, s32, f32, f32, f32);
+void func_0026DA30(s32, s32, s32, s32, f32, f32, f32, s32);
 void func_0026DC40(s32);
 void func_0026DD10(s32);
 void func_0026DD40(s32);
@@ -24,7 +24,7 @@ void func_0029E0F0(s32 arg0) {
     model = (void *)(arg0 + 0x190);
     if (M2C_MEMBER(arg0, s8 *, 0x370) != 0) {
         M2C_MEMBER(model, s32 *, 0x44) = func_003480D0(M2C_MEMBER((void *)D_0051F050, s128 *, 0));
-        func_0026DA30((s32) model, (s32) (void *)D_004D4180, 0, 0, 0, 0.0f, -1.0f, 0.5f);
+        func_0026DA30((s32) model, (s32) (void *)D_004D4180, 0, 0, 0.0f, -1.0f, 0.5f, 0);
         mat_identity((void *)0x70003210);
         M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = (s128) M2C_MEMBER(arg0, s128 *, 0x8A0);
         mat_copy(model, (void *)0x70003210);

@@ -3,7 +3,7 @@
 #include "packed_halves.h"
 
 #include "vu0.h"
-s32 func_001D3428(f32, s128, s32, s32, s32);
+s32 func_001D3428(s128, f32, s32, s32, s32);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
 s32 func_001DB9E0(s32);
 s32 func_001FE628(s32);
@@ -23,7 +23,7 @@ static inline s32 check_list(s32 var_a0x, u8 *sp) {
     s64 temp_a0;
     void *var_s1;
     var_s3 = 0;
-    temp_v0_2 = func_001D3428(0.0f, func_00201CE8(var_a0x), 0x80, (s32) sp, 0x20);
+    temp_v0_2 = func_001D3428(func_00201CE8(var_a0x), 0.0f, 0x80, (s32) sp, 0x20);
     var_s2 = 0;
 
     if (temp_v0_2 > 0) {

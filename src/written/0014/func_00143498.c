@@ -13,7 +13,7 @@ Model *func_001432E0(s32, s32, void **);
 void func_00345950(s32, s128);
 void func_00345398(s32, f32);
 void func_00345300(s32, f32);
-void func_00345208(s32, s32, s32, f32);
+void func_00345208(s32, s32, f32, s32);
 void func_00345C60(s32, s32);
 
 void func_00143498(s32 *s, s32 index, s32 slot, s32 type) {
@@ -26,7 +26,7 @@ void func_00143498(s32 *s, s32 index, s32 slot, s32 type) {
             func_00345950(model->handle, D_003B28B0[group][type]);
             func_00345398(model->handle, 0.0f);
             func_00345300(model->handle, 0.0f);
-            func_00345208(model->handle, model->motion, 1, 0.0f);
+            func_00345208(model->handle, model->motion, 0.0f, 1);
             func_00345C60(model->handle, 2);
         }
     }

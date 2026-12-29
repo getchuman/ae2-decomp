@@ -7,8 +7,8 @@ s128 func_001B79C0(s32);
 static inline s128 func_001B79C0_inline(s32 a0) { return func_001B79C0(a0); }
 void func_001B86E8(s32, s32, s32);
 static inline void func_001B86E8_inline(s32 a0, s32 a1, s32 a2) { func_001B86E8(a0, a1, a2); }
-void func_00296E78(s32, s32, s32, f32);
-static inline void func_00296E78_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_00296E78(a0, a1, a2, a3); }
+void func_00296E78(s32, s32, f32, s32);
+static inline void func_00296E78_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_00296E78(a0, a1, a3, a2); }
 s32 func_002C3258(s32);
 static inline s32 func_002C3258_inline(s32 a0) { return func_002C3258(a0); }
 extern M2C_UNK D_003B20A0[];

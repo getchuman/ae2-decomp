@@ -71,7 +71,7 @@ s32 func_001C6808(s32);
 void func_0026CA50(void *, f32);
 void func_0026CBF0(void *, f32);
 void func_0026CAD8(void *, s128);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 
 void func_001B3A70(void) {
     /* Match the retail registers for the display writes and float argument. */
@@ -145,7 +145,7 @@ void func_001B3A70(void) {
     func_001B3FA0();
     func_001B3400();
     D_00536438 = low_word(func_001AD390(D_004FB2B0, vec_set(0.0f, 0.0f, 0.0f, 1.0f), vec_set(0.0f, 0.0f, 0.0f, 1.0f), vec_words(5, 0, 0, 0)));
-    func_00270608(D_00536438, 0, 0.0f);
+    func_00270608(D_00536438, 0.0f, 0);
     func_001C6CF0(D_004FB2C0);
     if (D_0053EE00.id == 0x17) {
         func_0018EA20(8);

@@ -14,7 +14,7 @@ s32 func_00137E30(s32, s32);
 s128 func_001383B8(s32);
 void func_00138FA8(s32, s32);
 s32 func_001397C8(s32, s128, f32);
-void func_001398D0(s32, s128, s32, f32);
+void func_001398D0(s32, s128, f32, s32);
 void func_00139980(s32);
 s32 func_00139998(s32);
 void func_00139A40(s32, f32, f32);
@@ -163,7 +163,7 @@ void func_00175230(s32 arg0, s32 arg1) {
             to = vec_add(func_001383B8(who), vec_with_z((s128) 0, 30.0f));
             n = 0x28;
         }
-        func_001398D0(who, to, 1, n);
+        func_001398D0(who, to, n, 1);
         func_00138FA8(who, 0);
         M2C_FIELD(arg1, s32 *, 8)++;
         break;

@@ -31,7 +31,7 @@ void func_001C9550(void *, s128);
 
 f32 func_001A2C40(f32);
 void func_0029B688(s32, s128, f32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 
 void func_002A1EB0(s32 arg0) {
     VecUnion m[4], v, dot;
@@ -57,7 +57,7 @@ void func_002A1EB0(s32 arg0) {
             if (M2C_FIELD(arg0, s32 *, 0x510) == 0x6E) {
                 k = 0;
             }
-            func_0029BC90(arg0, 0x70, 4, 0.5f);
+            func_0029BC90(arg0, 0x70, 0.5f, 4);
             M2C_FIELD(arg0, f32 *, 0x524) = k;
         }
         func_001C9550((void *) 0x70003210, dir);
@@ -96,7 +96,7 @@ void func_002A1EB0(s32 arg0) {
         if (M2C_FIELD(arg0, f32 *, 0x524) < 30.0f) {
             kind = 0x6F;
         }
-        func_0029BC90(arg0, kind, 8, 0.5f);
+        func_0029BC90(arg0, kind, 0.5f, 8);
     }
     M2C_FIELD(arg0, VecUnion *, 0x9A0).v = 0;
     M2C_FIELD(arg0, VecUnion *, 0x8F0).v = 0;

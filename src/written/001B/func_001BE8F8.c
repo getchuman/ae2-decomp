@@ -10,7 +10,7 @@ typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 Sprite *func_0018A3F8(s32);
 s128 func_0019B5B0(s32);
 f32 func_0019B638(s32);
-s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
 s32 func_0034BE98(s32);
 
 extern f32 D_003B2164[];
@@ -93,5 +93,5 @@ void func_001BE8F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     position = vec_set(0x1.eb851ep-2f - (D_003B2164[0] * 0x1.47ae14p-3f), D_0054A8D0.unk28 + temp_f23 + 0x1.47ae14p-4f, 0.0f, 0.0f);
     temp_s0 = vec_set(1.0f, 1.0f, 0.0f, 0.0f);
     temp_f20 = func_0019B638(cursor);
-    func_00224820(position, temp_s0, 7, 0xA, func_0019B5B0(cursor), 1, temp_f20);
+    func_00224820(position, temp_s0, 7, 0xA, temp_f20, func_0019B5B0(cursor), 1);
 }

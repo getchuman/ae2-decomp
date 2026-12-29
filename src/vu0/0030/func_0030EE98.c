@@ -4,7 +4,7 @@
 
 void func_00280FD8(s32);
 void func_0033BE60(s32, s32);
-void func_00345208(s32, s32, s32, f32);
+void func_00345208(s32, s32, f32, s32);
 
 void func_0030EE98(s32 arg0, s32 arg1) {
     s32 temp_v0;
@@ -17,7 +17,7 @@ void func_0030EE98(s32 arg0, s32 arg1) {
     if (M2C_FIELD(arg1, f32 *, 0x4C4) != 0.0f) {
         M2C_FIELD(arg1, s32 *, 0x4CC) = (s32) M2C_FIELD(arg1, s32 *, 0x4D0);
         M2C_FIELD(arg1, s32 *, 0x4D4) = 0;
-        func_00345208(M2C_FIELD(arg1, s32 *, 0x4D8), 0, 3, 0.0f);
+        func_00345208(M2C_FIELD(arg1, s32 *, 0x4D8), 0, 0.0f, 3);
         temp_v0 = M2C_FIELD(arg1, s32 *, 0x500);
         if (temp_v0 != 0) {
             func_00280FD8(temp_v0);

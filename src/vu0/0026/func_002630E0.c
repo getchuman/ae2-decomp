@@ -16,7 +16,7 @@ static inline void func_00221A20_inline(s32 a0, s32 a1) { func_00221A20(a0, a1);
 void func_0024A138(s32);
 void func_0025E960(s32, s32);
 void func_00262B50(s32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 extern M2C_UNK D_0051C500[];
 extern M2C_UNK D_0051C510[];
 extern M2C_UNK D_0051C520[];
@@ -50,7 +50,7 @@ void func_002630E0(s32 arg0) {
     } while (0 <= var_s2);
     temp_v0 = low_word(func_001AD390(M2C_FIELD((void *)D_0051C520, s128 *, 0), vec_unit_w(), (s128) 0, vec_with_word_x((s128) 0, 5)));
     M2C_FIELD(arg0, s32 *, 0x60) = temp_v0;
-    func_00270608(temp_v0, 0, 0.0f);
+    func_00270608(temp_v0, 0.0f, 0);
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0x420) = 1;
     func_00262B50(arg0);

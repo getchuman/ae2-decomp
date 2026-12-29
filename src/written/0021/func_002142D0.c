@@ -11,7 +11,7 @@ void func_00214208(s32);
 void func_00229620(void);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 
 void func_002142D0(s32 arg0) {
     s32 temp_v0;
@@ -28,12 +28,12 @@ void func_002142D0(s32 arg0) {
         func_0020F320(arg0);
         break;
     case 0x2733:
-        func_00270608(M2C_FIELD(arg0, s32 *, 0x48), 0, 0.0f);
+        func_00270608(M2C_FIELD(arg0, s32 *, 0x48), 0.0f, 0);
         func_0026FCD8(M2C_FIELD(arg0, s32 *, 0x48), vec_add(M2C_FIELD(arg0, s128 *, 0x1B0), vec_set(0.0f, M2C_FIELD(arg0, f32 *, 0x2C4), 0.0f, 0.0f)));
         func_0026FD40(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s128 *, 0x1C0));
         break;
     case 0x2731:
-        func_00270608(M2C_FIELD(arg0, s32 *, 0x240), 0, 0.0f);
+        func_00270608(M2C_FIELD(arg0, s32 *, 0x240), 0.0f, 0);
         func_0026FCD8(M2C_FIELD(arg0, s32 *, 0x240), M2C_FIELD(arg0, s128 *, 0x250));
         func_0026FD40(M2C_FIELD(arg0, s32 *, 0x240), M2C_FIELD(arg0, s128 *, 0x260));
         break;

@@ -10,7 +10,7 @@ void func_001C91E8(s32, f32);
 void func_001C9550(s32, s128);
 s128 func_0026DDF0(s128, s128, f32);
 void func_00296DF8(s32, s32, f32);
-void func_00296E78(s32, s32, s32, f32);
+void func_00296E78(s32, s32, f32, s32);
 s32 func_002C3218(void);
 s32 func_002C3258(s32);
 s32 func_002C66B0(void);
@@ -115,7 +115,7 @@ block_24:
 block_29:
 block_30:
     M2C_MEMBER(arg0, s32 *, 0x54) = 1;
-    func_00296E78(arg0, 5, 0, 1.0f);
+    func_00296E78(arg0, 5, 1.0f, 0);
     M2C_MEMBER(arg0, f32 *, 0x80) = (f32) (M2C_MEMBER(arg0, f32 *, 0x80) * 0.5f);
     M2C_MEMBER(arg0, f32 *, 0x84) = (f32) 0.49999998f;
     M2C_MEMBER(arg0, f32 *, 0x88) = (f32) (M2C_MEMBER(arg0, f32 *, 0x88) * 0.5f);
@@ -147,7 +147,7 @@ block_38:
     }
 block_40:
     M2C_MEMBER(arg0, s32 *, 0x54) = 1;
-    func_00296E78(arg0, 5, 0, 1.0f);
+    func_00296E78(arg0, 5, 1.0f, 0);
     M2C_MEMBER(arg0, f32 *, 0x80) = (f32) (M2C_MEMBER(arg0, f32 *, 0x80) * 0.5f);
     M2C_MEMBER(arg0, f32 *, 0x88) = (f32) (M2C_MEMBER(arg0, f32 *, 0x88) * 0.5f);
     vy = M2C_MEMBER(arg0, f32 *, 0x84);

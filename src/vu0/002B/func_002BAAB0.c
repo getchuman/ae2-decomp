@@ -4,9 +4,9 @@
 #include "vu0.h"
 
 s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline void func_0029BC90_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_0029BC90(a0, a1, a2, a3); }
+static inline void func_0029BC90_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_0029BC90(a0, a1, a3, a2); }
 void *func_0029BDD8(s32, u32, s32, s32, f32);
 static inline void *func_0029BDD8_inline(s32 a0, s128 a1, s32 a2, s32 a3, f32 a4) { return func_0029BDD8(a0, a1, a2, a3, a4); }
 s128 func_002AE690(s32, s16);

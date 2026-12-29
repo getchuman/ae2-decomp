@@ -11,7 +11,7 @@ void func_0026EDD0(void);
 s128 func_0026F210(s128, s32, s128, s128);
 s32 func_0026F928(void);
 s32 func_002701D0(s32, s32, s32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_002ABC70(void);
 s32 func_002C3208(void);
 
@@ -59,6 +59,6 @@ void func_0026EF58(void) {
     D_00536638 = -4;
     func_002701D0(D_004D08F0.unk8, 0, func_002C3208());
     func_002701D0(D_004D08F0.unkC, 0, func_002C3208());
-    func_00270608(D_004D08F0.unk8, 0, 0.0f);
+    func_00270608(D_004D08F0.unk8, 0.0f, 0);
     return;
 }

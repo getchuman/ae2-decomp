@@ -6,7 +6,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 Sprite *func_0018A3F8(s32);
-s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
 s32 func_0034BE98(s32);
 
 extern M2C_UNK D_003EC250[];
@@ -32,7 +32,7 @@ void func_001BDA10(s32 arg0) {
         sprite->unk30 = vec_set(0.5f, 0.07142857f, 0.0f, 0.0f);
         sprite->unk50 = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         sprite->unk10 = vec_set(0.0625f, 0.66964281f, 0.0f, 0.0f);
-        func_00224820(vec_set(0.421875f, 0.8035714f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), arg0 + 0x26, 0xA, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0, 0.0f);
+        func_00224820(vec_set(0.421875f, 0.8035714f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), arg0 + 0x26, 0xA, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0);
         sprite = func_0018A3F8(0);
         sprite->unk4 = 1;
         sprite->unk8 = 5;

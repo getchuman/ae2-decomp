@@ -29,7 +29,7 @@ f32 func_0028A348(void);
 s128 func_0017C3B0(s128, s128);
 s128 func_0028A338(void);
 void func_001395D8(s32, s128, f32);
-void func_001398D0(s32, s128, s32, f32);
+void func_001398D0(s32, s128, f32, s32);
 
 extern s128 D_004EDF00[];
 extern s128 D_004EDF10[];
@@ -57,7 +57,7 @@ void func_00141930(s32 arg0, s32 arg1) {
     case 1:
         if (func_00137E30(who, 0x16) != 0) {
             way = vec_scale(func_0017C3B0(func_0028A338(), func_001383B8(who)), 10.0f);
-            func_001398D0(who, vec_add(func_0028A338(), way), 1, 50.0f);
+            func_001398D0(who, vec_add(func_0028A338(), way), 50.0f, 1);
             func_001399E8(who, 1.4f, 50.0f);
             M2C_FIELD(arg1, s32 *, 8)++;
         }

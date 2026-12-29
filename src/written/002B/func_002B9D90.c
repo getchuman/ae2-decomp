@@ -14,7 +14,7 @@ void func_001C9178(s32, f32);
 s32 func_002812C0(s128, s128, s128, f32);
 void *func_002816E0(void *, s32, s32, s32, s128);
 void func_0029B688(s32, s128, f32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_0029BDD8(void *, s32, s32, s32, f32);
 s32 func_0029EA60(s32);
 void func_002AC748(s32);
@@ -157,11 +157,11 @@ block_8:
                         temp_f20_2 = float_clamp(((1.0f - float_abs(var_f21 * 20.0f)) * 20.0f) + 4.0f, 4.0f, 24.0f);
                         if ((u32)(state - 0x86) < 2U && var_f21 < 0.0f) {
                             register s32 next __asm__("$5") = state + 2;
-                            func_0029BC90(arg0, next, (s32)temp_f20_2, 1.0f);
+                            func_0029BC90(arg0, next, 1.0f, (s32)temp_f20_2);
                             M2C_MEMBER(arg0, s32 *, 0xC44) = 1;
                         }
                         if (((u32)(M2C_MEMBER(arg0, s32 *, 0x510) - 0x88) < 2U) && (var_f21 > 0.0f)) {
-                            func_0029BC90(arg0, M2C_MEMBER(arg0, s32 *, 0x510) - 2, (s32)temp_f20_2, 1.0f);
+                            func_0029BC90(arg0, M2C_MEMBER(arg0, s32 *, 0x510) - 2, 1.0f, (s32)temp_f20_2);
                             M2C_MEMBER(arg0, s32 *, 0xC44) = 0;
                         }
                     }
@@ -237,7 +237,7 @@ block_8:
         if (var_s2 == 0) {
             if (var_s0 != 0) {
                 if (var_s3 != 0) {
-                    func_0029BC90(arg0, temp_a1_3 + 1, 0x12, 1.0f);
+                    func_0029BC90(arg0, temp_a1_3 + 1, 1.0f, 0x12);
                 }
                 goto block_83;
             }
@@ -260,7 +260,7 @@ block_84:
                     {
                         s32 count = 30;
                         __asm__ volatile("" : "+r"(anim), "+r"(count));
-                        func_0029BC90(obj, anim - 1, count, speed);
+                        func_0029BC90(obj, anim - 1, speed, count);
                     }
                 }
             }

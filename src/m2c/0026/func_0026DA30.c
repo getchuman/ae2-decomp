@@ -5,7 +5,7 @@
 s32 func_00342F38(s128);
 s32 func_00342F70(s32);
 
-void func_0026DA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 fparg1, f32 fparg2) {
+void func_0026DA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2, s32 arg4) {
     s32 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x180);

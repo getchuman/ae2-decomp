@@ -5,7 +5,7 @@
 
 f32 func_001A2C40(f32);
 s128 func_0020BE98(s128, s128, s128);
-s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
 extern M2C_UNK D_00526420[];
 extern M2C_UNK D_00526430[];
 extern M2C_UNK D_00526440[];
@@ -101,7 +101,7 @@ void func_0033EBF0(void *arg0, s32 layerIn) {
         rgba = ppacw(rgba, rgba);
         rotation = M2C_FIELD(angle, f32 *, 0);
         angle += 4;
-        func_00224820(pos, size, 0x25, layer, rgba, 1, rotation);
+        func_00224820(pos, size, 0x25, layer, rotation, rgba, 1);
         i += 1;
         offset += step;
     } while (i < 2);

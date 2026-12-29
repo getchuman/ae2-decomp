@@ -10,7 +10,7 @@ s32 func_00281290(s128, s128);
 s32 func_002816E0(s32, s32, s32, s32, s128);
 s128 func_00299FE8(s128, s128, f32);
 s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_002B3700(s32, f32);
 void func_002C2720(s32);
 
@@ -85,7 +85,7 @@ block_6:
     rnd = next_unit();
     __asm__("" : : "f"(rnd));
     func_002B3700(arg0, ((rnd * 1.3f) + 1.0f) * var_f21);
-    func_0029BC90(arg0, 0x9D, 6, 1.0f);
+    func_0029BC90(arg0, 0x9D, 1.0f, 6);
     mode = 11;
     __asm__("" : "+r"(mode));
     M2C_MEMBER(arg0, VecUnion *, 0x8F0).v = (s128) 0;

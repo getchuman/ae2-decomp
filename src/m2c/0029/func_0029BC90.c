@@ -11,7 +11,7 @@ static inline s32 func_00342F70_inline(s32 a0) {
     return func_00342F70(a0);
 }
 
-void func_0029BC90(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
+void func_0029BC90(s32 arg0, s32 arg1, f32 fparg0, s32 arg2) {
     s8 tmp67;
     u8 tmp35;
     f32 fparg0_ = fparg0;

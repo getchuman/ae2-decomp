@@ -6,7 +6,7 @@ void func_0013E6E8(s32, s128);
 void func_0013E708(s32, s128);
 void func_0013E710(s32, s128);
 void func_0013E848(s32, s128);
-void func_0013EB08(s32, s128, s32, s32, s32, f32, f32, f32);
+void func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
 void func_0013ECF8(s32, f32, f32, f32, f32);
 void func_0013EE38(s32, s128, s128);
 s128 func_0017C778(void);
@@ -23,7 +23,7 @@ void func_001682C8(s32 arg0, s128 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 
     func_0013E6E8(temp_s1, func_0017C778());
     temp_a1 = (s128) 0;
     func_0013E848(temp_s1, vec_with_y(temp_a1, 1.0f));
-    func_0013EB08(temp_s1, arg1, 0, 0, 0, fparg1, fparg2, 0.0f);
+    func_0013EB08(temp_s1, arg1, fparg1, fparg2, 0.0f, 0, 0, 0);
     func_0013EE38(temp_s1, (s128) 0, M2C_FIELD((void *)D_004F3E40, s128 *, 0));
     if (fparg0 != 0.0f) {
         func_0013ECF8(temp_s1, fparg0, 0.0f, fparg3, 0.0f);

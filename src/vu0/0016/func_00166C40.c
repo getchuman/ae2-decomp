@@ -25,7 +25,7 @@ void func_0017F720(void);
 void func_0017F760(s128, s128, s128, s128, s128);
 s128 func_001B79C0(s32);
 void func_001C8260(s128, s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 void func_002C3A20(s32);
 extern s128 D_004F3BB0[];
 extern s128 D_004F3BC0[];
@@ -62,7 +62,7 @@ void func_00166C40(s32 arg0, s32 arg1) {
             func_00137AE0(who, M2C_FIELD(arg1, s32 *, 0x398));
         }
         if (func_00137E30(who, 0xD0) != 0) {
-            func_00272058(0x1E, 3.0f, 5.0f, 1.0f);
+            func_00272058(3.0f, 5.0f, 1.0f, 0x1E);
             func_002812C0(D_004F3BB0[0], func_00138B18(who, D_004F3BC0[0]), vec_with_y((s128) 0, 1.0f), 10.0f);
             func_001B79C0(M2C_FIELD(arg1, s32 *, 0x3BC));
             func_001C8260(D_004F3BD0[0], 0);

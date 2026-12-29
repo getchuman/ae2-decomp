@@ -25,7 +25,7 @@ static inline s32 ball_outside(Plane *p) {
     __asm__ volatile("cfc2 %0,$vi18" : "=r"(clip));
     return clip & 0x81;
 }
-s32 func_001D3428(s128 at, s32 mask, s64 *out, s32 max, f32 radius) {
+s32 func_001D3428(s128 at, f32 radius, s32 mask, s64 *out, s32 max) {
     Hull **list;
     s32 n, i, j, found;
     found = 0;

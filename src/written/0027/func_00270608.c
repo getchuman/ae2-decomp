@@ -12,7 +12,7 @@ void func_00271D48(s32, s32);
 extern M2C_UNK D_004CBAF0[];
 
 #define ROW(T, S, O, D, I) (((struct { u8 a_[O]; T v; u8 z_[(S) - (O) - sizeof(T)]; } *) (D))[I].v)
-s32 func_00270608(s32 arg0, s32 arg1, f32 fparg0) {
+s32 func_00270608(s32 arg0, f32 fparg0, s32 arg1) {
     s32 index;
     /* Matching devices: reuse v0 for the offset and status, and keep zero in f2. */
     register f32 zero __asm__("$f2");

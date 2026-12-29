@@ -4,7 +4,7 @@
 #include "mmi.h"
 
 s128 func_001B79C0(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 void func_002EF278(s32, s32);
 s32 func_00326AD0(s128, f32);
 s32 func_00333660(s32);
@@ -78,7 +78,7 @@ s32 func_002EF438(s32 arg0) {
         }
         goto out;
     case 5:
-        func_00272058(0x10, 9.9999991f, 8.0f, 0.0f);
+        func_00272058(9.9999991f, 8.0f, 0.0f, 0x10);
         func_002EF278(arg0, 1);
         switch (M2C_MEMBER(arg0, s32 *, 0x120)) {
         case 0:
