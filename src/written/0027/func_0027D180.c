@@ -134,7 +134,8 @@ typedef struct {
     f32 unk5C;
     u8 pad60[0x10];
     Emitter *child;   /* 0x70 */
-    u8 pad74[0xC];
+    u8 pad74[8];
+    s32 unk7C;
     f32 unk80;
     f32 unk84;
     f32 unk88;
@@ -469,6 +470,58 @@ s128 func_0027A9E8(Carrier *self, s32 message, s128 data) {
             child->position.v = position;
             self->unk88 = child->unk190;
             self->unk8C = child->unk198;
+        }
+        return 0;
+    case 4:
+        return 0;
+    case 2:
+        self->active = 0;
+        emitter->owner->finished++;
+        func_0027A368((Particle *) self);
+        break;
+    }
+    return 0;
+}
+
+/* The last entry of the table, without a name: it carries the emitter that func_0027ADB0 gives it, until that has ended. */
+s128 func_0027AE88(Carrier *self, s32 message, s128 data) {
+    Emitter *emitter = self->emitter;
+
+    switch (message) {
+    case 1:
+        self->places[0].v = data;
+        self->unk7C = 2;
+        self->child = emitter;
+        self->unk80 = emitter->unk18;
+        self->unk84 = emitter->unk1C;
+        self->unk88 = 0.0f;
+        self->unk8C = emitter->unk198;
+        self->size = 1.0f;
+        return 0;
+    case 5:
+        if (self->active == 0) {
+            return 0;
+        }
+        if (self->child != NULL) {
+            Emitter *child = self->child;
+            s128 position = child->position.v;
+
+            child->position.v = vec_add_xyz(position, self->places[0].v);
+            child->unk14 = self->unk7C;
+            child->unk18 = self->unk80;
+            child->unk1C = self->unk84;
+            child->unk190 = self->unk88;
+            child->unk198 = self->unk8C;
+            func_0027FE68(child, 5, 0);
+            child->position.v = position;
+            self->unk7C = child->unk14;
+            self->unk80 = child->unk18;
+            self->unk84 = child->unk1C;
+            self->unk88 = child->unk190;
+            self->unk8C = child->unk198;
+            if (self->unk7C == 0) {
+                self->handler((Particle *) self, 2, 0);
+            }
         }
         return 0;
     case 4:
