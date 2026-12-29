@@ -6,7 +6,7 @@
 /* What the functions that use D_004DAFC0 show of it. The names and types are guesses. */
 typedef struct {
     s32 unk0;
-    s32 unk4;
+    f32 unk4;
     s32 unk8;
     float offset;
     s32 unk10;
@@ -19,7 +19,10 @@ typedef struct {
     s32 unk3C;
     u8 pad40[0x10];
     int state;
-    u8 pad54[0xB4];
+    s32 place[5]; /* how far each of five letters still has to go, and how far below its line it is; func_00325008 */
+    f32 drop[5];
+    s32 flags;
+    u8 pad80[0x88];
     s32 unk108;
     s32 unk10C;
     s32 unk110;
