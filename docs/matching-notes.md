@@ -431,3 +431,6 @@ Where a small load stands too early or too late among stores to a union, `extern
   the source gets the first saved register. Swap the two stores when only these registers are exchanged.
 - A test such as `flags & 2` that stands before the copy of the loop counter was computed in its own statement in front of the loop.
 - A search loop whose test the compiler copies to the front: `while (1)` with the insertion and the `break` inside the loop is not copied.
+- A constant that is held in a variable and used once is loaded right before that use, wherever the source sets it. When the game loads it earlier,
+  the variable is set more than once in the function: it is an earlier variable that is used again (func_002B3B38).
+- Two stores to one object that keep the order of the source among other stores that moved are `volatile` (func_001AE478).
