@@ -2,7 +2,7 @@
 
 void func_00186158(s32, s32);
 
-void *func_00186108(s32 arg0) {
+void func_00186108(s32 arg0) {
     s32 var_a1;
     s32 var_s0;
 
