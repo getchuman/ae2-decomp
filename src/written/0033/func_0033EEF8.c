@@ -1,4 +1,5 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -6,16 +7,15 @@
 s32 func_001DA650(s128);
 s32 func_001DA6F8(s32);
 s128 func_001DA888(s32);
-void func_00238348(s32, s128, s128, s128);
+Handle func_00238348(s128, s128, s128);
 void func_00238A90(s32, s128);
-s32 func_0032EF48(s32, s32, f32, f32);
+Handle func_0032EF48(s32, f32, f32);
 void func_003358B0(s32, s32);
 
 extern M2C_UNK D_004DE800[];
 extern M2C_UNK D_00526480[];
 
 void func_0033EEF8(s32 arg0) {
-    u8 sp[0x20];
     s128 offset;
     u32 name;
     s32 i;
@@ -50,17 +50,18 @@ void func_0033EEF8(s32 arg0) {
         mark += 0x20;
     } while (i >= 0);
     selected = menu + ((M2C_FIELD(menu, s32 *, 0x4FC) << 5) + 0x520);
-    func_0032EF48((s32) sp, 0x1E, M2C_FIELD(selected, f32 *, 0), M2C_FIELD(selected, f32 *, 4));
     {
-        s64 a_ = M2C_FIELD(&sp, s64 *, 0);
-        s64 b_ = M2C_FIELD(&sp, s64 *, 8);
-        M2C_FIELD(menu, s64 *, 0x3E0) = a_;
-        M2C_FIELD(menu, s64 *, 0x3E8) = b_;
+        Handle window = func_0032EF48(0x1E, M2C_FIELD(selected, f32 *, 0), M2C_FIELD(selected, f32 *, 4));
+        s64 a = M2C_FIELD(&window, s64 *, 0);
+        s64 b = M2C_FIELD(&window, s64 *, 8);
+
+        M2C_FIELD(menu, s64 *, 0x3E0) = a;
+        M2C_FIELD(menu, s64 *, 0x3E8) = b;
     }
-    func_00238348((s32) (sp + 0x10), M2C_FIELD(((void *) D_004DE800) + (M2C_FIELD(menu, s32 *, 0x4FC) << 5), s128 *, 0), vec_set(0.05f, 0.85f, 0.0f, 0.0f), vec_set(0.4f, 0.1f, 0.0f, 0.0f));
     {
-        s64 a = M2C_FIELD(sp, s64 *, 0x10);
-        s64 b = M2C_FIELD(sp, s64 *, 0x18);
+        Handle window = func_00238348(M2C_FIELD(((void *) D_004DE800) + (M2C_FIELD(menu, s32 *, 0x4FC) << 5), s128 *, 0), vec_set(0.05f, 0.85f, 0.0f, 0.0f), vec_set(0.4f, 0.1f, 0.0f, 0.0f));
+        s64 a = M2C_FIELD(&window, s64 *, 0);
+        s64 b = M2C_FIELD(&window, s64 *, 8);
 
         M2C_FIELD(menu, s64 *, 0x400) = a;
         M2C_FIELD(menu, s64 *, 0x408) = b;
