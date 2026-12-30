@@ -2,8 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "mmi.h"
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
+#include "handle.h"
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
 void func_00223480(s32, ...);
@@ -24,7 +23,7 @@ static inline void func_0024B670_inline(s32 a0, s128 a1, s32 a2, s128 a3) {
     WinProcDef(a0, a1, a2, a3);
 }
 
-void func_002658E8(H2 a, s128 arg1, s32 arg2, s128 arg3) {
+void func_002658E8(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     s128 tmp87;
     void * tmp43;
     s32 tmp97;
@@ -62,7 +61,7 @@ void func_002658E8(H2 a, s128 arg1, s32 arg2, s128 arg3) {
         break;
     }
     case 3: {
-        VU v;
+        VecUnion v;
         v.v = arg3_;
         D_00536630 = v.w[0];
         break;

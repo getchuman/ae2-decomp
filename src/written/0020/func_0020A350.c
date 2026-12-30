@@ -11,7 +11,7 @@ s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
 void func_00207D68(s32, s128);
 void func_00207D88(s32, s128);
 s32 func_00208678(s32);
-void func_00272070(s32, s128, f32, f32, f32, f32);
+void func_00272070(f32, f32, f32, f32, s32, s128);
 s32 func_002C66B0(void);
 s32 func_002C6738(void);
 
@@ -62,7 +62,7 @@ s32 func_0020A350(s32 arg0) {
     func_00207D68(M2C_FIELD(arg0, s32 *, 0x30), origin);
     func_00207D88(M2C_FIELD(arg0, s32 *, 0x30), rotation);
     if (func_00208678(M2C_FIELD(arg0, s32 *, 0x30)) != 0) {
-        func_00272070(0x10, origin, 2.0f, 12.0f, 0.0f, 450.0f);
+        func_00272070(2.0f, 12.0f, 0.0f, 450.0f, 0x10, origin);
         func_001C8300(M2C_FIELD((void *)D_00512D90, s128 *, 0), origin, 0, 450.0f);
     }
     return status;

@@ -25,19 +25,6 @@ static inline s128 clip_point(void) {
     return r;
 }
 
-/* As in vec_set, keep the packed halves in v1 and a0 while loading the scratchpad address. */
-static inline void apply_scale(f32 x, f32 y, f32 z, f32 w) {
-    Matrix *scratch;
-    register s128 low __asm__("$3");
-    register s128 high __asm__("$4");
-
-    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(x), "r"(y));
-    __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(z), "r"(w));
-    __asm__ volatile("nop");
-    scratch = (Matrix *)0x70003210;
-    __asm__("ppacw %0,%2,%1" : "=r"(low) : "r"(low), "r"(high));
-    mat_scale(scratch, (void *)0x70003210, low);
-}
 
 void func_00222C00(s32 arg0) {
     Matrix turn, tilt, m, out, flat;
@@ -73,7 +60,7 @@ void func_00222C00(s32 arg0) {
         func_001C9178(&tilt, M2C_FIELD(item, f32 *, 0x2A4));
         mat_mul(&turn, &turn, &m);
         mat_mul((void *)0x70003210, &tilt, &turn);
-        apply_scale(M2C_FIELD(item, f32 *, 0x2B0), M2C_FIELD(item, f32 *, 0x2B4), M2C_FIELD(item, f32 *, 0x2B8), 0.0f);
+        mat_scale((void *)0x70003210, (void *)0x70003210, vec_set(M2C_FIELD(item, f32 *, 0x2B0), M2C_FIELD(item, f32 *, 0x2B4), M2C_FIELD(item, f32 *, 0x2B8), 0.0f));
         flag = M2C_FIELD(item, u16 *, 0x2F6);
         if (flag == 1) {
             mat_scale(&flat, (void *)0x70003210, vec_set(1.0f, 0.0f, 1.0f, 0.0f));

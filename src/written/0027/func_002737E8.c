@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "globals/D_004D08F0.h"
 
 void func_0019B358(s32);
 s32 func_001B79C0(s32);
@@ -11,15 +12,10 @@ s32 func_002C3258(s32);
 
 extern s32 D_003B2104[];
 extern M2C_UNK D_003E01C0[];
-typedef struct { u8 p0[0x8]; s32 f8; s32 fC; } T004D08F0;
-extern T004D08F0 D_004D08F0;
 
 void func_002737E8(s32 arg0) {
-    /* Matching device: preserve the angle registers and keep the flag and
-     * frame count in v1 on disjoint paths. Empty operands keep the count
-     * comparison and decrement in the original delay slots. */
     f32 start;
-    register f32 pi __asm__("$f1");
+    f32 pi;
     f32 temp_f0;
     f32 adjusted;
     f32 weight;
@@ -30,17 +26,17 @@ void func_002737E8(s32 arg0) {
     f32 threshold;
     f32 angle;
     s32 temp_a0;
-    register s32 frames __asm__("$3");
+    s32 frames;
 
     temp_a0 = func_002C3258(0);
     if (D_003B2104[0] != 0) {
         frames = M2C_MEMBER(arg0, s32 *, 0x240);
     } else if (M2C_MEMBER(temp_a0, s8 *, 0x372) == 0) {
         if (M2C_MEMBER((void *)D_003E01C0, s32 *, 4) & 0x400) {
-            if (func_0026F938() == D_004D08F0.f8) {
+            if (func_0026F938() == D_004D08F0.unk8) {
                 goto block_14;
             }
-            if (func_0026F938() != D_004D08F0.fC) {
+            if (func_0026F938() != D_004D08F0.unkC) {
                 func_0019B358(0);
             } else {
             block_14:
@@ -60,8 +56,8 @@ void func_002737E8(s32 arg0) {
                 frames = M2C_MEMBER(arg0, s32 *, 0x240);
 
                 if (frames >= 11) {
-                    frames = 10;
                     M2C_MEMBER(arg0, s32 *, 0x240) = 10;
+                    frames = 10;
                 }
             } else {
                 frames = M2C_MEMBER(arg0, s32 *, 0x240);
@@ -78,8 +74,8 @@ void func_002737E8(s32 arg0) {
         start = M2C_MEMBER(arg0, f32 *, 0x244);
         target = M2C_MEMBER(arg0, f32 *, 0x248);
         {
-            register s32 remaining __asm__("$2") = frames - 1;
-            __asm__("" : "+r"(remaining));
+            s32 remaining = frames - 1;
+
             M2C_MEMBER(arg0, s32 *, 0x240) = remaining;
         }
         temp_f0 = (start - target) + 6.2831851f;

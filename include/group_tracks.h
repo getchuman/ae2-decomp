@@ -14,11 +14,11 @@ typedef struct {
     s32 keyCount;
     Key *keys;
     f32 value, frame, speed;
-} Track;
+} GroupTrack;
 
 typedef struct {
     s32 active, count, unk;
-    Track *tracks;
+    GroupTrack *tracks;
 } Group;
 
 typedef struct {

@@ -4,7 +4,7 @@
 void func_002BE110(int);
 void func_0030EF20(void *, s128, f32);
 
-s128 func_0030D558(int arg0, u8 *obj) {
+s128 func_0030D558(int arg0, u8 *obj, s128 unused) {
     int i;
     s128 unit;
     if (M2C_FIELD(obj, int *, 0x2E4) == 3)

@@ -12,8 +12,6 @@ extern u16 D_005353B8;
 extern s32 D_005353B4;
 extern s8 D_005353C0[], D_005353C8[], D_00517920[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 Handle SH_PARTICLE_Alloc(void) {
     Handle h;
     s32 p;
@@ -39,6 +37,6 @@ Handle SH_PARTICLE_Alloc(void) {
     p = func_00249FA0((s32) &h, (s32) D_005353C8, 0x70, (s32) D_00517920);
     M2C_FIELD(p, s32 *, 0) = 0;
     M2C_FIELD(p, s32 *, 4) = 0;
-    ((VU *) p)[1].v = vec_unit_w();
+    ((VecUnion *) p)[1].v = vec_unit_w();
     return h;
 }

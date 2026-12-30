@@ -28,7 +28,7 @@ s128 func_0017C3B0(s128, s128);
 s128 func_0017C778(void);
 void func_0017CA68(s32, s32);
 s128 func_001B79C0(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_00281290(s128, s128);
 
 extern u32 D_003B20E4[];
@@ -104,7 +104,7 @@ void func_00176DB0(s32 arg0, s32 arg1, s32 arg2) {
             func_00281290(M2C_FIELD((void *)D_004F65C0, s128 *, 0), func_001383B8(actor));
         }
         if (func_00137E30(actor, 0x8F) != 0) {
-            func_00272058(0x14, 1.0f, 14.0f, 0.0f);
+            func_00272058(1.0f, 14.0f, 0.0f, 0x14);
             func_00137AE0(actor, M2C_FIELD(arg1, s32 *, 0x43C));
             func_001B79C0(M2C_FIELD(arg1, s32 *, 0x4DC));
             M2C_FIELD(arg1, f32 *, 0x520) = 5.0f;
@@ -132,7 +132,7 @@ void func_00176DB0(s32 arg0, s32 arg1, s32 arg2) {
 
         func_00179DE8(arg1, position, M2C_FIELD(arg1, f32 *, 0x520) * factor);
         if (((u32) D_003B20E4[0] % 15U) == 0) {
-            func_00272058(0x14, 2.0f, 14.0f, 0.0f);
+            func_00272058(2.0f, 14.0f, 0.0f, 0x14);
         }
         if (M2C_FIELD(arg1, f32 *, 0x520) >= M2C_FIELD(arg1, f32 *, 0x90)) {
             func_00137CD0(actor, M2C_FIELD(arg1, s128 *, 0x280), 1);

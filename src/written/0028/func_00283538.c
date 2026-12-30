@@ -1,8 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "globals/D_003E0660.h"
 
-typedef struct { u8 p0[0x4]; s32 f4; u8 pad[0x38]; } T003E0660;
-extern T003E0660 D_003E0660;
 extern s8 D_003E06D3[];
 typedef struct { u8 p[0x43]; s8 enabled; s32 threshold; u8 tail[0x18]; } Entry;
 extern Entry D_004D1290[13];
@@ -49,7 +48,7 @@ update:
     for (i = 0; i < 13; i++) {
         enabled = 0;
         if (level < M2C_FIELD(flag, s32 *, 1)) {
-            if (state->f4 >= 2) {
+            if (state->unk4 >= 2) {
                 goto block_16;
             }
         } else {

@@ -1,11 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "globals/D_003B20A0.h"
 
 void func_00277D80(s32);
 
-typedef struct { u8 p0[0x12]; s8 f12; } T003B20A0;
-extern T003B20A0 D_003B20A0;
 extern s128 D_004D0A90[];
 
 void func_002785A0(s32 arg0, s32 arg1) {
@@ -32,7 +31,7 @@ void func_002785A0(s32 arg0, s32 arg1) {
         do {
             if (M2C_FIELD(handles, s32 *, 0) >= 0) {
                 release = 1;
-                if (state->f12 == 0) {
+                if (state->unk12 == 0) {
 
                     key = list[0];
                     if (vec_is_zero(key) == 0) {

@@ -14,7 +14,7 @@ f32 func_00138548(s32, s128);
 s128 func_00138B18(s32, s128);
 void func_00138FA8(s32, s32);
 void func_00139768(s32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139980(s32);
 s32 func_00139998(s32);
 void func_0013B3F8(s32);
@@ -36,7 +36,7 @@ void func_0017F140(s32, s128, s32, s32);
 void func_0017F720(void);
 void func_0017F760(s128, s128, s128, s128, s128);
 s128 func_001B79C0(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_00281290(s128, s128);
 s32 func_002C3218(void);
 void func_002C3A20(s32);
@@ -153,7 +153,7 @@ void func_00162D60(s32 arg0, s32 state) {
             M2C_FIELD(state, s128 *, 0x190) = func_001641A0(state);
             func_00139768(actor);
             func_00137CF8(actor, M2C_FIELD(state, s128 *, 0x60), -1, 0xA);
-            func_001398A8(actor, M2C_FIELD(state, s128 *, 0x190), 0, M2C_FIELD(state, f32 *, 0x14));
+            func_001398A8(actor, M2C_FIELD(state, s128 *, 0x190), M2C_FIELD(state, f32 *, 0x14), 0);
             func_00138FA8(actor, 0);
             M2C_FIELD(state, s32 *, 8)++;
             break;
@@ -248,7 +248,7 @@ void func_00162D60(s32 arg0, s32 state) {
             }
             break;
         case 9:
-            func_00272058(0x1E, 0x1.fffffep-1f, 12.0f, 0.0f);
+            func_00272058(0x1.fffffep-1f, 12.0f, 0.0f, 0x1E);
             if (func_002C3218() != 0x28) {
                 func_0017F140(M2C_FIELD(actor, s32 *, 0), (s128) 0, 0, 0x80000);
             }

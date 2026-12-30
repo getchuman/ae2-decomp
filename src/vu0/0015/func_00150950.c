@@ -25,7 +25,7 @@ void func_001DAC18(s32);
 void func_001DAC60(s32);
 void func_00272058(f32, f32, f32, s32);
 void func_0013EB78(s32);
-s32 func_0013EB08(s32, s128, s32, s32, f32, f32, f32, s32);
+s32 func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
 extern s128 D_004EFAB0[];
 static inline s128 vec_high(s128 v) {
     __asm__("pcpyud %0,%1,$0" : "=r"(v) : "r"(v));
@@ -49,7 +49,7 @@ s128 func_00150950(s32 arg0) {
         M2C_FIELD(self, s32 *, 0x734)++;
         break;
     case 1:
-        func_0013EB08(self, M2C_FIELD(self, s128 *, 0x840), 0, 1, 0.0f, 0.0f, 120.0f, 0);
+        func_0013EB08(self, M2C_FIELD(self, s128 *, 0x840), 0.0f, 0.0f, 120.0f, 0, 1, 0);
         func_0013ECF8(self, 4.0f, 0.0f, 0.0f, 120.0f);
         M2C_FIELD(self, s32 *, 0x738) = 0x78;
         M2C_FIELD(self, s32 *, 0x734)++;

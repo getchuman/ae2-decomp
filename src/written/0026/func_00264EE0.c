@@ -31,17 +31,15 @@ extern M2C_UNK D_0051CAF8[];
 extern M2C_UNK D_0051CB10[];
 extern f32 D_0053575C;
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_00264EE0(void *arg0) {
     Handle c_0;
     Handle c_10;
     VecUnion point;
-    Vector storage[18];
+    VecUnion storage[18];
     s128 left;
     /* Matching devices: the quad pointer stays in a2 and the command
        in s0. Preserve the midpoint spill before setting up the quad. */
-    Vector *quad;
+    VecUnion *quad;
     VecUnion other;
     s128 center;
     s128 temp_a2;
@@ -60,7 +58,7 @@ void func_00264EE0(void *arg0) {
     switch (M2C_FIELD(arg0, u32 *, 0x3560)) {
     case 0x14D:
         if (M2C_FIELD(arg0, s32 *, 0) == 0xA) {
-            c_0 = func_00238348(M2C_FIELD((void *)D_0051CAA0, Vector *, 0).q, M2C_FIELD((void *)D_004CB6E0, Vector *, 0).q, M2C_FIELD((void *)D_004CB6F0, Vector *, 0).q);
+            c_0 = func_00238348(M2C_FIELD((void *)D_0051CAA0, VecUnion *, 0).v, M2C_FIELD((void *)D_004CB6E0, VecUnion *, 0).v, M2C_FIELD((void *)D_004CB6F0, VecUnion *, 0).v);
             temp_a2 = (s128) 0;
             M2C_FIELD(arg0, Handle *, 0x3570) = c_0;
             func_0024C158((s32) (arg0 + 0x3570), 0, temp_a2);
@@ -113,27 +111,27 @@ void func_00264EE0(void *arg0) {
 
                     color = vec_set(128.0f, 128.0f, 128.0f, 128.0f);
                     storage[1].w[0] = M2C_FIELD(record, s32 *, 0x10);
-                    storage[2].q = center;
-                    M2C_FIELD((s32) quad, Vector *, 0x60).q = vec_add(center, vec_set(D_0053575C, 0.0f, 0.0f, 0.0f));
-                    M2C_FIELD((s32) quad, Vector *, 0xA0).q = vec_add(point.v, vec_set(0.0f, -D_0053575C, 0.0f, 0.0f));
-                    M2C_FIELD((s32) quad, Vector *, 0xE0).q = vec_add(point.v, vec_set(D_0053575C, -D_0053575C, 0.0f, 0.0f));
+                    storage[2].v = center;
+                    M2C_FIELD((s32) quad, VecUnion *, 0x60).v = vec_add(center, vec_set(D_0053575C, 0.0f, 0.0f, 0.0f));
+                    M2C_FIELD((s32) quad, VecUnion *, 0xA0).v = vec_add(point.v, vec_set(0.0f, -D_0053575C, 0.0f, 0.0f));
+                    M2C_FIELD((s32) quad, VecUnion *, 0xE0).v = vec_add(point.v, vec_set(D_0053575C, -D_0053575C, 0.0f, 0.0f));
                     M2C_FIELD((s32) quad, f32 *, 0xAC) = 1.0f;
                     M2C_FIELD((s32) quad, f32 *, 0xEC) = 1.0f;
                     M2C_FIELD((s32) quad, f32 *, 0x6C) = 1.0f;
                     M2C_FIELD((s32) quad, f32 *, 0x2C) = 1.0f;
                     tint = vec_set(0.6f, 0.6f, 0.6f, 1.0f);
-                    M2C_FIELD((s32) quad, Vector *, 0xF0).q = tint;
-                    M2C_FIELD((s32) quad, Vector *, 0xB0).q = tint;
-                    M2C_FIELD((s32) quad, Vector *, 0x70).q = tint;
-                    M2C_FIELD((s32) quad, Vector *, 0x30).q = tint;
-                    M2C_FIELD((s32) quad, Vector *, 0x40).q = vec_set(M2C_FIELD(record, f32 *, 0x24), M2C_FIELD(record, f32 *, 0x28), 1.0f, 0.0f);
-                    M2C_FIELD((s32) quad, Vector *, 0x80).q = vec_set(M2C_FIELD(record, f32 *, 0x24) + M2C_FIELD(record, f32 *, 0x2C), M2C_FIELD(record, f32 *, 0x28), 1.0f, 0.0f);
-                    M2C_FIELD((s32) quad, Vector *, 0xC0).q = vec_set(M2C_FIELD(record, f32 *, 0x24), M2C_FIELD(record, f32 *, 0x28) + M2C_FIELD(record, f32 *, 0x30), 1.0f, 0.0f);
-                    M2C_FIELD((s32) quad, Vector *, 0x100).q = vec_set(M2C_FIELD(record, f32 *, 0x24) + M2C_FIELD(record, f32 *, 0x2C), M2C_FIELD(record, f32 *, 0x28) + M2C_FIELD(record, f32 *, 0x30), 1.0f, 0.0f);
-                    M2C_FIELD((s32) quad, Vector *, 0x110).q = color;
-                    M2C_FIELD((s32) quad, Vector *, 0xD0).q = color;
-                    M2C_FIELD((s32) quad, Vector *, 0x90).q = color;
-                    M2C_FIELD((s32) quad, Vector *, 0x50).q = color;
+                    M2C_FIELD((s32) quad, VecUnion *, 0xF0).v = tint;
+                    M2C_FIELD((s32) quad, VecUnion *, 0xB0).v = tint;
+                    M2C_FIELD((s32) quad, VecUnion *, 0x70).v = tint;
+                    M2C_FIELD((s32) quad, VecUnion *, 0x30).v = tint;
+                    M2C_FIELD((s32) quad, VecUnion *, 0x40).v = vec_set(M2C_FIELD(record, f32 *, 0x24), M2C_FIELD(record, f32 *, 0x28), 1.0f, 0.0f);
+                    M2C_FIELD((s32) quad, VecUnion *, 0x80).v = vec_set(M2C_FIELD(record, f32 *, 0x24) + M2C_FIELD(record, f32 *, 0x2C), M2C_FIELD(record, f32 *, 0x28), 1.0f, 0.0f);
+                    M2C_FIELD((s32) quad, VecUnion *, 0xC0).v = vec_set(M2C_FIELD(record, f32 *, 0x24), M2C_FIELD(record, f32 *, 0x28) + M2C_FIELD(record, f32 *, 0x30), 1.0f, 0.0f);
+                    M2C_FIELD((s32) quad, VecUnion *, 0x100).v = vec_set(M2C_FIELD(record, f32 *, 0x24) + M2C_FIELD(record, f32 *, 0x2C), M2C_FIELD(record, f32 *, 0x28) + M2C_FIELD(record, f32 *, 0x30), 1.0f, 0.0f);
+                    M2C_FIELD((s32) quad, VecUnion *, 0x110).v = color;
+                    M2C_FIELD((s32) quad, VecUnion *, 0xD0).v = color;
+                    M2C_FIELD((s32) quad, VecUnion *, 0x90).v = color;
+                    M2C_FIELD((s32) quad, VecUnion *, 0x50).v = color;
                     func_00228B88((s32) (arg0 + 0x3490), (s32) quad, (s32) M2C_FIELD(record, s8 *, 0x34));
                     break;
                 case 0x2E:

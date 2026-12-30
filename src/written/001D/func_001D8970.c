@@ -9,7 +9,6 @@ s32 func_001DB958(s128);
 void func_001DBA58(s32, s32, s64);
 s32 func_002C3208(void);
 
-
 s128 func_001D8970(s32 obj, s32 message) {
     s32 result = 0;
     s32 data = func_001DA910(obj, 0x18);
@@ -33,16 +32,16 @@ s128 func_001D8970(s32 obj, s32 message) {
             M2C_FIELD(data, s32 *, 0x10)++;
         }
         break;
+    case 56:
+        result = M2C_FIELD(data, s32 *, 0xC);
+        break;
+    
     case 55:
         {
             s32 frame = M2C_FIELD(data, s32 *, 0x10);
-            /* Matching device: keep the two counter loads separate. */
-            __asm__("" : "+r"(frame));
+
             M2C_FIELD(data, s32 *, 0x10) = frame + 1;
         }
-        break;
-    case 56:
-        result = M2C_FIELD(data, s32 *, 0xC);
         break;
     }
     return script_int(result);

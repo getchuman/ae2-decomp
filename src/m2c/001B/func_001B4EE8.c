@@ -1,4 +1,5 @@
 #include "common.h"
+#include "globals/D_003B20A0.h"
 
 void func_0019B9B0(s32);
 void func_0019BB68(s32);
@@ -7,15 +8,13 @@ void func_001A4340(s32, s32);
 void func_001A5918(s32);
 s32 func_001A5940(s32);
 void func_001B4908(s32);
-typedef struct { u8 p0[0x15]; s8 f15; u8 p1[0xB6]; s8 fCC; } T003B20A0;
-extern T003B20A0 D_003B20A0;
 extern s32 D_0053EE04[];
 
 void func_001B4EE8(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    if ((D_003B20A0.fCC == 0) && (D_003B20A0.f15 != 0)) {
+    if ((D_003B20A0.unkCC == 0) && (D_003B20A0.active != 0)) {
         switch (D_0053EE04[0]) {
         case 4:
             if (func_001A5940(2) == 0) {

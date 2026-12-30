@@ -6,7 +6,7 @@
 void func_001C9108(s32, f32);
 void func_001C9178(s32, f32);
 void func_001C93B8(s32, s128);
-void func_0026DA30(s32, s32, s32, s32, s32, f32, f32, f32);
+void func_0026DA30(s32, s32, s32, s32, f32, f32, f32, s32);
 
 s32 func_00343410(s32, s128);
 void func_00343638(s32, s128, s32);
@@ -62,19 +62,18 @@ void func_002C2DE0(s32 item, s32 state) {
     value = M2C_MEMBER(item, f32 *, 0xDC4);
     if (value > 0.0f && M2C_MEMBER(state, f32 *, 0x1E8) <= 0.0f) {
         M2C_MEMBER(state, s32 *, 0x1D0) = -1;
-        func_0026DA30((s32)object, 0, 0, 1, 0, 0.0f, -1.0f, 1.0f);
+        func_0026DA30((s32)object, 0, 0, 1, 0.0f, -1.0f, 1.0f, 0);
         return;
     }
     if (value != 0.0f || !(M2C_MEMBER(state, f32 *, 0x1F4) > 0.0f)) {
         return;
     }
     {
-        /* Matching device: preserve the EE argument setup order on the tail call. */
-        register f32 y __asm__("$f13");
-        register f32 z __asm__("$f14");
-        register s32 b __asm__("$5");
-        register s32 c __asm__("$6");
-        register s32 d __asm__("$7");
+        f32 y;
+        f32 z;
+        s32 b;
+        s32 c;
+        s32 d;
 
         y = -1.0f;
         M2C_MEMBER(state, s32 *, 0x1D0) = -1;
@@ -82,6 +81,6 @@ void func_002C2DE0(s32 item, s32 state) {
         c = 0;
         d = 1;
         z = y;
-        func_0026DA30((s32)object, b, c, d, 0, 0.0f, y, z);
+        func_0026DA30((s32)object, b, c, d, 0.0f, y, z, 0);
     }
 }

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "globals/D_0054A8D0.h"
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
 #include "vu0.h"
@@ -9,19 +10,11 @@ typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 Sprite *func_0018A3F8(s32);
 s128 func_0019B5B0(s32);
 f32 func_0019B638(s32);
-s32 func_00224820(s128, s128, s32, s32, s128, s32, f32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
 s32 func_0034BE98(s32);
 
 extern f32 D_003B2164[];
 extern M2C_UNK D_003EC280[];
-typedef struct {
-    u8 p0[0x4];
-    s32 f4; s32 f8;
-    u8 p1[0x4]; s32 f10; s32 f14; f32 f18;
-    u8 p2[0x8]; s32 f24; f32 f28;
-    u8 p3[0xC]; f32 f38;
-} T0054A8D0;
-extern T0054A8D0 D_0054A8D0;
 
 void func_001BE8F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     s32 selection;
@@ -43,22 +36,22 @@ void func_001BE8F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
     selection = arg0;
     count = arg2;
     highlight = 0;
-    temp_f23 = D_0054A8D0.f18 * 200.0f * 0x1.249248p-9f;
-    if (D_0054A8D0.f4 == 7) {
-        if (D_0054A8D0.f8 == 2) {
-            highlight = D_0054A8D0.f24 != 0;
+    temp_f23 = D_0054A8D0.unk18 * 200.0f * 0x1.249248p-9f;
+    if (D_0054A8D0.unk4 == 7) {
+        if (D_0054A8D0.unk8 == 2) {
+            highlight = D_0054A8D0.unk24 != 0;
         }
     }
     scale = 1.0f;
     if (highlight == 0) {
-        scale = D_0054A8D0.f38;
+        scale = D_0054A8D0.unk38;
     }
     i = 0;
     if (count > 0) {
         entry = arg1;
         do {
             if (!highlight || i != M2C_FIELD(selection, s32 *, 0)) {
-                opacity = (s32)(D_0054A8D0.f38 * 128.0f);
+                opacity = (s32)(D_0054A8D0.unk38 * 128.0f);
             } else {
                 opacity = 0x80;
             }
@@ -93,12 +86,12 @@ void func_001BE8F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
         } while (i < count);
     }
     if (highlight != 0) {
-        cursor = D_0054A8D0.f14 * 8;
+        cursor = D_0054A8D0.frame * 8;
     } else {
-        cursor = D_0054A8D0.f10;
+        cursor = D_0054A8D0.time;
     }
-    position = vec_set(0x1.eb851ep-2f - (D_003B2164[0] * 0x1.47ae14p-3f), D_0054A8D0.f28 + temp_f23 + 0x1.47ae14p-4f, 0.0f, 0.0f);
+    position = vec_set(0x1.eb851ep-2f - (D_003B2164[0] * 0x1.47ae14p-3f), D_0054A8D0.unk28 + temp_f23 + 0x1.47ae14p-4f, 0.0f, 0.0f);
     temp_s0 = vec_set(1.0f, 1.0f, 0.0f, 0.0f);
     temp_f20 = func_0019B638(cursor);
-    func_00224820(position, temp_s0, 7, 0xA, func_0019B5B0(cursor), 1, temp_f20);
+    func_00224820(position, temp_s0, 7, 0xA, temp_f20, func_0019B5B0(cursor), 1);
 }

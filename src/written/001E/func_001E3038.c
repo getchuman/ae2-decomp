@@ -2,39 +2,43 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_001E28B0(s32);
-s32 func_001E2E08(s32, s128);
-
+typedef struct {
+    s32 id;
+    u8 pad4[0x1C];
+    s128 pos;
+} Target;
+typedef struct {
+    s32 *type;
+    u8 pad4[0x13C];
+    s32 target;
+    u8 pad144[0xC];
+    s128 pos;
+    s32 unk160, flags, unk168, tries, ticks;
+} Mover;
+s128 func_001E28B0(Mover *);
+Target *func_001E2E08(Mover *, s128);
 extern s32 D_00534524;
 
-void func_001E3038(s32 obj) {
-    s32 result = func_001E2E08(obj, func_001E28B0(obj));
-    s32 flags;
+void func_001E3038(Mover *self) {
+    Target *target = func_001E2E08(self, func_001E28B0(self));
 
-    if (result) {
-        M2C_MEMBER(obj, s32 *, 0x140) = M2C_MEMBER(result, s32 *, 0);
-        M2C_MEMBER(obj, s32 *, 0x164) |= 0x10;
-        M2C_MEMBER(obj, s32 *, 0x16C) = 0;
-        M2C_MEMBER(obj, s128 *, 0x150) = M2C_MEMBER(result, s128 *, 0x20);
+    if (target != 0) {
+        self->target = target->id;
+        self->pos = target->pos;
+        self->flags |= 0x10;
+        self->tries = 0;
     } else {
-        M2C_MEMBER(obj, s32 *, 0x164) &= ~0x10;
+        self->flags &= ~0x10;
     }
-    flags = M2C_MEMBER(obj, s32 *, 0x164);
-    if (!(flags & 9)) {
-        s32 ticks = ++M2C_MEMBER(obj, s32 *, 0x170);
-
-        if (M2C_MEMBER(M2C_MEMBER(obj, void **, 0), s32 *, 0x134) <= ticks) {
-            s32 updated;
-            s32 count = ++M2C_MEMBER(obj, s32 *, 0x16C);
-
-            if (count < D_00534524) {
-                /* Matching device: keep GCC from folding this branch into a conditional move. */
-                __asm__("" ::: "memory");
-                updated = flags | 8;
+    if ((self->flags & 9) == 0) {
+        self->ticks++;
+        if (self->ticks >= self->type[0x4D]) {
+            self->tries++;
+            if (self->tries < D_00534524) {
+                self->flags |= 8;
             } else {
-                updated = flags | 1;
+                self->flags |= 1;
             }
-            M2C_MEMBER(obj, s32 *, 0x164) = updated;
         }
     }
 }

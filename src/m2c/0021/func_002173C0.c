@@ -14,7 +14,6 @@ extern Handle D_00514500[];
 extern s32 D_00555700[];
 
 /* The game writes the second half of a handle first. */
-typedef union { Handle h; s128 v; } HandleBits;
 void func_002173C0(void) {
     if (D_005352CE == 0) {
         HandleBits x, y;

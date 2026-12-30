@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "mmi.h"
 
 void func_00195338(s128);
 void func_00197DC8(s32);
@@ -12,7 +13,6 @@ extern M2C_UNK D_003DCF00[];
 extern M2C_UNK D_004F9830[];
 extern M2C_UNK D_004F9860[];
 extern M2C_UNK D_00534648[];
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_00194F00(void *arg0) {
     u8 sp[0x10];
@@ -38,7 +38,7 @@ void func_00194F00(void *arg0) {
     func_0024A138(arg0 + 0x80);
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) |= 0x10003;
-    func_00195338(M2C_FIELD(M2C_FIELD(arg0, void **, 8), Vector *, 0).q);
+    func_00195338(M2C_FIELD(M2C_FIELD(arg0, void **, 8), VecUnion *, 0).v);
     M2C_FIELD(arg0, f32 *, 0xA0) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     func_00249DA0(sp, 0x200, D_00534648);

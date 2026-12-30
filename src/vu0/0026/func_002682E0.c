@@ -14,7 +14,7 @@ void func_00268E78(void);
 extern s8 D_003B216D[];
 extern M2C_UNK D_0051D138[];
 
-void func_002682E0(s32 arg0, s32 arg1) {
+void func_002682E0(s32 arg0) {
     s128 temp_a2;
     s128 temp_a2_2;
     s32 temp_v0;

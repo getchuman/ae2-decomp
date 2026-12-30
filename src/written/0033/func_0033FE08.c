@@ -33,7 +33,7 @@ extern f32 D_00533CF4;
 
 /* Matching device: register pins keep the final flags test in the branch delay
  * slot. The empty constraint preserves the copy of script argument 12. */
-s128 func_0033FE08(s32 arg0, s32 arg1) {
+s128 func_0033FE08(s32 arg0, s32 arg1, s128 unused) {
     f32 temp_f2;
     f32 temp_f0;
     f32 temp_f1;
@@ -46,7 +46,7 @@ s128 func_0033FE08(s32 arg0, s32 arg1) {
     s32 options;
     s128 secondaryName;
     s32 flags;
-    register s32 active __asm__("$2");
+    s32 active;
     s32 complete;
     s32 temp_v0_2;
     s32 temp_v0_3;

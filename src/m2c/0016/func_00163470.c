@@ -10,7 +10,7 @@ void func_00138FA8(s32, s32);
 void func_00139450(s32, s32, s32);
 void func_00139580(s32, f32);
 void func_00139740(s32, s128);
-void func_001398D0(s32, s128, s32, f32);
+void func_001398D0(s32, s128, f32, s32);
 void func_00139A10(s32, f32, f32);
 f32 func_00139A80(s32);
 s32 func_00139AB0(s32);
@@ -32,7 +32,7 @@ void func_00163470(s32 arg0, s32 arg1) {
     switch (temp_v1) {
     case 0:
         func_00139A10(temp_s0, 120.0f, 6.0f);
-        func_001398D0(temp_s0, M2C_FIELD(arg1, s128 *, 0x190), 0, func_00139A80(temp_s0));
+        func_001398D0(temp_s0, M2C_FIELD(arg1, s128 *, 0x190), func_00139A80(temp_s0), 0);
         func_00138FA8(temp_s0, 0);
         func_00139740(temp_s0, M2C_FIELD(arg1, s128 *, 0x190));
         func_00139580(temp_s0, 180.0f);

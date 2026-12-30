@@ -323,6 +323,8 @@ static inline s128 vec_with_word_w(s128 v, s32 w) {
 typedef union {
     s128 v;
     f32 f[4];
+    s32 w[4];
+    s64 d[2];
 } VecUnion;
 
 static inline f32 vec_x(s128 v) {
@@ -366,7 +368,7 @@ static inline s8 vec_from_byte(s128 v, s32 i) {
     s8 result;
 
     __asm__ volatile("mtsab %0,0" : : "r"(i));
-    __asm__ volatile("qfsrv %0,$0,%1" : "=r"(v) : "r"(v));
+    __asm__("qfsrv %0,$0,%1" : "=r"(v) : "r"(v));
     __asm__("or %0,$0,%1" : "=r"(result) : "r"(v));
     return result;
 }

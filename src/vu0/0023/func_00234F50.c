@@ -21,8 +21,6 @@ extern s8 D_005354E8[];
 extern Handle D_00518CB0[];
 extern Handle D_00518CC0[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 void func_00234F50(s32 arg0) {
     Handle h;
     f32 zero;

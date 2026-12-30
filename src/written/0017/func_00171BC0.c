@@ -94,7 +94,7 @@ typedef struct {
     s64 data[8];
 } Params;
 
-s128 func_00171BC0(s32 arg) {
+s128 func_00171BC0(s32 arg, s128 unused) {
     s128 pair[2];
     s128 entry;
     /* Matching devices. Keep the two packed arguments and the array cursor
@@ -196,8 +196,8 @@ s128 func_00171BC0(s32 arg) {
         M2C_FIELD(state, volatile s32 *, 0x97C) = 0x27A1;
         M2C_FIELD(state, volatile s32 *, 0xA04) = 0x2645;
         M2C_FIELD(state, volatile s32 *, 0x9E4) = 0x2647;
-        M2C_FIELD(state, volatile s32 *, 0x9C8) = id9C8;
-        M2C_FIELD(state, volatile s32 *, 0x9CC) = id9CC;
+        M2C_FIELD(state, s32 *, 0x9C8) = id9C8;
+        M2C_FIELD(state, s32 *, 0x9CC) = id9CC;
         M2C_FIELD(state, volatile s32 *, 0x9D0) = id9D0;
         asset = model;
         task = arg;

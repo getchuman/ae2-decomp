@@ -8,7 +8,7 @@ void func_00228838(s32, s128);
 s32 func_00249F10(s32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 extern M2C_UNK D_00514020[];
 extern M2C_UNK D_00514030[];
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
@@ -18,7 +18,7 @@ void func_00215438(s32 arg0) {
     s128 temp_s0;
     s32 temp_s0_2;
 
-    func_00270608(M2C_FIELD(arg0, s32 *, 0x10), 0, 0.0f);
+    func_00270608(M2C_FIELD(arg0, s32 *, 0x10), 0.0f, 0);
     if (M2C_FIELD(arg0, s32 *, 4) == 0x99393) {
         goto block_2;
     }

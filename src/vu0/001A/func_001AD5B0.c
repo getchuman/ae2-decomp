@@ -7,7 +7,7 @@
 void func_001AD508(s32);
 void func_001AD558(s32);
 s32 func_0036B428(s32, s32);
-s32 func_0036B5F0(s32);
+s32 scePad2GetState(s32);
 s32 func_0036B730(s32, s32, s32);
 extern s32 D_003B20E4[];
 extern f32 D_0053485C[];
@@ -35,7 +35,7 @@ void func_001AD5B0(s32 arg0) {
     s32 now;
     s32 x, y;
 
-    if (func_0036B5F0(M2C_FIELD(pad, s32 *, 0x100)) != 1 || func_0036B428(M2C_FIELD(pad, s32 *, 0x100), (s32) data) <= 0) {
+    if (scePad2GetState(M2C_FIELD(pad, s32 *, 0x100)) != 1 || func_0036B428(M2C_FIELD(pad, s32 *, 0x100), (s32) data) <= 0) {
         func_001AD508(pad);
         return;
     }

@@ -9,7 +9,7 @@ extern s128 D_004E6440[];
 
 s128 func_00207D60(s32) __attribute__((pure));
 s128 func_00207D78(s32) __attribute__((pure));
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 s32 func_001FE678(s32) __attribute__((pure));
 s32 func_001FEE50(s32) __attribute__((pure));
 s32 func_001FEE58(s32) __attribute__((pure));
@@ -30,6 +30,6 @@ s32 func_0010FFD8(s32 arg0) {
     M2C_FIELD(work, s32 *, 0x1C) = 0;
     func_00103640(arg0, *(s128 *) &in, M2C_FIELD(D_004E6430, AnyField *, 0).v, 0, 0x3C, 0, 30.0f);
     pos = func_00207D60(p);
-    M2C_FIELD(work, s32 *, 0x10) = func_00192278(D_004E6440[0], pos, vec_negate(func_00207D78(p)), 0, 1.0f);
+    M2C_FIELD(work, s32 *, 0x10) = func_00192278(D_004E6440[0], pos, vec_negate(func_00207D78(p)), 1.0f, 0);
     return 1;
 }

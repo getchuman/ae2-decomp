@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
+#include "pair64.h"
 s32 func_00191560(s32);
 s32 func_001C72A8(void);
 s128 func_00238590(s32);
@@ -19,7 +20,6 @@ void func_00367038(s32);
 extern M2C_UNK D_00528870[];
 extern M2C_UNK D_00528880[];
 
-typedef struct { s64 a, b; } Pair64;
 Handle func_00238348(s128, s128, s128);
 
 void func_00367100(s32 arg0) {

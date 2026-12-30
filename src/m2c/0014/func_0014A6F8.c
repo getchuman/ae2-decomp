@@ -5,7 +5,7 @@ void func_001A3BC0(s32, s32);
 s32 func_001DA910(s32, s32);
 extern s32 D_0053479C;
 
-s128 func_0014A6F8(s32 arg0) {
+s128 func_0014A6F8(s32 arg0, s128 unused) {
     void *temp_v0;
 
     temp_v0 = func_001DA910(arg0, 0);

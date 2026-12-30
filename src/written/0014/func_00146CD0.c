@@ -21,7 +21,7 @@ void func_00138FA8(s32, s32);
 void func_001395D8(s32, s128, f32);
 void func_00139740(s32, s128);
 void func_00139798(s32);
-void func_001398D0(s32, s128, s32, f32);
+void func_001398D0(s32, s128, f32, s32);
 void func_00139980(s32);
 s32 func_00139998(s32);
 void func_001399E8(s32, f32, f32);
@@ -70,7 +70,7 @@ void func_00146CD0(s32 arg0, s32 arg1) {
             if (func_00138500(who, func_0028A338()) >= 30.0f) {
                 pos = func_0028A338();
                 way = vec_scale(func_0017C3B0(pos, func_001383B8(who)), 30.0f);
-                func_001398D0(who, vec_add(func_0028A338(), way), 1, 50.0f);
+                func_001398D0(who, vec_add(func_0028A338(), way), 50.0f, 1);
             } else {
                 func_00139980(who);
             }

@@ -6,7 +6,7 @@ void func_00268110(s32);
 void func_00268470(s32, s32);
 extern M2C_UNK D_0051D120[];
 
-void func_00268240(s32 arg0, s32 arg1) {
+void func_00268240(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x10) + 1;

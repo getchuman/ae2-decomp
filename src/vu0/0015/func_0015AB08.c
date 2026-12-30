@@ -7,7 +7,7 @@ s128 func_0013D028(s32);
 void func_001610D0(s32);
 s32 func_001DA910(s32, s32);
 
-s128 func_0015AB08(s32 arg0) {
+s128 func_0015AB08(s32 arg0, s128 unused) {
     s32 temp_a3;
 
     temp_a3 = func_001DA910(arg0, 0);

@@ -3,9 +3,9 @@
 #include "mmi.h"
 
 s128 func_001AD390(s128, s128, s128, s128);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline s32 func_00270608_inline(s32 a0, s32 a1, f32 a2) { return func_00270608(a0, a1, a2); }
+static inline s32 func_00270608_inline(s32 a0, s32 a1, f32 a2) { return func_00270608(a0, a2, a1); }
 extern M2C_UNK D_004F79A0[];
 extern M2C_UNK D_004F79B0[];
 extern M2C_UNK D_004F79D0[];

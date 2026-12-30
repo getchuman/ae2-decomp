@@ -32,12 +32,11 @@ void func_0035EA78(void) {
     f32 temp_f4;
     f32 var_f0;
     f32 var_f2;
-    /* Matching device: preserve the original bounding-box accumulator registers. */
-    register f32 var_f3 __asm__("$f3");
+    f32 var_f3;
     f32 var_f4;
     f32 var_f5;
     f32 var_f6;
-    register f32 var_f7 __asm__("$f7");
+    f32 var_f7;
     f32 var_f8;
     s32 temp_v0;
     s32 var_a0;
@@ -52,11 +51,11 @@ void func_0035EA78(void) {
         func_003665C8((s32) (void *)D_003DD2A0);
         func_001C8DF8(0x110001);
         temp_s0 = (void *)D_006014A0 + (D_00536758 * 0xF0);
-        var_f4 = D_00535F8C[0];
         var_f6 = D_00535F88[0];
+        var_f4 = D_00535F8C[0];
         var_f3 = var_f4;
         var_f7 = var_f6;
-        __asm__("" : "+f"(var_f7));
+
         temp_a1 = M2C_FIELD(temp_s0, void **, 0);
         var_f8 = var_f6;
         temp_v0 = M2C_FIELD(temp_a1, s32 *, 4);

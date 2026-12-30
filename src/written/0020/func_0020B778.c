@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "handle.h"
 
 /* Matching devices: reload both stack keys per iteration and hold the
  * inner limit in a2. Keeping the lookup with its dispatcher also avoids
@@ -40,12 +41,10 @@ void func_0020B778(s32 obj, s128 arg) {
 
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
-typedef struct { s64 id; s32 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 s32 func_00249F10(s32);
-H2 func_0024AFB8(H2, s32);
-H2 func_0024A150(void);
+Handle func_0024AFB8(Handle, s32);
+Handle func_0024A150(void);
 s32 func_0024B0B8(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void func_00221A20(s32, s32);
@@ -54,12 +53,12 @@ extern s32 D_00513220[];
 extern s32 D_00535210[];
 extern s32 D_00535230[];
 s32 func_0024B670(s32, s128, s32, s128);
-H2 func_00249DA0(s32, s32);
+Handle func_00249DA0(s32, s32);
 void func_0020B6C0(s32, s128);
 s32 func_0020B720(s32, s128);
-void func_0020AD68(s32, H2);
-typedef struct { s32 n; s32 p[3]; VU e[1]; } Names;
-typedef struct { VU v; s128 q; } Two;
+void func_0020AD68(s32, Handle);
+typedef struct { s32 n; s32 p[3]; VecUnion e[1]; } Names;
+typedef struct { VecUnion v; s128 q; } Two;
 void func_0020B360(s32);
 void func_0020B4C0(s32);
 void func_0020B4B8(s32);
@@ -68,15 +67,15 @@ void func_0020B038(s32);
 void func_0024A048(s32);
 s32 func_0020ADF8(s32,s32);
 
-s32 func_0020B850(H2 a, s128 arg1, s32 arg2, s128 arg3) {
-    H2 h;
+s32 func_0020B850(Handle a, s128 arg1, s32 arg2, s128 arg3) {
+    Handle h;
     switch (func_0024B140((s32) &a, (s32) D_003ED980, arg1, arg2, 13)) {
     case 2: {
         s32 n;
         h = func_0024AFB8(a, 0x11940);
         n = func_00249FA0((s32) &h, (s32) D_00535210, 0x3DA, (s32) D_00513220);
         func_00221A20(n, 0x11940);
-        M2C_FIELD(n, H2 *, 0) = a;
+        M2C_FIELD(n, Handle *, 0) = a;
         func_0020B360(n);
         break;
     }
@@ -111,7 +110,7 @@ s32 func_0020B850(H2 a, s128 arg1, s32 arg2, s128 arg3) {
             __asm__ volatile("nop");
             M2C_FIELD(n, E32 *, 0x11070) = 0;
             h = func_00249DA0(0x40, (s32) D_00535230);
-            M2C_FIELD(n, H2 *, 0x11080) = h;
+            M2C_FIELD(n, Handle *, 0x11080) = h;
             p = n + 0x11080;
             func_00249FA0(p, (s32) D_00535210, 0x410, (s32) D_00513220);
             func_0020AD68(func_00249FA0(p, (s32) D_00535210, 0x412, (s32) D_00513220), a);
@@ -126,7 +125,7 @@ s32 func_0020B850(H2 a, s128 arg1, s32 arg2, s128 arg3) {
             func_00249F10(p);
             func_0024A048(p);
             h = func_0024A150();
-            M2C_FIELD(n, H2 *, 0x11080) = h;
+            M2C_FIELD(n, Handle *, 0x11080) = h;
             M2C_FIELD(n, E32 *, 0x11070) = 0;
         }
         break;
@@ -151,7 +150,7 @@ s32 func_0020B850(H2 a, s128 arg1, s32 arg2, s128 arg3) {
         s32 i;
         register s32 count __asm__("$4");
         Two *start;
-        VU v;
+        VecUnion v;
         if (M2C_FIELD(n, s32 *, 0x18) < 0) {
             return func_0024B670((s32) &a, arg1, arg2, arg3);
         } else {

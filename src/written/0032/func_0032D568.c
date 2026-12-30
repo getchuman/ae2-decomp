@@ -21,7 +21,7 @@ static inline s128 with_y(s128 v, f32 y) {
     return pcpyld(high, low);
 }
 
-s128 func_0032D568(s32 arg0, s32 arg1) {
+s128 func_0032D568(s32 arg0, s32 arg1, s128 unused) {
     f32 y;
 
     if (!(M2C_FIELD(arg1, s32 *, 0x2C4) & 0x200) && (M2C_FIELD(arg1, s32 *, 0x2C8) & 0x200)) {

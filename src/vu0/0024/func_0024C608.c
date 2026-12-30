@@ -6,8 +6,7 @@
 void WinChkValid(Handle *);
 s128 WinGetPos(Handle *);
 s128 WinGetSize(Handle *);
-s128 func_0024C608(Handle *arg0) {
-    Handle c = *arg0;
+s128 func_0024C608(Handle c) {
     VecUnion a, b, r;
 
     WinChkValid(&c);

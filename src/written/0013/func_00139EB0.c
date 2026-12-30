@@ -5,7 +5,6 @@ void func_0013A080(s32);
 void func_00139B30(s32, s128, s32, s32);
 s128 func_0017E868(s128, s128, u64);
 void func_001AE590(s32, s32, s128, s128, s128, s128);
-extern f32 D_0052CF0C;
 
 void func_00139EB0(s32 object, s128 target, s128 first, s128 secondArg, s32 mode, f32 speed, f32 accel) {
     register s32 actor __asm__("$20") = object;
@@ -17,7 +16,7 @@ void func_00139EB0(s32 object, s128 target, s128 first, s128 secondArg, s32 mode
     func_0013A080(actor);
     distance = vec_x(vec_distance(target, origin));
     active = 1;
-    if (distance < D_0052CF0C) {
+    if (distance < 0.01f) {
         func_00139B30(actor, target, 0, active);
         return;
     }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "pair64.h"
 
 typedef struct {
     u32 flags;
@@ -9,15 +10,13 @@ typedef struct {
     s32 input;
 } Event;
 
-typedef struct { s64 lo, hi; } Handle;
-
 typedef struct {
     u8 pad[0xC];
     Event event;
     u8 pad2C[0x34];
     s32 status;
     u8 pad64[0x1C];
-    Handle handle;
+    Pair64 handle;
     s32 unk90;
     s32 frame;
     s32 unk98;
@@ -30,12 +29,12 @@ extern Globals D_003B20A0;
 extern u32 D_003E01C4[], D_003DCEA0[];
 extern s32 D_00534658;
 
-s32 func_00249F10(Handle);
-s32 func_00239140(Handle);
-s32 func_002391A8(Handle);
+s32 func_00249F10(Pair64);
+s32 func_00239140(Pair64);
+s32 func_002391A8(Pair64);
 
-void func_00238E80(Handle, s32);
-s32 func_00238F70(Handle);
+void func_00238E80(Pair64, s32);
+s32 func_00238F70(Pair64);
 
 void func_001956B0(State *);
 
@@ -95,7 +94,7 @@ block_5:
 void func_00197A88(State *s) {
     /* Match the event pointer register. */
     register Event *e __asm__("$16") = &s->event;
-    Handle *handle = &s->handle;
+    Pair64 *handle = &s->handle;
     s32 a = 0, b = 0;
     s32 skip;
 

@@ -6,7 +6,7 @@
 #include "vu0.h"
 s128 func_001B79C0(s32);
 void func_0029B7B0(s32, s32, f32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_0029BDD8(void *, s32, s32, s32, f32);
 s32 func_0029EA60(s32);
 void func_002AC438(s32, s32);
@@ -92,7 +92,7 @@ void func_002ADF60(s32 arg0) {
             count = M2C_MEMBER(arg0, s32 *, 0x10C4) + 1;
             M2C_MEMBER(arg0, s32 *, 0x10C4) = count;
             if (count >= 0x1F) {
-                func_0029BC90(arg0, 0x77, 4, 1.0f);
+                func_0029BC90(arg0, 0x77, 1.0f, 4);
                 M2C_MEMBER(arg0, s32 *, 0x570) = 0;
             }
         }

@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
-s128 func_00207D60(s32);
+s128 func_00207D60(s32) __attribute__((pure));
 s32 func_00208480(s32, s128);
 s32 func_002087A8(s32);
 s128 func_00209FE8(s32, s32);
@@ -39,8 +39,6 @@ s32 func_0020A598(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, s128 *, 0x20) = mat_apply((void *)func_002087A8(M2C_FIELD(arg0, s32 *, 0x3C)), vec_unit_w());
         }
     } else if (M2C_FIELD(arg0, s32 *, 0x100) <= 0) {
-        /* End the timer register lifetime on the position-query path. */
-        __asm__("" : : : "$2");
         position = func_00207D60(M2C_FIELD(arg0, s32 *, 0x30));
         if (vec_x(vec_distance(position, func_00209FE8(arg0, 0))) < 60.0f) {
             M2C_FIELD(arg0, s128 *, 0x20) = mat_apply((void *)func_002087A8(M2C_FIELD(arg0, s32 *, 0x3C)), vec_unit_w());

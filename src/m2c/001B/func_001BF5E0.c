@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 void func_001BE2B8(s32);
 
 Pair64 func_00218DB8(s128);

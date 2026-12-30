@@ -8,7 +8,7 @@ extern s32 D_005DF470[];
 s128 func_001B79C0(s32);
 s32 func_002C3218(void);
 s32 func_002C3258(s32);
-void func_00296E78(s32, s32, s32, f32);
+void func_00296E78(s32, s32, f32, s32);
 
 s32 func_00298418(s32 arg0) {
     s32 p = func_002C3258(0);
@@ -44,6 +44,6 @@ s32 func_00298418(s32 arg0) {
     M2C_FIELD(s, s32 *, 0x420) = 90;
     func_001B79C0(0x18A3);
     d = float_clamp(vec_x(vec_length(vec_sub(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(s, s128 *, 0x60)))), 10.0f, 100.0f);
-    func_00296E78(s, 0xB, 1, 1.0f - d * 0.01f + 1.7f);
+    func_00296E78(s, 0xB, 1.0f - d * 0.01f + 1.7f, 1);
     return 0;
 }

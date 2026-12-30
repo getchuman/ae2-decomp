@@ -15,7 +15,6 @@ typedef struct {
 } Scene;
 
 extern Scene *D_005364B8;
-extern f32 D_0052E094;
 extern void func_001C2930(Actor *);
 extern void func_001C4298(void *, f32);
 extern void func_001C3DB0(void *);
@@ -36,7 +35,7 @@ void func_001C4828(s32 mode) {
         D_005364B8->frame = 0;
     }
     frame = (f32)D_005364B8->frame;
-    D_005364B8->pos = vec_set(0.0f, 10.0f, frame * D_0052E094, 1.0f);
+    D_005364B8->pos = vec_set(0.0f, 10.0f, frame * 0.95f, 1.0f);
     if (mode) {
         func_001C4298(D_005364B8->camera, frame);
     } else {

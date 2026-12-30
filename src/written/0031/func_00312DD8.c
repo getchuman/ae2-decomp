@@ -12,11 +12,9 @@ extern M2C_UNK D_00535C08[];
 extern M2C_UNK D_00535C10[];
 extern void *D_00535C38;
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 /* Matching device: preserve the pointer reload after mat_identity and the order of initialization stores.
  * The empty barriers keep these stores separate. The v1 clobber leaves a0 for the matrix temporary. */
-void func_00312DD8(s128 arg0) {
+void func_00312DD8(s128 arg0, s32 unused0, s128 unused1) {
     s128 w;
     s32 temp_a0;
     s32 temp_v0;
@@ -80,7 +78,7 @@ void func_00312DD8(s128 arg0) {
         M2C_MEMBER(temp_v1, s32 *, 0xE8) = 0;
         M2C_MEMBER(temp_v1, s32 *, 0x58) = 0;
         M2C_MEMBER(temp_v1, s32 *, 0x80) = 0;
-        M2C_MEMBER(temp_v1, Vector *, 0xC0).q = vec_unit_w();
+        M2C_MEMBER(temp_v1, VecUnion *, 0xC0).v = vec_unit_w();
         temp_v0_4 = M2C_MEMBER(temp_s1, s32 *, 4);
         M2C_MEMBER(temp_v0_4, s32 *, 0x84) = 0;
         M2C_MEMBER(temp_v0_4, s32 *, 0x88) = 0;
@@ -138,13 +136,13 @@ void func_00312DD8(s128 arg0) {
     M2C_MEMBER(temp_s4, s32 *, 0x34) = 0;
     M2C_MEMBER(temp_s4, s32 *, 0x44) = 0;
     M2C_MEMBER(temp_s4, s32 *, 0x48) = (s32) (M2C_MEMBER(D_00535C38, s32 *, 0x20) * 5);
-    M2C_MEMBER(temp_s4, Vector *, 0x10).q = vec_unit_w();
-    M2C_MEMBER(temp_s3, Vector *, 0x60).q = vec_unit_w();
+    M2C_MEMBER(temp_s4, VecUnion *, 0x10).v = vec_unit_w();
+    M2C_MEMBER(temp_s3, VecUnion *, 0x60).v = vec_unit_w();
     if (M2C_MEMBER(D_00535C38, s32 *, 0x20) == 0) {
-        M2C_MEMBER(temp_s3, Vector *, 0x60).q = vec_axis_y();
+        M2C_MEMBER(temp_s3, VecUnion *, 0x60).v = vec_axis_y();
     }
-    M2C_MEMBER(temp_s3, Vector *, 0x80).q = vec_unit_w();
-    M2C_MEMBER(temp_s3, Vector *, 0x90).q = vec_unit_w();
+    M2C_MEMBER(temp_s3, VecUnion *, 0x80).v = vec_unit_w();
+    M2C_MEMBER(temp_s3, VecUnion *, 0x90).v = vec_unit_w();
     M2C_MEMBER(temp_s3, s32 *, 0x13C) = 1;
     M2C_MEMBER(temp_s3, s32 *, 0xC4) = 0;
     M2C_MEMBER(temp_s3, s32 *, 0xC8) = 0;
@@ -153,15 +151,15 @@ void func_00312DD8(s128 arg0) {
     M2C_MEMBER(temp_s3, s32 *, 0x110) = 0;
     M2C_MEMBER(temp_s3, s32 *, 0x130) = 0;
     M2C_MEMBER(temp_s3, s32 *, 0x144) = 0;
-    M2C_MEMBER(temp_s3, Vector *, 0x180).q = vec_unit_w();
+    M2C_MEMBER(temp_s3, VecUnion *, 0x180).v = vec_unit_w();
     w = vec_unit_w();
-    M2C_MEMBER(temp_s3, Vector *, 0).q = arg0;
+    M2C_MEMBER(temp_s3, VecUnion *, 0).v = arg0;
     M2C_MEMBER(temp_s3, s32 *, 0x284) = 0;
     M2C_MEMBER(temp_s3, s32 *, 0x288) = 0;
     M2C_MEMBER(temp_s3, s32 *, 0x28C) = 0;
     M2C_MEMBER(temp_s3, s32 *, 0x290) = 0;
     M2C_MEMBER(temp_s3, s32 *, 0x294) = 0;
-    M2C_MEMBER(temp_s3, Vector *, 0x190).q = w;
+    M2C_MEMBER(temp_s3, VecUnion *, 0x190).v = w;
     M2C_MEMBER(temp_s3, s32 *, 0x280) = 0;
     M2C_MEMBER(D_00535C38, s32 *, 0x20) = (s32) (M2C_MEMBER(D_00535C38, s32 *, 0x20) + 1);
 }

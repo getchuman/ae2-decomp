@@ -5,7 +5,7 @@
 
 s128 func_001AD390(s128, s128, s128, s128);
 void func_0022D060(void);
-s32 func_00270608(void *, s32, f32);
+s32 func_00270608(void *, f32, s32);
 extern M2C_UNK D_0046ACB0[];
 extern M2C_UNK D_0046ACC0[];
 extern M2C_UNK D_0046D880[];
@@ -27,5 +27,5 @@ void func_0022D118(void) {
     func_0022D060();
     temp_v0 = low_word(func_001AD390(M2C_FIELD((void *)D_00518360, s128 *, 0), vec_unit_w(), (s128) 0, vec_with_word_x((s128) 0, 5)));
     M2C_FIELD((void *)D_0046D880, s32 *, 0) = temp_v0;
-    func_00270608(temp_v0, 0, 0.0f);
+    func_00270608(temp_v0, 0.0f, 0);
 }

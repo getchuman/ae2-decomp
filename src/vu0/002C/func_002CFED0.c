@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "pair64.h"
 f32 func_001A2C40(f32);
 s128 func_00238590(s32);
 void func_00238A90(s32, s128);
@@ -29,7 +30,6 @@ extern s128 D_00520140[];
 extern s128 D_00520150[];
 typedef struct { s32 state; s32 pad1[3]; s128 name, model; f32 time, frames; s32 motion; s32 pad2; s128 at; } Item;
 typedef struct { u8 pad[0x20]; Item items[5]; } Menu;
-typedef struct { s64 a, b; } Pair64;
 Pair64 func_00238348(s128, s128, s128);
 static inline void swing(s32 self, s32 work) {
     M2C_FIELD(work, f32 *, 0x284) = float_min(M2C_FIELD(work, f32 *, 0x284) + 0.2f, 3.1415926f);

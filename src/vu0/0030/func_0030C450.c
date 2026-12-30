@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 s32 func_00281290(s128, s128);
-s32 func_002812C0(f32, s128, s128, s128);
+s32 func_002812C0(s128, s128, s128, f32);
 s32 func_002816E0(s32, s32, s32, s32, s128);
 s32 func_0030C790(s32, s32, f32);
 void func_0030D670(s32, s32);
@@ -18,10 +18,10 @@ void func_0033B558(s32, s32);
 s32 func_0033BA90(s32, s32);
 void func_0033BC40(s32, s32);
 void func_0033BF30(s32, s32);
-void func_00345208(s32, s32, s32, f32);
+void func_00345208(s32, s32, f32, s32);
 extern M2C_UNK D_00523C90[];
 
-s128 func_0030C450(s32 arg0, void *arg1) {
+s128 func_0030C450(s32 arg0, void *arg1, s128 unused) {
     f32 temp_f20;
     s128 temp_v0;
     s32 temp_a0;
@@ -39,13 +39,13 @@ s128 func_0030C450(s32 arg0, void *arg1) {
         M2C_FIELD(arg1, s128 *, 0x520) = (s128) 0;
         M2C_FIELD(arg1, s32 *, 0x500) = temp_ret;
         func_002816E0(temp_ret, (s32) (arg1 + 0x520), 0, 0, (s128) 0);
-        func_00345208(M2C_FIELD(arg1, s32 *, 0x4D8), 0, 3, 0.0f);
+        func_00345208(M2C_FIELD(arg1, s32 *, 0x4D8), 0, 0.0f, 3);
         M2C_FIELD(arg1, s32 *, 0x4D4) = (s32) (M2C_FIELD(arg1, s32 *, 0x4D4) + 1);
     case 2:
         temp_f20 = 1.0f - ((f32) M2C_FIELD(arg1, s32 *, 0x4CC) / (f32) M2C_FIELD(arg1, s32 *, 0x4D0));
         if (temp_f20 > 0.5f) {
             M2C_FIELD(arg1, s32 *, 0x4D4) = 3;
-            func_00345208(M2C_FIELD(arg1, s32 *, 0x4D8), 1, 3, 1.0f);
+            func_00345208(M2C_FIELD(arg1, s32 *, 0x4D8), 1, 1.0f, 3);
         }
         if (func_0030C790(arg0, (s32) arg1, temp_f20) != 0) {
             M2C_FIELD(arg1, s32 *, 0x4D4) = 3;
@@ -65,7 +65,7 @@ s128 func_0030C450(s32 arg0, void *arg1) {
     case 5:
         func_00338F00(arg0, (s32) arg1);
         func_0030EE98(arg0, (s32) arg1);
-        func_002812C0(3.0f, M2C_FIELD((void *)D_00523C90, s128 *, 0), M2C_FIELD(arg1, s128 *, 0), (s128) 0);
+        func_002812C0(M2C_FIELD((void *)D_00523C90, s128 *, 0), M2C_FIELD(arg1, s128 *, 0), (s128) 0, 3.0f);
         func_00339388(arg0, (s32) arg1, (s32) arg1 + 0x1B0);
         return 0;
     default:

@@ -17,8 +17,6 @@ s128 func_0017D058(s128);
 s32 func_0017FF10(s128, s32);
 s32 func_002C3208(void);
 
-extern f32 D_0052D3FC;
-extern f32 D_0052D400;
 
 void func_00178EA8(s32 state) {
     f32 side;
@@ -60,8 +58,8 @@ void func_00178EA8(s32 state) {
     offset = vec_scale(heading, distance);
     candidate = func_0017D058(vec_add(func_001383B8(actor), offset));
     angle = (random_unit() * 60.0f) + 30.0f;
-    pi = D_0052D3FC;
-    inv180 = D_0052D400;
+    pi = 3.1415926f;
+    inv180 = 0.0055555553f;
     step = 8.0f;
 
     while (!func_0017FF10(candidate, 2) && attempt < 99) {

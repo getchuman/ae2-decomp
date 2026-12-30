@@ -1,5 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "globals/D_003B20A0.h"
+#include "globals/D_003DD270.h"
 
 void func_001892B8(void);
 void func_00192B98(s128);
@@ -31,10 +33,6 @@ void func_0032EBE0(void);
 void func_003522D0(void);
 void func_00352430(void);
 extern M2C_UNK D_003B02A0[];
-typedef struct { u8 p0[0x11]; s8 f11; u8 p1[0x52]; s32 f64; u8 p2[0x14]; s32 f7C; } T003B20A0;
-extern T003B20A0 D_003B20A0;
-typedef struct { u8 p0[0x8]; f32 f8; f32 fC; } T003DD270;
-extern T003DD270 D_003DD270;
 extern s128 D_00522090;
 extern s128 D_005220A0;
 extern s128 D_005220B0;
@@ -56,21 +54,21 @@ void func_002F85C0(void) {
     func_0019C480(D_005220A0);
     func_0019C480(D_005220B0);
     func_0019C480(D_005220C0);
-    temp_s0 = (void *)D_003B02A0 + (D_003B20A0.f7C << 6);
+    temp_s0 = (void *)D_003B02A0 + (D_003B20A0.index << 6);
     func_001B58B0(0x100000);
     func_00279DF0();
     func_00281C30();
-    D_003B20A0.f64 = 0;
+    D_003B20A0.flags = 0;
     func_001A0C10(0, 0, 0, 0);
     func_0019E018();
-    if ((func_001B7D38(5) == 0) && (D_003B20A0.f11 != 0)) {
+    if ((func_001B7D38(5) == 0) && (D_003B20A0.check != 0)) {
         func_001B7D60(5, 0);
     }
     func_00279FD8();
     func_00352430();
     func_003522D0();
-    D_003DD270.f8 = (f32) 0.42f;
-    D_003DD270.fC = (f32) 0.325f;
+    D_003DD270.unk8 = (f32) 0.42f;
+    D_003DD270.unkC = (f32) 0.325f;
     func_0019FAE8(0);
     func_00192B98(D_005220D0);
     func_00192B98(D_005220E0);
@@ -83,7 +81,7 @@ void func_002F85C0(void) {
     func_00200128(func_00192D80(M2C_FIELD(temp_s0, s128 *, 0), D_00522110), 1);
     func_001DA9A0();
     func_001B95D8();
-    func_00193A08(1, D_003B20A0.f7C);
+    func_00193A08(1, D_003B20A0.index);
     func_001C9D20();
     func_001DA580();
     func_001892B8();

@@ -21,7 +21,7 @@ s32 func_00102830(s32 arg0) {
     tmp1 = func_002001F0(saved.words.w[0], 2);
     tmp2 = saved.words.w[1];
     __asm__("" : "+r"(tmp1) : "r"(tmp2));
-    M2C_FIELD(actor, volatile s32 *, 4) = tmp1;
+    M2C_FIELD(actor, s32 *, 4) = tmp1;
     M2C_FIELD(actor, s32 *, 0x14) = tmp2;
     return 1;
 }

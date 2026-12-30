@@ -4,7 +4,7 @@
 
 #include "vu0.h"
 s128 func_0011DF68(s32);
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 void func_001923B0(s32, s128);
 s32 func_001B7A88(s32, s128, f32);
 s32 func_001FE678(s32);
@@ -57,9 +57,8 @@ s32 func_0011E660(s32 arg0, s32 arg1) {
             s128 pos = func_0011DF68(transform);
             s128 effectName = ptr[0];
             s128 up = vec_axis_y();
-            /* Matching device: prepare the scale before moving the position. */
-            register f32 scale __asm__("$f12") = 1.0f;
-            M2C_FIELD(work, s32 *, 0x10) = func_00192278(effectName, pos, up, 0, scale);
+            f32 scale = 1.0f;
+            M2C_FIELD(work, s32 *, 0x10) = func_00192278(effectName, pos, up, scale, 0);
         }
     } else if (M2C_FIELD(work, u32 *, 0x10) != 0) {
         func_001923B0(M2C_FIELD(work, u32 *, 0x10), func_0011DF68(transform));

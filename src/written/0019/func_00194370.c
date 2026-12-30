@@ -1,9 +1,6 @@
 #include "common.h"
 #include "mmi.h"
-
-typedef struct {
-    s64 a, b;
-} Pair;
+#include "pair64.h"
 
 typedef struct {
     u8 pad[12];
@@ -11,7 +8,7 @@ typedef struct {
     u8 pad10[0x4C];
     s32 mode;
     u8 pad60[32];
-    Pair pair;
+    Pair64 pair;
     s32 pad90, reset, start, frame;
 } Slot;
 
@@ -20,7 +17,7 @@ Slot *func_00195048(s128);
 void func_00194508(s128, f32, f32);
 void func_00194F00(Slot *);
 
-Slot *func_00194370(s128 id, Pair pair, f32 x, f32 y) {
+Slot *func_00194370(s128 id, Pair64 pair, f32 x, f32 y) {
     Slot *slot;
 
     if (vec_is_zero(id)) {
@@ -38,7 +35,7 @@ Slot *func_00194370(s128 id, Pair pair, f32 x, f32 y) {
         s64 a = pair.a;
         s64 b;
         slot->pair.a = a;
-        b = ((volatile Pair *)&pair)->b;
+        b = ((volatile Pair64 *)&pair)->b;
         ((volatile Slot *)slot)->reset = 0;
         slot->pair.b = b;
     }

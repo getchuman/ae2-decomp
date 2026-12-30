@@ -16,7 +16,7 @@ typedef struct {
     s128 position, origin;
 } State;
 
-extern s32 func_001D3608(s128, s128, s32, s64 *, s32, f32);
+extern s32 func_001D3608(s128, s128, f32, s32, s64 *, s32);
 extern s32 func_002C3208(void);
 extern void func_002A6480(s32, s32);
 extern void func_00281290(s128, s128);
@@ -30,7 +30,7 @@ void func_001FCCE8(void *obj, State *s) {
     if (s->frame >= s->duration) {
         return;
     }
-    count = func_001D3608(s->origin, s->position, 32, hits, 32, p->radius);
+    count = func_001D3608(s->origin, s->position, p->radius, 32, hits, 32);
     target = func_002C3208();
     for (i = 0; i < count; i++) {
         s64 hit = hits[i];

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "mmi.h"
 
 s32 func_001A3108(void);
 void func_00346E08(s32);
 void func_00346F38(s32, s32);
 void func_00347028(s32, s32);
 void func_00347118(s32, s32);
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_00347208(s32 arg0, s32 arg1, s128 arg2) {
     s32 pick_;
@@ -19,7 +19,7 @@ void func_00347208(s32 arg0, s32 arg1, s128 arg2) {
     void *var_s1;
 
     func_00346E08(arg0);
-    M2C_FIELD(arg0, Vector *, 0).q = arg2;
+    M2C_FIELD(arg0, VecUnion *, 0).v = arg2;
     var_s1 = arg1 + 0x10;
     var_a0 = M2C_FIELD(var_s1, u32 *, 0);
     if (var_a0 != 0x444E45) {

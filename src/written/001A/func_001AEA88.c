@@ -10,7 +10,6 @@ typedef struct {
     s32 pad;
 } Curve;
 
-extern const f32 D_0052DBBC;
 extern s128 func_001AE7D8(Curve *);
 
 void func_001AEA88(Curve *curve) {
@@ -18,8 +17,8 @@ void func_001AEA88(Curve *curve) {
     s128 samples[11];
     s32 i;
     s128 sample;
-    /* Match the saved register GCC used for the curve increment. */
-    register f32 step __asm__("$f22") = D_0052DBBC;
+    /* Match the saved GCC used for the curve increment. */
+    register f32 step = 0.1f;
 
     curve->t = 0.0f;
     curve->flags = 0;

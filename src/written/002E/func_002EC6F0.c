@@ -5,7 +5,7 @@
 s128 func_001DA888(void *);
 s32 func_001DA8C8(s32);
 void func_001DAC60(s32);
-void func_00272070(s32, s128, f32, f32, f32, f32);
+void func_00272070(f32, f32, f32, f32, s32, s128);
 s32 func_002EC8F0(s32, s32);
 void func_002ECC00(s32, void *);
 void func_002ECC38(s32, s32);
@@ -14,7 +14,7 @@ void func_00339388(s32, s32, s32);
 s32 func_0033B780(s32);
 s32 func_0033BA90(s32, s32);
 
-s128 func_002EC6F0(s32 arg0, s32 arg1) {
+s128 func_002EC6F0(s32 arg0, s32 arg1, s128 unused) {
     s32 temp_a2;
     s32 temp_v0;
     s32 var_s2;
@@ -56,15 +56,15 @@ s128 func_002EC6F0(s32 arg0, s32 arg1) {
             {
                 s128 value;
                 /* Preserve the load order of the two coordinates. */
-                register f32 x __asm__("$f12");
-                register f32 y __asm__("$f13");
+                f32 x;
+                f32 y;
                 s32 id;
 
                 value = func_001DA888((void *)arg0);
                 x = M2C_FIELD(arg1, f32 *, 0x454);
                 y = M2C_FIELD(arg1, f32 *, 0x458);
                 id = M2C_FIELD(arg1, s32 *, 0x45C);
-                func_00272070(id, value, x, y, 0.0f, 500.0f);
+                func_00272070(x, y, 0.0f, 500.0f, id, value);
             }
             M2C_FIELD(arg1, s32 *, 0x450) = 1;
             /* fall through */

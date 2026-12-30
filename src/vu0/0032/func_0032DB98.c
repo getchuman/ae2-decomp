@@ -18,7 +18,7 @@ static inline s128 script_arg_g(s32 i) {
 /* D_003B20A0 */
 extern s128 D_004DD850;
 
-s128 func_0032DB98(s32 arg0, s32 arg1) {
+s128 func_0032DB98(s32 arg0, s32 arg1, s128 unused) {
     s32 r;
     if (low_word(script_arg(1)) != func_002C3208()) return 1;
     if (vec_is_nonzero(D_004DD850)) return 0;

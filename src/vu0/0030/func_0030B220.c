@@ -14,7 +14,7 @@ extern s128 D_00523A70;
 s128 func_0020BE98(s128, s128, s128);
 void func_0032EE28(s32, s32);
 
-s128 func_0030B220(s32 arg0, s32 arg1) {
+s128 func_0030B220(s32 arg0, s32 arg1, s128 unused) {
     ScriptStack *script;
     s128 a, b;
     f32 c;

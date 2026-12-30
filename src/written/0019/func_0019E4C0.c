@@ -1,10 +1,9 @@
 #include "common.h"
+#include "globals/D_003E0660.h"
 
 extern s8 D_003B216C[];
 typedef struct { s32 key, index, value; } Entry;
 extern Entry D_003DD1D8[];
-typedef struct { u8 p0[0x4]; s32 f4; u8 p1[0x6B]; s8 f73; } T003E0660;
-extern T003E0660 D_003E0660;
 extern s8 D_003E0668[];
 typedef struct { u8 p0[0x8]; s32 f8; s32 fC; } T0053C128;
 extern T0053C128 D_0053C128;
@@ -14,7 +13,7 @@ s32 func_0019E4C0(s32 arg0) {
     s32 index;
 
     p = D_003DD1D8;
-    if (D_003E0660.f4 == 2 && !D_003E0660.f73 && !D_003B216C[0]) {
+    if (D_003E0660.unk4 == 2 && !D_003E0660.unk73 && !D_003B216C[0]) {
         D_0053C128.f8 = 0x6D;
         D_0053C128.fC = 0xB;
         return 1;

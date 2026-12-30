@@ -13,6 +13,18 @@ typedef struct {
     s32 index;
 } Handle; /* size 0x10 */
 
+/* A handle where the function treats the second half as 64 bits. */
+typedef struct {
+    s64 id;
+    s64 index;
+} HandleWide; /* size 0x10 */
+
+/* A handle that is also passed on as one 128-bit value. */
+typedef union {
+    Handle h;
+    s128 v;
+} HandleBits; /* size 0x10 */
+
 /*
  * A handle copied to another place: the first half is read first, the second half is stored first (func_0025DFE0,
  * CWin_ReadDVT). A plain assignment gives another order.

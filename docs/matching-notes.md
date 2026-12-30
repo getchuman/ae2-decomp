@@ -5,10 +5,6 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 
 ## Registers and calls
 
-- **An argument that is set before a stored result** (`daddu a0,s0`, then `jal`, then `daddu s3,v0` in its delay slot): the function that gave the
-  result only reads, and is declared `pure`. `func_00114F08`
-- **`bnez` or `beq` with the target's first instruction in its delay slot, where a draft gets `bnel` or `beql`**, and a `jal` after it: the function
-  that is called stands before the caller in the same source file. `func_00114F08`, `func_00236338`, `func_001B8C10`
 - **A `sll` and `sra` by 16 or an `andi` too many** comes from an integer variable that is too narrow: use `s32`. `func_0037B438`
 - **A parameter that is not used still counts.** If the caller sets a register that the callee never reads, declare the
   parameter: it decides which registers the caller has left. `func_0013F3F8`
@@ -351,6 +347,14 @@ The menus (about `0x0020B000` to `0x00270000`) work with handles, `Handle` in `i
   function that goes to the next state at once calls itself with `return` (`func_0010B710`). `func_00105658`
 - **The ground at a position** (`include/ground.h`): two rays, from 5 above to 35 below and the other way round. `func_001217C0`
 
+### Which names to trust
+
+- Names of types and fields are guesses from how a value is used, unless a comment next to them gives evidence such as a text in the game.
+  `unk40` and `pad44` mean that nothing is known.
+- A type defined in one file belongs to that file. `Entry`, `State` or `Object` in two files are two different types.
+- `include/globals/D_XXXXXXXX.h` holds the structure of an object that several files share; use it instead of a structure of your own.
+  Vectors are `VecUnion` (`include/mmi.h`), pairs of 64 bits `Pair64` (`include/pair64.h`), handles `include/handle.h`.
+
 ## Fixed registers and empty assembly
 
 Many files in `src/written` tie variables to registers (`register s32 x __asm__("$4")`) or hold the compiler back with an empty
@@ -358,8 +362,29 @@ Many files in `src/written` tie variables to registers (`register s32 x __asm__(
 
 - Try them last. Look for the reason first: a wrong prototype, a `pure` function, the caller in the same file as the function it calls, a type that is
   too narrow, an inline function, the order of statements.
+- **Write the function again as ordinary C** instead of repairing the converted draft. Most of the fixed registers that were left disappeared that way:
+  - an array index in the loop (`table[i].x`) instead of a pointer that is counted up; the global itself each time instead of a copy;
+  - `switch` instead of labels and `goto`, also with two cases: it decides the order of the comparisons and whether the last call is a jump
+    (`func_00214138`, `func_0022D938`, `func_0014F7C0`);
+  - several short `if (...) return 0;` instead of one flag, or one condition with `||`: try both (`func_0028FEE0`, `func_00286E90`);
+  - a function that calls itself for the last child too, not a loop (`func_001CED48`);
+  - the value of an expression stored in a variable of its own before the call, when the order of the arguments differs (`func_00156C98`).
+- A stack frame that nothing uses can be a local array (`u8 unused[16]`), and a limit is `int_clamp` from `include/float_minmax.h`.
+- `bne` where the C gives `bnel` in front of a call: the called function stands earlier in the same source file. Put both into one file with
+  `tools/group_functions.py`.
 - After a match, take them out again, one after the other. More than a third were not needed: 733 files matched with about 1,700 of 4,126 taken out, 87 files with none.
 - Mark what is left with `matching device:` and say what it does.
+
+## Structures inside structures, and loops that start in the middle
+
+- The compiler keeps the place of an array in a structure in two parts: a multiple of 16 and a rest from 0 to 15. The parts of all structures around
+  the array are added up on their own. So an address that is formed as `self + 0x1B` and then `+ 0xC00` shows how deep the array is: a rest of 16 or more
+  needs another structure around it. In `func_00306490` three levels give every address of the function.
+- An array of one element that is copied by a loop over one element is formed in the same way; a plain field is not. `func_00306490`
+- `break` within the first statements of a `for` loop, before anything is called: the whole beginning of the loop goes to its end and is
+  repeated in front of it for the first round. Constants are then not moved out of the loop. With `continue` or `return` this does not happen.
+  `func_002ABCD0`
+- `switch` with `case 0` to `case 7` tests the lower limit on its own; `if (n >= 0 && n < 8)` gives one `sltiu`. `func_00236E20`
 
 ## Library delay slots
 
@@ -383,3 +408,152 @@ Known and unsolved, so that nobody has to find it twice:
 - `lw $3,0($3)` in the place of `lui $3,%hi(table)` in front of a `switch`: an error of the assembler, not of the source. It
   depends on what stands before the function in the object file and goes away when the function is in one file with a function
   that stands before it in the game. `func_00177278`, `func_0015D268`
+
+### Order of stores with equal constants
+
+The first scheduling pass prefers, among stores that are ready together, the one that uses a register for the last time. A constant used twice
+(`= 1`, `= -1`) is one register, so its second store in the source is moved to the front and its first store stays where it was written. When the
+game shows `unk50 = 1` first and `unk3C = 1` later, the source has them the other way round (func_0026F210).
+
+A value built in two statements (`blend = 0xFF - x; blend <<= 56;`) counts more uses of the variable than one expression. That decides which value
+gets a saved register and which constant is not kept in one (func_001936B8).
+
+A load from a table that is declared `const` does not depend on stores through other pointers, so it does not hold them back in the schedule.
+Where a small load stands too early or too late among stores to a union, `extern const` for its source can be the whole difference (func_00249DA0).
+
+### Registers around inline assembly (func_00365F90)
+
+- Where an `asm volatile` ends decides what may start in the same cycle. `sync`, `vnop` and `vcallms` in one `asm` or in three moves the
+  instructions after them and, through that, the registers. Try the grouping before changing the C code around it.
+- A limit such as `if (far > max) far = max;` gets v0 for the variable and v1 for the test only when the variable is local to the block. A variable
+  shared with another block gets v1.
+- Two constants kept in registers during a loop get them in the order in which their lives end up shorter: the constant whose store comes later in
+  the source gets the first saved register. Swap the two stores when only these registers are exchanged.
+- A test such as `flags & 2` that stands before the copy of the loop counter was computed in its own statement in front of the loop.
+- A search loop whose test the compiler copies to the front: `while (1)` with the insertion and the `break` inside the loop is not copied.
+- A constant that is held in a variable and used once is loaded right before that use, wherever the source sets it. When the game loads it earlier,
+  the variable is set more than once in the function: it is an earlier variable that is used again (func_002B3B38).
+- Two stores to one object that keep the order of the source among other stores that moved are `volatile` (func_001AE478).
+
+### Loops that copy one value
+
+`for (i = 0; i < count; i++) places[i].v = value;` with a signed `count` counts down in the game when the compiler knows that `count` is not negative,
+for example `count = kind == 4 ? 1 : self->count;` with an unsigned byte. The same choice as `count = 1; if (...) count = ...` gives another delay
+slot in front of the loop. func_0027A3F0
+
+### Which load waits for which store
+
+Two accesses of different types do not wait for each other; an access through a union waits for everything, and everything waits for it. In a run of
+loads and stores that has the right instructions in a wrong order, try this before anything else.
+
+- A load that comes too early, before a store of another type: write the store through a union (`((Value *) p)->l = x`). func_001B0258, func_0024F0A0
+- A load that comes too late: use the plain types on both sides. With `s128` stores into the memory of the VU0, natural code matched where every
+  arrangement of union stores failed. func_001B0258
+- A load from an `extern const` object passes every store. func_001DF9D0
+- `&array[i]` through `(s128 *) (i * size + address)`: `sizeof` is unsigned and joins the sum in another order; `(s32) sizeof(X)` keeps it. func_0024F0A0
+
+### Constants in front of a loop
+
+The compiler moves a constant out of a loop only when its life times its uses is large enough for the length of the loop. A constant that is used
+in the next instruction has a life of 1 and stays inside a long loop.
+
+- When the game has it in front of the loop, the constant was set a few statements earlier: a variable of its own (`s64 bits = prim << 47;`,
+  `corners = 4;` before other work), or the parameter of an inline function. func_001B1200
+- When the game has the address made again at each use (`lui $at; ori $at; addu`), the element was read by a small inline function that takes the
+  index; written directly, the uses share one register. func_001B0258
+- An address that is written once as a number (`lui $at; sd`) although a base register holds the same number: that store was in an inline function.
+
+A fixed address, such as one in the scratchpad, has three forms in the game:
+
+- `lui at` with the offset in the load or store itself, also inside a loop: one pointer for the whole function (`Band *band = BAND;`), and every access
+  through it. The compiler puts the constant into the 32-bit accesses before it looks at the loop. An access through the macro itself is moved out of
+  the loop.
+- The address in a register that is set after the other constants of the loop: an index in the source (`&band->corners[side]`), not a pointer that is
+  counted up. The compiler makes the pointer itself, and its start comes last.
+- The address in a register that is set before them: a pointer in the source, counted up.
+
+### Who gets the register
+
+A value that lives across the function gets its register in the order of `floor_log2(uses) * uses / length of life`. The dumps `.19.lreg` and `.20.greg`
+show the numbers and the order. Two values that are exchanged often differ by a few percent: one more statement inside the life of one of them is
+enough. In func_001B1A28 two instructions of assembly had to be two statements instead of one. The register of a value also tells which variable it is:
+a value that sits in the register of an earlier one is often the same variable, used again (func_001CA8C0, func_0020DC78).
+
+- Without inline assembly in between, a pointer that is copied into a second variable at once (`first = &a[i]; source = first;`) becomes one register.
+  Any other statement between the two, such as `size = 3;`, keeps both.
+- 128-bit values count twice when registers are given out. Two values that are nearly equal in line can change places through one to three
+  instructions more in the life of one of them.
+- A result that ends in another register than the value it is made from (`cfc2 v0; andi v1,v0`) although the first is not used again: the first is a
+  variable that is used in several places of the function.
+- Two sums of the same three values (`a & b & c` and `a | b | c`) in two branches: the first step of both inside the branches, the last value and the
+  last step after them. The order of the first two steps decides which register is reused.
+
+### 128-bit values in several steps
+
+- `color = pextlb_0b(x); color = pextlh_0b(color);` as two statements and as one nested expression give different registers. func_001B0800
+- Pairs of `sq` next to each other that the scheduler never separates are one statement with two instructions. func_001B0258
+- `a.f[3] = b.f[3] = c.f[3] = 0.0f;` keeps the zero in a floating-point register; separate statements store `$zero`. func_00231CB8
+- An `asm volatile` with operands makes the compiler forget which constants are in registers, one without operands does not. A constant that is loaded
+  twice around such a statement shows which form it was. func_001B0800
+
+- Which statement of a group of inline assembly is `volatile` decides what the compiler may move past it. In a helper that reads a flag of the VU0, the
+  waiting instructions and the read belong into the statement that is the barrier.
+- `vec_set` contains a `nop` that nothing passes: what stands before the `nop` in the game was written before the `vec_set`.
+- An addition that is the same in both branches of an `if` can stand once after it, although the slot of the branch holds a copy of its first
+  instruction.
+
+### Lessons of the larger functions
+
+These come from functions of 250 to 1,200 instructions that were written from scratch as ordinary C with real structures.
+
+What the compiler takes for the same memory
+
+- The type of a field decides which loads and stores may change places. When a few instructions stand in the wrong order around a store, try the other
+  plausible type of the field: `f32` for a field that is only set to zero, or a pointer for a field that was guessed as `s32`.
+  func_002D65B0, func_001E9700
+- A structure that is copied with `memcpy(&self->speeds, speeds, sizeof(self->speeds))` keeps later loads behind the copy. A structure assignment
+  lets them pass. func_001E9700
+- A vector that is stored through a member of a union, `((VecUnion *) &sprite->unk10)->v = v;`, is a store into any type. func_002D1908
+- Empty delay slots behind a call can mean that the called function returns a value that the caller hands on without a `return`. func_002D1908
+
+Loops
+
+- The loop pass runs twice, and it moves a constant or an address out of the loop only when the gain is large enough for the number of instructions in
+  the loop. When only the registers at the end of a loop differ, the original loop had a few more steps before optimisation. A test written as an inline
+  function with a result variable has that effect. func_00251448
+- A constant that is the argument of a small inline function lives longer than one that is written at the place of use, so it is moved more often.
+- A second loop with a counter of its own (`k` instead of `i` again) gets other registers. func_00251448, func_00263F80
+- Counters that are set before the first loop and used in the second (`lights = 0; darks = 0;`) belong in front of it in the source. func_0023BC30
+
+Vectors
+
+- A vector that is built up in steps is often one variable for the whole function: `step = vec_sub_xyz(goal, at); step = vec_scale(step, 0.5f);`.
+  func_002D7CC0
+- `vec_with_length(vec_sub(a, b), 10.0f)` is not the same code as scaling the result of `vec_normalize`. func_00256E80
+- When the parts of a sum are loaded in the wrong order, a helper that takes the parts as arguments decides which is built first.
+- Of chained stores, `x.e0 = x.f0 = v;`, the last one written is stored first.
+
+Branches
+
+- Code that both branches of an `if` end with is written once after it. This also changes which constants stay in registers. func_00251448
+- A range test in the game that has no `slt` pair may be a `switch` with all the cases written out. func_00263F80
+- The handles of the menu code are passed by value (`Handle`, one word in a structure). A pointer or an `s32` in the prototype gives other registers
+  around the call.
+
+Values
+
+- `tools/check_one.sh` is the only test for floating-point constants. The compiler does not always round as other tools do, so
+  the number that a decompiler prints can be one bit off. func_002D1908
+- A comparison of instructions alone does not show swapped operands of a branch either.
+
+### Functions of one source file
+
+The compiler treats a call differently when it has already compiled the called function in the same source file. Delay slots, branch-likely
+forms and the choice between equal registers around the call change. Which registers the called function uses makes no difference: tests with
+empty functions in its place gave the same code, also for void functions and small setters.
+
+When only such spots are wrong, put the function in one file with the functions it calls. The original files are contiguous ranges of
+addresses, so try the nearest neighbours first; `tools/group_functions.py` joins them. func_0027BE90 differed only in one empty delay slot until
+func_0027A3F0, which it calls in that branch, stood in the same file. In older code, register pins, empty `asm` statements and helper variables
+often only imitate this effect, and they can go once the neighbours are together. A small accessor declared `__attribute__((pure))` has the same
+effect as its definition.

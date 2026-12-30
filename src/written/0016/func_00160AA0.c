@@ -5,7 +5,7 @@ typedef struct {
     u32 kind;
 } Hit;
 
-extern s32 func_001D3428(s128, s32, Hit *, s32, f32);
+extern s32 func_001D3428(s128, f32, s32, Hit *, s32);
 
 s32 func_00160AA0(s128 position) {
     Hit hits[32];
@@ -13,7 +13,7 @@ s32 func_00160AA0(s128 position) {
     s32 i;
     s32 result;
 
-    count = func_001D3428(position, 128, hits, 32, 1.0f);
+    count = func_001D3428(position, 1.0f, 128, hits, 32);
     result = 0;
     for (i = 0; i < count; i++) {
         Hit *p = &hits[i];

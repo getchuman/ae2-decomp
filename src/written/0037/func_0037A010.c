@@ -10,10 +10,9 @@ int func_0037A010(Track *track)
     int i, mode = 0;
     u8 *sequence;
     Voice *v;
-    /* matching device: keep the channel base and kind constants in saved registers. */
-    register u8 *channels __asm__("$20");
-    register int kind3 __asm__("$22");
-    register int kind1 __asm__("$21");
+    u8 *channels;
+    int kind3;
+    int kind1;
 
 
     if ((track->flags & 5) == 4) {
@@ -40,7 +39,6 @@ int func_0037A010(Track *track)
         if (track->field38) {
             for (i = 0; i < 16; ++i) {
                 int bit = 1 << i;
-                /* matching device: form the bit mask before testing the channel. */
                 __asm__("" : "+r"(bit));
                 if (track->field38 & bit)
                     sequence[0x1e + i * 16] = track->field3C;
@@ -53,14 +51,12 @@ int func_0037A010(Track *track)
 
     i = 0;
     v = func_00378A08(0);
-    /* matching device: keep the sequence pointer live through the initial voice lookup. */
     __asm__("" : "+r"(sequence) : "r"(i));
     kind3 = 3;
     kind1 = 1;
     channels = sequence + 0xe;
     for (; i < 48; ++i, ++v) {
-        /* matching device: read the voice kind into a0 once for both tests. */
-        register int kind __asm__("$4") = v->kind;
+        int kind = v->kind;
         if (kind && kind != kind3 && v->track == track->index) {
             v->field1E = sequence[0];
             if (kind == kind1) {

@@ -7,8 +7,8 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
-typedef struct { s64 a, b; } Pair64;
 #include "vu0.h"
+#include "pair64.h"
 s32 func_0020C138(void) __attribute__((pure));
 s32 func_0020C250(s32, s32, s32);
 s128 func_0020F0F8(s32, s32);

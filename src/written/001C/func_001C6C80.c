@@ -1,8 +1,7 @@
 #include "common.h"
+#include "globals/D_0054DB00.h"
 
-typedef struct { s128 first, second; s32 index, count, pad, state; } Work;
 typedef struct { s32 count, max, init, waiting; u32 attr, option; } Sema;
-extern Work D_0054DB00;
 extern s32 D_005364C8;
 extern s32 func_0039CB20(Sema *);
 

@@ -11,7 +11,7 @@ f32 func_001E7510(s32) __attribute__((pure));
 f32 func_001E9510(s32);
 s128 func_001E9010(s32, s128);
 s128 func_00207D60(s32) __attribute__((pure));
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 s32 func_00192458(s32, s128, f32);
 s32 func_001E7200(s32);
 s32 func_001E7328(s32) __attribute__((pure));
@@ -43,7 +43,7 @@ s32 func_001EF7E8(s32 arg0) {
         s128 at = mat_apply(func_002087A8(M2C_FIELD(body, s32 *, 8)), vec_unit_w());
         s128 dir = mat_apply(func_002087A8(M2C_FIELD(body, s32 *, 8)), vec_axis_z());
 
-        M2C_FIELD(work, s32 *, 0) = func_00192278(D_00511D50[0], at, dir, (s128) 0, 1.0f);
+        M2C_FIELD(work, s32 *, 0) = func_00192278(D_00511D50[0], at, dir, 1.0f, (s128) 0);
         M2C_FIELD(work, s32 *, 4) = func_00192458(0x23F7, at, 1.5f);
         M2C_FIELD(work, s32 *, 8) = func_00208480(who, M2C_FIELD(info, s128 *, 0x180));
         M2C_FIELD(work, s32 *, 8) *= M2C_FIELD(info, s32 *, 0x160);

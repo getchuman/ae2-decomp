@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "handle.h"
 
-typedef struct { s64 id; s64 index; } Pair;
-s128 func_0024C450(Pair *);
-s32 func_00249F10(Pair *);
+s128 func_0024C450(HandleWide *);
+s32 func_00249F10(HandleWide *);
 void func_0026B760(void *, s32, s128);
 s128 func_0023A6A0(u8);
 s128 func_00228CB8(s32, s32);
@@ -13,7 +13,7 @@ s128 func_00228CB8(s32, s32);
 void func_0023A430(s32 self) {
     VecUnion total;
     VecUnion size;
-    Pair item;
+    HandleWide item;
     s128 unit;
     s32 first;
     s32 count;
@@ -29,10 +29,10 @@ void func_0023A430(s32 self) {
         if (ch == 10 || i == count - 1) {
             f32 offset;
 
-            size.v = func_0024C450((Pair *)(self + 0x10));
+            size.v = func_0024C450((HandleWide *)(self + 0x10));
             offset = (size.f[0] - total.f[0]) * 0.5f;
             for (j = first; j <= i; j++) {
-                item = ((Pair *)(self + 0x270))[j];
+                item = ((HandleWide *)(self + 0x270))[j];
                 if (func_00249F10(&item)) {
                     func_0026B760(&item, 1, vec_set(offset, 0.0f, 0.0f, 0.0f));
                 }

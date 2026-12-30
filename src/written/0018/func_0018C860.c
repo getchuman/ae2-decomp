@@ -7,7 +7,6 @@ typedef union {
     f32 value;
 } Arg;
 
-extern f32 D_0052D6E8;
 extern s128 D_005382C0[];
 s32 func_0018B458(void);
 void func_0018B508(s128);
@@ -35,7 +34,7 @@ s32 func_0018C860(s32 cmd, s32 param, s128 arg) {
         /* Match the packed zero register. */
         register s32 zero __asm__("$2") = 0;
         s128 hi = ppacw(zero, zero);
-        register s128 lo __asm__("$4") = ppacw(D_0052D6E8, zero);
+        register s128 lo __asm__("$4") = ppacw(-0.42f, zero);
         func_0018B508(ppacwn(hi, lo));
         break;
     }

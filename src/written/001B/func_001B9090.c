@@ -1,14 +1,6 @@
 #include "common.h"
+#include "globals/D_005486B8.h"
 
-typedef struct {
-    s32 state, pos;
-    u8 pad[16];
-    s32 base;
-    u8 pad1C[8];
-    s32 total, length;
-} Stream;
-
-extern Stream D_005486B8;
 extern u8 D_00540680[];
 
 void func_001C75E0(void);

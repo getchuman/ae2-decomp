@@ -60,7 +60,7 @@ void func_003611C8(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s128 *, 0x150) = func_001DA898(arg1);
     M2C_FIELD(arg0, s32 *, 0x71B8) = func_00281A30(1);
     M2C_FIELD(arg0, s128 *, 0x71D0) = D_00528010[0].v;
-    M2C_FIELD(arg0, s32 *, 0x721C) = func_00202290(D_003B20A0.unkA8[M2C_FIELD(arg0, s32 *, 0x7218)], M2C_FIELD(arg0, s128 *, 0x140));
+    M2C_FIELD(arg0, s32 *, 0x721C) = func_00202290((s32) D_003B20A0.unkA8[M2C_FIELD(arg0, s32 *, 0x7218)], M2C_FIELD(arg0, s128 *, 0x140));
     func_00201BD8(M2C_FIELD(arg0, s32 *, 0x721C), arg0 + 0x7230, arg0 + 0x7240, arg0 + 0x7220, arg0 + 0x7224);
     body = func_001DA978(arg1);
     M2C_FIELD(body, f32 *, 0x44) = 1.0f;

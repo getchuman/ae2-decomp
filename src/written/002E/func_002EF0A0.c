@@ -10,7 +10,7 @@ extern M2C_UNK D_00521A20[];
 extern M2C_UNK D_00521A30[];
 extern M2C_UNK D_00521A40[];
 
-void func_002EF0A0(void) {
+void func_002EF0A0(s32 unused) {
     s128 effect;
     s128 position, offset;
     s32 choice;

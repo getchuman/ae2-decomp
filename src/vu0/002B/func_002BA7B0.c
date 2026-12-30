@@ -8,7 +8,7 @@ s128 func_001B79C0(s32);
 void func_0029B688(s32, s128, f32);
 void func_0029BDD8(s32, s32, s32, s32, f32);
 void func_002B43A8(s32, f32, f32);
-void func_002B4E88(s32, s32, f32, f32, s128, s128);
+void func_002B4E88(s32, f32, f32, s32, s128, s128);
 void func_002B95F8(s32);
 extern M2C_UNK D_004D5320[];
 extern f32 D_00535944;
@@ -53,7 +53,7 @@ void func_002BA7B0(s32 arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x524) <= 27.0f) {
         M2C_FIELD(arg0, s8 *, 0x88C) = 1;
     }
-    func_002B4E88(arg0, (M2C_FIELD(arg0, s8 *, 0x538) * 6) + 6, 22.0f, 999.0f, vec_words(0x1E, 0x32, 0xF8, 0xB4), vec_words(0x50, 0x1E, 0x96, 0x46));
+    func_002B4E88(arg0, 22.0f, 999.0f, (M2C_FIELD(arg0, s8 *, 0x538) * 6) + 6, vec_words(0x1E, 0x32, 0xF8, 0xB4), vec_words(0x50, 0x1E, 0x96, 0x46));
     if ((M2C_FIELD(arg0, s32 *, 0x510) == 0x81) && ((M2C_FIELD(arg0, f32 *, 0x528) + 2.0f) < M2C_FIELD(arg0, f32 *, 0x524))) {
         if (D_00535944 < 0.5f) {
             if (M2C_FIELD(arg0, s8 *, 0xC4C) == 0) {

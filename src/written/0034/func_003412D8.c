@@ -14,7 +14,6 @@ s128 func_002005E8(s32);
 void func_0033AEC8(s32, s32);
 s32 func_003422F8(s32, s32);
 
-extern f32 D_00533CF8;
 
 void func_003412D8(s32 arg0, s32 arg1) {
     s128 positions[3];
@@ -84,7 +83,7 @@ void func_003412D8(s32 arg0, s32 arg1) {
                 mat_translation((void *)0x70003210, &positions[2]);
                 /* Matching device: interleave scratchpad address generation and rotation loads. */
                 dest = 0x70000000;
-                angle = D_00533CF8;
+                angle = 3.1415926f;
                 __asm__("" : "+r"(dest) : "f"(angle) : "memory");
                 dest |= 0x3290;
                 __asm__("" : : "r"(dest) : "memory");

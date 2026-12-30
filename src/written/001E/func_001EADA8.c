@@ -5,7 +5,7 @@
 #include "matrix_axis.h"
 
 void func_00191DB8(s128, s32);
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 void func_00192320(s32, s32);
 void func_001923B0(s32, s128);
 f32 func_001A2C40(f32);
@@ -84,7 +84,7 @@ s32 func_001EADA8(s32 obj) {
             {
                 s128 up = pcpyud_a0(vec_unit_w());
                 __asm__ volatile("" : "+r"(up) : : "$f12");
-                w->effect = (void *)func_00192278(key, p, up, 0, 2.0f);
+                w->effect = (void *)func_00192278(key, p, up, 2.0f, 0);
             }
         }
         func_001E74C0(obj, 0x100);

@@ -1,13 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "pair64.h"
 
 s32 func_00195048(s128);
 void func_001952C0(s128);
 void func_00195380(s128);
 s32 func_00249F10(s32);
 void func_0024A048(s32);
-typedef struct { s64 a, b; } Pair64;
 Pair64 func_0024A150(void);
 
 void func_001945A0(s128 arg0) {

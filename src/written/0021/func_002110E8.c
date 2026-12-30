@@ -7,8 +7,7 @@ u64 func_0038F000(s64, s32);
 extern s32 D_003EE1D0[];
 
 void func_002110E8(s32 chance) {
-    /* Matching device: reuse the EE return register for the unsigned comparison. */
-    register s32 skip __asm__("$2");
+    s64 skip;
     if (chance < 0) {
         chance = 0;
     }

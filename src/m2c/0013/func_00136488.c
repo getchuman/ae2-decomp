@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 s32 func_003814F8(s32);
 f64 func_003818F8(s32, s32);
 
@@ -16,6 +16,6 @@ s32 func_00136488(s32 arg0) {
     } else {
         var_f0 = 0.0f;
     }
-    func_00270608(temp_s2, 0, var_f0);
+    func_00270608(temp_s2, var_f0, 0);
     return 0;
 }

@@ -11,8 +11,8 @@ void func_0037C0D8(int mode) {
     /* Matching device: register pins and empty constraints preserve the
        command stores and the address calculation across the accessor calls. */
     int packet[16];
-    register void *send __asm__("$6");
-    register SoundReply **out __asm__("$16") = D_00614240;
+    void *send;
+    SoundReply **out = D_00614240;
     void *scratch = (void *)func_00378AB8();
     void *commands = func_00378AE8(0, 0);
     Voice *v = func_00378A08(0);
@@ -22,7 +22,7 @@ void func_0037C0D8(int mode) {
     int i;
     int mask;
     volatile int *request = packet;
-    register SoundReply *reply __asm__("$3") = (SoundReply *)((u32)D_00614040 |
+    SoundReply *reply = (SoundReply *)((u32)D_00614040 |
         ({ register u32 uncached __asm__("$2") = 0x20000000; uncached; }));
 
     /* Retail writes only words 0, 1 and 4 before using this same 64-byte

@@ -11,7 +11,7 @@ void func_002FDCA0(s32);
 void func_002FE3B0(s32);
 void func_0032FC10(f32, f32);
 void func_00333178(f32, f32, s32, s32);
-void func_003332F0(s32, s32, f32, f32);
+void func_003332F0(f32, f32, s32, s32);
 
 s32 func_002FAFE0(s32 arg0) {
     s32 temp_v1;
@@ -24,7 +24,7 @@ s32 func_002FAFE0(s32 arg0) {
         func_0032FC10(0.5f, 0x1.4cccccp-1f);
         break;
     case 5:
-        func_003332F0(3, 0x100, 0.75f, 0x1.ccccccp-1f);
+        func_003332F0(0.75f, 0x1.ccccccp-1f, 3, 0x100);
         break;
     case 9:
     case 10:

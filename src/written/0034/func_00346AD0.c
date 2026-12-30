@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 void func_003469D0(void);
-void func_00347628(Track *, s128 *);
+void func_00347628(GroupTrack *, s128 *);
 
 void func_00346AD0(void)
 {

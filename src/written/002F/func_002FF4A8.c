@@ -23,7 +23,7 @@ s32 func_0033BA90(s32, void *);
 void func_0033C378(void *, s128 (*)(), void *);
 s128 func_002FFD90();
 
-s128 func_002FF4A8(s32 arg0, void *arg1) {
+s128 func_002FF4A8(s32 arg0, void *arg1, s128 unused) {
     /* Matching device: retain the retail loop registers and 128-bit result register. */
     ScriptReceiver temp_v0_2;
     ScriptReceiver temp_v0_4;

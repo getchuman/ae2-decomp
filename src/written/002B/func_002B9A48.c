@@ -6,7 +6,7 @@
 f32 func_001A2C40(f32);
 void func_0029B688(s32, s128, f32);
 s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_002B9BE8(s32, s32, s32);
 f32 func_002C3F00(u32);
 
@@ -26,7 +26,7 @@ void func_002B9A48(void *arg0) {
     s32 side;
 
     if ((D_00535944 == 0.0f) || (D_00535959 != 0)) {
-        func_0029BC90((s32) arg0_, 0, 9, 1.0f);
+        func_0029BC90((s32) arg0_, 0, 1.0f, 9);
         func_0029BBC8((s32) arg0_, 0);
         func_002C3F00(0);
         M2C_MEMBER(arg0_, s32 *, 0xC0C) = -1;

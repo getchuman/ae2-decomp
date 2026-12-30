@@ -16,8 +16,7 @@ extern M2C_UNK D_004D5A7C[];
 s128 func_002C4DC0(s32 arg0) {
     s128 temp_v0;
     s128 temp_v0_2;
-    /* Matching device: the second zero vector is built in v1 after the callback. */
-    register s128 temp_v1 __asm__("$3");
+    s128 temp_v1;
     s32 status;
 
     if (M2C_FIELD(arg0, s32 *, 0x5C) == 0) {
@@ -25,9 +24,8 @@ s128 func_002C4DC0(s32 arg0) {
         return vec_with_word_x(temp_v0, 1);
     }
     status = (*(s32 (**)()) ((void *)D_004D5A7C + (M2C_FIELD(arg0, s32 *, 0x50) << 7)))();
-    temp_v1 = (s128)0;
     if (status != 0) {
-        return vec_with_word_x(temp_v1, 1);
+        return vec_with_word_x((s128) 0, 1);
     }
     func_002C4008();
     func_0028EC20(9);

@@ -17,10 +17,9 @@ Handle func_0024A738(void) {
     for (i = 0; i < 800; i++) {
         if (func_0024A170(D_005CDF40.slots[i].v)) {
             next = func_00249DA0(0x180, D_005355F8);
-            D_005CDF40.slots[i].h = next;
-            /* Matching device: finish the slot copy before updating the result. */
-            __asm__ volatile("");
             result = next;
+            D_005CDF40.slots[i].h = next;
+
             break;
         }
     }

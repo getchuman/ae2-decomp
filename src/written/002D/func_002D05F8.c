@@ -12,7 +12,7 @@ void func_00301360(s32, s32);
 f32 func_00301588(s32);
 f32 func_00301590(s32);
 void func_003015C0(s32, s128, s32, s32, s32, f32);
-void func_003332F0(s32, s32, f32, f32);
+void func_003332F0(f32, f32, s32, s32);
 s32 func_00342D70(s32);
 s32 func_00342F38(s128);
 s32 func_003480D0(s128);
@@ -20,6 +20,14 @@ s32 func_003480D0(s128);
 extern M2C_UNK D_00520180[];
 extern M2C_UNK D_00520190[];
 
+/* matching device: mat_scale with its multiplications in fewer statements than elsewhere. The compiler counts statements when it
+   decides what to move out of the loop; what the original has instead is not known. */
+static inline void mat_scale_joined(void *to, void *from, s128 a) {
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
+    __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
+    __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
+    __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((s128 *) to)[3]) : : "memory");
+}
 s32 func_002D05F8(s32 arg0) {
     struct {
         s128 matrix[4];
@@ -65,7 +73,7 @@ s32 func_002D05F8(s32 arg0) {
             if (mode < 5) {
                 if (mode >= 3) {
                     point = func_0020BE98(M2C_FIELD((void *)D_00520180, s128 *, 0), M2C_FIELD((void *)D_00520190, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-                    func_003332F0(3, 0x100, low_float(point), low_float(prot3w(point)));
+                    func_003332F0(low_float(point), low_float(prot3w(point)), 3, 0x100);
                     /* Matching device: preserve the matrix setup and the subsequent
                      * rotation parameter load on opposite sides of the VU stores. */
                     matrix = (void *)0x70003210;
@@ -106,7 +114,7 @@ draw_entry:
                                 scratch = (void *)0x700032D0;
                                 scale = M2C_FIELD(state + slot * 0x50, s128 *, 0x60);
                                 scaleX = low_float(scale) * 5.0f;
-                                mat_scale((void *)0x70003290, (void *)0x70003290, vec_set(scaleX, low_float(prot3w(scale)) * 5.0f, scaleX, 1.0f));
+                                mat_scale_joined((void *)0x70003290, (void *)0x70003290, vec_set(scaleX, low_float(prot3w(scale)) * 5.0f, scaleX, 1.0f));
                                 func_001C9178(0x70003250, (turn / (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x538)) * (f32) activeIndex);
                                 mat_mul((void *)0x70003290, (void *)0x70003290, (void *)0x70003250);
                                 mat_mul(scratch, (void *)0x70003210, (void *)0x70003290);

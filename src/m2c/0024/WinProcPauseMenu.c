@@ -2,12 +2,11 @@
 #include "m2c_macros.h"
 #include "script_stack.h"
 #include "any_field.h"
-typedef struct { s64 id; s32 index; } H2;
-typedef union { H2 h; s128 v; } HU;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
+#include "handle.h"
+#include "mmi.h"
 s32 func_00249FA0(s32, s32, s32, s32);
-H2 WinAllocLocalMem(H2, s32);
-s32 WinGetLocalMem(H2);
+Handle WinAllocLocalMem(Handle, s32);
+s32 WinGetLocalMem(Handle);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
 void func_00223480(s32, ...);
@@ -42,10 +41,10 @@ s32 func_002B4600(s32, s32);
 void func_002B4428(s32);
 void func_00238540(void);
 void func_001DAE30(s32, s128);
-void WinProcPauseMenu(H2 a, s128 arg1, s32 arg2, s128 arg3) {
+void WinProcPauseMenu(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     switch (func_0024B140((s32) &a, (s32) D_0048C860, arg1, arg2, 7)) {
     case 2: {
-        H2 h;
+        Handle h;
         s32 n;
         WinSetGroupName((s32) &a, D_00519E10[0]);
         h = WinAllocLocalMem(a, 0x9A0);

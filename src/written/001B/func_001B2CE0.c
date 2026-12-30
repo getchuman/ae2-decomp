@@ -12,7 +12,6 @@ typedef struct {
 } Item;
 
 extern Item D_003E0570[];
-extern f32 D_0052DC68;
 extern Sprite *func_0018A3F8(s32);
 extern s32 func_0034BE40(s128);
 
@@ -43,7 +42,7 @@ void func_001B2CE0(s32 index) {
     high = ppacw(zero, zero);
     low = sprite_xy(item->x, item->y);
     ((VecUnion *)&sprite->unk10)->v = ppacwn(high, low);
-    low = sprite_xy(item->width * (1.0f / 512.0f), item->height * D_0052DC68);
+    low = sprite_xy(item->width * (1.0f / 512.0f), item->height * 0.0022321428f);
     ((VecUnion *)&sprite->unk30)->v = ppacwn(high, low);
     low = sprite_xy(0.5f, 0.5f);
     set_uv(sprite, item->u, item->v, item->u2, item->v2);

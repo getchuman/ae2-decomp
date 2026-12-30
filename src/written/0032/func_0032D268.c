@@ -24,7 +24,7 @@ extern VecUnion D_004DD830[];
 extern s32 D_003E0664[], D_00535E60[];
 extern s128 D_004DD850[];
 
-s128 func_0032D268(s32 arg0, s32 arg1) {
+s128 func_0032D268(s32 arg0, s32 arg1, s128 unused) {
     u8 name[0x10];
     VecUnion hit, normal;
     s128 at;

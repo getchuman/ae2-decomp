@@ -12,7 +12,7 @@ void func_00138AE8(s32, f32);
 s128 func_00138B18(s32, s128);
 void func_00138F70(s32);
 s32 func_00139518(s32, f32);
-void func_00139858(s32, s128, s32, f32);
+void func_00139858(s32, s128, f32, s32);
 void func_00139980(s32);
 void func_001399E8(s32, f32, f32);
 s32 func_00139AB0(s32);
@@ -66,7 +66,7 @@ void func_00158458(s32 arg0, s32 arg1) {
         func_0013D420(temp_s1, M2C_MEMBER((void *)D_004F1490, s128 *, 0), M2C_MEMBER((void *)D_004F14A0, s128 *, 0), M2C_MEMBER((void *)D_004F14B0, s128 *, 0));
         func_0013D420(temp_s1, M2C_MEMBER((void *)D_004F14C0, s128 *, 0), M2C_MEMBER((void *)D_004F14D0, s128 *, 0), M2C_MEMBER((void *)D_004F14E0, s128 *, 0));
         M2C_MEMBER(arg1, s128 *, 0x400) = func_001383B8(temp_s1);
-        func_00139858(temp_s1, vec_add(func_001383B8(temp_s1), pcpyld_0b(pextlw_a0(40.0f))), 0, 0.5f);
+        func_00139858(temp_s1, vec_add(func_001383B8(temp_s1), pcpyld_0b(pextlw_a0(40.0f))), 0.5f, 0);
         func_00137CD0(temp_s1, M2C_MEMBER(arg1, s128 *, 0x260), -1);
         M2C_MEMBER(arg1, u32 *, 8) = (u32) (M2C_MEMBER(arg1, u32 *, 8) + 1);
         return;

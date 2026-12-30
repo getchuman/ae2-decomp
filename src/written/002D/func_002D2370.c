@@ -11,7 +11,7 @@ s32 func_003015A0(s32);
 void func_003015C0(s32, s128, s32, s32, s32, f32);
 s32 func_003021A8(s32, s32, s32);
 void func_00303198(s32, s32);
-void func_003332F0(s32, s32, f32, f32);
+void func_003332F0(f32, f32, s32, s32);
 
 extern M2C_UNK D_00520390[];
 extern M2C_UNK D_005203A0[];
@@ -34,7 +34,7 @@ s32 func_002D2370(s32 arg0) {
         goto block_2;
     }
     temp_v0 = func_0020BE98(M2C_FIELD((void *)D_00520390, s128 *, 0), M2C_FIELD((void *)D_005203A0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    func_003332F0(3, 0x100, low_float(temp_v0), low_float(prot3w(temp_v0)));
+    func_003332F0(low_float(temp_v0), low_float(prot3w(temp_v0)), 3, 0x100);
 block_2:
     func_00303198(arg0, 1);
     temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x73C);

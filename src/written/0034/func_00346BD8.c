@@ -12,8 +12,8 @@ typedef struct {
     SourceTrack tracks[0];
 } Source;
 
-Track *func_001A3108(void);
-void func_00347208(Track *, void *, s128);
+GroupTrack *func_001A3108(void);
+void func_00347208(GroupTrack *, void *, s128);
 
 void func_00346BD8(Source *source, s128 name)
 {
@@ -28,7 +28,7 @@ void func_00346BD8(Source *source, s128 name)
     register s32 j __asm__("$20");
     register SourceTrack *start __asm__("$22");
     register SourceTrack *track __asm__("$16");
-    Track *tracks;
+    GroupTrack *tracks;
     register s32 more __asm__("$2");
     s32 offset;
 
@@ -53,9 +53,9 @@ void func_00346BD8(Source *source, s128 name)
             track = start;
             offset = 0;
             do {
-                func_00347208((Track *)((u8 *)group->tracks + offset),
+                func_00347208((GroupTrack *)((u8 *)group->tracks + offset),
                               (s128 *)source + track->offset, track->name);
-                offset += sizeof(Track);
+                offset += sizeof(GroupTrack);
                 j++;
                 track++;
                 more = j < source->count;

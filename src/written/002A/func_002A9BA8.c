@@ -20,7 +20,7 @@ s128 func_0026FB20(s32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
 f32 func_0026FDA8(s32, f32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_00270E38(s32, s32);
 void func_002810E8(void);
 s32 func_00281290(s128, s128);
@@ -111,7 +111,7 @@ void func_002A9BA8(s32 object) {
     }
     D_005366A4 = func_0026F938();
     func_00270E38(-1, M2C_MEMBER(arg0, s32 *, 0xFEC));
-    func_00270608(M2C_MEMBER(arg0, s32 *, 0xFEC), 0, 0.0f);
+    func_00270608(M2C_MEMBER(arg0, s32 *, 0xFEC), 0.0f, 0);
 block_3:
     D_0053669C = random_below(2);
     D_005366A0 = random_below(2);

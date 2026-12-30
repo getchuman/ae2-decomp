@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002A1CB0(s32, s32, f32, f32, f32, f32);
 s32 func_002A1E40(s32);
 s128 func_002AC610(s32, s32, f32, f32);
@@ -25,7 +25,7 @@ block_5:
     }
     M2C_FIELD((void *)D_004D4220, s32 *, 0x510) = 0;
     func_002AC610((s32) (void *)D_004D4220, 1, 0.0f, 0.0f);
-    func_0029BC90((s32) (void *)D_004D4220, 0xC, 0, 1.0f);
+    func_0029BC90((s32) (void *)D_004D4220, 0xC, 1.0f, 0);
     M2C_FIELD((void *)D_004D4220, s32 *, 0xFE4) = 0;
     M2C_FIELD((void *)D_004D4220, s8 *, 0x9E1) = 1;
     return 0;

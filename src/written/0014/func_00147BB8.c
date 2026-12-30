@@ -13,7 +13,7 @@ s32 func_001385D0(s128 *, f32);
 void func_00138FA8(s32, s32);
 void func_00139580(s32, f32);
 void func_00139740(s32, s128);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139A10(s32, f32, f32);
 f32 func_00139A80(s32);
 s32 func_00139A98(s32);
@@ -41,7 +41,7 @@ void func_00147BB8(s32 state)
     s32 usePlayer;
     s32 who = M2C_FIELD(state, s32 *, 0);
     /* Keep the upper bound in v1 for the random interval. */
-    register s32 upper __asm__("$3");
+    s32 upper;
     s32 i;
     s32 kind;
 
@@ -66,7 +66,7 @@ void func_00147BB8(s32 state)
         }
         at = func_00148A48(M2C_FIELD(state, s32 *, 0x3D8));
         func_00139A10(who, M2C_FIELD(state, f32 *, 0x84), M2C_FIELD(state, f32 *, 0x88));
-        func_001398A8(who, at, 0, func_00138500(who, at) / (func_00139A80(who) * 0.5f));
+        func_001398A8(who, at, func_00138500(who, at) / (func_00139A80(who) * 0.5f), 0);
         func_00138FA8(who, 0);
         if (random_below(2) != 0)
         {

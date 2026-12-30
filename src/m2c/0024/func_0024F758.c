@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "pair64.h"
 
 extern M2C_UNK D_005D1180[];
 typedef struct { f32 x, y, z, w; } Vec;
-typedef struct { s64 a; s64 b; } P;
 
 typedef struct {
     s32 w0[8];     /* 0x00 */

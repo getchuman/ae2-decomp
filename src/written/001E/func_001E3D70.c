@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "globals/D_003E0660.h"
 s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
 s32 func_001E4110(s32, f32);
 s32 func_001FE5C0(s32) __attribute__((pure));
@@ -15,15 +16,13 @@ s128 func_00207D60(s32);
 s32 func_002C66B0(void);
 s32 func_002C6738(void);
 
-typedef struct { u8 p0[0x4]; s32 f4; u8 p1[0x8]; } T003E0660;
-extern T003E0660 D_003E0660;
 extern f32 D_00534558;
 extern f32 D_0053455C;
 
 #include "script_stack.h"
 
 static inline s32 extended(void) {
-    s32 value = D_003E0660.f4 >= 3;
+    s32 value = D_003E0660.unk4 >= 3;
 
     return value;
 }

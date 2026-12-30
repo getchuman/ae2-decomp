@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "handle.h"
 
 void *func_0024B0B8(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
@@ -17,9 +18,7 @@ void func_0026B978(s32, s32);
 
 extern M2C_UNK D_0048C240[];
 
-typedef struct { s64 id; s64 index; } Pair64;
-
-void func_00239A18(Pair64 arg0, s128 arg1, s32 arg2, s128 arg3) {
+void func_00239A18(HandleWide arg0, s128 arg1, s32 arg2, s128 arg3) {
     u8 sp[0x10] __attribute__((aligned(8)));
     s128 temp_v0_2;
     void *temp_v0;

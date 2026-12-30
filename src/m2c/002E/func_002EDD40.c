@@ -1,9 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "mmi.h"
 
 void func_002ED810(s32, s128);
-extern f32 D_005327A8;
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_002EDD40(void *arg0, s128 arg1) {
     u8 sp[0x100];
@@ -32,10 +31,10 @@ void func_002EDD40(void *arg0, s128 arg1) {
     do {
         temp_v1_2 = M2C_FIELD(var_a2, s32 *, 0);
         var_a2 += 4;
-        temp_v0 = M2C_FIELD(var_a0, Vector *, 0).q;
+        temp_v0 = M2C_FIELD(var_a0, VecUnion *, 0).v;
         var_a0 += 0x10;
         var_a3 -= 1;
-        M2C_FIELD(var_a5, Vector *, 0).q = temp_v0;
+        M2C_FIELD(var_a5, VecUnion *, 0).v = temp_v0;
         var_a5 = (s8 *)((s8 *)var_a5 + 0x10);
         M2C_FIELD(var_a6, s32 *, 0) = temp_v1_2;
         var_a6 = (s8 *)((s8 *)var_a6 + 4);
@@ -51,7 +50,7 @@ void func_002EDD40(void *arg0, s128 arg1) {
     M2C_FIELD(sp, f32 *, 0xF0) = M2C_FIELD(arg0, f32 *, 0x43C) * 0.5f;
     M2C_FIELD(sp, f32 *, 0xD4) = M2C_FIELD(arg0, f32 *, 0x440);
     M2C_FIELD(sp, f32 *, 0xD8) = M2C_FIELD(arg0, f32 *, 0x44C);
-    M2C_FIELD(sp, f32 *, 0xDC) = M2C_FIELD(arg0, f32 *, 0x464) * 0.5f * D_005327A8;
+    M2C_FIELD(sp, f32 *, 0xDC) = M2C_FIELD(arg0, f32 *, 0x464) * 0.5f * 0.1f;
     M2C_FIELD(sp, s32 *, 0xEC) = (M2C_FIELD(arg0, s32 *, 0x460) & ~1) | 0x80;
     M2C_FIELD(sp, s32 *, 0xD0) = 0;
     M2C_FIELD(sp, s32 *, 0xE0) = 0;

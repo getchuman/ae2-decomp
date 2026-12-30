@@ -28,11 +28,8 @@ extern s128 D_0051D4F0;
 extern Handle D_0051D4C0[];
 extern Handle D_0051D4D0[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
-
 Handle func_0026AC68(s32 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5) {
-    VU v;
+    VecUnion v;
     HandleBits t;
     HandleBits x, y;
     s32 o, i, k, p;
@@ -64,15 +61,15 @@ Handle func_0026AC68(s32 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5) {
     M2C_FIELD(p, s32 *, 8) = 0x32;
     M2C_FIELD(o, s32 *, 0) = p;
     M2C_FIELD(p, s16 *, 0xC) = k;
-    { VU *q = &M2C_FIELD(p, VU *, 0x30); q->v = vec_set(v.f[2] * 0.001953125f, v.f[3] * 0x1.249248p-9f, 0.0f, 0.0f); }
+    { VecUnion *q = &M2C_FIELD(p, VecUnion *, 0x30); q->v = vec_set(v.f[2] * 0.001953125f, v.f[3] * 0x1.249248p-9f, 0.0f, 0.0f); }
     set_colors(M2C_FIELD(o, Sprite **, 0), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
-    { VU *q = &M2C_FIELD(M2C_FIELD(o, s32 *, 0), VU *, 0x50); q->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f); }
+    { VecUnion *q = &M2C_FIELD(M2C_FIELD(o, s32 *, 0), VecUnion *, 0x50); q->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f); }
     M2C_FIELD(M2C_FIELD(o, s32 *, 0), s32 *, 0x78) = 0x3001;
     M2C_FIELD(M2C_FIELD(o, s32 *, 0), s64 *, 0x70) = func_0034BF18(k);
     M2C_FIELD(M2C_FIELD(o, s32 *, 0), s32 *, 0x78) = func_0034BED8(k);
     func_0026B578((s32) &t, vec_set(1.0f, 1.0f, 0.0f, 0.0f));
     func_0026B3B8((s32) &t, vec_set(-0.5f, 0.5f, 0.0f, 0.0f));
-    { VU *q = &M2C_FIELD(M2C_FIELD(o, s32 *, 0), VU *, 0x10); q->v = vec_set(M2C_FIELD(o, f32 *, 0x20), M2C_FIELD(o, f32 *, 0x24), 0.0f, 0.0f); }
+    { VecUnion *q = &M2C_FIELD(M2C_FIELD(o, s32 *, 0), VecUnion *, 0x10); q->v = vec_set(M2C_FIELD(o, f32 *, 0x20), M2C_FIELD(o, f32 *, 0x24), 0.0f, 0.0f); }
     M2C_FIELD(o, s128 *, 0x40) = M2C_FIELD(o, s128 *, 0x20);
     func_0026A430((s32) &t, vec_set(4.0f, 4.0f, 0.0f, 0.0f));
     func_0024A138(o + 0x180);

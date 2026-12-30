@@ -10,12 +10,12 @@ s32 func_0013D2B0(s32);
 s32 func_002C3C28(void);
 
 s128 func_0013D028(s32 arg0) {
+    s128 t0;
     s128 temp_s2;
     s128 temp_s4;
-    /* Matching device: use v0 for the first packed result and a0 for the conditional move. */
     s32 zero = 0;
     s128 temp_v1_2;
-    register s128 var_v0 __asm__("$2");
+    s128 var_v0;
     s32 temp_s0;
     s32 temp_v0_2;
     void *temp_s1;
@@ -69,8 +69,8 @@ block_15:
         s32 value = 3;
         if (M2C_FIELD(temp_s1, s32 *, 4)) value = one;
         temp_v1_2 = 0;
-        var_v0 = pextlw(value, temp_v1_2);
+        t0 = pextlw(value, temp_v1_2);
         packed_upper_to(temp_v1_2, temp_v1_2);
-        return pcpyld(temp_v1_2, prot3w(var_v0));
+        return pcpyld(temp_v1_2, prot3w(t0));
     }
 }

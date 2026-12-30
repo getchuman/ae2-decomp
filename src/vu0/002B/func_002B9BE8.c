@@ -6,7 +6,7 @@
 s32 func_001C4A90(s32, s32, s32);
 void func_001C4CE8(s32, s128, s128);
 void func_0029A098(s32, s128, f32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002C3C30(void);
 void func_002C3F00(s32);
 extern s32 D_003E0238[];
@@ -23,9 +23,9 @@ void func_002B9BE8(s32 arg0, s32 arg1, s32 arg2) {
         func_001C4CE8(temp_v0, vec_words(0x1E, 0xAA, 0x6E, 0x8C), vec_words(0x1E, 0x50, 0xA0, 0x5A));
         func_002C3C30();
         if (arg1 == 0) {
-            func_0029BC90(arg0, 0x86, arg2, 1.0f);
+            func_0029BC90(arg0, 0x86, 1.0f, arg2);
         } else {
-            func_0029BC90(arg0, 0x88, arg2, 1.0f);
+            func_0029BC90(arg0, 0x88, 1.0f, arg2);
         }
         M2C_FIELD(arg0, s128 *, 0xBE0) = vec_normalize(M2C_FIELD((void *)D_004D5320, s128 *, 0));
         M2C_FIELD(arg0, s32 *, 0xC38) = 6;

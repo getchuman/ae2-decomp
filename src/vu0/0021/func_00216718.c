@@ -1,22 +1,20 @@
 #include "common.h"
 #include "mmi.h"
+#include "handle.h"
 
-typedef struct { s64 id; s32 index; } H2;
-typedef union { H2 h; s128 v; } HU;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 void WinPostMsg(s32, s128, s32, s128);
 extern s128 D_00514140[];
 extern s128 D_00514150[];
-H2 WinCreate(s32, s128, s128);
+Handle WinCreate(s32, s128, s128);
 void WinProcScore(s32);
 void WinSetRegularDrawKick(s32, s32, s128);
 void WinSetGroupName(s32, s128);
-extern H2 D_00514120[];
-extern H2 D_00514130[];
+extern Handle D_00514120[];
+extern Handle D_00514130[];
 
-H2 func_00216718(s32 arg1, s32 arg2) {
-    H2 h;
-    HU x, y;
+Handle func_00216718(s32 arg1, s32 arg2, s32 unused) {
+    Handle h;
+    HandleBits x, y;
     if (arg1 < 0) {
         arg1 = 0;
     }

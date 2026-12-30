@@ -61,7 +61,7 @@ void func_00347470(Track *arg, float time) {
     i = 0;
     if (i < track->countA) {
         register s128 *dest __asm__("$6") = out;
-        register s128 *r __asm__("$5") = right + 1;
+        s128 *r = right + 1;
         register s128 *l __asm__("$3") = left + 1;
         int limit;
         do {

@@ -6,7 +6,7 @@
 M2C_UNK func_00192E70();
 s32 func_001BCD30();
 M2C_UNK func_001C9D38();
-void func_00270608(s32, s32, f32);
+void func_00270608(s32, f32, s32);
 M2C_UNK func_002C3A20();
 s32 func_0032EC10();
 extern f32 D_00536674;
@@ -29,6 +29,6 @@ void func_002A4720(void *arg0) {
         D_00536674 = M2C_MEMBER(arg0, f32 *, 0x8A4);
         func_00192E70(0x1C, 0xD2);
         func_001C9D38(1, 0x20, vec_words(0, 0, 0, 0));
-        func_00270608(-2, 0, 0.0f);
+        func_00270608(-2, 0.0f, 0);
     }
 }

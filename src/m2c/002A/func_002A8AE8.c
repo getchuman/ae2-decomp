@@ -4,9 +4,9 @@
 void func_00192E70(s32);
 void func_0019D620(s32);
 s32 func_0026F948(void);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline s32 func_00270608_inline(s32 a0, s32 a1, f32 a2) { return func_00270608(a0, a1, a2); }
+static inline s32 func_00270608_inline(s32 a0, s32 a1, f32 a2) { return func_00270608(a0, a2, a1); }
 void func_00270E38(s32, s32);
 void func_00344C50(void);
 extern s32 D_005366A4;

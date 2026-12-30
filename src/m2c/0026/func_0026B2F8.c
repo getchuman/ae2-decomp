@@ -1,9 +1,8 @@
 #include "common.h"
+#include "handle.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 WinKill(void *);
 
-void func_0026B2F8(void *arg0) {
-    u8 sp[0x10];
-    (*(Pair64 *)sp = *(Pair64 *)((s8 *)arg0 + 0), WinKill((s32) sp));
+void func_0026B2F8(Handle handle) {
+    WinKill((s32) &handle);
 }

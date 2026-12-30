@@ -10,7 +10,7 @@ extern M2C_UNK D_005032A0[];
 #include "messages.h"
 #include "float_minmax.h"
 
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 void func_00192320(s32, s32);
 s32 func_00192388(s32);
 void func_00192390(s32, s128, s128, f32);
@@ -26,7 +26,7 @@ extern s128 D_005032E0;
 extern s128 D_005032F0;
 
 static inline s32 beam(s128 name, s128 at, s128 dir) {
-    return func_00192278(name, at, dir, (s128) 0, 1.0f);
+    return func_00192278(name, at, dir, 1.0f, (s128) 0);
 }
 
 typedef struct { s128 from, dir; } Ray;

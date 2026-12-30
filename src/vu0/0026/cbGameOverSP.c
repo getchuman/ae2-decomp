@@ -2,13 +2,11 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "handle.h"
 
-typedef struct { s64 id; s32 index; } H2;
-typedef union { H2 h; s128 v; } HU;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
 s32 func_00249F10(s32);
-s32 WinGetLocalMem(H2);
+s32 WinGetLocalMem(Handle);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
 void func_00223480(s32, ...);
@@ -24,21 +22,21 @@ void func_0026A918(s32, s32, s128);
 void func_0026A560(s32, s128);
 void func_0026AA20(s32, s128);
 void func_0026B578(s32, s128);
-H2 func_00249DA0(s32, s32);
+Handle func_00249DA0(s32, s32);
 extern f32 D_00535798;
 extern s32 D_0053579C;
 void func_00267938(s32, s32);
 void func_0024A048(s32);
 
-void cbGameOverSP(H2 a, s128 arg1, s32 arg2, s128 arg3) {
+void cbGameOverSP(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     switch (func_0024B140((s32) &a, (s32) D_004CB880, arg1, arg2, 4)) {
     case 0: {
         s32 n = WinGetLocalMem(a);
         s32 p = n + 0x1D0;
         s32 q;
-        VU v;
+        VecUnion v;
         func_00249F10(p);
-        M2C_FIELD(n, H2 *, 0x1D0) = func_00249DA0(0x1C, (s32) D_00535790);
+        M2C_FIELD(n, Handle *, 0x1D0) = func_00249DA0(0x1C, (s32) D_00535790);
         q = func_00249FA0(p, (s32) D_0051D040, 0x2D5, (s32) D_0051D050);
         func_00221A20(q, 0x1C);
         v.v = arg3;

@@ -13,8 +13,6 @@ void func_002C61E8(s32);
 
 extern M2C_UNK D_004D5A10[];
 
-typedef union { s128 q; f32 f[4]; } Vector;
-
 void func_002C5FA0(void *arg0) {
     u8 sp[0x120] __attribute__((aligned(16)));
     /* Matching device: retain the original vector copy register. */
@@ -37,7 +35,7 @@ void func_002C5FA0(void *arg0) {
     M2C_FIELD(sp, void **, 0x0) = arg0 + 0x230;
     temp_v1 = (s128) 0;
     M2C_FIELD(sp, void **, 0x8) = arg0 + 0x250;
-    M2C_FIELD(sp, Vector *, 0x20).q = temp_v1;
+    M2C_FIELD(sp, VecUnion *, 0x20).v = temp_v1;
     M2C_FIELD(sp, void **, 0xC) = arg0 + 0x260;
     M2C_FIELD(sp, void **, 0x10) = arg0 + 0x270;
     M2C_FIELD(sp, void **, 0x14) = (sp + 0xF0);
@@ -47,8 +45,8 @@ void func_002C5FA0(void *arg0) {
     M2C_FIELD(sp, f32 *, 0xB4) = M2C_FIELD(temp_s1, f32 *, 0x24);
     M2C_FIELD(sp, s32 *, 0x98) = 7;
     M2C_FIELD(sp, u64 *, 0xA0) = (u64) ((u64) (u32) arg0 << 0x20) >> 0x20;
-    copy = M2C_FIELD(temp_t0, Vector *, 0).q;
-    M2C_FIELD(sp, Vector *, 0x30).q = copy;
+    copy = M2C_FIELD(temp_t0, VecUnion *, 0).v;
+    M2C_FIELD(sp, VecUnion *, 0x30).v = copy;
     M2C_FIELD(sp, f32 *, 0x80) = temp_f4 * 0.5f;
     M2C_FIELD(sp, f32 *, 0x84) = M2C_FIELD(temp_s1, f32 *, 0x20);
     M2C_FIELD(sp, s8 *, 0xC0) = 0;
@@ -78,8 +76,8 @@ void func_002C5FA0(void *arg0) {
     M2C_FIELD(sp, f32 *, 0x54) = 3.1415921f;
     M2C_FIELD(sp, f32 *, 0x74) = M2C_FIELD(sp, f32 *, 0xA8) * M2C_FIELD(temp_s1, f32 *, 0x30);
     M2C_FIELD(sp, f32 *, 0x60) = M2C_FIELD(sp, f32 *, 0xA8);
-    temp_v0 = M2C_FIELD(arg0, Vector *, 0x250).q;
-    M2C_FIELD(sp, Vector *, 0x110).q = vec_length(vec_with_y(temp_v0, M2C_FIELD(sp, f32 *, 0x40)));
+    temp_v0 = M2C_FIELD(arg0, VecUnion *, 0x250).v;
+    M2C_FIELD(sp, VecUnion *, 0x110).v = vec_length(vec_with_y(temp_v0, M2C_FIELD(sp, f32 *, 0x40)));
     len = M2C_FIELD(sp, f32 *, 0x110);
     if ((M2C_FIELD(arg0, s32 *, 0x5C) != 0) || (0.004999999f < len)) {
         if ((u32) (temp_t1 - 3) < 2U) {

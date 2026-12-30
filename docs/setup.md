@@ -47,7 +47,7 @@ python3 tools/progress.py
 ```
 
 The split writes the disassembly to `asm/`, which Git ignores. For the American version,
-`progress.py` then counts 9,426 functions; the matched ones appear after a build. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
+`progress.py` then counts 9,429 functions; the matched ones appear after a build. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
 
 ## 5. The compiler
 

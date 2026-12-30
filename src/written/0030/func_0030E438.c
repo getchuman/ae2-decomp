@@ -17,7 +17,7 @@ extern s128 D_004D8530[];
 #define CORNERS ((s128 *)((u8 *)obj + 0x420))
 #define EXTENT vec_set(F(float, 0x3C0), 0.0f, F(float, 0x3C4), 1.0f)
 
-void func_00272058(int, float, float, float);
+void func_00272058(float, float, float, int);
 void func_0030EF20(void *, s128, float);
 s128 func_00335718(s128, s128, s128);
 
@@ -95,7 +95,7 @@ void func_0030E438(int id, void *obj, s128 pos, s128 dir, s128 rot) {
             if (F(float, 0x3D4) < -1.5f && !F(int, 0xBC)) {
                 for (j = 0; j < 4; j++)
                     func_0030EF20(obj, CORNERS[j], 1.5f);
-                func_00272058(0x10, 1.9999999f, 8.0f, 0.0f);
+                func_00272058(1.9999999f, 8.0f, 0.0f, 0x10);
                 F(int, 0x2CC) |= 0x4000;
             }
         } else {

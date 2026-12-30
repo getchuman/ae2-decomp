@@ -7,7 +7,7 @@ s32 func_001EBF40(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (D_003B20A0.unkA8[i] == arg0) {
+        if ((s32) D_003B20A0.unkA8[i] == arg0) {
             return i;
         }
     }

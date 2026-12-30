@@ -13,7 +13,7 @@ s32 func_002711C0(void);
 s32 func_002711F0(void);
 s32 func_00281290(s128, s128);
 s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 void func_0029BDD8(s32, s32, s32, s32, f32);
 void func_002B04E8(s32);
 s32 func_002B4AE8(s32, s32);
@@ -70,7 +70,7 @@ void func_002B01B0(s32 arg0) {
                                     M2C_FIELD(arg0, s32 *, 0x97C) = 0;
                                     M2C_FIELD(arg0, s128 *, 0x9A0) = temp_v0;
                                     M2C_FIELD(arg0, s128 *, 0x8F0) = temp_v0;
-                                    func_0029BC90(arg0, 0xBD, 0, 1.0f);
+                                    func_0029BC90(arg0, 0xBD, 1.0f, 0);
                                 } else {
                                     M2C_FIELD(arg0, s8 *, 0x4A3) = 1;
                                 }

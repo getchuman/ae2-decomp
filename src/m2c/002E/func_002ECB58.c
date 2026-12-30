@@ -9,7 +9,7 @@ s16 func_0033C1B8(s32, s32);
 void func_00345B60(s32);
 extern s32 D_0053479C;
 
-s128 func_002ECB58(s32 arg0, u32 arg1) {
+s128 func_002ECB58(s32 arg0, u32 arg1, s128 unused) {
     f32 value4;
     s32 value3;
     s32 value2;

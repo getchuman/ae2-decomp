@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "mmi.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
 void WinProcDance(s32, s128, s32, s128);
 s32 WinPostMsg(s32, s128, s32, s128);

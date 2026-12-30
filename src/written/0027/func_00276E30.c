@@ -8,8 +8,6 @@ extern M2C_UNK D_005D6670[];
 extern s128 D_005D6680[];
 extern M2C_UNK D_005D6690[];
 
-typedef union { s128 q; f32 f[4]; } Vector;
-
 void func_00276E30(void *arg0) {
     u8 sp[0x60] __attribute__((aligned(16)));
     /* Matching device: the empty constraints keep the segment endpoints in s1 and s0 before the calls. */
@@ -35,24 +33,24 @@ void func_00276E30(void *arg0) {
         return;
     }
 
-    M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x18), Vector *, 0).q = vec_axis_y();
-    temp_v0 = M2C_MEMBER(input, Vector *, 0).q;
+    M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x18), VecUnion *, 0).v = vec_axis_y();
+    temp_v0 = M2C_MEMBER(input, VecUnion *, 0).v;
     temp_s1 = vec_normalize(vec_with_y(temp_v0, 0.0f));
-    M2C_MEMBER(sp, Vector *, 0x30).q = vec_length(temp_s1);
+    M2C_MEMBER(sp, VecUnion *, 0x30).v = vec_length(temp_s1);
     if ((*(f32 *)(sp + 0x30)) == 0.0f) {
-        temp_s0 = M2C_MEMBER(M2C_MEMBER(arg0, void **, 4), Vector *, 0).q;
+        temp_s0 = M2C_MEMBER(M2C_MEMBER(arg0, void **, 4), VecUnion *, 0).v;
     } else {
         temp_s0 = temp_s1;
     }
     M2C_MEMBER(sp, VecUnion *, 0x20).v = vec_scale(temp_s0, M2C_MEMBER(arg0, f32 *, 0xA8) * 0.7f);
-    temp_s2 = vec_add(M2C_MEMBER(position, Vector *, 0).q, vec_set(0.0f, -0.49999998f, 0.0f, 0.0f));
-    M2C_MEMBER((void *)D_005D6690, Vector *, 0).q = (s128) 0;
-    from = vec_add(M2C_MEMBER(position, Vector *, 0).q, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x80) + (2.0f * M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x14), f32 *, 4)), 0.0f, 0.0f));
-    to = vec_add(M2C_MEMBER(position, Vector *, 0).q, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x84) + M2C_MEMBER(arg0, f32 *, 0xB0), 0.0f, 0.0f));
+    temp_s2 = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, -0.49999998f, 0.0f, 0.0f));
+    M2C_MEMBER((void *)D_005D6690, VecUnion *, 0).v = (s128) 0;
+    from = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x80) + (2.0f * M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x14), f32 *, 4)), 0.0f, 0.0f));
+    to = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x84) + M2C_MEMBER(arg0, f32 *, 0xB0), 0.0f, 0.0f));
     __asm__ volatile("" : "+r"(to));
     hit = func_001D3CE0(from, to, sp, (sp + 0x10), M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, s64 *, 0xA0));
     if (hit == 2) {
-        M2C_MEMBER((void *)D_005D6690, Vector *, 0).q = M2C_MEMBER(sp, Vector *, 0x10).q;
+        M2C_MEMBER((void *)D_005D6690, VecUnion *, 0).v = M2C_MEMBER(sp, VecUnion *, 0x10).v;
     }
     temp_s0 = vec_add_xyz(temp_s2, M2C_MEMBER(sp, VecUnion *, 0x20).v);
     forwardHit = func_001D3CE0(temp_s2, temp_s0, (void *)D_005D6670, (void *)D_005D6680, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, s64 *, 0xA0));
@@ -68,10 +66,10 @@ void func_00276E30(void *arg0) {
     M2C_MEMBER((void *)D_005D6690, s32 *, 0xC) = 0;
     if (hit == 0 && (forwardHit != 0 || (sideHit != 0 && otherSideHit != 0))) {
         hit = 2;
-        M2C_MEMBER(sp, Vector *, 0x0).q = M2C_MEMBER(position, Vector *, 0).q;
-        M2C_MEMBER(sp, Vector *, 0x10).q = vec_axis_y();
+        M2C_MEMBER(sp, VecUnion *, 0x0).v = M2C_MEMBER(position, VecUnion *, 0).v;
+        M2C_MEMBER(sp, VecUnion *, 0x10).v = vec_axis_y();
     }
     M2C_MEMBER(arg0, s32 *, 0xC4) = hit;
-    M2C_MEMBER(arg0, Vector *, 0xD0).q = M2C_MEMBER(sp, Vector *, 0x0).q;
-    M2C_MEMBER(arg0, Vector *, 0xE0).q = M2C_MEMBER(sp, Vector *, 0x10).q;
+    M2C_MEMBER(arg0, VecUnion *, 0xD0).v = M2C_MEMBER(sp, VecUnion *, 0x0).v;
+    M2C_MEMBER(arg0, VecUnion *, 0xE0).v = M2C_MEMBER(sp, VecUnion *, 0x10).v;
 }

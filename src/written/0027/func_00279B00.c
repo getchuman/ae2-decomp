@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 s32 func_001B7A88(s32, s128, f32);
-s32 func_001D3428(s128, s32, s64 *, s32, f32);
+s32 func_001D3428(s128, f32, s32, s64 *, s32);
 s32 func_001DB9E0(s32);
 s128 func_001DB9F8(s32);
 s128 func_001DBA18(s32);
@@ -23,7 +23,7 @@ s32 func_00279B00(s32 obj, s32 arg1) {
     f32 y;
     s128 point;
 
-    count = func_001D3428(vec_add(M2C_FIELD(obj, s128 *, 0), vec_only_y(0x1.fffffep0f)), 0x80, hits, 32, 0.1f);
+    count = func_001D3428(vec_add(M2C_FIELD(obj, s128 *, 0), vec_only_y(0x1.fffffep0f)), 0.1f, 0x80, hits, 32);
 
     for (i = 0; i < count; i++) {
         hit = (s32) hits[i];

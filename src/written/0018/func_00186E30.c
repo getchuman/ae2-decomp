@@ -1,4 +1,5 @@
 #include "common.h"
+#include "pair64.h"
 
 extern s8 D_003B20B1[];
 extern s128 D_004F7C10[];
@@ -6,8 +7,7 @@ extern s128 D_004F7C20[];
 extern s8 D_00534448;
 extern s32 D_00536308;
 extern s32 D_00536314;
-typedef struct { s64 lo, hi; } Handle;
-extern Handle D_00536990;
+extern Pair64 D_00536990;
 
 void func_001B5228(void);
 void func_001B5270(void);
@@ -20,7 +20,7 @@ void func_001B7288(s32, s32);
 void func_001BE118(void);
 void func_001B58B0(s32);
 void func_00192BD8(s128);
-Handle func_00221158(s32);
+Pair64 func_00221158(s32);
 void func_00187190(void);
 
 void func_00186E30(void) {

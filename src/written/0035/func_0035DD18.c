@@ -1,22 +1,19 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-extern M2C_UNK D_00601470[];
+typedef struct {
+    u8 pad0[0x18];
+    s32 kind;
+    u8 pad1C[0x10];
+    u8 *table;
+    u8 pad30[0x10];
+    s32 unk40;
+    u8 pad44[0xAC];
+} Entry; /* size 0xF0 */
+extern Entry D_00601470[];
 
 s32 func_0035DD18(s32 index) {
-    /* Matching device: retain the separate base and indexed addresses with
-     * fixed registers and empty asm through the field accesses. */
-    register s32 offset __asm__("$2") = index * 0xF0;
-    s32 base = (s32)D_00601470;
-    s32 entry;
-    s32 kind = 2;
-    __asm__("" : "+r"(base) : "r"(kind));
-    entry = offset + base;
-    __asm__("" : "+r"(entry));
-    if (M2C_FIELD(entry, s32 *, 0x18) == kind) {
-        register s32 data __asm__("$3") = entry;
-        __asm__("" : "+r"(data));
-        return M2C_FIELD(data, s32 *, 0x40);
+    if (D_00601470[index].kind != 2) {
+        return 0;
     }
-    return 0;
+    return D_00601470[index].unk40;
 }

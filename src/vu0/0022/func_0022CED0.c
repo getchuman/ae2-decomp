@@ -6,9 +6,7 @@
 extern s128 D_005182C0[];
 s32 func_00249F10(Handle *);
 void WinPostMsg(Handle *, s128, s32, s128);
-void func_0022CED0(Handle *arg0, u16 arg1) {
-    Handle c = *arg0;
-
+void func_0022CED0(Handle c, u16 arg1) {
     if (func_00249F10(&c) == 1) {
         WinPostMsg(&c, D_005182C0[0], 6, vec_words(arg1, 0, 0, 0));
     }

@@ -37,7 +37,7 @@ extern s128 D_004EFCF0;
 extern s128 D_004EFD00;
 extern s128 D_004EFD10;
 
-s128 func_00151708(s32 arg) {
+s128 func_00151708(s32 arg, s128 unused) {
     s32 state = func_001DA910(arg, 0x8E0);
     s32 handle;
     s128 initial;

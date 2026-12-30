@@ -10,7 +10,7 @@
 s128 func_001383B8(s32);
 f32 func_00138518(s32);
 f32 func_00138548(s32, s128) __attribute__((pure));
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 s128 func_0017C3B0(s128, s128);
 s128 func_0017C778(void);
 s32 func_0017E9F8(s128);
@@ -44,11 +44,11 @@ void func_001786B0(s32 arg0) {
     {
         tmp1724 = vec_scale(mat_apply(m, func_0017C3B0(func_0017C778(), func_001383B8(self))), speed);
         tmp1724 = vec_add(func_0017C778(), tmp1724);
-        func_001398A8(self, tmp1724, 0, 1.0f);
+        func_001398A8(self, tmp1724, 1.0f, 0);
     }
     if (func_0017FF10(func_001383B8(self), 3) == 0)
     {
         tmp1724 = func_0017FF48(func_001383B8(self), to, 3);
-        func_001398A8(self, tmp1724, 0, 1.0f);
+        func_001398A8(self, tmp1724, 1.0f, 0);
     }
 }

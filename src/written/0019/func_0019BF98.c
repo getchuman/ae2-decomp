@@ -1,10 +1,6 @@
 #include "common.h"
+#include "globals/D_003B20A0.h"
 
-typedef struct {
-    s32 pad, field, sync, thread;
-} Frame;
-
-extern Frame D_003B20A0;
 extern u64 D_003E01C0[];
 extern s32 D_00534730;
 s32 func_001A4D08(void);
@@ -22,7 +18,7 @@ void func_001A00D0(s32);
 void func_0019BF98(void) {
     /* Register bindings and empty constraints preserve the conditional moves
      * and the final branch selecting the sync argument. */
-    Frame *f;
+    T003B20A0 *f;
     s32 status = func_001A4D08();
 
     if (status) {

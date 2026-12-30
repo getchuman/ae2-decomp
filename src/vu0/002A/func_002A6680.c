@@ -5,7 +5,7 @@
 #include "vu0.h"
 
 s32 func_00281290(s128, s128);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002A6480(s32, s32);
 void func_002AC720(s32, f32);
 void func_002C4008(void);
@@ -23,14 +23,14 @@ void func_002A6680(u32 arg0) {
     {
         if (0xD0 != M2C_FIELD(arg0_, s32 *, 0x510))
         {
-            func_0029BC90(arg0_, 0xD0, 0xA, 1.0f);
+            func_0029BC90(arg0_, 0xD0, 1.0f, 0xA);
         }
     }
     else
     {
         if (M2C_FIELD(arg0_, s32 *, 0x510) != 0xD1)
         {
-            func_0029BC90(arg0_, 0xD1, 0xA, 0.2f);
+            func_0029BC90(arg0_, 0xD1, 0.2f, 0xA);
         }
         M2C_FIELD(arg0_, f32 *, 0x530) = float_max(0.2f + (0.2f * tmp857), 1.0f);
     }

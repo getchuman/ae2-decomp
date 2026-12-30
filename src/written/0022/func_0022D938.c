@@ -1,43 +1,40 @@
 #include "common.h"
-#include "m2c_macros.h"
-#include "mmi.h"
 
+typedef struct {
+    s32 unk0;
+    s32 obj;
+    u8 pad8[0xE0];
+    s64 kind;
+    s64 done;
+} Watch;
 s32 func_00222188(s32);
 f32 func_002228F0(s32);
-void func_0022DD40(s32);
-void func_0022EBA8(s32);
+void func_0022DD40(Watch *);
+void func_0022EBA8(Watch *);
 
-void func_0022D938(s32 arg0) {
-    f32 value;
-    /* Keep the threshold in the return register after saving the measured value. */
-    register f32 threshold __asm__("$f0");
-    s64 temp_v1;
+void func_0022D938(Watch *self) {
+    if (self->done == 0) {
+        f32 time = func_002228F0(self->obj);
 
-    if (M2C_FIELD(arg0, s64 *, 0xF0) == 0) {
-        value = func_002228F0(M2C_FIELD(arg0, s32 *, 4));
-        temp_v1 = M2C_FIELD(arg0, s64 *, 0xE8);
-        if (temp_v1 != 0x10) {
-            if (temp_v1 == 0x22) {
-                threshold = 18.0f;
-                goto block_5;
+        switch (self->kind) {
+        case 0x22:
+            if (time > 18.0f) {
+                self->done = 1;
             }
-        } else {
-            threshold = 14.0f;
-        block_5:
-            if (threshold < value) {
-                M2C_FIELD(arg0, s64 *, 0xF0) = 1;
+            break;
+        case 0x10:
+            if (time > 14.0f) {
+                self->done = 1;
             }
+            break;
         }
-        if (M2C_FIELD(arg0, s64 *, 0xF0) != 1) {
-            goto block_10;
-        } else {
-            func_0022EBA8(arg0);
+        if (self->done == 1) {
+            func_0022EBA8(self);
             return;
         }
     }
-block_10:
-    if (func_00222188(M2C_FIELD(arg0, s32 *, 4)) == 1) {
-        func_0022DD40(arg0);
+    if (func_00222188(self->obj) == 1) {
+        func_0022DD40(self);
+        return;
     }
-    return;
 }

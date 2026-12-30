@@ -4,7 +4,7 @@
 void func_00339AB0(s32, s32, s32, s32);
 s32 func_00339FC0(void);
 
-s128 func_0033D2B0(s32 arg0, void *arg1) {
+s128 func_0033D2B0(s32 arg0, void *arg1, s128 unused) {
     s32 k = 0;
     if (M2C_FIELD(arg1, s32 *, 0x2C4) & 2) {
         func_00339AB0(arg0, (s32) arg1, 0, 0);

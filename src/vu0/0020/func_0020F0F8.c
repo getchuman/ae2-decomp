@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "pair64.h"
 
 extern s128 D_005137F0[];
 extern s128 D_00513810[];
@@ -260,8 +261,6 @@ void func_002100E0(s32 arg0) {
     }
 }
 
-
-
 void func_001B82B8(s32);
 void func_001B8488(s32);
 
@@ -386,7 +385,6 @@ void func_00211E68(s32 item) {
     }
 }
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 func_001B83F8(s32);
 s32 func_001B8670(s32);
 s32 func_00224DB0(s128);

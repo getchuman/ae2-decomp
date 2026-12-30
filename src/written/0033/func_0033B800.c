@@ -22,7 +22,7 @@ void func_0033B800(s32 arg0, s32 arg1, f32 width, f32 depth, f32 range) {
     s128 origin, direction, end, normal;
     register s128 zero __asm__("$2");
     register s128 scale __asm__("$3");
-    register void *dst __asm__("$5");
+    void *dst;
 
     origin = func_001DA888(arg0);
     direction = func_001DA898(arg0);

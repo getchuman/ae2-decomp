@@ -16,8 +16,6 @@ extern Handle D_00519A20[];
 extern Handle D_00519A30[];
 extern Handle D_005C2700[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 void func_0023E700(s32 arg0) {
     if (D_00535576 == 0) {
         Handle t;

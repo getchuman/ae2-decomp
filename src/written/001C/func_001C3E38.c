@@ -12,15 +12,13 @@ f32 func_001A2C40(f32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
 f32 func_0026FDA8(s32, f32);
-extern f32 D_0052E038, D_0052E03C, D_0052E040, D_0052E044;
-extern f32 D_0052E048, D_0052E04C, D_0052E050, D_0052E054;
 
 void func_001C3E38(Camera *camera, f32 target, f32 time) {
     /* Preserve the quarter-turn constant register. */
-    register f32 quarter __asm__("$f21") = D_0052E03C;
-    f32 y = func_001A2C40(time * D_0052E038 - quarter) * 15.0f + 52.0f;
-    f32 angle = time * D_0052E044 - quarter;
-    f32 distance = func_001A2C40(time * D_0052E040 - quarter) * 10.0f + 75.0f;
+    register f32 quarter __asm__("$f21") = 1.5707963f;
+    f32 y = func_001A2C40(time * -0.0085f - quarter) * 15.0f + 52.0f;
+    f32 angle = time * 0.0017f - quarter;
+    f32 distance = func_001A2C40(time * -0.009f - quarter) * 10.0f + 75.0f;
     f32 x = distance * func_001A2C40(angle - quarter);
     f32 z = distance * func_001A2C40(angle);
     s128 offset, base;
@@ -36,7 +34,7 @@ void func_001C3E38(Camera *camera, f32 target, f32 time) {
         register s128 hi __asm__("$3");
 
         lo = ppacw(10.0f, zero);
-        hi = pack_pair(time * D_0052E048, 1.0f);
+        hi = pack_pair(time * 0.95f, 1.0f);
         base = ppacwn(hi, lo);
     }
 
@@ -52,11 +50,11 @@ void func_001C3E38(Camera *camera, f32 target, f32 time) {
         register s128 hi __asm__("$3");
 
         lo = ppacw(10.0f, zero);
-        hi = pack_pair(target * D_0052E04C, 1.0f);
+        hi = pack_pair(target * 0.95f, 1.0f);
         base = ppacwn(hi, lo);
     }
     camera->target = vec_add(base, offset);
     func_0026FD40(camera->id, camera->target);
-    camera->tilt = func_001A2C40(time * D_0052E050) * D_0052E054;
+    camera->tilt = func_001A2C40(time * 0.009f) * 0.1f;
     func_0026FDA8(camera->id, camera->tilt);
 }

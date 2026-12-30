@@ -3,8 +3,6 @@
 #include "mmi.h"
 #include "vu0.h"
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_00281910(s32 arg0, s128 arg1, s128 arg2, s32 arg3, s32 arg4) {
     s128 position;
     /* Matching device: retain the mask in t2 and reuse v0 for the masked name. */
@@ -22,16 +20,16 @@ void func_00281910(s32 arg0, s128 arg1, s128 arg2, s32 arg3, s32 arg4) {
             do {
                 entry = M2C_FIELD(arg0, s32 *, 0xC4) + offset;
                 if (M2C_FIELD(entry, s8 *, 0x14) != 0) {
-                    register s128 name __asm__("$2") = M2C_FIELD(entry, Vector *, 0).q;
+                    register s128 name __asm__("$2") = M2C_FIELD(entry, VecUnion *, 0).v;
 
                     if (vec_equal(arg1, pand(mask, name)) != 0) {
-                        M2C_FIELD(entry, Vector *, 0xD0).q = vec_sub_xyz(position, M2C_FIELD(M2C_FIELD(entry, void **, 0x170), Vector *, 0x10).q);
+                        M2C_FIELD(entry, VecUnion *, 0xD0).v = vec_sub_xyz(position, M2C_FIELD(M2C_FIELD(entry, void **, 0x170), VecUnion *, 0x10).v);
                         if (arg3 != 0) {
-                            M2C_FIELD(entry, Vector *, 0xD0).q = vec_add(M2C_FIELD(entry, Vector *, 0xD0).q, mat_apply((void *) arg3, M2C_FIELD(entry, Vector *, 0x20).q));
+                            M2C_FIELD(entry, VecUnion *, 0xD0).v = vec_add(M2C_FIELD(entry, VecUnion *, 0xD0).v, mat_apply((void *) arg3, M2C_FIELD(entry, VecUnion *, 0x20).v));
                             M2C_FIELD(entry, s32 *, 0xDC) = 0;
                         }
                         if (arg4 != 0) {
-                            M2C_FIELD(entry, Vector *, 0x20).q = vec_unit_w();
+                            M2C_FIELD(entry, VecUnion *, 0x20).v = vec_unit_w();
                         }
                     }
                 }

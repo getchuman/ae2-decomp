@@ -13,7 +13,7 @@ static inline s32 func_0034BE98_inline(s32 a0) {
     return func_0034BE98(a0);
 }
 
-void func_002F6E80(s32 arg0, s128 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4) {
+void func_002F6E80(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, s128 arg1, s32 arg2) {
     s128 tmp68;
     s8 tmp95;
     s128 tmp74;

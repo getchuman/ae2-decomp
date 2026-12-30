@@ -35,7 +35,7 @@ void func_0017CA68(s32, s32);
 s128 func_0017D058(s128);
 s128 func_001B79C0(s32);
 void func_001C8260(s128, s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_002C3218(void);
 void func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
 void func_0013E920(s32);
@@ -122,7 +122,7 @@ void func_0016EA90(s32 arg0, s32 arg1) {
             func_0013CD50(who, D_004F5110[0], func_0013E678(ball), M2C_FIELD(arg1, f32 *, 0x74), 20.0f, M2C_FIELD(arg1, f32 *, 0x70), M2C_FIELD(arg1, f32 *, 0x78));
             func_001B79C0(M2C_FIELD(arg1, s32 *, 0x57C));
             func_001C8260(D_004F5120[0], 0);
-            func_00272058(0x1E, 1.0f, 14.0f, 0.0f);
+            func_00272058(1.0f, 14.0f, 0.0f, 0x1E);
             func_0013DF20(arg1 + 0x16D4, func_0013E678(ball), 0);
             M2C_FIELD(arg1, s32 *, 8)++;
         }

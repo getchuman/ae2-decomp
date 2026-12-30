@@ -3,14 +3,13 @@
 #include "mmi.h"
 
 #include "script_stack.h"
+#include "globals/D_003E0660.h"
 void func_00338300(s32, s32, s32);
 void func_00338C00(s32, s32, s32);
 void func_00338C90(s32, s32, s32);
 s32 func_00345888(s128);
 void func_00345CA0(s32);
 
-typedef struct { u8 p0[0x288]; s32 f288; } T003E0660;
-extern T003E0660 D_003E0660;
 extern s128 D_00522EF0;
 extern s32 D_00535B60;
 
@@ -39,7 +38,7 @@ s128 func_00303FA8(s32 arg0, s32 arg1, s128 arg2) {
             M2C_FIELD(var_s1, s32 *, 0) = temp_v0_2;
             var_s1 += 4;
             func_00345CA0(temp_v0_2);
-            temp_v0_3 = var_s4 < D_003E0660.f288;
+            temp_v0_3 = var_s4 < D_003E0660.unk288;
             M2C_FIELD(var_s3, s32 *, 0) = 0;
             var_s4 += 1;
             M2C_FIELD(var_s2, s32 *, 0) = (s32) ((temp_v0_3 != 0) ? mode : 0);

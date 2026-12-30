@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 Sprite *func_0018A3F8(s32);
 void WinChkValid();
 s32 WinGetPriority(s32);

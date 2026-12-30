@@ -4,7 +4,7 @@
 
 #include "script_stack.h"
 #include "vu0.h"
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
+#include "pair64.h"
 s128 func_0016A658(s32, s32);
 s128 func_001DA888(s32);
 s128 func_001DA898(s32);

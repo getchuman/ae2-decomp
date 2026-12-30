@@ -33,13 +33,11 @@ extern s128 D_0051A590;
 extern s128 D_0051A5A0;
 extern s8 D_0051A5B0[];
 
-typedef union { Handle h; s128 v; } HandleBits;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 Handle func_00248AC0(s128 arg1) {
     Handle t = WinCreate((s32) WinProcQuery, vec_set(0.5f, 0.5f, 0.0f, 0.0f), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
     s32 o = WinGetLocalMem((s32) &t);
     s32 i;
-    VU a, b;
+    VecUnion a, b;
     WinSetRegularDrawKick((s32) &t, 0, 0);
     M2C_FIELD(o, s32 *, 0) = 0;
     M2C_FIELD(o, s16 *, 0x1B0) = 0;

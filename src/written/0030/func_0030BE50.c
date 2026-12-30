@@ -42,7 +42,7 @@ void func_00345208(int, int, float, int);
 
 #define ARG(n) (low_float(script_arg(n)) * 10.0f)
 
-s128 func_0030BE50(int id, void *obj) {
+s128 func_0030BE50(int id, void *obj, s128 unused) {
     s128 corners[4], hit, normal;
     int i;
     float x, z, radius;

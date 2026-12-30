@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 WinGetLocalMem(s32);
 void func_0026A5B0(s32, s128, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */

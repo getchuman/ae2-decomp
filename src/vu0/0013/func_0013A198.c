@@ -11,7 +11,6 @@ s128 func_0017C378(s128, s128);
 s128 func_0017C3B0(s128, s128);
 f32 func_0017C480(s128, s128);
 f32 func_0017C4C0(s128, s128);
-extern f32 D_0052CF10;
 
 void func_0013A198(s32 arg0, f32 fparg0) {
     f32 temp_f0;
@@ -43,7 +42,7 @@ block_6:
 block_9:
     var_f0 = func_0017C480(temp_s1, temp_a1);
 block_10:
-    if (var_f0 < D_0052CF10) {
+    if (var_f0 < 0.01f) {
         goto block_12;
     }
     goto block_15;

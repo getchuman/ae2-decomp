@@ -1,11 +1,11 @@
 #include "common.h"
+#include "handle.h"
 #include "mmi.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void WinPostMsg(Pair64 *, s128, s32, s128);
 extern s128 D_005177A0[];
 
-void func_002289E8(Pair64 *arg0) {
-    Pair64 c = *arg0;
+void func_002289E8(Handle c) {
     WinPostMsg(&c, D_005177A0[0], 6, vec_words(1, 0, 0, 0));
 }

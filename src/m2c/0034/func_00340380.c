@@ -6,7 +6,7 @@ void func_001DBA58(s32, s32, s64);
 void func_00339AB0(s32, s32, s32, s32);
 s32 func_00339FC0(void);
 
-s128 func_00340380(s32 arg0, s32 obj) {
+s128 func_00340380(s32 arg0, s32 obj, s128 unused) {
     s32 a;
     s32 b;
 

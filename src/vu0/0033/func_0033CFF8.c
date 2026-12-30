@@ -12,7 +12,7 @@ s32 func_001DA650(s128);
 s32 func_001C5530(s32, s32, s128);
 void func_003382C8(s32, s32);
 
-s128 func_0033CFF8(s32 arg0, s32 arg1) {
+s128 func_0033CFF8(s32 arg0, s32 arg1, s128 unused) {
     s128 v;
     func_00338300(arg0, arg1, 0x3FF);
     v = script_arg(0xA);

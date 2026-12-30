@@ -58,7 +58,7 @@ s32 func_001DD958(s32 arg0, s32 arg1) {
         f32 fraction = duration;
         register s128 position __asm__("$4");
         register f32 peak __asm__("$f3");
-        register s128 drift __asm__("$2");
+        s128 drift;
         register f32 height __asm__("$f1");
         f32 scale;
         __asm__("" : "+f"(elapsed), "+f"(fraction) : : "memory");

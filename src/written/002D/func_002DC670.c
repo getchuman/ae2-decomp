@@ -36,7 +36,7 @@ void func_002DC670(s32 arg0) {
     s128 pos;
     s128 delta;
     f32 speed;
-    register s32 segment __asm__("$17");
+    s32 segment;
     void *body;
     void *target;
     temp_f20 = 0.01f;

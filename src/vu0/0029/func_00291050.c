@@ -4,8 +4,8 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "globals/D_005DF420.h"
 typedef struct { u8 p[0x58]; s8 on; u8 q[0x77]; } Slot;
-typedef struct { f32 a, b; s32 c; s32 id[3]; s32 u[2]; s128 at[3]; } State;
 s128 func_0028EF18(Slot *, s32, s128);
 void func_00327198(s32);
 s128 func_003271E0(s32) __attribute__((pure));
@@ -14,7 +14,6 @@ extern s32 D_003B2104[];
 extern s32 D_005358A0;
 extern s32 D_005358A4;
 extern Slot D_005DC020[];
-extern State D_005DF420;
 
 s128 func_00291050(u32 arg0) {
     s32 arg0_ = arg0;
@@ -38,26 +37,26 @@ s128 func_00291050(u32 arg0) {
     {
         if (0 == D_003B2104[0])
         {
-            D_005DF420.a = float_max(D_005DF420.a - 1.0f, 0.0f);
-            if (D_005DF420.a == 0.0f)
+            D_005DF420.unk0 = float_max(D_005DF420.unk0 - 1.0f, 0.0f);
+            if (D_005DF420.unk0 == 0.0f)
             {
-                D_005DF420.c = 0;
+                D_005DF420.unk8 = 0;
             }
-            D_005DF420.b = float_min(3.0f * (0.008333333f * D_005DF420.a), 10.0f);
+            D_005DF420.unk4 = float_min(3.0f * (0.008333333f * D_005DF420.unk0), 10.0f);
         }
         for (tmp39 = 0; tmp39 < 3; tmp39++)
         {
-            if (0 != func_00327200(D_005DF420.id[tmp39]))
+            if (0 != func_00327200(D_005DF420.unkC[tmp39]))
             {
-                if (0 < D_005DF420.id[tmp39])
+                if (0 < D_005DF420.unkC[tmp39])
                 {
-                    func_00327198(D_005DF420.id[tmp39]);
+                    func_00327198(D_005DF420.unkC[tmp39]);
                 }
-                D_005DF420.id[tmp39] = -1;
+                D_005DF420.unkC[tmp39] = -1;
             }
             else
             {
-                D_005DF420.at[tmp39] = func_003271E0(D_005DF420.id[tmp39]);
+                D_005DF420.unk20[tmp39] = func_003271E0(D_005DF420.unkC[tmp39]);
             }
         }
     }
@@ -65,10 +64,10 @@ s128 func_00291050(u32 arg0) {
     {
         for (tmp77 = 0; 3 > tmp77; tmp77++)
         {
-            if (D_005DF420.id[tmp77] > 0)
+            if (D_005DF420.unkC[tmp77] > 0)
             {
-                func_00327198(D_005DF420.id[tmp77]);
-                D_005DF420.id[tmp77] = -1;
+                func_00327198(D_005DF420.unkC[tmp77]);
+                D_005DF420.unkC[tmp77] = -1;
             }
         }
     }

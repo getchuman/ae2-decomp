@@ -3,8 +3,6 @@
 #include "vu0.h"
 #include "mmi.h"
 #include "handle.h"
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 WinGetLocalMem(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 extern s32 D_0048D830[];
@@ -17,7 +15,7 @@ extern volatile s32 D_0053572C;
 extern s32 D_005D60A0[];
 void func_0024B3D0(s128, s128, s32, s128);
 void func_0024B318(s32, s128, s128);
-s32 func_0025EF60(H2 a, s128 arg1, s32 arg2) {
+s32 func_0025EF60(HandleWide a, s128 arg1, s32 arg2) {
     s32 x;
 
     switch (func_0024B140((s32) &a, (s32) D_0048D830, arg1, arg2, 3)) {

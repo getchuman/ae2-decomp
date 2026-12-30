@@ -13,7 +13,7 @@ extern M2C_UNK D_003E0660[];
 void func_0020C170(s32 arg0, s32 arg1, s32 arg2) {
     s32 p, i;
     /* Retain the table base before applying the offset. */
-    register s32 base __asm__("$3");
+    s32 base;
     func_0020C0B8();
     i = func_0020C0C0(arg0, arg1, arg2);
     base = (s32) D_003E0660;

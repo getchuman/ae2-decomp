@@ -36,7 +36,6 @@ extern s128 D_0051C7A0;
 extern s128 D_0051C7B0;
 extern s32 D_00535750;
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 static inline void *slot(void *pool, s32 offset) {
     s32 index = offset;
     return pool + index;
@@ -76,10 +75,10 @@ Handle func_00263988(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (temp_v1 < 0x100) {
         f32 fraction = (f32) temp_v1;
         f32 divisor = 25.0f;
-        temp_v0 = vec_sub(M2C_FIELD(arg1, Vector *, 0x34E0).q, M2C_FIELD(arg1, Vector *, 0x34D0).q);
+        temp_v0 = vec_sub(M2C_FIELD(arg1, VecUnion *, 0x34E0).v, M2C_FIELD(arg1, VecUnion *, 0x34D0).v);
         fraction /= divisor;
         v_40.v = temp_v0;
-        temp_a1 = vec_add(M2C_FIELD(arg1, Vector *, 0x34D0).q, vec_scale(temp_v0, fraction));
+        temp_a1 = vec_add(M2C_FIELD(arg1, VecUnion *, 0x34D0).v, vec_scale(temp_v0, fraction));
         v_30.v = temp_a1;
         if (arg2 == 0x2A37A) {
             period = 6;

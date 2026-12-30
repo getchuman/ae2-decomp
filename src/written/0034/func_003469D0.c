@@ -7,7 +7,7 @@ void func_003469D0(void)
     for (i = 0; i < 16; i++) {
         if (D_005E7D90[i].group.active) {
             for (j = 0; j < D_005E7D90[i].group.count; j++) {
-                Track *track = &D_005E7D90[i].group.tracks[j];
+                GroupTrack *track = &D_005E7D90[i].group.tracks[j];
                 if (track->keys) {
                     f32 frame = track->frame + track->speed;
                     s32 k;

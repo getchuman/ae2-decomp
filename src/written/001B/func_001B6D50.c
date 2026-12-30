@@ -14,6 +14,7 @@ extern List D_005405C0;
 extern s8 D_003B20B1[];
 
 s32 func_001B6D50(s32 id) {
+    Bucket *t0;
     s32 i;
     s32 j;
     Bucket *b;
@@ -30,10 +31,9 @@ s32 func_001B6D50(s32 id) {
             }
         }
     }
-    b = &list->buckets[list->current];
+    t0 = &list->buckets[list->current];
     {
-        /* Match the destination register for the append. */
-        register Bucket *dest __asm__("$3") = b;
+        Bucket *dest = t0;
         dest->ids[dest->count++] = id;
     }
     return 0;

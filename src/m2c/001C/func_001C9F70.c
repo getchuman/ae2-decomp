@@ -24,7 +24,6 @@ typedef struct {
 extern Fade D_003ED470;
 extern u32 D_003B20E4[];
 extern f32 D_003DD270[];
-extern f32 D_0052E0BC;
 
 void func_0019FAE8(s32);
 void func_00192E70(s32);
@@ -84,7 +83,7 @@ s32 func_001C9FD8(void) {
             scale = 0.0f;
         }
         D_003DD270[4] = 256.0f;
-        scale *= D_0052E0BC;
+        scale *= 0.01f;
         D_003DD270[5] = scale * 224.0f;
         func_0019FAE8(0);
         func_00192E70(110);

@@ -5,14 +5,14 @@
 s128 func_001DA888(void *);
 s32 func_001DA8C8(s32);
 void func_00272058(f32, f32, f32, s32);
-void func_00272070(s32, s128, f32, f32, f32, f32);
+void func_00272070(f32, f32, f32, f32, s32, s128);
 void func_002D63F0(s32, s32);
 s32 func_002D6450(s32, s32);
 s128 func_00338108(s32, s32);
 void func_00339388(s32, s32, s32);
 s32 func_0033B780(s32);
 
-s128 func_002D6150(s32 arg0, s32 arg1) {
+s128 func_002D6150(s32 arg0, s32 arg1, s128 unused) {
     f32 temp_f15;
     /* Matching device: a0 carries the target across the float test, and
      * v1 holds the offset and then the address of each slot flag. */
@@ -78,7 +78,7 @@ s128 func_002D6150(s32 arg0, s32 arg1) {
                         if (temp_f15 == 0.0f) {
                             func_00272058(M2C_FIELD(arg1, f32 *, 0x3CC), M2C_FIELD(arg1, f32 *, 0x3D0), (f32) M2C_FIELD(arg1, s32 *, 0x3DC), target);
                         } else {
-                            func_00272070(target, M2C_FIELD(group, s128 *, 0x10), M2C_FIELD(arg1, f32 *, 0x3CC), M2C_FIELD(arg1, f32 *, 0x3D0), (f32) M2C_FIELD(arg1, s32 *, 0x3DC), temp_f15);
+                            func_00272070(M2C_FIELD(arg1, f32 *, 0x3CC), M2C_FIELD(arg1, f32 *, 0x3D0), (f32) M2C_FIELD(arg1, s32 *, 0x3DC), temp_f15, target, M2C_FIELD(group, s128 *, 0x10));
                         }
                         func_002D63F0((s32) group, (s32) node);
                     }

@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 s128 func_001B79C0(s32);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002C3258(s32);
 void func_002C5DE0(s32, s32, s32, s32, s32, f32);
 void func_002C5F90(s32, s128, f32);
@@ -30,7 +30,7 @@ void func_002CEE10(s32 arg0) {
     if (M2C_FIELD(arg0, s8 *, 0x200) != 0) {
         func_002C5DE0(arg0, (s32) (void *)D_004D5E80, 3, 0, 5, 1.0f);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), s32 *, 0) = -1;
-        func_0029BC90(func_002C3258(0), 0xEB, 5, 0.25f);
+        func_0029BC90(func_002C3258(0), 0xEB, 0.25f, 5);
     }
     temp_f1 = M2C_FIELD(arg0, f32 *, 0x208);
     if ((temp_f1 >= 62.0f) && (temp_f1 < 77.0f)) {

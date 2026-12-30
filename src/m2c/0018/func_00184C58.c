@@ -4,7 +4,7 @@
 s32 func_00342F38(s128);
 s32 func_00342F70(s32);
 
-s32 func_00184C58(s32 arg0, s32 arg1, f32 fparg0) {
+s32 func_00184C58(s32 arg0, f32 fparg0, s32 arg1) {
     f32 temp_f0;
     f32 temp_f2;
     s32 var_v1;

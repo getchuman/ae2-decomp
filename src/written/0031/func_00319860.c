@@ -3,7 +3,7 @@
 void func_0033A390(s32, s32);
 s32 func_0033ABF8(s32, s32);
 
-s128 func_00319860(s32 arg0, s32 arg1) {
+s128 func_00319860(s32 arg0, s32 arg1, s128 unused) {
     func_0033A390(arg0, arg1);
     if ((func_0033ABF8(arg0, arg1) & 1) == 0) return 0;
     {

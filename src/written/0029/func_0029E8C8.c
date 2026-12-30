@@ -15,8 +15,6 @@ s32 func_00348A68(s32);
 
 extern s8 D_0053592E;
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 void func_0029E8C8(void) {
     u8 sp[0x40] __attribute__((aligned(16)));
     s128 temp_a0;
@@ -42,20 +40,20 @@ void func_0029E8C8(void) {
         func_00348A68(temp_s1);
     }
     func_002837B8(4);
-    temp_v1 = vec_scale(M2C_FIELD(temp_v0, Vector *, 0x840).q, 1.1f);
+    temp_v1 = vec_scale(M2C_FIELD(temp_v0, VecUnion *, 0x840).v, 1.1f);
     temp_v1_2 = vec_with_w(temp_v1, 0.0f);
     temp_v0_2 = ppacw_0b(ppacw_0b(1.0f));
     temp_a0 = temp_v1_2;
-    M2C_FIELD(sp, Vector *, 0x0).q = temp_v0_2;
-    M2C_FIELD(sp, Vector *, 0x10).q = temp_v1_2;
+    M2C_FIELD(sp, VecUnion *, 0x0).v = temp_v0_2;
+    M2C_FIELD(sp, VecUnion *, 0x10).v = temp_v1_2;
     temp_v0_3 = vec_cross_arg(temp_v0_2, temp_a0);
-    M2C_FIELD(sp, Vector *, 0x20).q = temp_v0_3;
-    M2C_FIELD(sp, Vector *, 0x20).q = vec_normalize(temp_v0_3);
-    pos = M2C_FIELD(temp_v0, Vector *, 0x6A0).q;
+    M2C_FIELD(sp, VecUnion *, 0x20).v = temp_v0_3;
+    M2C_FIELD(sp, VecUnion *, 0x20).v = vec_normalize(temp_v0_3);
+    pos = M2C_FIELD(temp_v0, VecUnion *, 0x6A0).v;
     low = pextlw(M2C_FIELD(temp_v0, f32 *, 0x8A4), pos);
     pos = pcpyud(pos, pos);
     pos = pcpyld(pos, low);
     w = vec_with_w(pos, 1.0f);
-    M2C_FIELD(sp, Vector *, 0x30).q = w;
+    M2C_FIELD(sp, VecUnion *, 0x30).v = w;
     func_001B9958((s32) sp, 5.9999996f, 0.4f);
 }

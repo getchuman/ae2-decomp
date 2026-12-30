@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "pair64.h"
 
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 typedef struct { s32 w[14]; } Words14;
 void func_00221A20(s32, s32);
 void func_00235F68(s32);

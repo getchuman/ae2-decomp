@@ -14,7 +14,7 @@ s32 func_00209468(s128, s128, s128, s128);
 extern s128 D_00510C40;
 extern s128 D_00510C50;
 extern s128 D_00510C60;
-s32 func_00192278(f32, s128, s128, s128, s128);
+s32 func_00192278(s128, s128, s128, f32, s128);
 
 /* Matching device: the pointer is extracted with a scalar OR from the 128-bit script value. */
 static inline void *script_pointer(s128 value) {
@@ -82,7 +82,7 @@ void func_001DBFF0(s32 arg0, s32 arg1) {
         __asm__("pcpyld %0,$0,%1" : "=r"(y) : "r"(y));
         M2C_FIELD(arg1, s128 *, 0x20) = y;
     }
-    M2C_FIELD(arg1, s32 *, 4) = func_00192278(2.0f, D_00510C60, at, negate_direction(vec_normalize(velocity)), 0);
+    M2C_FIELD(arg1, s32 *, 4) = func_00192278(D_00510C60, at, negate_direction(vec_normalize(velocity)), 2.0f, 0);
     func_001B79C0(0x64);
     func_001B79C0(0x183);
 }

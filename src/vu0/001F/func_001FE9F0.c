@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-s32 func_001D3428(f32, s128, s32, s32, s32);
+s32 func_001D3428(s128, f32, s32, s32, s32);
 s32 func_001DB9E0(s32);
 void func_001DFEF0(s32, s128, s32);
 void func_001E0DD0(s32);
@@ -33,7 +33,7 @@ static inline void func_001E3308_inline(s32 a0, s128 a1, s128 a2) {
 }
 
 static inline s32 func_001D3428_inline(s128 a0, s32 a1, s32 a2, s32 a3, f32 a4) {
-    return func_001D3428(a4, a0, a1, a2, a3);
+    return func_001D3428(a0, a4, a1, a2, a3);
 }
 
 static inline s32 func_002087A8_inline(s32 a0) {

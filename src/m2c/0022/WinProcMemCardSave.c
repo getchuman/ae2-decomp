@@ -3,10 +3,9 @@
 #include "vu0.h"
 #include "mmi.h"
 #include "any_field.h"
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
+#include "handle.h"
 s32 func_00249FA0(s32, s32, s32, s32);
-H2 WinAllocLocalMem(s32, s32);
+HandleWide WinAllocLocalMem(s32, s32);
 s32 WinGetLocalMem(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
@@ -20,11 +19,11 @@ extern s32 D_005166A0[];
 void func_002215A0(s32);
 void func_002212E0(s32, s32);
 
-void WinProcMemCardSave(H2 a, s128 arg1, s32 arg2, s128 arg3) {
+void WinProcMemCardSave(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     switch (func_0024B140((s32) (&a), (s32) D_003EF5C0, arg1, arg2, 5)) {
         case 2:
         {
-            H2 h;
+            HandleWide h;
             s32 n;
             h = WinAllocLocalMem((s32) (&a), 0x4040);
             n = func_00249FA0((s32) (&h), (s32) D_00516668, 0x167, (s32) D_00516678);

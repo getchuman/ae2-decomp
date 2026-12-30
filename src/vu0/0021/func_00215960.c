@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_00214458(s32);
 void func_00214938(s32, s32);
 void func_00214948(s32, s32);
@@ -13,7 +13,6 @@ void func_0026A3F8(s32, s32);
 Pair64 func_0026B108(s32);
 void func_0026B3B8(s32, s128);
 void func_0026B630(s32, f32);
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 void func_00215960(s32 arg0) {
   s32 t0;
@@ -26,8 +25,8 @@ void func_00215960(s32 arg0) {
   switch (temp_v1) {
     case 0x64:
       M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
-      M2C_FIELD(arg0, Vector *, 0x20).q = vec_set(751.3567f, 3.0f, -274.32276f, 0.0f);
-      M2C_FIELD(arg0, Vector *, 0x30).q = vec_set(294.694f, -13.0f, -315.32276f, 0.0f);
+      M2C_FIELD(arg0, VecUnion *, 0x20).v = vec_set(751.3567f, 3.0f, -274.32276f, 0.0f);
+      M2C_FIELD(arg0, VecUnion *, 0x30).v = vec_set(294.694f, -13.0f, -315.32276f, 0.0f);
       if (M2C_FIELD(arg0, s32 *, 0xC) == 0x14) {
       c_0 = func_0026B108(func_00224510((M2C_FIELD(arg0, s32 *, 0x2B4) == 0) ? (0x7F) : (0x80)));
       {
@@ -48,10 +47,10 @@ void func_00215960(s32 arg0) {
     case 0x67:
       temp_v0_2 = vec_set(282.35672f, 3.0f, -274.32276f, 0.0f);
       v_10.v = temp_v0_2;
-      temp_v0_3 = vec_add(M2C_FIELD(arg0, Vector *, 0x20).q, vec_scale(vec_sub(temp_v0_2, M2C_FIELD(arg0, Vector *, 0x20).q), 0.04f));
-      M2C_FIELD(arg0, Vector *, 0x20).q = temp_v0_3;
+      temp_v0_3 = vec_add(M2C_FIELD(arg0, VecUnion *, 0x20).v, vec_scale(vec_sub(temp_v0_2, M2C_FIELD(arg0, VecUnion *, 0x20).v), 0.04f));
+      M2C_FIELD(arg0, VecUnion *, 0x20).v = temp_v0_3;
       if (vec_x(vec_distance(v_10.v, temp_v0_3)) < 0.2f) {
-      M2C_FIELD(arg0, Vector *, 0x20).q = v_10.v;
+      M2C_FIELD(arg0, VecUnion *, 0x20).v = v_10.v;
       func_00214948(arg0, 0x99395);
     }
       break;

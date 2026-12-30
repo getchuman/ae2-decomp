@@ -15,7 +15,7 @@ extern u8 D_00503330[];
 #define HEIGHT M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).f[1]
 #define FIELD(type, offset) M2C_MEMBER(obj, type *, offset)
 
-s128 func_0030C910(int id, void *obj) {
+s128 func_0030C910(int id, void *obj, s128 unused) {
     int kind, flags;
     int disabled = FIELD(int, 0x2C4) & 2;
     if (disabled) {

@@ -10,7 +10,7 @@ s32 func_00137E30(s32, s32);
 void func_00138470(s32, s128);
 void func_00139768(s32);
 s32 func_001397C8(s32, s128, f32);
-void func_001398A8(s32, s128, s32, f32);
+void func_001398A8(s32, s128, f32, s32);
 s32 func_00139998(s32);
 void func_0014DEA0(s32);
 s32 func_0014E040(s32);
@@ -82,7 +82,7 @@ void func_0014B8D8(s32 arg0, s32 arg1) {
         }
         break;
     case 4:
-        func_001398A8(temp_s1, M2C_FIELD(arg1, s128 *, 0x5C0), 0, M2C_FIELD(arg1, f32 *, 0x60));
+        func_001398A8(temp_s1, M2C_FIELD(arg1, s128 *, 0x5C0), M2C_FIELD(arg1, f32 *, 0x60), 0);
         temp_v0_2 = (s128) 0;
         func_00138470(temp_s1, vec_with_z(temp_v0_2, 1.0f));
         if (M2C_FIELD(arg1, s32 *, 0x46C) != 1) {

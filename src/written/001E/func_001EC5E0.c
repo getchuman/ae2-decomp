@@ -72,7 +72,7 @@ s32 func_001EC5E0(s32 obj) {
         pos = func_00207D60(body);
         __asm__("" : "+r"(pos));
         {
-            register s128 start __asm__("$4");
+            s128 start;
             start = ground_from(pos, 35.0f);
             __asm__("" : "+r"(start));
             M2C_FIELD(w, s128 *, 0) = start;

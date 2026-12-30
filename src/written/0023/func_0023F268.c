@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_0023F0E8(s32);
 void func_00241D78(s32, s128);
 void func_0026A918(s32, s32, s128);

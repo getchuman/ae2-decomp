@@ -4,11 +4,11 @@
 #include "vu0.h"
 #include "messages.h"
 
-s32 func_001D3428(s128, s32, s32, s32, f32);
+s32 func_001D3428(s128, f32, s32, s32, s32);
 
 s32 func_001C6028(s128 arg0, s128 arg1, s64 arg2, s32 arg3, f32 arg4) {
     s64 list[32];
-    s32 n = func_001D3428(arg0, 0x10, list, 32, arg4);
+    s32 n = func_001D3428(arg0, arg4, 0x10, list, 32);
     s32 i;
 
     for (i = 0; i < n; i++) {

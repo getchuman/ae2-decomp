@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 s32 func_001D3CE0(s128, s128, s32, s32, s32, s64);
-void func_0029BC90(s32, s32, s32, f32);
+void func_0029BC90(s32, s32, f32, s32);
 s32 func_002A2A88(s32, s32);
 s32 func_002C3258(s32);
 void func_002C49A8(s32);
@@ -73,7 +73,7 @@ void func_002CDD50(s32 self) {
             M2C_FIELD(self, f32 *, 0x250) = M2C_FIELD(self, f32 *, 0x258) = 0.0f;
             M2C_FIELD(self, f32 *, 0x234) = height;
             func_002C5DE0(self, (s32)D_004D5E80, 3, 0, 0, 1.0f);
-            func_0029BC90(func_002C3258(0), 0xEB, 5, 0.25f);
+            func_0029BC90(func_002C3258(0), 0xEB, 0.25f, 5);
         }
     } else {
         func_002CE9B0(self);

@@ -11,7 +11,7 @@ void func_00267240(void *);
 void func_00267CD0(s32, s32);
 void func_00267FF8(s32);
 void func_00268470(s32, s32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 f32 func_002C3F00(u32);
 
 extern M2C_UNK D_0051CF80[];
@@ -42,7 +42,7 @@ void func_00266538(s32 arg0) {
     high = pcpyud(low, low);
     id = low_word(func_001AD390(data, unit, zero, pcpyld(high, prot3w(pextlw(five, low)))));
     M2C_FIELD(arg0, s32 *, 0x14) = id;
-    func_00270608(id, 0, 0.0f);
+    func_00270608(id, 0.0f, 0);
     M2C_FIELD(arg0, s128 *, 0x30) = (s128) M2C_FIELD(arg0, s128 *, 0x40);
     M2C_FIELD(arg0, s128 *, 0x20) = vec_unit_w();
     M2C_FIELD(arg0, s128 *, 0x2B0) = (s128) M2C_FIELD(arg0, s128 *, 0x50);

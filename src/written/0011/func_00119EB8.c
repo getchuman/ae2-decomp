@@ -7,7 +7,7 @@ s32 func_001FEE50(s32) __attribute__((pure));
 #include "vu0.h"
 s32 func_001FE678(s32);
 s128 func_00207D60(s32);
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 extern s128 D_004E6C50;
 
 typedef struct { s32 w[4]; } Words;
@@ -27,7 +27,7 @@ s32 func_00119EB8(s32 arg0) {
     M2C_FIELD(actor, s128 *, 0) = params.q[0];
     position = func_00207D60(motion);
     effect = *basis;
-    id = func_00192278(effect, position, vec_axis_y(), (s128)0, 1.0f);
+    id = func_00192278(effect, position, vec_axis_y(), 1.0f, (s128)0);
     M2C_FIELD(actor, s32 *, 0x24) = 0;
     M2C_FIELD(actor, s32 *, 0x20) = id;
     M2C_FIELD(actor, s32 *, 0x28) = 0;

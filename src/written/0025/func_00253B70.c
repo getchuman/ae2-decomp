@@ -2,13 +2,11 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "globals/D_0048E300.h"
 
 s32 func_0024DB20(s32, s32);
 s128 func_0024DDD0(s32, s32);
 void func_0024F0A0(s32, s32, s32);
-
-typedef struct { u8 p0[0x36280]; s32 f36280; } T0048E300;
-extern T0048E300 D_0048E300;
 
 void func_00253B70(s32 arg0, s32 arg1) {
     s16 slot;
@@ -18,7 +16,7 @@ void func_00253B70(s32 arg0, s32 arg1) {
     s32 state;
     void *table;
 
-    if (D_0048E300.f36280 == 1) {
+    if (D_0048E300.unk36280 == 1) {
         return;
     }
     slot = M2C_FIELD(arg0, s16 *, 6);

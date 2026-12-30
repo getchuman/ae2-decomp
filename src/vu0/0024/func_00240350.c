@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "pair64.h"
 f32 func_001A2C40(f32);
 extern f32 D_00535598;
 extern f32 D_0053559C;
@@ -19,9 +20,6 @@ extern VecUnion D_0048C7C0;
 extern s128 D_0048C6F0[];
 extern s128 D_0048C7E0[];
 #include "script_stack.h"
-typedef struct {
-    s64 a, b;
-} Pair64;
 #define copy_pair(to, off) { s64 a_ = M2C_FIELD(arg0, s64 *, off); s64 b_ = M2C_FIELD(arg0, s64 *, off + 8); (to).a = a_; (to).b = b_; }
 
 void func_00240350(s32 arg0) {

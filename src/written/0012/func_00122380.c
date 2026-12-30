@@ -33,8 +33,7 @@ s32 func_00122380(s32 arg0, s32 arg1) {
     s32 data;
     s32 work;
     s32 state;
-    /* Matching device: keep the parameter block in s0 before the body lookup. */
-    register s32 params __asm__("$16");
+    s32 params;
     s32 body;
     s32 target;
     s32 next;

@@ -1,7 +1,7 @@
 #include "common.h"
 s32 func_0011B0A8(s32);
 s32 func_0011B150(s32, s32);
-s32 func_0011B6D0(void);
+s32 func_0011B6D0(s32);
 void func_001FEE88(s32, void *);
 s32 func_001FEEB8(s32, void *, void *, void *, void *, s32);
 extern char D_004E6D90[];

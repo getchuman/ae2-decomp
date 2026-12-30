@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "globals/D_00553730.h"
 s128 func_00202818(s32, s128, s128, s32, s32);
 s128 func_00207D60(s32);
 void func_00207D68(s32, s128);
@@ -10,11 +11,8 @@ f32 func_00207D80(s32);
 void func_00207E68(s32, f32);
 s32 func_002C3208(void);
 
-typedef struct { u8 pad[0x58]; f32 speed; s32 period; } Motion;
-extern Motion D_00553730;
-
 void func_001E4F60(s32 arg0, s32 arg1) {
-    Motion *params;
+    T00553730 *params;
     s128 target;
     VecUnion sp0;
     s128 sp10;

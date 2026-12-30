@@ -7,7 +7,7 @@
 #include "matrix_stack.h"
 
 s32 func_0012F5F8(s32, s128);
-s32 func_00192278(f32, s128, s128, s128, s128);
+s32 func_00192278(s128, s128, s128, f32, s128);
 s32 func_00192458(s32, s128, f32);
 s32 func_001B7E98(s128);
 s128 func_001DA888(s32);
@@ -107,6 +107,6 @@ void func_001FA0E0(s32 arg0, s32 arg1) {
     M2C_FIELD(shape, s32 *, 0x40) = number;
     M2C_FIELD(shape, s32 *, 0x48) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C0) = func_00342F70(number);
-    M2C_FIELD(arg1, s32 *, 0x1C4) = func_00192278(1.0f, M2C_FIELD(item, s128 *, 0xA0), at, vec_axis_y(), 0);
+    M2C_FIELD(arg1, s32 *, 0x1C4) = func_00192278(M2C_FIELD(item, s128 *, 0xA0), at, vec_axis_y(), 1.0f, 0);
     M2C_FIELD(arg1, s32 *, 0x1C8) = start_sound(M2C_FIELD(item, s128 *, 0x130), at);
 }

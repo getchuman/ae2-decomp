@@ -7,7 +7,7 @@
 s128 func_001383B8(s32);
 void func_00138408(s32, s128);
 void func_00139768(s32);
-void func_001398A8(f32, s32, s128, s32);
+void func_001398A8(s32, s128, f32, s32);
 void func_00139980(s32);
 s32 func_0013D1E0(s32);
 void func_00156898(s32, s32);
@@ -51,7 +51,7 @@ void func_001579D0(s32 arg0, s32 arg1) {
         turn = 3.1415926f / (360.0f / M2C_FIELD(arg1, f32 *, 0x18));
         dir = func_0017CAC8(dir, turn * sinf((f32) M2C_FIELD(arg1, s32 *, 0x414) * 0.01f));
         at = vec_add(at, dir);
-        func_001398A8(1.0f, model, at, 0);
+        func_001398A8(model, at, 1.0f, 0);
         func_00139768(model);
     } else if (M2C_FIELD(arg1, s32 *, 4) != 0xA) {
         func_00139980(model);

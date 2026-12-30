@@ -4,7 +4,7 @@
 
 s32 func_001C72A8(void);
 s32 func_0026F598(s32);
-s32 func_00270608(s32, s32, f32);
+s32 func_00270608(s32, f32, s32);
 void func_00270E38(s32, s32);
 void func_0033C1B8(s32, s32);
 
@@ -20,7 +20,7 @@ s128 func_0032DD70(s32 arg0, s32 arg1, s128 arg2) {
         func_00270E38(temp_v0, -2);
         func_0026F598(M2C_FIELD(arg1, s32 *, 0x574));
         M2C_FIELD(arg1, s32 *, 0x574) = -1;
-        func_00270608(-2, 0, 0.9f);
+        func_00270608(-2, 0.9f, 0);
     }
     return 0;
 }

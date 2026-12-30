@@ -32,7 +32,7 @@ typedef struct {
 } Grid;
 
 s128 func_00201CE8(s32);
-s32 func_001D3428(s128, s32, s64 *, s32, f32);
+s32 func_001D3428(s128, f32, s32, s64 *, s32);
 s32 func_001DB9E0(s32);
 void func_00201BD8(s32, s128 *, s128 *, f32 *, f32 *);
 s32 func_002020C8(s32, s128, f32);
@@ -46,9 +46,9 @@ static inline s32 skip_area(s32 area, s64 *entries) {
     s32 result;
     s128 pos = func_00201CE8(area);
     s32 count;
-    register f32 zero __asm__("$f12") = 0.0f;
+    f32 zero = 0.0f;
 
-    count = func_001D3428(pos, 0x80, entries, 32, zero);
+    count = func_001D3428(pos, zero, 0x80, entries, 32);
     if (count > 0) {
         list = entries;
         do {
@@ -88,7 +88,7 @@ void func_001F5720(Grid *grid) {
         z = z0;
         while (z < endZ && grid->count < 32) {
             s128 pos;
-            register f32 mid __asm__("$3");
+            f32 mid;
             register s128 origin __asm__("$2");
             register s128 upper __asm__("$16");
             pos = vec_add(SCALE(D_00512760[0], x), SCALE_Z(D_00512760[2], z));

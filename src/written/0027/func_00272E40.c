@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "globals/D_004D08F0.h"
 
 s32 func_0019BB00(void);
 f32 func_001A2C40(f32);
@@ -23,8 +24,6 @@ void func_00275BB8(s32);
 void *func_002C3258(s32);
 
 extern f32 D_003E01F0[];
-typedef struct { u8 p0[0x60]; s32 f60; s32 f64; } T004D08F0;
-extern T004D08F0 D_004D08F0;
 extern M2C_UNK D_005D6650[];
 extern M2C_UNK D_005D6660[];
 
@@ -74,8 +73,8 @@ void func_00272E40(s32 arg0) {
     block_13:
         func_00273378(arg0);
         if (mode == 0xF) {
-            D_004D08F0.f60 = 0x64;
-            D_004D08F0.f64 = 0;
+            D_004D08F0.unk60 = 0x64;
+            D_004D08F0.unk64 = 0;
         }
         func_00273E20(arg0);
         if (func_0019BB00() == 3) {

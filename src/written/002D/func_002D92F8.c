@@ -34,7 +34,7 @@ static inline s128 *arg_ptr(s32 i) {
     return &stack->stack[i + stack->saved[stack->depth - 1]];
 }
 
-s128 func_002D92F8(s32 arg0, void *arg1) {
+s128 func_002D92F8(s32 arg0, void *arg1, s128 unused) {
     s32 var_a0;
     f32 temp_f1;
     s128 temp_a1_5;

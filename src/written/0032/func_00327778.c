@@ -30,7 +30,7 @@ extern s32 D_0053670C;
 extern s32 D_00536710;
 
 
-s128 func_00327778(s32 arg0, s32 arg1) {
+s128 func_00327778(s32 arg0, s32 arg1, s128 unused) {
     s32 temp_s0;
     s32 temp_s0_2;
     s32 temp_v0_2;

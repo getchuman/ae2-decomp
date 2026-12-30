@@ -2,14 +2,13 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "globals/D_003E0660.h"
 void func_00306100(s32);
 s128 func_003076A8(s32, s32);
 s128 func_003078C0(s32);
 s32 func_00308418(s128);
 s128 func_00308488(s32);
 
-typedef struct { u8 p0[0x4]; s32 f4; u8 p1[0x10]; s32 f18; } T003E0660;
-extern T003E0660 D_003E0660;
 typedef struct { int key, value; } Entry;
 extern Entry D_004D7DB0[];
 typedef struct {
@@ -38,8 +37,8 @@ void func_00307418(int unused, Object *obj) {
         /* Matching device: allow the early exit to restore s0 in a normal branch delay slot. */
         __asm__("" ::: "$16");
         func_00306100((int)obj);
-        FIELD(0xF50) = D_003E0660.f18;
-        if (D_003E0660.f4 >= 3) {
+        FIELD(0xF50) = D_003E0660.unk18;
+        if (D_003E0660.unk4 >= 3) {
             FIELD(0xF50) = 29;
         }
         timer = ++FIELD(0xAC8);

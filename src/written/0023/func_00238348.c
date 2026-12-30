@@ -15,8 +15,6 @@ extern s128 D_00519170;
 extern s128 D_00519180;
 extern s128 D_00519190;
 
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
-
 Handle func_00238348(s128 arg1, s128 arg2, s128 arg3) {
   Handle t;
   /* Matching device: preserve the local copy of the incoming vector. */
@@ -35,8 +33,8 @@ Handle func_00238348(s128 arg1, s128 arg2, s128 arg3) {
   func_00238658(&t, D_00519180);
   M2C_FIELD(o, s32 *, 0x94) = 0;
   M2C_FIELD(o, s32 *, 0x98) = 0;
-  M2C_FIELD(o, VU *, 0x220).v = D_00519190;
-  M2C_FIELD(o, VU *, 0x240).f[0] = 0.0f;
+  M2C_FIELD(o, VecUnion *, 0x220).v = D_00519190;
+  M2C_FIELD(o, VecUnion *, 0x240).f[0] = 0.0f;
   M2C_FIELD(o, f32 *, 0x244) = 0.0f;
 
   return t;

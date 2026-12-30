@@ -8,7 +8,7 @@
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
 s32 func_001CFAD8(s32, s32);
-s32 func_001D3428(s128, s32, s32, s32, f32);
+s32 func_001D3428(s128, f32, s32, s32, s32);
 s32 func_001D3CE0(s128, s128, s32, s32, s32, s64);
 s32 func_001DB9E0(s32);
 s128 func_00207D68(s32, s128);
@@ -44,7 +44,7 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
     s32 flags;
     s32 mask;
     s32 i;
-    register s32 blocked __asm__("$3");
+    s32 blocked;
     s64 entry;
     s128 delta, before, after;
     s128 first;
@@ -133,7 +133,7 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
                     }
                 }
                 cursor = (sp + 0x20);
-                count = func_001D3428(midpoint, 0x80, (s32) cursor, 0x20, 0.0f);
+                count = func_001D3428(midpoint, 0.0f, 0x80, (s32) cursor, 0x20);
                 if (count > 0) do {
                     entry = *(s64 *)cursor;
                     cursor += 8;

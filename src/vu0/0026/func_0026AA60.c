@@ -1,12 +1,12 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 s32 WinGetLocalMem(Pair64 *);
 
-void func_0026AA60(Pair64 *arg0, s128 arg1) {
-    Pair64 c = *arg0;
+void func_0026AA60(Handle c, s128 arg1) {
     VecUnion v;
     s32 p = WinGetLocalMem(&c);
     v.v = arg1;

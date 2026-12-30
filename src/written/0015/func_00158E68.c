@@ -13,7 +13,7 @@ extern void func_001DAC18(void *);
 extern void func_0013E238(Task *, void *, s128, s128, s32);
 extern void func_0013E860(Task *, f32);
 
-s128 func_00158E68(void *obj) {
+s128 func_00158E68(void *obj, s128 unused) {
     Task *t = func_001DA910(obj, sizeof(Task));
     ScriptStack *s = D_003B2140[0];
     t->state = 0;

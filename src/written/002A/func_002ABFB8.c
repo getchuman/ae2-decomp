@@ -17,8 +17,6 @@ extern s32 D_005366AC;
 extern f32 D_005366B0;
 extern s32 D_005366B4;
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 s32 func_002ABFB8(s32 arg0, s128 arg1) {
     u8 sp[0x10] __attribute__((aligned(16)));
     s128 value;
@@ -31,18 +29,18 @@ s32 func_002ABFB8(s32 arg0, s128 arg1) {
     if (temp_v0 == 0) {
         return 1;
     } else {
-        func_001945A0(M2C_FIELD(arg0, Vector *, 0xA80).q);
-        M2C_FIELD(arg0, Vector *, 0xA80).q = 0;
-        M2C_FIELD(sp, Vector *, 0x0).q = 0;
+        func_001945A0(M2C_FIELD(arg0, VecUnion *, 0xA80).v);
+        M2C_FIELD(arg0, VecUnion *, 0xA80).v = 0;
+        M2C_FIELD(sp, VecUnion *, 0x0).v = 0;
         func_00394048((char *)sp, D_0051F4B0, M2C_FIELD(temp_v0, s32 *, 0x40));
-        value = M2C_FIELD(sp, Vector *, 0).q;
+        value = M2C_FIELD(sp, VecUnion *, 0).v;
         M2C_FIELD(arg0, s32 *, 0xA78) = 1;
-        M2C_FIELD(arg0, Vector *, 0xA80).q = value;
+        M2C_FIELD(arg0, VecUnion *, 0xA80).v = value;
         M2C_FIELD(arg0, f32 *, 0xA7C) = 80.0f;
         func_00194018(value, 0.5f, 0.5f);
-        D_005366AC = func_00194770(M2C_FIELD(sp, Vector *, 0x0).q);
-        func_00194AB0(M2C_FIELD(sp, Vector *, 0x0).q);
-        func_001949C8(M2C_FIELD(sp, Vector *, 0x0).q, 1.0f);
+        D_005366AC = func_00194770(M2C_FIELD(sp, VecUnion *, 0x0).v);
+        func_00194AB0(M2C_FIELD(sp, VecUnion *, 0x0).v);
+        func_001949C8(M2C_FIELD(sp, VecUnion *, 0x0).v, 1.0f);
         start = -1.0f;
         temp_v0_2 = M2C_FIELD(temp_v0, s32 *, 0x40);
         var_a0 = -1;
@@ -70,7 +68,7 @@ s32 func_002ABFB8(s32 arg0, s128 arg1) {
             break;
         }
         if (var_a0 == -1) {
-            switch ((s8) vec_from_byte(M2C_FIELD(temp_v0, Vector *, 0x60).q, 0)) {
+            switch ((s8) vec_from_byte(M2C_FIELD(temp_v0, VecUnion *, 0x60).v, 0)) {
             case 'y':
                 var_a0 = 0x36;
                 break;

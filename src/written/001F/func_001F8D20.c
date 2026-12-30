@@ -17,7 +17,7 @@ s32 func_003480D0(s128);
 s32 func_001B7A88(s32, s128, f32);
 s32 func_002812C0(s128, s128, s128, f32);
 extern s32 D_005365A4;
-s32 func_00192278(f32, s128, s128, s128, s128);
+s32 func_00192278(s128, s128, s128, f32, s128);
 
 static inline s32 name_flags(s128 name, s32 flags) {
     s32 i;
@@ -109,5 +109,5 @@ void func_001F8D20(s32 arg0, s32 arg1) {
     M2C_FIELD(arg1, s32 *, 0x240) = func_00342F70(texture);
     start_effect(M2C_FIELD(item, s128 *, 0x70), M2C_FIELD(arg1, s128 *, 0x30), M2C_FIELD(arg1, s128 *, 0x60));
     play_sound(M2C_FIELD(item, s128 *, 0xC0), M2C_FIELD(arg1, s128 *, 0x30));
-    M2C_FIELD(arg1, s32 *, 0x244) = func_00192278(1.0f, M2C_FIELD(item, s128 *, 0x80), M2C_FIELD(arg1, s128 *, 0x30), vec_negate(M2C_FIELD(arg1, s128 *, 0x60)), 0);
+    M2C_FIELD(arg1, s32 *, 0x244) = func_00192278(M2C_FIELD(item, s128 *, 0x80), M2C_FIELD(arg1, s128 *, 0x30), vec_negate(M2C_FIELD(arg1, s128 *, 0x60)), 1.0f, 0);
 }

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "mmi.h"
 #include "mmi_pair.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_00182DE8(s32);
 void func_00183498(void);
 void func_0018F5F0(s32, s128, s32);

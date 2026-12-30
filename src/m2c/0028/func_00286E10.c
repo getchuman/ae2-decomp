@@ -11,7 +11,7 @@ extern s32 D_00536654;
 extern M2C_UNK D_005D9F90[];
 extern s128 D_005DBF90[];
 
-void func_00286E10(s64 arg0) {
+void func_00286E10(void) {
     s8 *var_a0;
     s32 var_s1;
     s8 *var_s0;

@@ -20,7 +20,7 @@ void func_00339388(int, void *, int);
 #define ORIGIN M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240)
 #define TARGET M2C_FIELD(func_002C3208(), s128 *, 0x10)
 
-s128 func_003103B0(int id, void *obj) {
+s128 func_003103B0(int id, void *obj, s128 unused) {
     s128 key = V(0x3C0);
     s128 pos, result;
     VecUnion start, end;

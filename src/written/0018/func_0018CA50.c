@@ -100,15 +100,12 @@ void func_00279920(void *);
 void func_0018CA50(void) {
     State *g;
 
-    /* Keep the VU0 setup before global initialization. */
-    do {
-        vu0_stack_init();
-    } while (0);
+    vu0_stack_init();
     g = (State *)&D_003B20A0;
     func_00392EC4(g, 0, 0xE0);
-    ((volatile State *)g)->random = vec_with_word_x(0, *(volatile s32 *)0x10001000);
+    g->random = vec_with_word_x(0, *(volatile s32 *)0x10001000);
     g->scale = 1.0f;
-    ((volatile State *)g)->next = -2;
+    g->next = -2;
     {
         /* Match the initial flag registers. */
         register s32 enabled __asm__("$6") = 1;

@@ -78,7 +78,7 @@ void func_00193A08(s32 index, s32 id) {
     }
     {
         /* Match the name table size register. */
-        register u32 bytes __asm__("$2") = g->names * 16;
+        u32 bytes = g->names * 16;
         g->table = cursor + bytes + 32;
     }
     g->map = func_001B24E0();

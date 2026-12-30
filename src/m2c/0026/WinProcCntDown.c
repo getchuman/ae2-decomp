@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "handle.h"
+#include "mmi.h"
 
-typedef struct { s64 id; s64 index; } H2;
-typedef union { s128 v; s32 w[4]; f32 f[4]; } VU;
 s32 func_00249FA0(s32, s32, s32, s32);
-H2 WinAllocLocalMem(s32, s32);
+HandleWide WinAllocLocalMem(s32, s32);
 s32 WinGetLocalMem(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
@@ -21,8 +21,8 @@ void func_0026D1B8(s32, s32);
 void func_0026CF28(s32);
 void func_0026CEE0(s32);
 
-void WinProcCntDown(H2 a, s128 arg1, s32 arg2, s128 arg3) {
-    H2 h;
+void WinProcCntDown(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
+    HandleWide h;
     s32 n;
 
     switch (func_0024B140((s32) &a, (s32) D_004CBA70, arg1, arg2, 4)) {

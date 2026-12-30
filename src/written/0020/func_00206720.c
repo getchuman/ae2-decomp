@@ -18,7 +18,7 @@ void func_00208198(s32, Matrix *);
 void func_00207C78(s32, s128, s32, u64);
 void func_00207B78(s32, s128, f32);
 void func_002056A0(s32);
-void func_00205BC0(void);
+void func_00205BC0(s32, s32);
 extern s128 D_005129E0, D_005129F0, D_00512A00, D_00512A10, D_00512A20;
 extern f32 D_00554C20[];
 extern s32 D_00534570;
@@ -50,7 +50,7 @@ s32 func_00206720(s32 object, s32 self) {
     }
     func_001DA8C0(object, mode);
     M2C_FIELD(func_001DA978(object), f32 *, 0x48) = D_00554C20[7];
-    M2C_MEMBER(self, s32 *, 0) = D_003B20A0.unkA8[index];
+    M2C_MEMBER(self, s32 *, 0) = (s32) D_003B20A0.unkA8[index];
     M2C_MEMBER(self, s32 *, 4) = func_00202290(M2C_MEMBER(self, s32 *, 0), pos);
     M2C_MEMBER(self, u64 *, 8) = (u32)func_001DA978(object);
     if (!vec_is_zero(other)) {

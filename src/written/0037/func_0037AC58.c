@@ -185,7 +185,7 @@ int func_0037D2B0(u32 index, int channel, int mode)
         track->flags |= 0x2000;
         if (track->flags & 1) {
             /* matching device: preload the sequence pointer in a1 for the mode test. */
-            register u8 *sequence __asm__("$5") = track->sequence;
+            u8 *sequence = track->sequence;
             if (!mode) {
                 int value = sequence[channel * 16 + 0x12];
                 if (value != 255)

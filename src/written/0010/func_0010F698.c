@@ -46,7 +46,7 @@ static inline void sound_at(s128 name, s128 pos, f32 volume) {
 #include "ground.h"
 void func_00103640(s32, s128, s128, s32, s32, s32, f32);
 void func_0010AD48(s32, s128, s128, s128, s32);
-s32 func_00192278(s128, s128, s128, s128, f32);
+s32 func_00192278(s128, s128, s128, f32, s128);
 void func_00192320(s32, s32);
 void func_001923B0(s32, s128);
 s32 func_001DA6F8(s32);
@@ -88,10 +88,9 @@ s32 func_0010F698(s32 arg0, s32 arg1) {
             {
                 s128 *ptr = D_004E6350;
                 s128 pos = func_00207D60(body);
-                /* Matching device: load the effect name before building the up vector. */
-                register s128 effectName __asm__("$4") = ptr[0];
+                s128 effectName = ptr[0];
 
-                work[1] = func_00192278(effectName, pos, vec_axis_y(), 0, 1.0f);
+                work[1] = func_00192278(effectName, pos, vec_axis_y(), 1.0f, 0);
             }
         }
         func_001FEFB8(arg0, arg1);

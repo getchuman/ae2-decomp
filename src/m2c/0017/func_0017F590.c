@@ -3,8 +3,8 @@
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline u8 *element_8(void *base, s32 i) { return (u8 *) base + i * 0x8; }
-s32 func_001D3428(s128, s32, s32, s32, f32);
-static inline s32 func_001D3428_inline(s128 a0, s32 a1, s32 a2, s32 a3, f32 a4) { return func_001D3428(a0, a1, a2, a3, a4); }
+s32 func_001D3428(s128, f32, s32, s32, s32);
+static inline s32 func_001D3428_inline(s128 a0, s32 a1, s32 a2, s32 a3, f32 a4) { return func_001D3428(a0, a4, a1, a2, a3); }
 
 s32 func_0017F590(s128 arg0, s32 arg1) {
     u8 sp[0x100];

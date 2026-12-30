@@ -17,18 +17,6 @@ s32 func_002087A8(s32);
 s32 func_00281290(s128, s128);
 extern M2C_UNK D_00512390[];
 extern M2C_UNK D_005123A0[];
-extern f32 D_0052E540;
-extern f32 D_0052E544;
-extern f32 D_0052E548;
-extern f32 D_0052E54C;
-extern f32 D_0052E550;
-extern f32 D_0052E554;
-extern f32 D_0052E558;
-extern f32 D_0052E55C;
-extern f32 D_0052E560;
-extern f32 D_0052E564;
-extern f32 D_0052E568;
-extern f32 D_0052E56C;
 extern s32 D_00534574;
 
 s32 func_001F41B0(s32 arg0, s32 arg1) {
@@ -53,9 +41,9 @@ s32 func_001F41B0(s32 arg0, s32 arg1) {
         }
         matrix_push();
         matrix_identity();
-        value3 = func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * D_0052E540) - D_0052E544);
-        matrix_rotate_x(value3 * D_0052E548);
-        matrix_rotate_z(func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * D_0052E54C) - D_0052E550) * D_0052E554);
+        value3 = func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * 0.57f) - 1.5707963f);
+        matrix_rotate_x(value3 * 0.05f);
+        matrix_rotate_z(func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * 0.73f) - 1.5707963f) * 0.05f);
         goto block_8;
     }
     if (temp_v1 < (0x20 + D_00534574)) {
@@ -65,12 +53,12 @@ s32 func_001F41B0(s32 arg0, s32 arg1) {
         }
         matrix_push();
         matrix_identity();
-        temp_f21 = D_0052E558;
-        matrix_rotate_x((func_001A2C40(temp_f22 * temp_f21)) * D_0052E560 * func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * D_0052E55C) - temp_f21));
-        temp_f21_2 = D_0052E564;
+        temp_f21 = 1.5707963f;
+        matrix_rotate_x((func_001A2C40(temp_f22 * temp_f21)) * 0.2f * func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * 0.97f) - temp_f21));
+        temp_f21_2 = 1.5707963f;
         temp_f20_2 = func_001A2C40(temp_f22 * temp_f21_2);
-        value2 = func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * D_0052E568) - temp_f21_2);
-        matrix_rotate_z(temp_f20_2 * D_0052E56C * value2);
+        value2 = func_001A2C40(((f32) M2C_FIELD(arg1, s32 *, 0x20) * 0.83f) - temp_f21_2);
+        matrix_rotate_z(temp_f20_2 * 0.2f * value2);
 block_8:
         func_001E73E0_inline(arg0, (s32) matrix_top(), 0);
         matrix_pop();

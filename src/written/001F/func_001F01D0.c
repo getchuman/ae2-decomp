@@ -5,7 +5,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "mat_apply_in_place.h"
-s32 func_00192278(f32, s128, s128, s128, s128);
+s32 func_00192278(s128, s128, s128, f32, s128);
 void func_00192320(s32, s32);
 void func_00192390(s32, s128, s128, f32);
 void func_001923B0(s32, s128);
@@ -36,8 +36,6 @@ extern s128 D_00512100;
 extern s128 D_00512110;
 extern s128 D_00512120;
 extern s128 D_00512130;
-
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
 
 static inline s32 start_sound(s128 name, s128 at) {
     s32 sound = func_001B7E98(name);
@@ -81,7 +79,7 @@ void func_001F01D0(s32 arg0, s32 object, s32 state) {
 
     data = func_001E7200(object);
     entry = (void *)&D_00512050;
-    name = M2C_FIELD(data, Vector *, 0).q;
+    name = M2C_FIELD(data, VecUnion *, 0).v;
     index = 0;
     if (vec_is_nonzero(D_00512050)) {
         do {
@@ -92,7 +90,7 @@ void func_001F01D0(s32 arg0, s32 object, s32 state) {
                 goto block_5;
             }
             index += 1;
-        } while (vec_is_nonzero(M2C_FIELD(entry, Vector *, 0).q));
+        } while (vec_is_nonzero(M2C_FIELD(entry, VecUnion *, 0).v));
     }
     match = -1;
 block_5:
@@ -132,25 +130,25 @@ block_9:
     }
 
     {
-        register s128 lhs __asm__("$3") = M2C_FIELD(state, Vector *, 0).q;
+        register s128 lhs __asm__("$3") = M2C_FIELD(state, VecUnion *, 0).v;
         __asm__("" : "+r"(lhs));
-        lhs = quat_mul(lhs, M2C_FIELD(state, Vector *, 0x20).q);
+        lhs = quat_mul(lhs, M2C_FIELD(state, VecUnion *, 0x20).v);
 
-        M2C_FIELD(state, Vector *, 0).q = lhs;
+        M2C_FIELD(state, VecUnion *, 0).v = lhs;
     }
 
     {
-        s128 rhs = M2C_FIELD(state, Vector *, 0x30).q;
+        s128 rhs = M2C_FIELD(state, VecUnion *, 0x30).v;
         __asm__("" : "+r"(rhs));
-        M2C_FIELD(state, Vector *, 0x10).q = quat_mul(M2C_FIELD(state, Vector *, 0x10).q, rhs);
+        M2C_FIELD(state, VecUnion *, 0x10).v = quat_mul(M2C_FIELD(state, VecUnion *, 0x10).v, rhs);
     }
     {
-        s128 q = quat_normalize(M2C_FIELD(state, Vector *, 0).q);
+        s128 q = quat_normalize(M2C_FIELD(state, VecUnion *, 0).v);
         M2C_FIELD(state, s128 *, 0) = q;
     }
     __asm__ volatile("" : : : "memory");
     {
-        register s128 q __asm__("$3") = M2C_FIELD(state, Vector *, 0x10).q;
+        register s128 q __asm__("$3") = M2C_FIELD(state, VecUnion *, 0x10).v;
         __asm__("" : "+r"(q));
         M2C_FIELD(state, s128 *, 0x10) = quat_normalize(q);
     }
@@ -158,9 +156,9 @@ block_9:
     matrix_identity();
     matrix_translate(temp_a2_2);
     {
-        register s128 q __asm__("$4") = M2C_FIELD(state, Vector *, 0).q;
+        register s128 q __asm__("$4") = M2C_FIELD(state, VecUnion *, 0).v;
         __asm__("" : "+r"(q));
-        func_001B2B10(quat_mul(q, M2C_FIELD(state, Vector *, 0x10).q));
+        func_001B2B10(quat_mul(q, M2C_FIELD(state, VecUnion *, 0x10).v));
     }
     mat_store_rotation(&rot);
     matrix_multiply(&rot);
@@ -182,7 +180,7 @@ block_9:
     temp_a2_2 = vec_axis_y();
 
     scale = 1.0f;
-    M2C_FIELD(state, s32 *, 0x40) = func_00192278(scale, effect, temp_s0_2, temp_a2_2, (s128) 0);
+    M2C_FIELD(state, s32 *, 0x40) = func_00192278(effect, temp_s0_2, temp_a2_2, scale, (s128) 0);
     M2C_FIELD(state, s32 *, 0x44) = start_sound(D_005120D0, temp_s0_2);
     goto block_15;
 block_14:
@@ -221,7 +219,7 @@ block_23:
     }
     effect = D_00512110;
 
-    temp_v0_6 = func_00192278(1.0f, effect, temp_s0_3, vec_axis_y(), (s128) 0);
+    temp_v0_6 = func_00192278(effect, temp_s0_3, vec_axis_y(), 1.0f, (s128) 0);
     M2C_FIELD(state, s32 *, 0x40) = temp_v0_6;
     var_a0 = temp_v0_6;
 block_25:

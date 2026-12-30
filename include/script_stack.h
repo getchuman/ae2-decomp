@@ -28,10 +28,11 @@ typedef struct {
     u8 pad_80[0x20];
     ScriptStack *script;   /* 0xA0 */
     ScriptStack *secondary; /* 0xA4  arguments read by func_001B66A8 and func_001B6818 */
-    s32 unkA8[5];          /* 0xA8  indexed in func_003611C8; the length is only what fits */
+    void *unkA8[5];         /* 0xA8  indexed in func_003611C8; the length is only what fits */
     s32 unkBC;
     s32 unkC0;             /* 0xC0 */
-    u8 pad_C4[0x7];
+    f32 unkC4;             /* 0xC4 */
+    u8 pad_C8[0x3];
     s8 unkCB;
     s8 unkCC;
     s8 unkCD;

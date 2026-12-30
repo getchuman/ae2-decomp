@@ -16,11 +16,11 @@ s32 func_00109D20(s32 arg0) {
     params.words = *(Words *)func_001FEE58(arg0);
     M2C_FIELD(actor, s32 *, 0x24) = 1;
     /* Keep the quadword loads in order around the middle word copy. */
-    tmp1 = *(volatile s128 *)&params.q[0];
+    tmp1 = *(s128 *)&params.q[0];
     tmp2 = params.words.w[8];
     M2C_FIELD(actor, s128 *, 0) = tmp1;
     M2C_FIELD(actor, s32 *, 0x20) = tmp2;
-    tmp3 = *(volatile s128 *)&params.q[1];
+    tmp3 = *(s128 *)&params.q[1];
     M2C_FIELD(actor, s128 *, 0x10) = tmp3;
     return 1;
 }

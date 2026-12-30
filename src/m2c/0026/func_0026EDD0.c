@@ -1,11 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "globals/D_003B20A0.h"
 
 f32 func_001B6B80(s32, s128, f32);
 s32 func_0026F928(void);
 s32 func_00392EC4(s32, s32, s32);
-typedef struct { u8 p0[0xBC]; s32 fBC; } T003B20A0;
-extern T003B20A0 D_003B20A0;
 extern M2C_UNK D_004CBAF0[];
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; s32 f18; u8 p0[0x34]; f32 f50; f32 f54; f32 f58; u8 p1[0x34]; s32 f90; } T004D08F0;
 extern T004D08F0 D_004D08F0;
@@ -38,9 +37,9 @@ void func_0026EDD0(void) {
     D_004D08F0.f50 = (f32) 15.9999991f;
     D_004D08F0.f54 = temp_f21;
     D_004D08F0.f58 = 55.0f;
-    if (D_003B20A0.fBC != 0) {
-        D_004D08F0.f50 = func_001B6B80(D_003B20A0.fBC, D_0051D890, 15.9999991f);
-        D_004D08F0.f54 = func_001B6B80(D_003B20A0.fBC, D_0051D8A0, temp_f21);
-        D_004D08F0.f58 = func_001B6B80(D_003B20A0.fBC, D_0051D8B0, 55.0f);
+    if (D_003B20A0.unkBC != 0) {
+        D_004D08F0.f50 = func_001B6B80(D_003B20A0.unkBC, D_0051D890, 15.9999991f);
+        D_004D08F0.f54 = func_001B6B80(D_003B20A0.unkBC, D_0051D8A0, temp_f21);
+        D_004D08F0.f58 = func_001B6B80(D_003B20A0.unkBC, D_0051D8B0, 55.0f);
     }
 }

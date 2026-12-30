@@ -3,14 +3,14 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "pair64.h"
 
-typedef struct { s64 a, b; } Pair64; /* 16 bytes copied in two halves */
 void func_001C9108(Matrix *, f32);
 void func_001C9178(Matrix *, f32);
 void func_001C91E8(Matrix *, f32);
 s128 func_0026FCD8(s32, s128);
 s128 func_0026FD40(s32, s128);
-s32 func_00270608(f32, s32, s32);
+s32 func_00270608(s32, f32, s32);
 
 extern f32 D_00535290;
 
@@ -40,7 +40,7 @@ void func_0020F480(void *self) {
     M2C_FIELD(self, Pair64 *, 0xA0) = product[3];
     point.v = position;
 
-    func_00270608(0.0f, M2C_MEMBER(self, s32 *, 0x40), 0);
+    func_00270608(M2C_MEMBER(self, s32 *, 0x40), 0.0f, 0);
     func_0026FCD8(M2C_MEMBER(self, s32 *, 0x40), M2C_MEMBER(self, s128 *, 0x60));
     func_0026FD40(M2C_MEMBER(self, s32 *, 0x40), point.v);
 

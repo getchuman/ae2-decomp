@@ -24,8 +24,6 @@ s32 func_002919B0(s128, s128, s32, s32);
 extern M2C_UNK D_005129D0[];
 extern s32 D_00554C30[];
 
-typedef union { s128 q; f32 f[4]; s32 w[4]; s64 d[2]; } Vector;
-
 s32 func_00206220(s32 arg0, s32 step) {
     register s32 arg1;
     /* Matching device: set a0 before the packed copy into a1. */
@@ -59,7 +57,7 @@ loop_1:
     func_001C99F0(temp_a0, temp_a0);
     M2C_FIELD(temp_s2, s128 *, 0x50) = vec_negate(mat_apply(matrix_top(), temp_s0));
     first = (s32) temp_s2;
-    payload = M2C_FIELD(arg0, Vector *, 0x30).q;
+    payload = M2C_FIELD(arg0, VecUnion *, 0x30).v;
     matrix_pop();
     packed_move(axis, temp_s0);
     func_001D8480(first, axis, payload);

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "pair64.h"
 
 s32 func_001B79C0(s32);
 void func_001B7B80(void);
@@ -37,7 +38,6 @@ extern M2C_UNK D_003EE4F0[];
 extern M2C_UNK D_0051C300[];
 extern M2C_UNK D_0051C310[];
 
-typedef struct { s64 a, b; } Pair64;
 Pair64 func_00248AC0(s128);
 
 void func_002620D8(s32 arg0) {

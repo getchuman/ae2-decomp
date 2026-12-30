@@ -11,7 +11,7 @@ void func_00191DE0(s128, s128, s32, s32);
 void func_001B6C00(s32, s128, s128);
 s128 func_001B79C0(s32);
 void func_001C8260(s128, s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_002812C0(s128, s128, s128, f32);
 void func_00359570(s32, s32);
 void func_0035AB98(s32);
@@ -354,11 +354,11 @@ finish:
         func_001B79C0(0x281);
         func_001B79C0(0x183);
         {
-            register f32 a __asm__("$f12") = 3.1f;
+            f32 a = 3.1f;
             f32 b = 6.83f;
             f32 c;
             c = 2.0f;
-            func_00272058(0x46, a, b, c);
+            func_00272058(a, b, c, 0x46);
         }
         func_00191DE0(D_005277B0[0], vec_add_to_y(M2C_FIELD(arg0, s128 *, 0x140), 5.0f), 4, 0);
         break;

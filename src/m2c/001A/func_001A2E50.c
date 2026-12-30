@@ -5,7 +5,6 @@ f32 func_001A2C40(f32);
 f64 func_0038F818(f32);
 f32 func_00390118(f64);
 extern M2C_UNK D_003DE1C0[];
-extern f32 D_0052DA00;
 
 void *func_001A2E50(void) {
     f32 value1;
@@ -16,7 +15,7 @@ void *func_001A2E50(void) {
     f32 temp_f21;
     f32 temp_f0;
 
-    temp_f21 = D_0052DA00;
+    temp_f21 = 3.1415926f;
     var_s0 = 0;
     var_s1 = base_D_003DE1C0;
     do {

@@ -1,51 +1,47 @@
 #include "common.h"
+#include "handle.h"
 
 typedef struct {
-    s64 id;
-    s64 index;
-} Handle;
-
-typedef struct {
-    Handle items[10];
+    HandleWide items[10];
 } Row;
 
 typedef struct {
     u8 unk0[0x850];
-    Handle unk850;
-    Handle unk860;
-    Handle unk870;
-    Handle unk880;
-    Handle unk890;
-    Handle unk8A0;
-    Handle unk8B0;
-    Handle unk8C0;
-    Handle unk8D0;
-    Handle unk8E0[3];
-    Handle unk910[3];
-    Handle unk940;
-    Handle unk950;
-    Handle unk960;
-    Handle unk970;
-    Handle unk980[3];
-    Handle unk9B0[2];
-    Handle unk9D0[2];
+    HandleWide unk850;
+    HandleWide unk860;
+    HandleWide unk870;
+    HandleWide unk880;
+    HandleWide unk890;
+    HandleWide unk8A0;
+    HandleWide unk8B0;
+    HandleWide unk8C0;
+    HandleWide unk8D0;
+    HandleWide unk8E0[3];
+    HandleWide unk910[3];
+    HandleWide unk940;
+    HandleWide unk950;
+    HandleWide unk960;
+    HandleWide unk970;
+    HandleWide unk980[3];
+    HandleWide unk9B0[2];
+    HandleWide unk9D0[2];
     Row unk9F0[2];
     u8 unkB30[0x10];
     u8 unkB40[4];
 } Menu;
 
 void func_0022CDD8(void *);
-void func_0026B328(Handle *);
+void func_0026B328(HandleWide *);
 
-static inline void release(Handle *h) {
+static inline void release(HandleWide *h) {
     func_0026B328(h);
 }
 
 void func_0023D960(Menu *self) {
     s32 i;
     s32 j;
-    Handle *p;
-    Handle *q;
+    HandleWide *p;
+    HandleWide *q;
 
     release(&self->unk850);
     release(&self->unk860);

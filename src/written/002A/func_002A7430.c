@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "globals/D_003E0660.h"
 s128 func_00144770(void);
 void func_00192E70(s32);
 void func_0019A6E0(s32, f32);
@@ -15,7 +16,7 @@ void func_001B86E8(s32, s32, s32);
 void func_001BD010(void);
 void func_001C9D38(s32, s32, s128);
 void func_00246628(s32);
-void func_00272058(s32, f32, f32, f32);
+void func_00272058(f32, f32, f32, s32);
 s32 func_00281290(s128, s128);
 s32 func_002812C0(s128, s128, s128, f32);
 s32 func_00298140(void);
@@ -27,8 +28,6 @@ void func_002BF078(s32);
 s32 func_002C3C50(void);
 void func_002C3C60(s32, s32);
 
-typedef struct { u8 p0[0x8]; s32 f8; u8 p1[0x4]; } T003E0660;
-extern T003E0660 D_003E0660;
 extern s128 D_0051F320;
 extern s128 D_0051F330;
 extern s128 D_0051F340;
@@ -70,7 +69,7 @@ void func_002A7430(s32 arg0) {
                     __asm__("" : "+r"(temp_v0));
                     temp_s0 = vec_add(M2C_MEMBER(arg0, s128 *, 0x6A0), vec_with_y(temp_v0, -4.9999996f));
                     M2C_MEMBER(arg0, s8 *, 0x10C0) = 0;
-                    func_00272058(0xD, 0.5f, 12.0f, 0.0f);
+                    func_00272058(0.5f, 12.0f, 0.0f, 0xD);
                     func_002812C0(D_0051F320, temp_s0, (s128) 0, 1.0f);
                     func_002812C0(D_0051F330, temp_s0, (s128) 0, 1.5f);
                     func_002812C0(D_0051F340, temp_s0, (s128) 0, 0.8f);
@@ -177,7 +176,7 @@ void func_002A7430(s32 arg0) {
                 if (check) goto change;
                 if (M2C_MEMBER(globals, s32 *, 0x78) != 0x1E) {
                     func_002C3C60(0x32, 1);
-                    D_003E0660.f8--;
+                    D_003E0660.unk8--;
                     func_0029B348(1);
                     flag = M2C_MEMBER(globals, u8 *, 0xCC);
                 }
@@ -194,8 +193,8 @@ void func_002A7430(s32 arg0) {
                     func_001B8488(1);
                     return;
                 } else {
-                    if (D_003E0660.f8 < 0) {
-                        D_003E0660.f8 = 0;
+                    if (D_003E0660.unk8 < 0) {
+                        D_003E0660.unk8 = 0;
                         func_0019B9B0(8);
                         return;
                     }

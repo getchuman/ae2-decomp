@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "globals/D_003B20A0.h"
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline u8 *element_10(void *base, s32 i) { return (u8 *) base + i * 0x10; }
@@ -20,8 +21,6 @@ void func_00207B78(s32, s128, f32);
 void func_00207C78(s32, s128, s32, s64);
 void func_00207D10(s32, s32, s32);
 s32 func_00209468(s128, s128, s128, s128);
-typedef struct { u8 p0[0xA0]; void *fA0; } T003B20A0;
-extern T003B20A0 D_003B20A0;
 extern s128 D_00512670;
 extern s128 D_00512680;
 extern s128 D_00512690;
@@ -42,7 +41,7 @@ s32 func_001FE6A0(s128 arg0, s32 arg1, s128 arg2, s128 arg3) {
     void *temp_s1;
 
     temp_s1 = D_005365BC;
-    temp_s4 = low_word(M2C_MEMBER(element_10((void *) (D_003B20A0.fA0), M2C_MEMBER(((M2C_MEMBER(D_003B20A0.fA0, s32 *, 0x884) * 4) + D_003B20A0.fA0), s32 *, 0x800)), s128 *, 0));
+    temp_s4 = low_word(M2C_MEMBER(element_10((void *) (D_003B20A0.unkA0), M2C_MEMBER(((M2C_MEMBER(D_003B20A0.unkA0, s32 *, 0x884) * 4) + D_003B20A0.unkA0), s32 *, 0x800)), s128 *, 0));
     D_005365BC = M2C_MEMBER(temp_s1, void **, 0x1C4);
     M2C_MEMBER(temp_s1, s64 *, 0x140) = (s64) arg1;
     M2C_MEMBER(temp_s1, s32 *, 0x1C4) = 0;

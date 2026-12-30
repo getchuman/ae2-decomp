@@ -19,7 +19,7 @@ extern s128 D_0051C650[];
 extern s128 D_0051C660[];
 extern s128 D_0051C670[];
 
-void func_00263520(void) {
+void func_00263520(s32 unused) {
     func_00221EF8();
     func_00192C58(D_0051C5A0[0]);
     func_00192C58(D_0051C5B0[0]);
