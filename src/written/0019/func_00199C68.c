@@ -7,7 +7,7 @@ s32 func_00394048(char *, char *, ...);
 void func_0019A758(char *, s32, f32, f32, f32, f32, f32, s128, s32);
 f32 func_001A2C40(f32);
 s32 func_001A4198(s32);
-void func_00224820(s128, s128, s32, s32, f32, s128, s32);
+void func_00224820(s128, s128, s32, s32, f32, s128, u16);
 
 void func_00199C68(void) {
     char buffer[16];

@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 f32 func_001A2C40(f32);
-s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 void func_0033E4F8(s32, s32, s32, f32, f32, f32);
 
 #include "script_stack.h"
