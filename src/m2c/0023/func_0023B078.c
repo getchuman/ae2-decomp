@@ -1,5 +1,5 @@
 #include "common.h"
 
-void func_0023B078(void) {
-
+/* Does nothing; WinProcMes hands it its data. */
+void func_0023B078(void *mes) {
 }
