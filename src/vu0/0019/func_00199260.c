@@ -42,7 +42,7 @@ void func_00199260(void) {
     if (!(D_003B20A0.unk64 & 0x8000)) {
         if (D_0053C078.unk34 != 0) {
             D_0053C078.unk38 *= 0.6f;
-        } else if (D_0053C078.unk0 == 0) {
+        } else if (D_0053C078.shown == 0) {
             D_0053C078.unk38 = float_min(D_0053C078.unk38 + 0.1f, 1.0f);
         }
         if (D_003B20A0.unk64 == 0 && D_0053C078.unk34 > 0) {
