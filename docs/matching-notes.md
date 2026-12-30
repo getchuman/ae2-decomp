@@ -607,3 +607,24 @@ functions with the same prototype) it was quick to find which: first all of them
 (`por`) for the second call, or takes it anew in every round of a loop, `vec_with_y_in_high` of `mmi.h` fits: its upper half and its
 result are one variable that the instructions set themselves, so the compiler can neither share it nor take it out of the loop
 (`func_0029E648`, `func_00276670`).
+
+## Lessons of the last hundred functions
+
+- **A first value in a variable of its own.** `if (test(first)) { to = first; } else { to = other(); }` leaves no instruction for the copy, but the copy
+  counts as more uses of `to`, and that decides which variable gets `$s1`. func_00184558
+- **One variable for several arguments.** A direction that is computed, used and then passed, each time in the same variable, gets the register of the
+  argument (`$a1`) for its earlier life too. func_00296F10
+- **Words that are a float as well.** Two unions of one word each behave like registers until the last steps of the compiler and only then go to the
+  stack. One union with two words is in memory from the start, and the loads then wait for its stores. A table read as an array of the same union
+  keeps the order of the stores behind it. func_0019F440
+- **Unions change what may overlap.** A field declared as a union, or a vector as `VecUnion` in place of `s128`, can overlap everything for the
+  compiler. That moves stores and decides whether two table addresses are shared (func_002E64E0).
+- **The type of the table, not of the field.** An `s32` table read into an `s16` field gives `lhu`. Look at how the neighbours declare it. func_0034FF08
+- **The height of a vector.** `prot3w $3,...; sll $2,$3,0` with two registers is `low_float(prot3w(v))`; with one register it is `low_word`.
+- **A comparison in front of constants.** `pceqw` and `ppach` marked volatile, as in `pivot.h`, stay in front of the constants that follow them.
+  This is a matching device. func_00139C38
+- **Two plain `if`s** that set a flag, with `vec_equal`, in place of an own chain of packed instructions. func_00249FA0
+- **A small structure that stays on the stack in the outer loop.** The compiler takes it into registers if the outer loop is a `for`. With `goto` it
+  does not see that loop. This is a matching device. func_0024DFE0
+- **Ties in the scheduler** go to the instruction that adds fewer registers (one of its operands ends there), then to the one that more others wait
+  for, then to the first in the source.
