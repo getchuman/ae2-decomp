@@ -208,6 +208,7 @@ s128 func_002D4FE8(s32 arg0, Object *self, s128 arg2) {
                 }
                 node->unk2C = node->size;
             }
+            /* matching device: the same lines twice instead of one condition with "or". */
             if (self->chance == 0) {
                 if (node->unk20 < 0) {
                     func_002D5848(arg0, self, shape, node);

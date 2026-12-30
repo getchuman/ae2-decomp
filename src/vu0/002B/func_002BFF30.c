@@ -51,7 +51,7 @@ s32 func_001C5808(s32);
 s128 func_001C5820(s32);
 Thing *func_001DA978(s32);
 s32 func_001FE5B0(void);
-void func_0022C318(Entry *, s32, s32, f32);
+void func_0022C318(Entry *, s32, void *, f32);
 s128 func_0026DDF0(s128, s128, f32);
 s32 func_00270BE0(s32, Thing *);
 void func_00271138(s32);
@@ -216,7 +216,7 @@ void func_002BFF30(Player *self) {
             func_00271250(0, a.v);
             func_00271250(1, b.v);
             func_00271250(2, c.v);
-            func_0022C318(entry, 0, 0, 1.0f);
+            func_0022C318(entry, 0, NULL, 1.0f);
         } else {
             func_00271250(0, 0);
             func_00271250(1, 0);
