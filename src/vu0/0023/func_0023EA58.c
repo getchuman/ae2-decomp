@@ -59,7 +59,7 @@ s32 func_00223810(s32);
 void func_00223480(const char *, ...);
 void func_00224F48(s32);
 void func_002414A8(s32, u32, s128);
-void func_00241D68(void);
+void func_00241D68(Menu *);
 void func_00241D70(s32, s32);
 void func_00241D78(void *, s128);
 void func_00243428(void);
@@ -123,7 +123,7 @@ static inline s32 has_item(Player *player, s32 item) {
 
 void func_0023EA58(Menu *self) {
     self->u.a.unk8C++;
-    func_00241D68();
+    func_00241D68(self);
     if (D_003E01C0.unk35 != 0 || (D_003E01C0.repeated & 0xF0) != 0) {
         s32 old = self->u.a.chosen;
         s32 next;

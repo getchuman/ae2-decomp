@@ -14,7 +14,7 @@ void func_0026B630(s32, f32);
 void func_0026AA20(s32, s128);
 s128 func_0026B370(s32);
 void func_00241D78(s32, s128);
-void func_00241D68(void);
+void func_00241D68(s32);
 extern VecUnion D_0048C7D0;
 extern VecUnion D_0048C7C0;
 extern s128 D_0048C6F0[];
@@ -25,7 +25,7 @@ extern s128 D_0048C7E0[];
 void func_00240350(s32 arg0) {
     s32 i;
 
-    func_00241D68();
+    func_00241D68(arg0);
     for (i = 0; i < 4; i++) {
         VecUnion at;
         f32 scale;

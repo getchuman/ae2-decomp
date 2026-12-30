@@ -4,7 +4,7 @@
 #include "menu_input.h"
 #include "float_minmax.h"
 
-void func_00241D68(void);
+void func_00241D68(s32);
 
 void func_0023E908(s32 arg0) {
     f32 var_f1;
@@ -16,7 +16,7 @@ void func_0023E908(s32 arg0) {
     s32 var_v0;
 
     var_s0 = arg0;
-    func_00241D68();
+    func_00241D68(arg0);
     if (((M2C_FIELD(var_s0, u16 *, 0x988) != 1) || (M2C_FIELD(var_s0, s32 *, 0x994) != 0)) && ((D_003E01C0.f35 != 0) || (D_003E01C0.mask.word & 0xF0))) {
         temp_a2 = M2C_FIELD(var_s0, s32 *, 0x60);
         var_a0 = temp_a2;

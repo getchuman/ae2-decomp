@@ -26,7 +26,7 @@ typedef struct {
 
 f32 func_001A2C40(f32);
 void func_0023F920(Menu *, s32);
-void func_00241D68(void);
+void func_00241D68(Menu *);
 void func_0026A4C0(Handle *, u16, u16, u16, u16);
 void func_0026A560(Handle *, s128);
 void func_0026A5B0(Handle *, s128, s32);
@@ -65,7 +65,7 @@ void func_0023FB68(Menu *self) {
     s32 j;
     s32 k;
 
-    func_00241D68();
+    func_00241D68(self);
     func_0026A4C0(&self->pictures[0], 0, 0, 0x60, 0x60);
     func_0026A4C0(&self->pictures[1], 0x60, 0, 0x60, 0x60);
     func_0026A4C0(&self->pictures[2], 0xC0, 0, 0x60, 0x60);
