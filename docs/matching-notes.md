@@ -1,6 +1,6 @@
 # Matching notes
 
-Which C gives which instructions with EE GCC 2.96 and `-O2 -G8`, with an example function each. Every rule comes from
+Which C gives which instructions with EE GCC 2.96 and `-O2 -G8 -fno-math-errno`, with an example function each. Every rule comes from
 functions that match, unless it says otherwise. What is marked as a guess fits the code but cannot be proved from it.
 
 ## Registers and calls
@@ -305,8 +305,8 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   first. `func_001AD7C0`, `func_001E8E18`. For `abs.s` the constant of a comparison is loaded after it in 90 places and before it in 12: `float_abs`
   for the first, `fabsf` for the second. `func_001539B8`, `func_00148F20`
 
-- **`sqrt.s`** (`float_sqrt` in `include/float_minmax.h`): the compiler adds two `nop` before its own and a test of the result after it. 12 functions
-  have neither. `func_0022DA00`, `func_00111520`
+- **`sqrt.s`** (`float_sqrt` in `include/float_minmax.h`): the compiler adds two `nop` before its own (`__builtin_sqrtf`, `func_0013A0C0`). 12 functions
+  have none. `func_0022DA00`, `func_00111520`
 
 ## Handles of the menus
 
