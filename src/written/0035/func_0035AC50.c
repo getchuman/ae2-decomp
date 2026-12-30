@@ -95,7 +95,7 @@ extern s32 D_003B215C[];
 extern s128 D_005277B0[], D_00527970[], D_00527980[], D_00527990[], D_005279A0[], D_005279B0[], D_005279C0[], D_005279D0[];
 extern s128 D_005279E0[], D_005279F0[], D_00527A00[], D_00527A10[], D_00527A20[], D_00527A30[];
 void func_00185E70(void *, void *, void *);
-void func_00185FD0(Robot *, s32);
+s32 func_00185FD0(Robot *, s32);
 void func_001861A8(void *, void *, void *);
 f32 func_001A2C40(f32); /* the sine */
 s32 func_001B79C0(s32);
