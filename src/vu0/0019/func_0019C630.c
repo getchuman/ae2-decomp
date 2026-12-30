@@ -224,10 +224,10 @@ void func_0019C630(void) {
     for (i = 0; i < 4; i++) {
         s32 item = func_00202E50(func_00192D80(names[0], func_00203E90(i)));
 
-        D_003B20A0.unkA8[i] = item;
+        D_003B20A0.unkA8[i] = (void *) item;
         func_00203580(item);
-        func_00203410(D_003B20A0.unkA8[i]);
-        func_002038B8(D_003B20A0.unkA8[i]);
+        func_00203410((s32) D_003B20A0.unkA8[i]);
+        func_002038B8((s32) D_003B20A0.unkA8[i]);
     }
     func_00200128(func_00192D80(names[0], D_004FA090[0]), 0);
     func_00200128(func_00192D80(names[0], D_004FA0A0[0]), 1);

@@ -78,7 +78,7 @@ void func_00357190(s32 arg0, s32 arg1) {
     angle = func_001DA898(arg1);
     M2C_FIELD(arg0, VecUnion *, 0x150).v = angle;
     M2C_FIELD(arg0, s128 *, 0x230) = angle;
-    M2C_FIELD(arg0, E32 *, 0x721C) = func_00202290(g->unkA8[M2C_FIELD(arg0, s32 *, 0x7218)], M2C_FIELD(arg0, s128 *, 0x140));
+    M2C_FIELD(arg0, E32 *, 0x721C) = func_00202290((s32) g->unkA8[M2C_FIELD(arg0, s32 *, 0x7218)], M2C_FIELD(arg0, s128 *, 0x140));
     M2C_FIELD(state, s128 *, 0) = script_arg_of(g->script, 0);
     M2C_FIELD(state, s32 *, 0x64) = low_word(script_arg_of(g->script, 1));
     M2C_FIELD(state, s128 *, 0x30) = script_arg_of(g->script, 2);

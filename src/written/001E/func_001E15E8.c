@@ -57,7 +57,7 @@ void func_001E15E8(void)
                 func_00393F20(&name[1], 16, D_00511520, i, j);
                 entry->handle = func_001DA650(name[1]);
                 if (!entry->handle) break;
-                entry->index = func_00202290(table->unkA8[0], func_001DA710(entry->handle));
+                entry->index = func_00202290((s32) table->unkA8[0], func_001DA710(entry->handle));
                 entry->lift = lift;
                 lift->count++;
             }

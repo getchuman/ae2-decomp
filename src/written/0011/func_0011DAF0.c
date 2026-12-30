@@ -32,12 +32,12 @@ s32 func_0011DAF0(s128 start, s128 target, s32 mode) {
         s128 a, b;
         pos = vec_add(find_ground(pos, 35.0f), pcpyld_0b(pextlw_a0(25.0f)));
         start = vec_with_y(start, low_float(prot3w(pos)));
-        area = func_00202290(D_003B20A0.unkA8[2], start);
+        area = func_00202290((s32) D_003B20A0.unkA8[2], start);
         if (!area) return 0;
         pos = func_00202818(area, start, pos, &a, &b);
     } else {
         s128 c, d;
-        area = func_00202290(D_003B20A0.unkA8[3], start);
+        area = func_00202290((s32) D_003B20A0.unkA8[3], start);
         if (!area) return 0;
         pos = func_00202818(area, start, pos, &c, &d);
         pos = vec_add(find_ground(pos, 35.0f), pcpyld_0b(pextlw_a0(15.0f)));
