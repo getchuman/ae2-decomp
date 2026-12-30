@@ -82,7 +82,7 @@ void func_00331258(Row *self) {
 
     for (i = 0; i < self->count; i++) {
         Sprite *sprite;
-        s64 kind;
+        s64 kind; /* matching device: 64 bits wide, though func_0032F358 returns an s32; it changes the registers of the loop */
         f32 size;
 
         wave = wave_of(i);
@@ -118,7 +118,7 @@ void func_00331258(Row *self) {
     for (i = 0; i < 4; i++) {
         s128 trail = func_00335C28(self->trail, i);
         Sprite *sprite;
-        s64 kind;
+        s64 kind; /* matching device: 64 bits wide, though func_0032F358 returns an s32; it changes the registers of the loop */
         f32 size;
 
         wave = wave_of(selected);
