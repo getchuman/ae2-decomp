@@ -1,0 +1,123 @@
+#include "stage_entry.h"
+#include "vu0.h"
+#include "matrix_stack.h"
+#include "sprite.h"
+
+/* What the function shows of the menu. The names are guesses. */
+typedef struct {
+    u8 pad0[0x6E8];
+    s32 unk6E8;
+    u8 pad6EC[0x290];
+    s32 unk97C;
+    u8 pad980[0x274];
+    s32 last;
+    u8 padBF8[0x38];
+} MenuSide;
+typedef struct {
+    u8 pad0[0x1D4];
+    f32 shift;
+    u8 pad1D8[0x38];
+    MenuSide sides[2];
+} Menu;
+typedef struct {
+    s32 picture;
+    f32 x, y;
+} Place;
+
+Sprite *func_0018A3F8(s32);
+f32 func_001A2C40(f32); /* the sine */
+void func_002F3230(f32, f32, s32, s32, s32, s128);
+void func_002F3A20(Menu *, s32);
+s32 func_0034BE98(const char *);
+
+extern VecUnion D_004D6650[]; /* the name and the size of each picture */
+extern char D_004D66D0[];
+extern s32 D_00535A7C;
+
+static inline VecUnion *picture_part(s32 i) {
+    return &D_004D6650[i];
+}
+
+/* Draws the menu: its pictures, the sides, one more picture that sways, and the bars of the sides. */
+void func_002F2BD8(Menu *self) {
+    Place places[4] = {{0, 0.0f, 0.0f}, {1, 0.5f, 0.0f}, {2, 0.5f, 0.45f}, {3, 0.5f, 0.61f}};
+    s32 i;
+    f32 shift = self->shift;
+    f32 light;
+    Sprite *sprite;
+
+    for (i = 0; i < 4; i++) {
+        s32 width, height;
+        s32 *size;
+
+        light = 128.0f;
+        if (places[i].picture == 1 && (D_00535A80->unkA0 == 1 || D_00535A80->unkA0 == 3)) {
+            continue;
+        }
+        size = (s32 *) picture_part(places[i].picture * 2 + 1);
+        width = size[0];
+        height = size[1];
+        sprite = func_0018A3F8(0);
+        sprite->unk4 = 1;
+        sprite->unk8 = i / 3 + 1;
+        sprite->unkC = func_0034BE98((char *) &D_004D6650[places[i].picture * 2]);
+        sprite->unk84 = width * 16;
+        sprite->unk80 = 8;
+        sprite->unk86 = height * 16;
+        sprite->unk82 = 8;
+        if (places[i].picture == 0) {
+            ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y + shift, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.unkC4, height * 0.00223214275f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
+            if (self->sides[0].unk97C != 0) {
+                light = 64.0f;
+            }
+        } else if (places[i].picture == 1) {
+            ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y - shift, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.unkC4, height * 0.00223214275f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
+            if (self->sides[1].unk97C != 0) {
+                light = 64.0f;
+            }
+        } else {
+            ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f * (1.0f - shift) / D_003B20A0.unkC4, height * 0.00223214275f * (1.0f - shift), 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
+        }
+        set_colors(sprite, vec_set(light, light, light, light));
+        sprite->unk88 = 0.0f;
+        sprite->unk8C = 0.0f;
+    }
+    if (D_00535A80->unkA0 == 1 || D_00535A80->unkA0 == 3) {
+        func_002F3A20(self, 0);
+    } else {
+        func_002F3A20(self, 0);
+        func_002F3A20(self, 1);
+    }
+    sprite = func_0018A3F8(0);
+    sprite->unk4 = 1;
+    sprite->unk8 = 2;
+    sprite->unkC = func_0034BE98(D_004D66D0);
+    set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+    sprite->unk84 = 0x800;
+    sprite->unk80 = 0;
+    sprite->unk86 = 0x400;
+    sprite->unk82 = 0;
+    {
+        f32 x = func_001A2C40(D_00535A7C * 0.031f - 1.5707963f) * 0.01f + 0.5f;
+        f32 y = func_001A2C40(D_00535A7C * 0.029f - 1.5707963f) * 0.005f + 0.52714283f;
+
+        ((VecUnion *) &sprite->unk10)->v = vec_set(x, y, 0.0f, 0.0f);
+    }
+    ((VecUnion *) &sprite->unk30)->v = vec_set(0.25f / D_003B20A0.unkC4, 0.14285714f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 1.0f, 0.0f, 0.0f);
+    sprite->unk88 = func_001A2C40(D_00535A7C * 0.033f - 1.5707963f) * 0.05f;
+    sprite->unk8C = 0.0f;
+    D_00535A7C++;
+    light = self->sides[0].unk97C != 0 ? 64.0f : 128.0f;
+    func_002F3230(0.464f, shift + 0.763f, self->sides[0].unk6E8, 2, self->sides[0].last, vec_set(light, light, light, light));
+    if (D_00535A80->unkA0 == 2 || D_00535A80->unkA0 == 0) {
+        light = self->sides[1].unk97C != 0 ? 64.0f : 128.0f;
+        func_002F3230(0.516f, 0.763f - shift, self->sides[1].unk6E8, 2, self->sides[1].last, vec_set(light, light, light, light));
+    }
+}
