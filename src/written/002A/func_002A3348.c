@@ -8,7 +8,7 @@
 s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
 extern s32 D_003B2100[];
 extern s128 D_003DD3C0[];
-void func_002C0CD8(s32, s32, s128, f32, f32, f32, f32);
+s32 func_002C0CD8(s32, s32, s128, f32, f32, f32, f32);
 
 s128 func_0026FAD0(void);
 s32 func_001C57B8(s32);
