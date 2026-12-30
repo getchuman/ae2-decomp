@@ -69,7 +69,7 @@ void func_002939B0(Object *);
 void func_00294870(s32);
 void func_00294CA0(Object *);
 void func_00295C60(Object *);
-s16 func_00297D60(void *, s32);
+void func_00297D60(void *, s32);
 s32 func_00298140(void);
 void func_002A0C40(s32);
 s32 func_002C3218(void);
