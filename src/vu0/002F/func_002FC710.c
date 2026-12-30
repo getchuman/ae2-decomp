@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 
-s32 func_00224F48(s32);
+void func_00224F48(s32);
 void func_002FC0C0(s32, s128, s32, f32);
 void func_002FE648(s32, s32, f32, f32);
 void func_00301360(s32, s32);
