@@ -3,7 +3,8 @@
 
 extern s32 D_003B20E4[];
 
-void func_00216A48(s32 arg0) {
+/* The text is not used here, but every caller passes one. */
+void func_00216A48(s32 arg0, const char *text) {
     if (D_003B20E4[0] != M2C_FIELD(arg0, s32 *, 0x444)) {
         M2C_FIELD(arg0, f32 *, 0x448) = 140.0f;
     }
