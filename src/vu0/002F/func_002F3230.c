@@ -9,7 +9,7 @@ s32 func_0034BE98(s32);
 extern f32 D_003B2164[];
 extern M2C_UNK D_00521D28[];
 
-void func_002F3230(s32 arg0, s32 arg1, s32 arg2, s128 arg3, f32 fparg0, f32 fparg1) {
+void func_002F3230(f32 fparg0, f32 fparg1, s32 arg0, s32 arg1, s32 arg2, s128 arg3) {
     f32 temp_f1;
     f32 var_f20;
     f32 var_f21;
