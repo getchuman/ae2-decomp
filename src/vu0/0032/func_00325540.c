@@ -1,8 +1,9 @@
 #include "common.h"
 #include "mmi.h"
+#include "sprite.h"
 #include "globals/D_004DAFC0.h"
 
-void func_003268B8(s32, s128, s128, s128, s32);
+Sprite *func_003268B8(s32, s128, s128, s128, s32);
 
 s32 func_00325540(void) {
     f32 temp_f1;
