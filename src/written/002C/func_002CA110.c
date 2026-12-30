@@ -95,14 +95,14 @@ typedef struct {
 
 s32 func_001B79C0(s32);
 void func_001B7AF0(s32);
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
+s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
 s32 func_002812C0(s128, s128, s128, f32);
 s128 func_00286FC8(s128, s128, s128, s32, s128);
 s32 func_0028EBD8(s32);
-void func_002B3F70(Player *, s32, f32);
-Player *func_002C3258(s32);
-void func_002C5E08(Boat *, s128);
-void func_002C5F90(Boat *, s128, f32);
+void func_002B3F70(s32, s32, f32);
+s32 func_002C3258(s32);
+void func_002C5E08(s32, s128);
+void func_002C5F90(s32, s128, f32);
 s32 func_00342F38(s128);
 s32 func_003480D0(s128);
 
@@ -125,12 +125,12 @@ static inline s128 vec_replace_w(s128 v, f32 w) {
 
 /* One frame of a vehicle that drives under water. */
 void func_002CA110(Boat *self) {
-    Player *player = func_002C3258(0);
+    Player *player = (Player *) func_002C3258(0);
     Part *part;
     f32 way;
     s32 hit;
 
-    func_002C5E08(self, vec_add(self->position.v, vec_set(0.0f, -1.9999999f, 0.0f, 0.0f)));
+    func_002C5E08((s32) self, vec_add(self->position.v, vec_set(0.0f, -1.9999999f, 0.0f, 0.0f)));
     if (self->unk518 == 0) {
         self->speed.f[1] = float_max(self->speed.f[1] + -0.1f, -4.9999996f);
     }
@@ -165,7 +165,7 @@ void func_002CA110(Boat *self) {
         f32 length;
 
         if (D_00535940 > 0.5f) {
-            func_002C5F90(self, vec_normalize(D_004D5310[0].v), 0.0f);
+            func_002C5F90((s32) self, vec_normalize(D_004D5310[0].v), 0.0f);
         }
         part = self->part;
         part->lean = float_min(part->lean + 0.0069813151f, 0.0349065814f);
@@ -187,7 +187,7 @@ void func_002CA110(Boat *self) {
     } else {
         self->speed.f[0] *= 0.96f;
         self->speed.f[2] *= 0.96f;
-        func_002C5F90(self, self->direction.v, 0.0f);
+        func_002C5F90((s32) self, self->direction.v, 0.0f);
         self->part->lean = 0.0f;
     }
     way = player->unk3C8 != 0.0f ? -1.0f : 1.0f;
@@ -261,7 +261,7 @@ void func_002CA110(Boat *self) {
         s128 down = vec_set(0.0f, -5.0f, 0.0f, 0.0f);
         s128 next = vec_add(self->position.v, self->speed.v);
 
-        hit = func_001D3CE0(vec_add(next, vec_set(0.0f, self->height, 0.0f, 0.0f)), vec_add(next, down), &point.v, &normal.v, 7, (u32) self);
+        hit = func_001D3CE0(vec_add(next, vec_set(0.0f, self->height, 0.0f, 0.0f)), vec_add(next, down), (s32) &point, (s32) &normal, 7, (u32) self);
         if (hit == 2) {
             f32 ground = point.f[1] - low_float(prot3w(down));
 
@@ -281,9 +281,9 @@ void func_002CA110(Boat *self) {
                 self->speed.f[2] = 0.0f;
             }
         }
-        if (func_001D3CE0(self->position.v, vec_add(self->position.v, vec_set(0.0f, self->height, 0.0f, 0.0f)), &above.v, &other.v, 7, (u32) self) == 2) {
+        if (func_001D3CE0(self->position.v, vec_add(self->position.v, vec_set(0.0f, self->height, 0.0f, 0.0f)), (s32) &above, (s32) &other, 7, (u32) self) == 2) {
             above.f[1] -= 0.1f;
-            if (func_001D3CE0(above.v, vec_sub(above.v, vec_set(0.0f, self->height, 0.0f, 0.0f)), &below.v, &other.v, 7, (u32) self) == 0) {
+            if (func_001D3CE0(above.v, vec_sub(above.v, vec_set(0.0f, self->height, 0.0f, 0.0f)), (s32) &below, (s32) &other, 7, (u32) self) == 0) {
                 self->position.f[1] = above.f[1] - self->height;
                 self->speed.f[1] = 0.0f;
             } else {
@@ -304,7 +304,7 @@ void func_002CA110(Boat *self) {
         way = vec_normalize(mat_apply(&self->matrix, vec_axis_z()));
         func_00286FC8(D_0051FF20[0].v, place, vec_replace_w(way, 0.0f), 9, vec_set(40.0f, 100.0f, 0.0f, 0.0f));
         func_001B79C0(0x21D3);
-        func_002B3F70(player, 0x10, 0.8f);
+        func_002B3F70((s32) player, 0x10, 0.8f);
         self->part->wait = player->unk488;
     }
     part = self->part;
@@ -333,7 +333,7 @@ void func_002CA110(Boat *self) {
         part->swing_angle = float_mod(part->swing_angle + 0.038397234f, 6.2831851f);
     }
     if (self->unk5C != 0) {
-        func_002C3258(0)->water = self->water;
+        ((Player *) func_002C3258(0))->water = self->water;
         mat_copy(&WORK->place, &self->matrix);
         WORK->place.row[3] = vec_add_xyz(self->matrix.row[3], self->position.v);
         mat_set_scale(&WORK->scale, 0.8f);
