@@ -6,7 +6,7 @@ void func_00238310(s32);
 u16 func_00249F10();
 s32 WinGetLocalMem(s32);
 
-u32 func_00238958(Handle handle, u16 arg1) {
+void func_00238958(Handle handle, u16 arg1) {
     u32 temp_s0;
 
     if (1 != func_00249F10(&handle)) {
