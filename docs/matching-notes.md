@@ -602,3 +602,8 @@ effect as its definition.
 
 The branch and delay-slot differences of a large function can need several neighbours at once. func_00257668 needed six, and with stand-ins (empty
 functions with the same prototype) it was quick to find which: first all of them, then all but one.
+
+**A copied or repeated `pcpyud`.** Two calls of `vec_with_y` in a row give one `pcpyud` for both. Where the game copies its result
+(`por`) for the second call, or takes it anew in every round of a loop, `vec_with_y_in_high` of `mmi.h` fits: its upper half and its
+result are one variable that the instructions set themselves, so the compiler can neither share it nor take it out of the loop
+(`func_0029E648`, `func_00276670`).

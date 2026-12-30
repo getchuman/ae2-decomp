@@ -63,15 +63,6 @@ s32 func_002812C0(s128, s128, s128, f32);
 void func_002BBC18(Player *, s128);
 Player *func_002C3258(s32);
 
-/* matching device: vec_with_y with the upper half in the variable of the result, so that it is not taken out of a loop. */
-static inline s128 vec_with_y_own(s128 v, f32 y) {
-    s128 high;
-
-    __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
-    __asm__("pcpyld %0,%1,%2" : "=r"(high) : "r"(high), "r"(pextlw(y, v)));
-    return high;
-}
-
 /* Moves something against the walls: rays at several heights and angles. Tells whether all rays hit something. */
 s32 func_00276670(Mover *self) {
     VecUnion at, next, speed, hit, normal, dot, turn, length, push;
@@ -86,7 +77,7 @@ s32 func_00276670(Mover *self) {
     at.v = self->position->v;
     next.v = vec_add(vec_add_xyz(at.v, self->speed->v), self->unkC->v);
     for (level = 0; level < self->levels; level++) {
-        s128 from = vec_add_xyz(vec_add_xyz(next.v, vec_with_y_own(0, self->heights[level])), self->offset.v);
+        s128 from = vec_add_xyz(vec_add_xyz(next.v, vec_with_y_in_high(0, self->heights[level])), self->offset.v);
 
         for (try = 0; try < 1; try++) {
             count = 0;

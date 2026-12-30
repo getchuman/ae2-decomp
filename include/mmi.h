@@ -277,6 +277,17 @@ static inline s128 vec_with_y(s128 v, f32 y) {
     return pcpyld(high, low);
 }
 
+/* matching device: vec_with_y with the upper half and the result in one variable, set by the instructions themselves. The game then
+   takes the upper half anew inside a loop, or copies it where two of these follow each other. func_0029E648, func_00276670 */
+static inline s128 vec_with_y_in_high(s128 v, f32 y) {
+    s128 low = pextlw(y, v);
+    s128 high;
+
+    __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
+    __asm__("pcpyld %0,%1,%2" : "=r"(high) : "r"(high), "r"(low));
+    return high;
+}
+
 static inline s128 vec_with_z(s128 v, f32 z) {
     s128 high = pcpyud(v, v);
     high = prot3w(pextlw(z, high));
