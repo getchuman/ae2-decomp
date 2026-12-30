@@ -15,7 +15,7 @@ typedef struct {
     /* 0x18 */ s32 time;
 } Work;
 
-/* The words are here because the copy below keeps its place before the reads of the work. */
+/* matching device: with the words in the union the copy of the motions stays before the reads of the work. */
 typedef union {
     s128 quad;
     s32 word[4];
