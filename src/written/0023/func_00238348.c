@@ -5,7 +5,7 @@
 #include "vu0.h"
 
 Handle func_0024CB90(s32, s128, s128);
-s32 func_00237678();
+s32 WinProcMes();
 s32 func_0024B0B8(Handle *);
 void func_00238890(void *, s32, s128);
 void func_0024C020(Handle *, s128);
@@ -20,7 +20,7 @@ Handle func_00238348(s128 arg1, s128 arg2, s128 arg3) {
   /* Matching device: preserve the local copy of the incoming vector. */
   volatile s128 spill;
   s32 o;
-  t = func_0024CB90((s32) func_00237678, arg2, arg3);
+  t = func_0024CB90((s32) WinProcMes, arg2, arg3);
   spill = arg1;
   o = func_0024B0B8(&t);
   M2C_FIELD(o, s128 *, 0x30) = arg1;

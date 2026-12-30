@@ -38,6 +38,11 @@ typedef struct {
     s8 unkCD;
     u8 pad_CE[0x2];
     s32 flags;             /* 0xD0 */
+    s8 unkD4;
+    u8 pad_D5;
+    s8 unkD6;
+    u8 pad_D7;
+    s32 unkD8;
 } Globals;
 
 extern Globals D_003B20A0;

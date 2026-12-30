@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "pair64.h"
 
-u16 func_00222038(s32, s32, s32, s32);
+void func_00222038(s32, s32, s32, s32);
 void func_00230640(s32, s32);
 void func_002311C8(s32, s32);
 u8 func_00222B70(s32, f32, f32, f32);

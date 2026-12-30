@@ -5,15 +5,13 @@
 
 /* What the functions that use D_0053C078 show of it. The names and types are guesses. */
 typedef struct {
-    s32 unk0;
+    s32 shown;    /* of the counter in func_00198828 */
     s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    f32 unk18;
-    u8 pad1C[0x8];
-    f32 unk24;
+    s32 state;
+    s32 wait;     /* until the state changes */
+    s32 stay;     /* the wait for the counter that stands still */
+    s32 change;   /* what is still to be added to the number */
+    f32 size[4];  /* of the picture and of the three digits */
     s32 unk28;
     s32 unk2C;
     s32 unk30;

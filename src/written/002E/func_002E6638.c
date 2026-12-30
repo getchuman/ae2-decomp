@@ -9,7 +9,7 @@ s32 func_002E6580(s32);
 extern void *D_004D9EC8[];
 extern void *D_00535C38;
 
-void func_002E6638(s32 state, s32 other) {
+void func_002E6638(s32 state, s32 other, void *arg2, void *arg3) {
     /* Matching device: keep the second pointer in s1 and both flag tests
      * in v0. The barriers retain the old test bit in the short-range case
      * and order the updated flags after the store. */

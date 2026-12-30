@@ -7,7 +7,7 @@ s32 func_001DA6F8(s32);
 s128 func_001DA980(s32, s32, s128);
 s32 func_00205DC0(s32, s32);
 s128 func_00207D60(s32);
-void func_00207F30(s32, s128);
+s32 func_00207F30(s32, s128);
 s32 func_00208480(s32, s128);
 s32 func_002C3208(void);
 extern M2C_UNK D_00512980[];

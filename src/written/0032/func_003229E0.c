@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "sprite.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
 
@@ -18,7 +19,7 @@ f32 func_001A2C40(f32);
 int func_002F9B38(int);
 int func_00318088(Actor *);
 f32 func_0031B9D8(int, int);
-void func_003268B8(int, s128, s128, s128, int);
+Sprite *func_003268B8(int, s128, s128, s128, int);
 int func_0032CEE8(int, int, int, int, int, int);
 f32 func_00336210(f32);
 

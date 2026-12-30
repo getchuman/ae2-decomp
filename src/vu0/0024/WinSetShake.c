@@ -10,7 +10,8 @@ f32 func_001A2C40(f32);
 f32 func_00223368(void);
 void WinChkValid(s32);
 
-void WinSetShake(HandleWide a) {
+/* func_002359C8 passes a second number, which has no effect here. */
+void WinSetShake(HandleWide a, f32 size) {
     s32 n = func_00249FA0((s32) &a, (s32) D_005355F0, 0x6EC, (s32) D_0051ABF0);
     f32 x, s, c;
     WinChkValid((s32) &a);

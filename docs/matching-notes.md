@@ -1,6 +1,6 @@
 # Matching notes
 
-Which C gives which instructions with EE GCC 2.96 and `-O2 -G8`, with an example function each. Every rule comes from
+Which C gives which instructions with EE GCC 2.96 and `-O2 -G8 -fno-math-errno`, with an example function each. Every rule comes from
 functions that match, unless it says otherwise. What is marked as a guess fits the code but cannot be proved from it.
 
 ## Registers and calls
@@ -305,8 +305,8 @@ The compiler has no VU0 registers, so inline assembly in the original is certain
   first. `func_001AD7C0`, `func_001E8E18`. For `abs.s` the constant of a comparison is loaded after it in 90 places and before it in 12: `float_abs`
   for the first, `fabsf` for the second. `func_001539B8`, `func_00148F20`
 
-- **`sqrt.s`** (`float_sqrt` in `include/float_minmax.h`): the compiler adds two `nop` before its own and a test of the result after it. 12 functions
-  have neither. `func_0022DA00`, `func_00111520`
+- **`sqrt.s`** (`float_sqrt` in `include/float_minmax.h`): the compiler adds two `nop` before its own (`__builtin_sqrtf`, `func_0013A0C0`). 12 functions
+  have none. `func_0022DA00`, `func_00111520`
 
 ## Handles of the menus
 
@@ -546,6 +546,48 @@ Values
   the number that a decompiler prints can be one bit off. func_002D1908
 - A comparison of instructions alone does not show swapped operands of a branch either.
 
+### More lessons of the large functions
+
+These come from functions of 1,000 to 13,000 bytes.
+
+Registers
+
+- **An address that is loaded again at each use.** Where the game repeats `lui rX,%hi(symbol)` at every use, the value got no register of its own and
+  is made again each time. That follows from how many registers the busiest loop needs, not from the place itself. Get that loop right first.
+  In func_00257668 a local pointer to the scene in front of the loop settled forty differences outside of it.
+- **Loops that are walked with one pointer.** `Handle *cursor = &self->cursors[n];` at the top of the loop body makes one pointer that is counted up.
+  The same line inside the `if` makes a second one. func_00213178
+- A variable that is set at the top of a `case` (`speed = 0.0f;`) stays in a saved float register across the calls. A literal in the call is made
+  again. func_00257668
+- `size.y = size.z = 0.0f;` stores a float register, a single `size.y = 0.0f;` stores `$zero`.
+- A retry loop with one `continue` for each failed step counts as two loops for the register choice, one with `if (a && b) break;` as one.
+  func_001884D8
+
+Branches
+
+- A chain of `if` and `else` whose parts all assign the same variable, and the conditional operator, are not the same code. With `x = c ? f(a) : f(b);`
+  the two calls may be merged into one. func_00257668
+- A result that is checked in several steps is often a `switch` over the result of the call: `switch (call()) { case 1: ... }`. The order of the
+  cases decides which ends are shared.
+- `if (x == 0) {A} else {B}` and the reverse are different code even where both seem to give the same branches.
+- `x = table[i]; if (table[i] == 0) x = 1;` gives a conditional move. A second load is optimised away.
+
+Memory
+
+- A `VecUnion` field that is read or written as `.v` may be reordered with other stores in another way than an `s128` field.
+- Tables declared `const` let all loads go first. Without `const` the order of the source is kept.
+- `memcpy(&a, &b, sizeof(a))` keeps a separate address for each element of an array, an assignment of structures does not.
+- All local vectors belong to the function, not to a block, when the game gives each its own place on the stack. A handle that a call returns takes
+  its place at the end of the block it was made in, so `case X: { ... }` with declarations of its own gives it back.
+- A stack frame that is 16 bytes too small can mean that a local structure is longer than the fields that are used.
+
+Calls
+
+- The return type of a called function matters even when nobody uses the result: a function that is declared to return a number keeps `$v0` busy.
+  func_00222038 was written as returning a `u16` without a value, and its caller only matched when it returned nothing.
+- The order of the float and integer parameters in a prototype decides which argument is worked out first, though the registers are the same.
+  func_0031A590
+
 ### Functions of one source file
 
 The compiler treats a call differently when it has already compiled the called function in the same source file. Delay slots, branch-likely
@@ -557,3 +599,32 @@ addresses, so try the nearest neighbours first; `tools/group_functions.py` joins
 func_0027A3F0, which it calls in that branch, stood in the same file. In older code, register pins, empty `asm` statements and helper variables
 often only imitate this effect, and they can go once the neighbours are together. A small accessor declared `__attribute__((pure))` has the same
 effect as its definition.
+
+The branch and delay-slot differences of a large function can need several neighbours at once. func_00257668 needed six, and with stand-ins (empty
+functions with the same prototype) it was quick to find which: first all of them, then all but one.
+
+**A copied or repeated `pcpyud`.** Two calls of `vec_with_y` in a row give one `pcpyud` for both. Where the game copies its result
+(`por`) for the second call, or takes it anew in every round of a loop, `vec_with_y_in_high` of `mmi.h` fits: its upper half and its
+result are one variable that the instructions set themselves, so the compiler can neither share it nor take it out of the loop
+(`func_0029E648`, `func_00276670`).
+
+## Lessons of the last hundred functions
+
+- **A first value in a variable of its own.** `if (test(first)) { to = first; } else { to = other(); }` leaves no instruction for the copy, but the copy
+  counts as more uses of `to`, and that decides which variable gets `$s1`. func_00184558
+- **One variable for several arguments.** A direction that is computed, used and then passed, each time in the same variable, gets the register of the
+  argument (`$a1`) for its earlier life too. func_00296F10
+- **Words that are a float as well.** Two unions of one word each behave like registers until the last steps of the compiler and only then go to the
+  stack. One union with two words is in memory from the start, and the loads then wait for its stores. A table read as an array of the same union
+  keeps the order of the stores behind it. func_0019F440
+- **Unions change what may overlap.** A field declared as a union, or a vector as `VecUnion` in place of `s128`, can overlap everything for the
+  compiler. That moves stores and decides whether two table addresses are shared (func_002E64E0).
+- **The type of the table, not of the field.** An `s32` table read into an `s16` field gives `lhu`. Look at how the neighbours declare it. func_0034FF08
+- **The height of a vector.** `prot3w $3,...; sll $2,$3,0` with two registers is `low_float(prot3w(v))`; with one register it is `low_word`.
+- **A comparison in front of constants.** `pceqw` and `ppach` marked volatile, as in `pivot.h`, stay in front of the constants that follow them.
+  This is a matching device. func_00139C38
+- **Two plain `if`s** that set a flag, with `vec_equal`, in place of an own chain of packed instructions. func_00249FA0
+- **A small structure that stays on the stack in the outer loop.** The compiler takes it into registers if the outer loop is a `for`. With `goto` it
+  does not see that loop. This is a matching device. func_0024DFE0
+- **Ties in the scheduler** go to the instruction that adds fewer registers (one of its operands ends there), then to the one that more others wait
+  for, then to the first in the source.

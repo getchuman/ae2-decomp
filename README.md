@@ -3,7 +3,7 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-79.94%25-007ec6" alt="NTSC-U: 79.94 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-96.54%25-007ec6" alt="NTSC-U: 96.54 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/named_functions-11.5_%25-2f81f7" alt="Named functions: 11.5 %"></a>
@@ -19,9 +19,9 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-9,098 of the 9,429 functions match, covering 79.94 % of the code. That includes the libraries in the game, in
+9,320 of the 9,430 functions match, covering 96.54 % of the code. That includes the libraries in the game, in
 [src/lib](src/lib): the core of Lua 4.0, the decompression code of zlib 1.1.3, and parts of Sony's SDK and of the C library.
-157 of the functions are kernel calls of a few instructions each. 1,088 functions have a real name, nearly all of
+157 of the functions are kernel calls of a few instructions each. 1,089 functions have a real name, nearly all of
 them library code.
 
 The game's own functions are mostly tidied drafts by m2c: their names are addresses, and many types are guesses. Its
@@ -35,9 +35,9 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 |---|---|
 | Base version | `SLUS_206.85` (NTSC-U) |
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
-| Functions | 9,429, with 2,762,992 bytes of code |
-| Compiler | EE GCC 2.96; `-O2` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 9,098 of 9,429 (96.49 %), 2,208,640 of 2,762,992 bytes of code (79.94 %) |
+| Functions | 9,430, with 2,762,992 bytes of code |
+| Compiler | EE GCC 2.96; `-O2 -fno-math-errno` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
+| Functions matched | 9,320 of 9,430 (98.83 %), 2,667,276 of 2,762,992 bytes of code (96.54 %) |
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.

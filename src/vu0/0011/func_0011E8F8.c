@@ -28,7 +28,7 @@ void func_0011E560(s32, s32, s32);
 void func_001DFE58(s32, s32);
 void func_001E0D18(s32, s32);
 void func_001E4528(s32);
-void func_00207F30(s32, s128);
+s32 func_00207F30(s32, s128);
 
 void func_0011E8F8(s32 arg0) {
     func_001FEEB8(arg0, (s32) (void *)D_004E6FD0, 0, (s32) func_0011E5A8, (s32) func_0011E660, (s32) func_0011E8B8);

@@ -13,8 +13,8 @@ void func_001986B0(void) {
 
     var_s1 = (void *)&D_0053C078;
     var_s0 = (void *)&D_0053C078;
-    if (D_0053C078.unk0 > 0) {
-        D_0053C078.unk0 = (s32) (D_0053C078.unk0 - 1);
+    if (D_0053C078.shown > 0) {
+        D_0053C078.shown = (s32) (D_0053C078.shown - 1);
     }
     if (D_0053C078.unk4 > 0) {
         D_0053C078.unk4 = (s32) (D_0053C078.unk4 - 1);

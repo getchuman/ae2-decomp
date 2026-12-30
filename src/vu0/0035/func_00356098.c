@@ -9,7 +9,7 @@ s128 func_00184640(s128, s128, f32);
 s32 func_002C3208(void);
 void func_003559D0(s32);
 
-void func_00356098(void *arg0) {
+void func_00356098(void *arg0, void *unused) {
     s128 t0;
     f32 sp0_x;
     s128 temp_a0;

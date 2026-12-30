@@ -6,14 +6,12 @@
 void *func_0024B0B8(Handle *);
 void func_0026A918(Handle *, s32, s128);
 
-void func_0026B578(Handle *arg0, s128 arg1) {
-    Handle h;
+void func_0026B578(Handle h, s128 arg1) {
     VecUnion v;
     s128 xy;
     void *obj;
     void *ptr;
 
-    h = *arg0;
     obj = func_0024B0B8(&h);
     v.v = arg1;
     ptr = M2C_FIELD(obj, void **, 0);

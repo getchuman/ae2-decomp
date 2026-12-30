@@ -6,7 +6,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 Sprite *func_0018A3F8(s32);
-s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 s32 func_0034BE98(s32);
 
 extern M2C_UNK D_003EC250[];

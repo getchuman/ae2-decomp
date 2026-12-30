@@ -47,7 +47,7 @@ python3 tools/progress.py
 ```
 
 The split writes the disassembly to `asm/`, which Git ignores. For the American version,
-`progress.py` then counts 9,429 functions; the matched ones appear after a build. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
+`progress.py` then counts 9,430 functions; the matched ones appear after a build. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
 
 ## 5. The compiler
 
@@ -83,6 +83,10 @@ only with 2.9.
   `src/m2c_os`. Perhaps their C only needs another form.
 - **`-G8`** is likely, not proven: `-G4` matches the same functions. One function reads 8-byte values through `$gp`, which
   `-G4` would not do.
+- **`-fno-math-errno`:** three functions (`func_0013A0C0`, `func_0013A4D8`, `func_0017D170`) hold the compiler's own `sqrt.s` with
+  its two `nop`, but not the test of the result and the call of `sqrtf` that it adds by default. With this option they match in plain C.
+  `-ffast-math` gives the same there, but breaks other functions that match. No function of the game shows the test, so the
+  option is set for all; it changes nothing else.
 - **Library blocks with 2.9:** about 0x36A710 to 0x377B98, and 0x39D0E8 to 0x3A5818. The three builds named 991111 are
   nearly tied, so which one it was is open. 5 functions rule out 990721.
 - **2.95.2 and 2.95.3** were not tried: their archives in the collection hold Windows programs, which `check_one.sh` does

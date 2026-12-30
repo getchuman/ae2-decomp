@@ -4,7 +4,7 @@
 
 M2C_UNK func_002168C8();
 M2C_UNK func_00238540();
-M2C_UNK func_00248AC0();
+M2C_UNK func_00248AC0(void *, s128);
 M2C_UNK func_00249030();
 M2C_UNK func_00249078();
 M2C_UNK func_00249158();
@@ -12,10 +12,10 @@ M2C_UNK func_00249260();
 M2C_UNK func_0024B318();
 extern M2C_UNK D_00514A50[];
 
-void *func_00219048(void *arg0) {
+void *func_00219048(void *arg0, s128 text) {
     u8 sp[0x20];
 
-    func_00248AC0(sp);
+    func_00248AC0(sp, text);
     func_00249030(sp, vec_set(0.1f, 0.66999f, 0.773567f, 0.2893709f));
     func_00249158(sp, vec_set(0.07f, 0.02f, 0.07f, 0.02f));
     func_00249078(sp, 1);

@@ -18,8 +18,8 @@ void func_00199648(s32 arg0, s32 arg1) {
         }
         if (arg0 < 0) {
             D_0053C078.unk34 = arg0;
-        } else if (D_0053C078.unk0 < arg0) {
-            D_0053C078.unk0 = arg0;
+        } else if (D_0053C078.shown < arg0) {
+            D_0053C078.shown = arg0;
         }
         if (D_0053C078.unk34 == 0) {
             D_0053C078.unk34 = arg0;
@@ -36,8 +36,8 @@ void func_00199648(s32 arg0, s32 arg1) {
         if (arg1 != 0) {
             D_0053C078.unk38 = 1.0f;
         }
-        if (D_0053C078.unk8 == 0) {
-            D_0053C078.unk0 = 0;
+        if (D_0053C078.state == 0) {
+            D_0053C078.shown = 0;
         }
         if (arg1 == 2) {
             D_0053C078.unk84 = 1;

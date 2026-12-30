@@ -49,11 +49,18 @@ static inline f32 angle_wrap(f32 x) {
     return float_mod(x + 3.1415926f, 6.2831851f) - 3.1415926f;
 }
 
-/* matching device: a square root with sqrt.s in inline assembly. The compiler puts two nop before its own sqrt.s and a check of the
-   result with a call of sqrtf after it. 12 functions of the game have neither, so inline assembly in the original is an
+/* matching device: a square root with sqrt.s in inline assembly. The compiler puts two nop before its own
+   sqrt.s (__builtin_sqrtf, func_0013A0C0). 12 functions of the game have none, so inline assembly in the original is an
    inference; ae3-decomp has a helper for it as well. func_0022DA00 */
 static inline f32 float_sqrt(f32 x) {
     __asm__ volatile("sqrt.s %0,%1" : "=f"(x) : "f"(x));
+    return x;
+}
+
+/* matching device: the same with the result in the register of x. The game has it where the square is not used afterwards.
+   func_00232038, func_002311C8 */
+static inline f32 float_sqrt_own(f32 x) {
+    __asm__ volatile("sqrt.s %0,%0" : "+f"(x));
     return x;
 }
 

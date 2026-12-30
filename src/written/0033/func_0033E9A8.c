@@ -4,7 +4,7 @@
 
 #include "float_minmax.h"
 f32 func_001A2C40(f32);
-s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 void func_003332F0(f32, f32, s32, s32);
 void func_00339AB0(s32, s32, s32, s32);
 void func_0033EBF0(s32, s32);

@@ -63,7 +63,7 @@ s32 func_00223738(s32);
 s32 func_00223810(s32);
 void func_0023F268(s32);
 void func_002414A8(s32, s32, s128);
-void func_00241D68(void);
+void func_00241D68(s32);
 void func_00243428(void);
 void func_002464C0(s32, f32);
 typedef union { s64 d[2]; s32 w[4]; s8 b[16]; } Handle;
@@ -120,7 +120,7 @@ void func_0023F4B0(s32 arg0) {
     s32 kind;
     s32 i;
 
-    func_00241D68();
+    func_00241D68(arg0);
     M2C_FIELD(arg0, s32 *, 0x98) += 1;
     M2C_FIELD(arg0, s32 *, 0x990) += 1;
     func_0023F268(arg0);

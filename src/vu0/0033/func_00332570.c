@@ -12,7 +12,7 @@ s32 func_0032F1C0(s32);
 extern void *D_00535EC0;
 extern M2C_UNK D_005E0E50[];
 
-void func_00332570(void) {
+void func_00332570(void *unused) {
     f32 temp_f20;
     s32 temp_v0;
 

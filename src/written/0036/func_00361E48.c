@@ -1,465 +1,568 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 
-void func_00184750(s32);
-void func_001847A0(s32);
-void func_00185E00(s32, s32, s32, f32);
-void func_00186108(s32);
-void func_001B6C00(s32, s128, s128);
-void func_001C8260(s128, s32);
-void func_001DAC18(s32);
-void func_001DAC60(s32);
-void func_00272058(f32, f32, f32, s32);
-void func_00280FA0(s32);
-void func_00361DF0(s32);
-void func_00361E20(void);
-
-extern s32 D_003B215C[];
-extern s128 D_005281A0;
-extern s128 D_005281B0;
+/* The names are guesses. */
+typedef struct Effect Effect;
+typedef struct Music Music;
 
 typedef struct {
-    u8 pad[0x24];
-    s32 id, mode;
-    f32 rate, time;
-    s32 prev;
-    f32 prevTime, weight, step;
+    s128 row[4];
+} Mark;
+
+typedef struct {
+    f32 speed;
+    f32 push;
+    f32 turn;
+} Pace;
+
+typedef struct {
+    u8 unk0[0x10];
+    Pace walk;          /* 0x10 */
+    Pace attack;        /* 0x1C */
+    f32 brake;          /* 0x28 */
+    f32 brake19;        /* 0x2C */
+    f32 brake20;        /* 0x30 */
+    f32 brake22;        /* 0x34 */
+    f32 slower;         /* 0x38 */
+    f32 ahead;          /* 0x3C */
+    f32 near;           /* 0x40 */
+    f32 start;          /* 0x44 */
+    s32 walkTime;       /* 0x48 */
+    s32 turns;          /* 0x4C */
+} Settings;
+
+typedef struct {
+    u8 unk0[0x14];
+    s32 hidden;         /* 0x14 */
+    u8 unk18[0xC];
+    s32 id;             /* 0x24 */
+    s32 mode;           /* 0x28 */
+    f32 rate;           /* 0x2C */
+    f32 time;           /* 0x30 */
+    s32 lastId;         /* 0x34 */
+    f32 lastTime;       /* 0x38 */
+    f32 weight;         /* 0x3C */
+    f32 step;           /* 0x40 */
 } Animation;
 
-/* Set the animation and pending transition for the selected state.
- * Matching devices: keep distinct locals for each path through the switch.
- * The volatile accesses and empty constraints order the record updates and
- * preserve separate base pointers. Some pointers need two constraints so
- * the base calculation can occupy the switch branch delay slot. Register
- * pins keep the shared blend and transition tails on the same operands. */
-void func_00361E48(s32 actor, s32 state) {
-    f32 rateBlend;
-    register s32 old11 __asm__("$5");
-    s32 old13;
-    register f32 oldTime __asm__("$f1");
-    f32 blendStep;
-    register s32 id8 __asm__("$4");
-    s32 mode23;
-    s32 old23;
-    f32 prevTime23;
-    f32 step23;
-    f32 rate23;
-    s32 old12;
-    f32 prevTime12;
-    f32 step12;
-    s32 old22;
-    f32 prevTime22;
-    f32 step22;
-    f32 prevTime14;
-    f32 step14;
-    f32 time19;
-    register s32 mode8 __asm__("$5");
-    s32 state17;
-    s32 mode12;
-    s32 mode22;
-    s32 mode13;
-    volatile Animation *start;
-    s32 id17;
-    s32 next17;
-    s32 mode17;
-    s32 mode21;
-    s32 next21;
-    s32 handle;
-    s32 old14;
-    s32 handle22;
-    s32 handle21;
-    f32 setRate;
-    s32 setMode;
-    s32 nextState;
-    s32 animId;
-    void *handleSlot21;
-    void *handleSlot22;
-    void *control;
-    void *params;
-    volatile Animation *anim8;
-    Animation *anim4;
-    volatile Animation *anim1;
-    volatile Animation *anim12;
-    volatile Animation *anim19;
-    volatile Animation *anim21;
-    volatile Animation *anim23;
-    register volatile Animation *anim14 __asm__("$3");
-    volatile Animation *anim15;
-    register volatile Animation *anim16 __asm__("$3");
-    volatile Animation *anim17;
-    volatile Animation *anim22;
-    register volatile Animation *animation __asm__("$2");
-    register volatile Animation *blendAnim __asm__("$2");
-    register volatile Animation *resetAnim __asm__("$2");
+typedef struct {
+    s128 unk0;
+    s32 turns;          /* 0x10 */
+    s32 unk14;
+    u8 unk18[8];
+    s128 name;          /* 0x20 */
+    u8 unk30[0x20];
+    s128 unk50;
+    u8 unk60[0x10];
+    s32 blink;          /* 0x70 */
+    s32 unk74;
+    s32 unk78;
+    s32 other;          /* 0x7C */
+} Work;
 
-    control = (void *)actor + 0x7260;
-    M2C_FIELD(control, s32 *, 0x14) = 0;
-    M2C_FIELD(control, s32 *, 0x74) = 0;
-    params = M2C_FIELD(actor, void **, 0x7210);
+typedef struct {
+    u8 unk0[0x140];
+    VecUnion position;  /* 0x0140 */
+    VecUnion direction; /* 0x0150 */
+    s128 unk160;
+    VecUnion speed;     /* 0x0170 */
+    VecUnion push;      /* 0x0180 */
+    u8 unk190[0x40];
+    Animation body;     /* 0x01D0 */
+    u8 unk214[0xD2C];
+    u8 unkF40[0x80];
+    Animation second;   /* 0x0FC0 */
+    u8 unk1004[0x3C];
+    s128 shown[4];      /* 0x1040 */
+    u8 unk1080[0x60D0];
+    s32 state;          /* 0x7150 */
+    s32 unk7154[4];
+    s32 frames;         /* 0x7164 */
+    s32 unk7168;
+    s32 waitKind;       /* 0x716C */
+    s32 wait;           /* 0x7170 */
+    s32 after;          /* 0x7174 */
+    Effect *effect;     /* 0x7178 */
+    u8 unk717C[0x94];
+    Settings *settings; /* 0x7210 */
+    u8 unk7214[0x4C];
+    Work work;          /* 0x7260 */
+} Robot;
+
+typedef struct {
+    s128 unk0;
+    s128 position;
+} Player;
+
+s128 func_00184640(s128, s128, f32);
+s32 func_00184BF0(void *);
+Mark *func_00184D20(void *, s128);
+void func_001853E8(void *, s128, s128, s128);
+void func_00185518(Robot *, s32);
+void func_00185E70(void *, void *, void *);
+s32 func_00185FD0(Robot *, s32);
+void func_001861A8(void *, void *, void *);
+void func_00191DE0(s128, s128, s32, s32);
+s32 func_001C8280(s128, f32, s32);
+Effect *func_00281290(s128, s128);
+Effect *func_00281620(Effect *, s128);
+Player *func_002C3208(void);
+s32 func_00359680(void *);
+void func_00361D08(void);
+void func_00361D48(void);
+void func_00361DC8(Robot *, void *);
+s32 func_00362678(void *, f32);
+
+void func_00184558(s128, s128);
+void func_00184750(Robot *);
+void func_001847A0(Robot *);
+void func_00185E00(Robot *, s32, s32, f32);
+void func_00186108(Robot *);
+void func_001B6C00(s32, s128, s128);
+void func_001C8260(s128, s32);
+void func_001DAC18(void *);
+void func_001DAC60(s32);
+void func_00272058(f32, f32, f32, s32);
+void func_00280FA0(Effect *);
+void func_00361D88(Robot *);
+void func_00361DF0(Robot *);
+void func_00361E20(void);
+
+/* A pointer and a union, as the order of the reads and writes in state 23 shows. */
+extern Music *D_003B215C[];
+extern VecUnion D_005281B0[];
+extern s128 D_005281A0[], D_005281C0[], D_005281D0[];
+extern u8 D_004E02F0[], D_004E0890[];
+extern s128 D_00528130[], D_005281E0[], D_005281F0[], D_00528200[], D_00528210[], D_00528220[];
+
+/* Starts an animation. */
+static inline void play(Animation *body, s32 id, s32 mode, f32 time) {
+    body->id = id;
+    body->time = time;
+    body->weight = 0.0f;
+    body->mode = mode;
+    body->rate = 1.0f;
+}
+
+/* Starts an animation that comes in step by step. */
+static inline void blend(Animation *body, s32 id, s32 mode) {
+    body->lastId = body->id;
+    body->lastTime = body->time;
+    body->id = id;
+    body->time = 0.0f;
+    body->mode = mode;
+    body->step = 0.1f;
+    body->weight = 1.0f;
+    body->rate = 1.0f;
+}
+
+/* The state that follows when the animation is over. */
+static inline void then(Robot *self, s32 state) {
+    self->after = state;
+    self->waitKind = 1;
+    self->wait = 0;
+}
+
+static inline void stop(Effect **effect) {
+    if (*effect) {
+        func_00280FA0(*effect);
+        *effect = 0;
+    }
+}
+
+/* Puts the robot into a state. */
+void func_00361E48(Robot *self, s32 state) {
+    Work *work = &self->work;
+    Settings *settings;
+    Animation *second;
+
+    work->unk14 = 0;
+    work->unk74 = 0;
+    settings = self->settings;
     switch (state) {
     case 0:
-        start = (void *)actor + 0x1D0;
-        ((Animation *)start)->mode = 1;
-        __asm__ volatile("" ::: "memory");
-        start->id = 0;
-        ((Animation *)start)->rate = 1.0f;
-        start->time = 0;
-        start->weight = 0;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 0;
-        func_00185E00(actor, state, 1, 1.0f);
+        play(&self->body, 0, 1, 0.0f);
+        self->waitKind = 0;
+        func_00185E00(self, 0, 1, 1.0f);
         break;
-
     case 4:
-        func_00361DF0(actor);
-        anim4 = (void *)actor + 0xFC0;
-        anim4->id = 0;
-        anim4->mode = 1;
-        anim4->time = 62.0f;
-        anim4->weight = 0;
-        anim4->rate = 1.0f;
-        func_00185E00(actor, 0, 2, 1.0f);
+        func_00361DF0(self);
+        play(&self->second, 0, 1, 62.0f);
+        func_00185E00(self, 0, 2, 1.0f);
         break;
-
     case 1:
         func_00361E20();
-        anim1 = (void *)actor + 0x1D0;
-
-        anim1->id = 2;
-        anim1->mode = state;
-        anim1->rate = 1.0f;
-        anim1->time = 0;
-        anim1->weight = 0;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 0;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = state;
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(actor, s32 *, 0x7170) = 0;
+        play(&self->body, 2, 1, 0.0f);
+        then(self, 0);
         break;
-
     case 2:
     case 3:
-        animation = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(animation));
-        animation->id = 3;
-        animation->mode = 1;
-        animation->rate = 1.0f;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 2;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 1;
-        goto clearTime;
+        play(&self->body, 3, 1, 0.0f);
+        then(self, 2);
+        break;
     case 7:
-        animation = (void *)actor + 0x1D0;
-        setRate = 1.f;
-        setMode = 1;
-        animId = 5;
-        nextState = 8;
-        goto setAnimation;
+        play(&self->body, 5, 1, 0.0f);
+        then(self, 8);
+        break;
     case 8:
-        anim8 = (void *)actor + 0x1D0;
-
-        id8 = 6;
-        mode8 = 2;
-        anim8->id = id8;
-        anim8->mode = mode8;
-        anim8->rate = 1.0f;
-        M2C_FIELD(control, volatile s32 *, 0x78) = 1;
-        M2C_FIELD(control, volatile s32 *, 0x14) = 1;
-        anim8->time = 0;
-        M2C_FIELD(actor, volatile s32 *, 0xFD4) = 1;
-        __asm__("" : "+r"(anim8));
-        ((Animation *)anim8)->weight = 0;
+        play(&self->body, 6, 2, 0.0f);
+        work->unk14 = 1;
+        work->unk78 = 1;
+        self->second.hidden = 1;
         break;
-
     case 11:
-        blendAnim = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(blendAnim));
-        __asm__("" : "+r"(blendAnim));
-
-        rateBlend = 1.f;
-
-        old11 = blendAnim->id;
-        oldTime = blendAnim->time;
-        blendStep = 0.1f;
-        blendAnim->prev = old11;
-        blendAnim->id = 9;
-        blendAnim->mode = 1;
-        blendAnim->rate = rateBlend;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 2;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 1;
-        M2C_FIELD(actor, volatile s32 *, 0x7170) = 0;
-        blendAnim->prevTime = oldTime;
-        blendAnim->step = blendStep;
-        M2C_FIELD(control, volatile s32 *, 0x14) = 1;
-        goto blend;
+        blend(&self->body, 9, 1);
+        then(self, 2);
+        work->unk14 = 1;
+        break;
     case 13:
-        M2C_FIELD(control, s32 *, 0x78) = 0;
-        mode13 = 1;
-        blendAnim = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(blendAnim));
-        __asm__("" : "+r"(blendAnim));
-        oldTime = blendAnim->time;
-        old13 = blendAnim->id;
-        rateBlend = 1.f;
-        blendStep = 0.1f;
-        blendAnim->prev = old13;
-        blendAnim->id = 0xB;
-        blendAnim->mode = mode13;
-        blendAnim->rate = rateBlend;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 0xE;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = mode13;
-        M2C_FIELD(actor, volatile s32 *, 0x7170) = 0;
-        blendAnim->prevTime = oldTime;
-        blendAnim->step = blendStep;
-        M2C_FIELD(control, volatile s32 *, 0x10) = 0;
-blend:
-        blendAnim->time = 0;
-        __asm__ volatile("" ::: "memory");
-        ((Animation *)blendAnim)->weight = rateBlend;
+        work->unk78 = 0;
+        blend(&self->body, 11, 1);
+        then(self, 14);
+        work->turns = 0;
         break;
-
     case 14:
-        anim14 = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(anim14));
-        __asm__("" : "+r"(anim14));
-        old14 = anim14->id;
-        anim14->id = 0xC;
-        anim14->prev = old14;
-        anim14->mode = 1;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 0x11;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 1;
-        M2C_FIELD(actor, volatile s32 *, 0x7170) = 0;
-        prevTime14 = anim14->time;
-        __asm__ volatile("" ::: "memory");
-        step14 = 0.1f;
-        anim14->rate = 1.0f;
-        M2C_FIELD(control, volatile s32 *, 0x10) = (s32) (M2C_FIELD(control, s32 *, 0x10) + 1);
-        anim14->prevTime = prevTime14;
-        anim14->step = step14;
-        anim14->time = 0;
-        __asm__("" : "+r"(anim14));
-        ((Animation *)anim14)->weight = 1.0f;
+        blend(&self->body, 12, 1);
+        then(self, 17);
+        work->turns++;
         break;
-
     case 15:
-        anim15 = (void *)actor + 0x1D0;
-        M2C_FIELD(control, volatile s32 *, 0x10) = (s32) (M2C_FIELD(control, s32 *, 0x10) + 1);
-        anim15->rate = 1.0f;
-        anim15->id = 0xD;
-        anim15->mode = 1;
-        anim15->time = 0;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 0xE;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 1;
-        anim15->weight = 0;
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(actor, s32 *, 0x7170) = 0;
+        work->turns++;
+        play(&self->body, 13, 1, 0.0f);
+        then(self, 14);
         break;
-
     case 16:
-        anim16 = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(anim16));
-        anim16->time = 0;
-        M2C_FIELD(control, volatile s32 *, 0x10) = (s32) (M2C_FIELD(control, s32 *, 0x10) + 1);
-        anim16->rate = 1.0f;
-        anim16->id = 0xE;
-        anim16->mode = 1;
-        __asm__ volatile("" ::: "memory");
-        anim16->weight = 0;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 0xE;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 1;
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(actor, s32 *, 0x7170) = 0;
+        work->turns++;
+        play(&self->body, 14, 1, 0.0f);
+        then(self, 14);
         break;
-
     case 17:
-        anim17 = (void *)actor + 0x1D0;
-        mode17 = 1;
-        id17 = 0xF;
-        next17 = 0x12;
-        state17 = 2;
-        __asm__("" : "+r"(anim17) : "r"(mode17));
-        __asm__("" : "+r"(mode17));
-        M2C_FIELD(control, volatile s32 *, 0x78) = mode17;
-        anim17->rate = 1.0f;
-        anim17->id = id17;
-        anim17->mode = mode17;
-        anim17->time = 0;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = next17;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = mode17;
-        M2C_FIELD(actor, volatile s32 *, 0x7170) = 0;
-        anim17->weight = 0;
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(control, s32 *, 0x14) = state17;
+        work->unk78 = 1;
+        play(&self->body, 15, 1, 0.0f);
+        then(self, 18);
+        work->unk14 = 2;
         break;
-
     case 18:
-        resetAnim = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(resetAnim));
-        __asm__("" : "+r"(resetAnim));
-        __asm__ volatile("");
-        resetAnim->id = 0x10;
-        resetAnim->mode = 2;
-        resetAnim->rate = 1.0f;
-        M2C_FIELD(control, volatile s32 *, 0x14) = 2;
-        goto clearBlend;
+        play(&self->body, 16, 2, 0.0f);
+        work->unk14 = 2;
+        break;
     case 12:
-        rateBlend = 1.0f;
-        mode12 = 1;
-        anim12 = (void *)actor + 0x1D0;
-        __asm__("" : "+r"(anim12));
-        __asm__("" : "+f"(rateBlend) : : "memory");
-        old12 = anim12->id;
-        prevTime12 = anim12->time;
-        step12 = 0.1f;
-        anim12->prev = old12;
-        anim12->id = 0xA;
-        anim12->mode = mode12;
-        anim12->rate = rateBlend;
-        anim12->prevTime = prevTime12;
-        anim12->step = step12;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 2;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = mode12;
-        anim12->time = 0;
-        __asm__ volatile("" ::: "memory");
-        anim12->weight = rateBlend;
-        M2C_FIELD(actor, s32 *, 0x7170) = 0;
+        blend(&self->body, 10, 1);
+        then(self, 2);
         break;
-
     case 19:
-        M2C_FIELD(control, volatile s32 *, 0x78) = 1;
-        func_00272058(2.0f, 4.0f, 0.5f, 0x28);
-        anim19 = (void *)actor + 0x1D0;
-
-        time19 = 46.0f;
-        anim19->id = 0x11;
-        anim19->mode = 1;
-        anim19->rate = 1.0f;
-        anim19->time = time19;
-        anim19->weight = 0;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 0x14;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 1;
-        M2C_FIELD(actor, volatile s32 *, 0x7170) = 0;
-        M2C_FIELD(actor, VecUnion *, 0x170).v = vec_scale(M2C_FIELD(actor, volatile VecUnion *, 0x170).v, M2C_FIELD(params, f32 *, 0x38));
-        M2C_FIELD(actor, VecUnion *, 0x180).v = (s128) 0;
-        func_001C8260(D_005281A0, 0);
+        work->unk78 = 1;
+        func_00272058(2.0f, 4.0f, 0.5f, 40);
+        play(&self->body, 17, 1, 46.0f);
+        then(self, 20);
+        self->speed.v = vec_scale(self->speed.v, settings->slower);
+        self->push.v = 0;
+        func_001C8260(D_005281A0[0], 0);
         break;
-
     case 20:
-        animation = (void *)actor + 0x1D0;
-        setRate = 1.f;
-        setMode = 1;
-        animId = 0x12;
-        nextState = 0x15;
-setAnimation:
-        animation->id = animId;
-
-        animation->mode = setMode;
-        animation->rate = setRate;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = nextState;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = setMode;
-clearTime:
-        animation->time = 0;
-        animation->weight = 0;
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(actor, s32 *, 0x7170) = 0;
+        play(&self->body, 18, 1, 0.0f);
+        then(self, 21);
         break;
-
     case 21:
-        handleSlot21 = (void *)actor + 0x7178;
-        handle21 = M2C_FIELD(handleSlot21, s32 *, 0);
-        __asm__("" : "+r"(actor) : "r"(handle21));
-        mode21 = 1;
-        next21 = 2;
-        anim21 = (void *)actor + 0x1D0;
-        anim21->id = 0x13;
-        anim21->mode = mode21;
-        anim21->rate = 1.0f;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = next21;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = mode21;
-        anim21->time = 0;
-        anim21->weight = 0;
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(actor, s32 *, 0x7170) = 0;
-        if (handle21 == 0) {
-            break;
-        }
-        func_00280FA0(handle21);
-        M2C_FIELD(handleSlot21, s32 *, 0) = 0;
+        play(&self->body, 19, 1, 0.0f);
+        then(self, 2);
+        stop(&self->effect);
         break;
-
     case 22:
-        handleSlot22 = (void *)actor + 0x7178;
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(control, volatile s32 *, 0x78) = 0;
-        handle22 = M2C_FIELD(handleSlot22, s32 *, 0);
-        if (handle22 == 0) {
-            goto begin22;
-        }
-        func_00280FA0(handle22);
-        M2C_FIELD(handleSlot22, s32 *, 0) = 0;
-begin22:
-        func_00186108(actor);
-        M2C_FIELD(actor, VecUnion *, 0x170).v = vec_add(M2C_FIELD(actor, VecUnion *, 0x170).v, vec_scale(M2C_FIELD(actor, VecUnion *, 0x150).v, 0.8f));
-        mode22 = 1;
-        step22 = 0.1f;
-        resetAnim = (void *)actor + 0xFC0;
-        __asm__("" : "+r"(resetAnim));
-        anim22 = (void *)actor + 0x1D0;
-        old22 = anim22->id;
-        prevTime22 = anim22->time;
-        anim22->prev = old22;
-        anim22->id = 0x14;
-        anim22->mode = mode22;
-        anim22->prevTime = prevTime22;
-        anim22->step = step22;
-        ((volatile Animation *)anim22)->rate = 1.0f;
-        M2C_FIELD(actor, volatile s32 *, 0x7174) = 8;
-        ((volatile Animation *)anim22)->time = 0;
-        anim22->weight = 1.0f;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = mode22;
-        M2C_FIELD(actor, volatile s32 *, 0x7170) = 0;
-        resetAnim->rate = 1.0f;
-        resetAnim->mode = mode22;
-        M2C_FIELD(resetAnim, volatile s32 *, 0x14) = 0;
-        resetAnim->id = mode22;
-clearBlend:
-        resetAnim->time = 0;
-        __asm__ volatile("" ::: "memory");
-        ((Animation *)resetAnim)->weight = 0;
+        work->unk78 = 0;
+        stop(&self->effect);
+        func_00186108(self);
+        self->speed.v = vec_add(self->speed.v, vec_scale(self->direction.v, 0.8f));
+        second = &self->second;
+        blend(&self->body, 20, 1);
+        then(self, 8);
+        second->hidden = 0;
+        play(second, 1, 1, 0.0f);
         break;
-
     case 23:
-        M2C_FIELD(control, s32 *, 0x78) = 0;
+        work->unk78 = 0;
         func_00361E20();
-        func_00184750(actor);
-        func_001847A0(actor);
-        anim23 = (void *)actor + 0x1D0;
-        rate23 = 1.0f;
-        old23 = anim23->id;
-        prevTime23 = anim23->time;
-        anim23->prev = old23;
-        mode23 = 1;
-        anim23->mode = mode23;
-        anim23->id = 0x16;
-        anim23->rate = rate23;
-        step23 = 0.1f;
-        anim23->prevTime = prevTime23;
-        anim23->step = step23;
-        anim23->time = 0;
-        anim23->weight = rate23;
-        M2C_FIELD(actor, volatile s32 *, 0x716C) = 0;
-        func_001B6C00(D_003B215C[0], M2C_FIELD(control, volatile VecUnion *, 0x50).v, D_005281B0);
+        func_00184750(self);
+        func_001847A0(self);
+        blend(&self->body, 22, 1);
+        self->waitKind = 0;
+        func_001B6C00((s32) D_003B215C[0], work->unk50, D_005281B0[0].v);
         break;
-
     case 255:
-        handle = M2C_FIELD(control, s32 *, 0x7C);
-        if (handle == 0) {
-            break;
+        if (work->other) {
+            func_001DAC18((void *) work->other);
+            func_001DAC60(work->other);
+            work->other = 0;
         }
-        func_001DAC18(handle);
-        func_001DAC60(M2C_FIELD(control, volatile s32 *, 0x7C));
-        M2C_FIELD(control, volatile s32 *, 0x7C) = 0;
+        break;
     }
-    M2C_FIELD(actor, s32 *, 0x7150) = state;
-    M2C_FIELD(actor, s32 *, 0x7164) = 0;
-    return;
+    self->state = state;
+    self->frames = 0;
+}
+
+/* The end of the robot. */
+void func_00362740(Robot *self) {
+    Mark *mark = func_00184D20(&self->body, D_005281C0[0]);
+    Work *work = &self->work;
+    s128 at;
+
+    if (mark) {
+        at = mark->row[3];
+    } else {
+        at = self->position.v;
+    }
+    self->second.hidden = 1;
+    func_00184558(work->name, at);
+    func_00361D88(self);
+    func_001C8260(D_005281D0[0], 0);
+}
+
+static inline s128 vec_limit(s128 v, f32 max) {
+    f32 d = vec_x(vec_length(v));
+
+    if (max < d) {
+        v = vec_scale(v, max / d);
+    }
+    return v;
+}
+
+/* The level direction from one place to another. */
+static inline s128 way_to(s128 from, s128 to) {
+    return vec_normalize(vec_with_y(vec_sub(to, from), 0.0f));
+}
+
+/* How far it is from one place to another. */
+static inline f32 far_to(s128 from, s128 to) {
+    return vec_x(vec_distance(to, from));
+}
+
+/* Turns towards a direction and goes ahead. */
+static inline void walk(Robot *self, Settings *settings, s128 way) {
+    self->direction.v = func_00184640(way, self->direction.v, settings->walk.turn);
+    self->push.v = vec_limit(vec_add(self->push.v, vec_scale(self->direction.v, settings->walk.push)), settings->walk.push);
+    self->speed.v = vec_limit(vec_add(self->speed.v, self->push.v), settings->walk.speed);
+    self->position.v = vec_add(self->position.v, self->speed.v);
+}
+
+/* The same, in an attack. */
+static inline void attack(Robot *self, Settings *settings, s128 way) {
+    self->direction.v = func_00184640(way, self->direction.v, settings->attack.turn);
+    self->push.v = vec_limit(vec_add(self->push.v, vec_scale(self->direction.v, settings->attack.push)), settings->attack.push);
+    self->speed.v = vec_limit(vec_add(self->speed.v, self->push.v), settings->attack.speed);
+    self->position.v = vec_add(self->position.v, self->speed.v);
+}
+
+/* Moves an effect; makes it first if there is none. */
+static inline void show_at(Effect **effect, s128 name, s128 position) {
+    if (*effect) {
+        func_00281620(*effect, position);
+    } else {
+        *effect = func_00281290(name, position);
+    }
+}
+
+/* Slows down. */
+static inline void slow_down(Robot *self, f32 step) {
+    self->speed.v = vec_add(self->speed.v, vec_limit(vec_sub((s128) 0, self->speed.v), step));
+    self->position.v = vec_add(self->position.v, self->speed.v);
+}
+
+/* What a walking robot that is a boss does in each picture. */
+void func_003627B8(Robot *self, void *motion) {
+    Animation *body = &self->body;
+    Work *work = &self->work;
+    Settings *settings = self->settings;
+
+    func_00361DC8(self, motion);
+    func_00185E70(self, body, D_004E02F0);
+    func_001861A8(self, body, D_004E0890);
+    switch (self->state) {
+    case 3:
+        if (far_to(self->position.v, func_002C3208()->position) < settings->start) {
+            func_00361E48(self, 7);
+        } else {
+            func_00361E48(self, 13);
+        }
+        break;
+    case 2:
+        if (func_00184BF0(motion)) {
+            if (far_to(self->position.v, func_002C3208()->position) < settings->start) {
+                func_00361E48(self, 7);
+            } else {
+                func_00361E48(self, 13);
+            }
+        }
+        break;
+    case 4:
+        if (self->frames == 1) {
+            func_00281290(D_005281F0[0], func_00184D20(body, D_005281E0[0])->row[3]);
+            func_00185FD0(self, 0x1143);
+        }
+        if (self->frames == 54) {
+            body->id = 1;
+            body->mode = 1;
+            self->after = 2;
+            body->rate = 1.0f;
+            body->weight = 0;
+            body->time = 0;
+            self->waitKind = 1;
+            self->wait = 0;
+        }
+        if (self->frames == 100) {
+            self->second.hidden = 1;
+        }
+        break;
+    case 7:
+    case 8:
+        walk(self, settings, way_to(self->position.v, func_002C3208()->position));
+        if (self->state == 8 && (s32) body->time % 20 == 0) {
+            func_001C8280(D_00528200[0], 0.9f, 0);
+        }
+        if (self->frames > settings->walkTime || work->unk74) {
+            func_00361E48(self, 11);
+        }
+        func_00362678(self, -10.0f);
+        break;
+    case 14:
+        if (func_00184BF0(motion)) {
+            s128 player = func_002C3208()->position;
+            s128 way = way_to(self->position.v, player);
+            f32 distance = vec_x(vec_distance(player, self->position.v));
+            f32 side = low_float(prot3w(vec_cross(way, self->direction.v)));
+            f32 ahead = vec_x(vec_dot(way, self->direction.v));
+
+            if (distance < settings->near) {
+                func_00361E48(self, 7);
+            } else if (ahead > settings->ahead && work->turns >= 3) {
+                func_00361E48(self, 17);
+            } else if (work->turns > settings->turns) {
+                func_00361E48(self, 7);
+            } else if (distance < settings->near) {
+                func_00361E48(self, 7);
+            } else if (side > 0.1f || (ahead < 0.0f && side > 0.0f)) {
+                func_00361E48(self, 15);
+            } else if (side < -0.1f || (ahead < 0.0f && side < 0.0f)) {
+                func_00361E48(self, 16);
+            } else {
+                func_00361E48(self, 14);
+            }
+        }
+        break;
+    case 15:
+    case 16: {
+        s128 player = func_002C3208()->position;
+        f32 step = (body->time - 21.0f) * (1 / 21.0f);
+        s128 way;
+
+        step = 1.0f - step * step;
+        if (step < 0.0f) {
+            step = 0.0f;
+        } else {
+            step *= 0.04f;
+        }
+        way = way_to(self->position.v, player);
+        if (vec_x(vec_distance(way, self->direction.v)) > step) {
+            s128 side;
+
+            if (self->state == 15) {
+                side = vec_set(-self->direction.f[2], 0.0f, self->direction.f[0], 0.0f);
+            } else {
+                side = vec_set(self->direction.f[2], 0.0f, -self->direction.f[0], 0.0f);
+            }
+            self->direction.v = vec_normalize(vec_add(self->direction.v, vec_scale(side, step)));
+        } else {
+            self->direction.v = way;
+        }
+        if (work->turns > settings->turns || far_to(self->position.v, player) < settings->near) {
+            func_00361E48(self, 17);
+        }
+        break;
+    }
+    case 17:
+        if (body->time > 76.0f) {
+            attack(self, settings, way_to(self->position.v, func_002C3208()->position));
+        }
+        break;
+    case 18: {
+        s128 player = func_002C3208()->position;
+
+        attack(self, settings, way_to(self->position.v, player));
+        if (vec_x(vec_dot(vec_normalize(vec_sub(player, self->position.v)), self->direction.v)) < 0.0f) {
+            func_00361E48(self, 12);
+        }
+        break;
+    }
+    case 11:
+        self->direction.v = func_00184640(way_to(self->position.v, func_002C3208()->position), self->direction.v, 0.01f);
+        slow_down(self, settings->brake);
+        func_00362678(self, -10.0f);
+        break;
+    case 12:
+        slow_down(self, settings->brake);
+        break;
+    case 19: {
+        Mark *mark;
+
+        slow_down(self, settings->brake19);
+        mark = func_00184D20(body, D_00528210[0]);
+        show_at(&self->effect, D_00528220[0], mark->row[3]);
+        func_00362678(self, -10.0f);
+        break;
+    }
+    case 20:
+        slow_down(self, settings->brake20);
+        func_00362678(self, -10.0f);
+        break;
+    case 22: {
+        s128 player = func_002C3208()->position;
+
+        if (body->time > 210.0f) {
+            walk(self, settings, way_to(self->position.v, player));
+        } else {
+            slow_down(self, settings->brake22);
+        }
+        func_00362678(self, -10.0f);
+        break;
+    }
+    case 23:
+        if (self->frames == 350) {
+            func_00362740(self);
+            func_00191DE0(D_00528130[0], vec_add_to_y(self->position.v, 5.0f), 4, 0);
+        }
+        if (self->frames > 400) {
+            self->body.hidden = (self->frames >> 1) & 1;
+            if (self->frames > 520) {
+                func_00361E48(self, 255);
+                return;
+            }
+        }
+        break;
+    }
+    func_001853E8(self->shown, self->position.v, self->direction.v, self->unk160);
+    if (work->blink > 0 && --work->blink > 0 && !func_00359680(self->unkF40)) {
+        func_00185518(self, work->blink);
+    } else {
+        func_00185518(self, 0);
+    }
+    if (work->unk78) {
+        func_00361D48();
+    } else {
+        func_00361D08();
+    }
+    switch (self->waitKind) {
+    case 1:
+        if (func_00184BF0(motion)) {
+            self->waitKind = 0;
+            func_00361E48(self, self->after);
+        }
+        break;
+    case 2:
+        if (--self->wait <= 0) {
+            self->waitKind = 0;
+            func_00361E48(self, self->after);
+        }
+        break;
+    }
+    self->frames++;
 }

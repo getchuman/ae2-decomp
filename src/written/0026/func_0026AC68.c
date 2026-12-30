@@ -6,7 +6,7 @@
 #include "matrix_stack.h"
 
 void func_0024CB90(s32, s32, s128, s128);
-s32 func_002694F0();
+s32 WinProcSprite();
 void func_0024C158(s32, s32, s128);
 void func_0024C020(s32, s128);
 s32 func_0024B0B8(s32);
@@ -35,7 +35,7 @@ Handle func_0026AC68(s32 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5) {
     s32 o, i, k, p;
     x.h = D_0051D4C0[0];
     y.h = D_0051D4D0[0];
-    func_0024CB90((s32) &t, (s32) func_002694F0, x.v, y.v);
+    func_0024CB90((s32) &t, (s32) WinProcSprite, x.v, y.v);
     func_0024C158((s32) &t, 0, 0);
     func_0024C020((s32) &t, D_0051D4E0);
     o = func_0024B0B8((s32) &t);

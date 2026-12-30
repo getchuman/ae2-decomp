@@ -10,7 +10,7 @@ typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 Sprite *func_0018A3F8(s32);
 s128 func_0019B5B0(s32);
 f32 func_0019B638(s32);
-s32 func_00224820(s128, s128, s32, s32, f32, s128, s32);
+s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 s32 func_0034BE98(s32);
 
 extern f32 D_003B2164[];

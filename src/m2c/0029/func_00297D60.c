@@ -3,7 +3,7 @@
 
 void func_0026ECF8(s64);
 
-s16 func_00297D60(void *arg0, s32 arg1) {
+void func_00297D60(void *arg0, s32 arg1) {
     s32 value3;
     s32 value2;
     s32 value1;

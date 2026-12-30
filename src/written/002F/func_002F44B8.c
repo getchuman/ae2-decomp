@@ -11,7 +11,7 @@ s32 func_0034BE98(s32);
 extern f32 D_003B2164[];
 extern M2C_UNK D_00521D70[];
 
-void func_002F44B8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1) {
+void func_002F44B8(s32 arg0, f32 fparg0, f32 fparg1, s32 arg1, s32 arg2) {
     f32 angle;
     f32 scale;
     f32 alpha;

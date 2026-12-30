@@ -20,8 +20,8 @@ void func_00337C70(s128, s32);
 void func_00339388(s32, void *, s32);
 void func_0033B558(s32, void *);
 s32 func_0033BA90(s32, void *);
-void func_0033C378(void *, s128 (*)(), void *);
-s128 func_002FFD90();
+void func_0033C378(void *, s32 (*)(s32, s32, void *), void *);
+s32 func_002FFD90(s32, s32, void *);
 
 s128 func_002FF4A8(s32 arg0, void *arg1, s128 unused) {
     /* Matching device: retain the retail loop registers and 128-bit result register. */

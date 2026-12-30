@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-M2C_UNK func_00224F80();
+void func_00224F80(s128, s128, s32, s32, s128);
 
 void func_003324C0(void *arg0) {
     s128 temp_v0;
