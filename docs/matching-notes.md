@@ -531,7 +531,7 @@ Vectors
   func_002D7CC0
 - `vec_with_length(vec_sub(a, b), 10.0f)` is not the same code as scaling the result of `vec_normalize`. func_00256E80
 - When the parts of a sum are loaded in the wrong order, a helper that takes the parts as arguments decides which is built first.
-- The order in which chained stores are written, `x.e0 = x.f0 = v;`, is the reverse of the order in the code.
+- Of chained stores, `x.e0 = x.f0 = v;`, the last one written is stored first.
 
 Branches
 
@@ -542,7 +542,8 @@ Branches
 
 Values
 
-- `tools/check_one.sh` is the only test for floating-point constants. The last digit matters: `0.95f` and `0.94999999f` can be two numbers.
+- `tools/check_one.sh` is the only test for floating-point constants. The compiler does not always round as other tools do, so
+  the number that a decompiler prints can be one bit off. func_002D1908
 - A comparison of instructions alone does not show swapped operands of a branch either.
 
 ### Functions of one source file
