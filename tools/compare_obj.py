@@ -213,9 +213,10 @@ class Comparison:
                     if kind == R_MIPS_32 and start <= at < start + len(ours)}
         needed = len(ours)
         if size is None:
-            # Zero bytes at the end can be the padding before the next item, which the linker may put elsewhere.
+            # Zero bytes at the end can be the padding before the next item, which the linker may put elsewhere (a jump
+            # table is aligned to 16 bytes).
             text = ours.split(b"\0", 1)[0]
-            if pointers and len(ours) - max(pointers) - 4 <= 8 and not any(ours[max(pointers) + 4:]):
+            if pointers and len(ours) - max(pointers) - 4 <= 12 and not any(ours[max(pointers) + 4:]):
                 needed = max(pointers) + 4
             elif text and len(ours) - len(text) <= 8 and not any(ours[len(text):]) and is_text(text):
                 needed = min(len(ours), len(text) + 1 + -(address + len(text) + 1) % 4)
