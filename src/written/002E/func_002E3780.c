@@ -10,7 +10,7 @@ void func_003184C0(s32, s32);
 f32 func_00336210(f32);
 extern void * D_004D9EC8[];
 
-void func_002E3780(void *arg0, void *arg1, void *arg2, f32 fparg0, f32 fparg1, f32 fparg2) {
+void func_002E3780(void *arg0, void *arg1, void *arg2, void *arg3, f32 fparg0, f32 fparg1, f32 fparg2) {
     /* Matching device: keep the updated flags in v0 and the two nodes in
      * v1 and a0. The constant one and node0 use v1 on separate paths. */
     register void *node0 __asm__("$3");
