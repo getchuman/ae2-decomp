@@ -5,7 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 s128 func_0020BE98(s128, s128, s128);
-void func_002D1908(s32, f32, f32);
+s32 func_002D1908(s32, f32, f32);
 void func_00301360(s32, s32);
 f32 func_00301588(s32);
 f32 func_00301590(s32);
