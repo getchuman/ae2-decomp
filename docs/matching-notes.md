@@ -502,6 +502,49 @@ a value that sits in the register of an earlier one is often the same variable, 
 - An addition that is the same in both branches of an `if` can stand once after it, although the slot of the branch holds a copy of its first
   instruction.
 
+### Lessons of the larger functions
+
+These come from functions of 250 to 1,200 instructions that were written from scratch as ordinary C with real structures.
+
+What the compiler takes for the same memory
+
+- The type of a field decides which loads and stores may change places. When a few instructions stand in the wrong order around a store, try the other
+  plausible type of the field: `f32` for a field that is only set to zero, or a pointer for a field that was guessed as `s32`.
+  func_002D65B0, func_001E9700
+- A structure that is copied with `memcpy(&self->speeds, speeds, sizeof(self->speeds))` keeps later loads behind the copy. A structure assignment
+  lets them pass. func_001E9700
+- A vector that is stored through a member of a union, `((VecUnion *) &sprite->unk10)->v = v;`, is a store into any type. func_002D1908
+- Empty delay slots behind a call can mean that the called function returns a value that the caller hands on without a `return`. func_002D1908
+
+Loops
+
+- The loop pass runs twice, and it moves a constant or an address out of the loop only when the gain is large enough for the number of instructions in
+  the loop. When only the registers at the end of a loop differ, the original loop had a few more steps before optimisation. A test written as an inline
+  function with a result variable has that effect. func_00251448
+- A constant that is the argument of a small inline function lives longer than one that is written at the place of use, so it is moved more often.
+- A second loop with a counter of its own (`k` instead of `i` again) gets other registers. func_00251448, func_00263F80
+- Counters that are set before the first loop and used in the second (`lights = 0; darks = 0;`) belong in front of it in the source. func_0023BC30
+
+Vectors
+
+- A vector that is built up in steps is often one variable for the whole function: `step = vec_sub_xyz(goal, at); step = vec_scale(step, 0.5f);`.
+  func_002D7CC0
+- `vec_with_length(vec_sub(a, b), 10.0f)` is not the same code as scaling the result of `vec_normalize`. func_00256E80
+- When the parts of a sum are loaded in the wrong order, a helper that takes the parts as arguments decides which is built first.
+- The order in which chained stores are written, `x.e0 = x.f0 = v;`, is the reverse of the order in the code.
+
+Branches
+
+- Code that both branches of an `if` end with is written once after it. This also changes which constants stay in registers. func_00251448
+- A range test in the game that has no `slt` pair may be a `switch` with all the cases written out. func_00263F80
+- The handles of the menu code are passed by value (`Handle`, one word in a structure). A pointer or an `s32` in the prototype gives other registers
+  around the call.
+
+Values
+
+- `tools/check_one.sh` is the only test for floating-point constants. The last digit matters: `0.95f` and `0.94999999f` can be two numbers.
+- A comparison of instructions alone does not show swapped operands of a branch either.
+
 ### Functions of one source file
 
 The compiler treats a call differently when it has already compiled the called function in the same source file. Delay slots, branch-likely
