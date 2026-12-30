@@ -28,4 +28,4 @@ one shared macro (`include/ee_kernel_traps.h`). The number identifies the call, 
 the same order. `config/original_asm.txt` lists the stubs, and `tools/progress.py` says how many of the matched functions they are.
 
 **Left out for now.** `DIntr` (003A5420) differs in its last
-branch. Kernel call 0 (0039C700) is not included, because the compiler writes the number 0 with another instruction. For the assembler option used by the other conversions, see [matching-notes.md](../../docs/matching-notes.md). `abort` (00391D70) is identical too, but the split joins it with the function after it, `atexit`.
+branch. Kernel call 0 (0039C700) is not included, because the compiler writes the number 0 with another instruction. For the assembler option used by the other conversions, see [matching-notes.md](../../docs/matching-notes.md).
