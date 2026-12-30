@@ -70,12 +70,6 @@ extern s128 D_00518770[], D_00518780[], D_005187A0[];
 extern f32 D_005354A8;
 extern f32 D_005354AC;
 
-/* matching device: as float_sqrt in float_minmax.h, but the result is in the register of the square. */
-static inline f32 root(f32 x) {
-    __asm__ volatile("sqrt.s %0,%0" : "+f"(x));
-    return x;
-}
-
 static inline void point_set(Point *to, Point from) {
     to->x = from.x;
     to->y = from.y;
@@ -150,9 +144,9 @@ void func_002311C8(Body *body, Runner *self) {
             way.y = now->y - before->y;
             way.z = now->z - before->z;
             length = way.x * way.x + way.y * way.y + way.z * way.z;
-            way.w = root(length);
+            way.w = float_sqrt_own(length);
             if (D_005354A8 < way.w) {
-                f32 scale = 1.0f / root(length);
+                f32 scale = 1.0f / float_sqrt_own(length);
 
                 way.x = way.x * scale * 2.0f;
                 way.y = way.y * scale * 2.0f;

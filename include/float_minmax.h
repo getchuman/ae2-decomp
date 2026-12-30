@@ -57,6 +57,13 @@ static inline f32 float_sqrt(f32 x) {
     return x;
 }
 
+/* matching device: the same with the result in the register of x. The game has it where the square is not used afterwards.
+   func_00232038, func_002311C8 */
+static inline f32 float_sqrt_own(f32 x) {
+    __asm__ volatile("sqrt.s %0,%0" : "+f"(x));
+    return x;
+}
+
 /* The smaller or larger of two whole numbers. The compiler makes slt and movn from a comparison, never pminw; its built-in
    functions for these instructions add moves that the game does not have. In the 233 uses the 128-bit result is in a register
    of its own, and the result is not in the register of an operand. func_001C7BB0, func_002890A0 */
