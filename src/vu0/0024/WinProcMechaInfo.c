@@ -84,7 +84,7 @@ void func_00246628(s32);
 void func_00246770(void);
 void func_002467C8(s32);
 s32 func_00249F10(Handle *);
-State *func_00249FA0(Handle *, void *, s32, void *);
+State *func_00249FA0(Handle, void *, s32, void *);
 Handle func_0024A150(void);
 s32 func_0024B140(Handle *, void *, s128, s32, s32);
 Handle func_0026AC68(void *, u16, u16, u16, u16);
@@ -118,14 +118,12 @@ static inline void hide_text(State *state) {
 s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
     switch (func_0024B140(&window, D_0048CA70, message, kind, 0x10)) {
     case 2: {
-        Handle memory;
         State *state;
         Handle *next;
         s32 i, k;
 
         WinSetGroupName(&window, D_0051A090[0].v);
-        memory = WinAllocLocalMem(window, 0x240);
-        state = func_00249FA0(&memory, D_00519E20, 0x1062, D_0051A0A0);
+        state = func_00249FA0(WinAllocLocalMem(window, 0x240), D_00519E20, 0x1062, D_0051A0A0);
         func_00221A20(state, 0x240);
         state->unk0.v = D_0051A0C0[0].v;
         state->seconds = 0.0f;
@@ -137,8 +135,7 @@ s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
         state->unk30.v = state->unk40.v = vec_set(0.845f, 0.17f, 0.035f, 0.0f);
         state->unk1C0 = 0;
         state->unk230 = D_003B20E4[0];
-        memory = func_0026AC68(D_0051A0D0, 0, 0, 0x18, 0x18);
-        state->unk60 = memory;
+        state->unk60 = func_0026AC68(D_0051A0D0, 0, 0, 0x18, 0x18);
         state->unk80 = func_0026AC68(D_0051A0D0, 0x18, 0, 0x18, 0x18);
         state->unk70 = func_0026AC68(D_0051A0D0, 0x48, 0, 0x18, 0x18);
         state->unk50 = func_0026AC68(D_0051A0D0, 0x30, 0, 0x18, 0x18);

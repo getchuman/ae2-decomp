@@ -50,7 +50,7 @@ Handle func_0022CC88(s128, s128, s128);
 void func_0022CDD8(Handle);
 void func_00238590(Handle *);
 s32 func_00249F10(Handle *);
-State *func_00249FA0(Handle *, void *, s32, void *);
+State *func_00249FA0(Handle, void *, s32, void *);
 void func_0024A138(Handle *);
 Handle func_0024A150(void);
 s32 func_0024B140(Handle *, void *, s128, s32, s32);
@@ -77,8 +77,7 @@ static inline void close(Handle *handle) {
 s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
     switch (func_0024B140(&window, D_003EE8D0, message, kind, 10)) {
     case 2: {
-        Handle memory = WinAllocLocalMem(window, 0x550);
-        State *state = func_00249FA0(&memory, D_00514478, 0x168B, D_00515768);
+        State *state = func_00249FA0(WinAllocLocalMem(window, 0x550), D_00514478, 0x168B, D_00515768);
 
         state->unkC = 0;
         state->unk18 = 0;
@@ -93,8 +92,7 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
         func_0024A138(&state->icons[0]);
         func_0024A138(&state->icons[1]);
         func_0024A138(&state->icons[2]);
-        memory = func_0024A150();
-        state->unk4C0 = state->unk500 = state->unk4D0 = memory;
+        state->unk4C0 = state->unk500 = state->unk4D0 = func_0024A150();
         state->unk510.v = (s128) 0;
         break;
     }

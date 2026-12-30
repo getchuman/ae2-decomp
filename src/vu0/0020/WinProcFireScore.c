@@ -35,7 +35,7 @@ void func_0020E750(void *, f32, f32);
 s128 func_0020BE98(s128, s128, s128);
 void func_00223480(void *, ...);
 s32 func_0024B140(Handle *, void *, s128, s32, s32);
-State *func_00249FA0(Handle *, void *, s32, void *);
+State *func_00249FA0(Handle, void *, s32, void *);
 extern Figure D_003EDBD0[];
 extern u8 D_003EE030[], D_005136C0[], D_005136D0[], D_005136E8[];
 extern s128 D_00513710[], D_00513720[];
@@ -49,8 +49,7 @@ extern f32 D_00535280;
 void WinProcFireScore(Handle window, s128 message, s32 kind, s128 value) {
     switch (func_0024B140(&window, D_003EE030, message, kind, 4)) {
     case 2: {
-        Handle memory = WinAllocLocalMem(window, 0x80);
-        State *state = func_00249FA0(&memory, D_005136C0, 0x991, D_005136D0);
+        State *state = func_00249FA0(WinAllocLocalMem(window, 0x80), D_005136C0, 0x991, D_005136D0);
 
         state->time = 0;
         state->offset = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
