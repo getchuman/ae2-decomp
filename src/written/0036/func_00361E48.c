@@ -114,7 +114,7 @@ void func_00361D48(void);
 void func_00361DC8(Robot *, void *);
 s32 func_00362678(void *, f32);
 
-s32 func_00184558(s128, s128);
+void func_00184558(s128, s128);
 void func_00184750(Robot *);
 void func_001847A0(Robot *);
 void func_00185E00(Robot *, s32, s32, f32);
