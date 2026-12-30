@@ -546,6 +546,48 @@ Values
   the number that a decompiler prints can be one bit off. func_002D1908
 - A comparison of instructions alone does not show swapped operands of a branch either.
 
+### More lessons of the large functions
+
+These come from functions of 1,000 to 13,000 bytes.
+
+Registers
+
+- **An address that is loaded again at each use.** Where the game repeats `lui rX,%hi(symbol)` at every use, the value got no register of its own and
+  is made again each time. That follows from how many registers the busiest loop needs, not from the place itself. Get that loop right first.
+  In func_00257668 a local pointer to the scene in front of the loop settled forty differences outside of it.
+- **Loops that are walked with one pointer.** `Handle *cursor = &self->cursors[n];` at the top of the loop body makes one pointer that is counted up.
+  The same line inside the `if` makes a second one. func_00213178
+- A variable that is set at the top of a `case` (`speed = 0.0f;`) stays in a saved float register across the calls. A literal in the call is made
+  again. func_00257668
+- `size.y = size.z = 0.0f;` stores a float register, a single `size.y = 0.0f;` stores `$zero`.
+- A retry loop with one `continue` for each failed step counts as two loops for the register choice, one with `if (a && b) break;` as one.
+  func_001884D8
+
+Branches
+
+- A chain of `if` and `else` whose parts all assign the same variable, and the conditional operator, are not the same code. With `x = c ? f(a) : f(b);`
+  the two calls may be merged into one. func_00257668
+- A result that is checked in several steps is often a `switch` over the result of the call: `switch (call()) { case 1: ... }`. The order of the
+  cases decides which ends are shared.
+- `if (x == 0) {A} else {B}` and the reverse are different code even where both seem to give the same branches.
+- `x = table[i]; if (table[i] == 0) x = 1;` gives a conditional move. A second load is optimised away.
+
+Memory
+
+- A `VecUnion` field that is read or written as `.v` may be reordered with other stores in another way than an `s128` field.
+- Tables declared `const` let all loads go first. Without `const` the order of the source is kept.
+- `memcpy(&a, &b, sizeof(a))` keeps a separate address for each element of an array, an assignment of structures does not.
+- All local vectors belong to the function, not to a block, when the game gives each its own place on the stack. A handle that a call returns takes
+  its place at the end of the block it was made in, so `case X: { ... }` with declarations of its own gives it back.
+- A stack frame that is 16 bytes too small can mean that a local structure is longer than the fields that are used.
+
+Calls
+
+- The return type of a called function matters even when nobody uses the result: a function that is declared to return a number keeps `$v0` busy.
+  func_00222038 was written as returning a `u16` without a value, and its caller only matched when it returned nothing.
+- The order of the float and integer parameters in a prototype decides which argument is worked out first, though the registers are the same.
+  func_0031A590
+
 ### Functions of one source file
 
 The compiler treats a call differently when it has already compiled the called function in the same source file. Delay slots, branch-likely
@@ -557,3 +599,6 @@ addresses, so try the nearest neighbours first; `tools/group_functions.py` joins
 func_0027A3F0, which it calls in that branch, stood in the same file. In older code, register pins, empty `asm` statements and helper variables
 often only imitate this effect, and they can go once the neighbours are together. A small accessor declared `__attribute__((pure))` has the same
 effect as its definition.
+
+The branch and delay-slot differences of a large function can need several neighbours at once. func_00257668 needed six, and with stand-ins (empty
+functions with the same prototype) it was quick to find which: first all of them, then all but one.
