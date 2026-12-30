@@ -60,7 +60,6 @@ static inline s32 repeats(s32 frames) {
     return now;
 }
 
-
 void func_0023DC70(Menu *self) {
     VecUnion left;
     VecUnion right;
