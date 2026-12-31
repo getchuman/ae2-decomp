@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 /* The names are guesses. The load of a model number waits for the 128-bit stores of the matrix, so
    the four numbers are part of a union with a 128-bit value. */
@@ -69,7 +70,7 @@ s128 t_expanim_step(s32 arg0, Work *work) {
         case 2:
             for (i = 0; i < 4; i++) {
                 if (work->models.w[i] >= 0) {
-                    if (work->left[i] < 60) {
+                    if (work->left[i] < FRAMES(60)) {
                         if (work->left[i] & 2) {
                             arr_hide(work->models.w[i]);
                         } else {

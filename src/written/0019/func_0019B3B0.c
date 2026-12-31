@@ -1,6 +1,7 @@
 #include "common.h"
 #include "globals/D_0053C078.h"
 #include "game.h"
+#include "version.h"
 
 void func_0019AAE0(s32, s32, f32, f32, f32, f32);
 
@@ -29,7 +30,7 @@ void func_0019B3B0(void) {
         D_0053C078.unk74 -= 1.0f;
         if (D_0053C078.unk74 <= 0.0f) {
             D_0053C078.unk78 = 2;
-            D_0053C078.unk74 = 7.0f;
+            D_0053C078.unk74 = (f32) FRAMES(7);
         } else if ((s32)D_0053C078.unk74 % 10 >= 6) {
             kind = D_0053C078.unk7C == 0 ? 2 : 1;
         }

@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "version.h"
 s32 sound_play_at(s32, s128, f32);
 s32 effect_make_turned(s128, s128, s128, f32);
 void func_00139C28(s32, s32);
@@ -51,14 +52,14 @@ s128 bs_pink_psychic_step(s32 arg0) {
     case 1:
         func_0013EB08(self, M2C_FIELD(self, s128 *, 0x840), 0.0f, 0.0f, 120.0f, 0, 1, 0);
         func_0013ECF8(self, 4.0f, 0.0f, 0.0f, 120.0f);
-        M2C_FIELD(self, s32 *, 0x738) = 0x78;
+        M2C_FIELD(self, s32 *, 0x738) = FRAMES(0x78);
         M2C_FIELD(self, s32 *, 0x734)++;
         break;
     case 2:
         if (--M2C_FIELD(self, s32 *, 0x738) <= 0) {
             func_0013EDA0(self);
             func_0013EB78(self);
-            M2C_FIELD(self, s32 *, 0x738) = 0x10;
+            M2C_FIELD(self, s32 *, 0x738) = FRAMES(0x10);
             M2C_FIELD(self, s32 *, 0x734)++;
         }
         break;

@@ -1,6 +1,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 typedef struct {
     f32 x, y, u, v;
@@ -37,7 +38,7 @@ void func_001CA420(s32 unused) {
         func_00192E70(110);
         func_00192068(0);
     }
-    radius = D_003ED470.progress * 0x1.b6db6cp-1f / D_003ED470.limit;
+    radius = D_003ED470.progress * EUROPE(0x1.b6db6cp-1f, 0.75f) / D_003ED470.limit;
     for (i = 0; i < 4; i++) {
         radius -= i * 0x1.47ae14p-7f;
         if (radius < 0.0f) {

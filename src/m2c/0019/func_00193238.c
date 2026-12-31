@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "gs_packet.h"
 s32 func_0019FA48(void);
@@ -37,7 +38,7 @@ void func_00193238(s64 arg0) {
     temp_v0->l[0] = (s64) 0x200000002000000LL;
     temp_v0->l[1] = 0x41;
     temp_v0++;
-    temp_v0->l[0] = (s64) 0x720000007000LL;
+    temp_v0->l[0] = ((s64) SCREEN_TOP << 32) | 0x7000;
     temp_v0->l[1] = 0x19;
     temp_v0++;
     temp_v0->l[0] = 0x354;
@@ -62,25 +63,25 @@ void func_00193238(s64 arg0) {
     temp_v0->l[0] = 0x200000;
     temp_v0->l[1] = 3;
     temp_v0++;
-    temp_v0->l[0] = 0x72007000;
+    temp_v0->l[0] = SCREEN_TOP << 16 | 0x7000;
     temp_v0->l[1] = 5;
     temp_v0++;
     temp_v0->l[0] = 0x1FE0;
     temp_v0->l[1] = 3;
     temp_v0++;
-    temp_v0->l[0] = (s64) -0x8DFF7000LL;
+    temp_v0->l[0] = (s64) (0xFFFFFFFF00000000LL | SCREEN_TOP << 16 | 0x9000);
     temp_v0->l[1] = 5;
     temp_v0++;
-    temp_v0->l[0] = 0x1C000020;
+    temp_v0->l[0] = SCREEN_HEIGHT << 20 | 0x20;
     temp_v0->l[1] = 3;
     temp_v0++;
-    temp_v0->l[0] = (s32) 0x8E007000;
+    temp_v0->l[0] = (s32) ((u32) SCREEN_BOTTOM << 16 | 0x7000);
     temp_v0->l[1] = 5;
     temp_v0++;
-    temp_v0->l[0] = 0x1BE02000;
+    temp_v0->l[0] = (SCREEN_HEIGHT - 2) << 20 | 0x2000;
     temp_v0->l[1] = 3;
     temp_v0++;
-    temp_v0->l[0] = (s32) 0x8E009000;
+    temp_v0->l[0] = (s32) ((u32) SCREEN_BOTTOM << 16 | 0x9000);
     temp_v0->l[1] = 5;
     packet_close((s32) (temp_v0 + 0x1), 1);
 }

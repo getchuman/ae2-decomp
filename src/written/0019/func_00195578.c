@@ -62,13 +62,13 @@ void func_00195578(Window *w) {
 
     w->count++;
     w->state = 0;
-    scaled = initial * 0.0022321428f;
+    scaled = initial * (1.0f / SCREEN_HEIGHT);
     first = scaled * 0.5f;
     lineHeight = lines[w->line].height;
     w->x = 0.0f;
-    height = lineHeight * 0.0022321428f;
+    height = lineHeight * (1.0f / SCREEN_HEIGHT);
     height *= 0.5f;
-    w->y += (height + first + 0.0022321428f) * 2.0f;
+    w->y += (height + first + (1.0f / SCREEN_HEIGHT)) * 2.0f;
     if (window_exists(w->object)) {
         msg.w[0] = 0;
         msg.w[1] = 0;

@@ -25,14 +25,14 @@ void func_00219850(s32 arg0) {
         if (window_exists(temp_s1) != 0) {
             var_s2 = func_002385D0(temp_s1) != 0;
         }
-        if ((M2C_FIELD(arg0, s32 *, BY_VERSION(0x524, 0x514)) == 0xF0) || (var_s2 == 1)) {
+        if ((M2C_FIELD(arg0, s32 *, BY_VERSION(0x524, 0x514)) == FRAMES(0xF0)) || (var_s2 == 1)) {
             M2C_FIELD(arg0, s32 *, BY_VERSION(0x524, 0x514)) = 0;
             M2C_FIELD(arg0, s32 *, 0x30) = 0x67;
             return;
         }
         return;
     case 0x67:
-        if (temp_a2 == 0x1E) {
+        if (temp_a2 == FRAMES(0x1E)) {
             mem_card_menu_set_state(arg0, M2C_FIELD(arg0, s32 *, BY_VERSION(0x528, 0x518)));
             return;
         }

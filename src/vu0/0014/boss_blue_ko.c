@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "boss/boss_blue.h"
 #include "game.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void boss_sound_stop(s32);
@@ -81,7 +82,7 @@ void boss_blue_ko(s32 arg0, BossBlue *self) {
     case 3:
         temp_v0 = self->unkC + 1;
         self->unkC = temp_v0;
-        if (temp_v0 >= 0x3C) {
+        if (temp_v0 >= FRAMES(60)) {
             self->unk8 = (u32) (temp_a0 + 1);
         }
         break;
@@ -92,7 +93,7 @@ void boss_blue_ko(s32 arg0, BossBlue *self) {
         self->unk8 = (u32) (self->unk8 + 1);
         break;
     case 5:
-        if (((u32) D_003B20A0.frame % 240U) == 0) {
+        if (((u32) D_003B20A0.frame % FRAMES(240)) == 0) {
             if (random_below(0x64) < 0x1E) {
                 if (random_below(2) != 0) {
                     pick_ = 0x340;

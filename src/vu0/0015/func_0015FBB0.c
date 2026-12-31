@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -150,7 +151,7 @@ void func_0015FBB0(s32 arg0, BossRed *self) {
         if (boss_motion_passed(who, 0x17) != 0) {
             func_00160F60((s32) self);
             func_001399C8(who, self->diveSpd, self->diveGrav);
-            func_001398D0(who, self->unk770.v, func_00139A80(who) + low_float(prot3w(boss_place(who))) / self->diveSpd * 0.5f, 1);
+            func_001398D0(who, self->unk770.v, func_00139A80(who) + PER_FRAME(low_float(prot3w(boss_place(who))) / self->diveSpd) * 0.5f, 1);
             effect_make(D_004F2B60[0], boss_place(who));
             func_0013D420(who, D_004F2B70[0], D_004F2B80[0], D_004F2B90[0]);
             boss_sound_play(who, self->unk630);

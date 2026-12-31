@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 func_00325CA8(s32, s32, s32, s32, s32, s32, f32);
 extern void *D_00535A80;
@@ -21,5 +22,5 @@ s32 func_00324CC8(void) {
         var_a0 = 0x79;
         var_a2 = 0;
     }
-    return func_00325CA8(var_a0, 0, var_a2, 0x100, 0x40, 0x14, 0.85f);
+    return func_00325CA8(var_a0, 0, var_a2, 0x100, 0x40, FRAMES(0x14), 0.85f);
 }

@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "handle.h"
+#include "version.h"
 
 typedef struct { s128 name; s32 map; s32 pad_14[3]; } Place;
 extern Place D_004DE800[];
@@ -253,9 +254,9 @@ s32 t_tutosel_menu(s32 arg0, s32 arg1, s32 arg2) {
         case 0:
             break;
         case 1:
-            M2C_FIELD(arg2, s32 *, 0x504) = 0x64;
+            M2C_FIELD(arg2, s32 *, 0x504) = FRAMES(0x64);
             M2C_FIELD(arg2, s32 *, 0x3C0) = 0;
-            fade_start(9, 0x64, vec_words(0, 2, 0, 0));
+            fade_start(9, FRAMES(0x64), vec_words(0, 2, 0, 0));
             channel_set_volume(1, 0, M2C_FIELD(arg2, s32 *, 0x504));
             sound_play(0x39);
             M2C_FIELD(arg2, s32 *, 0x2E4) = 0xA;

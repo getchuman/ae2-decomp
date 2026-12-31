@@ -26,7 +26,7 @@ void game_frame_sync(void) {
             movie_stop();
         } else {
             s32 mode = 0;
-            if (BY_VERSION(D_003E01C0[0] & 0x900800000000ULL, D_003E01C4[0] & 8)) {
+            if (US_ONLY(D_003E01C0[0] & 0x900800000000ULL, D_003E01C4[0] & 8)) {
                 mode = 2;
             }
             if (mode) {
@@ -34,7 +34,7 @@ void game_frame_sync(void) {
             }
         }
     }
-    if (TIMER < 260) {
+    if (TIMER < EUROPE(260, 280)) {
         if (!D_003B20A0.sync) {
             SleepThread();
             D_003B20A0.sync = 0;

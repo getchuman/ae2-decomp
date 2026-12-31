@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "vu0.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[0x240];
@@ -25,7 +26,7 @@ s128 func_00335FB0(void *m) {
     SCR->screen.q = vec_add(SCR->screen.q, D_003DD2A0[5]);
     SCR->screen.q = vec_to_fixed4(SCR->screen.q);
     SCR->screen.f[0] = ((SCR->screen.w[0] - 0x7000) >> 4) * 0.001953125f;
-    SCR->screen.f[1] = ((SCR->screen.w[1] - 0x7200) >> 4) * 0.0022321428f;
+    SCR->screen.f[1] = ((SCR->screen.w[1] - SCREEN_TOP) >> 4) * (1.0f / SCREEN_HEIGHT);
     if (depth - 1 <= 0x1E847E) {
         SCR->screen.w[3] = 0;
     } else {

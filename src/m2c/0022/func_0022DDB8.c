@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "game.h"
+#include "version.h"
 
 s32 random_int_positive(void);
 f32 random_fraction(void);
@@ -22,7 +23,7 @@ s32 func_0022DDB8(s32 arg0) {
     if (temp_v0 > 0) {
         temp_f20 = (f32) temp_v0 * 0.0002f;
         if (random_fraction() < temp_f20) {
-            if ((u32) ((s32) D_003B20A0.frame - D_00535450) >= 0x3DU) {
+            if ((u32) ((s32) D_003B20A0.frame - D_00535450) >= FRAMES(61)) {
                 D_00535450 = (s32) D_003B20A0.frame;
                 func_0022D768(arg0);
             }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 void monkey_jump(s32, s128, s128, s32, s32, s32, f32);
 s32 func_001E32C0(s32) __attribute__((pure));
@@ -20,11 +21,11 @@ s32 monkey_skier_trace_start(s32 arg0) {
 
     M2C_FIELD(work, s32 *, 0) = move_path_new(params.a, 2);
     if (func_001E32C0(state) & 2) {
-        M2C_FIELD(work, f32 *, 0xC) = M2C_FIELD(monkey_get_profile(self), f32 *, 0x118);
-        M2C_FIELD(work, f32 *, 0x14) = M2C_FIELD(monkey_get_profile(self), f32 *, 0x114);
+        M2C_FIELD(work, f32 *, 0xC) = PER_FRAME(M2C_FIELD(monkey_get_profile(self), f32 *, 0x118));
+        M2C_FIELD(work, f32 *, 0x14) = PER_FRAME(M2C_FIELD(monkey_get_profile(self), f32 *, 0x114));
     } else {
-        M2C_FIELD(work, f32 *, 0xC) = M2C_FIELD(monkey_get_profile(self), f32 *, 0x118);
-        M2C_FIELD(work, f32 *, 0x14) = M2C_FIELD(monkey_get_profile(self), f32 *, 0x110);
+        M2C_FIELD(work, f32 *, 0xC) = PER_FRAME(M2C_FIELD(monkey_get_profile(self), f32 *, 0x118));
+        M2C_FIELD(work, f32 *, 0x14) = PER_FRAME(M2C_FIELD(monkey_get_profile(self), f32 *, 0x110));
     }
     M2C_FIELD(work, s32 *, 0x30) = 0;
     M2C_FIELD(work, s32 *, 4) = 0;

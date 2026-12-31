@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "futsaru_records.h"
 void func_002E9B20(s32, s32, s32, s32);
 s32 func_002E9C10(s32, s32, s32, s32);
 s32 func_00317E98(void);
@@ -37,7 +38,7 @@ void func_002E98E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                     M2C_FIELD(arg1, s32 *, 0x34) |= 0x04000000;
                 } else {
                     small = (u32) arg0 < 2;
-                    if (!small || M2C_FIELD(D_00535A80 + arg0 * 0x15790, s32 *, 0x15280) == 1) {
+                    if (!small || M2C_FIELD(D_00535A80 + arg0 * AFTER_RECORD(0x15790), s32 *, AFTER_RECORD(0x15280)) == 1) {
                         if (M2C_FIELD(arg1, s32 *, 0x34) & 1) {
                             M2C_FIELD(arg1, s32 *, 0x34) |= 0x02000000;
                         } else if (M2C_FIELD(arg1, s32 *, 0x34) & 2) {

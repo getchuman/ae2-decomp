@@ -1,4 +1,5 @@
 #include "texture_block.h"
+#include "version.h"
 
 extern s32 D_005FE7E0[];
 
@@ -39,7 +40,7 @@ void func_0034B5A0(void) {
                 height = 2;
             }
             x0 = (x + 0x700) << 4;
-            y0 = (y + 0x730) << 4;
+            y0 = (y + (2064 - SCREEN_HEIGHT / 2)) << 4;
             point_set(&corners[0], x0, y0, -1, 0);
             point_set(&corners[1], x0 + 112, y0, -1, 0);
             point_set(&corners[2], x0, y0 + (height << 4) - 16, -1, 0);
@@ -52,9 +53,9 @@ void func_0034B5A0(void) {
 
         if (D_00536750[i].count) {
             s32 x0 = ((x + 0x700) << 4) - 16;
-            s32 y0 = ((y + 0x730) << 4) - 16;
+            s32 y0 = ((y + (2064 - SCREEN_HEIGHT / 2)) << 4) - 16;
             s32 x1 = ((x + 0x700) << 4) + 144;
-            s32 y1 = ((y + 0x730) << 4) + 144;
+            s32 y1 = ((y + (2064 - SCREEN_HEIGHT / 2)) << 4) + 144;
 
             point_set(&corners[0], x0, y0, -1, 0);
             point_set(&corners[1], x1, y0, -1, 0);

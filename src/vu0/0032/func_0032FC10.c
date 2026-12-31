@@ -145,7 +145,7 @@ void func_0032FC10(f32 x, f32 y) {
     set_colors(sprite, color);
     set_uv(sprite, 0x300, 0x300, 0x300, 0x300);
     ((VecUnion *) &sprite->unk10)->v = vec_set(at, line, 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(0.09375f, 0.107142851f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(0.09375f, EUROPE(0.107142851f, 0.09375f), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.6f, 0.0f, 0.0f);
     at += D_003B20A0.width_ratio * 0.065f;
     n = D_00535EC0->caught;
@@ -168,7 +168,7 @@ void func_0032FC10(f32 x, f32 y) {
     set_colors(sprite, bright);
     set_uv(sprite, 0x200, 0x200, 0x200, 0x210);
     ((VecUnion *) &sprite->unk10)->v = vec_set(at, 0.647f, 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(0.0390625f, 0.062499997f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(0.0390625f, EUROPE(0.062499997f, 0.0546875f), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.5f, 0.0f, 0.0f);
     at += D_003B20A0.width_ratio * 0.06f;
     n = D_00535EC0->goal;
@@ -207,7 +207,7 @@ void func_0032FC10(f32 x, f32 y) {
             set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
             set_uv(sprite, i << 10, 8, 0x400, 0x400);
             ((VecUnion *) &sprite->unk10)->v = vec_set(x - 0.3f + shift + swing, y - 0.2f, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(0.125f, 0.14285714f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(0.125f, EUROPE(0.14285714f, 0.125f), 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         }
         shift += 0.6f;

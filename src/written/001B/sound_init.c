@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 typedef struct {
     s32 status;
@@ -105,7 +106,7 @@ void sound_init(void) {
         EnableIntc(3);
         func_0037C2B0();
         snd_init();
-        func_0037CB98(60);
+        func_0037CB98(FRAMES(60));
         func_0037C448(0x880);
         sound_set_stereo(D_0053F5A0[0]);
         sound_set_master_volume(0, 0);

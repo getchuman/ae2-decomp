@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "futsaru_records.h"
 
 void background_color_set(s32, s32, s32, s32);
 s32 heap_alloc_end(s32, s32, s32);
@@ -88,8 +89,8 @@ block_11:
     M2C_MEMBER(temp_v0, s32 *, 0x1B0) = 0;
 block_12:
     temp_s1 = temp_v0 + 0x90;
-    func_00334BD8((s32) (D_00535A80 + 0x2B010), D_00534618);
-    func_00334C00((s32) (D_00535A80 + 0x2B010), (s32) (void *)D_00521B60, 0xA);
+    func_00334BD8((s32) (D_00535A80 + AFTER_RECORDS(0x2B010)), D_00534618);
+    func_00334C00((s32) (D_00535A80 + AFTER_RECORDS(0x2B010)), (s32) (void *)D_00521B60, 0xA);
     func_00334BD8((s32) temp_v0, D_00534618);
     func_00334C00((s32) temp_v0, (s32) (void *)D_00521B78, 6);
     func_00334BD8((s32) temp_s1, D_00534618);

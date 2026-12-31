@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     s32 texture;
@@ -72,8 +73,8 @@ static inline void quad_set_plain(Quad *quad, u32 color) {
 
 static inline void quad_set_edges(Quad *quad, s32 left, s32 right, s32 top, s32 bottom) {
     quad->xy[0][0] = left;
-    quad->xy[2][0] = left;
     quad->xy[1][0] = right;
+    quad->xy[2][0] = left;
     quad->xy[3][0] = right;
     quad->xy[0][1] = top;
     quad->xy[1][1] = top;
@@ -91,31 +92,31 @@ void func_001CA8C0(s32 kind) {
 
     func_00189BB8(0xFFFA);
     quad_set_plain(&back, 0);
-    quad_set_edges(&back, 0x7000, -0x7000, 0x7200, -0x7200);
+    quad_set_edges(&back, 0x7000, -0x7000, SCREEN_TOP, -SCREEN_TOP);
     sprite_list_add_quad(&back, 0xFFFB);
     quad_set(&picture, texture_find(D_00503070[0]), 0x18, 0x80808080);
     quad_set_uv(&picture, 8, 8, 0xFF8, 0xFF8);
     if (D_003ED470.kind == 12) {
-        step = 20 - D_003ED470.elapsed;
+        step = FRAMES(20) - D_003ED470.elapsed;
     } else {
         step = D_003ED470.elapsed;
     }
     if (step < 0) {
         step = 0;
     }
-    if (step > 20) {
-        step = 20;
+    if (step > FRAMES(20)) {
+        step = FRAMES(20);
     }
-    if (step == 20) {
+    if (step == FRAMES(20)) {
         return;
     }
     size.v = 0;
-    if (step > 10) {
+    if (step > FRAMES_DOWN(10)) {
         size.f[1] = 0.02f;
-        size.f[0] = (20 - step) * 0.1f;
+        size.f[0] = (FRAMES(20) - step) * EUROPE(0.1f, 2.0f / FRAMES(20));
     } else if (step > 0) {
         size.f[0] = 1.0f;
-        size.f[1] = (10 - step) * 0.1f;
+        size.f[1] = (FRAMES(10) - step) * EUROPE(0.1f, 2.0f / FRAMES(20));
     } else {
         size.f[0] = 1.0f;
         size.f[1] = 1.0f;

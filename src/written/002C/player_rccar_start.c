@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "player.h"
+#include "version.h"
 
 s32 sound_play(s32);
 s32 map_hit_line(s128, s128, s32, s32, s32, u64);
@@ -51,7 +52,7 @@ void player_rccar_start(Player *self) {
         }
     }
     shot_make(M2C_FIELD((void *)D_0051FA70, VecUnion *, 0).v, position.v, direction, 6, vec_set(99999.0f, 100.0f, 0.0f, 0.0f));
-    self->unkEC0 = 0x3C;
+    self->unkEC0 = FRAMES(0x3C);
     func_00271D38(1);
     sound_play(0x872);
 }

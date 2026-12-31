@@ -5,6 +5,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 void func_0018F4A0(void);
 void func_0018F4E0(void);
@@ -89,12 +90,12 @@ void mode_result_update(void) {
     stage_draw(6);
     depth_list_draw_number(1);
     func_00193DB0();
-    if (D_0053EE00.f0 >= 0xB5 && !D_0053EE00.f28 &&
-        ((D_003E01C0[0] & (0xC010LL << 31)) || D_0053EE00.f0 >= 0x3A7)) {
+    if (D_0053EE00.f0 >= FRAMES(0xB5) && !D_0053EE00.f28 &&
+        ((D_003E01C0[0] & (0xC010LL << 31)) || D_0053EE00.f0 >= FRAMES(0x3A7))) {
         sound_play(2);
-        D_0053EE00.f28 = 0x19;
+        D_0053EE00.f28 = FRAMES(0x19);
     }
-    if (D_0053EE00.f28 == 0x19) {
+    if (D_0053EE00.f28 == FRAMES(0x19)) {
         fade_start(0xB, 0x19, vec_words(1, 0, 0, 0));
         if (D_003B20A0.unkCC != 0) {
             func_0026CA90((void *)&D_0053EE00 + 0x30, 0.0f);

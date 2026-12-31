@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "mat_translate_value.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     s128 m[4];
@@ -87,7 +88,7 @@ void func_00314948(void *obj) {
     if (D_003B2104[0] || func_0031EE88()) goto render;
     mode = M2C_FIELD(D_00535A80, int *, 0xC0);
     if (mode == 10 || mode == 5 || mode == 9 || mode == 8 || mode == 6) goto render;
-    F(0x24) += F(0x28);
+    F(0x24) += PER_FRAME(F(0x28));
     if (F(0x24) >= F(0x2C)) {
         if (CLIP[I(4)].loop) F(0x24) -= F(0x2C);
         else F(0x24) = F(0x2C);

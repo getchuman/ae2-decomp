@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "version.h"
 
 typedef union {
     s128 v;
@@ -97,7 +98,7 @@ void scan_1byte_code(Text *self, s32 pass) {
             set_part(sprite, texture.h[0], texture.h[2], texture.h[4], texture.h[6]);
             set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
             ((VecUnion *) &sprite->unk10)->v = vec_set(place.f[0], place.f[1], 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(0.0625f, 0.07142857f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(0.0625f, (32.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk40)->v = vec_set(self->size, self->size, 0.0f, 0.0f);
             size.v = func_0023A6A0(letter);
             place.v = vec_add(place.v, pixels_to_window((s32) (size.f[1] * self->size), 0));

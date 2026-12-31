@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "objects/mech_den.h"
+#include "version.h"
 s32 sound_play_at(s32, s128, f32);
 static inline s32 sound_play_at_inline(s32 a0, s128 a1, f32 a2) { return sound_play_at(a0, a1, a2); }
 void func_00207D48(s32, s32);
@@ -38,7 +39,7 @@ void mech_den_update_light(s32 arg0, MechDen *self) {
         func_00207D48(self->unk40, 0);
         func_00281BC8_inline(self->unk50, 2, 0.3f);
     }
-    if (((s32) self->unk28 % 60) == 0x3B) {
+    if (((s32) self->unk28 % FRAMES(60)) == FRAMES(0x3B)) {
         position = body_place(self->unk40);
         effect_make(M2C_FIELD((void *)D_00511840, s128 *, 0), position);
         sound_play_at_inline(0x1C9, position, 1.0f);

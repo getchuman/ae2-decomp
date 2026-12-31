@@ -9,6 +9,7 @@
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
 #include "vu0.h"
 #include "pair64.h"
+#include "version.h"
 s32 func_0020C138(void) __attribute__((pure));
 s32 func_0020C250(s32, s32, s32);
 s128 func_0020F0F8(s32, s32);
@@ -37,7 +38,7 @@ void func_00210BA0(s32 arg0) {
     case 0x64:
         M2C_FIELD(arg0, s32 *, 0x274) = 0;
         M2C_FIELD(arg0, s32 *, 0x270) = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(arg0, 0x67);
         }
         break;

@@ -5,6 +5,7 @@
 #include "angles.h"
 #include "float_minmax.h"
 #include "vec_random_xz.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -135,8 +136,8 @@ s32 minion_walk(s32 actor) {
     }
     if (state == 1) {
         Mind *mind = minion_states(actor);
-        f32 rise = settings->speed * 0.5f;
-        f32 riseSpeed = settings->acceleration * 0.5f;
+        f32 rise = PER_FRAME(settings->speed * 0.5f);
+        f32 riseSpeed = PER_FRAME(settings->acceleration * 0.5f);
         s128 other = player_first()->place;
         s128 place = body_place(model);
         s128 direction = body_direction(model);
@@ -152,7 +153,7 @@ s32 minion_walk(s32 actor) {
         delta = vec_sub(self->place, place);
         flat = vec_drop_y(delta);
         height = low_float(prot3w(delta));
-        if (length_of(flat) < 2.0f) {
+        if (length_of(flat) < PER_FRAME(2.0f)) {
             return minion_enter_state(actor, minion_walk);
         }
         if (func_001E95A8(actor, direction)) {
@@ -165,10 +166,10 @@ s32 minion_walk(s32 actor) {
         } else {
             turn = 1.5707963f;
         }
-        func_001E8F70(actor, turn, settings->turn, settings->turnSpeed);
-        minion_accelerate(actor, settings->speed, settings->acceleration);
+        func_001E8F70(actor, turn, PER_FRAME(settings->turn), PER_FRAME(settings->turnSpeed));
+        minion_accelerate(actor, PER_FRAME(settings->speed), PER_FRAME(settings->acceleration));
         if (!walks) {
-            func_001E8ED0(actor, height, rise, riseSpeed);
+            func_001E8ED0(actor, height, PER_FRAME(rise), PER_FRAME(riseSpeed));
         } else {
             func_001E7508(actor, 0.0f);
         }

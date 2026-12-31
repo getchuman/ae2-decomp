@@ -1,5 +1,6 @@
 #include "common.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -102,7 +103,7 @@ void bossrobo_banana(s32 arg0, Work *work) {
         boss_turn_to(actor, boomerang_smell_position());
         boss_turn_to(partner->actor, boomerang_smell_position());
         if (boomerang_smell() <= 0.0f) {
-            work->scene.ticks = 180;
+            work->scene.ticks = FRAMES(180);
             work->scene.step++;
         }
         break;

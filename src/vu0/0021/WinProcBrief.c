@@ -61,7 +61,7 @@ extern f32 D_00535300, D_00535304;
 s32 WinProcBrief(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_003EEA10, message, kind, 5)) {
     case 0: {
-        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, BY_VERSION(0x17BA, 0x151D), D_00515890);
+        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, EUROPE(BY_VERSION(0x17BA, 0x151D), 0x176B), D_00515890);
 
         self->time = 0;
         self->pos.v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);

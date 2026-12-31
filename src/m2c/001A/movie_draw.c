@@ -17,6 +17,7 @@ s32 packet_open_direct(s32);
 void packet_close(s32, s32);
 #include "gs_packet.h"
 #include "game.h"
+#include "version.h"
 
 void movie_draw(void) {
     s32 w, h, sw, sh, x, y, pal;
@@ -47,8 +48,8 @@ void movie_draw(void) {
     if (sw > 0x200) {
         sw = 0x200;
     }
-    if (sh > 0x1C0) {
-        sh = 0x1C0;
+    if (sh > SCREEN_HEIGHT) {
+        sh = SCREEN_HEIGHT;
     }
     p = (GsEntry *) packet_open_direct(0x11);
     p->l[0] = 0x1000000000008009LL;
@@ -73,13 +74,13 @@ void movie_draw(void) {
     p->f[1] = 1.0f;
     p->l[1] = 1;
     p++;
-    p->l[0] = ((y + 0x720) << 20) | ((x + 0x700) << 4);
+    p->l[0] = ((y + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + 0x700) << 4);
     p->l[1] = 5;
     p++;
     p->l[0] = ((h * 16 + 8) << 16) | (w * 16 + 8);
     p->l[1] = 3;
     p++;
-    p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + 0x720) << 20) | ((x + sw) * 16 + 0x7000);
+    p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + sw) * 16 + 0x7000);
     p->l[1] = 5;
     p++;
     packet_close((s32) p, 1);

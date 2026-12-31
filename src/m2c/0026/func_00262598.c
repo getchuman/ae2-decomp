@@ -23,7 +23,7 @@ void func_00262598(s32 arg0) {
         func_00260470(arg0, 4, 6);
         M2C_FIELD(arg0, s32 *, BY_VERSION(0x434, 0x424)) = 0;
         func_0025E628((s32) (void *)D_0048DF00);
-        if (M2C_FIELD(arg0, s32 *, 0xC) != 0xF) {
+        if (M2C_FIELD(arg0, s32 *, 0xC) != FRAMES_DOWN(0xF)) {
             return;
         }
         func_0020D950((s32) (void *)D_003EE4F0);

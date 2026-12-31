@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -62,7 +63,7 @@ void game_over_letters_update(Row *self) {
         }
         break;
     }
-    if (self->owner->time == 0xB4) {
+    if (self->owner->time == FRAMES(0xB4)) {
         game_over_send_kill_sub(self);
     }
     for (i = 0; i < 8; i++) {

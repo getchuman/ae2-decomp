@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "objects/rocket.h"
+#include "version.h"
 s32 map_hit_line(s128, s128, s128 *, s128 *, s32, s64);
 s128 func_001F7AD0(s32);
 static inline s128 vec_axis_y2(void) {
@@ -61,7 +62,7 @@ s32 rocket_step(s32 arg0, Rocket *self) {
                     d = old;
                     d = vec_sub(to, d);
                 }
-                step = vec_with_length(d, config->guide_vel);
+                step = vec_with_length(d, PER_FRAME(config->guide_vel));
                 if (vec_x(vec_length(step)) > vec_x(vec_length(d))) {
                     self->unk30.v = to;
                 } else {
@@ -75,7 +76,7 @@ s32 rocket_step(s32 arg0, Rocket *self) {
             s32 m;
 
             from = at;
-            d = vec_with_length(vec_sub(self->unk30.v, from), config->acl);
+            d = vec_with_length(vec_sub(self->unk30.v, from), PER_FRAME(config->acl));
             self->unk70.v = quat_normalize(
                 quat_mul(
                     func_001B28A8(self->unk50.v,

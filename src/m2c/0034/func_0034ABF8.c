@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "gs_packet.h"
+#include "version.h"
 void packet_close(s32, s32);
 s32 packet_open_direct(s32);
 
@@ -59,7 +60,7 @@ void func_0034ABF8(void) {
     temp_v0->l[0] = 0x08001000;
     temp_v0->l[1] = 3;
     temp_v0++;
-    temp_v0->l[0] = (s32) 0x8E009000;
+    temp_v0->l[0] = (s32) ((u32) SCREEN_BOTTOM << 16 | 0x9000);
     temp_v0->l[1] = 5;
     packet_close((s32) (temp_v0 + 0x1), 1);
 }

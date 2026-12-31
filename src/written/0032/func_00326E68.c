@@ -9,7 +9,7 @@ s32 texture_find_text(s32);
 
 extern u8 D_00525218[];
 
-void func_00326E68(s8 *text, s128 color, s32 layer, f32 startX, f32 y, f32 width, f32 height, f32 spacing) {
+void func_00326E68(s8 *text, s128 color, f32 startX, f32 y, f32 width, f32 height, f32 spacing, s32 layer) {
     f32 x = startX;
     s32 column;
     s32 row;

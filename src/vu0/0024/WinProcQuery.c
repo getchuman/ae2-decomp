@@ -432,7 +432,7 @@ s32 WinProcQuery(Handle window, s128 message, s32 kind, s128 value) {
                         func_0026AA20(side, color);
                         win_post(window, D_0051A390[0].v, 0);
                     }
-                    if (self->time >= 31) {
+                    if (self->time >= FRAMES(31)) {
                         func_00246920(self);
                     }
                 }
@@ -526,7 +526,7 @@ s32 WinProcQuery(Handle window, s128 message, s32 kind, s128 value) {
                         }
                     }
                 }
-                if (self->time >= 31) {
+                if (self->time >= FRAMES(31)) {
                     func_00246920(self);
                 }
             }

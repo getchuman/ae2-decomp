@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "boss/bs_zako.h"
+#include "version.h"
 
 s128 bs_place(s32);
 void func_0013E768(s32);
@@ -30,7 +31,7 @@ void bs_zako_run(s32 arg0, BsZako *self) {
     temp_v1 = self->unk734;
     switch (temp_v1) {
     case 0:
-        if ((vec_is_nonzero(self->effSnort0) != 0) && (((s32) self->unk8D8 % 30) == 0)) {
+        if ((vec_is_nonzero(self->effSnort0) != 0) && (((s32) self->unk8D8 % FRAMES(30)) == 0)) {
             effect_make(self->effSnort0, func_0013EFE0((s32) self, self->markSnort));
         }
         if (func_0013EA48((s32) self) == 0) {

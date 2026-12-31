@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_goriack.h"
+#include "version.h"
 void func_00137CF8(s32, s128, s32, s32);
 s32 boss_motion(s32);
 s32 func_00138F50(s32);
@@ -85,7 +86,7 @@ void boss_goriack_idle(s32 arg0, BossGoriack *self) {
         func_0017FE78(D_004F48E0[0]);
         player_freeze(1);
         boss_sound_play(who, self->unk52C);
-        self->unkC = 0x78;
+        self->unkC = FRAMES(0x78);
         M2C_FIELD((s32) self, s32 *, 8)++;
         break;
     case 4:

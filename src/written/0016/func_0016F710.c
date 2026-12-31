@@ -3,6 +3,7 @@
 #include "float_minmax.h"
 #include "boss/boss_goriack.h"
 #include "game.h"
+#include "version.h"
 
 s128 boss_place(s32);
 s128 player_place(void);
@@ -44,7 +45,7 @@ void func_0016F710(BossGoriack *state) {
     }
 
     center = name_table_value(actor, D_004F53B0);
-    move = vec_scale(direction_between(player_place(), center), scale);
+    move = vec_scale(direction_between(player_place(), center), PER_FRAME(scale));
     if (boss_player_distance(actor) > state->breatheDist && player_state() != 13) {
         func_00299DC8();
         player_push(move);
@@ -61,10 +62,10 @@ void func_0016F710(BossGoriack *state) {
             sound_play(0x1D0);
         }
     }
-    if (D_003B20A0.frame % 110 == 0) {
+    if (D_003B20A0.frame % FRAMES(110) == 0) {
         sound_play(state->unk53C);
     }
-    if (D_003B20A0.frame % 60 == 0) {
+    if (D_003B20A0.frame % FRAMES(60) == 0) {
         sound_play(state->unk4A4);
     }
 }

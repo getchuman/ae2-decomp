@@ -58,6 +58,7 @@ extern s128 D_004F3AF0[];
 #include "script_stack.h"
 #include "boss/boss_bigyel.h"
 #include "game.h"
+#include "version.h"
 
 void boss_bigyel_ko(s32 arg0, BossBigyel *self) {
     s32 who = self->unk0;
@@ -78,7 +79,7 @@ void boss_bigyel_ko(s32 arg0, BossBigyel *self) {
         cinema_bars_show();
         func_001DB8D0(func_001DB958(D_004F3AA0[0]));
         boss_sound_play(who, self->unk3A4);
-        self->unkC = 0x78;
+        self->unkC = FRAMES(0x78);
         self->unk8++;
         break;
     case 1:
@@ -90,7 +91,7 @@ void boss_bigyel_ko(s32 arg0, BossBigyel *self) {
         if (--self->unkC == 1) {
             fade_start(2, 0x64, vec_with_word_x((s128) 0, 1));
         }
-        self->unk3E0 -= 0.2f;
+        self->unk3E0 -= PER_FRAME(0.2f);
         func_001384F8(who, vec_set(self->unk3E0, self->unk3E0, self->unk3E0, 0.0f));
         if (self->unk3E0 <= 0.35f) {
             self->unk3E0 = 0.35f;
@@ -99,7 +100,7 @@ void boss_bigyel_ko(s32 arg0, BossBigyel *self) {
         }
         break;
     case 2:
-        if (self->unkC == 0x50) {
+        if (self->unkC == FRAMES(0x50)) {
             func_0017FE78(D_004F3AC0[0]);
         }
         if (--self->unkC <= 0) {
@@ -128,7 +129,7 @@ void boss_bigyel_ko(s32 arg0, BossBigyel *self) {
         boss_camera_start(who);
         func_001C5530(2, arg0, D_004F3AF0[0]);
         cinema_bars_hide();
-        self->unkC = 0x64;
+        self->unkC = FRAMES(0x64);
         self->unk8++;
         break;
     case 4:
@@ -139,7 +140,7 @@ void boss_bigyel_ko(s32 arg0, BossBigyel *self) {
         }
         break;
     case 5:
-        if (D_003B20A0.frame % 180 == 0 && random_below(0x64) < 0x14) {
+        if (D_003B20A0.frame % FRAMES(180) == 0 && random_below(0x64) < 0x14) {
             boss_sound_play(who, self->unk3B4);
         }
         break;

@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 s32 texture_find_text(s32);
 
@@ -38,7 +39,7 @@ void func_0031EEA0(f32 fparg0, f32 fparg1) {
     sprite->unk82 = (s16) ((v * 0x10) + 8);
     sprite->unk86 = sprite->unk84 = 0x3F0;
     sprite->unk10 = vec_set(fparg0, fparg1, 0.0f, 0.0f);
-    sprite->unk30 = vec_set(0.125f, 0.14285714f, 0.0f, 0.0f);
+    sprite->unk30 = vec_set(0.125f, EUROPE(0.14285714f, 0.125f), 0.0f, 0.0f);
     pivot = vec_set(0.0f, 0.5f, 0.0f, 0.0f);
     sprite->unk88 = 0.0f;
     sprite->unk8C = 0.0f;

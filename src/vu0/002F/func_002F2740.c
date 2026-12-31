@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "futsaru_records.h"
 
 typedef struct {
     s64 unk0[28];
@@ -38,10 +39,10 @@ typedef struct {
 } Table;
 typedef struct {
     Row rows[4];
-    u8 pad4C0[0x152D0];
+    u8 pad4C0[AFTER_RECORD(0x152D0)];
 } Player;
 typedef struct {
-    u8 pad0[0x15290];
+    u8 pad0[AFTER_RECORD(0x15290)];
     Player players[2];
 } Game;
 

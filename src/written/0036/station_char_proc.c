@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 void demo_pack_load(s128);
 s128 func_001AD390(s128, s128, s128, s128);
@@ -91,12 +92,11 @@ s128 station_char_proc(s32 arg0, s32 arg1, s128 arg2) {
     }
     case 0x3C:
         option = script_arg(0);
-        variant = M2C_FIELD(state, s32 *, 0);
         M2C_FIELD(state, s32 *, 0x9C) = 0x28;
         kind = low_word(option);
-        M2C_FIELD(state, s32 *, 0xA0) = low_word(prot3w(option));
         M2C_FIELD(state, s32 *, 0x98) = kind;
-        if (variant == 0) {
+        M2C_FIELD(state, s32 *, 0xA0) = FRAMES_DOWN(low_word(prot3w(option)));
+        if (M2C_FIELD(state, s32 *, 0) == 0) {
             if (kind == 3) {
                 M2C_FIELD(state, void **, 0xA4) = (void *)D_005286D0;
             } else {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 void *packet_open(void);
 void packet_close(void *, int);
@@ -22,7 +23,7 @@ void func_003264C8(int id, Rect *src, Rect *dst, u64 color) {
     texture_send_direct(TEX);
     texture = texture_tex0(TEX);
     dst->h *= 2;
-    dst->y = dst->y * 2 - 0x7200;
+    dst->y = dst->y * 2 - ((2048 - SCREEN_HEIGHT / 2) * 16);
     packet = packet_open();
     packet_set_direct(packet - 2, 19);
 

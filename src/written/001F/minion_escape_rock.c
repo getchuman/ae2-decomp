@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 f32 float_cos(f32);
 s32 minion_model(s32);
@@ -35,7 +36,7 @@ s32 minion_escape_rock(s32 arg0) {
         *frame = 0;
         return minion_next_step(arg0);
     }
-    if (!((f32) *frame < 150.0f)) {
+    if (!((f32) *frame < (f32) FRAMES(150))) {
         s128 pos = body_place(minion_model(arg0));
 
         func_001E8C90(arg0, D_005122C0);

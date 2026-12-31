@@ -130,7 +130,7 @@ s32 func_00224820(s128 at, s128 scale, s32 kind, s32 layer, f32 turn, s128 color
     set_part(sprite, icon->u + shift, icon->v, icon->width, icon->height);
     set_colors(sprite, color);
     ((VecUnion *) &sprite->unk10)->v = vec_set(place.f[0], place.f[1], 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(icon->width * 0.001953125f, icon->height * 0.0022321428f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(icon->width * 0.001953125f, icon->height * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk40)->v = vec_set(size.f[0], size.f[1], 0.0f, 0.0f);
     sprite->unk88 = turn;

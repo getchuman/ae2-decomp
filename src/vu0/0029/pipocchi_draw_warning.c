@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -47,8 +48,8 @@ void pipocchi_draw_warning(Object *object) {
         object->time = time - 1;
     }
     blend = 0x44;
-    if (time > 85) {
-        blend = D_004D1FA0[90 - time];
+    if (time > FRAMES_DOWN(85)) {
+        blend = D_004D1FA0[FRAMES(90) - time];
     }
     if (time < 10) {
         fade = time * 0.1f;

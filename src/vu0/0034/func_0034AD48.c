@@ -3,6 +3,7 @@
 #include "gs_packet.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* The size of the picture and the buffers it is kept in. The names are guesses. */
 typedef struct {
@@ -113,19 +114,20 @@ void func_0034AE28(s32 blend) {
     packet_close(p + 1, 1);
 
     p = packet_open_direct(0x11);
-    p->l[0] = 0x6400000000008071LL;
+    p->l[0] = (0x6400000000008000LL | (SCREEN_HEIGHT / 4 + 1));
     p->l[1] = 0x513513;
     p++;
     {
-        VecUnion scale = (VecUnion) { f: { D_003DD270->width * 2.0f * 0.001953125f, -D_003DD270->height * 2.0f * 0.0022321428f, 0.0f, 0.0f } };
+        VecUnion scale = (VecUnion) { f: { D_003DD270->width * 2.0f * 0.001953125f, -D_003DD270->height * 2.0f * EUROPE(0.0022321428f, 0.001953125f), 0.0f, 0.0f } };
         VecUnion move = (VecUnion) { f: { -D_003DD270->width, D_003DD270->height, -1.0f, 1.0f } };
         VecUnion plane = { f: { 0.0f, 1.0f, 0.0f, 0.0f } };
         f32 range = 500.0f;
 
-        for (i = 0; i <= 224; i += 2) {
+        for (i = 0; i <= SCREEN_HEIGHT / 2; i += 2) {
             VecUnion way;
             VecUnion hit;
-            s64 v = i * 2048 / 224;
+            s64 grey = 0x80808080LL;
+            s64 v = i * 2048 / (SCREEN_HEIGHT / 2);
             f32 strength;
             s32 du;
             s32 dv;
@@ -152,12 +154,12 @@ void func_0034AE28(s32 blend) {
             du = (sine((D_00535F20 % 360) * 3.1415926f * 2.0f * 0.0027777778f + way.f[1] * 32.0f * 3.1415926f) + 1.0f) * 8.0f * strength;
             u = du;
             dv = (cosine((D_00535F24 % 360) * 3.1415926f * 2.0f * 0.0027777778f + way.f[1] * 54.0f * 3.1415926f) + 1.0f) * 32.0f * strength;
-            y = (0x720 + i * 2) << 20;
-            p[0].l[1] = 0x80808080LL;
+            y = (SCREEN_TOP / 16 + i * 2) << 20;
+            p[0].l[1] = grey;
             p[0].l[0] = ((v + dv) << 16) | u;
             p[1].l[0] = y | 0xFFFFFFFF00007000LL;
             p[1].l[1] = ((v + dv) << 16) | ((s64) du + 0x1000);
-            p[2].l[0] = 0x80808080LL;
+            p[2].l[0] = grey;
             p[2].l[1] = y | 0xFFFFFFFF00009000LL;
             p += 3;
         }

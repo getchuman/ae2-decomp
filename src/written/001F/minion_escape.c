@@ -56,7 +56,7 @@ s32 minion_escape(void *obj) {
     }
     pos = s->pos;
     distance = low_float(distance_xz(pos, body_place(actor)));
-    if (distance < BY_VERSION(2.0f, 1.0f) ||
+    if (distance < BY_VERSION(PER_FRAME(2.0f), 1.0f) ||
         s->ticks > D_0053456C) {
         return func_001E76C0(obj);
     }

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "any_field.h"
+#include "version.h"
 typedef struct { s32 w[4]; } Words4;
 
 s32 func_001C5530(s32, s32, s128);
@@ -27,7 +28,7 @@ s32 monkey_base_bed_start(s32 arg0) {
     t = func_001DA6F8(object_find(M2C_FIELD(c, s128 *, 0)));
     M2C_FIELD(work, s32 *, 4) = t;
     func_001C5530(2, t, M2C_FIELD(c, s128 *, 0));
-    M2C_FIELD(work, s32 *, 0x10) = 0x230;
+    M2C_FIELD(work, s32 *, 0x10) = FRAMES_DOWN(0x230);
     M2C_FIELD(work, s32 *, 8) = 0;
     M2C_FIELD(work, s32 *, 0xC) = 0;
     M2C_FIELD(work, s32 *, 0x14) = 0;

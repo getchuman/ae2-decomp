@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "angles.h"
 #include "script_stack.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -263,7 +264,7 @@ s32 player_find_monkey(Player *self, s32 mode, s128 facing, f32 reach, f32 high,
     if (found == 0 || visible) {
         self->unkFA8 = 0;
     } else if (self->unkFA4 != found) {
-        self->unkFA8 = int_min(self->unkFA8 + 1, 999);
+        self->unkFA8 = int_min(self->unkFA8 + 1, FRAMES(999));
         if (self->unkFA8 > self->unk45C) {
             pipocchi_warn((s32) found);
             self->unkFA4 = found;

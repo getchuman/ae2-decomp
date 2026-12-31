@@ -11,11 +11,15 @@ extern volatile s32 D_005363C4;
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "game.h"
+#include "version.h"
 
 Sprite *sprite_new(s32);
 f32 float_cos(f32);
 s32 texture_find_text(s32);
 extern M2C_UNK D_004FAA98[];
+#ifdef VERSION_SCES_50885
+extern M2C_UNK D_EN_004FBC50[];
+#endif
 void background_color_set(s32, s32, s32, s32);
 s128 func_001A4278(s32) __attribute__((pure));
 s32 movie_selected(void) __attribute__((pure));
@@ -43,7 +47,7 @@ extern struct {
 
 void mode_movie_next_mode(void) {
     switch (NEXT_MODE) {
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
     case 0:
         mode_request(0);
         return;
@@ -90,7 +94,7 @@ void mode_movie_start_blink(void) {
     temp_s1 = M2C_BITWISE(s32, M2C_BITWISE(f32, ((float_cos((var_f2 * 3.1415926f * 0.0055555553f) - 1.5707963f) * 54.0f) + 74.0f)));
     temp_v0 = sprite_new(0);
     temp_v0->unk4 = 1;
-    temp_v0->unkC = texture_find_text((s32) (void *)D_004FAA98);
+    temp_v0->unkC = texture_find_text((s32) (void *) EUROPE(D_004FAA98, D_EN_004FBC50));
     set_colors(temp_v0, color_set(128.0f, 128.0f, 128.0f, (f32) temp_s1));
     temp_v0->unk70 = 0x44;
     temp_v0->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
@@ -98,8 +102,8 @@ void mode_movie_start_blink(void) {
     temp_v0->unk86 = 0x210;
     temp_v0->unk80 = 0;
     temp_v0->unk82 = 0;
-    temp_v0->unk30 = vec_set(0.5f, 0.07142857f, 0.0f, 0.0f);
-    temp_v0->unk10 = vec_set(0.5f, 0.6428571f, 0.0f, 0.0f);
+    temp_v0->unk30 = vec_set(0.5f, (32.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
+    temp_v0->unk10 = vec_set(0.5f, EUROPE(0.6428571f, 0.5625f), 0.0f, 0.0f);
 }
 
 void mode_movie_update(void) {
@@ -116,7 +120,7 @@ void mode_movie_update(void) {
             }
             if (D_00534804 == 0) {
                 background_color_set(0xFF, 0xFF, 0xFF, 0x80);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
             } else {
                 background_color_set(0, 0, 0, 0x80);
 #endif

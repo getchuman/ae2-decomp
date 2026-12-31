@@ -6,6 +6,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -97,8 +98,8 @@ void player_clear_update(Object *self) {
 
     if (self->unk10C3) {
         self->time--;
-        if (self->time >= 0x23) {
-            if (self->time < 0x3E) {
+        if (self->time >= EUROPE(0x23, 0x29)) {
+            if (self->time < EUROPE(0x3E, 0x40)) {
                 self->unk534 = 1.0f;
             }
             if (self->unk97C) {
@@ -107,7 +108,7 @@ void player_clear_update(Object *self) {
             }
             return;
         }
-        if (self->time == 0x22) {
+        if (self->time == EUROPE(0x22, 0x28)) {
             self->unk8F0.v = 0;
             player_clear_camera(self);
             func_00192E70(0x55);
@@ -129,7 +130,7 @@ void player_clear_update(Object *self) {
         camera_set_eye(-1, eye.v);
         camera_set_look(-1, goal.v);
         camera_set_roll(-1, D_00535960 * 0.6981316f);
-        nearer = D_00535960 * 0.93f;
+        nearer = D_00535960 * EUROPE(0.93f, 0.925f);
         if (nearer < 0.03f) {
             D_00535960 = 0.03f;
         } else {
@@ -224,7 +225,7 @@ void player_clear_update(Object *self) {
                 D_0053666C--;
             }
         }
-        if (self->time < 0x14A && self->time % 6 == 0) {
+        if (self->time < FRAMES(0x14A) && self->time % 6 == 0) {
             s128 kind, at;
             f32 size;
 
@@ -237,7 +238,7 @@ void player_clear_update(Object *self) {
             size = random_unit() * 2.0f + 0.6f;
             effect_make_turned(kind, at, 0, size);
         }
-        if (self->time == 0x14) {
+        if (self->time == FRAMES(0x14)) {
             sound_play(0x1810);
         }
         if ((s32) self->unk524 == 0xBE) {
@@ -247,8 +248,8 @@ void player_clear_update(Object *self) {
         if (self->time < 999999) {
             self->time++;
         }
-        if (self->time == 0x14F) {
-            fade_start(9, 0x82, vec_words(0, 0, 0, 0));
+        if (self->time == FRAMES(0x14F)) {
+            fade_start(9, FRAMES(0x82), vec_words(0, 0, 0, 0));
             if (D_003B20A0.unkCC) {
                 func_001BCFF0();
             }
@@ -264,8 +265,8 @@ void player_clear_update(Object *self) {
             look.f[0] = look.f[0] * 0.95f + x * 0.05f;
             look.f[2] = look.f[2] * 0.95f + z * 0.05f;
             share = 0.1f;
-            if (self->time >= 0x96) {
-                share = float_min((self->time - 0x96) * 0.0066666664f + share, 0.6f);
+            if (self->time >= FRAMES(0x96)) {
+                share = float_min((self->time - FRAMES(0x96)) * (1.0f / FRAMES(150)) + share, 0.6f);
             }
             look.f[1] = look.f[1] * (1.0f - share) + low_float(prot3w(to)) * share;
             camera_set_look(-1, look.v);
@@ -277,25 +278,25 @@ void player_clear_update(Object *self) {
             s128 at = vec_add(from, vec_with_length(vec_sub(to, from), 10.0f));
             s128 back = vec_normalize(vec_sub(from, to));
 
-            if (time == 0x12C) {
+            if (time == FRAMES(0x12C)) {
                 at = vec_add(at, vec_only_y(10.0f));
                 effect_make_turned(D_0051F150[0], at, back, 0.16f);
                 sound_play(9);
                 sound_play(0x10);
-            } else if (time == 0x140) {
+            } else if (time == FRAMES(0x140)) {
                 sound_play(0x12);
                 if (random_unit() < 0.5f) {
                     sound_play(0x42);
                 } else {
                     sound_play(0x43);
                 }
-            } else if (time == 0x14E) {
+            } else if (time == FRAMES(0x14E)) {
                 at = vec_add(at, vec_only_y(2.9999998f));
                 effect_make_turned(D_0051F160[0], at, back, 0.3f);
                 sound_play(8);
             }
         }
-        if (self->time >= 0x1CD) {
+        if (self->time >= FRAMES(460) + 1) {
             player_leave_stage(1);
             return;
         }

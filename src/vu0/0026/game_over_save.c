@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 void func_001B53F8(void);
 void fade_start(s32, s32, s128);
@@ -33,11 +34,11 @@ void game_over_save(s32 arg0) {
             if (temp_v0_2 == 3) {
                 func_00268460(arg0, 0x6B);
                 temp_a2 = (s128) 0;
-                fade_start(7, 0x3C, vec_with_word_x(temp_a2, 1));
+                fade_start(7, FRAMES(0x3C), vec_with_word_x(temp_a2, 1));
             } else {
                 func_00268460(arg0, 0x6B);
                 temp_a2_2 = (s128) 0;
-                fade_start(7, 0x3C, vec_with_word_x(temp_a2_2, 1));
+                fade_start(7, FRAMES(0x3C), vec_with_word_x(temp_a2_2, 1));
             }
             mem_card_menu_send_close();
             return;

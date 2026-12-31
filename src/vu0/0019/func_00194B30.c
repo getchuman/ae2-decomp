@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
@@ -21,7 +22,7 @@ void func_00194B30(s128 rect, s128 color, s128 frame, s32 texture, s32 depth) {
     if (low_float(prot3w(pcpyud_a0(frame))) >= 0.0f) {
         Sprite *sprite;
 
-        outer.v = vec_add(rect, vec_set(-0.00390625f, -0.0044642855f, 0.0078125f, 0.008928571f));
+        outer.v = vec_add(rect, vec_set(-0.00390625f, -2.0f / SCREEN_HEIGHT, 0.0078125f, 4.0f / SCREEN_HEIGHT));
         sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = depth - 5;

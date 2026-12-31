@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "monkey.h"
 #include "game.h"
+#include "version.h"
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline u8 *element_10(void *base, s32 i) { return (u8 *) base + i * 0x10; }
@@ -71,8 +72,8 @@ s32 monkey_make(s128 profile, s32 id, s128 position, s128 direction) {
     monkey->task.updates = 0;
     monkey_start_algo((s32) monkey, monkey->profile->base_algo);
     monkey->unk160 = 0;
-    monkey->unk1B8 = 0.0f;
     monkey->flags = 0;
-    monkey->dmg_iso_len = monkey->config->dmg_iso_len;
+    monkey->dmg_iso_len = FRAMES_DOWN(monkey->config->dmg_iso_len);
+    monkey->unk1B8 = 0.0f;
     return (s32) monkey;
 }

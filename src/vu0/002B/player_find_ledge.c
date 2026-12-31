@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -198,7 +199,7 @@ void player_find_ledge(Actor *self) {
                             player_set_state(self, 0x10);
                             self->unkFC0.v = self->position.v;
                             self->unkFD0.v = (s128) 0;
-                            self->unkFAC = 0x50;
+                            self->unkFAC = FRAMES(0x50);
                             self->unkFD0.f[1] = -0.64999992f;
                             self->unkFB0 = 0;
                             self->unk97C = 0;

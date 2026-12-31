@@ -6,6 +6,7 @@
 #include "script_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -124,7 +125,7 @@ void player_radar_draw(Object *self) {
     wave = pulse(phase, period, &color, &blend);
     grow = (1.0f - near) * 0.2f + wave * 0.2f + 0.8f;
     width = grow * 0.09375f;
-    height = grow * 0.12244896f;
+    height = grow * EUROPE(0.12244896f, 0.09375f);
     picture = func_00224510(0x2C);
     sprite = sprite_new(0);
     set_kind(sprite, 1, 0x14);

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/boss_red.h"
+#include "version.h"
 
 void boss_common_create(s32, s32, s128, s128);
 void func_00137820(s32);
@@ -58,12 +59,12 @@ s128 boss_red_create(s32 arg0, s128 arg1) {
     self->gassSphere = low_float((setting_value(NAME("gassSphere"))));
     self->gassAngle = low_float((setting_value(NAME("gassAngle"))));
     self->gassFrzCnt = low_word(setting_value(NAME("gassFrzCnt")));
-    self->lariatWait = low_word(setting_value(NAME("lariatWait")));
+    self->lariatWait = FRAMES(low_word(setting_value(NAME("lariatWait"))));
     self->lariatSpd = low_float((setting_value(NAME("lariatSpd"))));
     self->lariatBrk = low_float((setting_value(NAME("lariatBrk"))));
-    self->lariatTime = low_word(setting_value(NAME("lariatTime")));
+    self->lariatTime = FRAMES(low_word(setting_value(NAME("lariatTime"))));
     self->lariatColl = low_float((setting_value(NAME("lariatColl"))));
-    self->drvWait = low_word(setting_value(NAME("drvWait")));
+    self->drvWait = FRAMES(low_word(setting_value(NAME("drvWait"))));
     self->drvRange = low_float((setting_value(NAME("drvRange"))));
     self->drvAngle = low_float((setting_value(NAME("drvAngle"))));
     self->drvHeight = low_float((setting_value(NAME("drvHeight"))));
@@ -71,7 +72,7 @@ s128 boss_red_create(s32 arg0, s128 arg1) {
     self->drvGrav = low_float((setting_value(NAME("drvGrav"))));
     self->drvFall = low_float((setting_value(NAME("drvFall"))));
     self->drvBound = low_float((setting_value(NAME("drvBound"))));
-    self->hipWait = low_word(setting_value(NAME("hipWait")));
+    self->hipWait = FRAMES(low_word(setting_value(NAME("hipWait"))));
     self->hipHight = low_float((setting_value(NAME("hipHight"))));
     self->hipJump = low_float((setting_value(NAME("hipJump"))));
     self->hipFall = low_float((setting_value(NAME("hipFall"))));
@@ -79,43 +80,43 @@ s128 boss_red_create(s32 arg0, s128 arg1) {
     self->waveRad = low_float((setting_value(NAME("waveRad"))));
     self->waveWidth = low_float((setting_value(NAME("waveWidth"))));
     self->waveSpd = low_float((setting_value(NAME("waveSpd"))));
-    self->dinoWait = low_word(setting_value(NAME("dinoWait")));
+    self->dinoWait = FRAMES(low_word(setting_value(NAME("dinoWait"))));
     self->dinoSpd = low_float((setting_value(NAME("dinoSpd"))));
     self->dinoHigh = low_float((setting_value(NAME("dinoHigh"))));
     self->dinoFall = low_float((setting_value(NAME("dinoFall"))));
-    self->dinoWInt = low_word(setting_value(NAME("dinoWInt")));
+    self->dinoWInt = FRAMES(low_word(setting_value(NAME("dinoWInt"))));
     self->dinoWRad = low_float((setting_value(NAME("dinoWRad"))));
     self->dinoWWidth = low_float((setting_value(NAME("dinoWWidth"))));
     self->dinoWSpd = low_float((setting_value(NAME("dinoWSpd"))));
-    self->diveWait = low_word(setting_value(NAME("diveWait")));
+    self->diveWait = FRAMES(low_word(setting_value(NAME("diveWait"))));
     self->diveJmpSpd = low_float((setting_value(NAME("diveJmpSpd"))));
     self->diveJmpGrav = low_float((setting_value(NAME("diveJmpGrav"))));
     self->diveSpd = low_float((setting_value(NAME("diveSpd"))));
     self->diveGrav = low_float((setting_value(NAME("diveGrav"))));
     self->diveSphere = low_float((setting_value(NAME("diveSphere"))));
-    self->fireBallWait = low_word(setting_value(NAME("fireBallWait")));
+    self->fireBallWait = FRAMES(low_word(setting_value(NAME("fireBallWait"))));
     self->fireBallSpd = low_float((setting_value(NAME("fireBallSpd"))));
     self->fireBallSize = low_float((setting_value(NAME("fireBallSize"))));
     self->fireBallScale = low_float((setting_value(NAME("fireBallScale"))));
-    self->fireBallTime = low_word(setting_value(NAME("fireBallTime")));
-    self->fireWait = low_word(setting_value(NAME("fireWait")));
+    self->fireBallTime = FRAMES(low_word(setting_value(NAME("fireBallTime"))));
+    self->fireWait = FRAMES(low_word(setting_value(NAME("fireWait"))));
     self->arouseDist = low_float((setting_value(NAME("arouseDist"))));
     self->dashRate = low_word(setting_value(NAME("dashRate")));
     self->guardDist = low_float((setting_value(NAME("guardDist"))));
-    self->guardTime0 = low_word(setting_value(NAME("guardTime0")));
-    self->guardTime1 = low_word(setting_value(NAME("guardTime1")));
-    self->guardTime2 = low_word(setting_value(NAME("guardTime2")));
-    self->guardTime3 = low_word(setting_value(NAME("guardTime3")));
-    self->guardTime4 = low_word(setting_value(NAME("guardTime4")));
-    self->guardHitFrm = low_word(setting_value(NAME("guardHitFrm")));
+    self->guardTime0 = FRAMES(low_word(setting_value(NAME("guardTime0"))));
+    self->guardTime1 = FRAMES(low_word(setting_value(NAME("guardTime1"))));
+    self->guardTime2 = FRAMES(low_word(setting_value(NAME("guardTime2"))));
+    self->guardTime3 = FRAMES(low_word(setting_value(NAME("guardTime3"))));
+    self->guardTime4 = FRAMES(low_word(setting_value(NAME("guardTime4"))));
+    self->guardHitFrm = FRAMES(low_word(setting_value(NAME("guardHitFrm"))));
     self->guardDownHit = low_word(setting_value(NAME("guardDownHit")));
     self->guardBackSpd = low_float((setting_value(NAME("guardBackSpd"))));
     self->guardBackLen = low_float((setting_value(NAME("guardBackLen"))));
     self->gassBackSpd = low_float((setting_value(NAME("gassBackSpd"))));
     self->gassBackLen = low_float((setting_value(NAME("gassBackLen"))));
-    self->bunbunCheck = low_word(setting_value(NAME("bunbunCheck")));
-    self->bunbunTime = low_word(setting_value(NAME("bunbunTime")));
-    self->bunbunCnt = low_word(setting_value(NAME("bunbunCnt")));
+    self->bunbunCheck = FRAMES(low_word(setting_value(NAME("bunbunCheck"))));
+    self->bunbunTime = FRAMES(low_word(setting_value(NAME("bunbunTime"))));
+    self->bunbunCnt = FRAMES(low_word(setting_value(NAME("bunbunCnt"))));
     self->bunbunSpd = low_float((setting_value(NAME("bunbunSpd"))));
     self->bunbunSpd2 = low_float((setting_value(NAME("bunbunSpd2"))));
     self->bunbunSpd3 = low_float((setting_value(NAME("bunbunSpd3"))));
@@ -123,7 +124,7 @@ s128 boss_red_create(s32 arg0, s128 arg1) {
     self->bunbunDist = low_float((setting_value(NAME("bunbunDist"))));
     self->bunbunColl = low_float((setting_value(NAME("bunbunColl"))));
     self->fireCloseNum = low_word(setting_value(NAME("fireCloseNum")));
-    self->fireLifeCnt = low_word(setting_value(NAME("fireLifeCnt")));
+    self->fireLifeCnt = FRAMES(low_word(setting_value(NAME("fireLifeCnt"))));
     self->camMainRad = low_float(setting_value(NAME("camMainRad")));
     self->camMainHi = low_float(setting_value(NAME("camMainHi")));
     self->camSideRad = low_float((setting_value(NAME("camSideRad"))));

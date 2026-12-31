@@ -26,7 +26,7 @@ void AutoModel_DrawKick(s32 arg0) {
 
     copy_pair(sp, arg0);
     window_exists((s32) sp);
-    temp_v0 = win_memory_checked((s32) sp, (s32) (void *)D_005172C8, BY_VERSION(0xC92, 0xBEF), (s32) (void *)D_00517318);
+    temp_v0 = win_memory_checked((s32) sp, (s32) (void *)D_005172C8, EUROPE(BY_VERSION(0xC92, 0xBEF), 0xC98), (s32) (void *)D_00517318);
     if (M2C_FIELD(temp_v0, s32 *, 0x10) != 0x123) {
         goto block_5;
     }

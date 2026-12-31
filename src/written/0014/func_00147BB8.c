@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "script_stack.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 s32 boss_motion_passed(s32, s32);
@@ -100,8 +101,8 @@ void func_00147BB8(s32 state)
         break;
 
     case 2:
-        M2C_FIELD(state, f32 *, 0x3D0) += M2C_FIELD(state, f32 *, 0x74);
-        if (0 != func_001385D0((s128 *)who, M2C_FIELD(state, f32 *, 0x3D0)))
+        M2C_FIELD(state, f32 *, 0x3D0) += PER_FRAME(M2C_FIELD(state, f32 *, 0x74));
+        if (0 != func_001385D0((s128 *)who, PER_FRAME(M2C_FIELD(state, f32 *, 0x3D0))))
         {
             func_001490C0(state, 0x1E);
             sound_play(M2C_FIELD(state, s32 *, 0x368));
@@ -114,7 +115,7 @@ void func_00147BB8(s32 state)
         boss_turn_to(who, func_00148A30(M2C_FIELD(state, s32 *, 0x3D8)));
         func_001482C8(who, M2C_FIELD(state, s128 *, 0x1A0), -1, M2C_FIELD(state, f32 *, 0x2B8));
         M2C_FIELD(state, s32 *, 0x3DC) = 0;
-        M2C_FIELD(state, s32 *, 0x3E0) = 0x1E;
+        M2C_FIELD(state, s32 *, 0x3E0) = FRAMES(0x1E);
         M2C_FIELD(state, s32 *, 0xC) = M2C_FIELD(state, s32 *, 0x98);
         if (M2C_FIELD(state, s32 *, 0x55C) != 0)
         {
@@ -135,7 +136,7 @@ void func_00147BB8(s32 state)
         func_0013B4F0(who, vec_only_y(15.0f));
         boss_sound_play(who, M2C_FIELD(state, s32 *, 0x2F8));
         player_freeze(1);
-        M2C_FIELD(state, s32 *, 0xC) = 0x78;
+        M2C_FIELD(state, s32 *, 0xC) = FRAMES(0x78);
         M2C_FIELD(state, s32 *, 8)++;
         break;
 

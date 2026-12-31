@@ -90,7 +90,7 @@ void player_getyou_name_draw(s32 arg0) {
                     size = 1.0f;
                     D_005366B4 = 1.0f;
                     phase += 1;
-                    M2C_MEMBER(obj, f32 *, 0xA7C) = 160.0f;
+                    M2C_MEMBER(obj, f32 *, 0xA7C) = (f32) FRAMES(160);
                 }
                 break;
             case 5:

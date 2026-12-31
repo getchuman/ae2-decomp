@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "boss/boss_yellow.h"
+#include "version.h"
 
 void boss_sound_play(void *, s32);
 void func_00137D80(s32);
@@ -92,7 +93,7 @@ void boss_yellow_intro(s32 arg0, BossYellow *self) {
         if (boss_motion_passed(actor, 0x6C) != 0) {
             func_00148370(actor, self->unkC0, -1, 0xA, self->speed_bs_yel_taiki1);
             cinema_bars_hide();
-            self->unkC = 0x50;
+            self->unkC = FRAMES(0x50);
             self->unk8++;
         }
         break;

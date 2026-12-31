@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "version.h"
 s32 effect_make_turned(s128, s128, s128, f32);
 void bs_common_step(s32);
 s128 bs_place(s32);
@@ -35,8 +36,8 @@ s128 bs_suikomi_step(s32 arg0) {
         M2C_FIELD(self, s32 *, 0x734)++;
         break;
     case 1:
-        step = vec_scale(M2C_FIELD(self, s128 *, 0x750), M2C_FIELD(self, f32 *, 0x760));
-        M2C_FIELD(self, f32 *, 0x760) += M2C_FIELD(self, f32 *, 0x764);
+        step = vec_scale(M2C_FIELD(self, s128 *, 0x750), PER_FRAME(M2C_FIELD(self, f32 *, 0x760)));
+        M2C_FIELD(self, f32 *, 0x760) += PER_FRAME(M2C_FIELD(self, f32 *, 0x764));
         if (M2C_FIELD(M2C_FIELD(self, s32 *, 0x790), s32 *, 0xB48) != 0 && M2C_FIELD(M2C_FIELD(self, s32 *, 0x790), s32 *, 0xC10) == 0) {
             hit = func_0013E948(self, (s128) 0, 1) != 0;
         }

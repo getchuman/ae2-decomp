@@ -7,6 +7,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "pair64.h"
+#include "futsaru_records.h"
 
 void mat_turn_x(s32, f32);
 void mat_turn_y(s32, f32);
@@ -154,13 +155,13 @@ static inline s32 int_mod(s32 x, s32 n) {
     return x % n;
 }
 
-/* What a player (0x15790 bytes each) has in one of the places (0x130 bytes each). */
+/* What a player (AFTER_RECORD(0x15790) bytes each) has in one of the places (0x130 bytes each). */
 static inline s32 kind_of(s32 player, s32 which) {
     s32 offset;
 
     which = int_clamp(which, 0, 5);
-    offset = player * 0x15790 + which * 0x130;
-    return *(s32 *) (offset + (s32) D_00535A80 + 0x1538C);
+    offset = player * AFTER_RECORD(0x15790) + which * 0x130;
+    return *(s32 *) (offset + (s32) D_00535A80 + AFTER_RECORD(0x1538C));
 }
 
 /* Chooses the motion that follows from the state of the actor. */
@@ -314,7 +315,7 @@ void func_00316460(Actor *self, void *draw) {
                 if (!(self->motion >= 4 && self->motion <= 9)) {
                     self->unk14++;
                     self->motion = 1;
-                    if (self->unk14 > 1800 && self->queued == 0) {
+                    if (self->unk14 > FRAMES(1800) && self->queued == 0) {
                         r = random_unit() * 4.0f;
                         if (r < 1.0f) {
                             self->motion = 1;

@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 /* Matching device: mark the field address and position accessors as pure. */
 f32 float_cos(f32);
@@ -59,10 +60,10 @@ s32 minion_dead_zlime(s32 arg0) {
         return minion_next_step(arg0);
     }
     frame = M2C_FIELD(data, s32 *, 0x10);
-    if (frame < 0x19) {
-        progress = (f32) frame * 0.04f;
+    if (frame < FRAMES_DOWN(0x19)) {
+        progress = (f32) frame * (1.0f / FRAMES_DOWN(25));
         amount = 1.0f - progress;
-        func_001E9010(arg0, vec_scale(M2C_FIELD(data, s128 *, 0), amount * 3.0f * amount));
+        func_001E9010(arg0, vec_scale(M2C_FIELD(data, s128 *, 0), amount * PER_FRAME(3.0f) * amount));
         matrix_push();
         matrix_identity();
         amount = progress * progress;
@@ -73,7 +74,7 @@ s32 minion_dead_zlime(s32 arg0) {
         matrix_pop();
         func_00208668(model);
         frame = M2C_FIELD(data, s32 *, 0x10);
-        if (frame == 0x12) {
+        if (frame == FRAMES(0x12)) {
             sound_play_at(0x2527, body_place(model), 1.0f);
             frame = M2C_FIELD(data, s32 *, 0x10);
         }

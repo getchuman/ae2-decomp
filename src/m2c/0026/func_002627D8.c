@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 void func_00221EA0(void);
 void func_00221EF8(void);
@@ -29,7 +30,7 @@ block_7:
     func_0025E950(arg0, 0x67);
     return;
 block_10:
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 0x3C) {
+    if (M2C_FIELD(arg0, s32 *, 0xC) == FRAMES(0x3C)) {
         goto block_12;
     }
     return;

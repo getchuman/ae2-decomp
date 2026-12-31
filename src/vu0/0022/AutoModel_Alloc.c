@@ -39,7 +39,7 @@ extern char D_005172C8[], D_005172D8[], D_00535370[];
 /* Makes a model with the points of a shape. Only the kind 0x123 has points: a strip in twelve parts with uneven edges. */
 Handle AutoModel_Alloc(s32 kind, s32 parts) {
     Handle handle = func_00249DA0(0xC70, D_00535370);
-    AutoModel *model = win_memory_checked(&handle, D_005172C8, BY_VERSION(0xC1A, 0xB77), D_005172D8);
+    AutoModel *model = win_memory_checked(&handle, D_005172C8, EUROPE(BY_VERSION(0xC1A, 0xB77), 0xC20), D_005172D8);
 
     memory_clear(model, 0xC70);
     model->self = handle;

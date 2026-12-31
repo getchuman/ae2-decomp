@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "pair64.h"
+#include "version.h"
 
 void func_00182DE8(s32);
 void func_00183498(void);
@@ -110,14 +111,14 @@ s32 func_00182E98(Event *arg0) {
                 actor = D_005368D0.left;
             }
             if (actor >= 0) {
-                func_0018F720(actor, name_from_text(arg0->name), 1.0f);
+                func_0018F720(actor, name_from_text(arg0->name), PER_FRAME(1.0f));
             }
             break;
         case 8:
             D_005368D0.elapsed = 0;
             break;
         case 7:
-            D_005368D0.pending = (s32) arg0->duration;
+            D_005368D0.pending = FRAMES_DOWN((s32) arg0->duration);
             D_005368D0.active = 0;
             break;
         case 9:
@@ -145,7 +146,7 @@ s32 mode_befnorma_event_update(void) {
     if (ev->skippable && D_005368D0.skip) {
         return func_00182E98(ev + 1);
     }
-    if ((D_003E01C4[0] & 8) && D_005368D0.frames > 120) {
+    if ((D_003E01C4[0] & 8) && D_005368D0.frames > FRAMES(120)) {
         D_005368D0.pending = 0;
         D_005368D0.skip = 1;
         if (ev->skippable) {
@@ -179,13 +180,13 @@ s32 mode_befnorma_event_update(void) {
     case 9:
         return func_00182E98(ev + 1);
     case 2:
-        if (D_005368D0.elapsed++ > ev->duration) {
+        if (D_005368D0.elapsed++ > FRAMES_DOWN(ev->duration)) {
             func_001945A0(name_from_text(ev->name));
             return func_00182E98(ev + 1);
         }
         break;
     case 8:
-        if (D_005368D0.elapsed++ > ev->duration) {
+        if (D_005368D0.elapsed++ > FRAMES_DOWN(ev->duration)) {
             return func_00182E98(ev + 1);
         }
         break;

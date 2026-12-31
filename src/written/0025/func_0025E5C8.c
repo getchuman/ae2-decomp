@@ -119,7 +119,7 @@ void func_00261AB0(void *arg0) {
     switch (temp_v0) {
     case 0x64:
         temp_a2 = (s128) 0;
-        fade_start(7, 0x1E, vec_with_word_x(temp_a2, 1));
+        fade_start(7, FRAMES(0x1E), vec_with_word_x(temp_a2, 1));
         func_0025E620(0x60);
         func_00260470((s32) arg0, 4, 6);
         M2C_FIELD(arg0, s32 *, BY_VERSION(0x448, 0x438)) = 1;
@@ -139,7 +139,7 @@ void func_00261AB0(void *arg0) {
         break;
     case 0x69:
         M2C_FIELD(arg0, s32 *, BY_VERSION(0x420, 0x410)) = 1;
-        if (M2C_FIELD(arg0, s32 *, 0xC) == 0xF) {
+        if (M2C_FIELD(arg0, s32 *, 0xC) == FRAMES_DOWN(0xF)) {
             CRope_RecordOnReset((s32) arg0);
             func_0020D950((s32) (void *)D_003EE4F0);
             func_0025E670(M2C_FIELD(arg0, s32 *, BY_VERSION(0x420, 0x410)));
@@ -156,7 +156,7 @@ void func_00261AB0(void *arg0) {
             if (M2C_FIELD(arg0, s32 *, 0xC) == 5) {
                 fade_stop();
             }
-            if (M2C_FIELD(arg0, s32 *, 0xC) == 0x3C) {
+            if (M2C_FIELD(arg0, s32 *, 0xC) == FRAMES(0x3C)) {
 
 
                 func_0025E950((s32) arg0, 0x6D);
@@ -241,7 +241,7 @@ void func_00261AB0(void *arg0) {
         temp_s0_2 = arg0 + 0x50;
         func_00257668();
         temp_a2_2 = (s128) 0;
-        fade_start(7, 0x1E, vec_with_word_x(temp_a2_2, 1));
+        fade_start(7, FRAMES(0x1E), vec_with_word_x(temp_a2_2, 1));
         func_00254B00();
         func_0018C860(0x18, 0, (s128) 0);
         if (window_exists((s32) temp_s0_2) != 0) {
@@ -310,7 +310,7 @@ void func_0025FA20(s32 arg0) {
         func_0025E950(arg0, 0x67);
         break;
     case 0x67:
-        if (M2C_FIELD(arg0, s32 *, 0xC) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0xC) == FRAMES(0x3C)) {
             {
                 s64 a_, b_;
 
@@ -368,7 +368,7 @@ void func_0025FDB8(s32 arg0) {
     switch (temp_v0) {                              /* switch 1 */
     case 0x64:                                      /* switch 1 */
         temp_a2 = (s128) 0;
-        fade_start(7, 0x1E, vec_with_word_x(temp_a2, 1));
+        fade_start(7, FRAMES(0x1E), vec_with_word_x(temp_a2, 1));
         func_0025E950(arg0, 0x67);
     default:                                        /* switch 1 */
         break;
@@ -397,7 +397,7 @@ void func_0025FDB8(s32 arg0) {
         if (M2C_FIELD(arg0, s32 *, 0xC) == 3) {
             func_002605C8(arg0, 0);
         }
-        if (M2C_FIELD(arg0, s32 *, 0xC) == 0xF) {
+        if (M2C_FIELD(arg0, s32 *, 0xC) == FRAMES_DOWN(0xF)) {
             func_0020D950((s32) (void *)D_003EE4F0);
             func_0025E670(M2C_FIELD(arg0, s32 *, BY_VERSION(0x420, 0x410)));
             func_0020C920(0x80, (s128) 0);
@@ -478,7 +478,7 @@ void func_002620D8(s32 arg0) {
     switch (state) {
     case 0x64:
         temp_a2 = (s128) 0;
-        fade_start(7, 0x1E, vec_with_word_x(temp_a2, 1));
+        fade_start(7, FRAMES(0x1E), vec_with_word_x(temp_a2, 1));
         sound_play(0x12);
         func_0025E950(arg0, 0x67);
         M2C_MEMBER((void *)D_003E0660, u8 *, BY_VERSION(0x8E4, 0x8E0)) = (u8) M2C_MEMBER(arg0, s32 *, BY_VERSION(0x438, 0x428));
@@ -497,14 +497,14 @@ void func_002620D8(s32 arg0) {
         }
         break;
     case 0x69:
-        if (M2C_MEMBER(arg0, s32 *, 0xC) == 0x3C) {
+        if (M2C_MEMBER(arg0, s32 *, 0xC) == FRAMES(0x3C)) {
             func_0025E950(arg0, 0x6B);
         }
         break;
     case 0x6B:
         M2C_MEMBER(arg0, s32 *, BY_VERSION(0x420, 0x410)) = 1;
         M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
-        if (M2C_MEMBER(arg0, s32 *, 0xC) == 0xF) {
+        if (M2C_MEMBER(arg0, s32 *, 0xC) == FRAMES_DOWN(0xF)) {
             func_0020D950((s32) (void *)D_003EE4F0);
             func_0025E670(M2C_MEMBER(arg0, s32 *, BY_VERSION(0x420, 0x410)));
             func_0020C920(0x80, (s128) 0);
@@ -565,7 +565,7 @@ void func_002620D8(s32 arg0) {
         break;
     case 0x7C:
         M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
-        if (M2C_MEMBER(arg0, s32 *, 0xC) == 0x78) {
+        if (M2C_MEMBER(arg0, s32 *, 0xC) == FRAMES(0x78)) {
             sounds_stop();
             func_00221EF8();
             func_00263660(arg0, 0);

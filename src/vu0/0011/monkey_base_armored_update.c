@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "version.h"
 void monkey_impact(s32);
 void monkey_guard(s32);
 void monkey_idle(s32, s128);
@@ -102,7 +103,7 @@ s32 monkey_base_armored_update(s32 arg0, s32 arg1) {
         }
         r = monkey_task_run(arg0, arg1 | turn);
         if (monkey_task_has_child(arg0) == 0) {
-            if (M2C_FIELD(work, s32 *, 0x14) == 9 && (M2C_FIELD(work, s32 *, 0x18) & 1) && r == 2) func_001FE610(self, 0x22);
+            if (M2C_FIELD(work, s32 *, 0x14) == 9 && (M2C_FIELD(work, s32 *, 0x18) & 1) && r == 2) func_001FE610(self, FRAMES_DOWN(0x22));
             M2C_FIELD(work, s32 *, 0x14) = next;
             return monkey_base_armored_update(arg0, arg1);
         }

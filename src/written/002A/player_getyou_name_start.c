@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 monkey_settings_find(s32, s128);
 void func_00194018(s128, f32, f32);
@@ -36,7 +37,7 @@ s32 player_getyou_name_start(s32 arg0, s128 arg1) {
         value = M2C_FIELD(sp, VecUnion *, 0).v;
         M2C_FIELD(arg0, s32 *, 0xA78) = 1;
         M2C_FIELD(arg0, VecUnion *, 0xA80).v = value;
-        M2C_FIELD(arg0, f32 *, 0xA7C) = 80.0f;
+        M2C_FIELD(arg0, f32 *, 0xA7C) = (f32) FRAMES(80);
         func_00194018(value, 0.5f, 0.5f);
         D_005366AC = func_00194770(M2C_FIELD(sp, VecUnion *, 0x0).v);
         func_00194AB0(M2C_FIELD(sp, VecUnion *, 0x0).v);

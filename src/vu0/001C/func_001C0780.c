@@ -7,6 +7,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 void func_001C0338(void);
 void func_001C05C0(void);
@@ -22,7 +23,7 @@ extern s32 D_0054A8D4[];
 
 /* Draws the moving background: a small picture repeated eight times in each direction. The names are guesses. */
 void func_001C0780(void) {
-    f32 width = 0.25f, height = 0.28571427f;
+    f32 width = 0.25f, height = 128.0f / SCREEN_HEIGHT;
     f32 x, y;
     Sprite *sprite;
 
@@ -36,7 +37,7 @@ void func_001C0780(void) {
     sprite->unk82 = 0;
     sprite->unk84 = 0x3FF0;
     sprite->unk86 = 0x3FF0;
-    VEC(sprite->unk10) = vec_set((D_00534F0C - width) * D_003B20A0.width_ratio, D_00534F10 - height, 0.0f, 0.0f);
+    VEC(sprite->unk10) = vec_set((D_00534F0C - width) * D_003B20A0.width_ratio, (D_00534F10 - height) * (SCREEN_HEIGHT / 448.0f), 0.0f, 0.0f);
     VEC(sprite->unk30) = vec_set(width * 8.0f, height * 8.0f, 0.0f, 0.0f);
     if (!(D_003B20A0.pause & 0x8000)) {
         x = D_00534F0C - 0.0005f;

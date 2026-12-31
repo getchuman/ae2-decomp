@@ -4,14 +4,14 @@
 
 <p align="center">
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--U-100%25-007ec6" alt="NTSC-U: 100 % of the code matched"></a>
-<a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/PAL-100%25-007ec6" alt="PAL (English): 100 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-100%25-007ec6" alt="NTSC-J: 100 % of the code matched"></a>
 <a href="#names"><img src="https://img.shields.io/badge/named_functions-52.8_%25-2f81f7" alt="Named functions: 52.8 %"></a>
 <a href="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
 A matching decompilation of **Ape Escape 2** for PlayStation 2: C source code that compiles to the same machine code as
-the game's executable. It covers the American version and the Japanese one (*Saru! Get You! 2*); work on the European one has not started. The
+the game's executable. It covers the American version, the European one in English and the Japanese one (*Saru! Get You! 2*). The
 tools and the way of working come from Open-Ape's [ae3-decomp](https://github.com/Open-Ape/ae3-decomp), which has done this
 for Ape Escape 3.
 
@@ -24,13 +24,13 @@ more than 45 degrees to either side of the swing ([player_find_monkey.c](src/wri
 
 ## Status
 
-Every function of the American and of the Japanese version is matched. Both are built from the same sources
+Every function of the American, the European (English) and the Japanese version is matched. All three are built from the same sources
 ([docs/versions.md](docs/versions.md)).
 
 | Version | Executable | Functions matched | Code bytes matched |
 |---|---|---|---|
 | NTSC-U | `SLUS_206.85` | 9,431 of 9,431 (100.00 %) | 100.00 % |
-| PAL (English) | `SCES_508.85` | not started | 0.00 % |
+| PAL (English) | `SCES_508.85` | 9,420 of 9,420 (100.00 %) | 100.00 % |
 | NTSC-J | `SCPS_150.25` | 9,348 of 9,348 (100.00 %) | 100.00 % |
 
 ### Names
@@ -85,11 +85,11 @@ What still makes the sources hard to read:
 | Left in the game's own sources | Number |
 |---|---:|
 | Functions without a name | 4,211 |
-| Variables of the decompiler (`arg0`, `temp_v0`) | 69,317 |
-| Macros of the decompiler (`M2C_FIELD`) | 29,012 |
-| Fields without a name (`unk1C`) | 18,853 |
-| Uses of functions and data without a name (`func_00123456`, `D_00123456`) | 63,791 |
-| Matching devices with a comment, in 170 files (some have none yet) | 208 |
+| Variables of the decompiler (`arg0`, `temp_v0`) | 69,346 |
+| Macros of the decompiler (`M2C_FIELD`) | 29,031 |
+| Fields without a name (`unk1C`) | 18,866 |
+| Uses of functions and data without a name (`func_00123456`, `D_00123456`) | 63,809 |
+| Matching devices with a comment, in 177 files (some have none yet) | 216 |
 <!-- /readability -->
 
 [docs/graphics.md](docs/graphics.md) explains how the drawing code fits together, and [docs/system.md](docs/system.md) the start, files,
@@ -133,7 +133,7 @@ placeholders again and updates the chart and the tables above.
 | Boot executable | Region | Notes |
 |---|---|---|
 | `SLUS_206.85` | NTSC-U (America) | Primary version: names carry its addresses |
-| `SCES_508.85` | PAL (English) | Not started |
+| `SCES_508.85` | PAL (English) | Built from the same sources: [docs/versions.md](docs/versions.md) |
 | `SCES_511.02` | PAL (French) | Not started |
 | `SCES_511.03` | PAL (Italian) | Not started |
 | `SCES_511.04` | PAL (German) | Not started |
@@ -144,11 +144,12 @@ Expected SHA-1 of the executables, each taken from a single copy:
 
 ```
 aede190625b1d96c725b28ca45cd3883ec266b23  SLUS_206.85
+80e6d6f3ee9c253866c7110dd1225d364f35e036  SCES_508.85
 8e498fe5bdf51de87acfe93dfa724ed90df11124  SCPS_150.25
 ```
 
 The serial numbers come from the [PCSX2 wiki](https://wiki.pcsx2.net/index.php/Ape_Escape_2). The file names follow from
-them by Sony's usual pattern; only the American and the Japanese one have been checked against a disc. Later Japanese reprints and the demos
+them by Sony's usual pattern; only those of the three versions above with a checksum have been checked against a disc. Later Japanese reprints and the demos
 have serials of their own and are not listed.
 
 ## Setup

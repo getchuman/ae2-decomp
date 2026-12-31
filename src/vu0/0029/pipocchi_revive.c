@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -103,7 +104,7 @@ void pipocchi_revive(Object *self) {
         self->speed.f[1] += float_cos(angle) * 0.0039999993f;
         self->speed.f[2] += sway;
         if (vec_x(vec_length(flat)) < 2.9999998f) {
-            self->timer = 20;
+            self->timer = FRAMES(20);
             self->length = 0.0f;
             self->center.v = self->position.v;
             self->turn = random_unit() * 6.2831851f;
@@ -145,7 +146,7 @@ void pipocchi_revive(Object *self) {
         self->place.v = vec_add(self->position.v, vec_set(0.0f, -self->length * 1.7f, 0.0f, 0.0f));
         if (self->position.f[1] - self->center.f[1] > 7.9999996f) {
             self->state = 4;
-            self->timer = random_below(18) + 20;
+            self->timer = FRAMES(random_below(18) + 20);
             self->phase = 0.0f;
             self->speed.v = vec_with_y(vec_scale(vec_random_box(), 0.4f), 0.0f);
             self->length = 1.5f;
@@ -208,7 +209,7 @@ void pipocchi_revive(Object *self) {
         if (self->place.f[1] <= at.f[1] + 1.9999999f) {
             pipocchi_set_motion(self, 7, 2.0f);
             self->state = 6;
-            self->timer = random_below(24) + 20;
+            self->timer = FRAMES(random_below(24) + 20);
             self->phase = random_unit() * 6.2831851f;
             self->speed.f[1] = -0.07999999f;
             self->length = 0.0f;
@@ -233,7 +234,7 @@ void pipocchi_revive(Object *self) {
             if (self->count < 10 && limit <= dice) {
                 self->speed.v = 0;
                 self->state = 3;
-                self->timer = 20;
+                self->timer = FRAMES(20);
             } else {
                 self->state = 7;
                 player_set_motion(player, 0xD4, 1, 20, 1.9f);

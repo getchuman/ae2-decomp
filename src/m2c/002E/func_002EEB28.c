@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 void func_00198808(void);
 void func_00199098(s32, s32, s32);
@@ -46,7 +47,7 @@ void func_002EEB28(void) {
             M2C_FIELD(temp_s1, s32 *, 0x114) = temp_v0_2;
             if (temp_v0_2 >= 7) {
                 M2C_FIELD(temp_s1, u32 *, 0x100) = (u32) temp_v0;
-                fade_start(1, 0x14, 0);
+                fade_start(1, FRAMES(0x14), 0);
                 return;
             }
         }
@@ -71,7 +72,7 @@ void func_002EEB28(void) {
         } else if (func_002EF7E0((s32) temp_s1) != 0) {
             func_002EF738();
             effects_kill();
-            fade_start(0, 0x14, 0);
+            fade_start(0, FRAMES(0x14), 0);
             M2C_FIELD(temp_s1, u32 *, 0x100) = 7U;
         }
         break;
@@ -79,7 +80,7 @@ void func_002EEB28(void) {
         func_002EF278((s32) temp_s1, 0);
         func_002EF068();
         effects_kill();
-        fade_start(2, 0x78, 0);
+        fade_start(2, FRAMES(0x78), 0);
         channel_stop(1);
         channel_close(1);
         channel_play(1, 2, 1);
@@ -92,7 +93,7 @@ void func_002EEB28(void) {
         func_002EF278((s32) temp_s1, 0);
         func_002EF068();
         if (func_001C9F90() == 2) {
-            fade_start(3, 0x78, 0);
+            fade_start(3, FRAMES(0x78), 0);
             sound_play(0x2849);
             M2C_FIELD(temp_s1, u32 *, 0x100) = 6U;
         }
@@ -105,11 +106,11 @@ void func_002EEB28(void) {
                 goto block_29;
             }
             temp_v1_2 = M2C_FIELD(temp_s1, s32 *, 0x118);
-            if (temp_v1_2 < 0x12D) {
+            if (temp_v1_2 < FRAMES(0x12D)) {
                 M2C_FIELD(temp_s1, s32 *, 0x118) = (s32) (temp_v1_2 + 1);
             } else {
             block_29:
-                fade_start(0, 0x14, 0);
+                fade_start(0, FRAMES(0x14), 0);
                 M2C_FIELD(temp_s1, u32 *, 0x100) = 8U;
             }
         }

@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "handle.h"
 #include "game.h"
+#include "version.h"
 
 /* What the functions show of the structures. The names are guesses. */
 typedef struct Part {
@@ -243,7 +244,7 @@ void func_00256010(World *self) {
     D_0048E300.unk3D190 = D_0048E300.unk3D170 = -1;
     D_0048E300.unk3D180 = window_none();
     D_0048E300.unk3D19C = 0x7FE7;
-    D_0048E300.unk3D1A0 = 0xAA;
+    D_0048E300.unk3D1A0 = FRAMES(0xAA);
     lights_clear();
     D_0048E300.unk3D1A4 = light_add_vector(1, D_0051B4A0[0], vec_set(0.0f, 0.0f, 0.0f, 1.0f), vec_set(0.0f, 0.0f, 0.0f, 1.0f));
     D_0048E300.unk3D1A8 = light_add(3, D_0051B4B0[0], vec_set(0.0f, 0.0f, 0.0f, 1.0f));

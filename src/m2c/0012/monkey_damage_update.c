@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 void func_001DFE58(s32, s32);
 void func_001E0D18(s32, s32);
@@ -28,7 +29,7 @@ s32 monkey_damage_update(s32 arg0, s32 arg1) {
     monkey_task_run(arg0, arg1);
     if (monkey_task_has_child(arg0) == 0) {
         func_001DFE58(temp_s2, -1);
-        func_001FE610(temp_v0, *(s32 *)temp_s5);
+        func_001FE610(temp_v0, FRAMES_DOWN(*(s32 *)temp_s5));
         return 2;
     }
     if (func_001E32C0(temp_s4) & 2) {

@@ -23,7 +23,7 @@ void WinProcPoint(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     case 2: {
         HandleWide h;
         h = WinAllocLocalMem((s32) &a, BY_VERSION(0x3770, 0xC30));
-        point_create(win_memory_checked((s32) &h, (s32) D_005172C8, BY_VERSION(0x1006, 0xEC9), (s32) D_00517750), (s32) &a);
+        point_create(win_memory_checked((s32) &h, (s32) D_005172C8, EUROPE(BY_VERSION(0x1006, 0xEC9), 0x100C), (s32) D_00517750), (s32) &a);
         break;
     }
     case 0: {

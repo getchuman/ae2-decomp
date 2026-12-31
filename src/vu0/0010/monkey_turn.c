@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "float_minmax.h"
 #include "ground.h"
 #include "horizontal_length.h"
@@ -86,7 +87,7 @@ static inline s128 motion_for(s32 owner, s32 pace) {
 static inline f32 limit_for(s32 owner, s32 pace) {
     Param *param = (Param *) monkey_get_profile(owner);
 
-    return pace != 0 ? param->fast : param->slow;
+    return pace != 0 ? PER_FRAME(param->fast) : PER_FRAME(param->slow);
 }
 
 /* 1 at the end of the curve, -1 at its start. */
@@ -177,7 +178,7 @@ s32 monkey_walk_update(s32 self, s32 events) {
         }
         body_set_motion(mover, motion_for(owner, work->pace));
         work->speed = vec_x(vec_length(func_00207D70(mover)));
-        work->gain = ((Param *) monkey_get_profile(owner))->gain;
+        work->gain = PER_FRAME(((Param *) monkey_get_profile(owner))->gain);
         work->limit = limit_for(owner, work->pace);
         monkey_task_set_step(self, step + 1);
         return monkey_walk_update(self, events);

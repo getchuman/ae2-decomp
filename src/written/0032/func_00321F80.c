@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "sprite.h"
 #include "globals/D_004DAFC0.h"
+#include "version.h"
 Sprite *func_003268B8(int, s128, s128, s128, int);
 
 #define S D_004DAFC0
@@ -39,7 +40,7 @@ void func_00321F80(int sprite, s128 pos, s128 data, int layer) {
     }
 
     x = low_float(pos) + 0.0625f;
-    y = low_float(prot3w(pos)) + 0.035714284f;
+    y = low_float(prot3w(pos)) + (16.0f / SCREEN_HEIGHT);
     w = low_float(pcpyud_a0(pos)) * S.unk14C;
     h = low_float(prot3w(pcpyud_a0(pos))) * S.unk150;
     func_003268B8(sprite, vec_set(x, y, w, h), data, vec_set(128.0f, 128.0f, 128.0f, 128.0f), layer);

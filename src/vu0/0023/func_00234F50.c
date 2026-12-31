@@ -30,7 +30,7 @@ void func_00234F50(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s128 *, 0x26B0) = vec_unit_w();
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
     zero = 0.0f;
 #else
     zero = M2C_FIELD(arg0, f32 *, 4);
@@ -67,7 +67,7 @@ void func_00234F50(s32 arg0) {
     M2C_FIELD(arg0, s16 *, 0x22A8) = 0;
     M2C_FIELD(arg0, s16 *, 0x22AA) = 0;
     h = window_none();
-    copy_handle((s32 *) (arg0 + BY_VERSION(0x2780, 0x2770)), &h);
+    copy_handle((s32 *) (arg0 + US_ONLY(0x2780, 0x2770)), &h);
     if (func_002233D0() == 1) {
         Handle g;
         HandleBits x, y;

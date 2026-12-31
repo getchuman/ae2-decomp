@@ -3,6 +3,7 @@
 #include "matrix_stack.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -196,8 +197,8 @@ void player_step(Player *self) {
         self->carried.v = vec_add_xyz(self->carried.v, self->push.v);
     }
     hit = 0;
-    if (vec_x(vec_length(self->speed.v)) > 5.9999996f) {
-        self->speed.v = vec_scale(vec_normalize(self->speed.v), 5.9999996f);
+    if (vec_x(vec_length(self->speed.v)) > PER_FRAME(5.9999996f)) {
+        self->speed.v = vec_scale(vec_normalize(self->speed.v), PER_FRAME(5.9999996f));
     }
     self->unk830.v = 0;
     if (self->unk701 == 0) {

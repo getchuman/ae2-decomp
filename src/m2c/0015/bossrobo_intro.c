@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 object_work(s32, s32);
 s32 player_has_arrived();
@@ -92,7 +93,7 @@ void bossrobo_intro(s32 arg0, s32 arg1) {
             if (boss_motion_passed(o, 0x118) != 0) boss_sound_play(o, M2C_FIELD(arg1, s32 *, 0x390));
             if (boss_motion(o) == 0) {
                 cinema_bars_hide();
-                M2C_FIELD(arg1, s32 *, 0xC) = 0x50;
+                M2C_FIELD(arg1, s32 *, 0xC) = FRAMES(0x50);
                 M2C_FIELD(arg1, s32 *, 8)++;
             }
         }

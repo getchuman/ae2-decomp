@@ -29,7 +29,7 @@ void WinProcScore(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         Handle h;
         s32 n;
         h = WinAllocLocalMem(a, 0x2E0);
-        n = win_memory_checked((s32) &h, (s32) D_005136C0, BY_VERSION(0x190C, 0x182E), (s32) D_005140F8);
+        n = win_memory_checked((s32) &h, (s32) D_005136C0, EUROPE(BY_VERSION(0x190C, 0x182E), 0x1888), (s32) D_005140F8);
         memory_clear(n, 0x2E0);
         score_create(n);
         break;

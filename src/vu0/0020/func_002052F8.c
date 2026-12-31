@@ -9,6 +9,7 @@ s32 texture_find(s128);
 void *func_00204018(f32, f32, void *, s32);
 void *func_00204F28(void *);
 #include "gs_packet.h"
+#include "version.h"
 extern s32 D_00536608;
 extern s32 D_005128F0[], D_00512900[], D_00512910[];
 
@@ -31,11 +32,11 @@ void func_002052F8(void) {
     q->l[1] = 1;
     q = p + 4;
     q->h[0] = 0x7000;
-    q->h[1] = 0x7200;
+    q->h[1] = SCREEN_TOP;
     q->l[1] = 0xD;
     q = p + 5;
     q->h[0] = -0x7000;
-    q->h[1] = -0x7200;
+    q->h[1] = -SCREEN_TOP;
     q->l[1] = 5;
     p->l[0] = 0x1000000000008005LL;
     p->l[1] = 0xE;

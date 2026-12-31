@@ -45,7 +45,7 @@ void CWin_ReadDVT(s32 arg0) {
     s32 o, k;
     if (vec_equal(M2C_FIELD(arg0, s128 *, 0x20), D_0051ACC0)) return;
     copy_handle(&h, (Handle *) (arg0 + 0x30));
-    o = win_memory_checked((s32) &h, (s32) D_005355F0, BY_VERSION(0x827, 0x7C4), (s32) D_0051ACD0);
+    o = win_memory_checked((s32) &h, (s32) D_005355F0, EUROPE(BY_VERSION(0x827, 0x7C4), 0x826), (s32) D_0051ACD0);
     WinChkValid((s32) &h);
 #ifdef VERSION_SCPS_15025
     WinSetPos((s32) &h, func_0020BF90(M2C_FIELD(o, s128 *, 0x20), D_0051AD00, WinGetPos((s32) &h)));

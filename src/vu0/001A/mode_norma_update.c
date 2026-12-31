@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -256,22 +257,22 @@ void mode_norma_update(void) {
     depth_list_draw_number(1);
     func_00193DB0();
     mode_norma_record_draw();
-    if (D_003DFF60.time > 120 && D_003DFF60.unkC == 0) {
+    if (D_003DFF60.time > FRAMES(120) && D_003DFF60.unkC == 0) {
         if (D_003E01C0[0] & 0x600800000000) {
             sound_play(2);
             sound_play_levels(8, 0x800, 0x800);
             sound_play_levels(9, 0x800, 0x800);
-            D_003DFF60.unkC = 120;
+            D_003DFF60.unkC = FRAMES(120);
             mode_norma_items_fly_out();
-        } else if (D_003DFF60.time == 479) {
+        } else if (D_003DFF60.time == FRAMES(479)) {
             sound_play_levels(8, 0x800, 0x800);
             sound_play_levels(9, 0x800, 0x800);
-            D_003DFF60.unkC = 120;
+            D_003DFF60.unkC = FRAMES(120);
             mode_norma_items_fly_out();
         }
     }
-    if (D_003DFF60.unkC == 120) {
-        fade_start(0, 118, vec_words(1, 0, 0, 0));
+    if (D_003DFF60.unkC == FRAMES(120)) {
+        fade_start(0, FRAMES_DOWN(118), vec_words(1, 0, 0, 0));
         if (D_003B20A0.unkCC) {
             func_0026CA90(&D_003DFF60.unk20, 0.0f);
             func_0026CA90(&D_003DFF60.unk30, 0.0f);

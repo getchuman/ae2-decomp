@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/boss_bigyel.h"
+#include "version.h"
 void boss_common_create(s32, s32, s128, s128);
 void func_00137820(s32);
 void func_001379E8(s32, f32);
@@ -57,6 +58,8 @@ s128 boss_bigyel_create(s32 arg0, s128 arg1) {
     BossBigyel *self;
     s32 scope;
     s32 obj;
+    s32 body;
+    f32 size;
     s32 i;
     s32 amount;
 
@@ -74,26 +77,26 @@ s128 boss_bigyel_create(s32 arg0, s128 arg1) {
     self->camSuikomiPos = setting_value(NAME("camSuikomiPos"));
     self->camToothRad = low_float(setting_value(NAME("camToothRad")));
     self->camToothHi = low_float(setting_value(NAME("camToothHi")));
-    self->idleTime = low_word(setting_value(NAME("idleTime")));
-    self->fingerTime = low_word(setting_value(NAME("fingerTime")));
-    self->quakePreTime = low_word(setting_value(NAME("quakePreTime")));
-    self->quakeTime = low_word(setting_value(NAME("quakeTime")));
-    self->furafuraTime = low_word(setting_value(NAME("furafuraTime")));
+    self->idleTime = FRAMES(low_word(setting_value(NAME("idleTime"))));
+    self->fingerTime = FRAMES(low_word(setting_value(NAME("fingerTime"))));
+    self->quakePreTime = FRAMES(low_word(setting_value(NAME("quakePreTime"))));
+    self->quakeTime = FRAMES(low_word(setting_value(NAME("quakeTime"))));
+    self->furafuraTime = FRAMES(low_word(setting_value(NAME("furafuraTime"))));
     self->spitSpd = low_float(setting_value(NAME("spitSpd")));
     self->spitAcc = low_float(setting_value(NAME("spitAcc")));
     self->breathSpd0 = low_float(setting_value(NAME("breathSpd0")));
     self->breathSpd1 = low_float(setting_value(NAME("breathSpd1")));
     self->breathDist = low_float(setting_value(NAME("breathDist")));
-    self->breathCnt = low_word(setting_value(NAME("breathCnt")));
-    self->chanceTime0 = low_word(setting_value(NAME("chanceTime0")));
-    self->chanceTime1 = low_word(setting_value(NAME("chanceTime1")));
-    self->chanceTime2 = low_word(setting_value(NAME("chanceTime2")));
+    self->breathCnt = FRAMES(low_word(setting_value(NAME("breathCnt"))));
+    self->chanceTime0 = FRAMES(low_word(setting_value(NAME("chanceTime0"))));
+    self->chanceTime1 = FRAMES(low_word(setting_value(NAME("chanceTime1"))));
+    self->chanceTime2 = FRAMES(low_word(setting_value(NAME("chanceTime2"))));
     self->zakoMin = low_word(setting_value(NAME("zakoMin")));
     self->zakoNum = low_word(setting_value(NAME("zakoNum")));
     self->junkInterval = low_word(setting_value(NAME("junkInterval")));
-    self->chopFrame0 = low_word(setting_value(NAME("chopFrame0")));
-    self->chopFrame1 = low_word(setting_value(NAME("chopFrame1")));
-    self->chopFrame2 = low_word(setting_value(NAME("chopFrame2")));
+    self->chopFrame0 = FRAMES(low_word(setting_value(NAME("chopFrame0"))));
+    self->chopFrame1 = FRAMES(low_word(setting_value(NAME("chopFrame1"))));
+    self->chopFrame2 = FRAMES(low_word(setting_value(NAME("chopFrame2"))));
     self->chopCnt0 = low_word(setting_value(NAME("chopCnt0")));
     self->chopCnt1 = low_word(setting_value(NAME("chopCnt1")));
     self->chopCnt2 = low_word(setting_value(NAME("chopCnt2")));
@@ -198,23 +201,25 @@ s128 boss_bigyel_create(s32 arg0, s128 arg1) {
     self->unk3DC = 0x27B8;
 
     obj = heap_alloc(0x21D0, (s32) (void *)D_004F3800, D_0053479C);
+    size = 40.0f;
     self->unk0 = obj;
+    body = obj;
     boss_common_create(obj, arg0, D_004F3810.value, D_004F3820.value);
-    func_001384F8(obj, vec_set(40.0f, 40.0f, 40.0f, 0.0f));
+    func_001384F8(obj, vec_set(size, size, size, 0.0f));
     boss_set_size(obj, 5.0f);
     func_00137820(obj);
-    func_001379E8(obj, 40.0f);
+    func_001379E8(obj, size);
     boss_set_motion_callback(obj, (s32) boss_bigyel_eyes_turn);
     func_0013C1C8(obj, D_004F3830.value, D_004F3840.value, 0, D_004F3850.value, D_004F3860.value, 0);
     func_0013C1C8(obj, D_004F3870.value, D_004F3880.value, 0, D_004F3890.value, D_004F38A0.value, 0);
     func_0013C1C8(obj, D_004F38B0.value, D_004F38C0.value, 0, D_004F38D0.value, D_004F38E0.value, 0);
     func_0013C1C8(obj, D_004F38F0.value, D_004F3900.value, 0, D_004F3910.value, D_004F3920.value, 0);
     func_0013C1C8(obj, D_004F3930.value, D_004F3940.value, 0, D_004F3950.value, D_004F3960.value, 0);
-    func_0013C728(obj, NAME("tooth0"), 40.0f);
-    func_0013C728(obj, NAME("tooth1"), 40.0f);
-    func_0013C728(obj, NAME("tooth2"), 40.0f);
-    func_0013C728(obj, NAME("tooth3"), 40.0f);
-    func_0013C728(obj, NAME("tooth4"), 40.0f);
+    func_0013C728(body, NAME("tooth0"), size);
+    func_0013C728(body, NAME("tooth1"), size);
+    func_0013C728(body, NAME("tooth2"), size);
+    func_0013C728(body, NAME("tooth3"), size);
+    func_0013C728(body, NAME("tooth4"), size);
 
     func_0013E158((s32) self + 0xB20);
     self->unk3E4 = 0;
@@ -225,9 +230,9 @@ s128 boss_bigyel_create(s32 arg0, s128 arg1) {
     self->unkB40 = 0;
     self->unkB44 = 0;
     self->unkB48 = 0;
-    self->unkB2C = 0xB4;
-    self->unkB70 = name_table_value(obj, NAME("hand_r"));
-    self->unkB80 = direction_between_flat(name_table_value(obj, NAME("hand_r0")), self->unkB70);
+    self->unkB2C = FRAMES(0xB4);
+    self->unkB70 = name_table_value(body, NAME("hand_r"));
+    self->unkB80 = direction_between_flat(name_table_value(body, NAME("hand_r0")), self->unkB70);
     self->unkBA8 = self->chanceTime0;
     self->unkBB8 = 0;
     self->unkBD0 = -1;

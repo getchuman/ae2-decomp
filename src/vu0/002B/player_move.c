@@ -4,6 +4,7 @@
 #include "script_stack.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -264,7 +265,7 @@ s32 player_move(Actor *self) {
         if (!back || D_00535940 == 0.0f) {
             self->unk950 = 0;
         } else {
-            f32 part = self->unk950 * 0.033333332f * 0.3f + 0.10f;
+            f32 part = self->unk950 * (1.0f / FRAMES(30)) * 0.3f + 0.10f;
 
             self->unk950--;
             self->speed.f[0] *= part;
@@ -286,7 +287,7 @@ s32 player_move(Actor *self) {
     if (self->unk374 == 0 && self->state != 0x2B && (pushes || slides) && self->unk97C == 0) {
         if (self->ground.f[1] <= 0.965926f) {
             if (self->unk950 == 0 && self->unk86C == 0) {
-                self->unk950 = 0x1E;
+                self->unk950 = FRAMES(0x1E);
             }
             self->unk86D = 0;
             self->unk86C = 1;

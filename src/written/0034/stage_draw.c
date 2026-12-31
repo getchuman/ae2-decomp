@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the objects and of the lists in the scratchpad. The names are guesses. */
 typedef struct {
@@ -183,7 +184,7 @@ void stage_draw(s32 arg0) {
         if (lists->count2 + lists->count3 > 0) {
             vu1_program_use(0x110001);
             vu1_send_projection(&D_003DD2A0);
-            func_0034A600(0x200, 0x1C0, func_00271168() ? 0xFF : 0);
+            func_0034A600(0x200, SCREEN_HEIGHT, func_00271168() ? 0xFF : 0);
             blend_set_register(0x42, 0x2800000064LL);
             n = lists->count4;
             if (n > 0) {

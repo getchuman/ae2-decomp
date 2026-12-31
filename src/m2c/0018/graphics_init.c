@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 M2C_UNK func_001A0448();
 M2C_UNK iop_init();
@@ -25,6 +26,6 @@ void graphics_init(void) {
     sceVpu0Reset();
     sceDmaReset(1);
     sceGsSyncV(0);
-    sceGsResetGraph(0, 1, 2, 0);
+    sceGsResetGraph(0, 1, EUROPE(2, 3), 0);
     func_001A0448();
 }

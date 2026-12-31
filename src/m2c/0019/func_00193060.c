@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 
 s32 func_0019FA48(void);
@@ -38,7 +39,7 @@ void func_00193060(void) {
         M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x200000002000000LL;
         M2C_FIELD(temp_v0, s64 *, 0x8) = 0x41;
         temp_v0 += 0x10;
-        M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x720000007000LL;
+        M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) ((s64) SCREEN_TOP << 32) | 0x7000;
         M2C_FIELD(temp_v0, s64 *, 0x8) = 0x19;
         temp_v0 += 0x10;
         M2C_FIELD(temp_v0, s64 *, 0x0) = 0x356;
@@ -63,13 +64,13 @@ void func_00193060(void) {
         M2C_FIELD(temp_v0, f32 *, 0x4) = 1.0f;
         M2C_FIELD(temp_v0, s64 *, 0x8) = 1;
         temp_v0 += 0x10;
-        M2C_FIELD(temp_v0, s64 *, 0x0) = 0x72007000;
+        M2C_FIELD(temp_v0, s64 *, 0x0) = SCREEN_TOP << 16 | 0x7000;
         M2C_FIELD(temp_v0, s64 *, 0x8) = 5;
         temp_v0 += 0x10;
-        M2C_FIELD(temp_v0, s64 *, 0x0) = 0x1C092008;
+        M2C_FIELD(temp_v0, s64 *, 0x0) = SCREEN_HEIGHT << 20 | 0x92008;
         M2C_FIELD(temp_v0, s64 *, 0x8) = 3;
         temp_v0 += 0x10;
-        M2C_FIELD(temp_v0, s64 *, 0x0) = (s32) 0x8E009000;
+        M2C_FIELD(temp_v0, s64 *, 0x0) = (s32) ((u32) SCREEN_BOTTOM << 16 | 0x9000);
         M2C_FIELD(temp_v0, s64 *, 0x8) = 5;
         packet_close((s32) (temp_v0 + 0x10), 1);
     }

@@ -1,3 +1,4 @@
+#include "version.h"
 #include "common.h"
 
 typedef struct {
@@ -72,6 +73,11 @@ extern const f32 D_005350F8[];
 
 #ifdef VERSION_SCPS_15025
 #define at_least(v, least) (v)
+#elif defined(VERSION_SCES_50885)
+/* Pictures of the American version in European ones; a negative number means none. */
+static inline s32 at_least(s32 v, s32 least) {
+    return v < 0 ? least : FRAMES_DOWN(v);
+}
 #else
 static inline s32 at_least(s32 v, s32 least) {
     return v < least ? least : v;

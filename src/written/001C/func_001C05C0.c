@@ -20,8 +20,8 @@ void func_001C05C0(void) {
     f32 y;
     Sprite *sprite;
 
-    if (D_0054A8E0[0] >= BY_VERSION(0x3C, 0xE6)) {
-        if (D_0054A8E0[0] == BY_VERSION(0x3C, 0xE6)) {
+    if (D_0054A8E0[0] >= FRAMES(BY_VERSION(0x3C, 0xE6))) {
+        if (D_0054A8E0[0] == FRAMES(BY_VERSION(0x3C, 0xE6))) {
             D_0053648C = 1.0f;
         }
         D_0053648C *= 0.9f;
@@ -43,6 +43,6 @@ void func_001C05C0(void) {
         sprite->unk10 = vec_set(0.0f, y, 0.0f, 0.0f);
         sprite->unk88 = angle;
         sprite->unk8C = 0.0f;
-        sprite->unk30 = vec_set(0.5f, 0.57142854f, 0.0f, 0.0f);
+        sprite->unk30 = vec_set(0.5f, (256.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
     }
 }

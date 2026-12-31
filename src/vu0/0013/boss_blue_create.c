@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/boss_blue.h"
+#include "version.h"
 
 void boss_common_create(s32, s32, s128, s128);
 void func_00137820(s32);
@@ -36,7 +37,7 @@ s128 boss_blue_create(s32 arg0, s128 arg1) {
     self->searchRad = low_float((setting_value(NAME("searchRad"))));
     self->searchFront = low_float((setting_value(NAME("searchFront"))));
     self->searchAngle = low_float((setting_value(NAME("searchAngle"))));
-    self->idleFrame = low_word(setting_value(NAME("idleFrame")));
+    self->idleFrame = FRAMES(low_word(setting_value(NAME("idleFrame"))));
     self->runSpd = low_float((setting_value(NAME("runSpd"))));
     self->turnSpd = low_float((setting_value(NAME("turnSpd"))));
     self->dashSpd = low_float((setting_value(NAME("dashSpd"))));
@@ -46,13 +47,13 @@ s128 boss_blue_create(s32 arg0, s128 arg1) {
     self->escapeSpd = low_float((setting_value(NAME("escapeSpd"))));
     self->escapeBomb = low_word(setting_value(NAME("escapeBomb")));
     self->refLength = low_float((setting_value(NAME("refLength"))));
-    self->furafuraTime = low_word(setting_value(NAME("furafuraTime")));
-    self->wayReset = low_word(setting_value(NAME("wayReset")));
+    self->furafuraTime = FRAMES(low_word(setting_value(NAME("furafuraTime"))));
+    self->wayReset = FRAMES(low_word(setting_value(NAME("wayReset"))));
     self->dmgTime = low_word(setting_value(NAME("dmgTime")));
-    self->signalBTime = low_word(setting_value(NAME("signalBTime")));
-    self->signalYTime = low_word(setting_value(NAME("signalYTime")));
-    self->signalRTime = low_word(setting_value(NAME("signalRTime")));
-    self->flickerTime = low_word(setting_value(NAME("flickerTime")));
+    self->signalBTime = FRAMES(low_word(setting_value(NAME("signalBTime"))));
+    self->signalYTime = FRAMES(low_word(setting_value(NAME("signalYTime"))));
+    self->signalRTime = FRAMES(low_word(setting_value(NAME("signalRTime"))));
+    self->flickerTime = FRAMES(low_word(setting_value(NAME("flickerTime"))));
     boss_settings_close(temp_s1);
     self->unk70 = NAME("bs_blue_wait1");
     self->unk80 = NAME("bs_blue_wlkb0");

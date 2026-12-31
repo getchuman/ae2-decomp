@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "angles.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -208,7 +209,7 @@ void func_002DAF68(Fighter *self) {
                         last->unk1F8 |= 0x20000;
                         last->unkB4 |= 0x20000;
                         last->unkB8 |= 1;
-                        other->unkF4 = 60;
+                        other->unkF4 = FRAMES(60);
                         func_00318620(&other->unk80, &other->unk120, 7);
                     }
                     func_002DF400(other);

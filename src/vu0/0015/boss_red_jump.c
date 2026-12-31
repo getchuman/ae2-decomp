@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "pair64.h"
 #include "boss/boss_red.h"
+#include "version.h"
 s32 effect_make(s128, s128);
 void boss_set_motion(s32, s128, s32);
 s32 boss_motion(s32);
@@ -104,7 +105,7 @@ void boss_red_jump(s32 arg0, BossRed *self) {
             boss_set_motion(who, self->unk2D0, 1);
             func_001399E8(who, 2.0f, 64.0f);
             sound_play(self->unk6B4);
-            self->unkC = 0x22;
+            self->unkC = FRAMES(0x22);
             func_001398D0(who, self->unk770.v, func_00139A80(who), 0);
             func_00138FA8(who, 0);
             self->unk8++;

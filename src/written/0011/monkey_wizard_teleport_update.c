@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "version.h"
 s128 func_0011DF68(s32);
 s32 effect_cont_new(s128, s128, s128, f32, s128);
 void effect_cont_set_place(s32, s128);
@@ -51,7 +52,7 @@ s32 monkey_wizard_teleport_update(s32 arg0, s32 arg1) {
     if (monkey_task_has_child(arg0) == 0) {
         return 2;
     }
-    if (time == 0x14) {
+    if (time == FRAMES_DOWN(0x14)) {
         {
             s128 *ptr = D_004E6F60;
             s128 pos = func_0011DF68(transform);

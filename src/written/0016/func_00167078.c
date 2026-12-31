@@ -5,6 +5,7 @@
 #include "script_stack.h"
 #include "boss/boss_bigyel.h"
 #include "game.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void func_00137D28(s32, s128, s32, f32);
@@ -60,10 +61,10 @@ void func_00167078(s32 arg0, BossBigyel *self) {
         return;
     }
     if (self->unkB48 != 0) {
-        if (D_003B20A0.frame % 5 == 0) {
+        if (D_003B20A0.frame % FRAMES(5) == 0) {
             camera_shake(0.6f, 5.0f, 5.0f, 5);
         }
-        if (D_003B20A0.frame % 80 == 0) {
+        if (D_003B20A0.frame % FRAMES(80) == 0) {
             boss_sound_play(who, self->unk39C);
         }
     }
@@ -100,7 +101,7 @@ void func_00167078(s32 arg0, BossBigyel *self) {
         break;
     case 3:
         func_00167DD0((s32) self, (u32) (area - 7) < 3 ? self->breathSpd1 : self->breathSpd0);
-        if (--self->unkC > 0 && D_003B20A0.frame % M2C_FIELD((s32) self, u32 *, 0xB8) == 0) {
+        if (--self->unkC > 0 && D_003B20A0.frame % (u32) FRAMES(M2C_FIELD((s32) self, s32 *, 0xB8)) == 0) {
             target = func_0017EF88(D_004F3C50[0]);
             func_00168050((s32) self, random_below(2), target);
             target = func_0017EF88(D_004F3C60[0]);
@@ -145,12 +146,12 @@ void func_00167078(s32 arg0, BossBigyel *self) {
             func_00169058((s32) self);
             func_00168028((s32) self);
             sound_play(self->unk3C0);
-            self->unkC = 0x78;
+            self->unkC = FRAMES(0x78);
             self->unk8++;
         }
         break;
     case 7:
-        if (D_003B20A0.frame % 30 == 0) {
+        if (D_003B20A0.frame % FRAMES(30) == 0) {
             sound_play(self->unk3C8);
         }
         if (self->unkC-- <= 0) {

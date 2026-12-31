@@ -23,7 +23,7 @@ extern f32 D_0053455C;
 #include "game.h"
 #include "version.h"
 
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
 static inline s32 extended(void) {
     s32 value = D_003E0660.unk4 >= 3;
 
@@ -54,7 +54,7 @@ s32 func_001E3D70(s32 object, struct BoxNode **id, s128 *out)
     map = monkey_box(object);
     start = body_place(owner);
     if (!map || !box_touches_ball(map, start, 0.0f)) return 5;
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
     if (extended())
         delta = vec_scale(script_arg(1), D_00534558 * 1.5f);
     else
@@ -62,7 +62,7 @@ s32 func_001E3D70(s32 object, struct BoxNode **id, s128 *out)
         delta = vec_scale(script_arg(1), D_00534558);
     point = vec_add(start, delta);
     point = func_00202818((struct BoxNode *)map, start, point, &info, &normal);
-    if (BY_VERSION(!extended(), 1) && vec_x(vec_distance(start, point)) < D_0053455C) return 5;
+    if (US_ONLY(!extended(), 1) && vec_x(vec_distance(start, point)) < D_0053455C) return 5;
     handle = monkey_get_profile(object);
     if (!func_001E4110(handle, low_float(script_arg(3)))) return 5;
 

@@ -14,8 +14,8 @@ void func_001C12F8(void) {
     f32 temp_f20;
     Sprite *temp_v0;
 
-    if (((u32) (M2C_FIELD(base_D_0054A8D0, s32 *, 4) - 1) < 2U) && (M2C_FIELD(base_D_0054A8D0, s32 *, 0x10) >= BY_VERSION(0x28, 0xD3))) {
-        temp_f20 = float_min((f32) (M2C_FIELD(base_D_0054A8D0, s32 *, 0x10) - BY_VERSION(0x28, 0xD3)) * 0.05f, 1.0f);
+    if (((u32) (M2C_FIELD(base_D_0054A8D0, s32 *, 4) - 1) < 2U) && (M2C_FIELD(base_D_0054A8D0, s32 *, 0x10) >= FRAMES(BY_VERSION(0x28, 0xD3)))) {
+        temp_f20 = float_min((f32) (M2C_FIELD(base_D_0054A8D0, s32 *, 0x10) - FRAMES(BY_VERSION(0x28, 0xD3))) * (1.0f / FRAMES(20)), 1.0f);
         temp_v0 = sprite_new(0);
         temp_v0->unk4 = 1;
         temp_v0->unkC = texture_find_text((s32) (void *)D_00501330);
@@ -26,7 +26,7 @@ void func_001C12F8(void) {
         temp_v0->unk86 = 0x210;
         temp_v0->unk80 = 0;
         temp_v0->unk82 = 0;
-        temp_v0->unk30 = vec_set(1.0f, 0.07142857f, 0.0f, 0.0f);
-        temp_v0->unk10 = vec_set(0.5f, 0.8928571f, 0.0f, 0.0f);
+        temp_v0->unk30 = vec_set(1.0f, (32.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
+        temp_v0->unk10 = vec_set(0.5f, EUROPE(0.8928571f, 0.90625f), 0.0f, 0.0f);
     }
 }

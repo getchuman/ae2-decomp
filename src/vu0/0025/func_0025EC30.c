@@ -33,7 +33,7 @@ void func_0025EC30(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 8)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0xC) > 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0xC) > FRAMES(0x3C)) {
             {
                 Handle h_ = query_make(D_0051BBA0);
                 s64 a_ = h_.id, b_ = M2C_FIELD(&h_, s64 *, 8);

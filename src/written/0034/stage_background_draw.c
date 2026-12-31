@@ -1,4 +1,5 @@
 #include "mmi.h"
+#include "version.h"
 
 extern s128 D_005E7D80[];
 extern s32 D_00536724, D_00536728;
@@ -22,7 +23,7 @@ s32 stage_background_draw(void)
     h = low_word(prot3w(size));
     width = D_00536724 ? D_00536724 : w;
     height = D_00536728 ? D_00536728 : h;
-    texture_draw(id, 0x72007000, (s32)0x8E009000, 0x80008,
+    texture_draw(id, SCREEN_TOP << 16 | 0x7000, (s32) ((u32) SCREEN_BOTTOM << 16 | 0x9000), 0x80008,
                   ((height * 16 + 8) << 16) | (width * 16 + 8), 0x80808080);
     return 1;
 }

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "script_stack.h"
+#include "version.h"
 
 s128 func_001DA878(s32);
 s128 func_001DA880(s32);
@@ -46,5 +47,5 @@ void vehicle_return_home(s32 arg0) {
     script_push(script_int(temp_s6));
     func_001DABD0(temp_s2, temp_s5, temp_s3, temp_s4);
     script_end();
-    M2C_FIELD(arg0, s32 *, 0x564) = 0x64;
+    M2C_FIELD(arg0, s32 *, 0x564) = FRAMES(0x64);
 }

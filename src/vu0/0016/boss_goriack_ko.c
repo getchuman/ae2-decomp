@@ -102,7 +102,7 @@ void boss_goriack_ko(s32 arg0, BossGoriack *self) {
         }
         self->unk14A0 = 0;
         boss_effect_stop(who, D_004F4CA0);
-        self->unkC = 0x12C;
+        self->unkC = FRAMES(0x12C);
         M2C_FIELD((s32) self, s32 *, 8)++;
         break;
     case 1:

@@ -119,7 +119,7 @@ void func_002669F0(s32 arg0, s32 arg1) {
             } else {
                 sound_play_levels(0x1143, 0x7D0, 0x7D0);
             }
-            M2C_FIELD(arg0, s32 *, 0x64) = __umoddi3(random_int_positive(), 0x3C) + 0x14;
+            M2C_FIELD(arg0, s32 *, 0x64) = __umoddi3(random_int_positive(), FRAMES(0x3C)) + FRAMES_DOWN(0x14);
         }
     }
 }

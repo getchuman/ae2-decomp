@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 typedef struct {
     u8 pad0[0x1C4];
@@ -51,7 +52,7 @@ s32 monkey_guard_start(s32 arg0) {
     } else {
         state->name = 0;
     }
-    state->time = random_range(settings->low, settings->high);
+    state->time = FRAMES_DOWN(random_range(settings->low, settings->high));
     if (func_001FE608(task)) {
         state->flag = 1;
         monkey_clear_dmg_iso(task);

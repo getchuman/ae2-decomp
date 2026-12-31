@@ -167,7 +167,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
             sprite_window_set_depth(self->back, 10.0f);
             func_0026ABF8(self->back, unit_w());
             func_0026B508(self->back);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
             func_0026BA18(self->back, D_00515F00[0].v);
 #endif
         }
@@ -178,7 +178,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
         s32 lit[5];
         /* matching device: a variable of its own for each picture; the slots in the stack show it. */
         Handle row4, row3, row2, row1, row0, middle;
-        s32 seconds = D_003E2030[self->slot].frames / 60;
+        s32 seconds = D_003E2030[self->slot].frames / FRAMES(60);
         s32 minutes = seconds / 60;
         s32 hours;
         s32 digit;

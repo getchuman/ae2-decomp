@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 extern s32 D_005DF470[];
 s128 sound_play(s32);
@@ -34,15 +35,15 @@ s32 pipocchi_warn(s32 arg0) {
     if (M2C_FIELD(s, s32 *, 0x54) != 0) {
         return 1;
     }
-    if (M2C_FIELD(s, s32 *, 0x3A8) > 0 && (M2C_FIELD(s, s32 *, 0x3A4) == arg0 || M2C_FIELD(s, s32 *, 0x3A8) > 30)) {
-        M2C_FIELD(s, s32 *, 0x3A8) = 90;
+    if (M2C_FIELD(s, s32 *, 0x3A8) > 0 && (M2C_FIELD(s, s32 *, 0x3A4) == arg0 || M2C_FIELD(s, s32 *, 0x3A8) > FRAMES(30))) {
+        M2C_FIELD(s, s32 *, 0x3A8) = FRAMES(90);
         return 1;
     }
     M2C_FIELD(s, s32 *, 0x3A4) = arg0;
-    M2C_FIELD(s, s32 *, 0x3A8) = 90;
+    M2C_FIELD(s, s32 *, 0x3A8) = FRAMES(90);
     M2C_FIELD(s, s128 *, 0x400) = vec_unit_w();
     M2C_FIELD(s, s128 *, 0x410) = vec_with_length(vec_sub(vec_add(M2C_FIELD(arg0, s128 *, 0x10), vec_only_y(10.0f)), M2C_FIELD(s, s128 *, 0x60)), 0.69999993f);
-    M2C_FIELD(s, s32 *, 0x420) = 90;
+    M2C_FIELD(s, s32 *, 0x420) = FRAMES(90);
     sound_play(0x18A3);
     d = float_clamp(vec_x(vec_length(vec_sub(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(s, s128 *, 0x60)))), 10.0f, 100.0f);
     pipocchi_start_motion(s, 0xB, 1.0f - d * 0.01f + 1.7f, 1);

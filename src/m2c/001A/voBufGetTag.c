@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 s64 voBufIsEmpty(s32);
 
 typedef struct {
@@ -15,7 +16,7 @@ typedef struct {
 
 s32 voBufGetTag(Ring *arg0) {
     if (voBufIsEmpty((s32) arg0) == 0) {
-        return arg0->blocks + (((arg0->head - arg0->used) + arg0->count) % arg0->count) * 0x40540;
+        return arg0->blocks + (((arg0->head - arg0->used) + arg0->count) % arg0->count) * EUROPE(0x40540, 0x49540);
     }
     return 0;
 }

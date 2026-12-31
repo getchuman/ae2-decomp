@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "gs_vertex.h"
+#include "version.h"
 
 s32 func_00203EC0(s32, s128, s32, f32);
 
@@ -34,8 +35,8 @@ s32 func_00204018(s32 packet, s32 mode, f32 fppacket, f32 fpmode) {
     pos = corner;
     for (i = 0; i < 18; i++) {
         s128 start = pos;
-        s32 y = (s32)(((f32)i * 0x1.c71c7p-5f - 0.5f) * 448.0f);
-        s32 next = (s32)(((f32)(i + 1) * 0x1.c71c7p-5f - 0.5f) * 448.0f);
+        s32 y = (s32)(((f32)i * 0x1.c71c7p-5f - 0.5f) * SCREEN_HEIGHT);
+        s32 next = (s32)(((f32)(i + 1) * 0x1.c71c7p-5f - 0.5f) * SCREEN_HEIGHT);
         for (j = 0; j < 25; j++) {
             s32 x = (s32)(((f32)j * 0x1.555554p-5f - 0.5f) * 512.0f);
             packet = func_00203EC0(packet, pos, mode, fpmode);

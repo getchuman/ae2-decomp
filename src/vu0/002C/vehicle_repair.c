@@ -3,6 +3,7 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 typedef struct { s32 a, b; } Pair;
 extern Pair D_004D5C90[];
@@ -32,7 +33,7 @@ void vehicle_repair(s32 arg0, s32 arg1) {
     }
     func_00359570(arg0 + 0x470, D_004D5C90[M2C_FIELD(arg0, s32 *, 0x60)].a);
     for (i = 0; i < 3; i++) {
-        func_002817C8(effect_make_turned(D_0051FD40[0], vec_add(M2C_FIELD(arg0, s128 *, 0x230), vec_scale(vec_add(vec_random_box(), vec_set(0.0f, 1.0f, 0.0f, 0.0f)), 10.0f)), (s128) 0, random_unit() + 0.5f), i * 10);
+        func_002817C8(effect_make_turned(D_0051FD40[0], vec_add(M2C_FIELD(arg0, s128 *, 0x230), vec_scale(vec_add(vec_random_box(), vec_set(0.0f, 1.0f, 0.0f, 0.0f)), 10.0f)), (s128) 0, random_unit() + 0.5f), i * FRAMES(10));
     }
     sound_play(0x23);
 }

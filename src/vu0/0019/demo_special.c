@@ -127,7 +127,7 @@ s32 demo_special(lua_State *state) {
 
         set_image(sprite, 1, 10, image);
         VEC(sprite->unk10).v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
-        VEC(sprite->unk30).v = vec_set(1.0f / D_003B20A0.width_ratio, 1.0f, 0.0f, 0.0f);
+        VEC(sprite->unk30).v = vec_set(1.0f / D_003B20A0.width_ratio, (448.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         if (D_003E06A4[0]) {
             set_part(sprite, 0x10, 0x20, 0x1E0, 0x1C0);
         } else {

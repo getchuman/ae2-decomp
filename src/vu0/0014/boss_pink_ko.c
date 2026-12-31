@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "boss/boss_pink.h"
 #include "game.h"
+#include "version.h"
 
 void boss_set_model(s32, s128);
 void boss_sound_play(s32, s32);
@@ -84,7 +85,7 @@ void boss_pink_ko(s32 arg0, BossPink *self) {
         self->unkC = temp_a0_3;
         func_00192E70(temp_a0_3);
         if (boss_motion(temp_s2) == 0) {
-            var_v1 = 0x3C;
+            var_v1 = FRAMES(0x3C);
             M2C_MEMBER((s32) self, u32 *, 8) = (u32) (M2C_MEMBER((s32) self, u32 *, 8) + 1);
             self->unkC = var_v1;
             return;
@@ -112,7 +113,7 @@ void boss_pink_ko(s32 arg0, BossPink *self) {
         if (boss_motion(temp_s2) == 0) {
             boss_set_motion(temp_s2, M2C_MEMBER(((random_below(2) * 0x10) + (s32) self), s128 *, 0x1B0), 1);
         }
-        if (((u32) D_003B20A0.frame % 120U) == 0) {
+        if (((u32) D_003B20A0.frame % FRAMES(120)) == 0) {
             if (random_below(2) != 0) {
                 pick_ = 0x3F8;
             } else {

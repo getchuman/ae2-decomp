@@ -3,6 +3,7 @@
 #include "setting_entries.h"
 #include "boss/bs_goriarm.h"
 #include "game.h"
+#include "version.h"
 
 s32 object_work(s32, s32);
 s32 boss_settings_open(s128);
@@ -43,7 +44,7 @@ s128 bs_goriarm_create(s32 arg, s128 unused) {
     }
     handle = boss_settings_open(NAME("arm_param"));
     self->floatY = low_float(setting_value(NAME("floatY")));
-    self->chaseTime = low_word(setting_value(NAME("chaseTime")));
+    self->chaseTime = FRAMES(low_word(setting_value(NAME("chaseTime"))));
     self->chaseFirst = low_float(setting_value(NAME("chaseFirst")));
     self->chaseBrk = low_float(setting_value(NAME("chaseBrk")));
     self->chaseSpd = low_float(setting_value(NAME("chaseSpd")));
@@ -51,7 +52,7 @@ s128 bs_goriarm_create(s32 arg, s128 unused) {
     self->upAcc = low_float(setting_value(NAME("upAcc")));
     self->fallSpd = low_float(setting_value(NAME("fallSpd")));
     self->floatSpd = low_float(setting_value(NAME("floatSpd")));
-    self->searchTime = low_word(setting_value(NAME("searchTime")));
+    self->searchTime = FRAMES(low_word(setting_value(NAME("searchTime"))));
     self->searchLen = low_float(setting_value(NAME("searchLen")));
     self->catchSpd = low_float(setting_value(NAME("catchSpd")));
     self->catchAcc = low_float(setting_value(NAME("catchAcc")));
@@ -59,7 +60,7 @@ s128 bs_goriarm_create(s32 arg, s128 unused) {
     self->rgb = (setting_value(NAME("rgb")));
     self->rgbGrad = (setting_value(NAME("rgbGrad")));
     self->freq = low_float(setting_value(NAME("freq")));
-    self->platTime = low_word(setting_value(NAME("platTime")));
+    self->platTime = FRAMES(low_word(setting_value(NAME("platTime"))));
     self->barrierAng = low_float(setting_value(NAME("barrierAng")));
     boss_settings_close(handle);
 

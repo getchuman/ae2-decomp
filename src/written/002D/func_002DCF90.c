@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -24,7 +25,7 @@ static inline void mark(Thing *t, s32 kind) {
     t->flags &= ~0x40000;
     t->flags &= ~3;
     t->unkB8 |= 1;
-    t->timer = 60;
+    t->timer = FRAMES(60);
     func_00318620(t->part, t->unk120, 7);
 }
 

@@ -3,6 +3,7 @@
 #include "setting_entries.h"
 #include "boss/boss_goriack.h"
 #include "game.h"
+#include "version.h"
 
 void boss_prizes_read(s32, s128);
 void boss_goriack_cymbal_setup(s32, s32);
@@ -36,14 +37,14 @@ s128 boss_goriack_create(s32 arg0, s128 arg1) {
     self->camMainHeight = low_float((setting_value(NAME("camMainHeight"))));
     self->camBombRad = low_float((setting_value(NAME("camBombRad"))));
     self->camBombHeight = low_float((setting_value(NAME("camBombHeight"))));
-    self->idleTime = low_word(setting_value(NAME("idleTime")));
+    self->idleTime = FRAMES(low_word(setting_value(NAME("idleTime"))));
     self->breatheAng = low_float((setting_value(NAME("breatheAng"))));
     self->breathePowL = low_float((setting_value(NAME("breathePowL"))));
     self->breathePowH = low_float((setting_value(NAME("breathePowH"))));
     self->breatheTime = low_word(setting_value(NAME("breatheTime")));
     self->breatheDist = low_float((setting_value(NAME("breatheDist"))));
     self->beamSize = low_float((setting_value(NAME("beamSize"))));
-    self->downTime = low_word(setting_value(NAME("downTime")));
+    self->downTime = FRAMES(low_word(setting_value(NAME("downTime"))));
     self->zakoNum = low_word(setting_value(NAME("zakoNum")));
     self->missileC = low_word(setting_value(NAME("missileC")));
     self->missileG = low_word(setting_value(NAME("missileG")));
@@ -52,16 +53,16 @@ s128 boss_goriack_create(s32 arg0, s128 arg1) {
     self->hammer2 = low_word(setting_value(NAME("hammer2")));
     self->hammer3 = low_word(setting_value(NAME("hammer3")));
     self->hammer4 = low_word(setting_value(NAME("hammer4")));
-    self->searchTime = low_word(setting_value(NAME("searchTime")));
-    self->magTime = low_word(setting_value(NAME("magTime")));
+    self->searchTime = FRAMES(low_word(setting_value(NAME("searchTime"))));
+    self->magTime = FRAMES(low_word(setting_value(NAME("magTime"))));
     self->bombSpd = low_float((setting_value(NAME("bombSpd"))));
     self->bombAcc = low_float((setting_value(NAME("bombAcc"))));
     self->wavRad = low_float((setting_value(NAME("wavRad"))));
     self->wavWidth = low_float((setting_value(NAME("wavWidth"))));
     self->wavSpd = low_float((setting_value(NAME("wavSpd"))));
-    self->magChance1 = low_word(setting_value(NAME("magChance1")));
-    self->magChance2 = low_word(setting_value(NAME("magChance2")));
-    self->magChance3 = low_word(setting_value(NAME("magChance3")));
+    self->magChance1 = FRAMES(low_word(setting_value(NAME("magChance1"))));
+    self->magChance2 = FRAMES(low_word(setting_value(NAME("magChance2"))));
+    self->magChance3 = FRAMES(low_word(setting_value(NAME("magChance3"))));
     self->kikouBisc = low_word(setting_value(NAME("kikouBisc")));
     boss_settings_close(temp_s0);
     self->unk90 = NAME("bs_gsm_ikari");

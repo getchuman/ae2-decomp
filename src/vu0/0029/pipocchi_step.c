@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "matrix_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -155,7 +156,7 @@ void pipocchi_step(Object *object) {
             object->looks = 1;
             object->look.v = object->unk340.v;
             object->unk328--;
-            if (object->unk328 == 0x60) {
+            if (object->unk328 == FRAMES(0x60)) {
                 effect_make_turned(D_0051EAB0.v, vec_add(object->pos.v, vec_set(0.0f, 4.9999999f, 0.0f, 0.0f)), (s128) 0, 0.5f);
                 sound_play(0x1E4);
             }

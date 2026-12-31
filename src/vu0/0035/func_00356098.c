@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline s128 vec_limit(s128 v, f32 max) { f32 d = vec_x(vec_length(v)); if (max < d) { v = vec_scale(v, max / d); } return v; }
@@ -24,7 +25,7 @@ void func_00356098(void *arg0, void *unused) {
     M2C_FIELD(arg0, VecUnion *, 0x150).v = t0;
     if (M2C_FIELD(temp_s1, f32 *, 0x38) < sp0_x) {
         M2C_FIELD(arg0, VecUnion *, 0x180).v = vec_limit(vec_add(M2C_FIELD(arg0, VecUnion *, 0x180).v, vec_scale(t0, 0.1f)), 0.1f);
-        M2C_FIELD(arg0, VecUnion *, 0x170).v = vec_limit(vec_add(M2C_FIELD(arg0, VecUnion *, 0x170).v, M2C_FIELD(arg0, VecUnion *, 0x180).v), M2C_FIELD(temp_s1, f32 *, 0x3C));
+        M2C_FIELD(arg0, VecUnion *, 0x170).v = vec_limit(vec_add(M2C_FIELD(arg0, VecUnion *, 0x170).v, M2C_FIELD(arg0, VecUnion *, 0x180).v), PER_FRAME(M2C_FIELD(temp_s1, f32 *, 0x3C)));
         func_003559D0((s32) arg0);
     }
 }

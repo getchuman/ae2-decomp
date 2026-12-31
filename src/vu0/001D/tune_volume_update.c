@@ -1,6 +1,7 @@
 #include "common.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 s32 channels_get_volume(void);
 s32 func_001B86C0(s32);
@@ -42,7 +43,7 @@ void tune_volume_update(void) {
         if (D_0053652C != 0) {
             approach(level, full / (part * 2), 1);
         } else {
-            approach(level, full, 0x20);
+            approach(level, full, EUROPE(0x20, 0x26));
         }
     } else {
         approach(level, full, 1);

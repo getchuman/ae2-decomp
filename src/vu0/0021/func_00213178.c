@@ -104,10 +104,10 @@ void func_00213178(State *self) {
         func_0020F0F8(self, 0x67);
         break;
     case 0x67:
-        if (self->time < 30) {
+        if (self->time < FRAMES(30)) {
             screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 1;
         }
-        if (self->time == 30) {
+        if (self->time == FRAMES(30)) {
 #ifdef VERSION_SCPS_15025
             self->text = mes_make(D_00513D40[0].v, D_JP_003E66D0[0].v, D_JP_003E66E0[0].v);
             WinSetPos(&self->text, vec_set(0.04f, 0.059f, 0.0f, 0.0f));
@@ -118,7 +118,7 @@ void func_00213178(State *self) {
 #endif
             mes_read_dvt(self->text, D_00513D50[0].v);
         }
-        if (self->time == 60) {
+        if (self->time == FRAMES(60)) {
             func_0020F0F8(self, 0x69);
         }
         break;
@@ -186,7 +186,7 @@ void func_00213178(State *self) {
         VecUnion answer;
 
         answer.v = func_00235410(vec_words(3, 0, 0, 0), 0);
-        if (self->time == 60) {
+        if (self->time == FRAMES(60)) {
             window_kill(self->cursors[0]);
             window_kill(self->cursors[1]);
         }

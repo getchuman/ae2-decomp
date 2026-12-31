@@ -90,21 +90,21 @@ void func_002F2BD8(Menu *self) {
         sprite->unk82 = 8;
         if (places[i].picture == 0) {
             ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y + shift, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.width_ratio, height * 0.00223214275f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.width_ratio, height * EUROPE(0.00223214275f, 0.001953125f), 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
             if (self->sides[0].unk97C != 0) {
                 light = 64.0f;
             }
         } else if (places[i].picture == 1) {
             ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y - shift, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.width_ratio, height * 0.00223214275f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.width_ratio, height * EUROPE(0.00223214275f, 0.001953125f), 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
             if (self->sides[1].unk97C != 0) {
                 light = 64.0f;
             }
         } else {
             ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f * (1.0f - shift) / D_003B20A0.width_ratio, height * 0.00223214275f * (1.0f - shift), 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f * (1.0f - shift) / D_003B20A0.width_ratio, height * EUROPE(0.00223214275f, 0.001953125f) * (1.0f - shift), 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         }
         set_colors(sprite, vec_set(light, light, light, light));
@@ -151,11 +151,11 @@ void func_002F2BD8(Menu *self) {
     sprite->unk82 = 0;
     {
         f32 x = float_cos(D_00535A7C * 0.031f - 1.5707963f) * 0.01f + 0.5f;
-        f32 y = float_cos(D_00535A7C * 0.029f - 1.5707963f) * 0.005f + 0.52714283f;
+        f32 y = float_cos(D_00535A7C * 0.029f - 1.5707963f) * 0.005f + EUROPE(0.52714283f, 0.51375f);
 
         ((VecUnion *) &sprite->unk10)->v = vec_set(x, y, 0.0f, 0.0f);
     }
-    ((VecUnion *) &sprite->unk30)->v = vec_set(0.25f / D_003B20A0.width_ratio, 0.14285714f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(0.25f / D_003B20A0.width_ratio, EUROPE(0.14285714f, 0.125f), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 1.0f, 0.0f, 0.0f);
     sprite->unk88 = float_cos(D_00535A7C * 0.033f - 1.5707963f) * 0.05f;
     sprite->unk8C = 0.0f;

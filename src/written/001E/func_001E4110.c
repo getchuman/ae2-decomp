@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "version.h"
 f32 func_00367B60(f32, f32);
 
 extern s32 D_003E0664[];
@@ -17,7 +18,7 @@ s32 func_001E4110(s32 arg0, f32 fparg0) {
 #endif
 
     var_f22 = fparg0;
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
     var_f20 = (f32) M2C_FIELD(arg0, s32 *, 0x128) * 0.01f;
 #else
     high = D_003E0664[0] >= 3;

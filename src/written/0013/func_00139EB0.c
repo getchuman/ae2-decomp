@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 
@@ -37,8 +38,8 @@ void func_00139EB0(Mover *self, s128 target, s128 first, s128 last, s32 mode, f3
         func_00139B30(self, target, 0);
         return;
     }
-    self->speed = speed;
-    self->acceleration = acceleration;
+    self->speed = PER_FRAME(speed);
+    self->acceleration = PER_FRAME(acceleration);
     self->mode = mode;
     self->level = 0;
     self->active = 1;

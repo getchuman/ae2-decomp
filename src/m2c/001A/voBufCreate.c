@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 s32 voBufDataSize(s32, s32);
 
 typedef struct {
@@ -30,7 +31,7 @@ void voBufCreate(Ring *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         do {
             i--;
             *(s32 *) p = 0;
-            p += 0x40540;
+            p += EUROPE(0x40540, 0x49540);
         } while (i != 0);
     }
 }

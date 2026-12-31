@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -83,7 +84,7 @@ typedef struct {
     s32 unk74[7];
 } Pad;
 typedef struct {
-    Pad pads[600];
+    Pad pads[FRAMES(600)];
     s32 at;
     s32 unk15184[387];
 } History;
@@ -182,12 +183,12 @@ s32 func_002E23E0(Player *player, Body *body, Motion *motion, Action *action) {
                 }
                 body->unk13C = D_004D9EC8[0]->player.ball->unk50 + 1.0f;
             }
-            at = D_00535A80->history[side].at != 0 ? D_00535A80->history[side].at - 1 : 599;
+            at = D_00535A80->history[side].at != 0 ? D_00535A80->history[side].at - 1 : FRAMES(599);
             for (i = 0; i < D_004D9EC8[0]->player.ball->unk50; i++) {
                 Pad *pad = &D_00535A80->history[side].pads[at];
 
                 total += pad->push;
-                at = at != 0 ? at - 1 : 599;
+                at = at != 0 ? at - 1 : FRAMES(599);
             }
         } else {
             body->unk134 = func_0031B9D8(-2, player->number);

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -124,7 +125,7 @@ void func_00176DB0(s32 arg0, BossSpector *self, s32 arg2) {
         if (temp_v0 == 0x3C) {
             func_00179F30((s32) self);
         }
-        self->unk520 = (f32) (self->unk520 + self->bombSpd);
+        self->unk520 = (f32) (self->unk520 + PER_FRAME(self->bombSpd));
         if (low_float(prot3w(player_place())) < self->domeDmgHi) {
             func_0013A7F0(actor, boss_place(actor), self->unk520);
         }
@@ -132,7 +133,7 @@ void func_00176DB0(s32 arg0, BossSpector *self, s32 arg2) {
         factor = 0.2f;
 
         func_00179DE8((s32) self, position, self->unk520 * factor);
-        if (((u32) D_003B20A0.frame % 15U) == 0) {
+        if (((u32) D_003B20A0.frame % FRAMES(15)) == 0) {
             camera_shake(2.0f, 14.0f, 0.0f, 0x14);
         }
         if (self->unk520 >= self->bombSpehere) {

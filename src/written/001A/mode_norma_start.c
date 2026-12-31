@@ -457,7 +457,7 @@ void mode_norma_start(void) {
     }
     if (D_003B20A0.unkCC) {
         D_003DFF60.unk20 = func_001BD4C0(D_003DFF60.unk20, 0.546875f, 0.8035714f, func_001BD340(D_003DFF60.stage));
-        D_003DFF60.unk30 = func_001BD4C0(D_003DFF60.unk30, BY_VERSION(0.5f, 0.2421875f), 0.28571427f, 0.0f);
+        D_003DFF60.unk30 = func_001BD4C0(D_003DFF60.unk30, BY_VERSION(0.5f, 0.2421875f), 128.0f / SCREEN_HEIGHT, 0.0f);
     } else {
         D_003DFF60.unk20 = D_003DFF60.unk30 = window_none();
     }

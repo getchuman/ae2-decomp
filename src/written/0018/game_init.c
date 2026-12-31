@@ -181,9 +181,9 @@ void game_init(void) {
     model_packs_init();
     messages_init();
     messages_load(0, 0);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
     font_style_init();
 #endif
-    mode_request(BY_VERSION(20, 0));
+    mode_request(US_ONLY(20, 0));
     sceMcInit();
 }

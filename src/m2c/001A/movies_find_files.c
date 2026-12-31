@@ -31,5 +31,5 @@ void movies_find_files(void) {
             M2C_FIELD(var_s0, s32 *, 8) = M2C_FIELD(sp, s32 *, 0x84);
         }
         var_s0 += 0x40;
-    } while (var_s1 < BY_VERSION(0x10, 0xE));
+    } while (var_s1 < EUROPE(BY_VERSION(0x10, 0xE), 0xF));
 }

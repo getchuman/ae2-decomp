@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "player.h"
+#include "version.h"
 
 s32 map_hit_line(s128, s128, s32, s32, s32, u64);
 
@@ -28,7 +29,7 @@ void player_check_edge(Player *self) {
     temp_a0 = (u8) self->unk869;
     if (self->unk869 != 0) {
         temp_v1 = self->unkFE4;
-        if (temp_v1 < 0x5A) {
+        if (temp_v1 < FRAMES(0x5A)) {
             self->unkFE4 = (s32) (temp_v1 + 1);
         }
         var_v0 = temp_a0 - 1;

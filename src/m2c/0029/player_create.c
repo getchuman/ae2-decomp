@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "game.h"
+#include "version.h"
 #ifdef VERSION_SCPS_15025
 #include "player_values.h"
 #define player_init_values player_values_set
@@ -77,7 +78,7 @@ s128 player_create(s128 arg0, s128 arg1, s128 arg2, s32 arg3) {
     func_0019A6E0(0, 0.0f);
     M2C_MEMBER(temp_s5, s8 *, 0x50C) = 3;
     player_set_face(0);
-    M2C_MEMBER(temp_s5, s32 *, 0x588) = 0x12C;
+    M2C_MEMBER(temp_s5, s32 *, 0x588) = FRAMES(300);
     M2C_MEMBER(temp_s5, s8 *, 0x58D) = 3;
     M2C_MEMBER(temp_s5, s8 *, 0x58C) = 0;
     player_stop_sounds();

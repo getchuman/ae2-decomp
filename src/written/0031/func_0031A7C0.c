@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 sound_play(s32);
 void sound_stop(s32);
@@ -27,7 +28,7 @@ void func_0031A7C0(void) {
     }
     if (S->last != S->now) {
         if (S->now >= 0) {
-            M2C_MEMBER(S->target, int *, 0xF4) = 30;
+            M2C_MEMBER(S->target, int *, 0xF4) = FRAMES(30);
             M2C_MEMBER(S->target, int *, 0xB8) |= 1;
             if (S->first >= 0) {
                 sound_stop(S->first);

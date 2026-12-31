@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "script_stack.h"
+#include "version.h"
 
 typedef struct {
     s32 a, b;
@@ -82,7 +83,7 @@ s128 vehicle_on_hit(Boss *self) {
     sound_play(0x1C2);
     sound_play(0x1824);
     camera_shake(0.7f, 12.0f, 2.7f, 0x25);
-    self->unk580 = 0x50;
+    self->unk580 = FRAMES(0x50);
     func_00359570(self->unk470, 2);
     self->unk60--;
     D_004D5A84[self->unk50].run(self);

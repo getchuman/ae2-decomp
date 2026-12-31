@@ -75,7 +75,7 @@ void sprite_make_quad(Sprite *sprite, Quad *quad) {
     if (sprite->unk88 == 0.0f) {
         if (sprite->unk7C == 0) {
 #ifndef VERSION_SCPS_15025
-            f32 height = 1.0f; /* matching device: a variable of its own, not a third 1.0f below */
+            f32 height = SCREEN_HEIGHT / 448.0f; /* matching device: a variable of its own, not a third 1.0f below */
 #endif
             s32 x, y, w, h;
             s128 wide;
@@ -122,7 +122,7 @@ void sprite_make_quad(Sprite *sprite, Quad *quad) {
         width = low_float(size);
         height = low_float(prot3w(size));
         mat_identity(&SCRATCH_PAD->shape);
-        SCRATCH_PAD->shape.row[1].f[1] *= 0.875f;
+        SCRATCH_PAD->shape.row[1].f[1] *= SCREEN_HEIGHT / 512.0f;
         mat_turn_z(&SCRATCH_PAD->turn, sprite->unk88);
         mat_mul(&SCRATCH_PAD->turn, &SCRATCH_PAD->turn, &SCRATCH_PAD->shape);
         mat_mul(&SCRATCH_PAD->turn, &SCRATCH_PAD->view, &SCRATCH_PAD->turn);

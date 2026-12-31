@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "version.h"
 
 void sprite_window_set_place(s32, s128);
 void sprite_window_set_color(s32, s128);
@@ -15,7 +16,7 @@ typedef struct { s64 a[2]; } Pair;
 void func_0026CFF0(s32 arg0) {
     s32 k;
 
-    if (M2C_FIELD(arg0, s32 *, 0) % 40 == 39 && M2C_FIELD(arg0, s32 *, 0x10) >= 0) {
+    if (M2C_FIELD(arg0, s32 *, 0) % FRAMES(40) == FRAMES(39) && M2C_FIELD(arg0, s32 *, 0x10) >= 0) {
         Pair h;
         s32 offset = M2C_FIELD(arg0, s32 *, 0x10) * 16 + 32;
 

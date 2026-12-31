@@ -15,6 +15,7 @@ void texture_load(s32);
 s64 texture_tex0(s32);
 s32 movie_picture_send(void);
 #include "gs_packet.h"
+#include "version.h"
 extern s32 D_004FAAE0[], D_004FAAF0[];
 
 void movie_picture_draw(void) {
@@ -63,13 +64,13 @@ void movie_picture_draw(void) {
         p->f[1] = 1.0f;
         p->l[1] = 1;
         p++;
-        p->l[0] = ((y + 0x720) << 20) | ((x + 0x700) << 4);
+        p->l[0] = ((y + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + 0x700) << 4);
         p->l[1] = 5;
         p++;
         p->l[0] = 0x8080808;
         p->l[1] = 3;
         p++;
-        p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + 0x720) << 20) | ((x + sw) * 16 + 0x7000);
+        p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + sw) * 16 + 0x7000);
         p->l[1] = 5;
         p++;
         packet_close((s32) p, 1);
@@ -100,13 +101,13 @@ void movie_picture_draw(void) {
         p->f[1] = 1.0f;
         p->l[1] = 1;
         p++;
-        p->l[0] = ((y + 0x720) << 20) | ((x + 0x700) << 4);
+        p->l[0] = ((y + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + 0x700) << 4);
         p->l[1] = 5;
         p++;
         p->l[0] = 0x8080808;
         p->l[1] = 3;
         p++;
-        p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + 0x720) << 20) | ((x + sw) * 16 + 0x7000);
+        p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + sw) * 16 + 0x7000);
         p->l[1] = 5;
         p++;
         packet_close((s32) p, 1);
@@ -137,13 +138,13 @@ void movie_picture_draw(void) {
         p->f[1] = 1.0f;
         p->l[1] = 1;
         p++;
-        p->l[0] = ((y + 0x720) << 20) | ((x + 0x700) << 4);
+        p->l[0] = ((y + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + 0x700) << 4);
         p->l[1] = 5;
         p++;
         p->l[0] = ((h * 16 + 8) << 16) | (w * 16 + 8);
         p->l[1] = 3;
         p++;
-        p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + 0x720) << 20) | ((x + sw) * 16 + 0x7000);
+        p->l[0] = 0xFFFFFFFF00000000LL | ((y + sh + (2048 - SCREEN_HEIGHT / 2)) << 20) | ((x + sw) * 16 + 0x7000);
         p->l[1] = 5;
         p++;
         packet_close((s32) p, 1);

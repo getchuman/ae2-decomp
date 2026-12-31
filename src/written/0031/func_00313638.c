@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "futsaru_records.h"
 
 #include "vu0.h"
 f32 func_0031D7F0(s32, s32);
@@ -29,22 +30,22 @@ void func_00313638(void) {
         temp_a2 = var_s3 >= 5;
         var_s0 = var_s3 / 5;
         M2C_MEMBER(var_s2, s32 *, 0x88) = temp_a2;
-        var_s0 *= 0x15790;
+        var_s0 *= AFTER_RECORD(0x15790);
         temp_a3 = temp_hi + 1;
         M2C_MEMBER(var_s2, s32 *, 0xC0) = temp_a3;
         var_s0 += temp_hi * 0x130;
         var_s0 += data;
         sprintf((s32) sp, (s32) (void *)D_00524400, temp_a2, temp_a3);
-        var_s0 += 0x15290;
+        var_s0 += AFTER_RECORD(0x15290);
         strcpy((s32) (var_s2 + 0x670), (s32) sp);
         var_s1 = M2C_MEMBER(var_s0, s32 *, 0x10C);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x90) = (s32) (var_s1 - 1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x54) = func_0031D7F0(0x1B, var_s1);
         var_s1 = M2C_MEMBER(var_s0, s32 *, 0xEC);
-        M2C_MEMBER(var_s2, f32 *, 0x98) = func_0031D7F0(0, var_s1);
-        M2C_MEMBER(var_s2, f32 *, 0x9C) = func_0031D7F0(1, var_s1);
-        M2C_MEMBER(var_s2, f32 *, 0xA0) = func_0031D7F0(2, var_s1);
-        M2C_MEMBER(var_s2, f32 *, 0xA4) = func_0031D7F0(3, var_s1);
+        M2C_MEMBER(var_s2, f32 *, 0x98) = PER_FRAME(func_0031D7F0(0, var_s1));
+        M2C_MEMBER(var_s2, f32 *, 0x9C) = PER_FRAME(func_0031D7F0(1, var_s1));
+        M2C_MEMBER(var_s2, f32 *, 0xA0) = PER_FRAME(func_0031D7F0(2, var_s1));
+        M2C_MEMBER(var_s2, f32 *, 0xA4) = PER_FRAME(func_0031D7F0(3, var_s1));
         var_s1 = M2C_MEMBER(var_s0, s32 *, 0xF0);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x8C) = (s32) (var_s1 - 1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0) = func_0031D7F0(5, var_s1);
@@ -59,16 +60,16 @@ void func_00313638(void) {
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x30) = func_0031D7F0(0x15, var_s1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x20) = func_0031D7F0(0x12, var_s1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x1C) = func_0031D7F0(0x11, var_s1);
-        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x5C) = func_0031D7F0(0x1C, var_s1);
-        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x60) = func_0031D7F0(0x1D, var_s1);
-        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x64) = func_0031D7F0(0x1E, var_s1);
+        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x5C) = PER_FRAME(func_0031D7F0(0x1C, var_s1));
+        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x60) = PER_FRAME(func_0031D7F0(0x1D, var_s1));
+        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x64) = PER_FRAME(func_0031D7F0(0x1E, var_s1));
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x94) = func_0031D7F0(0xD, var_s1);
         var_s1 = M2C_MEMBER(var_s0, s32 *, 0xF4);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x98) = 0;
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x10) = func_0031D7F0(0xE, var_s1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x18) = func_0031D7F0(0x10, var_s1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x38) = func_0031D7F0(0x17, M2C_MEMBER(var_s0, s32 *, 0x104));
-        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x40) = (s32) func_0031D7F0(0x19, M2C_MEMBER(var_s0, s32 *, 0x114)) - 1;
+        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x40) = (s32) FRAMES_FLOAT(func_0031D7F0(0x19, M2C_MEMBER(var_s0, s32 *, 0x114))) - 1;
         var_s1 = M2C_MEMBER(var_s0, s32 *, 0x108);
         M2C_MEMBER(var_s2, f32 *, 0xAC) = func_0031D7F0(0x20, var_s1);
         M2C_MEMBER(var_s2, f32 *, 0xB0) = func_0031D7F0(0x21, var_s1);

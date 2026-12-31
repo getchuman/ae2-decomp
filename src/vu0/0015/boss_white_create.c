@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/boss_white.h"
@@ -102,13 +103,13 @@ s128 boss_white_create(s32 arg0, s128 arg1) {
     tmp53 = setting_value(NAME("escAngSpd"));
     tmp92_7 = low_float((tmp53));
     self->escAngSpd = (tmp92_7);
-    self->escAccInt = low_word(setting_value_inline(NAME("escAccInt")));
+    self->escAccInt = FRAMES(low_word(setting_value_inline(NAME("escAccInt"))));
     tmp88 = setting_value(NAME("missileInt"));
-    self->missileInt = low_word(tmp88);
+    self->missileInt = FRAMES(low_word(tmp88));
     tmp96 = low_word(setting_value(NAME("missileRate")));
     self->missileRate = tmp96;
     tmp69 = low_word(setting_value(NAME("bombInt")));
-    self->bombInt = tmp69;
+    self->bombInt = FRAMES(tmp69);
     self->bombRate = low_word(setting_value(NAME("bombRate")));
     tmp44 = setting_value(NAME("afterDmg"));
     self->afterDmg = low_word(tmp44);

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 settings_open(s32);
 void settings_close(s32);
@@ -25,7 +26,7 @@ void func_0031D258(s32 arg0, s32 arg1, s32 arg2) {
     settings_select(temp_v0_2, D_00524750, D_00524760);
     settings_next();
     if (setting_exists(D_004DA6E0.f0) != 0) {
-        M2C_FIELD(arg2, s32 *, 0) = (s32) (low_word(setting_value(D_004DA6E0.f0)) * 0xE10);
+        M2C_FIELD(arg2, s32 *, 0) = (s32) (low_word(setting_value(D_004DA6E0.f0)) * FRAMES(3600));
     }
     if (setting_exists(D_004DA6E0.f10) != 0) {
         M2C_FIELD(arg2, f32 *, 0x10) = low_float((setting_value(D_004DA6E0.f10)));

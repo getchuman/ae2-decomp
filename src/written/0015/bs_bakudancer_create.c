@@ -4,6 +4,7 @@
 #include "boss/bs_bakudancer.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 void bs_common_create(s32, s32, s128, s128, s32);
 void bs_set_size(s32, f32);
@@ -37,10 +38,10 @@ s128 bs_bakudancer_create(s32 arg, s128 unused) {
     self->runFwd = low_float(setting_value(NAME("runFwd")));
     self->chaseDist = low_float(setting_value(NAME("chaseDist")));
     self->bombDist = low_float(setting_value(NAME("bombDist")));
-    self->idleTime = low_word(setting_value(NAME("idleTime")));
-    self->bombTime = low_word(setting_value(NAME("bombTime")));
-    self->bombTime2 = low_word(setting_value(NAME("bombTime2")));
-    self->freezeTime = low_word(setting_value(NAME("freezeTime")));
+    self->idleTime = FRAMES(low_word(setting_value(NAME("idleTime"))));
+    self->bombTime = FRAMES(low_word(setting_value(NAME("bombTime"))));
+    self->bombTime2 = FRAMES(low_word(setting_value(NAME("bombTime2"))));
+    self->freezeTime = FRAMES(low_word(setting_value(NAME("freezeTime"))));
     self->damageSphere = low_float(setting_value(NAME("damageSphere")));
     boss_settings_close(handle);
 

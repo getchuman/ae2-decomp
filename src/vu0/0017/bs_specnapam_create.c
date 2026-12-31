@@ -3,6 +3,7 @@
 #include "setting_entries.h"
 #include "boss/bs_specnapam.h"
 #include "script_stack.h"
+#include "version.h"
 
 void bs_common_create(s32, s32, s128, s128, s32);
 void func_0013E848(s32, s128);
@@ -37,7 +38,7 @@ s128 bs_specnapam_create(s32 arg0, s128 arg1) {
     self->splitNum = low_word(setting_value(NAME("splitNum")));
     self->splitJump = low_float((setting_value(NAME("splitJump"))));
     self->splitGrav = low_float((setting_value(NAME("splitGrav"))));
-    self->splitDmgTime = low_word(setting_value(NAME("splitDmgTime")));
+    self->splitDmgTime = FRAMES(low_word(setting_value(NAME("splitDmgTime"))));
     boss_settings_close(temp_s0);
     bs_common_create((s32) self, arg0, D_004F6B10, D_004F6B20, 0);
     func_0013E848((s32) self, vec_with_y((s128) 0, 1.0f));

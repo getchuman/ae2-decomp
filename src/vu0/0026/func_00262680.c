@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 void func_0032EC38(void);
 void func_0025E950(s32, s32);
@@ -15,7 +16,7 @@ void func_00262680(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 8)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0xC) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0xC) == FRAMES(0x3C)) {
             func_0032EC38();
             func_0025E950(arg0, 0x67);
         }
@@ -26,7 +27,7 @@ void func_00262680(s32 arg0) {
             switch (r) {
             case 1:
                 sound_play(0x39);
-                fade_start(7, 0x1E, vec_with_word_x((s128) 0, r));
+                fade_start(7, FRAMES(0x1E), vec_with_word_x((s128) 0, r));
                 func_0025E950(arg0, 0x69);
                 break;
             case 2:

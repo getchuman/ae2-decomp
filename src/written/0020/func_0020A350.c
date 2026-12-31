@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s128 func_001AE7D8(s32);
 s128 func_001AE870(s32);
@@ -30,7 +31,7 @@ s32 func_0020A350(s32 arg0) {
     s128 position;
 
     path = arg0 + 0x50;
-    status = func_001AE908(path, 0.5f);
+    status = func_001AE908(path, PER_FRAME(0.5f));
     if (M2C_FIELD((s32)path, s32 *, 0xA8) & 1) {
         origin = M2C_FIELD((s32)path, s128 *, 0x80);
     } else {

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "globals/D_004DAFC0.h"
+#include "version.h"
 
 void func_00326100(void);
 void func_00326738(s32, s128, s128, s128, s32);
@@ -9,7 +10,7 @@ int func_00325ED8(int sprite, int x, int y, int w, int h, int rate, int duration
     s128 coords, scale;
     func_00326100();
     coords = vec_words(x, y, w, h);
-    scale = vec_set(0.25f, 0.2f, w * 0.001953125f, h * 0.0022321428f);
+    scale = vec_set(0.25f, 0.2f, w * 0.001953125f, h * (1.0f / SCREEN_HEIGHT));
     switch (D_004DAFC0.state) {
     case 0:
         D_004DAFC0.state = 1;

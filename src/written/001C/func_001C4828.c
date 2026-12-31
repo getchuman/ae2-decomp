@@ -1,4 +1,5 @@
 #include "mmi.h"
+#include "version.h"
 
 typedef struct {
     u8 data[0xC0];
@@ -28,14 +29,14 @@ extern void func_001C4678(void);
 void func_001C4828(s32 mode) {
     s32 i;
     f32 frame;
-    if (D_005364B8->frame == 10800) {
+    if (D_005364B8->frame == FRAMES(10800)) {
         for (i = 0; i < D_005364B8->count; i++) {
             func_001C2930(&D_005364B8->actors[i]);
         }
         D_005364B8->frame = 0;
     }
     frame = (f32)D_005364B8->frame;
-    D_005364B8->pos = vec_set(0.0f, 10.0f, frame * 0.95f, 1.0f);
+    D_005364B8->pos = vec_set(0.0f, 10.0f, frame * PER_FRAME(0.95f), 1.0f);
     if (mode) {
         func_001C4298(D_005364B8->camera, frame);
     } else {

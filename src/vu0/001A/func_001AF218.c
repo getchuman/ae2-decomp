@@ -3,6 +3,7 @@
 #include "gs_packet.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* Up to 16 effects that are drawn on the screen, in a ring. The names in this file are guesses. */
 typedef struct {
@@ -139,7 +140,7 @@ static inline u32 pack_color(s32 r, s32 g, s32 b, s32 a) {
     x = (mark->x + mark->width * across) * 0.5f; \
     y = (mark->y + mark->height * down) * 0.5f; \
     across = x * 512.0f; \
-    down = y * 448.0f; \
+    down = y * SCREEN_HEIGHT; \
     point->h[0] = (u32) ((across + 2048.0f) * 16.0f); \
     point->h[1] = (u32) ((down + 2048.0f) * 16.0f); \
     point->w[1] = -1; \

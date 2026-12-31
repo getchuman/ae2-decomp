@@ -5,6 +5,7 @@
 #include "script_stack.h"
 #include "vu0.h"
 #include "objects/paralyzer.h"
+#include "version.h"
 s32 paralyzer_settings_find(s32, s128);
 s32 effect_cont_new(s128, s128, s128, f32, s128);
 s32 sound_play_at(s32, s128, f32);
@@ -19,6 +20,13 @@ s32 motion_find(s128);
 s32 model_find(s128);
 
 extern s32 D_005365AC;
+#ifdef VERSION_SCES_50885
+/* 1.2: the speed is for 60 pictures per second, Europe has 50. The game loads it before the speed, as a variable and not as a number in the code. */
+extern f32 D_EN_0052F610;
+#define SPEED(x) ((x) * D_EN_0052F610)
+#else
+#define SPEED(x) (x)
+#endif
 
 void paralyzer_create(s32 object, Paralyzer *state) {
     s32 handle;
@@ -34,7 +42,6 @@ void paralyzer_create(s32 object, Paralyzer *state) {
     s32 divisor;
     void *render;
     s32 mode;
-    s32 remainder;
 
     render = (void *)((s32) state + 0x50);
     resource = script_arg(0);
@@ -47,11 +54,9 @@ void paralyzer_create(s32 object, Paralyzer *state) {
     state->unk10 = param;
     mode = 7;
     state->unk8 = (u64)(u32)value;
-    divisor = (s32) (M2C_FIELD(config, f32 *, 0x40) / M2C_FIELD(config, f32 *, 0x44));
+    divisor = (s32) (M2C_FIELD(config, f32 *, 0x40) / SPEED(M2C_FIELD(config, f32 *, 0x44)));
     state->unk18 = divisor;
-    value = M2C_FIELD(config, s32 *, 0x3C);
-    remainder = value % divisor;
-    state->unk14 = value - remainder;
+    state->unk14 = FRAMES_DOWN(M2C_FIELD(config, s32 *, 0x3C)) - FRAMES_DOWN(M2C_FIELD(config, s32 *, 0x3C)) % divisor;
     M2C_FIELD((s32) state, s128 *, 0x20) = position;
     state->unk30.v = position;
     state->unk40.v = orientation;

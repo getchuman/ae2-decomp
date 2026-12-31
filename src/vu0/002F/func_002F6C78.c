@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "futsaru_records.h"
 
 void func_002F6280(s64, s128, s32);
 s128 func_002F99E8(s32, s32);
@@ -48,12 +49,12 @@ block_8:
     if (vec_is_nonzero(temp_v0_3) == 0) {
         goto block_13;
     }
-    func_00334C50((D_00535A80 + 0x2B010), temp_v0_3);
-    temp_v0 = func_00334EC8((s32) (D_00535A80 + 0x2B010));
+    func_00334C50((D_00535A80 + AFTER_RECORDS(0x2B010)), temp_v0_3);
+    temp_v0 = func_00334EC8((s32) (D_00535A80 + AFTER_RECORDS(0x2B010)));
     if (temp_v0 != 1) {
         goto block_28;
     }
-    M2C_FIELD(D_00535A80, s32 *, 0x2B0A0) = temp_v0;
+    M2C_FIELD(D_00535A80, s32 *, AFTER_RECORDS(0x2B0A0)) = temp_v0;
     value1 = M2C_FIELD(arg0, s32 *, 0x1BC);
     temp_a0 = value1 + 1;
     M2C_FIELD(arg0, s32 *, 0x1BC) = temp_a0;
@@ -93,12 +94,12 @@ block_23:
     if (vec_is_nonzero(temp_v0_6) == 0) {
         goto block_27;
     }
-    func_00334C50((D_00535A80 + 0x2B010), temp_v0_6);
-    temp_v0_2 = func_00334EC8((s32) (D_00535A80 + 0x2B010));
+    func_00334C50((D_00535A80 + AFTER_RECORDS(0x2B010)), temp_v0_6);
+    temp_v0_2 = func_00334EC8((s32) (D_00535A80 + AFTER_RECORDS(0x2B010)));
     if (temp_v0_2 != 1) {
         goto block_28;
     }
-    M2C_FIELD(D_00535A80, s32 *, 0x2B0A0) = temp_v0_2;
+    M2C_FIELD(D_00535A80, s32 *, AFTER_RECORDS(0x2B0A0)) = temp_v0_2;
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x1C0) + 1;
     M2C_FIELD(arg0, u32 *, 0x1C0) = temp_a0_2;
     if (temp_a0_2 < 5) {

@@ -3,6 +3,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 void func_0020F0F8(s32, s32);
 Handle query_make(s128);
@@ -31,7 +32,7 @@ void func_00212E70(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
         case 0x64:
-            if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C)
+            if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C))
             func_0020F0F8(arg0, 0x67);
             break;
         case 0x67:

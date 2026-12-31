@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "player.h"
+#include "version.h"
 
 s32 camera_is_free(void);
 s32 player_set_state(s32, s32);
@@ -44,7 +45,7 @@ s32 player_jump(Player *self, s32 arg1) {
             player_set_motion((s32) self, 8, 1, 1, 1.0f);
         apply_velocity:
             if (D_00535940 == 0.0f) {
-                self->unk530 = 0.5f;
+                self->unk530 = PER_FRAME(0.5f);
             } else {
                 temp_f0 = float_clamp((f32) self->dash_time * 0.05f, 0.2f, 1.0f);
                 temp_f3 = self->unk3A0;

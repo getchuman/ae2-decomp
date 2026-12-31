@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 pack_heap(void);
 s32 heap_alloc(s32, s32, s32);
@@ -82,7 +83,7 @@ void initAll(void) {
     D_005363E0 = heap_alloc(var_s2, (s32) ((void *) D_004FA9F8), D_005363C8);
     D_005363F0 = heap_alloc(0x4000, (s32) ((void *) D_004FAA08), D_005363C8);
     D_005363CC = heap_alloc(voBufDataSize(temp_s4, temp_s3) * 3, (s32) ((void *) D_004FAA18), D_005363C8);
-    D_005363D0 = heap_alloc(0xC0FC0, (s32) ((void *) D_004FAA28), D_005363C8);
+    D_005363D0 = heap_alloc(EUROPE(0xC0FC0, 0xDBFC0), (s32) ((void *) D_004FAA28), D_005363C8);
     temp_v0 = heap_alloc(0x5000C, (s32) ((void *) D_004FAA38), D_005363C8);
     D_005363DC = temp_v0;
     readBufCreate(temp_v0);

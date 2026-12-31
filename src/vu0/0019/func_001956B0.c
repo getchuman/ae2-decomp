@@ -179,7 +179,7 @@ void func_00195CE8(Window *self) {
         return;
     }
     wide = text->lines[1].width * 0.001953125f;
-    high = text->lines[1].height * 0.0022321428f * 0.5f;
+    high = text->lines[1].height * (1.0f / SCREEN_HEIGHT) * 0.5f;
     do {
         more = self->wait == 0;
         if ((c = code->b[0]) == 0xFF) {

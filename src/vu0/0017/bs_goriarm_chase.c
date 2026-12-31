@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/bs_goriarm.h"
+#include "version.h"
 void func_00139C28(s32, s32);
 s128 bs_place(s32);
 void bs_set_place(s32, s128);
@@ -79,7 +80,7 @@ void bs_goriarm_chase(s32 arg0, BsGoriarm *self) {
     case 4:
         if (func_0013ED88((s32) self) != 0 || low_float(prot3w(bs_place((s32) self))) < 0.0f) {
             func_0013EDA0((s32) self);
-            self->unk738 = 0x1E;
+            self->unk738 = FRAMES(0x1E);
             self->unk734++;
         }
         break;

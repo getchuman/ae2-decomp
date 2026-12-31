@@ -26,7 +26,7 @@ void CRope_ReqLoadPkt(void *arg0) {
 
     pad = pad_data(0);
     if (M2C_FIELD(arg0, s32 *, 4) == 0x999B) {
-        data = (u32)win_memory_checked(arg0 + 0xA0, D_0051B9F0, BY_VERSION(0x2B17, 0x2A5D), D_0051C3D8);
+        data = (u32)win_memory_checked(arg0 + 0xA0, D_0051B9F0, EUROPE(BY_VERSION(0x2B17, 0x2A5D), 0x2B15), D_0051C3D8);
         index = M2C_FIELD(data, s32 *, 4);
         if (index >= 0x4650) {
             return;

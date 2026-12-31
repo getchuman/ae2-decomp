@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
@@ -31,7 +32,7 @@ void mode_norma_record_draw(void) {
         if (choice != -1) {
             index = int_max(choice - 1, 0);
         }
-        func_001BD5A8(0.5f, 0x1.b6db6c0000000p-5f);
+        func_001BD5A8(0.5f, 24.0f / SCREEN_HEIGHT);
         func_001BD828(D_003DFF90, M2C_FIELD((void *)D_003DFF90, s32 *, -0x20), index);
     }
 }

@@ -4,6 +4,7 @@
 /* The entries that func_002F5EA8, func_002F6280 and func_002F6790 fill from settings. The meaning of the fields is not known. */
 
 #include "common.h"
+#include "futsaru_records.h"
 #include "mmi.h"
 #include "script_stack.h"
 #include "settings.h"
@@ -90,7 +91,7 @@ typedef struct {
 
 /* One of the two parts of the stage data */
 typedef struct {
-    u8 unk0[0x151A0];
+    u8 unk0[AFTER_RECORD(0x151A0)];
     StageEntry entries[5];
 } StageSide;
 

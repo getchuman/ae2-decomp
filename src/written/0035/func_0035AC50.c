@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct Effect Effect;
@@ -183,19 +184,19 @@ void func_0035AC50(Robot *self, s32 state) {
         func_00359570(self->unkF40, 2);
         self->direction.v = vec_sub(0, script_arg_of(D_003B2140[0], 5));
         self->speed.v = vec_scale(vec_normalize(script_arg_of(D_003B2140[0], 5)), 1.8f);
-        work->rise = 1.0f;
-        work->blink = 0x172;
+        work->rise = PER_FRAME(1.0f);
+        work->blink = FRAMES_DOWN(370);
         break;
     case 14:
         blend(&self->body, 0, 2, 0.033333332f);
-        work->rise = 1.5f;
+        work->rise = PER_FRAME(1.5f);
         break;
     case 8:
         play(&self->body, 2, 1);
         then(self, 255);
         self->direction.v = vec_sub(0, script_arg_of(D_003B2140[0], 5));
         self->speed.v = vec_scale(vec_normalize(script_arg_of(D_003B2140[0], 5)), 2.0f);
-        work->rise = 2.0f;
+        work->rise = PER_FRAME(2.0f);
         break;
     case 4:
         play(&self->body, 5, 1);
@@ -385,11 +386,11 @@ void saru_robo_run_state(Robot *self, Motion *motion) {
         s128 way = way_to(player, self->position.v);
         f32 ahead;
 
-        self->direction.v = func_00184640(way, self->direction.v, 0.04f);
+        self->direction.v = func_00184640(way, self->direction.v, PER_FRAME(0.04f));
         ahead = vec_x(vec_dot(way, self->direction.v));
         way = vec_scale(self->direction.v, 0.1f);
         self->push = vec_limit(vec_add(self->push, way), 0.1f);
-        self->speed.v = vec_limit(vec_add(self->speed.v, self->push), 0.5f);
+        self->speed.v = vec_limit(vec_add(self->speed.v, self->push), PER_FRAME(0.5f));
         func_0035B440(self);
         if (player_vehicle_kind() != 3) {
             if (distance < 80.0f && ahead > 0.9f) {
@@ -485,8 +486,8 @@ void saru_robo_run_state(Robot *self, Motion *motion) {
         if (frame == 108) {
             f32 away = vec_x(vec_length(vec_with_y(vec_sub(self->position.v, home), 0.0f)));
 
-            work->rise = 3.0f;
-            self->speed.v = vec_scale(self->direction.v, away / 66.66667f);
+            work->rise = PER_FRAME(3.0f);
+            self->speed.v = vec_scale(self->direction.v, away / EUROPE(66.66667f, 55.555563f));
         }
         if (frame >= 166 && frame <= 179) {
             work->striking = 1;
@@ -647,7 +648,7 @@ void saru_robo_run_state(Robot *self, Motion *motion) {
         }
         break;
     }
-    work->rise += -0.09f;
+    work->rise += -PER_FRAME(0.09f);
     work->blink = work->blink - 1 < 0 ? 0 : work->blink - 1;
     if (work->blink > 0 && !func_00359680(self->unkF40)) {
         func_00185518(self, work->blink);

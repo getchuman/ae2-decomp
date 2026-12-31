@@ -36,5 +36,5 @@ void func_002FC710(s32 self) {
         func_003306D8(vec_set(x + 0.5f, y + 0.1f, 1.0f, 1.0f), M2C_FIELD(self, s32 *, 0x724), 0x80, depth + 0x23);
     }
     color = vec_set(1.0f, 1.0f, 1.0f, 1.0f); /* never used: the game has only the nop of vec_set here */
-    func_002FC0C0(self, vec_add(D_004D6DD0[0].v, vec_set(x, 0.0f, 0.015625f, 0.017857142f)), depth + 0xF, 128.0f);
+    func_002FC0C0(self, vec_add(D_004D6DD0[0].v, vec_set(x, 0.0f, 0.015625f, (8.0f / SCREEN_HEIGHT))), depth + 0xF, 128.0f);
 }

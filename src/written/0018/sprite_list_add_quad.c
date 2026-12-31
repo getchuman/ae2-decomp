@@ -1,4 +1,5 @@
 #include "gs_packet.h"
+#include "version.h"
 
 typedef struct {
     s32 texture;
@@ -25,7 +26,7 @@ void frame_memory_end(GsEntry *);
 #define VERTEX(i, a, b, c) \
     a = q->color[i]; \
     b = ((u64) q->uv[i][1] << 16) | q->uv[i][0]; \
-    y = q->xy[i][1] + 0x7200; \
+    y = q->xy[i][1] + ((2048 - SCREEN_HEIGHT / 2) * 16); \
     x = q->xy[i][0] + 0x7000; \
     c = ((u64) (u16) depth << 32) | (y << 16) | x;
 

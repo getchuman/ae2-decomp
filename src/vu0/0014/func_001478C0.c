@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "boss/boss_yellow.h"
@@ -81,9 +82,9 @@ void func_001478C0(BossYellow *self) {
     default:
         return;
     case 2:
-        temp_f12 = self->unk3D0 + self->atkDropAcc;
+        temp_f12 = self->unk3D0 + PER_FRAME(self->atkDropAcc);
         self->unk3D0 = temp_f12;
-        if (func_001385D0(temp_s1, temp_f12) != 0) {
+        if (func_001385D0(temp_s1, PER_FRAME(temp_f12)) != 0) {
             func_001490C0((s32) self, 0x1E);
             sound_play(self->unk370);
             vibration_play(M2C_FIELD((void *)D_004EEB30, s128 *, 0), 0);

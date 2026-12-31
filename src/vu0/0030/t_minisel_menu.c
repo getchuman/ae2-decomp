@@ -283,7 +283,7 @@ s32 t_minisel_menu(s32 unused, s32 unused2, Booth *self) {
         }
 #ifndef VERSION_SCPS_15025
         case 106:
-            if (self->menu.time >= 0x1F) {
+            if (self->menu.time >= FRAMES(0x1F)) {
                 self->menu.time = 0;
                 self->menu.mode = 100;
             }
@@ -298,11 +298,11 @@ s32 t_minisel_menu(s32 unused, s32 unused2, Booth *self) {
                 if (window_exists(self->menu.window)) {
                     window_close(self->menu.window);
                 }
-                fade_start(9, 0x78, vec_words(0, 2, 0, 0));
-                channel_set_volume(1, 0, 0x78);
+                fade_start(9, FRAMES(0x78), vec_words(0, 2, 0, 0));
+                channel_set_volume(1, 0, FRAMES(0x78));
                 sound_play(0x39);
             }
-            if (self->menu.time >= 0x79) {
+            if (self->menu.time >= FRAMES(0x79)) {
                 self->state = 7;
             }
             break;

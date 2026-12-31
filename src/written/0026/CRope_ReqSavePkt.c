@@ -32,7 +32,7 @@ void CRope_ReqSavePkt(s32 arg0, s32 arg1) {
         temp_s1 = ((f64) M2C_FIELD(arg1, f32 *, 0x20));
         debug_printf((s32) (void *)D_0051C418, temp_s3, temp_s2, temp_s1, ((f64) M2C_FIELD(arg1, f32 *, 0x24)), M2C_FIELD(arg1, u8 *, 0x30), M2C_FIELD(arg1, u8 *, 0x31));
         window_exists(handle);
-        record = win_memory_checked(handle, (s32) (void *)D_0051B9F0, BY_VERSION(0x2B58, 0x2A9E), (s32) (void *)D_0051C448);
+        record = win_memory_checked(handle, (s32) (void *)D_0051B9F0, EUROPE(BY_VERSION(0x2B58, 0x2A9E), 0x2B56), (s32) (void *)D_0051C448);
         count = M2C_FIELD(record, s32 *, 4);
         if (count < 0x4650) {
             position = vec_set(M2C_FIELD(arg1, f32 *, 0x10), M2C_FIELD(arg1, f32 *, 0x14), M2C_FIELD(arg1, f32 *, 0x20), M2C_FIELD(arg1, f32 *, 0x24));

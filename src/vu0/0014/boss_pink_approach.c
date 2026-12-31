@@ -30,6 +30,7 @@ extern s128 D_004EF440[];
 #include "script_stack.h"
 #include "boss/boss_pink.h"
 #include "game.h"
+#include "version.h"
 
 void boss_pink_approach(s32 arg0, BossPink *self) {
     s32 who = self->unk0;
@@ -65,7 +66,7 @@ void boss_pink_approach(s32 arg0, BossPink *self) {
             effect_make(D_004EF440[0], boss_place(who));
         }
         func_0014EDB0((s32) self);
-        if (D_003B20A0.frame % 120 == 0) {
+        if (D_003B20A0.frame % FRAMES(120) == 0) {
             if (self->unk46C == 0) {
                 off = random_below(2) != 0 ? 0x410 : 0x3E0;
                 boss_sound_play(who, M2C_FIELD((s32) self + off, s32 *, 0));
@@ -98,7 +99,7 @@ void boss_pink_approach(s32 arg0, BossPink *self) {
             } else {
                 self->unkC = 0;
             }
-            if (self->unkC >= 0xB) {
+            if (self->unkC >= FRAMES(0xA) + 1) {
                 self->unk8++;
             }
         }

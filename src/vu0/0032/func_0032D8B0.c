@@ -21,7 +21,7 @@ extern s128 D_005255D0;
 
 /* Makes a window for a text. */
 Handle func_0032D8B0(s128 name) {
-    Handle window = mes_make(name, vec_set(0.20703125f, 0.61160714f, 0.0f, 0.0f), vec_set(0.78515625f, 0.375f, 0.0f, 0.0f));
+    Handle window = mes_make(name, vec_set(0.20703125f, (274.0f / SCREEN_HEIGHT), 0.0f, 0.0f), vec_set(0.78515625f, (168.0f / SCREEN_HEIGHT), 0.0f, 0.0f));
 
     WinSetPos(&window, vec_set(0.007031f, 0.521607f, 0.0f, 0.0f));
     WinSetSize(&window, vec_set(0.960591f, 0.392767f, 0.0f, 0.0f));

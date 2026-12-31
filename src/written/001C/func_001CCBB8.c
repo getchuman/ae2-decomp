@@ -1,4 +1,5 @@
 #include "gs_packet.h"
+#include "version.h"
 
 f32 float_cos(f32);
 
@@ -17,9 +18,8 @@ static inline void fan_corner(GsEntry *p, f32 x, f32 y, s64 kind) {
 /* A corner on the spiral. */
 static inline void fan_point(GsEntry *p, f32 at) {
     f32 angle = at * 0x1.1d0158p+4f;
-    f32 radius = at * 0x1.204188p+0f;
-    f32 x = float_cos(angle) * 512.0f * radius;
-    f32 y = float_cos(angle - 0x1.921fb4p+0f) * 448.0f * radius;
+    f32 x = float_cos(angle) * 512.0f * (at * 0x1.204188p+0f);
+    f32 y = float_cos(angle - 0x1.921fb4p+0f) * SCREEN_HEIGHT * (at * 0x1.204188p+0f);
 
     fan_corner(p, x, y, 5);
 }

@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_red.h"
+#include "version.h"
 void boss_sound_play(s32, s32);
 void func_00137CF8(s32, s128, s32, s32);
 s32 boss_motion(s32);
@@ -87,7 +88,7 @@ void boss_red_intro(s32 arg0, BossRed *self) {
             if (boss_motion(who) == 0) {
                 cinema_bars_hide();
                 func_001610C0((s32) self, 1.0f, 20.0f, 20.0f);
-                self->unkC = 0x50;
+                self->unkC = FRAMES(0x50);
                 self->unk8++;
             }
         }

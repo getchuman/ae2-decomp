@@ -50,7 +50,7 @@ void WinProcPauseMenu(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         s32 n;
         WinSetGroupName((s32) &a, D_00519E10[0]);
         h = WinAllocLocalMem(a, 0x9A0);
-        n = win_memory_checked((s32) &h, (s32) D_00519E20, BY_VERSION(0xA06, 0x9B7), (s32) D_00519E30);
+        n = win_memory_checked((s32) &h, (s32) D_00519E20, EUROPE(BY_VERSION(0xA06, 0x9B7), 0x9F1), (s32) D_00519E30);
         M2C_FIELD(n, s128 *, 0) = D_00519E50[0];
         M2C_FIELD(n, AnyField *, 0x10).w = 0;
         M2C_FIELD(n, AnyField *, 0x14).f = 0.0f;

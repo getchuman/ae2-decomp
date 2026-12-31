@@ -54,7 +54,7 @@ typedef struct {
     u16 unk22AA;
     u8 pad22AC[0x400];
     s32 unk26AC;
-    u8 pad26B0[BY_VERSION(0x30, 0x1C)];
+    u8 pad26B0[US_ONLY(0x30, 0x1C)];
     s32 unk26E0;
     s32 unk26E4;
     s32 unk26E8;
@@ -254,14 +254,14 @@ void func_00233400(Dance *self) {
             f32 step;
 
 #ifndef VERSION_SCPS_15025
-            x = speed.f[0];
+            x = speed.f[EUROPE(0, 1)];
 #endif
             if (self->unk7C == 1) {
                 step = self->unk1C;
             } else {
                 step = *(f32 *) &self->table.unk0[2];
             }
-            step /= BY_VERSION(x, speed.f[0]);
+            step /= BY_VERSION(x, speed.f[EUROPE(0, 1)]);
             self->time += step;
             if (self->time > self->unk70) {
                 self->unk2284 = 2.2f;

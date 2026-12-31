@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "objects/bullet.h"
+#include "version.h"
 s32 sound_play_at(s32, s128, f32);
 s32 sound_find(s128);
 s32 effect_make_turned(s128, s128, s128, f32);
@@ -28,13 +29,13 @@ s32 bullet_step(s32 arg0, Bullet *arg1) {
         return 1;
     }
     if (config->grav != 0.0f) {
-        arg1->unk60.v = vec_add_to_y(arg1->unk60.v, -config->grav);
-        arg1->unk50.v = vec_normalize(arg1->unk60.v);
-        arg1->unk60.v = vec_scale(arg1->unk50.v, config->vel);
+        arg1->unk60.v = vec_add_to_y(arg1->unk60.v, PER_FRAME(-config->grav));
+        M2C_FIELD((s32) arg1, s128 *, 0x50) = vec_normalize(arg1->unk60.v);
+        arg1->unk60.v = vec_scale(arg1->unk50.v, PER_FRAME(config->vel));
     }
     arg1->unk40.v = arg1->unk30.v;
     M2C_FIELD((s32) arg1, s128 *, 0x30) = vec_add(arg1->unk30.v, arg1->unk60.v);
-    arg1->unk70 += config->pitch;
+    arg1->unk70 += PER_FRAME(config->pitch);
     hit = map_hit_line(arg1->unk40.v, arg1->unk30.v, &at, &dir, 3, 0);
     if (hit != 0) {
         s32 name;

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 extern s128 D_00511D50[];
 s32 minion_enter_state(s32, s32);
@@ -53,10 +54,10 @@ s32 minion_attack_tank2(s32 arg0) {
         return minion_next_step(arg0);
     }
     if (state == 1) {
-        f32 t = func_001E7510(arg0) + 0.003f;
+        f32 t = func_001E7510(arg0) + PER_FRAME(0.003f);
 
-        if (t > M2C_FIELD(info, f32 *, 0x168)) {
-            func_001E7518(arg0, M2C_FIELD(info, f32 *, 0x168));
+        if (t > PER_FRAME(M2C_FIELD(info, f32 *, 0x168))) {
+            func_001E7518(arg0, PER_FRAME(M2C_FIELD(info, f32 *, 0x168)));
             return minion_next_step(arg0);
         }
         func_001E7518(arg0, t);
@@ -75,12 +76,12 @@ s32 minion_attack_tank2(s32 arg0) {
         other = player_first();
         way = vec_sub(M2C_FIELD(other, s128 *, 0x10), body_place(who));
         if (vec_x(vec_length(way)) > 25.0f) {
-            func_001E9010(arg0, vec_with_length(way, M2C_FIELD(info, f32 *, 0x16C)));
+            func_001E9010(arg0, vec_with_length(way, PER_FRAME(M2C_FIELD(info, f32 *, 0x16C))));
         }
         minion_attack_tank2_hit(arg0, work);
         M2C_FIELD(work, s32 *, 8)--;
     } else {
-        f32 t = func_001E7510(arg0) - 0.003f;
+        f32 t = func_001E7510(arg0) - PER_FRAME(0.003f);
 
         if (!(t > 0.0f)) {
             func_001E7518(arg0, 0.0f);

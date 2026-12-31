@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "packed_move.h"
 #include "packed_axis.h"
@@ -40,6 +41,8 @@ s32 monkey_mgun_update(s32 arg0, s32 arg1) {
     f32 matrix[16] __attribute__((aligned(16)));
     s128 turn;
     /* Matching device: preserve the direction vector between matrix applications. */
+    f32 one;
+    f32 minusOne;
     f32 wave;
     f32 angle;
     s128 copy;
@@ -57,7 +60,6 @@ s32 monkey_mgun_update(s32 arg0, s32 arg1) {
     s32 owner;
     s32 frame;
     s32 count;
-    s32 nextPhase;
     s32 result;
     s32 counter;
 
@@ -91,8 +93,7 @@ block_5:
     if (monkey_task_has_child(arg0) != 0) {
         goto block_53;
     }
-    nextPhase = 1;
-    monkey_task_set_step(arg0, nextPhase);
+    monkey_task_set_step(arg0, 1);
     return monkey_mgun_update(arg0, arg1);
 block_9:
     if (phase != 1) {
@@ -107,8 +108,7 @@ block_14:
     if (monkey_task_has_child(arg0) != 0) {
         goto block_53;
     }
-    nextPhase = 2;
-    monkey_task_set_step(arg0, nextPhase);
+    monkey_task_set_step(arg0, 2);
     return monkey_mgun_update(arg0, arg1);
 block_18:
     if (phase != 2) {
@@ -117,8 +117,7 @@ block_18:
     body_set_motion(model, M2C_FIELD(stats, s128 *, 0x2A0));
     M2C_FIELD(work, s32 *, 0x84) = 0;
     M2C_FIELD(work, s32 *, 0x80) = effect_make(M2C_FIELD((void *)D_004E5DF0, s128 *, 0), mat_apply((void *)func_002087A8(M2C_FIELD(parts, s32 *, 0x14)), vec_unit_w()));
-    nextPhase = phase + 1;
-    monkey_task_set_step(arg0, nextPhase);
+    monkey_task_set_step(arg0, phase + 1);
     return monkey_mgun_update(arg0, arg1);
 block_23:
     if (phase != 3) {
@@ -126,12 +125,21 @@ block_23:
     }
     frame = M2C_FIELD(work, s32 *, 0x84) + 1;
     M2C_FIELD(work, s32 *, 0x84) = frame;
-    if (frame < M2C_FIELD(info, s32 *, 0x2B0)) {
+    if (frame < FRAMES_DOWN(M2C_FIELD(info, s32 *, 0x2B0))) {
         memset((s32) matrix, 0, 0x40);
-        matrix[2] = 1.0f;
-        matrix[5] = -1.0f;
-        matrix[8] = 1.0f;
-        matrix[15] = 1.0f;
+        /* matching device: both sides of this test do the same, so it is not in the program. That the two numbers were set in two places is an
+           inference: with it, and with the two equal endings below, the registers are the ones of the game in every version. */
+        if (work) {
+            one = 1.0f;
+            minusOne = -1.0f;
+        } else {
+            one = 1.0f;
+            minusOne = -1.0f;
+        }
+        matrix[2] = one;
+        matrix[8] = one;
+        matrix[15] = one;
+        matrix[5] = minusOne;
         if (!(arg1 & 0x10)) {
             goto block_32;
         }
@@ -157,7 +165,7 @@ block_23:
     block_32:
     block_33:
         angle = M2C_FIELD(info, f32 *, 0x2A8) * 0.017453291f;
-        wave = float_cos((M2C_FIELD(info, f32 *, 0x2AC) * 6.2831851f * ((1.0f / (f32) M2C_FIELD(info, s32 *, 0x2B0)) * (f32) M2C_FIELD(work, s32 *, 0x84))) - 1.5707963f);
+        wave = float_cos((M2C_FIELD(info, f32 *, 0x2AC) * 6.2831851f * ((1.0f / (f32) FRAMES_DOWN(M2C_FIELD(info, s32 *, 0x2B0))) * (f32) M2C_FIELD(work, s32 *, 0x84))) - 1.5707963f);
         matrix_push();
         *matrix_top() = *(Matrix *) (s32) (work + 0);
         matrix_rotate_y(angle * wave);
@@ -165,8 +173,7 @@ block_23:
         matrix_pop();
         goto block_53;
     }
-    nextPhase = 4;
-    monkey_task_set_step(arg0, nextPhase);
+    monkey_task_set_step(arg0, 4);
     return monkey_mgun_update(arg0, arg1);
 block_36:
     if (phase != 4) goto inactive;
@@ -199,17 +206,14 @@ block_45:
         goto block_53;
     }
     if (M2C_FIELD(work, s32 *, 0x88) > 0) {
-        goto block_48;
+        monkey_task_set_step(arg0, 0);
+        return monkey_mgun_update(arg0, arg1);
     }
-    nextPhase = phase + 1;
-    goto block_51;
-block_48:
-    nextPhase = 0;
-    monkey_task_set_step(arg0, nextPhase);
-    return monkey_mgun_update(arg0, arg1);
-block_51:
-
-    monkey_task_set_step(arg0, nextPhase);
+    if (M2C_FIELD(work, s32 *, 0x88) == 0) { /* matching device: see above */
+        monkey_task_set_step(arg0, phase + 1);
+        return monkey_mgun_update(arg0, arg1);
+    }
+    monkey_task_set_step(arg0, phase + 1);
     return monkey_mgun_update(arg0, arg1);
 block_53:
     func_001E0D18(body, 4);

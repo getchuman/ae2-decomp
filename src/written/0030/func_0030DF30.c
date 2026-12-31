@@ -7,6 +7,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "mat_translate_value.h"
+#include "version.h"
 
 void mat_from_angles(void *, s128);
 int func_001D2D68(s128, s128, void *, void *);
@@ -146,7 +147,7 @@ void func_0030D670(int id, void *obj) {
                 }
             }
         }
-        if (F(int, 0x418)++ >= 61) {
+        if (F(int, 0x418)++ >= FRAMES(61)) {
             if (MODE == 4) STATE = 3;
             else if (!func_0030EE58(obj)) STATE = 4;
             else F(int, 0x418) = 0;

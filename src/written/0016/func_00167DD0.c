@@ -1,6 +1,7 @@
 #include "vu0.h"
 #include "m2c_macros.h"
 #include "boss/boss_bigyel.h"
+#include "version.h"
 
 s128 player_place(void);
 s128 name_table_value(s32, s128);
@@ -31,7 +32,7 @@ void func_00167DD0(BossBigyel *state, f32 scale) {
     s128 move;
     s32 count, i;
 
-    move = vec_scale(direction_between(player_place(), center), scale);
+    move = vec_scale(direction_between(player_place(), center), PER_FRAME(scale));
     state->unkB90.v = vec_add(state->unkB90.v, move);
     func_0017EB70(vec_scale(direction_between(shot_position(6), center), scale));
     func_0013AD48(actor, left, right, state->breathDist);

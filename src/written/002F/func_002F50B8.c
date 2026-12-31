@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "futsaru_records.h"
 
 void func_002F9C08(s32, s32);
 void func_002F9EA0(s32, s32, void *);
@@ -38,7 +39,7 @@ void func_002F50B8(void *arg0) {
     void *entry;
 
     if (M2C_FIELD(D_00535A80, s32 *, 0xA0) != 0 && M2C_FIELD(D_00535A80, s32 *, 0xA0) != 2) {
-        src = D_00535A80 + 0x2AA20;
+        src = D_00535A80 + AFTER_RECORDS(0x2AA20);
         for (i = 0; i < 5; i++, src += 0x130) {
             entry = arg0 + 0x1AC0 + i * 0x50;
             count = 0;

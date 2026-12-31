@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "boss/boss_pink.h"
+#include "version.h"
 
  boss_sound_play(temp_s0, var_a1);
 void func_00137CF8(s32, s128, s32, s32);
@@ -82,7 +83,7 @@ void boss_pink_intro(s32 arg0, BossPink *self) {
         }
         if (boss_motion(temp_s1) == 0) {
             cinema_bars_hide();
-            self->unkC = 0x50;
+            self->unkC = FRAMES(0x50);
             M2C_FIELD((s32) self, u32 *, 8) = 6U;
             return;
         }
@@ -90,7 +91,7 @@ void boss_pink_intro(s32 arg0, BossPink *self) {
     case 5:
         func_00137D28(temp_s1, self->unk2D0, 1, 0.7f);
         boss_sound_play(temp_s1, self->unk424);
-        self->unkC = 0xB4;
+        self->unkC = FRAMES(0xB4);
         M2C_FIELD((s32) self, u32 *, 8) = (u32) (M2C_FIELD((s32) self, u32 *, 8) + 1);
         return;
     case 6:

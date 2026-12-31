@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "globals/D_005DF420.h"
 #include "game.h"
+#include "version.h"
 typedef struct { u8 p[0x58]; s8 on; u8 q[0x77]; } Slot;
 s128 item_message(Slot *, s32, s128);
 void func_00327198(s32);
@@ -42,7 +43,7 @@ s128 items_message(u32 arg0) {
             {
                 D_005DF420.unk8 = 0;
             }
-            D_005DF420.unk4 = float_min(3.0f * (0.008333333f * D_005DF420.unk0), 10.0f);
+            D_005DF420.unk4 = float_min(3.0f * ((1.0f / FRAMES(120)) * D_005DF420.unk0), 10.0f);
         }
         for (tmp39 = 0; tmp39 < 3; tmp39++)
         {

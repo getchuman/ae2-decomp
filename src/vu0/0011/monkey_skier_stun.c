@@ -99,7 +99,7 @@ s32 monkey_skier_trace_update(s32 self, s32 events) {
     if (step == 0) {
         monkey_task_run(self, events);
         if (monkey_task_has_child(self) == 0) {
-            move_path_step(work->path, param->speed * 16.0f);
+            move_path_step(work->path, param->speed * PER_FRAME(16.0f));
             monkey_task_set_step(self, 1);
             return monkey_skier_trace_update(self, events);
         }
@@ -139,12 +139,12 @@ s32 monkey_skier_trace_update(s32 self, s32 events) {
         at = find_ground(at, 35.0f);
         body_set_place(mover, at);
         body_set_direction(mover, way);
-        near = param->speed * 16.0f;
+        near = param->speed * PER_FRAME(16.0f);
         rate = 1.25f;
         if (!(left < near)) {
             rate = 1.0f;
         }
-        BY_VERSION(move_path_advance, move_path_step)(work->path, work->speed * rate);
+        US_ONLY(move_path_advance, move_path_step)(work->path, work->speed * rate);
         effect_cont_set_place(work->effect, at);
         func_001923C0(work->effect, vec_normalize_xz(way));
         if (work->sound != 0) {
@@ -191,8 +191,8 @@ s32 monkey_skier_trace_update(s32 self, s32 events) {
         } else {
             monkey_task_run(self, events);
             if (monkey_task_has_child(self) == 0) {
-                work->gain = ((Param *) monkey_get_profile(owner))->gain;
-                work->limit = ((Param *) monkey_get_profile(owner))->speed;
+                work->gain = PER_FRAME(((Param *) monkey_get_profile(owner))->gain);
+                work->limit = PER_FRAME(((Param *) monkey_get_profile(owner))->speed);
                 monkey_task_set_step(self, 1);
                 return monkey_skier_trace_update(self, events);
             }

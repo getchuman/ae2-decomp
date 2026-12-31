@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "futsaru_records.h"
 extern s32 D_00535A80;
 void func_00281BC8(s32, s32, f32);
 
@@ -14,7 +15,7 @@ void func_002F9D50(u32 arg0) {
 
     s32 k = M2C_FIELD(arg0, s32 *, 0x88);
     s32 n = func_00318088(arg0) - 1;
-    s32 h = M2C_FIELD(((k * 0x15790) + (n * 0x130)) + D_00535A80, s32 *, 0x153A8);
+    s32 h = M2C_FIELD(((k * AFTER_RECORD(0x15790)) + (n * 0x130)) + D_00535A80, s32 *, AFTER_RECORD(0x153A8));
     u32 now = func_00281C10(h);
     switch (func_003189C0(arg0))
     {

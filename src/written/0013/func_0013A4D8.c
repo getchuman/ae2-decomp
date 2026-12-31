@@ -1,7 +1,15 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 
 void func_0013A4D8(s32 state, f32 speed, f32 distance, f32 accel, f32 time) {
+#ifdef VERSION_SCES_50885
+    speed = PER_FRAME(speed);
+    distance = PER_FRAME(distance);
+    if (time > 0.0f) {
+        time = (time * 50.0f + 49.0f) * (1.0f / 60.0f);
+    }
+#endif
     if ((speed == 0.0f) && (accel == 0.0f) && (time == 0.0f)) {
         speed = 0.0f;
     } else if ((distance == 0.0f) && (time == 0.0f)) {

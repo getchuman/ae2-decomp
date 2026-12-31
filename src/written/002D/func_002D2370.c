@@ -57,7 +57,7 @@ block_2:
     if (previous == current) available = 1;
     flags = available & 0x10;
     if (next != current) flags = available;
-    func_003015C0(arg0, vec_set(temp_f21 + 0.0703125f, 0.075892851f, 1.0f, 1.0f), 0, flags, 0xC9, 0.83203125f);
+    func_003015C0(arg0, vec_set(temp_f21 + 0.0703125f, (34.0f / SCREEN_HEIGHT), 1.0f, 1.0f), 0, flags, 0xC9, 0.83203125f);
 done:
     return 1;
 }

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s128 object_position(void *);
 s32 func_001DA8C8(s32);
@@ -71,7 +72,7 @@ s128 t_exp_step(s32 arg0, s32 arg1, s128 unused) {
         case 1:
             t_exp_move_parts(arg0, arg1);
             temp_a2 = M2C_FIELD(arg1, s32 *, 0x424);
-            if (temp_a2 < 0x3C) {
+            if (temp_a2 < FRAMES(0x3C)) {
                 t_exp_show_parts(arg0, arg1, temp_a2 & 2);
             }
             if (M2C_FIELD(arg1, s32 *, 0x424) < 0) {

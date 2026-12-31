@@ -4,6 +4,7 @@
 
 #include "float_minmax.h"
 #include "vu0.h"
+#include "version.h"
 extern float fabsf(float);
 s128 direction_between(s128, s128);
 f32 distance_between(s128, s128);
@@ -21,7 +22,7 @@ void func_0013BD80(s32 arg0) {
     goal = M2C_FIELD(arg0, f32 *, 0x60);
     if (now != goal) {
         delta = goal - now;
-        step = M2C_FIELD(arg0, f32 *, 0x6C);
+        step = PER_FRAME(M2C_FIELD(arg0, f32 *, 0x6C));
         if (3.1415926f < delta) {
             delta -= 6.2831851f;
         }
@@ -53,6 +54,7 @@ void func_0013BD80(s32 arg0) {
     } else {
         speed = 0.4f;
     }
+    speed = PER_FRAME(speed);
     if (float_abs(M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x68)) > speed) {
         if (M2C_FIELD(arg0, f32 *, 0x48) < M2C_FIELD(arg0, f32 *, 0x68)) {
             M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x48) + speed;
@@ -73,6 +75,7 @@ void func_0013BD80(s32 arg0) {
     } else {
         speed = 0.4f;
     }
+    speed = PER_FRAME(speed);
     if (float_abs(M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x64)) > speed) {
         if (M2C_FIELD(arg0, f32 *, 0x44) < M2C_FIELD(arg0, f32 *, 0x64)) {
             M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x44) + speed;
@@ -104,6 +107,7 @@ void func_0013BD80(s32 arg0) {
                 }
             }
         }
+        speed = PER_FRAME(speed);
         M2C_FIELD(arg0, s128 *, 0x10) = vec_add(M2C_FIELD(arg0, s128 *, 0x10), vec_scale(direction, speed));
         return;
     }

@@ -5,6 +5,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -144,12 +145,12 @@ void func_0024A950(Picture *self) {
     if (vec_equal(self->name, D_0051A990[0])) {
         sprite->unk88 = second * -0.012217302f;
         sprite->unk8C = 0.0f;
-        sprite->unk30 = vec_set(self->scale.f[0] * (third * 0.01f + 1.01f) / D_003B20A0.width_ratio, self->scale.f[1] * (first * 0.015f + 1.041f), 0.0f, 0.0f);
+        sprite->unk30 = vec_set(self->scale.f[0] * (third * 0.01f + 1.01f) / D_003B20A0.width_ratio, EUROPE(self->scale.f[1] * (first * 0.015f + 1.041f), self->scale.f[1] * (first * 0.015f + 1.041f) * (448.0f / SCREEN_HEIGHT)), 0.0f, 0.0f);
     } else {
 #ifndef VERSION_SCPS_15025
         sprite->unk88 = 0.0f;
         sprite->unk8C = 0.0f;
 #endif
-        sprite->unk30 = vec_set(self->scale.f[0] / D_003B20A0.width_ratio, self->scale.f[1], 0.0f, 0.0f);
+        sprite->unk30 = vec_set(self->scale.f[0] / D_003B20A0.width_ratio, EUROPE(self->scale.f[1], self->scale.f[1] * (448.0f / SCREEN_HEIGHT)), 0.0f, 0.0f);
     }
 }

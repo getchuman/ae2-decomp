@@ -54,7 +54,7 @@ void t_gallery_title_draw(s32 arg0, s32 arg1, s32 arg2) {
         set_colors(p, color_set(128.0f, 128.0f, 128.0f, 128.0f));
         set_rect(p, 0xFF8, (u16) D_004D7150[arg1].y * 0x10 + 8, 0xFF0, 0x200);
         p->unk10 = vec_set(BY_VERSION(low_float(at), x - D_004D7150[arg1].unk8 * 12 * 0.001953125f), M2C_FIELD(arg0, f32 *, 0x740), 0.0f, 0.0f);
-        p->unk30 = vec_set(w * 0.4980469f, h * 32.0f * 0.0022321428f, 0.0f, 0.0f);
+        p->unk30 = vec_set(w * 0.4980469f, h * 32.0f * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         p->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     }
 }

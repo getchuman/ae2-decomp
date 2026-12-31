@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 s32 texture_find(s128);
 
@@ -30,7 +31,7 @@ void func_002F3620(f32 fparg0, f32 fparg1, s128 arg0, f32 fparg2, f32 fparg3, f3
     temp_v0_3->unk86 = 0x3F0;
     tmp20 = vec_set(fparg0, fparg1_, 0.0f, 0.0f);
     ((VecUnion *) &temp_v0_3->unk10)->v = tmp20;
-    tmp20 = vec_set((fparg3 * 0.072265625f) / D_003B20A0.width_ratio, fparg3 * 0.08258928f, 0.0f, 0.0f);
+    tmp20 = vec_set((fparg3 * 0.072265625f) / D_003B20A0.width_ratio, fparg3 * EUROPE(0.08258928f, 0.072265625f), 0.0f, 0.0f);
     ((VecUnion *) &temp_v0_3->unk30)->v = tmp20;
     tmp67_9 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &temp_v0_3->unk50)->v = tmp67_9;

@@ -35,7 +35,7 @@ void WinProcDance(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     switch (win_message_id((s32) &a, (s32) D_003EE2F0, arg1, arg2, 7)) {
     case 2: {
         h = WinAllocLocalMem(a, 0x340);
-        dance_create(win_memory_checked((s32) &h, (s32) D_005136C0, BY_VERSION(0x1479, 0x13D9), (s32) D_00513F08));
+        dance_create(win_memory_checked((s32) &h, (s32) D_005136C0, EUROPE(BY_VERSION(0x1479, 0x13D9), 0x13F5), (s32) D_00513F08));
         break;
     }
     case 0: {

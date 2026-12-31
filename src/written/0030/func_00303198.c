@@ -2,6 +2,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u8 unk0[0x3F0];
@@ -80,14 +81,14 @@ void func_00303198(Menu *menu, s32 layer) {
     top = 0.0f;
     shift = menu->selected < 9 ? 0.033203125f : 0.0f;
     sprintf(text, D_00535B50, menu->selected + 1);
-    func_00303680(x + shift + scroll, y + top, w * 20.0f * 0.001953125f, h * 24.0f * 0.0022321428f, -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 101);
+    func_00303680(x + shift + scroll, y + top, w * 20.0f * 0.001953125f, h * 24.0f * EUROPE(0.0022321428f, 0.001953125f), -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 101);
     column = row = 0.0f;
     j = 0;
     for (i = 0; i < count; i++) {
         if (func_00302020(menu->unk3F0, i)) {
             shift = i < 9 ? 0.033203125f : 0.0f;
             sprintf(text, D_00535B50, i + 1);
-            func_00303680(cellX + shift + scroll + column, cellY + top + row, 0.0390625f, 0.053571426f, -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), layer + 2);
+            func_00303680(cellX + shift + scroll + column, cellY + top + row, 0.0390625f, EUROPE(0.053571426f, 0.046875f), -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), layer + 2);
         }
         column += cellW;
         if (++j >= columns) {
@@ -115,7 +116,7 @@ void func_00303198(Menu *menu, s32 layer) {
     sprite->unkC = texture_find(menu->name);
     set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
     ((VecUnion *) &sprite->unk10)->v = vec_set(scroll + 0.5f, 0.5f, 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(1.0f / D_003B20A0.width_ratio, 1.0f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(1.0f / D_003B20A0.width_ratio, EUROPE(1.0f, 0.876953125f), 0.0f, 0.0f);
     sprite->unk80 = 8;
     sprite->unk82 = 8;
     sprite->unk84 = 0x2000;

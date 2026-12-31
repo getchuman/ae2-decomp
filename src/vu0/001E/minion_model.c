@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -61,8 +62,8 @@ void minion_kind_init(s32 owner, Thing *thing, Place *place, s128 name) {
         place_sound(place, D_00511FA0[0].v, object_position(owner));
     } else if (vec_equal(name, D_00511FB0[0].v)) {
         place->start = place->end = vec_set(0.0f, 0.0f, 0.0f, 1.0f);
-        place->turn[0] = quat_axis_angle(vec_only_x(1.0f), 0.2f);
-        place->turn[1] = quat_axis_angle(vec_only_z(1.0f), 0.33f);
+        place->turn[0] = quat_axis_angle(vec_only_x(1.0f), PER_FRAME(0.2f));
+        place->turn[1] = quat_axis_angle(vec_only_z(1.0f), PER_FRAME(0.33f));
     } else if (vec_equal(name, D_00511FC0[0].v)) {
         place_sound(place, D_00511FD0[0].v, object_position(owner));
     } else if (vec_equal(name, D_00511FE0[0].v)) {

@@ -1,4 +1,5 @@
 #include "gs_packet.h"
+#include "version.h"
 
 s32 frame_memory_alloc(s32);
 void func_001CD030(s32 *, s32 (*)(s32));
@@ -37,7 +38,7 @@ void func_001CD960(void) {
     packet_close((s32) q, 1);
     x = func_0019FA48();
     y = func_0019FA30();
-    for (i = 0; i < 0x70; i++, x++, y++) {
+    for (i = 0; i < (SCREEN_HEIGHT / 4); i++, x++, y++) {
         p = (GsEntry *) packet_open_direct(0x13);
         p->l[0] = 0x1000000000008002LL;
         p->l[1] = 0xE;

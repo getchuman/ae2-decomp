@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct Effect Effect;
@@ -339,17 +340,37 @@ static inline f32 far_to(s128 from, s128 to) {
 
 /* Turns towards a direction and goes ahead. */
 static inline void walk(Robot *self, Settings *settings, s128 way) {
-    self->direction.v = func_00184640(way, self->direction.v, settings->walk.turn);
-    self->push.v = vec_limit(vec_add(self->push.v, vec_scale(self->direction.v, settings->walk.push)), settings->walk.push);
-    self->speed.v = vec_limit(vec_add(self->speed.v, self->push.v), settings->walk.speed);
+    self->direction.v = func_00184640(way, self->direction.v, PER_FRAME(settings->walk.turn));
+    {
+        s128 step = vec_scale(self->direction.v, PER_FRAME(settings->walk.push));
+
+        self->push.v = vec_limit(vec_add(self->push.v, step), PER_FRAME(settings->walk.push));
+    }
+    self->speed.v = vec_limit(vec_add(self->speed.v, self->push.v), PER_FRAME(settings->walk.speed));
+    self->position.v = vec_add(self->position.v, self->speed.v);
+}
+
+/* The same. Only here the European version leaves the strength of the push as it is. */
+static inline void walk_on(Robot *self, Settings *settings, s128 way) {
+    self->direction.v = func_00184640(way, self->direction.v, PER_FRAME(settings->walk.turn));
+    {
+        s128 step = vec_scale(self->direction.v, settings->walk.push);
+
+        self->push.v = vec_limit(vec_add(self->push.v, step), PER_FRAME(settings->walk.push));
+    }
+    self->speed.v = vec_limit(vec_add(self->speed.v, self->push.v), PER_FRAME(settings->walk.speed));
     self->position.v = vec_add(self->position.v, self->speed.v);
 }
 
 /* The same, in an attack. */
 static inline void attack(Robot *self, Settings *settings, s128 way) {
-    self->direction.v = func_00184640(way, self->direction.v, settings->attack.turn);
-    self->push.v = vec_limit(vec_add(self->push.v, vec_scale(self->direction.v, settings->attack.push)), settings->attack.push);
-    self->speed.v = vec_limit(vec_add(self->speed.v, self->push.v), settings->attack.speed);
+    self->direction.v = func_00184640(way, self->direction.v, PER_FRAME(settings->attack.turn));
+    {
+        s128 step = vec_scale(self->direction.v, PER_FRAME(settings->attack.push));
+
+        self->push.v = vec_limit(vec_add(self->push.v, step), PER_FRAME(settings->attack.push));
+    }
+    self->speed.v = vec_limit(vec_add(self->speed.v, self->push.v), PER_FRAME(settings->attack.speed));
     self->position.v = vec_add(self->position.v, self->speed.v);
 }
 
@@ -518,7 +539,7 @@ void saru_usi_run_state(Robot *self, void *motion) {
         s128 player = player_first()->position;
 
         if (body->time > 210.0f) {
-            walk(self, settings, way_to(self->position.v, player));
+            walk_on(self, settings, way_to(self->position.v, player));
         } else {
             slow_down(self, settings->brake22);
         }

@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -272,7 +273,7 @@ void player_swim_update(Actor *self) {
         player_jump(self, 2);
         player_start_motion(self, 9, 1.0f, 0);
         self->unkFE4 = 0;
-        self->unkFE8 = 0x3C;
+        self->unkFE8 = FRAMES(0x3C);
         self->unkA08 = 0.8f;
         self->unkA30.v = (s128) 0;
         effect_set_floor(effect_make(D_0051F600.q, vec_with_y(self->position.v, self->unkA20 + 0.99999995f)), self->unkA20 + 0.49999998f);
@@ -326,7 +327,7 @@ void player_swim_update(Actor *self) {
             self->speed.f[1] = 0.0f;
         }
         blend = D_00535940 + 0.25f;
-        self->unk964 = 0x11;
+        self->unk964 = FRAMES(0x11);
     } else {
         self->speed.f[0] *= 0.9f;
         self->speed.f[2] *= 0.9f;
@@ -357,7 +358,7 @@ void player_swim_update(Actor *self) {
         if (dives && !floats) {
             f32 rise = self->unk3CC;
 
-            self->unk964 = 0x11;
+            self->unk964 = FRAMES(0x11);
             turn = -1.0f;
             rate = 0.08726645f;
             low = -0.8726645f;

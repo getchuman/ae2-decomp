@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "version.h"
 
 f32 float_cos(f32);
 void func_00323C98(f32, f32, s128, s32);
@@ -37,7 +38,7 @@ void func_003239C8(s32 arg0) {
     M2C_FIELD(arg0, f32 *, 0x26C) += (1.0f - M2C_FIELD(arg0, f32 *, 0x26C)) * 0.25f;
     c = 0x80 - d;
     func_00323C98(M2C_FIELD(arg0, f32 *, 0x254), M2C_FIELD(arg0, f32 *, 0x250), M2C_FIELD(arg0, s128 *, 0x1A0), ((s32) (M2C_FIELD(arg0, f32 *, 0x26C) * 128.0f) << 0x18) | (d + 0x80) | ((c << 8) | (c << 0x10)));
-    if (++M2C_FIELD(arg0, s32 *, 0x264) > 0x5A) {
+    if (++M2C_FIELD(arg0, s32 *, 0x264) > FRAMES(0x5A)) {
         M2C_FIELD(arg0, s32 *, 0x264) = 0;
     }
 }

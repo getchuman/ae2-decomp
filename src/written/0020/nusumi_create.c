@@ -4,6 +4,7 @@
 #include "m2c_macros.h"
 #include "objects/nusumi.h"
 #include "game.h"
+#include "version.h"
 
 s128 object_position(s32);
 s128 object_direction(s32);
@@ -67,12 +68,12 @@ s32 nusumi_create(s32 object, Nusumi *self) {
     self->unk20 = 0;
     func_002056A0((s32) self);
     self->unk30.v = 0;
-    self->unk40 = -1;
-    self->unk4C = D_00534570;
-    self->unk70 = (s32)func_00205BC0;
     self->unk44 = 0;
     self->unk48 = 0;
+    self->unk40 = -1;
+    self->unk4C = FRAMES_DOWN(D_00534570);
     self->unk74 = 0;
+    self->unk70 = (s32)func_00205BC0;
     self->unk78 = (s32) self + 0x80;
     return 0;
 }

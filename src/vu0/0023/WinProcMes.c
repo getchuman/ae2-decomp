@@ -138,7 +138,7 @@ void func_00237130(void *);
 s32 WinProcMes(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_0048BDF0, message, kind, BY_VERSION(29, 20))) {
     case 2: {
-        Mes *self = win_memory_checked(WinAllocLocalMem(window, sizeof(Mes)), D_00535528, BY_VERSION(0x557, 0x476), D_00518FD0);
+        Mes *self = win_memory_checked(WinAllocLocalMem(window, sizeof(Mes)), D_00535528, EUROPE(BY_VERSION(0x557, 0x476), 0x556), D_00518FD0);
 #ifdef VERSION_SCPS_15025
         f32 zero;
 #endif

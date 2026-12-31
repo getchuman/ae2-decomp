@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "script_stack.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -193,7 +194,7 @@ void func_00356298(Boss *self, Motion *motion) {
         vec_x(vec_dot(way, self->direction.v));
         way = vec_scale(self->direction.v, 0.1f);
         self->push = vec_limit(vec_add(self->push, way), 0.1f);
-        self->speed = vec_limit(vec_add(self->speed, self->push), settings->speed);
+        self->speed = vec_limit(vec_add(self->speed, self->push), PER_FRAME(settings->speed));
         func_003559D0(self);
         if (func_00184BF0(motion)) {
             if (work->unk78 > 0) {
@@ -248,7 +249,7 @@ void func_00356298(Boss *self, Motion *motion) {
 
         self->direction.v = func_00184640(way, self->direction.v, 0.04f);
         vec_x(vec_dot(way, self->direction.v));
-        way = vec_scale(self->direction.v, settings->pull);
+        way = vec_scale(self->direction.v, PER_FRAME(settings->pull));
         self->push = vec_limit(vec_add(self->push, way), 0.1f);
         self->speed = vec_limit(vec_add(self->speed, self->push), 0.3f);
         func_003559D0(self);

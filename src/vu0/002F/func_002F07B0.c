@@ -254,7 +254,7 @@ s32 func_002F07B0(Screen *self) {
             break;
         case 5:
             side->texts[swap.of[i]] = mes_make(D_004D6830[swap.of[i]], vec_set(i * 0.533f + 0.05f, 0.5f, 0.0f, 0.0f), vec_set(0.4f, 0.4f, 0.0f, 0.0f));
-            func_00238B08(side->texts[swap.of[i]], 600);
+            func_00238B08(side->texts[swap.of[i]], FRAMES(600));
             if (i == 0) {
                 mes_read_dvt(side->texts[swap.of[i]], D_00521CB0);
             } else {

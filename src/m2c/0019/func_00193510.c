@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
@@ -25,27 +26,27 @@ void func_00193510(void) {
         p[6].l[1] = 5;
         p[4].l[1] = 0x43;
         p[5].l[1] = 3;
-        p[6].l[0] = 0x72007000;
+        p[6].l[0] = SCREEN_TOP << 16 | 0x7000;
         p[7].l[1] = 3;
         switch (i) {
             case 0:
                 p[5].l[0] = 0;
-                p[7].l[0] = 0x1C002000;
+                p[7].l[0] = SCREEN_HEIGHT << 20 | 0x2000;
                 break;
             case 1:
                 p[5].l[0] = 0x10;
-                p[7].l[0] = 0x1C002010;
+                p[7].l[0] = SCREEN_HEIGHT << 20 | 0x2010;
                 break;
             case 2:
                 p[5].l[0] = 0x100000;
-                p[7].l[0] = 0x1C102000;
+                p[7].l[0] = (SCREEN_HEIGHT + 1) << 20 | 0x2000;
                 break;
             case 3:
                 p[5].l[0] = 0x100010;
-                p[7].l[0] = 0x1C102010;
+                p[7].l[0] = (SCREEN_HEIGHT + 1) << 20 | 0x2010;
                 break;
         }
-        p[8].l[0] = 0x8E009000LL;
+        p[8].l[0] = (s64) SCREEN_BOTTOM << 16 | 0x9000;
         p[8].l[1] = 5;
         packet_close((s32) (&p[9]), 1);
     }

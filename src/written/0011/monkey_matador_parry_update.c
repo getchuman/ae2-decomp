@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "script_stack.h"
+#include "version.h"
 
 f32 float_cos(f32);
 s128 func_001DA980(s32, s32, s128);
@@ -25,9 +26,9 @@ s32 monkey_matador_parry_update(s32 arg0, s32 flags) {
 
     if (flags & 2) return 2;
     if (M2C_FIELD(work, s32 *, 0x24) == 1) {
-        t = float_cos(float_min((f32) frame * 0.0625f, 1.0f) * 1.5707963f - 1.5707963f);
+        t = float_cos(float_min((f32) frame * EUROPE(0.0625f, 0x1.3b13bp-4f), 1.0f) * 1.5707963f - 1.5707963f);
     } else {
-        t = (float_cos(float_min((f32) frame * 0.0625f - 1.0f, 1.0f) * 1.5707963f - 1.5707963f) + 1.0f) * 0.5f;
+        t = (float_cos(float_min((f32) frame * EUROPE(0.0625f, 0x1.3b13bp-4f) - 1.0f, 1.0f) * 1.5707963f - 1.5707963f) + 1.0f) * 0.5f;
     }
     pos = vec_lerp(M2C_FIELD(work, s128 *, 0), M2C_FIELD(work, s128 *, 0x10), t);
     body_set_place(body, pos);

@@ -69,7 +69,7 @@ void func_0020C308(s32 arg0, s32 arg1) {
         mat_identity(m);
         func_001B2B10(func_001B28A8(vec_set(0.0f, 0.0f, 1.0f, 0.0f), vec_set(float_cos(t), float_cos(t - 1.5707963f), 0.0f, 0.0f)));
         mat_store_rotation(m);
-        D_0048E300.f362B0 = vec_with_length(vec_sub(vec_add(D_0048E300.f362A0, mat_apply(m, vec_with_length(vec_sub(D_0048E300.f362A0, D_0048E300.f36290), 10.0f))), D_0048E300.f36290), BY_VERSION(2.1599997f, 1.8f));
+        D_0048E300.f362B0 = vec_with_length(vec_sub(vec_add(D_0048E300.f362A0, mat_apply(m, vec_with_length(vec_sub(D_0048E300.f362A0, D_0048E300.f36290), 10.0f))), D_0048E300.f36290), US_ONLY(2.1599997f, 1.8f));
         D_0048E300.f3A740 = random_fraction_signed() * 3.1415926f * 0.0625f;
         D_0048E300.f3A744 = -D_0048E300.f3A740 / D_00535258;
         func_0024B3D0(D_00513370[0], D_00513380[0], 6, (s128) 0);

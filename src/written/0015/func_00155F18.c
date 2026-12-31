@@ -1,4 +1,5 @@
 #include "packed_copy.h"
+#include "version.h"
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
@@ -107,7 +108,7 @@ void func_00155F18(s32 arg0, s32 state) {
             register s32 *ctr __asm__("$8") = &M2C_MEMBER(state, s32 *, 0xC);
             advance_effect(state + 0x660, M2C_MEMBER(state, EffectTick *, 0x78), (*ctr)++, state);
         }
-        if (((u32) D_003B20A0.frame % 70U) == 0) {
+        if (((u32) D_003B20A0.frame % FRAMES(70)) == 0) {
             boss_sound_play(actor, M2C_MEMBER(state, s32 *, 0x398));
         }
         if (func_00137DF0(actor) != 0) {

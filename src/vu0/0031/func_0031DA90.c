@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "float_minmax.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -115,14 +116,14 @@ void func_0031DA90(Game *game) {
     case 1:
         switch (D_00535A80->step) {
         case 0:
-            D_00535C38->timer = 60;
+            D_00535C38->timer = FRAMES(60);
             func_002F9530();
             func_002F9508();
             D_00535A80->step = 1;
             func_0031F0E8(100);
             break;
         case 1:
-            fade_start(8, 10, 0);
+            fade_start(8, FRAMES(10), 0);
             D_00535A80->step = 2;
             break;
         case 2:
@@ -157,9 +158,9 @@ void func_0031DA90(Game *game) {
     case 2:
         switch (D_00535A80->step) {
         case 0:
-            D_00535C38->timer = 60;
+            D_00535C38->timer = FRAMES(60);
             func_002F9508();
-            fade_start(3, 30, 0);
+            fade_start(3, FRAMES(30), 0);
             D_00535A80->step = 1;
             break;
         case 1:
@@ -188,7 +189,7 @@ void func_0031DA90(Game *game) {
         switch (D_00535A80->step) {
         case 0:
             func_002F9508();
-            D_00535C38->timer = 120;
+            D_00535C38->timer = FRAMES(120);
             sound_play(0x2836);
             D_00535A80->step = 1;
             break;
@@ -198,7 +199,7 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 2:
-            fade_start(0, 10, vec_with_word_x(0, 1));
+            fade_start(0, FRAMES(10), vec_with_word_x(0, 1));
             D_00535A80->step = 5;
             break;
         case 5:
@@ -229,7 +230,7 @@ void func_0031DA90(Game *game) {
         switch (D_00535A80->step) {
         case 0:
             func_002F9508();
-            D_00535C38->timer = 120;
+            D_00535C38->timer = FRAMES(120);
             D_00535A80->step = 1;
             break;
         case 1:
@@ -238,7 +239,7 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 2:
-            fade_start(0, 10, vec_with_word_x(0, 1));
+            fade_start(0, FRAMES(10), vec_with_word_x(0, 1));
             D_00535A80->step = 5;
             break;
         case 5:
@@ -266,7 +267,7 @@ void func_0031DA90(Game *game) {
         switch (D_00535A80->step) {
         case 0:
             func_002F9508();
-            D_00535C38->timer = 120;
+            D_00535C38->timer = FRAMES(120);
             sound_play(0x2837);
             D_00535A80->step = 1;
             break;
@@ -277,7 +278,7 @@ void func_0031DA90(Game *game) {
             break;
         case 2:
             sound_play(0x2846);
-            fade_start(9, 240, vec_with_word_x(0, 1));
+            fade_start(9, FRAMES(240), vec_with_word_x(0, 1));
             D_00535A80->step = 5;
             break;
         case 5:
@@ -318,12 +319,12 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 6:
-            fade_start(0, 10, 0);
+            fade_start(0, FRAMES(10), 0);
             D_00535A80->step = 7;
             /* fallthrough */
         case 7:
             if (func_001C9FC0()) {
-                fade_start(1, 30, 0);
+                fade_start(1, FRAMES(30), 0);
                 D_00535A80->step = 8;
             }
             break;
@@ -450,7 +451,7 @@ void func_0031DA90(Game *game) {
             break;
         }
         case 5:
-            if (D_00535C38->timer++ > 120) {
+            if (D_00535C38->timer++ > FRAMES(120)) {
                 D_00535C38->unk37C4 = 1;
             }
             func_0031DA30();
@@ -479,10 +480,10 @@ void func_0031DA90(Game *game) {
             func_00326C80(0x100);
             func_0031DA30();
             D_00535C38->timer++;
-            if (n == 3 && D_00535C38->timer > 120) {
+            if (n == 3 && D_00535C38->timer > FRAMES(120)) {
                 D_00535A80->step = 8;
             }
-            if (D_00535C38->timer > 120) {
+            if (D_00535C38->timer > FRAMES(120)) {
                 D_00535C38->unk37C4 = 2;
             }
             break;
@@ -496,7 +497,7 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 9:
-            fade_start(2, 60, vec_with_word_x(0, 1));
+            fade_start(2, FRAMES(60), vec_with_word_x(0, 1));
             D_00535A80->step = 10;
             /* fallthrough */
         case 10:

@@ -59,7 +59,7 @@ void func_002F8098(s32 arg0) {
         sprite->unk86 = (s16) (height * 0x10);
         sprite->unk10 = vec_set(0.5f, 0.28f, 0.0f, 0.0f);
         sprite_3 = M2C_FIELD(temp_s4, s128 *, 0x130);
-        sprite->unk30 = vec_set(((f32) BY_VERSION((s32) (width + (width >> 0x1F)) >> 1, (s32) width) * 1.5f * (low_float(sprite_3) * 0.001953125f)) / D_003B20A0.width_ratio, (f32) BY_VERSION((s32) (height + (height >> 0x1F)) >> 1, (s32) height) * 1.5f * (low_float(prot3w(sprite_3)) * 0.0022321428f), 0.0f, 0.0f);
+        sprite->unk30 = vec_set(((f32) BY_VERSION((s32) (width + (width >> 0x1F)) >> 1, (s32) width) * 1.5f * (low_float(sprite_3) * 0.001953125f)) / D_003B20A0.width_ratio, (f32) BY_VERSION((s32) (height + (height >> 0x1F)) >> 1, (s32) height) * 1.5f * (low_float(prot3w(sprite_3)) * (1.0f / SCREEN_HEIGHT)), 0.0f, 0.0f);
         temp_v1_2 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite->unk8C = 0.0f;
         sprite->unk50 = temp_v1_2;

@@ -4,6 +4,7 @@
 #include "globals/D_003DD270.h"
 #include "globals/D_003EE4F0.h"
 #include "game.h"
+#include "version.h"
 
 void func_00192E70(s32);
 void func_0019F960(void);
@@ -67,7 +68,7 @@ void func_0020D6F0(void) {
         factor = 0.01f;
         frames = frames * factor;
         D_003DD270.unk10 = (f32) (frames * 256.0f);
-        D_003DD270.unk14 = (f32) (frames * 224.0f);
+        D_003DD270.unk14 = (f32) (frames * (SCREEN_HEIGHT / 2));
         projection_update(0);
         func_00192E70(0x6E);
         if (D_003EE4F0.unk11C == 0x3C) {

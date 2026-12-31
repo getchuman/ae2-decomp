@@ -28,7 +28,7 @@ typedef struct {
     u8 unk0[0x22AC];
     u8 flags[0x400];
     s32 count;
-    u8 unk26B0[BY_VERSION(0x50, 0x40)];
+    u8 unk26B0[US_ONLY(0x50, 0x40)];
     u8 blocks[2][0x40];
 } State;
 

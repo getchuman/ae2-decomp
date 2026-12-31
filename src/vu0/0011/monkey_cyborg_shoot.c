@@ -8,6 +8,7 @@ s32 monkey_task_push(s32, s32, s32, s32, s32, s32);
 extern M2C_UNK D_004E6630[];
 
 #include "mmi.h"
+#include "version.h"
 
 void monkey_guard(s32);
 void monkey_cyborg_hover(s32);
@@ -99,7 +100,7 @@ s32 monkey_cyborg_escape_update(s32 arg0, s32 arg1) {
         r = monkey_task_run(arg0, arg1);
         if (monkey_task_has_child(arg0) == 0) {
             if (r == 2) {
-                func_001FE610(owner, 0x22);
+                func_001FE610(owner, FRAMES_DOWN(0x22));
             }
             func_001DFE58(c, M2C_FIELD(work, s32 *, 0x0));
             monkey_task_set_step(arg0, state + 1);

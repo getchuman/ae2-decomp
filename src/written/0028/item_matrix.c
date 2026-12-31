@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "globals/D_005DF420.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -26,7 +27,7 @@ void item_matrix(Item *item, Matrix *out) {
     matrix_push();
     matrix_identity();
     if (item->mode == 1) {
-        f32 size = item->timer * 0.016666666f;
+        f32 size = item->timer * (1.0f / FRAMES(60));
 
         size = (1.0f - size) * 1.4999999f + 0.1f;
         pos = vec_add(pos, vec_scale(vec_random_box(), size));

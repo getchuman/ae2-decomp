@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/boss_spector.h"
+#include "version.h"
 
 void boss_common_create(s32, s32, s128, s128);
 void func_001384F8(s32, s128);
@@ -51,7 +52,7 @@ s128 boss_spector_create(s32 arg0, s128 arg1) {
     self->domeCamHeight = low_float((setting_value(NAME("domeCamHeight"))));
     self->shootCamRad = low_float((setting_value(NAME("shootCamRad"))));
     self->shootCamHeight = low_float((setting_value(NAME("shootCamHeight"))));
-    self->floatTime = low_word(setting_value(NAME("floatTime")));
+    self->floatTime = FRAMES(low_word(setting_value(NAME("floatTime"))));
     self->floatHeight = low_float((setting_value(NAME("floatHeight"))));
     self->floatUpDn = low_float((setting_value(NAME("floatUpDn"))));
     self->floatUpDnSpd = low_float((setting_value(NAME("floatUpDnSpd"))));
@@ -63,23 +64,23 @@ s128 boss_spector_create(s32 arg0, s128 arg1) {
     self->avoidSpd = low_float((setting_value(NAME("avoidSpd"))));
     self->flyHeight = low_float((setting_value(NAME("flyHeight"))));
     self->ringNum = low_word(setting_value(NAME("ringNum")));
-    self->ringDownTime = low_word(setting_value(NAME("ringDownTime")));
+    self->ringDownTime = FRAMES(low_word(setting_value(NAME("ringDownTime"))));
     self->bombSpd = low_float((setting_value(NAME("bombSpd"))));
     self->bombSpehere = low_float((setting_value(NAME("bombSpehere"))));
     self->dashSpehere = low_float((setting_value(NAME("dashSpehere"))));
     self->dashSpd = low_float((setting_value(NAME("dashSpd"))));
-    self->dashTime = low_word(setting_value(NAME("dashTime")));
+    self->dashTime = FRAMES(low_word(setting_value(NAME("dashTime"))));
     self->warpLength = low_float((setting_value(NAME("warpLength"))));
     self->warpLength2 = low_float((setting_value(NAME("warpLength2"))));
-    self->furafuraTime = low_word(setting_value(NAME("furafuraTime")));
-    self->laughTime_b = low_word(setting_value(NAME("laughTime_b")));
-    self->laughTime_y = low_word(setting_value(NAME("laughTime_y")));
-    self->laughTime_r = low_word(setting_value(NAME("laughTime_r")));
-    self->escTime0 = low_word(setting_value(NAME("escTime0")));
-    self->escTime1 = low_word(setting_value(NAME("escTime1")));
-    self->escTime2 = low_word(setting_value(NAME("escTime2")));
-    self->escTime3 = low_word(setting_value(NAME("escTime3")));
-    self->escTime4 = low_word(setting_value(NAME("escTime4")));
+    self->furafuraTime = FRAMES(low_word(setting_value(NAME("furafuraTime"))));
+    self->laughTime_b = FRAMES(low_word(setting_value(NAME("laughTime_b"))));
+    self->laughTime_y = FRAMES(low_word(setting_value(NAME("laughTime_y"))));
+    self->laughTime_r = FRAMES(low_word(setting_value(NAME("laughTime_r"))));
+    self->escTime0 = FRAMES(low_word(setting_value(NAME("escTime0"))));
+    self->escTime1 = FRAMES(low_word(setting_value(NAME("escTime1"))));
+    self->escTime2 = FRAMES(low_word(setting_value(NAME("escTime2"))));
+    self->escTime3 = FRAMES(low_word(setting_value(NAME("escTime3"))));
+    self->escTime4 = FRAMES(low_word(setting_value(NAME("escTime4"))));
     self->escSpeed = low_float((setting_value(NAME("escSpeed"))));
     self->escLow = low_float((setting_value(NAME("escLow"))));
     self->escBrk = low_float((setting_value(NAME("escBrk"))));
@@ -90,8 +91,8 @@ s128 boss_spector_create(s32 arg0, s128 arg1) {
     self->escAnimSpd = low_float((setting_value(NAME("escAnimSpd"))));
     self->attackCnt = low_word(setting_value(NAME("attackCnt")));
     self->aimPlayer = low_float((setting_value(NAME("aimPlayer"))));
-    self->idleTimeMax = low_word(setting_value(NAME("idleTimeMax")));
-    self->idleTimeMin = low_word(setting_value(NAME("idleTimeMin")));
+    self->idleTimeMax = FRAMES(low_word(setting_value(NAME("idleTimeMax"))));
+    self->idleTimeMin = FRAMES(low_word(setting_value(NAME("idleTimeMin"))));
     self->domeDmgHi = low_float((setting_value(NAME("domeDmgHi"))));
     boss_settings_close(temp_s1);
     self->unk110 = NAME("bs_sptc_wait");

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 void pack_load(s128);
 void pack_free(s128);
@@ -66,7 +67,7 @@ void func_002201C0(s32 arg0) {
             pack_free(M2C_FIELD((void *)D_00515FC0, s128 *, 0));
             file_group_free(0x10000000);
         }
-        if (M2C_FIELD(arg0, s32 *, 8) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 8) == FRAMES(0x3C)) {
             M2C_FIELD(arg0, s32 *, 0x10) = 1;
             func_00220198(arg0, 0x97);
             return;
@@ -78,7 +79,7 @@ void func_002201C0(s32 arg0) {
             pack_free(M2C_FIELD((void *)D_00515FE0, s128 *, 0));
             file_group_free(0x10000000);
         }
-        if (M2C_FIELD(arg0, s32 *, 8) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 8) == FRAMES(0x3C)) {
             M2C_FIELD(arg0, s32 *, 0x10) = 2;
             func_00220198(arg0, 0x97);
             return;
@@ -90,7 +91,7 @@ void func_002201C0(s32 arg0) {
             pack_free(M2C_FIELD((void *)D_00516000, s128 *, 0));
             file_group_free(0x10000000);
         }
-        if (M2C_FIELD(arg0, s32 *, 8) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 8) == FRAMES(0x3C)) {
             M2C_FIELD(arg0, s32 *, 0x10) = 2;
             func_00220198(arg0, 0x97);
             return;

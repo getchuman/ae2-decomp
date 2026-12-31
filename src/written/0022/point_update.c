@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "screen_point.h"
+#include "version.h"
 
 void func_00227A98(void *);
 void func_001B2B10(s128);
@@ -24,7 +25,7 @@ void point_update(void *self) {
     clip = screen_point_project(&fixed.v);
     if (!(clip & 0x3F)) {
         out.w[0] = (fixed.w[0] >> 4) + 0x100;
-        out.w[1] = ((fixed.w[1] >> 4) + 0xE0) / 2;
+        out.w[1] = ((fixed.w[1] >> 4) + (SCREEN_HEIGHT / 2)) / 2;
     }
     vu0_restore();
     M2C_FIELD(self, s128 *, 0x60) = out.v;

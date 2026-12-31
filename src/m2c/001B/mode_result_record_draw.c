@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game.h"
+#include "version.h"
 
 void func_001BD5A8(f32, f32);
 void func_001BD6C0(s32, f32, f32);
@@ -12,7 +13,7 @@ void mode_result_record_draw(void) {
     if (D_003B20A0.unkCC == 0) {
         goto block_9;
     }
-    func_001BD5A8(0.5f, 0.017857142f);
+    func_001BD5A8(0.5f, EUROPE(0.017857142f, 0.015625f));
     if (D_0053EE00.f24 != 2) {
         goto block_3;
     }
@@ -25,7 +26,7 @@ block_3:
         var_a0 = 0;
     }
 block_7:
-    func_001BD6C0(var_a0, 0.5f, 0.18749999f);
+    func_001BD6C0(var_a0, 0.5f, EUROPE(0.18749999f, 0.1640625f));
     if ((u32) D_0053EE00.f20 >= 3U) {
         goto block_9;
     }

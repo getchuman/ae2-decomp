@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "player.h"
+#include "version.h"
 
 f32 float_cos(f32);
 s32 sound_play(s32);
@@ -74,7 +75,7 @@ void player_bow_swing_update(Player *self) {
     if (self->frame >= 15.0f && self->frame <= 21.0f) {
         self->unkC30 = float_min(self->unkC30 + 0.2f, 0.5f);
     }
-    if (self->frame < 19.0f || self->frame >= 20.0f) {
+    if (self->frame < EUROPE(19.0f, 18.0f) || self->frame >= EUROPE(20.0f, 21.0f)) {
         self->unk88C = 1;
     }
     player_start_trail((s32) self, 12.0f, 21.0f, 5, vec_words(0x1E, 0x32, 0xF8, 0xB4), vec_words(0x50, 0x1E, 0x96, 0x46));

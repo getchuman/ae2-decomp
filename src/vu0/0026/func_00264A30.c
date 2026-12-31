@@ -155,7 +155,7 @@ s32 WinProcStaffRoll(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     case 2: {
         Handle h;
         h = WinAllocLocalMem((s32) &a, 0x35D0);
-        staff_roll_create(win_memory_checked((s32) &h, (s32) D_0051CAB0, BY_VERSION(0x4C2, 0x4A2), (s32) D_0051CB90));
+        staff_roll_create(win_memory_checked((s32) &h, (s32) D_0051CAB0, EUROPE(BY_VERSION(0x4C2, 0x4A2), 0x4B7), (s32) D_0051CB90));
         break;
     }
     case 0: {

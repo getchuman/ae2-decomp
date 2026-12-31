@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "vec_random_xz.h"
 #include "matrix_axis.h"
+#include "version.h"
 
 f32 float_cos(f32);
 s32 minion_model(s32);
@@ -16,8 +17,8 @@ s32 minion_knocked_tilt(s32 arg0, s32 arg1) {
     s32 frame = M2C_FIELD(arg1, s32 *, 0x20);
     f32 t, angle;
 
-    if (frame == 24) return -1;
-    t = 1.0f - (f32) frame * 0.041666666f;
+    if (frame == FRAMES(24)) return -1;
+    t = 1.0f - (f32) frame * (1.0f / FRAMES(24));
     matrix_push();
     matrix_identity();
     if (M2C_FIELD(arg1, s32 *, 0x20) < 5) {
@@ -28,7 +29,7 @@ s32 minion_knocked_tilt(s32 arg0, s32 arg1) {
     matrix_rotate_axis(M2C_FIELD(arg1, s128 *, 0x10), angle);
     func_001E73E0(arg0, (s32) matrix_top(), 0);
     matrix_pop();
-    func_001E9010(arg0, vec_scale(M2C_FIELD(arg1, s128 *, 0), t * t));
+    func_001E9010(arg0, vec_scale(M2C_FIELD(arg1, s128 *, 0), PER_FRAME(t * t)));
     func_00208668(body);
     return 0;
 }

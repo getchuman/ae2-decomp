@@ -4,6 +4,7 @@
 #include "m2c_macros.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[0x80];
@@ -104,7 +105,7 @@ void func_003229E0(Actor *obj) {
             scale = 1.5f;
         }
         func_003268B8(D_004DAF40[side][id],
-                      vec_set(x, y * 0.5f, size * 0.001953125f, size * 0.5f * 0.0022321428f),
+                      vec_set(x, y * 0.5f, size * 0.001953125f, size * 0.5f * EUROPE(0.0022321428f, 0.001953125f)),
                       vec_words(0, 0, 32, 32), vec_set(128.0f, 128.0f, 128.0f, alpha), 30);
         if (obj->id != SELECTED(side))
             return;
@@ -112,10 +113,10 @@ void func_003229E0(Actor *obj) {
         offset = !side ? x - 0.046875f : x + 0.046875f;
         angle = (D_003B20A0.frame * 5 % 180U) * 3.1415926f * 0.0055555553f - 1.5707963f;
         func_003268B8(sprite,
-                      vec_set(offset, (y + float_cos(angle) * 5.0f * 0.0022321428f - 0.035714284f) * 0.5f, 0.0625f, 0.035714284f),
+                      vec_set(offset, (y + float_cos(angle) * 5.0f * EUROPE(0.0022321428f, 0.001953125f) - EUROPE(0.035714284f, 0.03125f)) * 0.5f, 0.0625f, EUROPE(0.035714284f, 0.03125f)),
                       vec_words(0, 0, 32, 32), vec_set(128.0f, 128.0f, 128.0f, 128.0f), side + 31);
         func_003268B8(101,
-                      vec_set(x, y * 0.5f, scale * 22.0f * 0.001953125f, scale * 0.0022321428f * 11.0f),
+                      vec_set(x, y * 0.5f, scale * 22.0f * 0.001953125f, scale * EUROPE(0.0022321428f, 0.001953125f) * 11.0f),
                       vec_words(0, 0, 32, 32), vec_set(128.0f, 128.0f, 128.0f, 128.0f), 29 - side);
         /* Matching device: keep the last call from becoming a tail jump. */
     }

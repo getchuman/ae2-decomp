@@ -3,6 +3,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 f32 float_cos(f32);
 s128 sound_play(s32);
@@ -58,7 +59,7 @@ s32 func_002E5038(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(D_004D9EC8[0], f32 *, 0x98) = 1.0f;
         effect_make(D_005216D0, M2C_FIELD(D_004D9EC8[0], VecUnion *, 0x1B0).v);
         sound_play(0x1142);
-        M2C_FIELD(arg0, s32 *, 0x7C) = 0x4B0;
+        M2C_FIELD(arg0, s32 *, 0x7C) = FRAMES(0x4B0);
         func_003183D0((s32)D_004D9EC8[M2C_FIELD(arg0, s32 *, 0x44)], 2, 0x3C);
         data = M2C_FIELD(arg0, void **, 0);
         M2C_FIELD(data, f32 *, 0x50) = (f32) M2C_FIELD(data, f32 *, 0x54);

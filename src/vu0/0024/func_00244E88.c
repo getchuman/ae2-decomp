@@ -179,7 +179,7 @@ void func_00244E88(State *state) {
     if (state->done == 0) {
         open = state->index == 1 ? !hidden : 0;
     }
-    if (state->wait < 300) {
+    if (state->wait < FRAMES(300)) {
         late = 0;
     }
     if (open == 1) {

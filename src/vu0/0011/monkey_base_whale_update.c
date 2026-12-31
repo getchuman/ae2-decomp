@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -74,9 +75,9 @@ s32 monkey_base_whale_update(s32 self, s32 events) {
             monkey_task_set_step(self, 1);
             return monkey_base_whale_update(self, events);
         }
-        body_set_place(mover, vec_add(work->start, vec_only_y(float_cos(frame * 0.11f - 1.5707963f))));
+        body_set_place(mover, vec_add(work->start, vec_only_y(float_cos(PER_FRAME(frame * 0.11f) - 1.5707963f))));
         matrix_push();
-        matrix_rotate_z(float_cos(frame * 0.07f - 1.5707963f) * 0.3f);
+        matrix_rotate_z(float_cos(PER_FRAME(frame * 0.07f) - 1.5707963f) * 0.3f);
         func_00208198(mover, matrix_top());
         matrix_pop();
     } else if (step == 1) {
@@ -86,9 +87,9 @@ s32 monkey_base_whale_update(s32 self, s32 events) {
         f32 height = low_float(prot3w(way));
         s32 full = 0x7FF; /* matching device: the constant in a variable, so that one register keeps it over a call */
 
-        work->frames = length * 0.66666663f;
-        flat = vec_scale(flat, 1.5f / length);
-        work->speed = vec_with_y(flat, height / work->frames + work->frames * 0.035f);
+        work->frames = length * EUROPE(0.66666663f, 0.5555556f);
+        flat = vec_scale(flat, PER_FRAME(1.5f) / length);
+        work->speed = vec_with_y(flat, height / work->frames + work->frames * PER_FRAME(0.035f));
         body_set_motion(mover, D_004E6BB0.v);
         sound_play_levels(0x172, full, full);
         monkey_task_set_step(self, step + 1);
@@ -109,10 +110,10 @@ s32 monkey_base_whale_update(s32 self, s32 events) {
             return monkey_base_whale_update(self, events);
         }
         at = vec_add(body_place(mover), work->speed);
-        work->speed = vec_add(work->speed, vec_only_y(-0.07f));
+        work->speed = vec_add(work->speed, vec_only_y(-PER_FRAME(0.07f)));
         body_set_place(mover, at);
         matrix_push();
-        matrix_rotate_axis(axis, work->frames * 0.29f);
+        matrix_rotate_axis(axis, PER_FRAME(work->frames * 0.29f));
         func_00208198(mover, matrix_top());
         matrix_pop();
         func_001E0D18(sound, 3);

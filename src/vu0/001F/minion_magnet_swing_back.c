@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 f32 float_cos(f32);
 void func_001B2B10(s128);
@@ -22,6 +23,6 @@ void minion_magnet_swing_back(s32 arg0, s32 arg1, f32 fparg0) {
     matrix_multiply(sp);
     func_001E73E0(arg0, (s32) matrix_top(), 0);
     matrix_pop();
-    func_001E9010(arg0, vec_scale(M2C_FIELD(arg1, s128 *, 0), fparg0 * fparg0 * -fparg0));
+    func_001E9010(arg0, vec_scale(M2C_FIELD(arg1, s128 *, 0), EUROPE(fparg0 * fparg0 * -fparg0, PER_FRAME(fparg0) * -fparg0 * fparg0)));
     func_00208668(minion_model(arg0));
 }

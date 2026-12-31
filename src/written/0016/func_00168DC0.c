@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -18,7 +19,7 @@ void func_00168DC0(BossBigyel *object) {
     if (id != -1) {
         y = 1.0f;
         point = func_00168928(id);
-        angle = 0.2f * object->unkBD4;
+        angle = PER_FRAME(0.2f * object->unkBD4);
         x = cosf(angle) * object->unkBDC;
         z = sinf(angle) * object->unkBDC;
         func_0013C700(actor, point, vec_normalize(vec_set(x, y, z, 0.0f)));

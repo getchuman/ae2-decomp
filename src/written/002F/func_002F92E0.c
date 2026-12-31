@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "futsaru_records.h"
 
 void func_002F9438(s32);
 
@@ -12,11 +13,11 @@ void func_002F92E0(void) {
     s32 i, j;
     void *item;
     marker = -1;
-    base = 0x15280;
+    base = AFTER_RECORD(0x15280);
     for (i = 0; i < 2; i++) {
         func_002F9438(i);
         M2C_MEMBER((D_00535A80 + base), s32 *, 0) = 0;
-        item = (void *)(i * 0x15790 + D_00535A80 + 0x153B0);
+        item = (void *)(i * AFTER_RECORD(0x15790) + D_00535A80 + AFTER_RECORD(0x153B0));
         for (j = 0; j < 5; j++) {
             M2C_FIELD(item, u32 *, -0x3C) = marker;
             M2C_FIELD(item, s128 *, -0x50) = 0;
@@ -30,7 +31,7 @@ void func_002F92E0(void) {
             M2C_FIELD(item, s128 *, -0xF0) = 0;
             item += 0x130;
         }
-        base += 0x15790;
+        base += AFTER_RECORD(0x15790);
 
     }
 }

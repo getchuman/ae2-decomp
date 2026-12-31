@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "futsaru_records.h"
 
 s32 func_002F97B8(s32);
 extern s32 D_00535A80;
@@ -12,7 +13,7 @@ s32 func_002F9808(s32 arg0) {
     void *temp_v0_2;
 
     var_s2 = 0;
-    var_s1 = 0x15370 + (arg0 * 0x15790);
+    var_s1 = AFTER_RECORD(0x15370) + (arg0 * AFTER_RECORD(0x15790));
     do {
         temp_v0_2 = D_00535A80 + var_s1;
         var_s1 += 0x130;

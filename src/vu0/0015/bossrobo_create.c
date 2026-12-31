@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/boss_robo.h"
+#include "version.h"
 
 void boss_common_create(s32, s32, s128, s128);
 void boss_override_texture(s32, s128, s128);
@@ -65,11 +66,11 @@ s128 bossrobo_create(s32 arg0, s128 arg1) {
     self->rangeLaser = low_float((setting_value(NAME("rangeLaser"))));
     self->rangeHeli = low_float((setting_value(NAME("rangeHeli"))));
     self->turnAngle = low_float((setting_value(NAME("turnAngle"))));
-    self->chaseTime = low_word(setting_value(NAME("chaseTime")));
+    self->chaseTime = FRAMES(low_word(setting_value(NAME("chaseTime"))));
     self->chaseSpd = low_float((setting_value(NAME("chaseSpd"))));
     self->dashSpd = low_float((setting_value(NAME("dashSpd"))));
     self->dashBrk = low_float((setting_value(NAME("dashBrk"))));
-    self->dashTime = low_word(setting_value(NAME("dashTime")));
+    self->dashTime = FRAMES(low_word(setting_value(NAME("dashTime"))));
     self->riseSpd = low_float((setting_value(NAME("riseSpd"))));
     self->fallSpd = low_float((setting_value(NAME("fallSpd"))));
     self->flyAcc = low_float((setting_value(NAME("flyAcc"))));
@@ -85,7 +86,7 @@ s128 bossrobo_create(s32 arg0, s128 arg1) {
     self->biscuitRate = low_word(setting_value(NAME("biscuitRate")));
     self->hoopColl = low_float((setting_value(NAME("hoopColl"))));
     self->heliColl = low_float((setting_value(NAME("heliColl"))));
-    self->downTime = low_word(setting_value(NAME("downTime")));
+    self->downTime = FRAMES(low_word(setting_value(NAME("downTime"))));
     self->downLife = low_word(setting_value(NAME("downLife")));
     self->opAnimSpd = low_float((setting_value(NAME("opAnimSpd"))));
     self->dmgAnimSpd = low_float((setting_value(NAME("dmgAnimSpd"))));

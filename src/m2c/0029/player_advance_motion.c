@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 
 void player_advance_motion(Player *self) {
     s32 value2;
@@ -36,7 +37,7 @@ block_5:
         goto block_22;
     }
 block_7:
-    temp_f1 = self->frame + (temp_f2 * self->rate);
+    temp_f1 = self->frame + PER_FRAME(temp_f2 * self->rate);
     self->frame = temp_f1;
     if (var_v1 != 0) {
         goto block_15;

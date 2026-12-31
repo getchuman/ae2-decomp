@@ -6,6 +6,7 @@
 #include "globals/D_003E0660.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 s128 func_00144770(void);
 void func_00192E70(s32);
 void func_0019A6E0(s32, f32);
@@ -81,13 +82,13 @@ void player_dead_update(Player *self) {
                     sound_play(0x1826);
                 }
             }
-            if (self->unk10C4 == 0xD0) {
+            if (self->unk10C4 == FRAMES(0xD0)) {
                 if ((pipocchi_is_present() == 0) || (player_is_revivable() == 0)) {
                     sound_play(0x1814);
                     func_00246628(0);
                 } else {
                     pipocchi_player_dead(1);
-                    self->unk10C4 = 0x05F5E0FF;
+                    self->unk10C4 = EUROPE(99999999, 83333333);
                     player_set_revivable(0);
                 }
             }
@@ -95,8 +96,8 @@ void player_dead_update(Player *self) {
         if (self->air != 0) {
             temp_f0 = self->jump_speed.f[1] - self->gravity;
             self->jump_speed.f[1] = temp_f0;
-            if (temp_f0 < -5.9999996f) {
-                self->jump_speed.f[1] = (f32) -5.9999996f;
+            if (temp_f0 < -PER_FRAME(5.9999996f)) {
+                self->jump_speed.f[1] = (f32) -PER_FRAME(5.9999996f);
             }
             self->speed.f[1] = (f32) self->jump_speed.f[1];
             if (self->frame >= 50.0f) {
@@ -129,7 +130,7 @@ void player_dead_update(Player *self) {
         break;
     }
     if (self->unk10C4 > 0) {
-        if (self->unk10C4 == 0x78) {
+        if (self->unk10C4 == FRAMES(0x78)) {
             if (pipocchi_is_present() != 0) {
                 if (random_unit() < 0.5f) {
                     sound_play(0x18A2);

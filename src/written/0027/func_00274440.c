@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "globals/D_004D08F0.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the camera and the player. The names are guesses. */
 typedef struct {
@@ -254,7 +255,7 @@ void func_00274440(Camera *self) {
     if (self->tilt < 0.0f && player->unkFE4 != 0) {
         player->unkFE4--;
     }
-    if (self->unk60 != 2 && player->unkFE4 >= 47) {
+    if (self->unk60 != 2 && player->unkFE4 >= FRAMES(46) + 1) {
         place(LOOK, EYE + 40.0f);
         if (self->unk20D == 0) {
             self->unk1DC = float_max(self->unk25C * 0.8f, 65.0f);

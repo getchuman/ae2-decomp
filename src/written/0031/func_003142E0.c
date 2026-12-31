@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "futsaru_records.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -53,9 +54,9 @@ void func_003142E0(s32 arg0) {
         draw.unk88 = 0;
         draw.count = 0;
         if (index < 6) {
-            set = (Set *) (D_00535A80 + index * sizeof(Set) + 0x15160);
+            set = (Set *) (D_00535A80 + index * sizeof(Set) + AFTER_RECORD(0x15160));
         } else {
-            set = (Set *) (D_00535A80 + index * sizeof(Set) + 0x2A300);
+            set = (Set *) (D_00535A80 + index * sizeof(Set) + AFTER_RECORDS(0x2A300));
         }
         for (i = 0; i < 9; i++) {
             if (vec_is_nonzero(set->names[i])) {
@@ -63,7 +64,7 @@ void func_003142E0(s32 arg0) {
             }
         }
         if (M2C_FIELD(arg0, s32 *, 0xB4) & 0x80000) {
-            if (M2C_FIELD(arg0, s32 *, 0xFC) >= 0x475) {
+            if (M2C_FIELD(arg0, s32 *, 0xFC) >= EUROPE(0x475, 0x3AD)) {
                 draw.names[count++] = M2C_FIELD((void *)D_00524410, s128 *, 0);
             }
         }

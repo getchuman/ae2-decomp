@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "gs_packet.h"
+#include "version.h"
 s32 packet_open_direct(s32);
 s32 func_0019FA48(void);
 void packet_close(s32, s32);
@@ -12,7 +13,7 @@ void func_0034AAA8(void) {
     p->l[0] = 0x1000000000008009LL;
     p->l[1] = 0xE;
     p++;
-    p->l[0] = 0x70000800000LL | 0xA;
+    p->l[0] = ((s64) (SCREEN_HEIGHT * 4) << 32 | 0x800000) | 0xA;
     p->l[1] = 8;
     p++;
     p->l[0] = 0x116;
@@ -33,7 +34,7 @@ void func_0034AAA8(void) {
     p->l[0] = 0x7C007800;
     p->l[1] = 0xD;
     p++;
-    p->l[0] = 0x1C102030;
+    p->l[0] = SCREEN_HEIGHT << 20 | 0x102030;
     p->l[1] = 3;
     p++;
     p->l[0] = (s32) 0x84008800;

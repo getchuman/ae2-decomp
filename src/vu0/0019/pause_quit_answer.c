@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 s128 sound_play(s32);
 void channel_set_volume(s32, s32, s32);
 void fade_start(s32, s32, s128);
@@ -28,11 +29,11 @@ void pause_quit_answer(void) {
         state = func_002491A0(D_0053C140);
         if (state == 1) {
             over = 1;
-            fade_start(9, 0x78, vec_words(0, 2, 0, 0));
-            channel_set_volume(1, 0, 0x78);
+            fade_start(9, FRAMES(0x78), vec_words(0, 2, 0, 0));
+            channel_set_volume(1, 0, FRAMES(0x78));
             sound_play(2);
             sound_play(0x39);
-            D_00536394 = 0x78;
+            D_00536394 = FRAMES(0x78);
         } else if (state == 2) {
             over = 1;
             D_003B20A0.pause &= ~1;

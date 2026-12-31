@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -44,7 +45,7 @@ s128 bs_pink_elec_step(s32 arg0) {
     switch (M2C_FIELD((s32) self, u32 *, 0x734)) {
     case 0:
         func_00139C28((s32) self + 0x2A0, 0);
-        func_0013E748((s32) self, vec_with_y_v((s128) 0, -self->speed));
+        func_0013E748((s32) self, vec_with_y_v((s128) 0, PER_FRAME(-self->speed)));
         if (low_float(prot3w(bs_place((s32) self))) <= 74.0f) {
             self->unk734 = 3;
         }

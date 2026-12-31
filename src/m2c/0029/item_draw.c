@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "game.h"
+#include "version.h"
 void item_matrix(s32, s32);
 void item_draw_shadow(s32);
 s32 model_queue_add(s32);
@@ -23,13 +24,13 @@ void item_draw(s32 arg0, s32 arg1) {
         if (((((((!(D_003B20A0.pause & 4)))))))) {
             if (D_003B20A0.pause == 0) {
                 temp_v1 = M2C_FIELD(arg1_, s32 *, 0x64);
-                if (0x3C > temp_v1) {
+                if (FRAMES(0x3C) > temp_v1) {
                     if (temp_v1 & 2) {
                         return;
                     }
                     goto block_8;
                 }
-                if ((temp_v1 >= 0xB4) || !(temp_v1 & 4)) {
+                if ((temp_v1 >= FRAMES(0xB4)) || !(temp_v1 & 4)) {
                     goto block_8;
                 }
             } else {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 
 u8 texture_find(s128);
@@ -20,5 +21,5 @@ void mode_movie_border_draw(void) {
     if (!(temp_v0 >= 0)) {
         return;
     }
-    texture_draw_inline(temp_v0, 0x72007000, 0x8E009000, 0x80008, 0x1C082008, 0x80808080);
+    texture_draw_inline(temp_v0, SCREEN_TOP << 16 | 0x7000, (u32) SCREEN_BOTTOM << 16 | 0x9000, 0x80008, 0x1C082008, 0x80808080);
 }

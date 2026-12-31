@@ -75,7 +75,7 @@ void CMesWin_OnGetTexInfo(Owner *self, Letter *letter, Style *style, s32 kind, G
         self->ready = 1;
         func_00235F68(self);
     }
-    glyph = win_memory_checked(&self->glyphs, D_00535528, BY_VERSION(500, 456), D_00518E50) + self->count;
+    glyph = win_memory_checked(&self->glyphs, D_00535528, EUROPE(BY_VERSION(500, 456), 499), D_00518E50) + self->count;
     memory_clear(glyph, sizeof(Glyph));
     switch (kind) {
     case 0x2A:

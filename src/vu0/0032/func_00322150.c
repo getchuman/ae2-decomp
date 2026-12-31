@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -170,7 +171,7 @@ void func_00322150(f32 x, f32 y) {
                 func_001945A0(D_004DAFC0.shown);
             }
             D_004DAFC0.shown = shown;
-            D_004DAFC0.frames = 0xB4;
+            D_004DAFC0.frames = FRAMES(0xB4);
         }
         break;
     }
@@ -190,7 +191,7 @@ void func_00322150(f32 x, f32 y) {
         }
         left = float_cos(D_004DAFC0.angle + angle - 1.5707963f) * 48.0f + 18.0f;
         top = float_cos(D_004DAFC0.angle + angle) * -24.0f + 10.0f;
-        func_00326738(pictures.of[picture], vec_set(x + left * 0.001953125f, y + top * 0.0022321428f, 0.0625f, 0.035714284f), piece, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0xD);
+        func_00326738(pictures.of[picture], vec_set(x + left * 0.001953125f, y + top * EUROPE(0.0022321428f, 0.001953125f), 0.0625f, EUROPE(0.035714284f, 0.03125f)), piece, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0xD);
         angle -= 1.0471974f;
     }
     func_00224820(vec_set(0.5f, 0.66f, 0.0f, 1.0f), vec_set(1.0f, 1.0f, 0.0f, 1.0f), 0x25, 0xD, -1.5707963f,

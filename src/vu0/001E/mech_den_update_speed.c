@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "globals/D_00553730.h"
+#include "version.h"
 
 s32 sound_play_at(s32, s128, f32);
 s32 func_001DA8F8(s32);
@@ -28,7 +29,7 @@ void mech_den_update_speed(s32 arg0, s32 arg1) {
             M2C_FIELD(arg1, f32 *, 0x38) = 0.0f;
             return;
         }
-        if ((M2C_FIELD(arg1, s32 *, 0x28) == 0) && (M2C_FIELD(arg1, s32 *, 0x20) > 0) && ((temp_s1 = body_place(M2C_FIELD(arg1, s32 *, 0x40)), M2C_FIELD(arg1, f32 *, 0x38) = 6.0f, M2C_FIELD(arg1, f32 *, 0x3C) = 1.0f, (func_001DA8F8(M2C_FIELD(arg1, s32 *, 0xE0)) != 0)) || (func_001DA8F8(M2C_FIELD(arg1, s32 *, 0xE4)) != 0))) {
+        if ((M2C_FIELD(arg1, s32 *, 0x28) == 0) && (M2C_FIELD(arg1, s32 *, 0x20) > 0) && ((temp_s1 = body_place(M2C_FIELD(arg1, s32 *, 0x40)), M2C_FIELD(arg1, f32 *, 0x38) = PER_FRAME(6.0f), M2C_FIELD(arg1, f32 *, 0x3C) = PER_FRAME(1.0f), (func_001DA8F8(M2C_FIELD(arg1, s32 *, 0xE0)) != 0)) || (func_001DA8F8(M2C_FIELD(arg1, s32 *, 0xE4)) != 0))) {
             sound_play_at(0x810, temp_s1, 2.0f);
             sound_play_at(0x2B5, temp_s1, 2.0f);
         }
@@ -63,10 +64,10 @@ void mech_den_update_speed(s32 arg0, s32 arg1) {
         block_22:
             if (M2C_FIELD(arg1, s32 *, 0x2C) != 0) {
                 temp_f4 = (f32) D_00553730.unk50;
-                temp_f6 = 1.0f / temp_f4;
+                temp_f6 = PER_FRAME(1.0f) / temp_f4;
                 M2C_FIELD(arg1, f32 *, 0x34) += temp_f6;
                 M2C_FIELD(arg1, f32 *, 0x34) = float_min(1.0f, M2C_FIELD(arg1, f32 *, 0x34));
-                M2C_FIELD(arg1, f32 *, 0x3C) += 0.5f / temp_f4;
+                M2C_FIELD(arg1, f32 *, 0x3C) += PER_FRAME(0.5f) / temp_f4;
                 M2C_FIELD(arg1, f32 *, 0x3C) = float_min(1.0f, M2C_FIELD(arg1, f32 *, 0x3C));
                 if (M2C_FIELD(arg1, f32 *, 0x38) > 1.0f) {
                     M2C_FIELD(arg1, f32 *, 0x38) = float_max(1.0f, M2C_FIELD(arg1, f32 *, 0x38) * 0.98f);
@@ -80,10 +81,10 @@ void mech_den_update_speed(s32 arg0, s32 arg1) {
         }
     block_27:
         temp_f6_2 = (f32) D_00553730.unk50;
-        temp_f5 = 1.0f / temp_f6_2;
+        temp_f5 = PER_FRAME(1.0f) / temp_f6_2;
         M2C_FIELD(arg1, f32 *, 0x34) -= temp_f5;
         M2C_FIELD(arg1, f32 *, 0x34) = float_max(0, M2C_FIELD(arg1, f32 *, 0x34));
-        M2C_FIELD(arg1, f32 *, 0x3C) -= 0.5f / temp_f6_2;
+        M2C_FIELD(arg1, f32 *, 0x3C) -= PER_FRAME(0.5f) / temp_f6_2;
         M2C_FIELD(arg1, f32 *, 0x3C) = float_max(0, M2C_FIELD(arg1, f32 *, 0x3C));
         M2C_FIELD(arg1, f32 *, 0x38) -= temp_f5;
         M2C_FIELD(arg1, f32 *, 0x38) = float_max(0, M2C_FIELD(arg1, f32 *, 0x38));

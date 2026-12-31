@@ -3,6 +3,7 @@
 #include "matrix_stack.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -189,7 +190,7 @@ void vehicle_tank_step(Tank *self) {
                     shot_make(D_0051FDD0[0].v, place.v, way, 7, vec_set(50.0f, 200.0f, 0.0f, 0.0f));
                 }
                 sound_play(0x21A1);
-                self->part->gun_wait = 9.0f;
+                self->part->gun_wait = (f32) FRAMES(9);
             }
         } else {
             self->part->gun_wait = 0.0f;

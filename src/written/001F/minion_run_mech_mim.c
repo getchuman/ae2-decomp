@@ -5,6 +5,7 @@
 #include "angles.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "version.h"
 s32 minion_config(s32);
 s32 func_001E7218(s32);
 s32 minion_model(s32);
@@ -49,13 +50,13 @@ s32 minion_run_mech_mim(s32 actor) {
         pos = body_place(obj);
         heading = func_00207D80(obj);
         distance = *target - low_float(prot3w(pos));
-        if (float_abs(distance) < 1.0f) {
+        if (float_abs(distance) < PER_FRAME(1.0f)) {
             return func_001E76C0(actor);
         }
         delta = vec_sub(player_center(), pos);
         angle = angle_wrap(angle_zx(low_float(pcpyud_a0(delta)), low_float(delta)) - heading);
-        func_001E8F70(actor, angle, M2C_FIELD(work, f32 *, 0x128), M2C_FIELD(work, f32 *, 0x12C));
-        func_001E8ED0(actor, distance, M2C_FIELD(work, f32 *, 0x124), M2C_FIELD(work, f32 *, 0x120));
+        func_001E8F70(actor, angle, PER_FRAME(M2C_FIELD(work, f32 *, 0x128)), PER_FRAME(M2C_FIELD(work, f32 *, 0x12C)));
+        func_001E8ED0(actor, distance, PER_FRAME(M2C_FIELD(work, f32 *, 0x124)), PER_FRAME(M2C_FIELD(work, f32 *, 0x120)));
         func_001E9228(actor, 0);
         func_001E9510(actor);
     }

@@ -9,11 +9,12 @@ s32 func_0019FA30(void);
 void packet_close(s32, s32);
 void gs_memory_unlock(s32);
 #include "gs_packet.h"
+#include "version.h"
 extern u32 D_005364DC;
 extern u32 D_005364E0;
 
 void func_001CD628(void) {
-    s32 n = gs_memory_take_locked(gs_pages(0, 0x100, 0xE0), 0x1003);
+    s32 n = gs_memory_take_locked(gs_pages(0, 0x100, (SCREEN_HEIGHT / 2)), 0x1003);
     GsEntry *p = (GsEntry *) packet_open_direct(0x13);
     s32 x = func_0019FA48();
     s32 y = func_0019FA30();
@@ -47,10 +48,10 @@ void func_001CD628(void) {
     p->l[0] = 0;
     p->l[1] = 0xD;
     p++;
-    p->l[0] = 0x1C102010;
+    p->l[0] = SCREEN_HEIGHT << 20 | 0x102010;
     p->l[1] = 3;
     p++;
-    p->l[0] = 0xE001000;
+    p->l[0] = (SCREEN_HEIGHT / 2) << 20 | 0x1000;
     p->l[1] = 5;
     p++;
     p->l[0] = 0x1000000000008005LL;
@@ -65,10 +66,10 @@ void func_001CD628(void) {
     p->l[0] = 0;
     p->l[1] = 0xD;
     p++;
-    p->l[0] = 0x1C002000;
+    p->l[0] = SCREEN_HEIGHT << 20 | 0x2000;
     p->l[1] = 3;
     p++;
-    p->l[0] = 0xE001000;
+    p->l[0] = (SCREEN_HEIGHT / 2) << 20 | 0x1000;
     p->l[1] = 5;
     p++;
     p->l[0] = 0x100000000000800CLL;
@@ -104,10 +105,10 @@ void func_001CD628(void) {
     p->l[0] = 0;
     p->l[1] = 0xD;
     p++;
-    p->l[0] = 0xE081008;
+    p->l[0] = (SCREEN_HEIGHT / 2) << 20 | 0x81008;
     p->l[1] = 3;
     p++;
-    p->l[0] = 0xFFFFFF1C002000LL;
+    p->l[0] = 0xFFFFFF00000000LL | SCREEN_HEIGHT << 20 | 0x2000;
     p->l[1] = 5;
     p++;
     packet_close((s32) p, 1);

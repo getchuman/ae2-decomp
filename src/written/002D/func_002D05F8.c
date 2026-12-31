@@ -86,7 +86,7 @@ s32 func_002D05F8(Self *self) {
     func_00301590(self);
     func_00301360(self, 1);
     if (self->state->count != 1) {
-        func_003015C0(self, vec_set(x + 0.0703125f, 0.075892851f, 1.0f, 1.0f), 0, 0x11, 2, 0.83203125f);
+        func_003015C0(self, vec_set(x + 0.0703125f, (34.0f / SCREEN_HEIGHT), 1.0f, 1.0f), 0, 0x11, 2, 0.83203125f);
     }
     switch (self->mode) {
     case 0:

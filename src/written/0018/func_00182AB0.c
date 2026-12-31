@@ -6,6 +6,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 typedef struct {
     s128 name;
     s32 width;
@@ -46,7 +47,7 @@ void func_00182AB0(void) {
     sprite->unk84 = (s16) (width * 0x10);
     sprite->unk86 = (s16) (height * 0x10);
     ((VecUnion *) &sprite->unk10)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(((f32) width * 0.001953125f) / D_003B20A0.width_ratio, (f32) height * 0.0022321428f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(((f32) width * 0.001953125f) / D_003B20A0.width_ratio, (f32) height * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     sprite->unk88 = 0.0f;
     sprite->unk8C = 0.0f;
@@ -63,7 +64,7 @@ void func_00182AB0(void) {
         sprite->unk84 = (s16) (width * 0x10);
         sprite->unk86 = (s16) (height * 0x10);
         ((VecUnion *) &sprite->unk10)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk30)->v = vec_set(((f32) width * 0.001953125f) / D_003B20A0.width_ratio, (f32) height * 0.0022321428f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(((f32) width * 0.001953125f) / D_003B20A0.width_ratio, (f32) height * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite->unk88 = 0.0f;
         sprite->unk8C = 0.0f;

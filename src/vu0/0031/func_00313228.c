@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 extern s32 D_004D9DE0[];
 extern s32 D_00535BF8;
@@ -27,9 +28,9 @@ void func_00313228(void) {
     p = D_00535BF8;
     M2C_FIELD(M2C_FIELD(p, s32 *, 0x104), VecUnion *, 0xF0).v = M2C_FIELD(p, VecUnion *, 0x170).v;
     q = M2C_FIELD(p, f32 **, 0x104);
-    q[0x40] = M2C_FIELD(p, f32 *, 0x98);
-    q[0x41] = M2C_FIELD(p, f32 *, 0xA0);
-    q[0x42] = M2C_FIELD(p, f32 *, 0xA8);
+    q[0x40] = PER_FRAME(M2C_FIELD(p, f32 *, 0x98));
+    q[0x41] = PER_FRAME(M2C_FIELD(p, f32 *, 0xA0));
+    q[0x42] = PER_FRAME(M2C_FIELD(p, f32 *, 0xA8));
     q[0x43] = M2C_FIELD(p, f32 *, 0xAC);
     for (i = 0; i < 5; i++) {
         sprintf((s32) buf, D_004D9DE0[i]);

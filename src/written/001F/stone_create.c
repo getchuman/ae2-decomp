@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "objects/stone.h"
+#include "version.h"
 
 s32 stone_settings_find(s32, s128);
 s32 sound_find(s128);
@@ -83,15 +84,15 @@ void stone_create(s32 arg0, Stone *self) {
     self->unk30.v = eye;
     self->unk40.v = eye;
     direction = vec_normalize_xz(direction);
-    self->unk60.v = direction;
-    self->unk50.v = vec_scale(self->unk60.v, M2C_FIELD(item, f32 *, 0x58));
-    velocity = vec_with_y_in_high(self->unk50.v, rise);
+    M2C_FIELD((s32) self, s128 *, 0x60) = direction;
+    self->unk50.v = vec_scale(self->unk60.v, PER_FRAME(M2C_FIELD(item, f32 *, 0x58)));
+    velocity = vec_with_y_in_high(self->unk50.v, PER_FRAME(rise));
     self->unk50.v = velocity;
     M2C_FIELD((s32) self, s128 *, 0x60) = vec_normalize(velocity);
-    self->unk70.v = vec_only_y(-M2C_FIELD(item, f32 *, 0x5C));
+    self->unk70.v = vec_only_y(PER_FRAME(-M2C_FIELD(item, f32 *, 0x5C)));
     mat_identity(&self->unk80.v);
     func_001F8C58((s32) self);
-    self->unk20 = self->config->life;
+    self->unk20 = FRAMES_DOWN(self->config->life);
     self->unk24 = (0.0f < M2C_FIELD(item, f32 *, 0x50)) ? (1) : (0);
     number = model_find(self->config->model);
     asset = self->config->anim;

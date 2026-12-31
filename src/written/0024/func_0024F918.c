@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "packed_halves.h"
 #include "float_minmax.h"
+#include "version.h"
 
 void func_0024F908(s32, s32);
 s32 func_0025E5F8(void);
@@ -52,7 +53,7 @@ void func_0024F918(s32 arg0) {
         } else {
             M2C_FIELD(self, f32 *, 0x10) = float_max(M2C_FIELD(self, f32 *, 0x10), M2C_FIELD(other, f32 *, 0x10) + 1.3f);
         }
-        if (far > 4.0f || M2C_FIELD(arg0, s32 *, 4) > 0x3C) {
+        if (far > 4.0f || M2C_FIELD(arg0, s32 *, 4) > FRAMES(0x3C)) {
             func_0024F908(arg0, 0);
         }
         return;

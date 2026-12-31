@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "boss/boss_pink.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void func_00137CF8(s32, s128, s32, s32);
@@ -43,7 +44,7 @@ void boss_pink_shout(s32 arg0, BossPink *self) {
             func_00137CF8(temp_s1, self->unk2D0, 1, 0xA);
             boss_sound_play(temp_s1, self->unk3C4);
         }
-        self->unkC = 0x40;
+        self->unkC = FRAMES(0x40);
         self->unk8 = (s32) (self->unk8 + 1);
         return;
     case 1:
@@ -51,7 +52,7 @@ void boss_pink_shout(s32 arg0, BossPink *self) {
         if (!(self->unkC & 3)) {
             camera_shake(0.6f, 14.0f, 0.0f, 0x14);
         }
-        if (self->unkC == 0xA) {
+        if (self->unkC == FRAMES(0xA)) {
             func_0014EC68((s32) self, 1);
         }
         if (self->unkC-- > 0) {

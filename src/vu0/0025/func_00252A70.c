@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -55,7 +56,7 @@ void func_00252A70(World *self) {
         func_0024DF98(&self->ropes[i], 0, func_0024F548(self->base[i]));
     }
     if (func_002604C8() == 5) {
-        if (self->time < 60) {
+        if (self->time < FRAMES(60)) {
             swing.v = dvt_send_read_value(D_0051B140[0], D_0051B150[0], vec_unit_w());
             for (i = 0; i < 32; i++) {
                 if (func_0024DC20(&self->ropes[i]) >= 9) {
@@ -64,7 +65,7 @@ void func_00252A70(World *self) {
             }
         }
     } else if (func_002604C8() == 15) {
-        if (self->time >= 60) {
+        if (self->time >= FRAMES(60)) {
             swing.v = dvt_send_read_value(D_0051B160[0], D_0051B170[0], vec_unit_w());
             for (i = 0; i < 32; i++) {
                 f32 phase = i & 1 ? 0.0f : 180.0f;

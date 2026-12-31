@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 void monkey_jump(s32, s128, s128, s32, s32, s32, f32);
 void monkey_base_default(s32, s128, s128, s128, s32);
@@ -70,7 +71,7 @@ s32 monkey_base_fountain_update(s32 arg0, s32 arg1) {
                 goto block_13;
             }
             func_001FECA0(temp_v0, M2C_FIELD((void *)D_004E61E0, s128 *, 0));
-            func_00208608(temp_s5, 3.0f);
+            func_00208608(temp_s5, PER_FRAME(3.0f));
             sound_play_at(0x1143, body_place(temp_s5), 2.0f);
             func_001E32A8(temp_s0, 1);
             M2C_FIELD(temp_s2, s32 *, 0x34) = 1;
@@ -79,7 +80,7 @@ s32 monkey_base_fountain_update(s32 arg0, s32 arg1) {
         if (func_001E32C0(temp_s0) & 1) {
             func_001E32A8(temp_s0, 0);
             func_001E32C8(temp_s0, 4);
-            func_00208608(temp_s5, 1.0f);
+            func_00208608(temp_s5, PER_FRAME(1.0f));
             M2C_FIELD(temp_s2, s32 *, 0x34) = 0;
             goto block_13;
         }
@@ -88,10 +89,10 @@ s32 monkey_base_fountain_update(s32 arg0, s32 arg1) {
         if (func_001E32C0(temp_s0) & 8) {
             func_001E32C8(temp_s0, 8);
         }
-        body_set_place(temp_s5, vec_add(M2C_FIELD(temp_s2, s128 *, 0), vec_only_y((float_cos(((f32) temp_fp * 0.11f) - 1.5707963f)))));
+        body_set_place(temp_s5, vec_add(M2C_FIELD(temp_s2, s128 *, 0), vec_only_y((float_cos(((f32) temp_fp * PER_FRAME(0.11f)) - 1.5707963f)))));
         func_00207E68(temp_s5, func_00207D80(temp_s5) + 0.013f);
         matrix_push();
-        matrix_rotate_z(float_cos(((f32) temp_fp * 0.07f) - 1.5707963f) * 0.3f);
+        matrix_rotate_z(float_cos(((f32) temp_fp * PER_FRAME(0.07f)) - 1.5707963f) * 0.3f);
         func_00208198(temp_s5, (s32) matrix_top());
         matrix_pop();
         goto out;

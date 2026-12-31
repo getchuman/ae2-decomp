@@ -37,7 +37,7 @@ typedef struct {
     u8 pad228A[0x1E];
     u16 unk22A8;
     u8 pad22AA[2];
-    u8 open[1024];             /* 0x22AC */
+    u8 open[EUROPE(1024, 1008)];             /* 0x22AC */
     u8 pad26AC[4];
     VecUnion shake;            /* 0x26B0 */
     VecUnion unk26C0;

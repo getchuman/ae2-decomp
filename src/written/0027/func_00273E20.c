@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "vu0.h"
 #include "camera.h"
+#include "version.h"
 
 f32 float_atan(f32);
 s32 map_hit_line(s128, s128, s128 *, s128 *, s32, u64);
@@ -137,13 +138,13 @@ block_34:
     var_f0_3 = M2C_MEMBER(arg0, f32 *, 0x21C) * var_f2;
     goto block_47;
 block_37:
-    if (temp_a2 < 0x1E) {
+    if (temp_a2 < FRAMES(0x1E)) {
         goto block_49;
     }
     if (!(-0.898794f < M2C_MEMBER(arg0, f32 *, 0x68))) {
         goto block_49;
     }
-    M2C_MEMBER(arg0, f32 *, 0x21C) = (f32) (M2C_MEMBER(arg0, f32 *, 0x21C) * (((f32) int_clamp(0x3C - temp_a2, temp_a1, 0x1E) * 0.015000046f * 0.033333332f) + 0.985f));
+    M2C_MEMBER(arg0, f32 *, 0x21C) = (f32) (M2C_MEMBER(arg0, f32 *, 0x21C) * (((f32) int_clamp(FRAMES(0x1E) + 0x1E - temp_a2, temp_a1, 0x1E) * EUROPE(0.015000046f, 0.020000041f) * 0.033333332f) + EUROPE(0.985f, 0.98f)));
     goto block_48;
 block_41:
     if (M2C_MEMBER(arg0, s32 *, 0x60) == 2) {
@@ -223,20 +224,20 @@ block_65:
     M2C_MEMBER(arg0, f32 *, 0x21C) = (f32) (M2C_MEMBER(arg0, f32 *, 0x21C) * float_min(temp_f1_2 + float_clamp((M2C_MEMBER(arg0, f32 *, 0x1D8) - 60.0f) * 0.016666666f * 0.02f, 0.0f, 0.1f), 1.0f));
     goto block_70;
 block_67:
-    if (temp_a2_2 < 0x1E) {
+    if (temp_a2_2 < FRAMES(0x1E)) {
         goto block_70;
     }
     if (!(-0.898794f < M2C_MEMBER(arg0, f32 *, 0x68))) {
         goto block_70;
     }
     /* matching device: the bound is in a variable, so that it is converted at run time as in the game. */
-    limit = 27;
+    limit = FRAMES_DOWN(27);
 
-    amount = int_clamp(0x39 - temp_a2_2, temp_a1_2, limit);
-    mult = 0.015000046f;
+    amount = int_clamp(FRAMES_DOWN(0x39) - temp_a2_2, temp_a1_2, limit);
+    mult = EUROPE(0.015000046f, 0.020000041f);
 
     temp_f0_4 = (f32) amount;
-    base = 0.985f;
+    base = EUROPE(0.985f, 0.98f);
 
     divisor = (f32) limit;
     temp_f0_4 *= mult;

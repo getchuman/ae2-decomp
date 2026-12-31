@@ -29,7 +29,7 @@ void WinProcMemSeq_m_card(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         s32 n;
         Handle h;
         h = WinAllocLocalMem((s32) &a, 0x50);
-        n = win_memory_checked((s32) &h, (s32) D_00514478, BY_VERSION(0x1E7A, 0x1B00), (s32) D_005164F0);
+        n = win_memory_checked((s32) &h, (s32) D_00514478, EUROPE(BY_VERSION(0x1E7A, 0x1B00), 0x1DFA), (s32) D_005164F0);
         memory_clear(n, 0x50);
         M2C_FIELD(n, s32 *, 0) = 0;
         M2C_FIELD(n, u32 *, 0x10) = 0;

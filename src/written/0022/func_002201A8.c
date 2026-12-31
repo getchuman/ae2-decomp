@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -14,7 +15,7 @@ typedef struct {
     u8 unk18[8];
     HandleWide work;           /* 0x20 */
     HandleWide text;           /* 0x30 */
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
     HandleWide query;          /* 0x40 */
 #endif
 } Dialog;
@@ -44,9 +45,17 @@ extern VecUnion D_00516340;
 extern s128 D_00516350;
 extern s128 D_00516360;
 extern s128 D_00516370;
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
+#ifdef VERSION_SCES_50885
+extern HandleBits D_EN_00517260;
+extern s128 D_EN_00517270;
+extern s128 D_EN_00517280;
+HandleWide func_00218F08(void);
+void func_002499A8(HandleWide *, s128);
+#else
 extern HandleBits D_JP_004F2710;
 extern HandleBits D_JP_004F2730;
+#endif
 #endif
 
 void func_00216988(HandleWide);
@@ -64,7 +73,7 @@ void window_close(HandleWide *);
 s32 func_002385D0(HandleWide);
 void mes_read_dvt(HandleWide, s128);
 s32 window_exists(HandleWide);
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
 HandleWide query_make(s128);
 void WinSetNCal(HandleWide *, s32);
 void query_send_set_rect(HandleWide *, s128);
@@ -92,7 +101,7 @@ void func_00220448(Dialog *self) {
         break;
     case 0x67:
         answer = mc_command_send_sync(&self->work);
-        if (self->frames > 0x3C && answer != NULL) {
+        if (self->frames > FRAMES(0x3C) && answer != NULL) {
             if (answer->unk0 == 0) {
                 func_002201A8(self, 0x68);
             } else {
@@ -144,7 +153,7 @@ void func_00220448(Dialog *self) {
         break;
     case 0x6C:
         answer = mc_command_send_sync(&self->work);
-        if (self->frames > 0x3C && answer != NULL) {
+        if (self->frames > FRAMES(0x3C) && answer != NULL) {
             if (answer->unk0 == 1) {
                 func_002201A8(self, 0xC5);
             } else {
@@ -197,7 +206,7 @@ void func_00220998(Dialog *self) {
         break;
     case 0x67:
         answer = mc_command_send_sync(&self->work);
-        if (self->frames > 0x3C && answer != NULL) {
+        if (self->frames > FRAMES(0x3C) && answer != NULL) {
             if (answer->unk0 == 0) {
                 func_002201A8(self, 0x6B);
             } else {
@@ -229,7 +238,7 @@ void func_00220998(Dialog *self) {
         break;
     case 0x6C:
         answer = mc_command_send_sync(&self->work);
-        if (self->frames > 0x3C && answer != NULL) {
+        if (self->frames > FRAMES(0x3C) && answer != NULL) {
             if (answer->unk0 == 1) {
                 func_002201A8(self, 0x6F);
             } else {
@@ -267,7 +276,7 @@ void func_00220998(Dialog *self) {
         break;
     case 0x7A:
         answer = mc_command_send_sync(&self->work);
-        if (self->frames > 0x3C && answer != NULL) {
+        if (self->frames > FRAMES(0x3C) && answer != NULL) {
             if (answer->unk0 == 0) {
                 if (answer->unk4 == 1) {
                     window_close(&self->text);
@@ -283,7 +292,49 @@ void func_00220998(Dialog *self) {
             window_close(&self->text);
         }
         break;
-#ifdef VERSION_SCPS_15025
+#ifdef VERSION_SCES_50885
+    case 0x7E:
+        {
+            HandleBits rect = D_EN_00517260;
+
+            self->query = query_make(D_EN_00517270);
+            WinSetNCal(&self->query, 3);
+            query_send_set_rect(&self->query, rect.v);
+            query_send_set_cur(&self->query, 1);
+            {
+                Handle window = func_00249260(&self->query);
+
+                WinSetPos(&window, vec_set(0.07f, 0.119999f, 0.0f, 0.0f));
+                WinSetSize(&window, vec_set(0.831494f, 0.750472f, 0.0f, 0.0f));
+                WinSetMargin(&window, vec_set(0.05f, 0.134999f, 0.0f, 0.0f));
+            }
+            func_002499A8(&self->query, D_EN_00517280);
+        }
+        func_002201A8(self, 0x7F);
+        break;
+    case 0x83:
+        self->query = func_00218F08();
+        func_002201A8(self, 0x84);
+        break;
+    case 0x7F:
+    case 0x84:
+        {
+            s32 answer = func_002491A0(&self->query);
+
+            if (answer != 0) {
+                switch (answer) {
+                case 1:
+                    D_003B20A0.unkD6 = 0;
+                    func_002201A8(self, 0xBF);
+                    break;
+                case 2:
+                    func_002201A8(self, 0x64);
+                    break;
+                }
+            }
+        }
+        break;
+#elif defined(VERSION_SCPS_15025)
     case 0x7E:
         {
             HandleBits rect = D_JP_004F2710;

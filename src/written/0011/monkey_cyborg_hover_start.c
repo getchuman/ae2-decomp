@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -63,7 +64,7 @@ s32 monkey_cyborg_hover_start(s32 arg0) {
     {
         f32 distance = vec_x(vec_distance(M2C_FIELD(work, s128 *, 0), M2C_FIELD(work, s128 *, 0x10)));
         span = end - start;
-        frames = (s32) float_sqrt(distance * 66.66667f);
+        frames = (s32) float_sqrt(distance * EUROPE(66.66667f, 0x1.bc71cap+5f));
     }
     M2C_FIELD(work, s32 *, 0x30) = mid + frames - span;
     M2C_FIELD(work, s32 *, 0x2C) = mid;

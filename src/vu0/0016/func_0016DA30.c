@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_goriack.h"
+#include "version.h"
 s32 effect_make_turned(s128, s128, s128, f32);
 void boss_override_texture(s32, s128, s128);
 void boss_sound_play(s32, s32);
@@ -87,7 +88,7 @@ void func_0016DA30(s32 arg0, BossGoriack *self) {
         }
         break;
     case 3:
-        self->unk5E4 += 4.0f;
+        self->unk5E4 += PER_FRAME(4.0f);
         if (self->unk5E4 >= 0.0f) {
             self->unk5E4 = 0.0f;
         }

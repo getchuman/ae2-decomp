@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 s32 win_message_id(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
 void debug_printf(s32, ...);
@@ -48,7 +49,7 @@ void func_002658E8(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
         M2C_MEMBER(n, s32 *, 8) = 0xFFFA;
         t = D_00535760;
         M2C_MEMBER(n, u32 *, 4) = 3;
-        if (t == 0x3C) {
+        if (t == FRAMES(0x3C)) {
             map_request(0);
             if (D_00536630 == 0x1F) {
                 mode_request(1);

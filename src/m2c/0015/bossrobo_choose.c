@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 object_work(s32, s32);
 s32 player_health(void);
@@ -21,7 +22,7 @@ void bossrobo_choose(s32 arg0, s32 arg1) {
                 return;
             case 1:
             wait:
-                M2C_FIELD(arg1, s32 *, 0xC) = 0x1E;
+                M2C_FIELD(arg1, s32 *, 0xC) = FRAMES(0x1E);
                 M2C_FIELD(arg1, s32 *, 8) = 3;
                 break;
             case 2:

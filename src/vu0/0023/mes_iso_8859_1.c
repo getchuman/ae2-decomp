@@ -5,6 +5,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -128,7 +129,7 @@ void mes_iso_8859_1(Mes *self, s128 value) {
         sprite->unk78 = texture_test(texture);
         sprite->unk70 = 0x42;
         sprite->unk40 = vec_set(self->scale, self->scale, 0.0f, 0.0f);
-        sprite->unk30 = vec_set(part.f[2] * 0.001953125f, part.f[3] * 0.0022321428f, 0.0f, 0.0f);
+        sprite->unk30 = vec_set(part.f[2] * 0.001953125f, part.f[3] * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         place.v = vec_add(window_inner_rect(&self->window), self->place.v);
         ((VecUnion *) &sprite->unk10)->v = vec_set(place.f[0], place.f[1], 0.0f, 0.0f);
         self->sprites[self->count] = sprite;

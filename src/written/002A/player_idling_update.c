@@ -6,6 +6,7 @@
 #include "vu0.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 void player_set_motion(s32, s32, s32, s32, f32);
 void player_check_jump(s32);
 s128 player_set_stand(s32, s32);
@@ -46,7 +47,7 @@ void player_idling_update(Player *self) {
             last = step;
             if (STEP_MOTION(p) < 0) {
                 player_set_stand((s32) self, 0xA);
-                self->unk10D8 = random_below(300) + 300;
+                self->unk10D8 = FRAMES(random_below(300) + 300);
                 goto done;
             }
             n = STEP_LEAST(step) + random_below(STEP_RANGE(p) + 1);

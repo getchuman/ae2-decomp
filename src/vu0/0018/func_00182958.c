@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "float_minmax.h"
 #include "globals/D_003E01C0.h"
+#include "version.h"
 
 M2C_UNK sound_play();
 f32 func_003336B8();
@@ -21,7 +22,7 @@ s32 func_00182958(void) {
     if (M2C_FIELD(D_00535A80, s32 *, 0x9C) != 0) {
         temp_v0 = M2C_FIELD(temp_s0, s32 *, 8) + 1;
         M2C_FIELD(temp_s0, s32 *, 8) = temp_v0;
-        if (temp_v0 >= 0x258) {
+        if (temp_v0 >= FRAMES(0x258)) {
             M2C_FIELD(temp_s0, s32 *, 8) = 0;
             M2C_FIELD(temp_s0, s32 *, 0) = (s32) (temp_s1 + 1);
         }

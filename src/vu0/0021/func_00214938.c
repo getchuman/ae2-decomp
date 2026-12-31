@@ -131,7 +131,7 @@ void func_002160B0(Scene *self) {
         }
         break;
     case 0x67:
-        if (scene_frame(self) > 60) {
+        if (scene_frame(self) > FRAMES(60)) {
             s32 camera = func_002284D0(&self->camera);
             s32 view = auto_model_get(camera);
 
@@ -155,12 +155,12 @@ void func_002160B0(Scene *self) {
             sound_play(0x31E7);
         }
         if (func_00216050(self)) {
-            if (scene_frame(self) == 135) {
+            if (scene_frame(self) == FRAMES(135)) {
                 func_002228B8(func_002284D0(&self->camera), 0.0f);
                 func_00214938(self, 0x6B);
             }
         } else {
-            if (scene_frame(self) == 77) {
+            if (scene_frame(self) == FRAMES(76) + 1) {
                 func_002228B8(func_002284D0(&self->camera), 0.0f);
                 func_00214938(self, 0x6B);
             }

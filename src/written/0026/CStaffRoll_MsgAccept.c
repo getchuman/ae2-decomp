@@ -77,7 +77,7 @@ void CStaffRoll_MsgAccept(void *arg0) {
         key = temp_v0 + 0x10;
         window_exists(key);
         func_0024A038(key);
-        record = win_memory_checked(key, (s32) (void *)D_0051CAB0, BY_VERSION(0x3EA, 0x3D4), (s32) (void *)D_0051CAC0);
+        record = win_memory_checked(key, (s32) (void *)D_0051CAB0, EUROPE(BY_VERSION(0x3EA, 0x3D4), 0x3E8), (s32) (void *)D_0051CAC0);
         for (index = 0; index < M2C_FIELD(temp_v0, s32 *, 0); index++, record += BY_VERSION(0x38, 0x34)) {
                 switch (M2C_FIELD(record, s32 *, 0)) {
 #ifdef VERSION_SCPS_15025
@@ -103,7 +103,7 @@ void CStaffRoll_MsgAccept(void *arg0) {
                     break;
                 case 0x2B:
                     c_10 = func_00263988((s32) arg0, 0x2A37B, 1, pending);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
                     pending = 0;
 #endif
                     M2C_FIELD(arg0, Handle *, 0x3490) = c_10;
@@ -163,7 +163,7 @@ void CStaffRoll_MsgAccept(void *arg0) {
                     window_exists((s32) (arg0 + 0x3490));
                     func_00228550((s32) (arg0 + 0x3490), command >> 16);
                     break;
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
                 case 0x29:
                     pending = 0;
                     break;

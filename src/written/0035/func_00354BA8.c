@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 extern s128 D_00526C10[], D_00526C20[], D_00526C30[], D_00526C40[];
 s32 func_00184C58(void *, f32, s32);
@@ -69,7 +70,7 @@ void func_00354BA8(void *obj, void *anim)
         }
         if (!I(work, 0x40) && I(anim, 0x20)++ % 10 == 0)
             object_delete(func_001F7578(0, V(obj, 0x770), V(obj, 0x760), D_00526C40[0], 22, 0, 0));
-        if (I(work, 0x40) > 0 && I(work, 0x40)++ > I(params, 0x58))
+        if (I(work, 0x40) > 0 && I(work, 0x40)++ > FRAMES_DOWN(I(params, 0x58)))
             func_00354048(obj, 9);
         break;
     case 9:

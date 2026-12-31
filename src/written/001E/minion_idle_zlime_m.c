@@ -6,6 +6,7 @@
 #include "ground_origin.h"
 #include "matrix_axis.h"
 #include "mat_apply_in_place.h"
+#include "version.h"
 s32 sound_play_at(s32, s128, f32);
 s32 minion_config(s32);
 s32 func_001E7218(s32);
@@ -93,8 +94,8 @@ s32 minion_idle_zlime_m(s32 obj) {
         return minion_next_step(obj);
     }
     frame = M2C_FIELD(w, s32 *, 0x34);
-    if (frame < 40) {
-        f32 t = frame * 0.025f;
+    if (frame < FRAMES_DOWN(40)) {
+        f32 t = frame * (1.0f / FRAMES_DOWN(40));
         f32 rem = 1.0f - t;
         f32 height;
         s128 pos;
@@ -111,7 +112,7 @@ s32 minion_idle_zlime_m(s32 obj) {
         matrix_identity();
         rem = 1.0f - t;
         rem *= rem;
-        matrix_rotate_axis(M2C_FIELD(w, s128 *, 0x20), rem * 34.557515f + 3.1415926f);
+        matrix_rotate_axis(M2C_FIELD(w, s128 *, 0x20), rem * PER_FRAME(34.557515f) + 3.1415926f);
         matrix_move(vec_only_y(M2C_FIELD(data, f32 *, 0x54) * -6.0f));
         func_001E73E0(obj, matrix_top(), NULL);
         matrix_pop();

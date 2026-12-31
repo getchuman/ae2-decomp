@@ -279,7 +279,7 @@ void mode_playmain_start(void) {
         items_make_from_map();
     }
     kind = 6;
-    time = 0x30;
+    time = FRAMES(0x30);
     file = values_lua(D_003B20A0.stage_values);
     lua_getglobal(file, (s32) D_004FA190);
     lua_pushstring(file, (s32) &D_003B02A0[D_003B20A0.map][0]);
@@ -291,7 +291,7 @@ void mode_playmain_start(void) {
         if (first == 0 && normal != 0) {
             kind = 1;
             time_attack_start();
-            time = BY_VERSION(0x3C, 0x32);
+            time = US_ONLY(0x3C, 0x32);
         }
     } else if (normal != 0) {
         if (first == 0) {
@@ -303,12 +303,12 @@ void mode_playmain_start(void) {
         }
     } else if (D_003B20A0.map == 0x5C) {
         kind = 3;
-        time = 0x1E;
+        time = FRAMES(0x1E);
     }
     if (normal != 0 || first != 0) {
         func_00198768();
         if (kind >= 0) {
-            time = first != 0 ? 0x1E : 0x30;
+            time = first != 0 ? FRAMES(0x1E) : FRAMES(0x30);
             kind = 1;
         }
     }

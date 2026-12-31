@@ -117,13 +117,13 @@ block_17:
     if (pcm_is_busy() != 0) {
         goto block_28;
     }
-    if (D_0054A8D0.fC >= BY_VERSION(0x960, 0x708)) {
+    if (D_0054A8D0.fC >= US_ONLY(0x960, FRAMES(0x708))) {
         goto block_21;
     }
     goto block_24;
 block_21:
     D_0054A8D0.f24 = 0;
-    D_0054A8D0.fC = BY_VERSION(0x960, 0x708);
+    D_0054A8D0.fC = US_ONLY(0x960, FRAMES(0x708));
     title_change_state(7);
     return;
 block_24:
@@ -135,12 +135,12 @@ block_26:
     title_tune_play(0);
     goto block_31;
 block_28:
-#ifndef VERSION_SCPS_15025
-    if (D_0054A8D0.fC < BY_VERSION(0x960, 0x708)) {
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
+    if (D_0054A8D0.fC < US_ONLY(0x960, FRAMES(0x708))) {
         goto block_31;
     }
     D_0054A8D0.f24 = 0;
-    D_0054A8D0.fC = BY_VERSION(0x960, 0x708);
+    D_0054A8D0.fC = US_ONLY(0x960, FRAMES(0x708));
     title_change_state(7);
     return;
 #endif

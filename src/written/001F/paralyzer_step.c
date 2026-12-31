@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[0x40];
@@ -25,7 +26,7 @@ s32 paralyzer_step(void *obj, State *s) {
     if (++s->frame >= s->duration + s->delay) {
         return 1;
     }
-    distance = (f32)s->frame * p->speed;
+    distance = PER_FRAME((f32) s->frame * p->speed);
     if (p->limit < distance) {
         distance = p->limit;
         if (s->effect) {

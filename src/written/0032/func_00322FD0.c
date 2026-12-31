@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "sprite.h"
 #include "vu0.h"
+#include "version.h"
 s32 func_00318088(s32);
 Sprite *func_003268B8(s32, s128, s128, s128, s32);
 void func_00335BB8(s32, s128);
@@ -73,10 +74,10 @@ void func_00322FD0(int i) {
             v = func_00335FB0((void *)0x70003210);
             if (!low_word(prot3w(pcpyud_a0(v)))) {
                 func_003268B8(D_004DAF40[i][id],
-                        vec_set(low_float(v), low_float(prot3w(v)) * 0.5f, 0.04296875f, 0.02455357f),
+                        vec_set(low_float(v), low_float(prot3w(v)) * 0.5f, 0.04296875f, EUROPE(0.02455357f, 0.021484375f)),
                         vec_words(0, 0, 32, 32), vec_set(128.0f, 128.0f, 128.0f, (128 / j) * T.alpha), 30);
                 func_003268B8(101,
-                        vec_set(low_float(v), low_float(prot3w(v)) * 0.5f, 0.04296875f, 0.02455357f),
+                        vec_set(low_float(v), low_float(prot3w(v)) * 0.5f, 0.04296875f, EUROPE(0.02455357f, 0.021484375f)),
                         vec_words(0, 0, 32, 32), vec_set(128.0f, 128.0f, 128.0f, (128.0f / j) * T.alpha), 29);
             }
         }

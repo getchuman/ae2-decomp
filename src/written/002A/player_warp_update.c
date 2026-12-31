@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 void func_00192E70(s32);
 s32 sound_play(s32);
@@ -36,21 +37,21 @@ typedef struct {
 void player_warp_update(Self *self) {
     if (self->timer > 0) {
         self->unk8F0 = 0;
-        if (self->timer == 0x5A) {
+        if (self->timer == FRAMES(0x5A)) {
             func_002817A0(effect_follow(effect_make_turned(D_0051F1F0[0], 0, 0, 0.16f), D_005DFAC0, D_005DFAD0, 0, 0), 0x20);
             sound_play(9);
             sound_play(0x10);
-        } else if (self->timer == 0x46) {
+        } else if (self->timer == FRAMES_DOWN(0x46)) {
             sound_play(0x12);
             if (random_unit() < 0.5f) {
                 sound_play(0x42);
             } else {
                 sound_play(0x43);
             }
-        } else if (self->timer == 0x2E) {
+        } else if (self->timer == FRAMES_DOWN(0x2E)) {
             func_002817A0(effect_follow(effect_make_turned(D_0051F200[0], 0, 0, 0.3f), D_005DFAC0, D_005DFAD0, 0, 0), 0x20);
             sound_play(8);
-        } else if (self->timer == 0x14) {
+        } else if (self->timer == FRAMES(0x14)) {
             self->rising = 1;
             D_00536674 = self->height;
             player_set_motion(self, 9, 1, 0, 0.6f);

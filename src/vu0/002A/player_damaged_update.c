@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "player.h"
+#include "version.h"
 f32 camera_roll(s32);
 f32 camera_set_roll(s32, f32);
 s32 pipocchi_is_present(void);
@@ -47,7 +48,7 @@ void player_damaged_update(Player *self) {
         }
     } else if (id == 0xC5) {
         self->speed.v = self->jump_speed.v;
-        self->jump_speed.v = vec_add_xyz(self->jump_speed.v, vec_set(0.0f, -0.119999983f, 0.0f, 0.0f));
+        self->jump_speed.v = vec_add_xyz(self->jump_speed.v, vec_set(0.0f, -EUROPE(0.119999983f, 0.15599996f), 0.0f, 0.0f));
     } else if (id == 0xC6) {
         self->speed.v = self->jump_speed.v;
         self->jump_speed.v = vec_add_xyz(self->jump_speed.v, vec_set(0.0f, -0.119999983f, 0.0f, 0.0f));
@@ -58,7 +59,7 @@ void player_damaged_update(Player *self) {
     } else if (id == 0xD4) {
         if (self->ended != 0) {
             player_set_stand((s32) self, 0);
-            self->unk380 = (s32) self->unk440;
+            self->unk380 = (s32) FRAMES_FLOAT(self->unk440);
             player_set_face(0);
             if (pipocchi_is_present() != 0) {
                 pipocchi_fall_start();

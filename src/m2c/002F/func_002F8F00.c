@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "futsaru_records.h"
 
 void func_001D3080(void);
 void func_001D30E0(void);
@@ -25,11 +26,11 @@ void func_002F8F00(void) {
     {
         switch (((struct
         {
-            u8 h[0x15280];
+            u8 h[AFTER_RECORD(0x15280)];
             struct
             {
                 s32 b;
-                u8 c[0x1578c];
+                u8 c[AFTER_RECORD(0x1578c)];
             } e[1];
         } *) D_00535A80)->e[var_a1].b)
         {
@@ -46,11 +47,11 @@ void func_002F8F00(void) {
             {
                 ((struct
                 {
-                    u8 h[0x15280];
+                    u8 h[AFTER_RECORD(0x15280)];
                     struct
                     {
                         s32 b;
-                        u8 c[0x1578c];
+                        u8 c[AFTER_RECORD(0x1578c)];
                     } e[1];
                 } *) D_00535A80)->e[var_a1].b = 1;
                 break;
@@ -59,11 +60,11 @@ void func_002F8F00(void) {
             case 1:
                 ((struct
             {
-                u8 h[0x15280];
+                u8 h[AFTER_RECORD(0x15280)];
                 struct
                 {
                     s32 b;
-                    u8 c[0x1578c];
+                    u8 c[AFTER_RECORD(0x1578c)];
                 } e[1];
             } *) D_00535A80)->e[var_a1].b = 2;
                 break;
@@ -84,11 +85,11 @@ void func_002F8F00(void) {
             {
                 ((struct
                 {
-                    u8 h[0x15280];
+                    u8 h[AFTER_RECORD(0x15280)];
                     struct
                     {
                         s32 b;
-                        u8 c[0x1578c];
+                        u8 c[AFTER_RECORD(0x1578c)];
                     } e[1];
                 } *) D_00535A80)->e[var_a1].b = 0;
                 break;

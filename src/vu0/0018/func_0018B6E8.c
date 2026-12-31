@@ -2,6 +2,7 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -112,7 +113,7 @@ void func_0018B6E8(void) {
             slot->speed += 0.2f;
             slot->size = float_min(slot->size + slot->speed, 1.0f);
             if (slot->size >= 1.0f) {
-                slot->speed = 10.0f;
+                slot->speed = (f32) FRAMES(10);
                 slot->state = 3;
                 sound_play(2);
             }
@@ -131,7 +132,7 @@ void func_0018B6E8(void) {
             if (slot->size <= 0.0f) {
                 if (slot->blinks < 0 || slot->blinks-- >= 2) {
                     slot->state = 5;
-                    slot->speed = (slot->blinks & 1) ? 6.0f : 60.0f;
+                    slot->speed = (slot->blinks & 1) ? (f32) FRAMES(6) : (f32) FRAMES(60);
                 } else {
                     slot->state = 0;
                 }

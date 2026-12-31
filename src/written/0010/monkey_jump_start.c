@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "angles.h"
+#include "version.h"
 
 typedef struct {
     s32 name[4];
@@ -47,6 +48,17 @@ s32 monkey_jump_start(s32 arg) {
     from = body_place(body);
     a = block.words.a;
     work->unk0 = from;
+#ifdef VERSION_SCES_50885
+    to = block.vectors[0];
+    work->unk10 = to;
+    work->unk44 = FRAMES_DOWN(a);
+    b = FRAMES_DOWN(block.words.b);
+    c = block.words.c;
+    aim = block.vectors[1];
+    work->unk30 = b;
+    work->unk34 = c;
+    d = block.words.d;
+#else
     work->unk44 = a;
     to = block.vectors[0];
     b = block.words.b;
@@ -56,6 +68,7 @@ s32 monkey_jump_start(s32 arg) {
     d = block.words.d;
     work->unk34 = c;
     aim = block.vectors[1];
+#endif
     work->unk58 = d;
     work->unk40 = body_play_motion(body, aim);
     body_set_motion_time(body, work->unk44);

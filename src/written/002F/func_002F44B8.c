@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 s32 sprite_new(s32);
 f32 float_cos(f32);
@@ -81,7 +82,7 @@ void func_002F44B8(s32 arg0, f32 fparg0, f32 fparg1, s32 arg1, s32 arg2) {
         M2C_FIELD(var_s0, s16 *, 0x84) = 0x400;
         M2C_FIELD(var_s0, s16 *, 0x86) = 0x400;
         M2C_FIELD(var_s0, VecUnion *, 0x10).v = vec_set(var_f24, var_f23, 0.0f, 0.0f);
-        M2C_FIELD(var_s0, VecUnion *, 0x30).v = vec_set((scale * 0.125f * var_f22) / D_003B20A0.width_ratio, scale * 0.14285714f * var_f22, 0.0f, 0.0f);
+        M2C_FIELD(var_s0, VecUnion *, 0x30).v = vec_set((scale * 0.125f * var_f22) / D_003B20A0.width_ratio, scale * (64.0f / SCREEN_HEIGHT) * var_f22, 0.0f, 0.0f);
         M2C_FIELD(var_s0, VecUnion *, 0x50).v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     }
 }

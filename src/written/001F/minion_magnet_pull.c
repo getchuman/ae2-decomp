@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 f32 float_cos(f32);
 void func_001B2B10(s128);
 s32 minion_model(s32);
@@ -35,6 +36,6 @@ void minion_magnet_pull(s32 arg0, s32 arg1, f32 t) {
     }
     matrix_pop();
     matrix_pop();
-    func_001E9010(arg0, vec_scale(M2C_FIELD(arg1, s128 *, 0), t * 0.2f * t));
+    func_001E9010(arg0, vec_scale(M2C_FIELD(arg1, s128 *, 0), EUROPE(t * 0.2f * t, PER_FRAME(t) * (t * 0.2f))));
     func_00208668(minion_model(arg0));
 }

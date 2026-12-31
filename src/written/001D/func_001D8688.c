@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -58,7 +59,7 @@ s128 func_001D8688(Piece *self) {
     } else {
         self->position = vec_add(self->position, self->speed);
     }
-    self->speed = vec_sub(self->speed, vec_only_y(0.08f));
+    self->speed = vec_sub(self->speed, vec_only_y(PER_FRAME(0.08f)));
     self->speed = vec_scale(self->speed, 0.97f);
     self->rotation = quat_mul_in_place(self->spin, self->rotation);
     quat_to_matrix(turn, self->rotation);

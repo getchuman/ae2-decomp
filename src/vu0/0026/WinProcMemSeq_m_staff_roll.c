@@ -30,10 +30,10 @@ void func_00265A88(s32);
 void WinProcMemSeq_m_staff_roll(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     switch (win_message_id((s32) &a, (s32) D_004CB800, arg1, arg2, 3)) {
     case 2: {
-        Handle h = WinAllocLocalMem((s32) &a, BY_VERSION(0x50, 0x40));
-        s32 n = win_memory_checked((s32) &h, (s32) D_0051CAB0, BY_VERSION(0x6A1, 0x67B), (s32) D_0051CEC0);
+        Handle h = WinAllocLocalMem((s32) &a, US_ONLY(0x50, 0x40));
+        s32 n = win_memory_checked((s32) &h, (s32) D_0051CAB0, EUROPE(BY_VERSION(0x6A1, 0x67B), 0x690), (s32) D_0051CEC0);
 
-        memory_clear(n, BY_VERSION(0x50, 0x40));
+        memory_clear(n, US_ONLY(0x50, 0x40));
         M2C_FIELD(n, s32 *, 0) = 0;
         h = window_none();
         M2C_FIELD(n, Handle *, 0x10) = h;
