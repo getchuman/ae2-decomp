@@ -14,7 +14,9 @@ s128 func_0020AF38(s32 arg0, s128 arg1, s128 arg2, s128 arg3) {
     void *group;
     void *item;
 
+#ifndef VERSION_SCPS_15025
     M2C_FIELD(arg0, s32 *, 0x11930) = 0;
+#endif
     index = func_0020AEE0(arg0, arg1);
     if (index == -1) {
         goto missing;
@@ -23,7 +25,9 @@ s128 func_0020AF38(s32 arg0, s128 arg1, s128 arg2, s128 arg3) {
 missing:
     return arg3;
 found:
+#ifndef VERSION_SCPS_15025
     M2C_FIELD(arg0, s32 *, 0x11930) = 1;
+#endif
     return M2C_FIELD(item, VecUnion *, 0x10).v;
 search:
     i = 0;

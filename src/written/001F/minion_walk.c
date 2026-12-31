@@ -4,6 +4,7 @@
 #include "ground.h"
 #include "angles.h"
 #include "float_minmax.h"
+#include "vec_random_xz.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -123,7 +124,8 @@ s32 minion_walk(s32 actor) {
             s128 place = self->place;
 
             func_00201BD8(area, 0, 0, &bottom, &top);
-            self->place = vec_with_y(place, random_between(bottom, top));
+            place = vec_with_y(place, random_between(bottom, top));
+            self->place = place;
         }
         minion_clear_flags(actor, 0x100);
         body_set_motion(model, settings->motion);

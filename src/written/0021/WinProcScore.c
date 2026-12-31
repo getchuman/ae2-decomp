@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 Handle WinAllocLocalMem(Handle, s32);
@@ -28,7 +29,7 @@ void WinProcScore(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         Handle h;
         s32 n;
         h = WinAllocLocalMem(a, 0x2E0);
-        n = win_memory_checked((s32) &h, (s32) D_005136C0, 0x190C, (s32) D_005140F8);
+        n = win_memory_checked((s32) &h, (s32) D_005136C0, BY_VERSION(0x190C, 0x182E), (s32) D_005140F8);
         memory_clear(n, 0x2E0);
         score_create(n);
         break;

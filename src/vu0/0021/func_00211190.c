@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "angles.h"
+#include "version.h"
 
 /* What the function shows of the scene after a dance. The names are guesses. */
 typedef struct {
@@ -159,9 +160,9 @@ void func_00211190(Scene *self) {
                     func_0020EDC8(self->other_score / 2, (s32) matrix);
                 }
                 if (self->score > self->other_score) {
-                    self->picture = sprite_window_make_picture((void *) func_00224510(0x74));
+                    self->picture = sprite_window_make_picture((void *) func_00224510(BY_VERSION(0x74, 0x73)));
                 } else {
-                    self->picture = sprite_window_make_picture((void *) func_00224510(0x75));
+                    self->picture = sprite_window_make_picture((void *) func_00224510(BY_VERSION(0x75, 0x74)));
                 }
                 func_00214458((s32) &self->picture);
             }

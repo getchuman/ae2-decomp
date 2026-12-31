@@ -62,7 +62,9 @@ check_bit:
     }
     goto done;
 inactive:
+#ifndef VERSION_SCPS_15025
     D_00534854 = 0;
+#endif
 
 done:
     return 0;

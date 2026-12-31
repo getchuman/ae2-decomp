@@ -1,13 +1,14 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
     u8 unk0[0x90];
     s128 unk90, target, before, position, velocity;
-    u8 unkE0[0x5F];
-    s8 steps;
+    u8 unkE0[BY_VERSION(0x5F, 0x58)];
+    TYPE_BY_VERSION(s8, s32) steps;
 } Spring;
 
 extern f32 D_00535600;

@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -49,7 +50,7 @@ extern f32 D_00535280;
 void WinProcFireScore(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_003EE030, message, kind, 4)) {
     case 2: {
-        State *state = win_memory_checked(WinAllocLocalMem(window, 0x80), D_005136C0, 0x991, D_005136D0);
+        State *state = win_memory_checked(WinAllocLocalMem(window, 0x80), D_005136C0, BY_VERSION(0x991, 0x902), D_005136D0);
 
         state->time = 0;
         state->offset = vec_set(0.0f, 0.0f, 0.0f, 0.0f);

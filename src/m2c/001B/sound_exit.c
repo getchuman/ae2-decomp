@@ -12,6 +12,7 @@ void sound_exit(void) {
     sounds_stop_at_once();
     sound_banks_free();
     snd_quiet();
+#ifndef VERSION_SCPS_15025
     if (D_00534E70 < 0) {
         goto block_2;
     }
@@ -19,4 +20,5 @@ void sound_exit(void) {
     D_00534E70 = -1;
 block_2:
     return;
+#endif
 }

@@ -43,6 +43,8 @@ typedef struct {
 } Pictures;
 
 void func_001940C0(s128, f32, f32);
+void func_00194018(s128, f32, f32);
+f32 func_00197890(s128);
 void func_001945A0(s128);
 void func_00194860(s128, s32, s32);
 void func_001948F8(s128, s32, s32);
@@ -76,7 +78,11 @@ void func_00322150(f32 x, f32 y) {
         if (D_004DAFC0.frames & 0x38) {
             s128 shown = D_004DAFC0.shown;
 
+#ifdef VERSION_SCPS_15025
+            func_00194018(shown, 0.5f - func_00197890(shown) * 0.8f, 0.66f);
+#else
             func_001940C0(shown, 0.5f, 0.56f);
+#endif
             func_00194948(shown, 20);
             func_00194AB0(shown);
             func_00194860(shown, 0, 1);

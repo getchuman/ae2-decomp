@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -22,7 +23,7 @@ extern VecUnion D_005167C0[];
 
 /* Notes the kind of the slot; for kind 1 it also gets its memory and its first motion. */
 void func_00222090(s32 index, s64 kind) {
-    Slot *slot = func_00221FE8(index, D_00516798, 0x1A3);
+    Slot *slot = func_00221FE8(index, D_00516798, BY_VERSION(0x1A3, 0x1A2));
 
     slot->kind = kind;
     if (slot->kind == 1) {

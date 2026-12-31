@@ -7,6 +7,7 @@
 #include "float_minmax.h"
 #include "boss/boss_goriack.h"
 #include "game.h"
+#include "version.h"
 s32 effect_make_turned(s128, s128, s128, f32);
 void boss_override_texture(s32, s128, s128);
 void boss_sound_play(s32, s32);
@@ -57,6 +58,7 @@ void fade_start(s32, s32, s128);
 void fade_stop(void);
 void player_freeze(s32);
 void func_002C3A38(s32);
+void player_freeze(s32);
 s32 player_health(void);
 void func_00171870(s32);
 void func_001398D0(s32, s128, f32, s32);
@@ -86,7 +88,7 @@ void boss_goriack_ko(s32 arg0, BossGoriack *self) {
     }
     switch (self->unk8) {
     case 0:
-        func_002C3A38(1);
+        BY_VERSION(func_002C3A38, player_freeze)(1);
         cinema_bars_show();
         self->unk5E8 = 0;
         func_0013B4C0(who, 2);

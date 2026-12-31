@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 typedef struct { s64 d[8]; } Words16;
 typedef void (*Draw)(s32, s32);
 f32 float_cos(f32);
@@ -28,7 +29,7 @@ static inline s128 clip_point(void) {
 
 void func_00222C00(s32 arg0) {
     Matrix turn, tilt, m, out, flat;
-    s32 item = func_00221FE8(arg0, D_00516B10, 0x37C);
+    s32 item = func_00221FE8(arg0, D_00516B10, BY_VERSION(0x37C, 0x379));
     /* Match the halfword loads around the two drawing passes. */
     s32 flag;
     s32 other;

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "point.h"
+#include "version.h"
 
 typedef struct {
     s32 unk0;
@@ -53,7 +54,7 @@ void func_0022DA00(Orbit *self) {
         }
     } else if (self->unk94 == 0) {
         if (self->unk98 == 1) {
-            func_00222338(self->unk4, D_00518460[0]);
+            func_00222338(self->unk4, D_00518460[BY_VERSION(0, 1)]);
             self->unk98 = 0;
         }
         if (self->unkA0 == 0 && __umoddi3(random_int_positive(), 0x1C2) == 0xD) {

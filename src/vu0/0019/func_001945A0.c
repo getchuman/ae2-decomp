@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
@@ -21,10 +22,12 @@ void func_001945A0(s128 arg0) {
             func_001952C0(loc_3);
             func_00195380(loc_3);
             M2C_FIELD(var_s1, s32 *, 0xC) = 0;
+#ifndef VERSION_SCPS_15025
             if (window_exists(var_s1 + 0xB0) != 0) {
                 func_0024A048(*(Handle *) (var_s1 + 0xB0));
                 M2C_FIELD(var_s1 + 0xB0, Handle *, 0) = window_none();
             }
+#endif
         }
     }
 }

@@ -45,6 +45,7 @@ M2C_UNK func_00264E80(s32);
 
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 Handle WinAllocLocalMem(s32, s32);
@@ -154,7 +155,7 @@ s32 WinProcStaffRoll(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     case 2: {
         Handle h;
         h = WinAllocLocalMem((s32) &a, 0x35D0);
-        staff_roll_create(win_memory_checked((s32) &h, (s32) D_0051CAB0, 0x4C2, (s32) D_0051CB90));
+        staff_roll_create(win_memory_checked((s32) &h, (s32) D_0051CAB0, BY_VERSION(0x4C2, 0x4A2), (s32) D_0051CB90));
         break;
     }
     case 0: {

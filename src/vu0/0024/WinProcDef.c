@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "float_minmax.h"
 #include "handle.h"
 #include "mmi.h"
@@ -19,6 +20,17 @@ typedef struct Window {
     u8 pad4[0x3C];
     s32 time;
     f32 seconds;
+#ifdef VERSION_SCPS_15025
+    u8 pad48[0xD8];
+    f32 unk130;
+    u8 pad124[4];
+    s32 image;
+    u8 pad12C[2];
+    u16 is_shown;
+    u8 pad130[4];
+    s32 is_edited;
+    u8 pad138[8];
+#else
     u8 pad48[0xB8];
     s128 unk100;
     u8 pad110[0x20];
@@ -29,6 +41,7 @@ typedef struct Window {
     u8 is_shown;
     u8 is_edited;
     u8 pad13F[0x11];
+#endif
     Handle unk150;
     s128 name;
 } Window;
@@ -79,9 +92,9 @@ static inline void move(VecUnion *at, f32 step) {
  */
 s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
     VecUnion place, size, margin, a, b, c;
-    Window *window = win_memory_checked(&handle, D_005355F0, 0x465, D_0051AA40);
+    Window *window = win_memory_checked(&handle, D_005355F0, BY_VERSION(0x465, 0x42E), D_0051AA40);
 
-    switch (win_message_id(&handle, D_0048D0A0, message, kind, 8)) {
+    switch (win_message_id(&handle, D_0048D0A0, message, kind, BY_VERSION(8, 7))) {
     case 2:
         window->draw = func_0024AF68;
         break;
@@ -114,6 +127,12 @@ s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
             b.f[1] = float_clamp(b.f[1], 0.07f, 1.0f);
             pad_data(0);
         }
+#ifdef VERSION_SCPS_15025
+        if (window->is_shown == 1) {
+            window->draw(window);
+        }
+        CWin_ReadDVT(window);
+#else
         if (pad_data(0)->r2 == 1 && window->is_shown == 1) {
             c.v = WinGetPosView(handle);
             b.v = WinGetSizeView(handle);
@@ -123,6 +142,7 @@ s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
         if (window->is_shown == 1) {
             window->draw(window);
         }
+#endif
         break;
     }
     case 3:
@@ -143,9 +163,11 @@ s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
         window->name = c.v;
         break;
     }
+#ifndef VERSION_SCPS_15025
     case 7:
         window->unk100 = value;
         break;
+#endif
     case 5: {
         b.v = WinGetSize(handle);
         b.f[0] *= D_003B20A0.width_ratio;

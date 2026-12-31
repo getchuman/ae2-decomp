@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 
 void memory_clear(s32, s32);
 void *func_00224510(s32);
@@ -28,7 +29,7 @@ void func_002505F0(Item * arg0) {
     memory_clear((s32) arg0, 0x40);
     ((Item *) arg0)->unk10 = 0;
     ((Item *) arg0)->unk0 = D_0051AFF0;
-    ((Item *) arg0)->sprite = sprite_window_make_picture(func_00224510(0x49));
+    ((Item *) arg0)->sprite = sprite_window_make_picture(func_00224510(BY_VERSION(0x49, 0x48)));
     ((Item *) arg0)->unk30 = 3000.0f;
     func_0026B508((s32) &self->sprite);
     sprite_window_set_color((s32) &self->sprite, vec_set(128.0f, 128.0f, 128.0f, 0.0f));

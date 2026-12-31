@@ -13,8 +13,10 @@ typedef struct {
     void *data;
     u8 pad2[8];
     Node *head;
+#ifndef VERSION_SCPS_15025
     s32 mode;
     u8 tail[12];
+#endif
 } Entry;
 
 extern Entry D_003DCEE0[];
@@ -36,11 +38,15 @@ void messages_free(s32 index) {
         func_001952C0(*name);
     }
     if (e->data) {
+#ifdef VERSION_SCPS_15025
+        heap_free(e->data, D_0053479C);
+#else
         if (e->mode == 11) {
             heap_free(e->data, D_0053479C);
         } else if (e->mode == 12) {
             heap_free(e->data, D_00534618);
         }
+#endif
     }
     if (e->handle) {
         table_free(e->handle);

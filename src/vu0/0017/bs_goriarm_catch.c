@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "boss/bs_goriarm.h"
+#include "version.h"
 
 s128 bs_place(s32);
 void func_0013E848(s32, s128);
@@ -59,7 +60,7 @@ void bs_goriarm_catch(s32 arg0, BsGoriarm *self) {
             if (map_blocks_line(temp_v0_2, vec_add(temp_v0_2, pcpyld_0b(pextlw_a0(-10.0f)))) != 0) {
                 func_0013EB08((s32) self, self->unk11C0.v, self->catchSpd, self->catchAcc, 0.0f, 0, 1, 0);
             }
-            if ((distance_between(temp_v0_2, player_place()) <= self->catchSphere) && (player_health() > 0)) {
+            if ((distance_between(temp_v0_2, player_place()) <= self->catchSphere) && BY_VERSION(player_health() > 0, 1)) {
                 func_0013E9D8((s32) self, self->unk880, 1, 0);
                 self->unk11A4 = 1;
                 self->unk11B0 = (s128) D_004F5B00;

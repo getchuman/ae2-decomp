@@ -37,9 +37,11 @@ void movie_open(s32 stream) {
     s32 stack;
 
     D_0053480C = movie_selected() >= 9 ? 20 : 60;
+#ifndef VERSION_SCPS_15025
     if (movie_selected() == 15) {
         D_0053480C = 3600;
     }
+#endif
     FlushCache(0);
     initAll();
     if (movie_kind(-1) == 1) {

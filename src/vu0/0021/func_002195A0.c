@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "game.h"
@@ -26,6 +27,7 @@ s32 func_002195A0(s32 arg0, s32 arg1, s128 arg2) {
     s32 var_s1;
 
     var_s0 = arg2;
+#ifndef VERSION_SCPS_15025
     if (M2C_FIELD(arg0, s8 *, 0x54C) == 1) {
         if (vec_equal(var_s0, D_00514AF0) != 0) {
             var_s0 = D_00514B00;
@@ -37,21 +39,22 @@ s32 func_002195A0(s32 arg0, s32 arg1, s128 arg2) {
             var_s0 = D_00514B40;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x520) = (s32) D_003B20A0.frame;
-    if (((s32) (vec_equal(M2C_FIELD(arg0, s128 *, 0x510), var_s0))) == 0) {
-        var_s1 = arg0 + 0x500;
+#endif
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x520, 0x510)) = (s32) D_003B20A0.frame;
+    if (((s32) (vec_equal(M2C_FIELD(arg0, s128 *, BY_VERSION(0x510, 0x500)), var_s0))) == 0) {
+        var_s1 = arg0 + BY_VERSION(0x500, 0x4F0);
         if (window_exists(var_s1) != 0) {
             window_close(var_s1);
         }
         mes_make((s32) sp, var_s0, vec_set(0.1f, 0.1f, 0.0f, 0.0f), vec_set(0.8f, 0.11f, 0.0f, 0.0f));
         M2C_FIELD(var_s1, s64 *, 0) = M2C_FIELD(sp, s64 *, 0x0);
-        M2C_FIELD(arg0, s64 *, 0x508) = M2C_FIELD(sp, s64 *, 0x8);
+        M2C_FIELD(arg0, s64 *, BY_VERSION(0x508, 0x4F8)) = M2C_FIELD(sp, s64 *, 0x8);
         win_post(var_s1, D_00514B50, D_00514B60);
         win_post(var_s1, D_00514B70, (s128) 0);
-        M2C_FIELD(arg0, s128 *, 0x510) = var_s0;
+        M2C_FIELD(arg0, s128 *, BY_VERSION(0x510, 0x500)) = var_s0;
         mes_read_dvt(var_s1, D_00514B80);
     } else {
-        var_s1 = arg0 + 0x500;
+        var_s1 = arg0 + BY_VERSION(0x500, 0x4F0);
     }
     if (window_exists(var_s1) == 0) {
         return 1;

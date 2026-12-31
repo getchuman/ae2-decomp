@@ -13,8 +13,10 @@ typedef struct {
     f32 unk24;
     f32 unk28;
     u8 pad2C[4];
+#ifndef VERSION_SCPS_15025
     Handle text;
     s32 wait;
+#endif
 } Gauge;
 typedef struct {
     u8 pad0[0x290];
@@ -138,7 +140,9 @@ s32 func_002D1270(Menu *self) {
         gauge->unk28 *= 0.6f;
         if (gauge->unk24 <= 0.005f && gauge->unk28 <= 0.005f) {
             gauge->state = 7;
+#ifndef VERSION_SCPS_15025
             gauge->wait = 0;
+#endif
             if (gauge->step == 3) {
                 sound_play(0x46);
                 sound_set_volume(sound_play(0x67), 0.65f);
@@ -164,6 +168,7 @@ s32 func_002D1270(Menu *self) {
     case 7: {
         f32 stick;
 
+#ifndef VERSION_SCPS_15025
         if (self->unk9C4 == 0) {
             if (++gauge->wait == 30) {
                 gauge->text = func_00238468(self->picture);
@@ -171,13 +176,16 @@ s32 func_002D1270(Menu *self) {
                 WinSetPriority(&gauge->text, 0xE6);
             }
         }
+#endif
         switch (self->unk9C4) {
         case 0:
             self->unk9C8 *= 0.5f;
             if (func_00333660(1)) {
                 close_window(&gauge->title);
                 self->unk9C4 = 1;
+#ifndef VERSION_SCPS_15025
                 close_window(&gauge->text);
+#endif
             }
             break;
         case 1:
@@ -190,8 +198,10 @@ s32 func_002D1270(Menu *self) {
                 func_00238DB0(&gauge->title);
                 mes_read_dvt(&gauge->title, D_00520270[0]);
                 self->unk9C4 = 0;
+#ifndef VERSION_SCPS_15025
                 close_window(&gauge->text);
                 gauge->wait = 29;
+#endif
             }
             break;
         }
@@ -212,9 +222,11 @@ s32 func_002D1270(Menu *self) {
         } else if (stick != 0.0f) {
             sound_play(0x16);
         }
+#ifndef VERSION_SCPS_15025
         if (gauge->state != 7) {
             close_window(&gauge->text);
         }
+#endif
         return 1;
     }
     case 8:

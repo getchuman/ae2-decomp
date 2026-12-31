@@ -1,6 +1,7 @@
 #include "common.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -13,7 +14,7 @@ typedef struct {
     f32 unk44;
 } Gauge;
 typedef struct {
-    u8 pad0[0x2E0];
+    u8 pad0[BY_VERSION(0x2E0, 0x2C0)];
     Gauge gauge;
     u8 pad328[0x210];
     s32 unk538;

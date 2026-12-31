@@ -32,7 +32,9 @@ s32 func_003089E8(s32 arg0) {
     s32 object;
     s32 buffer;
     int number;
+#ifndef VERSION_SCPS_15025
     s128 label;
+#endif
     s32 result;
     u32 state;
     s32 handle;
@@ -80,9 +82,13 @@ s32 func_003089E8(s32 arg0) {
         size = vec_set(0.9f, 0.3f, 0.0f, 0.0f);
         mes_make(object, msg, pos, size);
         func_00238A28(object);
+#ifdef VERSION_SCPS_15025
+        mes_read_dvt(object, M2C_FIELD((void *) D_00523680, s128 *, 0));
+#else
         label = 0;
         snprintf((char *)&label, 16, D_00523680, i);
         mes_read_dvt(object, label);
+#endif
         location = vec_set(-73.37f, 15.6f, -31.23f, 0.0f);
         handle = func_0030B110(arg0, location, D_004D7E00[i].kind);
         M2C_FIELD(arg0, s32 *, 0xA98) = handle;

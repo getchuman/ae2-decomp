@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 void window_clear(s32);
 void func_002CFC58(s32);
@@ -18,7 +19,7 @@ s32 func_002CFD38(s32 arg0) {
     void *var_s3;
     func_002CFC58(arg0);
     temp_s1 = M2C_FIELD(arg0, void **, 0x734);
-    M2C_FIELD(temp_s1, s32 *, 0x538) = (s32) (M2C_FIELD(temp_s1, s32 *, 0x538) + 1);
+    M2C_FIELD(temp_s1, s32 *, BY_VERSION(0x538, 0x518)) = (s32) (M2C_FIELD(temp_s1, s32 *, BY_VERSION(0x538, 0x518)) + 1);
     window_clear((s32) temp_s1);
     window_clear((s32) (temp_s1 + 0x10));
     M2C_FIELD(temp_s1, s32 *, 0x1B4) = 0;

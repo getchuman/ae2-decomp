@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "version.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -84,15 +85,15 @@ void func_00215BB8(Scene *self) {
     s32 text;
 
     window_exists(old);
-    text = 0x7A;
+    text = BY_VERSION(0x7A, 0x79);
     if (self->count >= 20) {
         rank = (self->count < 35) ? 1 : 2;
     }
     if (rank != 0) {
         if (rank != 1) {
-            text = (rank != 2) ? 0 : 0x78;
+            text = (rank != 2) ? 0 : BY_VERSION(0x78, 0x77);
         } else {
-            text = 0x79;
+            text = BY_VERSION(0x79, 0x78);
         }
     }
     self->window = sprite_window_make_picture(func_00224510(text));

@@ -3,6 +3,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 void func_0026A5B0(s32, s128, s32);
 void mecha_info_send_small(void);
@@ -34,12 +35,12 @@ void func_002414A8(s32 arg0, u32 arg1, s128 arg2) {
         break;
     case 2:
         func_002464C0(1, 1.0f);
-        M2C_FIELD(arg0, s32 *, 0x98C) = 0x64;
-        M2C_FIELD(arg0, s32 *, 0x990) = 0;
+        M2C_FIELD(arg0, s32 *, BY_VERSION(0x98C, 0x988)) = 0x64;
+        M2C_FIELD(arg0, s32 *, BY_VERSION(0x990, 0x98C)) = 0;
         break;
     }
-    M2C_FIELD(arg0, s32 *, 0x98C) = 0x64;
-    M2C_FIELD(arg0, s32 *, 0x990) = 0;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x98C, 0x988)) = 0x64;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x990, 0x98C)) = 0;
     switch (arg1) {
     case 0: {
         x.v = arg2;
@@ -52,7 +53,7 @@ void func_002414A8(s32 arg0, u32 arg1, s128 arg2) {
             M2C_FIELD(arg0, f32 *, 0x68) = 1.5707963f;
             M2C_FIELD(arg0, f32 *, 0x70) = z;
             M2C_FIELD(arg0, s32 *, 0x60) = 0;
-            if (M2C_FIELD(arg0, u16 *, 0x988) == 1 && M2C_FIELD(arg0, s32 *, 0x994) == 0) M2C_FIELD(arg0, s32 *, 0x60) = 1;
+            if (M2C_FIELD(arg0, u16 *, BY_VERSION(0x988, 0x984)) == 1 && M2C_FIELD(arg0, s32 *, BY_VERSION(0x994, 0x990)) == 0) M2C_FIELD(arg0, s32 *, 0x60) = 1;
         }
         func_0023E858(arg0);
         break;
@@ -80,7 +81,7 @@ void func_002414A8(s32 arg0, u32 arg1, s128 arg2) {
         func_002464C0(1, 0.0f);
         break;
     case 3:
-        M2C_FIELD(arg0, s32 *, 0x994)++;
+        M2C_FIELD(arg0, s32 *, BY_VERSION(0x994, 0x990))++;
         mecha_info_send_big();
         func_0026A5B0(arg0 + 0x760, vec_set(1.0f, 1.0f, 1.0f, 1.0f), 0);
         func_0026A5B0(arg0 + 0x770, vec_set(1.0f, 1.0f, 1.0f, 1.0f), 0);

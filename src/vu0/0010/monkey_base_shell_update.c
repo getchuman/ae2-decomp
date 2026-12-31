@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "packed_halves.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -86,12 +87,14 @@ static inline s32 box_under(s32 boxes, s128 from, s128 *ground) {
     s128 normal;
 
     if (map_hit_line(from, vec_sub(from, height(D_0053453C)), (s32) &hit, (s32) &normal, 7, 0) == 2) {
+#ifndef VERSION_SCPS_15025
         s128 at = hit;
+#endif
 
         if (ground != NULL) {
-            *ground = at;
+            *ground = BY_VERSION(at, hit);
         }
-        return region_find(boxes, at);
+        return region_find(boxes, BY_VERSION(at, hit));
     }
     return 0;
 }

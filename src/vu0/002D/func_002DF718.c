@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -81,7 +82,7 @@ s32 func_002DF718(Actor *self, f32 angle, s32 kind) {
     if (func_002F9B38(self->unk88) == 0) {
         number = self->unk88;
     }
-    camera_shake(3.9999998f, 8.0f, 0.0f, 0x10);
+    camera_shake(BY_VERSION(3.9999998f, 5.9999996f), 8.0f, 0.0f, 0x10);
     switch (kind) {
     case 0:
         func_00315028(1.0f);

@@ -17,7 +17,11 @@ typedef struct {
     VecUnion size;
     u8 padB0[0x10];
     VecUnion scale;
+#ifdef VERSION_SCPS_15025
+    u8 padD0[0x20];
+#else
     u8 padD0[0x30];
+#endif
     s128 color;
     s128 swing;
     u8 pad120[0x14];
@@ -47,11 +51,17 @@ extern s128 D_0051A980[];
 extern s128 D_0051A990[];
 
 /* The width of a picture by its name */
+#ifdef VERSION_SCPS_15025
+static inline s32 picture_width(s128 name) {
+    return vec_equal(name, D_0051A8E0[0]) ? 512 : 256;
+}
+#else
 static inline s32 picture_width(s128 name) {
     return (vec_equal(name, D_0051A8E0[0]) || vec_equal(name, D_0051A8F0[0]) || vec_equal(name, D_0051A900[0]) || vec_equal(name, D_0051A910[0])) ? 512
          : vec_equal(name, D_0051A920[0]) ? 512
          : 256;
 }
+#endif
 
 /* The height of a picture by its name */
 static inline s32 picture_height(s128 name) {
@@ -87,6 +97,25 @@ void func_0024A950(Picture *self) {
     first = swing(time);
     second = swing(time * 0.8f);
     third = swing(time * 1.7f);
+#ifdef VERSION_SCPS_15025
+    name = self->name;
+    width = vec_equal(name, D_0051A8E0[0]) ? 512 : 256;
+    height = 128;
+    sprite = sprite_new(0);
+    sprite->unk4 = 1;
+    sprite->unk8 = priority;
+    {
+        s32 texture = self->texture;
+
+        sprite->unkC = texture;
+    }
+    sprite->unk80 = 0;
+    sprite->unk82 = 0;
+    sprite->unk84 = width << 4;
+    sprite->unk86 = height << 4;
+    set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, self->alpha * 128.0f));
+    sprite->unk70 = texture_alpha(self->texture);
+#else
     width = picture_width(self->name);
     height = picture_height(self->name);
     sprite = sprite_new(0);
@@ -108,6 +137,7 @@ void func_0024A950(Picture *self) {
     sprite->unk82 = 0;
     sprite->unk84 = width << 4;
     sprite->unk86 = height << 4;
+#endif
     sprite->unk78 = texture_test(self->texture);
     sprite->unk10 = vec_set(place.f[0] + self->size.f[0] * 0.5f, place.f[1] + self->size.f[1] * 0.5f, 0.0f, 0.0f);
     sprite->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
@@ -116,8 +146,10 @@ void func_0024A950(Picture *self) {
         sprite->unk8C = 0.0f;
         sprite->unk30 = vec_set(self->scale.f[0] * (third * 0.01f + 1.01f) / D_003B20A0.width_ratio, self->scale.f[1] * (first * 0.015f + 1.041f), 0.0f, 0.0f);
     } else {
+#ifndef VERSION_SCPS_15025
         sprite->unk88 = 0.0f;
         sprite->unk8C = 0.0f;
+#endif
         sprite->unk30 = vec_set(self->scale.f[0] / D_003B20A0.width_ratio, self->scale.f[1], 0.0f, 0.0f);
     }
 }

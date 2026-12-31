@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
@@ -46,9 +47,9 @@ s32 func_00224820(s128 at, s128 scale, s32 kind, s32 layer, f32 turn, s128 color
     case 0x2C ... 0x3F:
     case 0x41:
     case 0x43:
-    case 0x51:
-    case 0x5A ... 0x6B:
-    case 0x74 ... 0x86:
+    case BY_VERSION(0x51, 0x50):
+    case BY_VERSION(0x5A, 0x59) ... BY_VERSION(0x6B, 0x6A):
+    case BY_VERSION(0x74, 0x73) ... BY_VERSION(0x86, 0x85):
         icon = (Icon *) func_00224510(kind);
         if (kind == 0x1F) {
             s32 n = (D_003B20A0.frame >> 2) % 10;
@@ -139,7 +140,7 @@ s32 func_00224820(s128 at, s128 scale, s32 kind, s32 layer, f32 turn, s128 color
         VecUnion offset, light;
 
         *copy = *sprite;
-        if (kind == 0x7D || kind == 8 || kind == 0x81) {
+        if (kind == BY_VERSION(0x7D, 0x7C) || kind == 8 || kind == BY_VERSION(0x81, 0x80)) {
             offset.v = pixels_to_window(5, 5);
         } else if ((u32) (kind - 0x2C) < 7) {
             offset.v = pixels_to_window(2, 2);

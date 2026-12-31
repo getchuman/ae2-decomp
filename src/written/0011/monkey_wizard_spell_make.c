@@ -1,5 +1,6 @@
 #include "ground.h"
 #include "game.h"
+#include "vec_random_xz.h"
 
 s128 *player_first(void);
 s32 region_find(s32, s128);

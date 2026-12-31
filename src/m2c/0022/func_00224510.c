@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "game.h"
 
@@ -84,47 +85,47 @@ block_28:
         return D_003F0018;
     }
 block_33:
-    if ((u32) (arg0 - 0x44) >= 8U) {
+    if ((u32) (arg0 - 0x44) >= BY_VERSION(8U, 7U)) {
         goto block_36;
     }
     return ((arg0 * 0xC) + ((void *)D_003F0028 - 0x330));
 block_36:
-    if (0x12U > (arg0 - 0x74)) {
+    if (0x12U > (arg0 - BY_VERSION(0x74, 0x73))) {
         goto block_38;
     }
     goto block_40;
 block_38:
-    return (((arg0 - 0x74) * 0xC) + (void *)D_003F0088);
+    return (((arg0 - BY_VERSION(0x74, 0x73)) * 0xC) + (void *)D_003F0088);
 block_40:
-    if ((arg0 - 0x5A) < 0x12U) {
-        return ((void *)D_003F0160 + ((arg0 - 0x5A) * 0xC));
+    if ((arg0 - BY_VERSION(0x5A, 0x59)) < 0x12U) {
+        return ((void *)D_003F0160 + ((arg0 - BY_VERSION(0x5A, 0x59)) * 0xC));
     }
     goto block_44;
-    return ((void *)D_003F0160 + ((arg0 - 0x5A) * 0xC));
+    return ((void *)D_003F0160 + ((arg0 - BY_VERSION(0x5A, 0x59)) * 0xC));
 block_44:
-    if ((arg0 - 0x4D) < 3U) {
+    if ((arg0 - BY_VERSION(0x4D, 0x4C)) < 3U) {
         goto block_46;
     } else {
         goto block_48;
     }
 block_46:
-    return ((void *)D_003F0238 + (0xC * (arg0 - 0x4D)));
+    return ((void *)D_003F0238 + (0xC * (arg0 - BY_VERSION(0x4D, 0x4C))));
 block_48:
-    if (!(6U > (arg0 - 0x6D))) {
+    if (!(6U > (arg0 - BY_VERSION(0x6D, 0x6C)))) {
         goto block_52;
     } else {
         goto block_50;
     }
 block_50:
-    return ((void *)D_003F0260 + ((arg0 - 0x6D) * 0xC));
+    return ((void *)D_003F0260 + ((arg0 - BY_VERSION(0x6D, 0x6C)) * 0xC));
 block_52:
-    if (8U > (arg0 - 0x51)) {
+    if (8U > (arg0 - BY_VERSION(0x51, 0x50))) {
         goto block_54;
     } else {
         goto block_56;
     }
 block_54:
-    return ((void *)D_003F02A8 + ((arg0 - 0x51) * 0xC));
+    return ((void *)D_003F02A8 + ((arg0 - BY_VERSION(0x51, 0x50)) * 0xC));
 block_56:
     if (arg0 != 8) {
         goto block_59;

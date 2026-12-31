@@ -5,6 +5,7 @@
 #include "script_stack.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -114,7 +115,7 @@ void func_002F71A8(void) {
     }
     case 1:
         for (i = 0; i < 5; i++) {
-            func_00194018(D_004D6AC0[i], 0.5f - D_003B20A0.width_ratio * 0.2f, i * 0.08f + 0.5f);
+            func_00194018(D_004D6AC0[i], BY_VERSION(0.5f - D_003B20A0.width_ratio * 0.2f, 0.3f), i * 0.08f + 0.5f);
             func_00194948(D_004D6AC0[i], 1);
             func_00194AB0(D_004D6AC0[i]);
         }
@@ -231,7 +232,7 @@ void func_002F71A8(void) {
             D_00535A80->choice += step_of(way);
             D_00535A80->choice = int_clamp(D_00535A80->choice, 0, 1);
         }
-        func_002F8348(1, 0.254f - D_003B20A0.width_ratio * 0.1f, D_00535A80->choice * 0.07f + 0.698f);
+        func_002F8348(1, BY_VERSION(0.254f - D_003B20A0.width_ratio * 0.1f, 0.09f), D_00535A80->choice * BY_VERSION(0.07f, 0.08f) + BY_VERSION(0.698f, 0.68f));
         func_003332F0(0.75f, 0.9f, 3, 40);
         if (func_00333660(0x9000)) {
             func_002F7DE0(menu);
@@ -330,7 +331,7 @@ void func_002F71A8(void) {
         } else if (func_00333660(0x6008)) {
             menu->state = 23;
         }
-        func_002F8348(1, 0.394f - D_003B20A0.width_ratio * 0.09f, (menu->option ^ 1) * 0.075f + 0.465f);
+        func_002F8348(1, BY_VERSION(0.394f - D_003B20A0.width_ratio * 0.09f, 0.25f), (menu->option ^ 1) * BY_VERSION(0.075f, 0.08f) + BY_VERSION(0.465f, 0.54f));
         break;
     }
     case 23:

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 typedef struct {
     s32 entries[20];
@@ -68,12 +69,12 @@ f32 func_001AEE00(s32 *total) {
         }
     }
     size += 27;
-    for (i = 0; i < 26; i++) {
+    for (i = 0; i < BY_VERSION(26, 23); i++) {
         if (p->group8[i]) {
             count++;
         }
     }
-    size += 26;
+    size += BY_VERSION(26, 23);
     for (i = 0; i < 20; i++) {
         if (p->entries[i]) {
             count++;

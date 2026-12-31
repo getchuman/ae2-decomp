@@ -19,9 +19,13 @@ void func_0018EB18(void) {
         }
         temp_v1_2 = M2C_FIELD(D_005345B0, u8 *, 0x14);
         D_00536340 = 3;
+#ifdef VERSION_SCPS_15025
+        if (temp_v1_2 != 0) {
+#else
         if (temp_v1_2 == 3) {
             channel_set_volume(1, (s32) ((f32) channels_get_volume() * 0.5f), 0xA);
         } else if (temp_v1_2 != 0) {
+#endif
             channel_set_volume(1, 0, 0xA);
         } else {
             value1 = channels_get_volume();

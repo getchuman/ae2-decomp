@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 typedef struct { u8 unk0[4]; s32 unk4; u8 unk8[0x1B78]; s128 a; u8 unk1B90[0xA0]; s128 b; u8 unk1C40[0x5C0]; } Item;
 typedef struct { u8 p0[0x36280]; s32 f36280; u8 p1[0xC]; s128 f36290; s128 f362A0; s128 f362B0; u8 p2[0x50]; Item item[2]; u8 p4[0x30]; f32 f3A740; f32 f3A744; f32 f3A748; s32 f3A74C; s32 f3A750; u8 p5[0x2A1C]; s32 f3D170; } T0048E300;
@@ -68,7 +69,7 @@ void func_0020C308(s32 arg0, s32 arg1) {
         mat_identity(m);
         func_001B2B10(func_001B28A8(vec_set(0.0f, 0.0f, 1.0f, 0.0f), vec_set(float_cos(t), float_cos(t - 1.5707963f), 0.0f, 0.0f)));
         mat_store_rotation(m);
-        D_0048E300.f362B0 = vec_with_length(vec_sub(vec_add(D_0048E300.f362A0, mat_apply(m, vec_with_length(vec_sub(D_0048E300.f362A0, D_0048E300.f36290), 10.0f))), D_0048E300.f36290), 2.1599997f);
+        D_0048E300.f362B0 = vec_with_length(vec_sub(vec_add(D_0048E300.f362A0, mat_apply(m, vec_with_length(vec_sub(D_0048E300.f362A0, D_0048E300.f36290), 10.0f))), D_0048E300.f36290), BY_VERSION(2.1599997f, 1.8f));
         D_0048E300.f3A740 = random_fraction_signed() * 3.1415926f * 0.0625f;
         D_0048E300.f3A744 = -D_0048E300.f3A740 / D_00535258;
         func_0024B3D0(D_00513370[0], D_00513380[0], 6, (s128) 0);

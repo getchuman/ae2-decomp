@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "version.h"
 extern s32 D_00535A80;
 extern s32 D_003EECD0[];
 
@@ -12,7 +13,7 @@ void func_002F9740(void) {
     s32 base, i, a, b;
 
     for (i = 0; i < 5; i++) {
-        M2C_FIELD(to, s32 *, 0) = D_003EECD0[0x187 + i];
+        M2C_FIELD(to, s32 *, 0) = D_003EECD0[BY_VERSION(0x187, 0x186) + i];
         to += 0x130;
     }
     base = D_00535A80;

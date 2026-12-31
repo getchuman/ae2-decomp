@@ -59,6 +59,10 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **The result type of a call decides the next free register.** After a callee that returns `s32`, the next value goes to
   `$v1`; after one that returns `void`, to `$v0`. So a register that is off by one can mean a wrong prototype, even where the
   result is not used. `boss_red_guard`, `boss_red_slide`
+- **The same holds for the order of instructions.** A call whose result has a type also sets `$v0` for the scheduler, so an address in `$v0` before the
+  call or a load after it can change places. When only that order is wrong, try `void` for the called function. `func_00228DB8`, `func_001998B8`
+- **A pointer parameter declared as `s32`** lets the compiler think that a load through it may touch a local variable. That can show as nothing but two
+  float registers that are swapped. `func_JP_00233548`
 - **The place of an `f32` among the parameters** does not change the registers but the order in which the caller sets them.
   Move the `f32` in the prototype if only that order differs. `bs_pink_psychic_step`, `func_00170160`, `func_00177278`
 - **`f(a(), b())`** shows in a draft as two calls and an `f` with one argument, because the result of `b` is still in `$v0`.

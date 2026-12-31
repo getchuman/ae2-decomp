@@ -1,6 +1,7 @@
 #include "common.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 Handle mes_make(s128, s128, s128);
 void func_00238900(Handle, s128, s32);
@@ -26,7 +27,7 @@ Handle func_0032D8B0(s128 name) {
     WinSetSize(&window, vec_set(0.960591f, 0.392767f, 0.0f, 0.0f));
     WinSetMargin(&window, vec_set(0.045f, 0.075f, 0.0f, 0.0f));
     delay_make(window, D_005255A0, 6, 0, 10);
-    WinPostMsg(&window, D_005255B0, 6, 1);
+    WinPostMsg(&window, D_005255B0, 6, BY_VERSION(1, 0));
     win_post(window, D_005255C0, 0);
     func_00238E18(window, 1.0f);
     func_00238900(window, vec_set(0.08f, -0.265f, 0.0f, 0.0f), 0);

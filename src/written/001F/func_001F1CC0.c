@@ -3,6 +3,7 @@
 #include "float_minmax.h"
 
 #include "vu0.h"
+#include "version.h"
 f32 float_atan(f32);
 s32 minion_config(s32) __attribute__((pure));
 s32 minion_model(s32);
@@ -70,7 +71,14 @@ void func_001F1CC0(s32 arg0, s128 arg1, s128 arg2, f32 fparg0) {
         temp_f12 = M2C_FIELD(temp_s5, f32 *, 0x120);
         func_001E8E18(arg0, temp_f12, temp_f12);
     } else {
+#ifdef VERSION_SCPS_15025
+        VecUnion apart;
+
+        apart.v = vec_distance(temp_s3, arg2);
+        func_001E8E30(arg0, apart.f[0] - fparg0, M2C_FIELD(temp_s5, f32 *, 0x124), M2C_FIELD(temp_s5, f32 *, 0x120));
+#else
         func_001E8E30(arg0, vec_x(vec_distance(temp_s3, arg2)) - fparg0, M2C_FIELD(temp_s5, f32 *, 0x124), M2C_FIELD(temp_s5, f32 *, 0x120));
+#endif
     }
     func_001E8F70(arg0, var_f20, M2C_FIELD(temp_s5, f32 *, 0x128), M2C_FIELD(temp_s5, f32 *, 0x12C));
     if (minion_flags(arg0) & 4) {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 
 void boss_override_texture(s32, s128, s128);
@@ -34,7 +35,11 @@ s128 sound_play(s32);
 s32 sound_play_levels(s32, s32, s32);
 s32 object_work(s32, s32);
 s32 effect_make(s128, s128);
+#ifdef VERSION_SCPS_15025
+extern s128 D_JP_004CD910;
+#else
 extern s128 D_004F05E0;
+#endif
 extern s128 D_004F07E0;
 extern s128 D_004F07F0;
 extern s128 D_004F0800;
@@ -126,7 +131,7 @@ void bossrobo_damage(s32 arg0, s32 arg1) {
             func_0017CA68(temp_s0 + 4, 8);
             effect_make(D_004F0890, boss_place(temp_s2));
             sound_play(M2C_FIELD(arg1, s32 *, 0x420));
-            boss_effect_stop(temp_s2, D_004F05E0);
+            boss_effect_stop(temp_s2, BY_VERSION(D_004F05E0, D_JP_004CD910));
             M2C_FIELD(arg1, u32 *, 8) = (u32) (M2C_FIELD(arg1, u32 *, 8) + 1);
             boss_override_texture(temp_s2, D_004F08A0, D_004F08B0);
             func_00139450(temp_s2, 0, 1);

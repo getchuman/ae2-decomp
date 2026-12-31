@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -49,8 +50,8 @@ typedef struct {
     s32 frames;                /* 0x2C */
     f32 unk30;
     u8 pad34[0xC4];
-    u8 unkF8[0x7F0];
-} Slot; /* size 0x8E8 */
+    u8 unkF8[BY_VERSION(0x7F0, 0x7EC)];
+} Slot; /* size 0x8E8, Japanese 0x8E4 */
 typedef struct {
     char *name;
     u8 pad4[0x3C];
@@ -166,7 +167,9 @@ void func_0021ED98(s32 slot, s32 arg1) {
             sprite_window_set_depth(self->back, 10.0f);
             func_0026ABF8(self->back, unit_w());
             func_0026B508(self->back);
+#ifndef VERSION_SCPS_15025
             func_0026BA18(self->back, D_00515F00[0].v);
+#endif
         }
     }
     brief->percent = D_003E2030[self->slot].unk30 * 100.0f;
@@ -229,7 +232,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
                 sprite_window_set_color(self->row[i], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
             }
         }
-        middle = sprite_window_make_picture(func_00224510(0x72));
+        middle = sprite_window_make_picture(func_00224510(BY_VERSION(0x72, 0x71)));
         self->middle = middle;
         func_0021EBF8(self, self->middle);
         sprite_window_set_depth(self->middle, 10.0f);
@@ -315,7 +318,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
             }
         }
     }
-    self->end = sprite_window_make_picture(func_00224510(0x71));
+    self->end = sprite_window_make_picture(func_00224510(BY_VERSION(0x71, 0x70)));
     func_0021EBF8(self, self->end);
     sprite_window_set_color(self->end, gray(128.0f));
     sprite_window_set_depth(self->end, 10.0f);
@@ -424,6 +427,8 @@ void func_0021ED98(s32 slot, s32 arg1) {
             WinSetSize(&self->text, vec_set(place.f[2], place.f[3], 0.0f, 0.0f));
         }
         func_00238958(self->text, 1);
+#ifndef VERSION_SCPS_15025
         mes_read_dvt(self->text, D_00515F70[0].v);
+#endif
     }
 }

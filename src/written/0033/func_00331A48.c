@@ -4,6 +4,7 @@
 
 #include "float_minmax.h"
 #include "vu0.h"
+#include "version.h"
 f32 float_cos(f32);
 void func_00330BA8(s32, s128);
 void func_00330CC0(s32, s128, f32, f32, f32);
@@ -52,7 +53,7 @@ void func_00331A48(s32 arg0) {
         if (M2C_FIELD(arg0, f32 *, 0x1A8) <= 0.001f) {
             M2C_FIELD(arg0, f32 *, 0x1A8) = 0.0f;
             M2C_FIELD(arg0, u32 *, 0x1BC) = 3U;
-            func_00330BA8(arg0 + 0x1F0, vec_set(0.40625f, 0.28f, M2C_FIELD(arg0, f32 *, 0x1A8), M2C_FIELD(arg0, f32 *, 0x1A8)));
+            func_00330BA8(arg0 + BY_VERSION(0x1F0, 0x1E0), vec_set(0.40625f, 0.28f, M2C_FIELD(arg0, f32 *, 0x1A8), M2C_FIELD(arg0, f32 *, 0x1A8)));
             M2C_FIELD(arg0, f32 *, 0x1A4) = 0.5f;
         }
         break;
@@ -67,7 +68,7 @@ void func_00331A48(s32 arg0) {
         M2C_FIELD(arg0, f32 *, 0x1B0) = (f32) (float_cos(temp_f0_3 - temp_f20) * 0.5f);
         M2C_FIELD(arg0, f32 *, 0x1B4) = float_cos(M2C_FIELD(arg0, f32 *, 0x1A8) - temp_f20);
         if (temp_f20 <= M2C_FIELD(arg0, f32 *, 0x1A8)) {
-            func_003310D0(arg0 + 0x1F0);
+            func_003310D0(arg0 + BY_VERSION(0x1F0, 0x1E0));
             M2C_FIELD(arg0, u32 *, 0x1BC) = 5U;
         }
         break;
@@ -77,7 +78,7 @@ void func_00331A48(s32 arg0) {
         break;
     }
     if (M2C_FIELD(arg0, u32 *, 0x1BC) - 3 < 3U) {
-        func_00330CC0(arg0 + 0x1F0, vec_set((M2C_FIELD(arg0, f32 *, 0x1B4) * 96.0f * 0.001953125f) + 0.40625f, ((random_unit() * 0.15f) + 0.28f) - 0.075f, 0.0f, 0.0f), 0.005f, 0.006f, 0.95f);
+        func_00330CC0(arg0 + BY_VERSION(0x1F0, 0x1E0), vec_set((M2C_FIELD(arg0, f32 *, 0x1B4) * 96.0f * 0.001953125f) + 0.40625f, ((random_unit() * 0.15f) + 0.28f) - 0.075f, 0.0f, 0.0f), 0.005f, 0.006f, 0.95f);
     }
     switch (M2C_FIELD(arg0, u32 *, 0x1C0)) {
     case 0:
@@ -90,14 +91,14 @@ void func_00331A48(s32 arg0) {
     case 1:
         M2C_FIELD(arg0, f32 *, 0x1C8) = 1.0f;
         M2C_FIELD(arg0, f32 *, 0x1CC) = 1.0f;
-        M2C_FIELD(arg0, f32 *, 0x1D0) = (f32) -0.45f;
+        M2C_FIELD(arg0, f32 *, 0x1D0) = (f32) BY_VERSION(-0.45f, -0.4f);
         M2C_FIELD(arg0, f32 *, 0x1C4) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0x1D4) = 0.0f;
         M2C_FIELD(arg0, u32 *, 0x1C0) = 2U;
         return;
     case 2:
         temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x1C8);
-        M2C_FIELD(arg0, f32 *, 0x1CC) = (f32) (1.0f - ((1.0f - temp_f1_2) * 0.3f));
+        M2C_FIELD(arg0, f32 *, 0x1CC) = (f32) (1.0f - ((1.0f - temp_f1_2) * BY_VERSION(0.3f, 0.4f)));
         temp_f4 = M2C_FIELD(arg0, f32 *, 0x1C4);
         temp_f1_3 = temp_f1_2 * 0.7f;
         M2C_FIELD(arg0, f32 *, 0x1C8) = temp_f1_3;
@@ -133,7 +134,7 @@ void func_00331A48(s32 arg0) {
     case 5:
         temp_f0_5 = M2C_FIELD(arg0, f32 *, 0x1C8);
         M2C_FIELD(arg0, f32 *, 0x1C4) = (f32) (M2C_FIELD(arg0, f32 *, 0x1C4) * 0.85f);
-        M2C_FIELD(arg0, f32 *, 0x1CC) = (f32) (1.0f - (temp_f0_5 * 0.3f));
+        M2C_FIELD(arg0, f32 *, 0x1CC) = (f32) (1.0f - (temp_f0_5 * BY_VERSION(0.3f, 0.45f)));
         temp_f0_6 = float_max(temp_f0_5 - 0.05f, 0.0f);
         M2C_FIELD(arg0, f32 *, 0x1C8) = temp_f0_6;
         if (temp_f0_6 <= 0.005f) {

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 void func_0024D500(s32, s32, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
@@ -15,11 +16,11 @@ void func_0024D890(void) {
     s8 temp_v0;
     void *var_a1;
 
-    var_a1 = 0x8A4 + base_D_003E0660;
-    M2C_FIELD(base_D_003E0660, u8 *, 0x8E5) = 6;
-    M2C_FIELD(base_D_003E0660, s32 *, 0x7A0) = 0;
-    M2C_FIELD(base_D_003E0660, u8 *, 0x8E6) = 0;
-    M2C_FIELD(base_D_003E0660, s8 *, 0x8E4) = 4;
+    var_a1 = BY_VERSION(0x8A4, 0x8A0) + base_D_003E0660;
+    M2C_FIELD(base_D_003E0660, u8 *, BY_VERSION(0x8E5, 0x8E1)) = 6;
+    M2C_FIELD(base_D_003E0660, s32 *, BY_VERSION(0x7A0, 0x79C)) = 0;
+    M2C_FIELD(base_D_003E0660, u8 *, BY_VERSION(0x8E6, 0x8E2)) = 0;
+    M2C_FIELD(base_D_003E0660, s8 *, BY_VERSION(0x8E4, 0x8E0)) = 4;
     var_a0 = 0;
     do {
         temp_v0 = 0 == var_a0;

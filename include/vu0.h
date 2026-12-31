@@ -193,17 +193,6 @@ static inline s128 random_vector(void) {
     return r;
 }
 
-/* Here the -1.5 goes to the register of the result, in all six places. func_001D8480 */
-static inline s128 vec_random_xz(void) {
-    s128 r;
-
-    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
-    __asm__ volatile("vrinit R,$vf13x\n\tlui %0,0xBFC0\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tvrnext.x $vf1,R\n\tctc2 %0,$vi21\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvrnext.z $vf1,R\n\tvaddi.xz $vf1,$vf1,I\n\tvmul.xz $vf2,$vf1,$vf1\n\tvaddz.x $vf2,$vf2,$vf2z\n\tvrsqrt Q,$vf0w,$vf2x\n\tvsub.yw $vf1,$vf0,$vf0\n\tvwaitq\n\tvmulq.xz $vf1,$vf1,Q" : "=r"(r));
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
-    return r;
-}
-
 /* A random whole number below n: the upper half of the product of n and 32 random bits; 179 functions show the multiplication.
    Plain C (an unsigned 64-bit product shifted right by 32) was tried first: it was the best form in only 3 of 136 functions,
    while these two statements give the game code exactly.

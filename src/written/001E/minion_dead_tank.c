@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "vec_random_xz.h"
 #include "matrix_axis.h"
 void func_00191DB8(s128, s32);
 s32 effect_cont_new(s128, s128, s128, f32, s128);

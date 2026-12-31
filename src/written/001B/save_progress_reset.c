@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 typedef struct { u8 bytes[0x18]; } LocalSettings;
 
@@ -18,7 +19,7 @@ void save_progress_reset(void) {
 
     s32 two;
     s32 one;
-    memory_clear(state, 0x8E8);
+    memory_clear(state, BY_VERSION(0x8E8, 0x8E4));
     M2C_FIELD(state, s32 *, 0x4) = 1;
     M2C_FIELD(state, s32 *, 0x24) = 0;
     M2C_FIELD(state, s32 *, 0x20) = 0;

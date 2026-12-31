@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -47,7 +48,13 @@ s32 func_002D1908(Menu *self, f32 x, f32 y) {
     s128 size = dvt_send_read_value(D_005202D0[0], D_005202E0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
     f32 left = low_float(at);
     f32 top = low_float(prot3w(at));
+#ifdef VERSION_SCPS_15025
+    f32 scale = low_float(size);
+    f32 scale_y = low_float(prot3w(size));
+#else
     f32 scale = low_float(prot3w(size));
+#define scale_y scale
+#endif
 
     if (gauge->shown != 0) {
         Sprite *sprite;
@@ -62,7 +69,7 @@ s32 func_002D1908(Menu *self, f32 x, f32 y) {
         sprite->unkC = -1;
         set_colors(sprite, vec_set(0.0f, 0.0f, 0.0f, 36.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + gauge->unk24 + 0.53f - gauge->unk28 + left, y + top + 0.53f, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk30)->v = vec_set(scale * 0.62812501f, scale * 0.71785718f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(scale * 0.62812501f, scale_y * 0.71785718f, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite = sprite_new(0);
         sprite->unk4 = 1;
@@ -71,11 +78,11 @@ s32 func_002D1908(Menu *self, f32 x, f32 y) {
         set_colors(sprite, vec_set(0.0f, 0.0f, 0.0f, 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + gauge->unk24 + 0.5f - gauge->unk28 + left - self->unk9C8 * left, y + top + 0.5f - self->unk9C8 * top, 0.0f, 0.0f);
         frame_width = scale * 0.61250001f;
-        frame_height = scale * 0.7f;
-        frame_width += (0.94f - frame_width) * self->unk9C8;
-        frame_height += (0.94f - frame_height) * self->unk9C8;
-        frame_width += 0.015f;
-        frame_height += 0.015f;
+        frame_height = scale_y * 0.7f;
+        frame_width += BY_VERSION(0.94f - frame_width, 1.0f - frame_width + 0.015625f) * self->unk9C8;
+        frame_height += BY_VERSION(0.94f - frame_height, 1.0f - frame_height + 0.017857143f) * self->unk9C8;
+        frame_width += BY_VERSION(0.015f, 0.015625f);
+        frame_height += BY_VERSION(0.015f, 0.017857143f);
         ((VecUnion *) &sprite->unk30)->v = vec_set(frame_width, frame_height, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite = sprite_new(0);
@@ -85,16 +92,16 @@ s32 func_002D1908(Menu *self, f32 x, f32 y) {
         set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + gauge->unk24 + 0.5f - gauge->unk28 + left - self->unk9C8 * left, y + top + 0.5f - self->unk9C8 * top, 0.0f, 0.0f);
         picture_width = scale * 0.61250001f;
-        picture_height = scale * 0.7f;
-        picture_width += (0.94f - picture_width) * self->unk9C8;
-        picture_height += (0.94f - picture_height) * self->unk9C8;
+        picture_height = scale_y * 0.7f;
+        picture_width += (BY_VERSION(0.94f, 0.96875f) - picture_width) * self->unk9C8;
+        picture_height += (BY_VERSION(0.94f, 0.9642857f) - picture_height) * self->unk9C8;
         ((VecUnion *) &sprite->unk30)->v = vec_set(picture_width, picture_height, 0.0f, 0.0f);
         set_uv(sprite, 8, 8, 0x2000, 0x1C00);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         if (self->unk9C4 != 0) {
-            func_00224F80(dvt_send_read_value(D_005202F0[0], D_00520300[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 8, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+            func_00224F80(dvt_send_read_value(D_005202F0[0], D_00520300[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), BY_VERSION(8, 7), 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         } else {
-            func_00224F80(dvt_send_read_value(D_00520310[0], D_00520320[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 7, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+            func_00224F80(dvt_send_read_value(D_00520310[0], D_00520320[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), BY_VERSION(7, 6), 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         }
     }
 }

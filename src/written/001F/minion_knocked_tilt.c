@@ -1,8 +1,8 @@
-#include "matrix_translate_split.h"
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "vec_random_xz.h"
 #include "matrix_axis.h"
 
 f32 float_cos(f32);
@@ -20,10 +20,9 @@ s32 minion_knocked_tilt(s32 arg0, s32 arg1) {
     t = 1.0f - (f32) frame * 0.041666666f;
     matrix_push();
     matrix_identity();
-    frame = M2C_FIELD(arg1, s32 *, 0x20);
-    if (frame < 5) {
-        f32 length = (f32) (5 - frame) * 0.15f;
-        matrix_translate_split(vec_scale(vec_random_xz(), length));
+    if (M2C_FIELD(arg1, s32 *, 0x20) < 5) {
+        f32 length = (f32) (5 - M2C_FIELD(arg1, s32 *, 0x20)) * 0.15f;
+        matrix_translate(vec_scale(vec_random_xz(), length));
     }
     angle = float_cos(t * 3.1415926f * t - 1.5707963f) * 0.7f;
     matrix_rotate_axis(M2C_FIELD(arg1, s128 *, 0x10), angle);

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 #include "mmi.h"
 
 #include "vu0.h"
@@ -426,13 +427,13 @@ void func_001C14B0(void) {
         break;
     case 0xAB:
         D_0054A8D0.flag = 1;
-        func_001BF5E0(0xCB);
+        func_001BF5E0(BY_VERSION(0xCB, 0xC1));
         break;
     case 0xB5:
         D_0054A8D0.flag = 0;
-        func_001BF5E0(0xCB);
+        func_001BF5E0(BY_VERSION(0xCB, 0xC1));
         break;
-    case 0xCB:
+    case BY_VERSION(0xCB, 0xC1):
         D_0054A8D0.end = 1;
         title_change_state(7);
         break;

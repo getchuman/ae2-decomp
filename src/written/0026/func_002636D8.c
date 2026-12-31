@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 void pack_load_2(s128);
 void map_request(s32);
@@ -33,10 +34,10 @@ void func_002636D8(s32 arg0) {
     s32 temp_v0;
     s32 temp_v1;
     void *temp_s1;
-    temp_s1 = (void *)D_0048DF00 + (M2C_FIELD(arg0, s32 *, 0x434) * 0xC0);
+    temp_s1 = (void *)D_0048DF00 + (M2C_FIELD(arg0, s32 *, BY_VERSION(0x434, 0x424)) * 0xC0);
     func_0025E628((s32) temp_s1);
-    M2C_FIELD(arg0, s32 *, 0x430) = (s32) (M2C_FIELD(arg0, s32 *, 0x430) + 1);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x42C);
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x430, 0x420)) = (s32) (M2C_FIELD(arg0, s32 *, BY_VERSION(0x430, 0x420)) + 1);
+    temp_v1 = M2C_FIELD(arg0, s32 *, BY_VERSION(0x42C, 0x41C));
     switch (temp_v1) {
     case 0x64:
         channel_set_volume(1, 0, 0x3C);
@@ -55,13 +56,13 @@ void func_002636D8(s32 arg0) {
         func_00263650(arg0, 0x67);
         return;
     case 0x67:
-        if (M2C_FIELD(arg0, s32 *, 0x430) == 0xA) {
+        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x430, 0x420)) == 0xA) {
             func_00263650(arg0, 0x69);
             return;
         }
         break;
     case 0x69:
-        if (M2C_FIELD(arg0, s32 *, 0x430) == 0xA) {
+        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x430, 0x420)) == 0xA) {
             func_001D3BF0();
             effects_unload();
             func_00279DF0();
@@ -81,14 +82,14 @@ void func_002636D8(s32 arg0) {
         }
         break;
     case 0x6B:
-        if (M2C_FIELD(arg0, s32 *, 0x430) == 0xA) {
+        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x430, 0x420)) == 0xA) {
             func_00263650(arg0, 0x6D);
             return;
         }
         break;
     case 0x6D:
-        if (M2C_FIELD(arg0, s32 *, 0x430) == 0xA) {
-            M2C_FIELD(arg0, s32 *, 0x428) = 1;
+        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x430, 0x420)) == 0xA) {
+            M2C_FIELD(arg0, s32 *, BY_VERSION(0x428, 0x418)) = 1;
         }
         break;
     }

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 
 s32 func_00221A48(s128, s128);
@@ -11,6 +12,9 @@ f32 random_fraction_signed(void);
 s32 memset(s32, s32, s32);
 extern s128 D_005184D0;
 extern s128 D_005184E0;
+#ifdef VERSION_SCPS_15025
+extern s128 D_00488020[];
+#endif
 extern M2C_UNK D_005184F0[];
 extern s128 D_00518500;
 extern s128 D_00518510;
@@ -26,7 +30,7 @@ void func_0022F1C8(s32 arg0, s32 arg1) {
     memset(arg0, 0, 0x200);
     M2C_MEMBER(arg0, s32 *, 0) = arg1;
     temp_f22 = 3.1415926f;
-    temp_v0 = func_00221A48(D_005184D0, D_005184E0);
+    temp_v0 = func_00221A48(D_005184D0, BY_VERSION(D_005184E0, D_00488020[arg1]));
     M2C_MEMBER(arg0, s32 *, 4) = temp_v0;
     func_002225C0(temp_v0, 1);
     func_00222B70(M2C_MEMBER(arg0, s32 *, 4), M2C_MEMBER(arg0, f32 *, 0x10), M2C_MEMBER(arg0, f32 *, 0x14), M2C_MEMBER(arg0, f32 *, 0x18));

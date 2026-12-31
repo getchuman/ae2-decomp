@@ -1,5 +1,6 @@
 #include "common.h"
 #include "globals/D_003E0660.h"
+#include "version.h"
 
 typedef struct {
     s32 unk0;
@@ -56,7 +57,7 @@ void func_00306490(Player *self) {
     for (i = 0; i < 27; i++) {
         D_003E0660.finds.unkB6[i] = self->progress.finds.unkB6[i];
     }
-    for (i = 0; i < 26; i++) {
+    for (i = 0; i < BY_VERSION(26, 23); i++) {
         D_003E0660.finds.unkD1[i] = self->progress.finds.unkD1[i];
     }
     for (i = 0; i < 5; i++) {

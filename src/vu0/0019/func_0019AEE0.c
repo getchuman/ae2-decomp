@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
@@ -26,10 +27,21 @@ s128 dvt_send_read_value(s128, s128, s128);
 s32 func_002243B0(s128, s128, s32, s32);
 void func_0019AAE0(s32, s32, f32, f32, f32, f32);
 
+/* Where the label is drawn and how large; only the American version can move it. */
+#ifdef VERSION_SCPS_15025
+#define LABEL_PLACE place.v
+#define LABEL_SIZE size.v
+#else
+#define LABEL_PLACE vec_add(place.v, offset.v)
+#define LABEL_SIZE vec_mul(size.v, zoom.v)
+#endif
+
 /* One of the entries 0x9234 to 0x9239 of a menu: a label, usually a picture behind it, and an arrow that pulses with the time. */
 void func_0019AEE0(s32 kind) {
+#ifndef VERSION_SCPS_15025
     VecUnion zoom;
     VecUnion offset;
+#endif
     VecUnion label;
     VecUnion back;
     VecUnion place;
@@ -49,28 +61,30 @@ void func_0019AEE0(s32 kind) {
     label.v = vec_add(place.v, vec_mul(D_003DD010.v, vec_set(SCREEN->ratio, 1.0f, 0.0f, 0.0f)));
     back.v = vec_add(place.v, vec_mul(D_003DD020.v, vec_set(SCREEN->ratio, 1.0f - D_0053C078.unk70 * 0.39999998f, 0.0f, 0.0f)));
     size.v = vec_set(1.0f, 1.0f - D_0053C078.unk70 * 0.98999995f, 0.0f, 0.0f);
+#ifndef VERSION_SCPS_15025
     zoom.v = dvt_send_read_value(D_004F9D30, D_004F9D40, vec_set(1.0f, 1.0f, 1.0f, 1.0f));
     offset.v = dvt_send_read_value(D_004F9D50, D_004F9D60, vec_unit_w());
+#endif
     switch (kind) {
     case 0x9234:
     case 0x9238:
-        func_002243B0(back.v, size.v, 0x6B, 0x41);
-        func_002243B0(vec_add(place.v, offset.v), vec_mul(size.v, zoom.v), 0x62, 0x42);
+        func_002243B0(back.v, size.v, BY_VERSION(0x6B, 0x6A), 0x41);
+        func_002243B0(LABEL_PLACE, LABEL_SIZE, BY_VERSION(0x62, 0x61), 0x42);
         func_0019AAE0(0x43, 0, label.f[0], label.f[1], 40.0f, bright * 128.0f);
         break;
     case 0x9235:
-        func_002243B0(back.v, size.v, 0x6B, 0x41);
-        func_002243B0(vec_add(place.v, offset.v), vec_mul(size.v, zoom.v), 0x62, 0x42);
+        func_002243B0(back.v, size.v, BY_VERSION(0x6B, 0x6A), 0x41);
+        func_002243B0(LABEL_PLACE, LABEL_SIZE, BY_VERSION(0x62, 0x61), 0x42);
         func_0019AAE0(0x43, 0, label.f[0], label.f[1], 40.0f, bright * 128.0f);
         break;
     case 0x9236:
-        func_002243B0(back.v, size.v, 0x6B, 0x41);
-        func_002243B0(place.v, size.v, 0x63, 0x42);
+        func_002243B0(back.v, size.v, BY_VERSION(0x6B, 0x6A), 0x41);
+        func_002243B0(place.v, size.v, BY_VERSION(0x63, 0x62), 0x42);
         func_0019AAE0(0x43, 0, label.f[0], label.f[1], 40.0f, bright * 128.0f);
         break;
     case 0x9237:
-        func_002243B0(back.v, size.v, 0x6B, 0x41);
-        func_002243B0(vec_add(place.v, offset.v), vec_mul(size.v, zoom.v), 0x62, 0x42);
+        func_002243B0(back.v, size.v, BY_VERSION(0x6B, 0x6A), 0x41);
+        func_002243B0(LABEL_PLACE, LABEL_SIZE, BY_VERSION(0x62, 0x61), 0x42);
         func_0019AAE0(0x43, 0, label.f[0], label.f[1], 40.0f, bright * 128.0f);
         break;
     case 0x9239:

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "sprite.h"
+#include "version.h"
 
 /* What the function shows of the scene of a dance. The names are guesses. */
 typedef struct {
@@ -125,7 +126,7 @@ void func_002123E0(Scene *self) {
     case 105:
         if (self->time == 10) {
             {
-                Handle picture = sprite_window_make_picture(func_00224510(0x83));
+                Handle picture = sprite_window_make_picture(func_00224510(BY_VERSION(0x83, 0x82)));
 
                 self->first = picture;
             }
@@ -147,7 +148,7 @@ void func_002123E0(Scene *self) {
                 func_0026AA20(&self->first, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
             }
             {
-                Handle picture = sprite_window_make_picture(func_00224510(0x84));
+                Handle picture = sprite_window_make_picture(func_00224510(BY_VERSION(0x84, 0x83)));
 
                 self->second = picture;
             }

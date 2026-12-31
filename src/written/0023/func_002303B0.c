@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -54,6 +55,9 @@ void func_00232508(Rope *, Point *);
 void func_002303B0(Runner *self) {
     Point *corners[8];
     Point at;
+#ifdef VERSION_SCPS_15025
+    Rope *rope;
+#endif
     Cloth *left, *right;
     s32 side, half, j;
     s32 count;
@@ -62,13 +66,19 @@ void func_002303B0(Runner *self) {
         return;
     }
     if (self->fresh == 1) {
+#ifdef VERSION_SCPS_15025
+        rope = &self->rope;
+#endif
         left = &self->cloths[0];
-        func_00232508(&self->rope, &self->joints[2].now);
+        func_00232508(BY_VERSION(&self->rope, rope), &self->joints[2].now);
         right = &self->cloths[1];
         func_00231B78(left, &self->joints[3].now);
         func_00231B78(right, &self->joints[2].now);
         self->fresh = 0;
     } else {
+#ifdef VERSION_SCPS_15025
+        rope = &self->rope;
+#endif
         left = &self->cloths[0];
         right = &self->cloths[1];
     }
@@ -100,6 +110,10 @@ void func_002303B0(Runner *self) {
             }
         }
     }
+#ifdef VERSION_SCPS_15025
+    func_JP_0022B748(rope);
+    func_JP_0022B750(rope);
+#endif
     func_00232038(left);
     func_00232038(right);
     func_00231CB8(left);

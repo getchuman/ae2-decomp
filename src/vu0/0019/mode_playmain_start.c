@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -105,7 +106,7 @@ void func_001DA1B8(s32, s32);
 extern s128 D_003B02A0[][4];
 extern s128 D_003AF9E0[][3];
 extern s32 D_005346F4;
-typedef struct { u8 p0[0x4]; s32 f4; u8 p1[0x14]; s32 f1C; u8 p2[0x4]; s32 f24; u8 p3[0x8C0]; } T003E0660; extern T003E0660 D_003E0660;
+typedef struct { u8 p0[0x4]; s32 f4; u8 p1[0x14]; s32 f1C; u8 p2[0x4]; s32 f24; u8 p3[BY_VERSION(0x8C0, 0x8BC)]; } T003E0660; extern T003E0660 D_003E0660;
 extern T003E0660 D_003E0F48;
 extern s8 D_004FA050[];
 extern s8 D_004FA180[];
@@ -153,10 +154,12 @@ void mode_playmain_start(void) {
     D_003B20A0.pause = 0;
     background_color_set(0, 0, 0, 0);
     options_apply();
+#ifndef VERSION_SCPS_15025
     if (D_003E0660.f4 != D_005346F4) {
         func_001BB020();
         D_005346F4 = D_003E0660.f4;
     }
+#endif
     if (D_003B20A0.stage >= 2 && D_003B20A0.stage < 0x1E) {
         D_003E0660.f24 = D_003B20A0.stage;
         if (D_003E0660.f1C < D_003B20A0.stage) {
@@ -288,7 +291,7 @@ void mode_playmain_start(void) {
         if (first == 0 && normal != 0) {
             kind = 1;
             time_attack_start();
-            time = 0x3C;
+            time = BY_VERSION(0x3C, 0x32);
         }
     } else if (normal != 0) {
         if (first == 0) {

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 HandleWide WinAllocLocalMem(s32, s32);
@@ -21,8 +22,8 @@ void WinProcPoint(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     switch (win_message_id((s32) &a, (s32) D_003F05A0, arg1, arg2, 7)) {
     case 2: {
         HandleWide h;
-        h = WinAllocLocalMem((s32) &a, 0x3770);
-        point_create(win_memory_checked((s32) &h, (s32) D_005172C8, 0x1006, (s32) D_00517750), (s32) &a);
+        h = WinAllocLocalMem((s32) &a, BY_VERSION(0x3770, 0xC30));
+        point_create(win_memory_checked((s32) &h, (s32) D_005172C8, BY_VERSION(0x1006, 0xEC9), (s32) D_00517750), (s32) &a);
         break;
     }
     case 0: {

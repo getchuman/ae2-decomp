@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 void save_read_progress(void *, void *);
 void save_read_options(void *, void *);
@@ -74,12 +75,12 @@ void save_read(Save *save, u8 *dst, s32 update) {
         save_read_chips(dst + 0x288, save->data + save->offsets[4]);
         save_read_rccar(dst + 0x29C, save->data + save->offsets[5]);
         save_read_extras(dst + 0x2A4, save->data + save->offsets[6]);
-        save_read_flags_250(dst + 0x3F4, save->data + save->offsets[7]);
-        save_read_movies(dst + 0x52E, save->data + save->offsets[9]);
-        save_read_flags_64(dst + 0x4EE, save->data + save->offsets[8]);
-        save_read_edit_pos(dst + 0x61C, save->data + save->offsets[11]);
-        save_read_scores(dst + 0x630, save->data + save->offsets[12]);
-        save_read_clear_times(dst + 0x7A0, save->data + save->offsets[13]);
-        save_read_times(dst + 0x560, save->data + save->offsets[10]);
+        save_read_flags_250(dst + BY_VERSION(0x3F4, 0x3F0), save->data + save->offsets[7]);
+        save_read_movies(dst + BY_VERSION(0x52E, 0x52A), save->data + save->offsets[9]);
+        save_read_flags_64(dst + BY_VERSION(0x4EE, 0x4EA), save->data + save->offsets[8]);
+        save_read_edit_pos(dst + BY_VERSION(0x61C, 0x618), save->data + save->offsets[11]);
+        save_read_scores(dst + BY_VERSION(0x630, 0x62C), save->data + save->offsets[12]);
+        save_read_clear_times(dst + BY_VERSION(0x7A0, 0x79C), save->data + save->offsets[13]);
+        save_read_times(dst + BY_VERSION(0x560, 0x55C), save->data + save->offsets[10]);
     }
 }

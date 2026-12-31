@@ -3,6 +3,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "vec_random_xz.h"
 #include "float_minmax.h"
 #include "setting_entries.h"
 

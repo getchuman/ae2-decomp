@@ -11,11 +11,13 @@ extern s128 D_00502090[];
 void func_001C6A58(s128 arg0, s32 kind, f32 size) {
     s128 name;
 
+#ifndef VERSION_SCPS_15025
     if (D_003B20A0.map == 0x6F) {
         kind = 9;
     } else if (D_003B20A0.map == 0x6E || D_003B20A0.map == 0x70) {
         kind = 1;
     }
+#endif
     if (kind == 6 || kind == 0xA) {
         name = D_00502060[0];
         size *= 2.0f;

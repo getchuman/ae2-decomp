@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "sprite.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 typedef struct { u8 pad0[0x8]; s32 unk8; u8 padC[0x4]; s32 time; u8 pad14[0x10]; s32 unk24; u8 pad28[0xC]; f32 alpha; f32 unk38; } Fade;
 extern Fade D_0054A8D0;
@@ -19,7 +20,7 @@ void func_001BEEA0(void) {
     Sprite *sprite;
     s32 a;
 
-    if (fade->time >= 0x50) {
+    if (fade->time >= BY_VERSION(0x50, 0xE6)) {
         a = float_cos((f32) ((fade->time * 7 + 0xA0) % 0x168) * 3.1415926f * 0.0055555553f - 1.5707963f) * 54.0f + 74.0f;
         a = a * fade->alpha;
         sprite = sprite_new(0);
@@ -33,7 +34,7 @@ void func_001BEEA0(void) {
         sprite->unk84 = 0x1010;
         sprite->unk86 = 0x210;
         sprite->unk30 = vec_set(0.5f, 0.07142857f, 0.0f, 0.0f);
-        sprite->unk10 = vec_set(0.5f, 0.66964281f, 0.0f, 0.0f);
+        sprite->unk10 = vec_set(0.5f, BY_VERSION(0.66964281f, 0.6428571f), 0.0f, 0.0f);
     }
 }
 

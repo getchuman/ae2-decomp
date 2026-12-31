@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "handle.h"
 #include "globals/D_003E0660.h"
+#include "version.h"
 Handle query_make(s128);
 void func_00249418(s32, s32);
 void func_00249950(s32, s32);
@@ -69,11 +70,11 @@ void func_0025EC30(s32 arg0) {
                 break;
             case 2:
                 if (D_003E0660.unk8E6 == 0) {
-                    M2C_FIELD(arg0, s32 *, 0x420) = 1;
+                    M2C_FIELD(arg0, s32 *, BY_VERSION(0x420, 0x410)) = 1;
                     func_002605F0(arg0, (s32) D_003E0660.unk8E4, D_003E0660.unk8E5 - 1);
                     func_0025E960(arg0, 0x999A);
                 } else if (D_003E0660.unk8E6 == 1) {
-                    M2C_FIELD(arg0, s32 *, 0x420) = 2;
+                    M2C_FIELD(arg0, s32 *, BY_VERSION(0x420, 0x410)) = 2;
                     func_0025E960(arg0, 0x99A2);
                 }
                 break;

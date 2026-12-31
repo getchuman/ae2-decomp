@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "version.h"
 
 typedef struct {
     VecUnion key;
@@ -13,7 +14,7 @@ typedef struct Node {
     s32 state;
     u8 pad[0x1C];
     s32 index;
-    u8 reserved[0xA0];
+    u8 reserved[BY_VERSION(0xA0, 0x70)];
 } Node;
 
 typedef struct {
@@ -23,8 +24,11 @@ typedef struct {
     void *map;
     s32 *ids;
     Node *nodes;
-    s32 unknown34, flags, size, capacity;
+    s32 unknown34, flags, size;
+#ifndef VERSION_SCPS_15025
+    s32 capacity;
     u8 pad[12];
+#endif
 } Group;
 
 extern Group D_003DCEE0[];
@@ -79,8 +83,10 @@ void messages_load(s32 index, s32 id) {
     }
     g->table = cursor + g->names * 16 + 32;
     g->map = table_new();
+#ifndef VERSION_SCPS_15025
     g->capacity = 12;
-    g->nodes = heap_alloc(g->count * sizeof(Node), D_004F9820, D_00534618);
+#endif
+    g->nodes = heap_alloc(g->count * sizeof(Node), D_004F9820, BY_VERSION(D_00534618, D_0053479C));
     g->size = 0;
     for (i = 0; i < g->count - 1; i++) {
         Node *n = (Node *)(i * sizeof(Node) + (u32)g->nodes);

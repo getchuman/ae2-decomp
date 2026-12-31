@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -13,8 +14,10 @@ typedef struct {
     s32 width, height;
     f32 left, top;
     f32 right, bottom;
+#ifndef VERSION_SCPS_15025
     s32 unk34;
-} Glyph; /* size 0x38 */
+#endif
+} Glyph; /* size 0x38, in the Japanese version 0x34 */
 
 typedef struct {
     u8 pad0[0x170];
@@ -37,8 +40,8 @@ typedef struct {
     Cell *cells;
     s32 unk28;
     s32 *images;
-    u8 pad30[0x20];
-} Font; /* size 0x50 */
+    u8 pad30[BY_VERSION(0x20, 0x10)];
+} Font; /* size 0x50, in the Japanese version 0x40 */
 
 typedef struct {
     u8 cell;
@@ -61,14 +64,18 @@ extern Font D_003DCEE0[];
 extern s8 D_00518E50[];
 extern s8 D_00535528[];
 
+#ifdef VERSION_SCPS_15025
+void CMesWin_OnGetTexInfo(Owner *self, Letter *letter, Style *style, s32 kind) {
+#else
 void CMesWin_OnGetTexInfo(Owner *self, Letter *letter, Style *style, s32 kind, Glyph *copy) {
+#endif
     Glyph *glyph;
 
     if (self->ready == 0) {
         self->ready = 1;
         func_00235F68(self);
     }
-    glyph = win_memory_checked(&self->glyphs, D_00535528, 500, D_00518E50) + self->count;
+    glyph = win_memory_checked(&self->glyphs, D_00535528, BY_VERSION(500, 456), D_00518E50) + self->count;
     memory_clear(glyph, sizeof(Glyph));
     switch (kind) {
     case 0x2A:
@@ -87,15 +94,19 @@ void CMesWin_OnGetTexInfo(Owner *self, Letter *letter, Style *style, s32 kind, G
     case 0x38:
     case 0x39:
     case 0x3A:
+#ifndef VERSION_SCPS_15025
     case 0x3B:
     case 0x3C:
     case 0x3D:
     case 0x3E:
+#endif
         break;
+#ifndef VERSION_SCPS_15025
     case 0x3F:
         *glyph = *copy;
         self->shown++;
         break;
+#endif
     case 0x28: {
         Font *font = &D_003DCEE0[style->font];
         s32 width = font->cells[letter->cell].width;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
@@ -110,7 +111,7 @@ void func_00319E08(s32 object, Ball *self) {
         if (kind == 2) {
             temp = vec_add_xyz(hit.v, vec_scale(normal.v, self->radius));
             self->height = low_float(prot3w(temp));
-            motion.v = vec_add_xyz(hit.v, normal.v);
+            motion.v = vec_add_xyz(hit.v, BY_VERSION(normal.v, ((VecUnion *) &normal)->v));
             motion.v = func_001C9B90(hit.v, motion.v, from);
             temp = vec_sub_xyz(motion.v, from);
             motion.v = vec_add_xyz(motion.v, temp);

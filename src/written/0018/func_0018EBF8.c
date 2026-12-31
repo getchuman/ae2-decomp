@@ -31,8 +31,10 @@ void func_0018EBF8(void) {
             channel_stop(1);
             channel_start(1);
             channel_set_volume(1, channels_get_volume(), 10);
+#ifndef VERSION_SCPS_15025
         } else if (D_005345B0->mode == 3) {
             channel_set_volume(1, channels_get_volume(), 10);
+#endif
         }
         if (D_005345B0->id != 15) {
             player_freeze(0);

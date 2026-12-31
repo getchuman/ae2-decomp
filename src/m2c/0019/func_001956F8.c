@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "pair64.h"
 #include "game.h"
@@ -14,9 +15,9 @@ typedef struct {
 typedef struct {
     u8 pad[0xC];
     Event event;
-    u8 pad2C[0x34];
+    u8 pad2C[BY_VERSION(0x34, 0x2C)];
     s32 status;
-    u8 pad64[0x1C];
+    u8 pad64[BY_VERSION(0x1C, 0x24)];
     Pair64 handle;
     s32 unk90;
     s32 frame;
@@ -37,6 +38,10 @@ s32 func_00238F70(Pair64);
 
 void func_001956B0(State *);
 
+#ifdef VERSION_SCPS_15025
+void voice_stop(void);
+
+#endif
 void func_001956F8(State *arg0, Event *arg1) {
     s32 temp_v1;
 
@@ -89,6 +94,38 @@ block_5:
     }
     return 0;
 }
+
+#ifdef VERSION_SCPS_15025
+/* Ends the voice that is still speaking. */
+static inline void stop_voice(Event *e) {
+    voice_stop();
+    e->flags |= 0x100;
+    e->limit = 0;
+}
+
+/* The wait of a text that shows by itself. */
+static inline void text_time(State *s, Event *e, s32 a, s32 b) {
+    s32 skip;
+
+    if (e->flags & 0x10000) {
+        e->flags &= ~0x10000;
+    } else if (b == 1) {
+        e->elapsed = 0;
+        e->flags &= ~8;
+    } else {
+        e->flags |= 8;
+        skip = pad_data(0)->value < 6;
+        skip = !skip;
+        if (e->flags & 0x400) {
+            skip = 0;
+        }
+        if (e->elapsed++ >= e->limit || skip == 1 || a == 1) {
+            e->elapsed = 0;
+            e->flags &= ~8;
+        }
+    }
+}
+#endif
 
 void func_00197A88(State *s) {
     Event *e = &s->event;
@@ -146,6 +183,23 @@ void func_00197A88(State *s) {
         if (a == 1 || b == 1) {
             e->flags &= ~0x40;
         }
+#ifdef VERSION_SCPS_15025
+    } else {
+        if ((s32) D_003B20A0.frame != D_00534658) {
+            D_00534658 = (s32) D_003B20A0.frame;
+            if (func_00197968(s) && !(e->flags & 0x400)) {
+                if (window_exists(*handle) == 1) {
+                    if (!(e->flags & 0x100)) {
+                        stop_voice(e);
+                    }
+                } else if (!(e->flags & 0x100) && !(s->status & 1)) {
+                    stop_voice(e);
+                }
+            }
+        }
+        text_time(s, e, a, b);
+    }
+#else
     } else if (e->flags & 0x10000) {
         e->flags &= ~0x10000;
     } else if (b == 1) {
@@ -163,4 +217,5 @@ void func_00197A88(State *s) {
             e->flags &= ~8;
         }
     }
+#endif
 }

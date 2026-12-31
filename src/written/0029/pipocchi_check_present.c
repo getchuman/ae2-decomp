@@ -3,6 +3,7 @@
 #include "globals/D_003E0660.h"
 #include "globals/D_005DF470.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -13,7 +14,7 @@ typedef struct {
 
 /* The same place, with the two rows of flags. */
 typedef struct {
-    u8 pad0[0x52E];
+    u8 pad0[BY_VERSION(0x52E, 0x52A)];
     s8 a[0x10];
     s8 b[1];
 } Marks;

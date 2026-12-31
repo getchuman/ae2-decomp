@@ -16,10 +16,12 @@ void background_movie_update(void) {
     movie_play(7);
     return;
 block_4:
+#ifndef VERSION_SCPS_15025
     if (func_001A7F70() < 0x1F) {
         goto block_8;
     }
     movie_stop();
+#endif
     return;
 block_7:
 block_8:

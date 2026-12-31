@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "version.h"
 f32 float_cos(f32);
 s128 func_001C1AC8(s32, s32);
 s32 map_hit_line(s128, s128, s32, s32, s32, s64);
@@ -39,7 +40,7 @@ s128 func_001C3148(s32 arg0, s128 arg1) {
         M2C_FIELD(arg0, s128 *, 0xB0) = vec_sub(at, M2C_FIELD(arg0, s128 *, 0x60));
     }
     if (M2C_FIELD(arg0, s32 *, 0x5C) < 0x5A) {
-        f32 k = (1.0f - float_cos((f32) M2C_FIELD(arg0, s32 *, 0x5C) * 0x1.921fb4p+1f * 0x1.6c16c0p-7f)) * 0.5f;
+        f32 k = (1.0f - float_cos(BY_VERSION((f32) M2C_FIELD(arg0, s32 *, 0x5C) * 0x1.921fb4p+1f * 0x1.6c16c0p-7f, (f32) M2C_FIELD(arg0, s32 *, 0x5C) * 0x1.1df468p-5f))) * 0.5f;
 
         M2C_FIELD(arg0, s128 *, 0x60) = vec_sub(at, vec_scale(M2C_FIELD(arg0, s128 *, 0xB0), 1.0f - k));
         ground_place(arg0);

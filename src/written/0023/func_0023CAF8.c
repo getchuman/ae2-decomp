@@ -67,6 +67,47 @@ extern s128 D_00519940;
 
 #define move_to(handle, x, y) func_0026B408(handle, func_0023CAA0(vec_words(x, y, 0, 0)))
 
+#ifdef VERSION_SCPS_15025
+void func_0023CAF8(Menu *self) {
+    s32 i;
+    s32 j;
+    s32 row;
+    Handle *p;
+    Handle *q;
+
+    move_to((Handle *) self->unk840, 0x86, 0x2A);
+    move_to(&self->unk850, 0x86, 0x4A);
+    move_to(&self->unk860, 0x86, 0x6A);
+    move_to(&self->unk870, 0x86, 0x8A);
+    move_to(&self->unk880, 0x86, 0xAA);
+    move_to(&self->unk890, 0x86, 0xCA);
+    move_to(&self->unk8A0, 0x86, 0xEA);
+    move_to(&self->unk8B0, 0x86, 0x10A);
+    move_to(&self->unk8C0, 0x86, 0x136);
+    move_to(&self->unk8D0, 0x86, 0x162);
+    move_to(&self->unk8E0[0], 0x12E, 0x2A);
+    move_to(&self->unk910[0], 0x192, 0x2A);
+    move_to(&self->unk8E0[1], 0x12E, 0x4A);
+    move_to(&self->unk910[1], 0x192, 0x4A);
+    move_to(&self->unk8E0[2], 0x12E, 0x6A);
+    move_to(&self->unk910[2], 0x192, 0x6A);
+    move_to(&self->unk950, 0x192, 0x8A);
+    move_to(&self->unk940, 0x12E, 0x8A);
+    q = self->unk9D0;
+    for (i = 0, p = self->unk9B0, row = 0xAA; i < 2; i++, q++, p++, row += 0x20) {
+        move_to(p, 0x106, row);
+        move_to(q, 0x1BE, row);
+        for (j = 0; j < 10; j++) {
+            move_to(&self->unk9F0[i * 10 + j], 0x11A + j * 0x10, row);
+        }
+    }
+    move_to(&self->unk960, 0x12E, 0xEA);
+    move_to(&self->unk970, 0x192, 0xEA);
+    move_to(&self->unk980[0], 0x15E, 0x10A);
+    move_to(&self->unk980[1], 0x15E, 0x136);
+    move_to(&self->unk980[2], 0x15E, 0x162);
+}
+#else
 void func_0023CAF8(Menu *self) {
     s32 base = (s32) low_float(dvt_send_read_value(D_005198A0, D_005198B0, vec_unit_w()));
     s32 i;
@@ -112,6 +153,7 @@ void func_0023CAF8(Menu *self) {
     move_to(&self->unk980[1], 0x15E, base + 0x138);
     move_to(&self->unk980[2], 0x15E, base + 0x164);
 }
+#endif
 
 Handle func_0022CC88(s128, s128, s128);
 Handle func_0023C8D0(Menu *, s128, s32);
@@ -151,6 +193,9 @@ void func_0023D1F0(Menu *self) {
     self->unkB78[8] = 9;
     self->unkB78[9] = 10;
     self->unkB54 = 10;
+#ifdef VERSION_SCPS_15025
+    *(Handle *) self->unk840 = func_0023C8D0(self, vec_words(0, 0, 0xC0, 0x1C), 0);
+#endif
     self->unk850 = func_0023C8D0(self, vec_words(0, 0x1C, 0xC0, 0x1C), 0);
     self->unk860 = func_0023C8D0(self, vec_words(0, 0x38, 0xC0, 0x1C), 0);
     self->unk870 = func_0023C8D0(self, vec_words(0, 0x54, 0xC0, 0x1C), 0);
@@ -160,8 +205,12 @@ void func_0023D1F0(Menu *self) {
     self->unk8B0 = func_0023C8D0(self, vec_words(0, 0xC4, 0xC0, 0x1C), 0);
     self->unk8C0 = func_0023C8D0(self, vec_words(0, 0xE0, 0xC0, 0x1C), 0);
     self->unk8D0 = func_0023C8D0(self, vec_words(0, 0xFC, 0xC0, 0x1C), 0);
+#ifdef VERSION_SCPS_15025
+    for (i = 0; i < 3; i++) {
+#else
     self->unk8E0[0] = self->unk910[0] = window_none();
     for (i = 1; i < 3; i++) {
+#endif
         self->unk8E0[i] = func_0023C8D0(self, vec_words(0, 0, 0x60, 0x1C), 1);
         func_0026A688(&self->unk8E0[i], vec_set(0.2f, 0.2f, 0.2f, 0.2f));
         self->unk910[i] = func_0023C8D0(self, vec_words(0x60, 0, 0x60, 0x1C), 1);
@@ -178,7 +227,9 @@ void func_0023D1F0(Menu *self) {
     for (i = 0; i < 3; i++) {
         self->unk980[i] = func_0023C8D0(self, vec_words(0, 0, 0x78, 0x38), 2);
         func_0026A918(&self->unk980[i], 3, vec_set(0.7f, 0.7f, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
         func_0026B578(&self->unk980[i], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+#endif
     }
     for (i = 0; i < 2; i++) {
         self->unk9B0[i] = func_0023C8D0(self, vec_words(0xD0, 0, 0x10, 0x1C), 1);

@@ -47,7 +47,9 @@ void display_mode_init(GsMode *mode, s32 base, s32 format, s32 width, s32 height
                     ((u64)(height - 1) << 44)) |
                     (2559ULL << 32);
         }
-    } else if (crt->standard == 3) {
+    }
+#ifndef VERSION_SCPS_15025
+    else if (crt->standard == 3) {
         if (crt->frame == 1) {
             mode->display1.value = ((u64)((width + 2559) / width - 1) << 23) |
                     (((u64)(x * (2560 / width)) + 684) & 0xFFF) |
@@ -62,5 +64,6 @@ void display_mode_init(GsMode *mode, s32 base, s32 format, s32 width, s32 height
                     (2559ULL << 32);
         }
     }
+#endif
     mode->color = 0;
 }

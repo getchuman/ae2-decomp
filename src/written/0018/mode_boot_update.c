@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "version.h"
 void boot_to_movie(void);
 Sprite *sprite_new(s32);
 void func_00193DB0(void);
@@ -51,7 +52,7 @@ void mode_boot_update(void) {
         if (D_0053630C <= 0) {
             temp_v0 = D_00536314 + 1;
             D_00536314 = temp_v0;
-            if (temp_v0 >= 6) {
+            if (temp_v0 >= BY_VERSION(6, 4)) {
                 boot_to_movie();
                 return;
             }
@@ -62,6 +63,11 @@ void mode_boot_update(void) {
             D_0053630C = duration;
             D_00536310 = duration;
         }
+#ifdef VERSION_SCPS_15025
+        if (D_00536314 == 3 && D_0053630C == D_00536310 - M2C_MEMBER((void *)D_003B5E10, s32 *, 0x64) + 0x14) {
+            sound_play(0x2100);
+        }
+#endif
         sprite = sprite_new(0);
         temp_a0 = M2C_MEMBER(entry, s32 *, 0);
         sprite->unk4 = 1;

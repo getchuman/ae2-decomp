@@ -1,12 +1,15 @@
 #include "common.h"
 #include "mmi.h"
 #include "pair64.h"
+#include "version.h"
+
+#define BLOCKS BY_VERSION(0x800, 0x400)
 
 /* What the function shows of the table of memory blocks. The names are guesses. */
 typedef struct {
-    u8 pad0[0x810];
-    s32 blocks[0x800];
-    s128 keys[0x800];
+    u8 pad0[BY_VERSION(0x810, 0x410)];
+    s32 blocks[BLOCKS];
+    s128 keys[BLOCKS];
     u8 dummy[0x10];
 } Table;
 
@@ -28,7 +31,7 @@ void *win_memory_checked(Pair64 *source, const char *file, s32 line, const char 
 
     key.pair = *source;
     invalid = 0;
-    if (key.index >= 0x800) {
+    if (key.index >= BLOCKS) {
         invalid = 1;
     }
     if (!vec_equal(table->keys[key.index], key.v)) {

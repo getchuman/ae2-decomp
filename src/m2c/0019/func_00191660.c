@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 extern M2C_UNK D_003E0660[];
 
@@ -16,7 +17,7 @@ void func_00191660(s32 arg0, s32 arg1) {
     }
     var_v1 = 0xF;
     var_v0 = (void *)D_003E0660;
-    var_v0 += 0x53D;
+    var_v0 += BY_VERSION(0x53D, 0x539);
 loop_2:
     var_v1 -= 1;
     M2C_FIELD(var_v0, s8 *, 0) = (s8) arg1;
@@ -30,7 +31,7 @@ block_3:
     }
     var_v1_2 = 0x1F;
     var_v0_2 = (void *)D_003E0660;
-    var_v0_2 += 0x55D;
+    var_v0_2 += BY_VERSION(0x55D, 0x559);
     do {
         var_v1_2 -= 1;
         M2C_FIELD(var_v0_2, s8 *, 0) = (s8) arg1;

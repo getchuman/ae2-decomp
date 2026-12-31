@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "pair64.h"
+#include "version.h"
 
 void func_00194178(s128, f32);
 void func_001942D8(f32, f32, s128, s32, s32, s32, s32, s32);
@@ -41,10 +42,14 @@ s32 func_002D3E18(s32 arg0) {
     f32 temp_f0;
     f32 temp_f20;
     f32 temp_f22;
+#ifndef VERSION_SCPS_15025
     f32 var_f20;
+#endif
     f32 var_f21;
     s128 temp_s0;
+#ifndef VERSION_SCPS_15025
     s128 temp_s1;
+#endif
     s32 temp_s0_2;
     s32 temp_s0_3;
     s32 temp_s1_2;
@@ -52,9 +57,11 @@ s32 func_002D3E18(s32 arg0) {
     void *temp_s0_4;
     void *temp_s3;
 
-    temp_s3 = M2C_FIELD(arg0, void **, 0x734) + 0x500;
+    temp_s3 = M2C_FIELD(arg0, void **, 0x734) + BY_VERSION(0x500, 0x4E0);
     temp_s0 = dvt_send_read_value(M2C_FIELD((void *)D_005205D0, s128 *, 0), M2C_FIELD((void *)D_005205E0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
     temp_s1 = dvt_send_read_value(M2C_FIELD((void *)D_005205F0, s128 *, 0), M2C_FIELD((void *)D_00520600, s128 *, 0), vec_set(1.0f, 1.0f, 1.0f, 1.0f));
+#endif
     temp_f20 = low_float(temp_s0);
     temp_s0 = prot3w(temp_s0);
     temp_f22 = low_float(temp_s0);
@@ -66,24 +73,32 @@ s32 func_002D3E18(s32 arg0) {
         M2C_FIELD(temp_s3, s32 *, 0x28) = 0;
         var_f21 = temp_f20 + temp_f0;
         M2C_FIELD(temp_s3, s32 *, 0x2C) = 1;
+#ifndef VERSION_SCPS_15025
         var_f20 = low_float(temp_s1);
-        func_001942D8(var_f21, temp_f22, func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), 0, 7, 0, 9, 0);
+#endif
+        func_001942D8(var_f21, temp_f22, func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), 0, 7, 0, 9, BY_VERSION(0, 1));
         func_00194948(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), 0x67);
         func_00194680(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)));
+#ifndef VERSION_SCPS_15025
         func_00194178(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), var_f20);
+#endif
         M2C_FIELD(arg0, u32 *, 0x73C) = 1U;
         goto update;
     case 1:
         var_f21 = temp_f20 + temp_f0;
+#ifndef VERSION_SCPS_15025
         var_f20 = low_float(temp_s1);
+#endif
     update:
         temp_s1_2 = func_003028E8(arg0);
         temp_s0_2 = func_00302F58(arg0);
+#ifndef VERSION_SCPS_15025
         func_00194178(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), var_f20);
+#endif
         func_00194508(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), var_f21, temp_f22);
         if (temp_s0_2 >= 0) {
             func_001945A0(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)));
-            func_001942D8(var_f21, temp_f22, func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), temp_s0_2), 0, 7, 0, 9, 0);
+            func_001942D8(var_f21, temp_f22, func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), temp_s0_2), 0, 7, 0, 9, BY_VERSION(0, 1));
             func_00194680(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), temp_s0_2));
             func_00194948(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), temp_s0_2), 0x67);
             M2C_FIELD(temp_s3, s32 *, 0x20) = temp_s0_2;
@@ -102,7 +117,7 @@ s32 func_002D3E18(s32 arg0) {
     pending:
         break;
     case 2:
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x530) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, BY_VERSION(0x530, 0x510)) = 0;
         func_00301308(arg0);
         if (window_exists((s32) temp_s3) != 0) {
             window_close(temp_s3);
@@ -117,7 +132,7 @@ s32 func_002D3E18(s32 arg0) {
         goto pending;
     case 3:
         temp_s0_3 = func_002D43F0(arg0);
-        func_00301320((void *) arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x530));
+        func_00301320((void *) arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, BY_VERSION(0x530, 0x510)));
         if (temp_s0_3 != 0) {
             if (window_exists((s32) temp_s3) != 0) {
                 window_close(temp_s3);
@@ -131,7 +146,7 @@ s32 func_002D3E18(s32 arg0) {
         }
         break;
     case 4:
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x530) = 1;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, BY_VERSION(0x530, 0x510)) = 1;
         func_00301320((void *) arg0, 1);
         if (func_003015A0(arg0) != 0) {
             M2C_FIELD(arg0, u32 *, 0x73C) = 0U;

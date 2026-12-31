@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "screen_point.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef union {
@@ -45,9 +46,14 @@ typedef struct {
     u8 pad340[0x20];
     s16 count;                 /* 0x360 */
     u8 pad362[2];
+#ifdef VERSION_SCPS_15025
+    Letter *letters[35];       /* 0x364 */
+    Matrix places[32];         /* 0x3F0 */
+#else
     Letter *letters[195];      /* 0x364 */
     Matrix places[192];        /* 0x670 */
     s8 text[192];              /* 0x3670 */
+#endif
     Handle model;              /* 0x3730 */
     VecUnion unk3740;
     VecUnion unk3750;
@@ -82,6 +88,9 @@ extern s128 D_003F0500[], D_003F0510[], D_003F0520[], D_003F0530[], D_003F0540[]
 extern VecUnion D_003F0590, D_00556010;
 extern s128 D_00517380[], D_00517390[], D_005173A0[], D_005173B0[], D_005173C0[], D_005173D0[], D_005173E0[], D_005173F0[], D_00517400[], D_00517410[], D_00517420[], D_00517430[], D_00517440[], D_00517450[], D_00517460[], D_00517470[], D_00517480[], D_00517490[], D_005174A0[], D_005174B0[], D_005174C0[], D_005174D0[], D_005174E0[], D_005174F0[], D_00517500[], D_00517510[], D_00517520[], D_00517530[], D_00517540[], D_00517550[], D_00517560[], D_00517570[], D_00517580[], D_00517590[], D_005175A0[], D_005175B0[], D_005175C0[], D_005175D0[], D_005175E0[], D_005175F0[], D_00517600[], D_00517610[], D_00517620[], D_00517630[], D_00517640[], D_00517650[], D_00517660[], D_00517670[], D_00517680[], D_00517690[], D_005176B0[], D_005176C0[];
 extern u32 D_00535388;
+#ifdef VERSION_SCPS_15025
+extern f32 D_JP_00510434;
+#endif
 extern f32 D_00535378, D_0053537C, D_00535380, D_00535384, D_0053538C;
 extern const char D_00535390[];
 
@@ -151,6 +160,7 @@ void func_002264A8(Owner *owner, Staff *self) {
             self->unk3740.v = D_00517520[0];
             self->unk3750.v = D_00517530[0];
             break;
+#ifndef VERSION_SCPS_15025
         case 6:
             self->unk3740.v = D_00517540[0];
             self->unk3750.v = D_00517550[0];
@@ -167,11 +177,31 @@ void func_002264A8(Owner *owner, Staff *self) {
             self->unk3740.v = D_005175A0[0];
             self->unk3750.v = D_005175B0[0];
             break;
+#endif
         }
     } else {
         self->unk3740.v = D_005175C0[0];
         self->unk3750.v = D_005175D0[0];
     }
+#ifdef VERSION_SCPS_15025
+    if (!vec_equal(self->kind.v, D_005175E0[0])) {
+        kind = 0x21;
+    } else {
+        kind = 0x22;
+    }
+    if (vec_equal(self->kind.v, D_005175F0[0])) {
+        kind = 0x23;
+    }
+    if (vec_equal_to(self->kind.v, D_00517600)) {
+        kind = 0x23;
+    }
+    if (vec_equal(self->kind.v, D_00517610[0])) {
+        kind = 0x24;
+    }
+    if (vec_equal(self->kind.v, D_00517620[0])) {
+        kind = 0x25;
+    }
+#else
     kind = 0x21;
     if (vec_equal(self->kind.v, D_005175E0[0])) {
         kind = 0x22;
@@ -188,6 +218,7 @@ void func_002264A8(Owner *owner, Staff *self) {
     if (vec_equal(self->kind.v, D_00517620[0])) {
         kind = 0x25;
     }
+#endif
     if (kind == 0x25) {
         self->unk3740.v = D_00517630[0];
         self->unk3750.v = D_00517640[0];
@@ -200,11 +231,18 @@ void func_002264A8(Owner *owner, Staff *self) {
             self->model = AutoModel_Alloc(0x123, 10);
         }
         if (self->count != 0) {
+#ifdef VERSION_SCPS_15025
+            f32 count = self->count;
+            s32 i;
+
+#else
             Row width_row, height_row;
             s32 starts[12];
             Row *widths = &width_row, *heights = &height_row;
             s32 i;
 
+#endif
+#ifndef VERSION_SCPS_15025
             if (kind == 0x22) {
                 D_0053538C = 0.7f;
             } else if (kind == 0x24) {
@@ -217,6 +255,7 @@ void func_002264A8(Owner *owner, Staff *self) {
             } else if (self->count < 32) {
                 D_0053538C *= D_003F0590.f[1];
             }
+#endif
             func_00224158(func_002240D8(1), 0x42, 10);
             {
                 void *packet = func_002240D8(1);
@@ -225,10 +264,15 @@ void func_002264A8(Owner *owner, Staff *self) {
             }
             func_00224180(func_00226200, self);
             func_00224158(func_002240D8(1), 0x42, 0x48);
+#ifndef VERSION_SCPS_15025
             func_00224158(func_002240D8(1), 0x47, 0x30000);
+#endif
             if (self->count != 0) {
                 func_00224138(func_002240D8(1), self->letters[0]->texture);
             }
+#ifdef VERSION_SCPS_15025
+            {
+#else
             {
                 f32 x, y, down;
                 s32 n = 0; /* matching device: set here and again below; with one of the two the loop gets other registers */
@@ -267,7 +311,11 @@ void func_002264A8(Owner *owner, Staff *self) {
                 f32 y = heights->v[line];
                 f32 depth = 0.0f;
 
+#endif
                 for (i = 0; i < self->count; i++) {
+#ifdef VERSION_SCPS_15025
+                    f32 at = i;
+#endif
                     Matrix *base;
                     s128 world[4];
                     s128 corners[4];
@@ -277,6 +325,7 @@ void func_002264A8(Owner *owner, Staff *self) {
                     f32 half;
                     s32 j;
 
+#ifndef VERSION_SCPS_15025
                     if (self->text[i] == '^') {
                         line++;
                         x = widths->v[line];
@@ -284,6 +333,7 @@ void func_002264A8(Owner *owner, Staff *self) {
                         depth = 0.0f;
                         continue;
                     }
+#endif
                     if (kind == 0x22) {
                         base = motion_bone_matrix(owner->model, D_00517680[0]);
                     } else if (kind == 0x23) {
@@ -296,9 +346,25 @@ void func_002264A8(Owner *owner, Staff *self) {
                     }
                     self->unk2C0 = *base;
                     mat_identity(&place);
+#ifdef VERSION_SCPS_15025
+                    if (kind == 0x22) {
+                        D_0053538C = 0.7f;
+                    } else if (kind == 0x24) {
+                        D_0053538C = 0.47f;
+                    } else {
+                        D_0053538C = 1.0f;
+                    }
+                    if (self->count < 10) {
+                        D_0053538C *= D_003F0590.f[0];
+                    } else if (self->count < 32) {
+                        D_0053538C *= D_003F0590.f[1];
+                    }
+                    ((s128 *) &place)[3] = vec_set(-(D_0053538C * count) * 0.5f + at * D_0053538C, 0.0f, D_JP_00510434, 1.0f);
+#else
                     ((s128 *) &place)[3] = vec_set(x, y, low_float(pcpyud_a0(dvt_send_read_value(D_005176B0[0], D_005176C0[0], vec_set(0.0f, 0.0f, -0.6f, 0.0f)))) + depth, 1.0f);
                     depth -= 0.010f;
                     x += low_float(prot3w(func_0023A6A0(self->text[i]))) * 0.03125f * D_0053538C;
+#endif
                     if (kind == 0x22) {
                         mat_set_scale(&scale, D_00535378);
                         mat_from_angles(&turn, D_003F0510[0]);

@@ -87,7 +87,11 @@ dispatch:
 reload:
         state = M2C_FIELD(arg0, s32 *, 0x110);
 draw:
+#ifdef VERSION_SCPS_15025
+        func_0031EEA0(0x1.999998p-3f, (f32)state * 0x1.999998p-4f + 0.65f);
+#else
         func_0031EEA0(0.229f - D_003B20A0.width_ratio * 0.154f, (f32)state * 0.075f + 0.68f);
+#endif
         /* fall through */
     default:
         return 0;

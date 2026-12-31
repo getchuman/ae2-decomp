@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 void func_00189B88(void);
 void func_00224F48(s32);
@@ -31,7 +32,7 @@ s32 func_002FAFE0(s32 arg0) {
     case 11:
     case 12:
         if (M2C_FIELD(arg0, s32 *, 0x9BC) == 0) {
-            func_00224F48(7);
+            func_00224F48(BY_VERSION(7, 6));
             func_00333178(0.75f, 0x1.e3d708p-1f, 2, 0x100);
         }
         func_002FE3B0(arg0);

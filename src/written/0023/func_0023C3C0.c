@@ -13,9 +13,14 @@ void snprintf(s32, s32, s32, s32, ...);
 
 extern M2C_UNK D_00519808[];
 extern M2C_UNK D_00519820[];
+#ifdef VERSION_SCPS_15025
+extern f32 D_JP_00469630[];
+#endif
 
 void func_0023C3C0(s32 arg0) {
+#ifndef VERSION_SCPS_15025
     char text[16] __attribute__((aligned(16)));
+#endif
     Handle digit;
     s128 temp_s0;
     s128 temp_s1;
@@ -27,6 +32,14 @@ void func_0023C3C0(s32 arg0) {
     s32 var_a0;
 
     M2C_FIELD(arg0, s32 *, 0xB5C) = (s32) M2C_FIELD(arg0, s32 *, 0xB50);
+#ifdef VERSION_SCPS_15025
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0xB50) + func_00223EF0(0);
+    if (temp_v1 < 0) {
+        temp_v1 = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0xB50) = temp_v1;
+    var_a0 = temp_v1;
+#else
     temp_v1 = M2C_FIELD(arg0, s32 *, 0xB50) + func_00223EF0(0);
     M2C_FIELD(arg0, s32 *, 0xB50) = temp_v1;
     if (temp_v1 > 0) {
@@ -35,6 +48,7 @@ void func_0023C3C0(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0xB50) = 1;
 block_2:
     var_a0 = M2C_FIELD(arg0, s32 *, 0xB50);
+#endif
     temp_v1_2 = M2C_FIELD(arg0, s32 *, 0xB54) - 1;
     if (temp_v1_2 >= var_a0) {
         goto block_4;
@@ -74,6 +88,9 @@ block_4:
         copy_handle(&digit, arg0 + 0x840);
     }
     temp_s2 = func_0026B370(&digit);
+#ifdef VERSION_SCPS_15025
+    common_sprite_send_set_pos(arg0 + 0xB40, vec_add(temp_s2, vec_set(D_JP_00469630[M2C_FIELD(arg0, s32 *, 0xB50)] * 0x1.199998p+0f, 0x1.999998p-5f, 0.0f, 0.0f)));
+#else
     temp_s1 = vec_unit_w();
     temp_s0 = M2C_FIELD((void *)D_00519820, s128 *, 0);
     M2C_FIELD(text, s128 *, 0) = (s128) 0;
@@ -81,5 +98,6 @@ block_4:
     temp_v0 = dvt_send_read_value(temp_s0, M2C_FIELD(text, s128 *, 0), temp_s1);
     temp_v0_2 = vec_with_z(temp_v0, 0);
     common_sprite_send_set_pos(arg0 + 0xB40, vec_add(temp_s2, vec_with_w(temp_v0_2, 0)));
+#endif
     return;
 }

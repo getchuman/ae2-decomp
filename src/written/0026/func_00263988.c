@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "version.h"
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
 s128 dvt_send_read_value(s128, s128, s128);
 s32 auto_model_get(s32);
@@ -109,22 +110,22 @@ Handle func_00263988(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         v_40.v = temp_v0_4;
         if (arg4 == 0) {
             do {
-                var_s0 = random_below(4) + 2;
+                var_s0 = BY_VERSION(random_below(4) + 2, (s32) ((u64) random_int_positive() % 4 + 2));
             } while (var_s0 == D_00535750);
             D_00535750 = var_s0;
         } else {
             var_s0 = 7;
-            if (arg4 != 0x38) {
+            if (arg4 != BY_VERSION(0x38, 0x34)) {
                 var_s0 = 6;
-                if (arg4 != 0x39) {
+                if (arg4 != BY_VERSION(0x39, 0x35)) {
                     var_s0 = 5;
-                    if (arg4 != 0x3A) {
+                    if (arg4 != BY_VERSION(0x3A, 0x36)) {
                         var_s0 = 4;
-                        if (arg4 != 0x3B) {
+                        if (arg4 != BY_VERSION(0x3B, 0x37)) {
                             var_s0 = 3;
-                            if (arg4 != 0x3C) {
-                                if (arg4 != 0x3D) {
-                                    var_s0 = arg4 == 0x3E;
+                            if (arg4 != BY_VERSION(0x3C, 0x38)) {
+                                if (arg4 != BY_VERSION(0x3D, 0x39)) {
+                                    var_s0 = arg4 == BY_VERSION(0x3E, 0x3A);
                                 } else {
                                     var_s0 = 2;
                                 }

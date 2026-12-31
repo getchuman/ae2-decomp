@@ -4,6 +4,7 @@
 #include "ground_origin.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -96,7 +97,7 @@ s32 monkey_blow_start(s32 self) {
     work->unk30 = (s128) 0;
     flags = order.flags;
     work->flags = flags;
-    if ((flags & 8) || is_late()) {
+    if (BY_VERSION((flags & 8) || is_late(), flags & 8)) {
         work->wait = int_max(param->unk120 - func_001E44A8(), 0);
     } else {
         work->wait = param->unk120;

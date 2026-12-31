@@ -1,6 +1,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[8];
@@ -11,7 +12,7 @@ typedef struct {
     volatile s32 selected[2];
     u8 pad268[8];
     Handle icons[6];
-    u8 pad2D0[0x170];
+    u8 pad2D0[BY_VERSION(0x170, 0x160)];
     s32 initial;
 } Menu;
 
@@ -61,7 +62,9 @@ void func_00260790(Menu *m) {
     s32 j;
     /* Matching device: keep s0 live across the flag tests so only the exit path restores it. */
     register s32 scratch __asm__("$16");
+#ifndef VERSION_SCPS_15025
     func_00224F48(3);
+#endif
     switch (m->state) {
     case 100: {
         Handle h, a, k, b;

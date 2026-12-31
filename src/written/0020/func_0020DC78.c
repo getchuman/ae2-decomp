@@ -2,6 +2,7 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* A step of the dance and what the function shows of its game. The names are guesses. */
 typedef struct {
@@ -43,7 +44,7 @@ typedef struct {
     u8 pad26D0[0x14];
     s32 unk26E4;
     s32 unk26E8;
-    u8 pad26EC[0x14];
+    u8 pad26EC[BY_VERSION(0x14, 4)];
     Shown shown[2];            /* 0x2700 */
 } Dance;
 
@@ -117,7 +118,7 @@ void func_0020DC78(Dance *self, u8 left, u8 right, s32 keep, f32 place, f32 size
     color.f[1] = float_min(color.f[1], 255.0f);
     color.f[2] = float_min(color.f[2], 255.0f);
     color.f[3] = float_min(color.f[3], 255.0f);
-    kind = left ? 125 : 8;
+    kind = left ? BY_VERSION(125, 124) : 8;
     at.v = vec_set(0.5f - offset.f[0], place, 0.0f, 0.0f);
     func_00224820(at.v, scale.v, kind, 30, turn, color.v, 1);
     if (keep) {
@@ -129,7 +130,7 @@ void func_0020DC78(Dance *self, u8 left, u8 right, s32 keep, f32 place, f32 size
         shown->turn = turn;
         shown->kind = kind;
     }
-    kind = right ? 125 : 8;
+    kind = right ? BY_VERSION(125, 124) : 8;
     at.v = vec_set(offset.f[0] + 0.5f, place, 0.0f, 0.0f);
     func_00224820(at.v, scale.v, kind, 30, turn2, color.v, 1);
     if (keep) {

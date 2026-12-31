@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "pair64.h"
 #include "game.h"
+#include "version.h"
 
 void func_0023F0E8(s32);
 void func_00241D78(s32, s128);
@@ -28,7 +29,7 @@ void func_0023F268(s32 arg0) {
     s32 before;
 
     before = M2C_FIELD(arg0, s32 *, 0x94);
-    if (M2C_FIELD(arg0, s32 *, 0x98C) == 0x67) {
+    if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x98C, 0x988)) == 0x67) {
         func_0023F0E8(arg0);
     }
     if (before != M2C_FIELD(arg0, s32 *, 0x94) || M2C_FIELD(arg0, s32 *, 0x98) == 1) {

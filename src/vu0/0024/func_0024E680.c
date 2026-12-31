@@ -7,6 +7,7 @@
 #include "handle.h"
 #include "m2c_macros.h"
 #include "game.h"
+#include "version.h"
 
 /* The scene of the tug of war: the two sides on their ropes and the script that runs it. The names are guesses. */
 typedef struct {
@@ -97,7 +98,7 @@ typedef struct {
 } Script;
 
 typedef struct {
-    u8 pad0[0x434];
+    u8 pad0[BY_VERSION(0x434, 0x424)];
     s32 stage;
     u8 pad438[0x14];
     s32 unk44C;
@@ -588,7 +589,7 @@ void func_00255610(World *self) {
                         var_a0 = ((struct { u8 h[0x3ac54]; struct { s32 b; } e[1]; } *) (arg0))->e[var_s1].b;
                         func_00222BC8(var_a0, 0);
                     }
-                    M2C_FIELD(arg0, Handle *, 0x3D330) = sprite_window_make_picture(func_00224510(0x85));
+                    M2C_FIELD(arg0, Handle *, 0x3D330) = sprite_window_make_picture(func_00224510(BY_VERSION(0x85, 0x84)));
                     sprite_window_set_place((s32) (arg0 + 0x3D330), vec_set(0.5f, 0.3f, 0.0f, 0.0f));
                     func_0026B578((s32) (arg0 + 0x3D330), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                     func_0026B5F8((s32) (arg0 + 0x3D330), vec_set(1.0f, 1.0f, 0.0f, 0.0f));

@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "boss/boss_red.h"
 #include "game.h"
+#include "version.h"
 s128 boss_place(s32);
 void func_0013B5E8(s32, f32);
 s32 func_0013E1A0(s32);
@@ -57,7 +58,7 @@ void boss_red_step_common(s32 arg0, BossRed *self) {
                 return;
             }
         }
-        if ((func_0013E1A0((s32) self + 0x780) != 0) && (((u32) D_003B20A0.frame % 30U) != 0)) {
+        if ((func_0013E1A0((s32) self + 0x780) != 0) && BY_VERSION(((u32) D_003B20A0.frame % 30U) != 0, ((u32) D_003B20A0.frame % 30U) == 0)) {
             effect_make(M2C_FIELD((void *)D_004F2300, s128 *, 0), vec_add(player_place(), vec_set(0.0f, 13.9999991f, 0.0f, 1.0f)));
         }
         if (self->unk790 != 0) {

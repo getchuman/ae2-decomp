@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 func_00221FE8(s32, s32, s32);
 s32 func_00222140(s32);
@@ -14,7 +15,7 @@ extern s128 D_00516920;
 void func_002224B0(s32 arg0, s64 arg1) {
     s32 p;
 
-    func_00221FE8(arg0, (s32) D_005168B8, 0x261);
+    func_00221FE8(arg0, (s32) D_005168B8, BY_VERSION(0x261, 0x260));
     p = func_00222140(arg0) + 0x80;
     switch (arg1) {
     case 0:

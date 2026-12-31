@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -15,6 +16,8 @@ typedef struct {
     Handle data;
     u8 pad30[0x10];
 } Answer; /* 0x40 */
+
+#define STATE_FAILED BY_VERSION(0xC5, 0xC0) /* the message that it did not work; the name is a guess */
 
 /* The icon.sys file of a memory card. */
 typedef struct {
@@ -59,11 +62,17 @@ typedef struct {
     Handle list;
     Handle text;
     Handle title;
+#ifndef VERSION_SCPS_15025
     Handle dialog;
+#endif
     s32 count;
     s32 result;
+#ifdef VERSION_SCPS_15025
+    u16 unk4E8, unk4EA, unk4EE, unk4F0, unk4F2;
+#else
     u16 unk4E8, unk4EA, unk4EC, unk4EE, unk4F0, unk4F2;
     u8 pad4F4[4];
+#endif
     s32 reason;
     s32 index;
     Handle unk500;
@@ -77,14 +86,14 @@ typedef struct {
     s32 is_done;
     s32 unk548;
     s8 unk54C;
-} State; /* 0x550 */
+} State; /* 0x550, in the Japanese version 0x540 */
 
 typedef struct {
     s32 active;
     u8 pad4[0x3B];
     s8 state;
-    u8 pad40[0x8A8];
-} Slot; /* 0x8E8 */
+    u8 pad40[BY_VERSION(0x8A8, 0x8A4)];
+} Slot; /* 0x8E8, in the Japanese version 0x8E4 */
 
 s32 WinPostMsg(Handle, s128, s32, s128);
 void *memcpy(void *, const void *, u32);
@@ -157,6 +166,18 @@ s32 func_003776B0(s32); /* sceMcClose, a guess */
 s32 WinProcMcCommand(s32, s128, s32, s128);
 Handle WinCreate(void *, s128, s128);
 void WinSetGroupName(Handle, s128);
+#ifdef VERSION_SCPS_15025
+void WinSetMargin(Handle, s128);
+void WinSetNCal(Handle, s32);
+void WinSetPos(Handle, s128);
+void WinSetSize(Handle, s128);
+void mes_send_fade_in(void);
+void query_send_set_cur(Handle, s32);
+void query_send_set_margin(Handle, s128);
+void query_send_set_rect(Handle, s128);
+Handle func_00249260(Handle);
+extern VecUnion D_JP_003E6CF0[], D_JP_004F18F0[], D_JP_004F1900[], D_JP_004F1950[], D_JP_004F1C80[], D_JP_004F1CE0[];
+#endif
 void WinSetRegularDrawKick(Handle, s32, s128);
 void func_00219958(State *, s32, s32);
 void mem_card_menu_set_state(State *, s32);
@@ -359,9 +380,9 @@ void func_00219E10(State *self) {
         func_002195A0(self, D_00514CF0, D_00514D20[0].v);
         break;
     case 0xBF:
-        self->state = 0xCB;
+        self->state = BY_VERSION(0xCB, 0xC1);
         break;
-    case 0xCB:
+    case BY_VERSION(0xCB, 0xC1):
         if (self->unk8 == 0x19E) {
             mem_card_menu_set_state(self, 0x195);
         } else {
@@ -435,10 +456,32 @@ void CMemCardMenu_Regular(State *self) {
         case 0x6F:
             self->state = 0x97;
             break;
+#ifdef VERSION_SCPS_15025
+        case 0x8D:
+            /* Matching device: the block decides where the window stands on the stack. */
+            {
+                VecUnion rect = D_JP_004F18F0[0];
+
+                self->list = query_make(D_JP_004F1900[0].v);
+                WinSetNCal(self->list, 3);
+                query_send_set_rect(self->list, rect.v);
+                query_send_set_cur(self->list, 1);
+                {
+                    Handle own = func_00249260(self->list);
+
+                    WinSetPos(own, vec_set(0.07f, 0.119999f, 0.0f, 0.0f));
+                    WinSetSize(own, vec_set(0.831494f, 0.750472f, 0.0f, 0.0f));
+                    WinSetMargin(own, vec_set(0.05f, 0.134999f, 0.0f, 0.0f));
+                }
+            }
+            self->state = 0x8E;
+            break;
+#else
         case 0x8D:
             self->list = func_00219470();
             self->state = 0x8E;
             break;
+#endif
         case 0x8E: {
             s32 choice = func_002491A0(self->list);
 
@@ -470,12 +513,16 @@ void CMemCardMenu_Regular(State *self) {
                 }
                 if (result == 0) {
                     self->state = 0x91;
+#ifdef VERSION_SCPS_15025
+                    mem_card_menu_set_state(self, 0x196);
+#endif
                 } else {
                     self->state = 0x95;
                 }
             }
             break;
         }
+#ifndef VERSION_SCPS_15025
         case 0x91:
             self->text = func_00238468(D_00514DB0[0].v);
             func_00216988(self->text);
@@ -488,6 +535,7 @@ void CMemCardMenu_Regular(State *self) {
                 mem_card_menu_set_state(self, 0x196);
             }
             break;
+#endif
         case 0x95:
             self->text = func_00238468(D_00514DC0[0].v);
             func_00216988(self->text);
@@ -510,10 +558,27 @@ void CMemCardMenu_Regular(State *self) {
     }
     case 0x198: {
         switch (self->state) {
+#ifdef VERSION_SCPS_15025
+        case 0x64:
+            self->list = query_make(D_JP_004F1950[0].v);
+            WinSetNCal(self->list, 3);
+            query_send_set_rect(self->list, D_JP_003E6CF0[0].v);
+            query_send_set_cur(self->list, 1);
+            {
+                Handle own = func_00249260(self->list);
+
+                WinSetPos(own, vec_set(0.07f, 0.119999f, 0.0f, 0.0f));
+                WinSetSize(own, vec_set(0.831494f, 0.750472f, 0.0f, 0.0f));
+                WinSetMargin(own, vec_set(0.05f, 0.134999f, 0.0f, 0.0f));
+            }
+            self->state = 0x67;
+            break;
+#else
         case 0x64:
             self->list = func_00219220();
             self->state = 0x67;
             break;
+#endif
         case 0x67: {
             s32 choice = func_002491A0(self->list);
 
@@ -565,7 +630,9 @@ void CMemCardMenu_Regular(State *self) {
         }
         case 0x69:
             mem_card_menu_set_state(self, 0x19A);
+#ifndef VERSION_SCPS_15025
             func_00219970(self, 1);
+#endif
             break;
         case 0x79:
             self->command = mc_command_send_command(vec_words(0x1FB, 0, 0, 0));
@@ -627,7 +694,11 @@ void CMemCardMenu_Regular(State *self) {
         }
         if (self->unk4F2 == 0) {
             self->unk4F2 = 1;
+#ifdef VERSION_SCPS_15025
+            if (self->unk4EA == 1) {
+#else
             if (self->unk4EA == 1 || self->unk4EC == 1) {
+#endif
                 self->cursor = 1;
             } else if (self->unk4E8 == 1) {
                 self->cursor = 2;
@@ -649,9 +720,11 @@ void CMemCardMenu_Regular(State *self) {
                 if (self->unk4EA == 1) {
                     func_0026AA20(self->icons[2], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                 }
+#ifndef VERSION_SCPS_15025
                 if (self->unk4EC == 1) {
                     func_0026AA20(self->icons[2], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                 }
+#endif
             }
             sprite_window_set_depth(self->icons[i], 65530.0f);
         }
@@ -682,7 +755,11 @@ void CMemCardMenu_Regular(State *self) {
                 if (is_right == 1) {
                     self->cursor = 2;
                 }
+#ifdef VERSION_SCPS_15025
+            } else if (self->unk4EA == 1) {
+#else
             } else if (self->unk4EA == 1 || self->unk4EC == 1) {
+#endif
                 if (is_left == 1) {
                     self->cursor = 0;
                 }
@@ -741,11 +818,15 @@ void CMemCardMenu_Regular(State *self) {
                 func_00219938(self, 1);
                 return;
             case 0x3EB:
+#ifdef VERSION_SCPS_15025
+                func_00219938(self, 0);
+#else
                 if (self->unk4EC == 0) {
                     func_00219938(self, 0);
                 } else {
                     self->state = 0x79;
                 }
+#endif
                 return;
             }
             break;
@@ -766,6 +847,7 @@ void CMemCardMenu_Regular(State *self) {
             }
             break;
         }
+#ifndef VERSION_SCPS_15025
         case 0x79:
             self->dialog = query_make(D_00514E70[0].v);
             func_002499A8(self->dialog, D_00514E80[0].v);
@@ -802,7 +884,7 @@ void CMemCardMenu_Regular(State *self) {
                     if (window_exists(self->text)) {
                         window_close(self->text);
                     }
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 }
                 mc_command_kill(self->command);
             }
@@ -822,7 +904,7 @@ void CMemCardMenu_Regular(State *self) {
                 if (answer->failed == 0) {
                     self->state = 0xBF;
                 } else {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 }
                 mc_command_kill(self->command);
             }
@@ -855,6 +937,7 @@ void CMemCardMenu_Regular(State *self) {
                 self->state = 0xC7;
             }
             break;
+#endif
         }
         break;
     }
@@ -880,7 +963,7 @@ void CMemCardMenu_Regular(State *self) {
             break;
         }
         case 0x6B:
-            self->state = 0xC5;
+            self->state = STATE_FAILED;
             break;
         case 0x6D:
             self->command = mc_command_send_command(vec_words(0x1FE, 0, 0, 0xE05));
@@ -893,7 +976,7 @@ void CMemCardMenu_Regular(State *self) {
                 if (answer->failed == 0) {
                     self->state = 0x74;
                 } else {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 }
                 mc_command_kill(self->command);
             }
@@ -917,16 +1000,16 @@ void CMemCardMenu_Regular(State *self) {
             func_002195A0(self, D_00514EF0, D_00514F20[0].v);
             if (answer != NULL) {
                 if (answer->failed != 0) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 } else {
-                    save_read(win_memory_checked(answer->data, D_00514478, 0x10F9, D_00514F30), &D_003E2030[self->index], 1);
+                    save_read(win_memory_checked(answer->data, D_00514478, BY_VERSION(0x10F9, 0xE63), D_00514F30), &D_003E2030[self->index], 1);
                     self->index++;
                     if (self->index < 4) {
                         self->state = 0x74;
-                    } else if (func_00216888(self->slot) != 0) {
-                        self->state = 0xC5;
-                    } else {
+                    } else if (func_00216888(self->slot) == 0) {
                         self->state = 0x79;
+                    } else {
+                        self->state = STATE_FAILED;
                     }
                 }
                 mc_command_kill(self->command);
@@ -978,7 +1061,7 @@ void CMemCardMenu_Regular(State *self) {
                 self->count = 0;
             }
             break;
-        case 0xC5:
+        case STATE_FAILED:
             self->state = 0x83;
             self->count = 0;
             func_00220148();
@@ -1022,7 +1105,7 @@ void CMemCardMenu_Regular(State *self) {
                 mc_command_kill(self->command);
                 self->count = 0;
                 if (answer.failed == 1) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 } else {
                     self->state = 0x83;
                 }
@@ -1049,14 +1132,14 @@ void CMemCardMenu_Regular(State *self) {
                 mc_command_kill(self->command);
                 self->count = 0;
                 if (answer.failed == 1) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 } else {
                     self->state = 0xBF;
                 }
             }
             break;
         }
-        case 0xC5:
+        case STATE_FAILED:
             self->count++;
             if (func_002195A0(self, D_00514FF0, D_00515010[0].v)) {
                 func_00220148();
@@ -1108,35 +1191,35 @@ void CMemCardMenu_Regular(State *self) {
             result = sceMcMkdir(0, 0, D_005556C0);
             sceMcSync(0, 0, &result);
             if (result != 0 && result != -4) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             sprintf(name, D_005352C8, D_00514220, D_00514220);
             if (sceMcOpen(0, 0, name, 0x203)) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             sceMcSync(0, 0, &file);
             if (file < 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             if (sceMcWrite(0, D_003E1830, 0x800)) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             sceMcSync(0, 0, &file);
             if (file < 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             if (func_003776B0(0)) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             sceMcSync(0, 0, &file);
             if (file != 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             self->state = 0x69;
@@ -1185,7 +1268,7 @@ void CMemCardMenu_Regular(State *self) {
             }
             save_make_free(buffer);
             if (is_bad == 1) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
             } else {
                 self->state = 0x6B;
             }
@@ -1206,31 +1289,31 @@ void CMemCardMenu_Regular(State *self) {
                 size = pack_file_size(D_00515090[0].v, data.v);
                 file_last_size();
                 if (sceMcOpen(0, 0, name4, 0x203)) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 return;
                 }
                 sceMcSync(0, 0, &file);
                 kind = file;
                 if (kind < 0) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 return;
                 }
                 if (sceMcWrite(kind, buffer, size)) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 return;
                 }
                 sceMcSync(0, 0, &file);
                 if (file < 0) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 return;
                 }
                 if (func_003776B0(kind)) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 return;
                 }
                 sceMcSync(0, 0, &file);
                 if (file != 0) {
-                    self->state = 0xC5;
+                    self->state = STATE_FAILED;
                 return;
                 }
             }
@@ -1244,27 +1327,27 @@ void CMemCardMenu_Regular(State *self) {
             result = sceMcOpen(0, 0, name2, 0x203);
             sceMcSync(0, 0, &result);
             if (result != 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             result = sceMcWrite(0, D_003E53D0, 0x800);
             if (result != 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             sceMcSync(0, 0, &result);
             if (result < 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             func_003776B0(0);
             sceMcSync(0, 0, &result);
-            if (result != 0) {
-                self->state = 0xC5;
-                return;
+            if (result == 0) {
+                self->state = 0x6F;
+                break;
             }
-            self->state = 0x6F;
-            break;
+            self->state = STATE_FAILED;
+            return;
         }
         case 0x6F: {
             s32 result = 0;
@@ -1276,12 +1359,12 @@ void CMemCardMenu_Regular(State *self) {
             result = sceMcOpen(0, 0, name5, 0x203);
             sceMcSync(0, 0, &result);
             if (result != 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             memset(&self->icon, 0, sizeof(IconSys));
             memcpy(self->icon.head, D_005352F0, 5);
-            memcpy(self->icon.title, D_005150A0, 25);
+            memcpy(self->icon.title, D_005150A0, BY_VERSION(25, 15));
             self->icon.line_feed = 24;
             self->icon.transparency = 0x60;
             memcpy(self->icon.background, D_00514BE8, sizeof(self->icon.background));
@@ -1293,18 +1376,18 @@ void CMemCardMenu_Regular(State *self) {
             strcpy(self->icon.delete_icon, D_003EE840[2]);
             result = sceMcWrite(0, &self->icon, sizeof(IconSys));
             if (result != 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             sceMcSync(0, 0, &result);
             if (result < 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             func_003776B0(0);
             sceMcSync(0, 0, &result);
             if (result != 0) {
-                self->state = 0xC5;
+                self->state = STATE_FAILED;
                 return;
             }
             self->state = 0xBF;
@@ -1315,9 +1398,11 @@ void CMemCardMenu_Regular(State *self) {
                 window_close(self->text);
             }
             mem_card_menu_set_state(self, 0x19A);
+#ifndef VERSION_SCPS_15025
             func_00219970(self, 0);
+#endif
             break;
-        case 0xC5:
+        case STATE_FAILED:
             if (window_exists(self->text)) {
                 window_close(self->text);
             }
@@ -1516,10 +1601,26 @@ void CMemCardMenu_Regular(State *self) {
         }
         case 0x69:
             func_00219DB0(self, func_0026B370(self->buttons[self->slot]));
+#ifdef VERSION_SCPS_15025
+            self->list = query_make(D_JP_004F1C80[0].v);
+            self->state = 0x6B;
+            query_send_set_rect(self->list, vec_set(0.1f, 0.66999f, 0.773567f, 0.2893709f));
+            query_send_set_margin(self->list, vec_set(0.07f, 0.02f, 0.07f, 0.02f));
+            query_send_set_cur(self->list, 1);
+            mes_send_fade_in();
+            {
+                Handle own = func_00249260(self->list);
+
+                func_002168C8(own);
+            }
+            self->sub = 0x64;
+            self->is_done = 0;
+#else
             self->list = func_00219148();
             self->sub = 0x64;
             self->state = 0x6B;
             self->is_done = 0;
+#endif
             func_00220140(1);
             break;
         case 0x6B: {
@@ -1547,7 +1648,9 @@ void CMemCardMenu_Regular(State *self) {
                         if (self->is_done == 0) {
                             switch (choice) {
                             case 1:
+#ifndef VERSION_SCPS_15025
                                 func_00220148();
+#endif
                                 self->state = 0x6D;
                                 self->wait = 0;
                                 break;
@@ -1589,11 +1692,23 @@ void CMemCardMenu_Regular(State *self) {
             break;
         case 0x79:
             if (func_00219DE8(self) || func_00216888(self->slot)) {
-                self->list = func_00219048(D_005151D0[0].v);
+                self->list = BY_VERSION(func_00219048, query_make)(D_005151D0[0].v);
             } else {
-                self->list = func_00219048(D_005151E0[0].v);
+                self->list = BY_VERSION(func_00219048, query_make)(D_005151E0[0].v);
             }
             self->state = 0x7A;
+#ifdef VERSION_SCPS_15025
+            query_send_set_rect(self->list, vec_set(0.1f, 0.66999f, 0.773567f, 0.2893709f));
+            query_send_set_margin(self->list, vec_set(0.07f, 0.02f, 0.07f, 0.02f));
+            query_send_set_cur(self->list, 1);
+            {
+                Handle own = func_00249260(self->list);
+
+                win_post(self->list, D_JP_004F1CE0[0].v, vec_set(0.8f, 0.0f, 0.0f, 0.0f));
+                func_002168C8(own);
+            }
+            mes_send_fade_in();
+#endif
             self->sub = 0x64;
             self->is_done = 0;
             func_00220140(1);

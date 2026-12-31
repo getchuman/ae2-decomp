@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -15,7 +16,7 @@ typedef struct {
 } Effect; /* size 0x40 */
 
 typedef struct {
-    u8 pad0[0x2700];
+    u8 pad0[BY_VERSION(0x2700, 0x26F0)];
     Effect effects[2];
 } Dance;
 

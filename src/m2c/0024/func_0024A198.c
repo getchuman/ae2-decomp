@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 void func_0020BD00(void);
 s64 func_002233E8(void);
@@ -23,7 +24,7 @@ void func_0024A198(void) {
     M2C_FIELD(base_D_005CDF40, u32 *, 0) = 0;
     D_005355E8 = 1;
     var_a0 = var_s1;
-    for (var_s0 = 0; var_s0 < 800; var_s0++) {
+    for (var_s0 = 0; var_s0 < BY_VERSION(800, 512); var_s0++) {
         var_a0 = var_s1;
         window_clear_inline(var_a0);
         var_s1 += 0x10;
@@ -31,5 +32,7 @@ void func_0024A198(void) {
     func_0024A190();
     func_002233E8();
     func_0020BD00();
+#ifndef VERSION_SCPS_15025
     font_style_init();
+#endif
 }

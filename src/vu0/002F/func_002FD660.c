@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 typedef union {
     s8 c[16];
@@ -56,7 +57,7 @@ void func_002FD660(Self *self, f32 x, f32 y) {
     s32 slot;
     s32 i;
 
-    if (row->active == 0 || self->unk9C0 >= 0.95f) {
+    if (row->active == 0 || self->unk9C0 >= BY_VERSION(0.95f, 0.99995f)) {
         return;
     }
     slot = 0;

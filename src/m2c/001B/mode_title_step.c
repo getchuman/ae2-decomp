@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "game.h"
 
 typedef struct { s32 a; void (*step)(void); s32 c, d; } Phase;
@@ -10,7 +11,6 @@ void func_001B97B8(void);
 void func_001B9908(void);
 void title_change_state(s32);
 void func_001BE378(void);
-void title_tune_play(s32);
 void func_001BF678(void);
 void func_001C0780(void);
 void func_001C0940(void);
@@ -29,6 +29,26 @@ extern T003E01C0 D_003E01C0;
 extern Phase D_003EC338[];
 typedef struct { s32 f0; s32 f4; u8 p0[0x4]; s32 fC; s32 f10; u8 p1[0x10]; s32 f24; } T0054A8D0;
 extern T0054A8D0 D_0054A8D0;
+
+void pcm_play(s128);
+extern s128 D_00500FD0[];
+#ifdef VERSION_SCPS_15025
+extern s32 D_JP_00525850[];
+extern s128 D_JP_004DDF10[];
+#endif
+
+/* In one file with mode_title_step: the branch in front of the call there shows it. */
+void title_tune_play(s32 unused) {
+#ifdef VERSION_SCPS_15025
+    if (D_JP_00525850[0] == 1) {
+        pcm_play(D_00500FD0[0]);
+    } else {
+        pcm_play(D_JP_004DDF10[0]);
+    }
+#else
+    pcm_play(D_00500FD0[0]);
+#endif
+}
 
 void mode_title_step(void) {
     s32 temp_v0;
@@ -70,7 +90,7 @@ block_11:
     if (D_003B20A0.pause & 0x8000) {
         goto block_14;
     }
-    func_001C4828(D_0054A8D0.f10 >= 2);
+    func_001C4828(D_0054A8D0.f10 >= BY_VERSION(2, 0xD3));
 block_14:
     func_001C49A0();
     func_001D3080();
@@ -97,13 +117,13 @@ block_17:
     if (pcm_is_busy() != 0) {
         goto block_28;
     }
-    if (D_0054A8D0.fC >= 0x960) {
+    if (D_0054A8D0.fC >= BY_VERSION(0x960, 0x708)) {
         goto block_21;
     }
     goto block_24;
 block_21:
     D_0054A8D0.f24 = 0;
-    D_0054A8D0.fC = 0x960;
+    D_0054A8D0.fC = BY_VERSION(0x960, 0x708);
     title_change_state(7);
     return;
 block_24:
@@ -115,13 +135,15 @@ block_26:
     title_tune_play(0);
     goto block_31;
 block_28:
-    if (D_0054A8D0.fC < 0x960) {
+#ifndef VERSION_SCPS_15025
+    if (D_0054A8D0.fC < BY_VERSION(0x960, 0x708)) {
         goto block_31;
     }
     D_0054A8D0.f24 = 0;
-    D_0054A8D0.fC = 0x960;
+    D_0054A8D0.fC = BY_VERSION(0x960, 0x708);
     title_change_state(7);
     return;
+#endif
 block_31:
     if (D_003B20A0.pause != 0) {
         goto block_33;

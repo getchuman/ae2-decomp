@@ -1,9 +1,10 @@
 #include "common.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[0x28];
     void *table;
-    u8 rest[0x24];
+    u8 rest[BY_VERSION(0x24, 0x14)];
 } Group;
 
 extern Group D_003DCEE0[];

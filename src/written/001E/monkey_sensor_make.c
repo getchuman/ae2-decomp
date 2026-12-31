@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 f32 float_cos(f32);
 s32 heap_alloc(s32, s32, s32);
@@ -38,19 +39,17 @@ static inline void cone_set(Cone *cone, f32 angle, f32 length) {
     cone->unk10 = 0;
 }
 
+/* matching device: the Japanese version has no code for this mode. That the test was there and always false is an inference: without a
+   condition that the compiler removes itself, the first instructions after the call of heap_alloc stand in another order. */
 static inline s32 is_wide(void) {
-    return D_003E0664[0] >= 3;
+    return BY_VERSION(D_003E0664[0] >= 3, 0);
 }
 
 s32 monkey_sensor_make(s32 arg0, s32 arg1, s32 arg2) {
     View *view = (View *) heap_alloc(0x180, (s32) (void *)D_005116C0, D_0053479C);
-    Cone *cone;
-    s32 wide;
     s32 i;
 
-    wide = D_003E0664[0] >= 3;
-    cone = &view->cone;
-    if (wide) {
+    if (is_wide()) {
         cone_set(&view->cone, 3.1415926f, M2C_FIELD(arg0, f32 *, 0x154));
         for (i = 0; i < 8; i++) {
             view->lengths[i] = M2C_FIELD(arg0, f32 *, 0x154);

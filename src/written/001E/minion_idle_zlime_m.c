@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "vec_random_xz.h"
 #include "ground_origin.h"
 #include "matrix_axis.h"
 #include "mat_apply_in_place.h"

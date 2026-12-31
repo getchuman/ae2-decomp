@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
@@ -21,6 +22,65 @@ static inline s128 part_place(VecUnion *middle, VecUnion *way, s128 scale) {
     return vec_add(middle->v, vec_mul(way->v, vec_set(D_003B20A0.width_ratio + x, y + 1.0f, 0.0f, 0.0f)));
 }
 
+#ifdef VERSION_SCPS_15025
+/* Draws a picture of a kind out of its parts. */
+void func_00224F80(s128 at, s128 scale, s32 kind, s32 layer, s128 color) {
+    Layout *layout = kind == 0 ? D_003F03A0 : kind == 1 ? D_003F0460 : kind == 2 ? D_003F0360 : kind == 3 ? D_003F03E0
+        : kind == 4 ? D_003F0420 : kind == 5 ? D_003F03A0 : kind == 6 ? D_003F04A0 : kind == 7 ? D_003F04A0 : D_003F0360;
+    VecUnion icon, sign, back, middle, size, large;
+
+    middle.v = layout->middle.v;
+    middle.v = vec_add(middle.v, at);
+    icon.v = part_place(&middle, &layout->icon, scale);
+    sign.v = part_place(&middle, &layout->sign, scale);
+    back.v = part_place(&middle, &layout->back, scale);
+    size.v = vec_add(vec_set(1.0f, 1.0f, 0.0f, 0.0f), scale);
+    large.v = vec_add(vec_set(1.125f, 1.125f, 0.0f, 0.0f), scale);
+    switch (kind) {
+    case 0:
+        func_00224820(back.v, size.v, 0x6A, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5D, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, large.v, 0x2A, layer + 3, 0.0f, color, 0);
+        break;
+    case 6:
+        func_00224820(back.v, vec_mul(size.v, vec_set(-1.0f, 1.0f, 0.0f, 0.0f)), 0x69, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5C, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, large.v, 0x2A, layer + 3, 0.0f, color, 0);
+        break;
+    case 1:
+        func_00224820(back.v, size.v, 0x6A, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5D, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, large.v, 0x29, layer + 3, 0.0f, color, 0);
+        break;
+    case 2:
+        func_00224820(back.v, size.v, 0x6A, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5E, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, large.v, 0x29, layer + 3, 0.0f, color, 0);
+        break;
+    case 3:
+        func_00224820(back.v, size.v, 0x67, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5E, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, size.v, 0x1D, layer + 4, 0.0f, color, 0);
+        func_00224820(sign.v, size.v, 0x1B, layer + 3, 0.0f, color, 0);
+        break;
+    case 4:
+        func_00224820(back.v, size.v, 0x6A, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5F, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, large.v, 0x2A, layer + 3, 0.0f, color, 0);
+        break;
+    case 5:
+        func_00224820(back.v, size.v, 0x69, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5B, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, large.v, 0x29, layer + 3, 0.0f, color, 0);
+        break;
+    case 7:
+        func_00224820(back.v, size.v, 0x6A, layer + 1, 0.0f, color, 0);
+        func_00224820(middle.v, size.v, 0x5E, layer + 2, 0.0f, color, 0);
+        func_00224820(icon.v, large.v, 0x2A, layer + 3, 0.0f, color, 0);
+        break;
+    }
+}
+#else
 /* Draws a picture of a kind out of its parts. */
 void func_00224F80(s128 at, s128 scale, s32 kind, s32 layer, s128 color) {
     Layout *layout = kind == 0 ? D_003F03A0 : kind == 1 ? D_003F0460 : kind == 2 ? D_003F0360 : kind == 3 ? D_003F03E0
@@ -95,3 +155,4 @@ void func_00224F80(s128 at, s128 scale, s32 kind, s32 layer, s128 color) {
         break;
     }
 }
+#endif

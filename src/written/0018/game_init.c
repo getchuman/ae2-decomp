@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "vu0_stack_init.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u8 pad0[0x10];
@@ -180,7 +181,9 @@ void game_init(void) {
     model_packs_init();
     messages_init();
     messages_load(0, 0);
+#ifndef VERSION_SCPS_15025
     font_style_init();
-    mode_request(20);
+#endif
+    mode_request(BY_VERSION(20, 0));
     sceMcInit();
 }

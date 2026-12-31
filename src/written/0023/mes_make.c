@@ -17,11 +17,15 @@ extern s128 D_00519190;
 
 Handle mes_make(s128 arg1, s128 arg2, s128 arg3) {
   Handle t;
+#ifndef VERSION_SCPS_15025
   /* Matching device: preserve the local copy of the incoming vector. */
   volatile s128 spill;
+#endif
   s32 o;
   t = WinCreate((s32) WinProcMes, arg2, arg3);
+#ifndef VERSION_SCPS_15025
   spill = arg1;
+#endif
   o = WinGetLocalMem(&t);
   M2C_FIELD(o, s128 *, 0x30) = arg1;
   M2C_FIELD(o, s128 *, 0x20) = D_00519160;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -38,7 +39,7 @@ typedef struct {
     /* 0x350 */ Handle rows[32];
     /* 0x550 */ Handle pictures[32];
     /* 0x750 */ Handle unk750;
-    /* 0x760 */ u8 pad760[0x28];
+    /* 0x760 */ u8 pad760[BY_VERSION(0x28, 0x24)];
     /* 0x788 */ Swing swings[32];
     /* 0x988 */ u16 unk988;
     /* 0x98A */ u8 pad98A[0xA];
@@ -127,7 +128,9 @@ void func_00240628(Menu *self) {
             func_0026B408(self->unk100, dvt_send_read_value(D_00519BC0[0], D_00519BD0[0], unit_w()));
             func_0026AA20(self->unk110, color_set(128.0f, 128.0f, 128.0f, 128.0f));
             func_0026B408(self->unk110, dvt_send_read_value(D_00519BE0[0], D_00519BF0[0], unit_w()));
+#ifndef VERSION_SCPS_15025
             func_0026A4C0(self->unk110, 0, self->total < 2 ? 0x60 : 0x20, 0x50, 0x20);
+#endif
             func_0026AA20(self->tens, color_set(128.0f, 128.0f, 128.0f, 128.0f));
             if (self->total / 10 != 0) {
                 func_0026AA20(self->ones, color_set(128.0f, 128.0f, 128.0f, 128.0f));

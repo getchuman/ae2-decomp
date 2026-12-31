@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 
 /* The part of the work area that shows lines of text: which row and line, and the step it is at. The names are guesses. */
 typedef struct {
@@ -12,7 +13,7 @@ typedef struct {
 } Lines;
 
 typedef struct {
-    u8 pad0[0x500];
+    u8 pad0[BY_VERSION(0x500, 0x4E0)];
     Lines lines;
 } Work;
 
@@ -42,7 +43,7 @@ extern s128 D_00520670[], D_00520680[], D_00520690[], D_005206A0[], D_005206B0[]
 /* One step of showing the lines of a row one after the other. Gives 1 at the end or when the button is pressed. */
 s32 func_002D43F0(Self *self) {
     Lines *lines = &self->work->lines;
-    Handle *window = (Handle *)((u8 *)self->work + 0x510);
+    Handle *window = (Handle *)((u8 *)self->work + BY_VERSION(0x510, 0x4F0));
     char name[16];
     s128 text;
 

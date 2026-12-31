@@ -15,6 +15,8 @@ Compared with [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) at revision
 | `tools/fix_stack_locals.py` | gives drafts a stack buffer of the right size | nothing |
 | `include/common.h` | basic types | comment only |
 
+`version_map.py` and `version_symbols.py` are in use for the Japanese version ([versions.md](versions.md)).
+
 New here: `tools/game.py` reads `config/versions.json`, `tools/describe_elf.py` reads a new executable,
 `tools/draft_all.sh` and the tools it runs draft and compare many functions at once,
 `tools/try_draft.py` measures one draft and tries variants of it, and `tests/` checks the tools without
@@ -34,7 +36,6 @@ none helps before there is a split, a known compiler or a set of matched functio
 | `permute_setup.py`, `permute_run.sh`, `permute_collect.py` | for functions that are a few instructions off (decomp-permuter) |
 | `fncheck/`, `reachability.py` | to run single functions and compare their behaviour; to find what the game can reach |
 | `objdiff_setup.py`, `upload_report.sh` | for objdiff and a public progress page |
-| `version_map.py`, `version_symbols.py` | for a second version of the game. The other tools are ready for it |
 | `cpp_dtors.py` | only if the game is C++ and its compiler writes destructors the same way |
 
 The library sources in `src/lib/` (zlib, Lua, expat, newlib, GCC's own) help only where Ape Escape 2 has the same library.

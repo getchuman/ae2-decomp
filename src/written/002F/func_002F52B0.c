@@ -4,6 +4,8 @@
 #include "handle.h"
 
 void func_001940C0(s128, f32, f32);
+void func_00194018(s128, f32, f32);
+f32 func_00197890(s128);
 void func_00194860(s128, s32, s32);
 void func_001948F8(s128, s32, s32);
 void func_00194930(s128, f32);
@@ -46,8 +48,13 @@ void func_002F52B0(void *arg0) {
     mes_read_dvt(arg0 + 0x180, D_00521DE0);
     left = D_004D6710[M2C_FIELD(arg0, s32 *, 0x200)];
     right = D_004D6710[M2C_FIELD(arg0, s32 *, 0x204)];
+#ifdef VERSION_SCPS_15025
+    func_00194018(left, -0.7f - func_00197890(left), 0.3f);
+    func_00194018(right, 1.6f - func_00197890(right), 0.7f);
+#else
     func_001940C0(left, -0.5f, 0.3f);
     func_001940C0(right, 1.5f, 0.7f);
+#endif
     func_00194930(left, 1.0f);
     func_00194930(right, 1.0f);
     func_00194860(left, 0x10, 4);

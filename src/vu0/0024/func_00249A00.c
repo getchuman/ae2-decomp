@@ -26,7 +26,9 @@ extern s128 D_0051A750;
 typedef union { s128 q; s64 d[2]; } Q2;
 
 void func_00249A00(s32 arg0) {
+#ifndef VERSION_SCPS_15025
     s32 i;
+#endif
     Handle h;
     s128 name = M2C_FIELD(arg0, s128 *, 0x4E0);
     copy_handle(&h, (Handle *) (arg0 + 0x10));
@@ -41,6 +43,7 @@ void func_00249A00(s32 arg0) {
     }
     M2C_FIELD(arg0, s128 *, 0x3D0) = func_0020BF90(M2C_FIELD(arg0, s128 *, 0x4E0), D_0051A710, M2C_FIELD(arg0, s128 *, 0x3D0));
     M2C_FIELD(arg0, s128 *, 0x470) = func_0020BF90(M2C_FIELD(arg0, s128 *, 0x4E0), D_0051A720, M2C_FIELD(arg0, s128 *, 0x470));
+#ifndef VERSION_SCPS_15025
     M2C_FIELD(arg0, s128 *, 0x530) = func_0020BF90(M2C_FIELD(arg0, s128 *, 0x4E0), D_0051A730, M2C_FIELD(arg0, s128 *, 0x530));
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xA0); i++) {
         s32 o = arg0 + 0xB0 + i * 0x10;
@@ -51,4 +54,5 @@ void func_00249A00(s32 arg0) {
         }
     }
     if (window_exists(arg0 + 0x30)) mes_read_dvt(arg0 + 0x30, M2C_FIELD(arg0, s128 *, 0x4E0));
+#endif
 }

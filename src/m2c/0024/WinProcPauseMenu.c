@@ -5,6 +5,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 s32 win_memory_checked(s32, s32, s32, s32);
 Handle WinAllocLocalMem(Handle, s32);
 s32 WinGetLocalMem(Handle);
@@ -49,7 +50,7 @@ void WinProcPauseMenu(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         s32 n;
         WinSetGroupName((s32) &a, D_00519E10[0]);
         h = WinAllocLocalMem(a, 0x9A0);
-        n = win_memory_checked((s32) &h, (s32) D_00519E20, 0xA06, (s32) D_00519E30);
+        n = win_memory_checked((s32) &h, (s32) D_00519E20, BY_VERSION(0xA06, 0x9B7), (s32) D_00519E30);
         M2C_FIELD(n, s128 *, 0) = D_00519E50[0];
         M2C_FIELD(n, AnyField *, 0x10).w = 0;
         M2C_FIELD(n, AnyField *, 0x14).f = 0.0f;
@@ -81,13 +82,13 @@ void WinProcPauseMenu(Handle a, s128 arg1, s32 arg2, s128 arg3) {
             WinProcDef((s32) &a, arg1, arg2, arg3);
             return;
         }
-            M2C_FIELD(n, s32 *, 0x994) = 0;
+            M2C_FIELD(n, s32 *, BY_VERSION(0x994, 0x990)) = 0;
             func_001986A8();
             player_new_gadget_end(0, -1);
             if (M2C_FIELD(pad_data(0), s32 *, 0x64) == 1) {
-                M2C_FIELD(n, s16 *, 0x988) = 1;
+                M2C_FIELD(n, s16 *, BY_VERSION(0x988, 0x984)) = 1;
             } else {
-                M2C_FIELD(n, s16 *, 0x988) = 0;
+                M2C_FIELD(n, s16 *, BY_VERSION(0x988, 0x984)) = 0;
             }
             func_00241E00(n);
             M2C_FIELD(sysp(), s32 *, 0x60) = 2;

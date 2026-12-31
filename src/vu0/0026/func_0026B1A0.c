@@ -8,6 +8,38 @@ s32 window_exists(s32);
 s32 WinGetLocalMem(s32);
 s32 sprite_window_make(s32, s32, s32, s32, s32, s32, ...);
 
+#ifdef VERSION_SCPS_15025
+s32 window_is_none(s128);
+void func_0024A038(s32);
+#define V(object, offset) M2C_FIELD(object, VecUnion *, offset).v
+
+s32 func_0026B1A0(s32 arg0, s32 arg1) {
+    u8 sp[0x20] __attribute__((aligned(16)));
+    s32 from;
+    s32 to;
+    s128 v, w;
+
+    copy_pair(sp, arg1);
+    from = WinGetLocalMem((s32) sp);
+    if (window_is_none(*(s128 *) sp)) {
+        func_0024A038((s32) sp);
+    }
+    sprite_window_make((s32) (sp + 0x10), from + 0x15A, (s32) M2C_FIELD(from, u16 *, 0x17A), (s32) M2C_FIELD(from, u16 *, 0x17C), (s32) M2C_FIELD(from, u16 *, 0x17E), (s32) M2C_FIELD(from, u16 *, 0x180));
+    to = WinGetLocalMem((s32) (sp + 0x10));
+    v = V(from, 0x20);
+    V(to, 0x20) = v;
+    V(to, 0x30) = v;
+    V(to, 0x50) = V(from, 0x50);
+    w = V(from, 0xA0);
+    V(to, 0xA0) = w;
+    V(to, 0xB0) = w;
+    V(to, 0xD0) = V(from, 0xD0);
+    V(to, 0xE0) = V(from, 0xE0);
+    M2C_FIELD(to, u16 *, 0x158) = M2C_FIELD(from, u16 *, 0x158);
+    copy_pair(arg0, sp + 0x10);
+    return arg0;
+}
+#else
 s32 func_0026B1A0(s32 arg0, s32 arg1) {
     u8 sp[0x20];
     s128 temp_v1;
@@ -63,3 +95,4 @@ s32 func_0026B1A0(s32 arg0, s32 arg1) {
     copy_pair(arg0, (u8 *) (sp) + 0x10);
     return arg0;
 }
+#endif

@@ -24,6 +24,8 @@ void func_00239458(s32 arg0) {
     else func_00238958((s32) &h, 0);
     if (v.f[2] > -1.0f) M2C_FIELD(arg0, f32 *, 0x244) = v.f[2];
     else M2C_FIELD(arg0, f32 *, 0x244) = 0.0f;
+#ifndef VERSION_SCPS_15025
     mes_send_update_zoom(arg0);
+#endif
     dvt_send_add_class(M2C_FIELD(arg0, s128 *, 0x220));
 }

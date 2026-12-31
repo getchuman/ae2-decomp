@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "float_minmax.h"
 #include "ground.h"
 #include "mmi.h"
@@ -143,7 +144,7 @@ s32 monkey_skier_trace_update(s32 self, s32 events) {
         if (!(left < near)) {
             rate = 1.0f;
         }
-        move_path_advance(work->path, work->speed * rate);
+        BY_VERSION(move_path_advance, move_path_step)(work->path, work->speed * rate);
         effect_cont_set_place(work->effect, at);
         func_001923C0(work->effect, vec_normalize_xz(way));
         if (work->sound != 0) {

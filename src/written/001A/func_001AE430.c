@@ -2,7 +2,11 @@
 
 typedef struct {
     s32 unk0[3];
+#ifdef VERSION_SCPS_15025
+    s32 unkC;
+#else
     volatile s32 unkC; /* the game keeps its address in a register, as for a volatile field */
+#endif
     u8 pad10[0x80];
 } Pad; /* size 0x90 */
 typedef struct {

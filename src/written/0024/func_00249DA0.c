@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "version.h"
 
 typedef union {
     s64 l;
@@ -22,9 +23,9 @@ typedef struct {
     u32 count;
     s32 serial;
     u32 last; /* the entry given out last */
-    s8 kinds[0x800];
-    s32 blocks[0x800];
-    KeyBits keys[0x800];
+    s8 kinds[BY_VERSION(0x800, 0x400)];
+    s32 blocks[BY_VERSION(0x800, 0x400)];
+    KeyBits keys[BY_VERSION(0x800, 0x400)];
 } Table;
 
 s32 menu_alloc(s32, s32);

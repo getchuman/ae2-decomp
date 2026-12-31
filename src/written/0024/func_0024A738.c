@@ -1,5 +1,6 @@
 #include "common.h"
 #include "handle.h"
+#include "version.h"
 
 Handle func_00249DA0(s32, void *);
 void window_clear(s32);
@@ -14,9 +15,9 @@ Handle func_0024A738(void) {
     s32 i;
 
     window_clear((s32)&result);
-    for (i = 0; i < 800; i++) {
+    for (i = 0; i < BY_VERSION(800, 512); i++) {
         if (window_is_none(D_005CDF40.slots[i].v)) {
-            next = func_00249DA0(0x180, D_005355F8);
+            next = func_00249DA0(BY_VERSION(0x180, 0x160), D_005355F8);
             result = next;
             D_005CDF40.slots[i].h = next;
 

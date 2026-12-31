@@ -1,7 +1,8 @@
 #include "common.h"
+#include "version.h"
 
 typedef struct {
-    u8 pad0[0x8A5];
+    u8 pad0[BY_VERSION(0x8A5, 0x8A1)];
     s8 seen[63];
     s8 page, item, unk8E6;
 } Save;

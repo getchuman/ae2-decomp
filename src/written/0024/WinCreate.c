@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "handle.h"
 #include "any_field.h"
+#include "version.h"
 
 void window_clear(s32);
 Handle func_0024A738(void);
@@ -41,8 +42,16 @@ Handle WinCreate(s32 arg0, s128 arg1, s128 arg2) {
     s128 v;
     window_clear((s32) (&h));
     h = func_0024A738();
-    p = win_memory_checked(&h, (s32) ((void *) D_005355F0), 0x7AD, (s32) ((void *) D_0051AC40));
-    memory_clear(p, 0x180);
+    p = win_memory_checked(&h, (s32) ((void *) D_005355F0), BY_VERSION(0x7AD, 0x74E), (s32) ((void *) D_0051AC40));
+    memory_clear(p, BY_VERSION(0x180, 0x160));
+#ifdef VERSION_SCPS_15025
+    M2C_FIELD(p, VecUnion *, 0x10).v = M2C_FIELD((void *) D_0051AC50, s128 *, 0);
+    M2C_FIELD(p, VecUnion *, 0x20).v = M2C_FIELD((void *) D_0051AC60, s128 *, 0);
+    M2C_FIELD(p, AnyField *, 0x12C).h = 0;
+    M2C_FIELD(p, AnyField *, 0x44).w = 0;
+    M2C_MEMBER(p, Handle *, 0x30) = h;
+    M2C_MEMBER(p, s32 *, 0x40) = 0;
+#else
     M2C_FIELD(p, s16 *, 0x170) = 0;
     M2C_FIELD(p, VecUnion *, 0x10).v = M2C_FIELD((void *) D_0051AC50, s128 *, 0);
     M2C_FIELD(p, VecUnion *, 0x20).v = M2C_FIELD((void *) D_0051AC60, s128 *, 0);
@@ -50,8 +59,9 @@ Handle WinCreate(s32 arg0, s128 arg1, s128 arg2) {
     M2C_FIELD(p, Handle *, 0x30) = h;
     M2C_FIELD(p, s8 *, 0x13C) = 0;
     M2C_FIELD(p, AnyField *, 0x40).w = 0;
-    M2C_FIELD(p, VecUnion *, 0x160).v = M2C_FIELD((void *) D_0051AC70, AnyField *, 0).v;
-    M2C_FIELD(p, s32 *, 0x138) = texture_find_text((s32) ((void *) D_0051AC80));
+#endif
+    M2C_FIELD(p, VecUnion *, BY_VERSION(0x160, 0x150)).v = M2C_FIELD((void *) D_0051AC70, AnyField *, 0).v;
+    M2C_FIELD(p, s32 *, BY_VERSION(0x138, 0x128)) = texture_find_text((s32) ((void *) D_0051AC80));
     window_clear(p + 0x50);
     if (arg0 == 0) {
         WinSetProc(&h, (s32) WinProcDef);
@@ -73,10 +83,16 @@ Handle WinCreate(s32 arg0, s128 arg1, s128 arg2) {
     WinSetRegularDrawKick(&h, 1, 0);
     WinPostMsg(&h, M2C_FIELD((void *) D_0051ACB0, s128 *, 0), 3, 0);
     func_0024C1C0(&h, 0);
+#ifdef VERSION_SCPS_15025
+    M2C_FIELD(p, f32 *, 0x124) = 0.0f;
+    M2C_FIELD(p, s32 *, 0x138) = 1;
+    M2C_FIELD(p, f32 *, 0x120) = 1.0f;
+#else
     M2C_FIELD(p, f32 *, 0x134) = 0.5f;
     M2C_FIELD(p, s8 *, 0x13F) = 2;
     M2C_FIELD(p, f32 *, 0x130) = 1.0f;
     M2C_FIELD(p, VecUnion *, 0x100).v = vec_set(0.0f, 0.0f, 0.0f, 128.0f);
-    window_clear(p + 0x150);
+#endif
+    window_clear(p + BY_VERSION(0x150, 0x140));
     return h;
 }

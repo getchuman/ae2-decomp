@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "handle.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 Handle WinAllocLocalMem(Handle, s32);
@@ -21,6 +22,10 @@ s32 memset(s32, s32, s32);
 void func_003332F0(f32, f32, s32, s32);
 s32 WinProcDef(s32, s128, s32, s128);
 void func_0023C3C0(s32);
+#ifdef VERSION_SCPS_15025
+void func_JP_00236D80(s32);
+void func_00224F48(s32);
+#endif
 void func_0023B2D0(s32);
 void func_0023B840(s32);
 void func_0023BC30(s32);
@@ -44,7 +49,7 @@ s32 WinProcOption(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         Handle h;
         s32 n;
         h = WinAllocLocalMem(a, 0xBE0);
-        n = win_memory_checked((s32) &h, (s32) D_005199B0, 0x5CF, (s32) D_005199C0);
+        n = win_memory_checked((s32) &h, (s32) D_005199B0, BY_VERSION(0x5CF, 0x52F), (s32) D_005199C0);
         memset(n, 0, 0xBE0);
         M2C_FIELD(n, s32 *, 0) = 0;
         M2C_FIELD(n, s32 *, 0xB50) = 0;
@@ -62,13 +67,17 @@ s32 WinProcOption(Handle a, s128 arg1, s32 arg2, s128 arg3) {
             M2C_FIELD(n, s32 *, 0xB5C) = M2C_FIELD(n, s32 *, 0xB50);
             debug_printf((s32) D_005199D0);
             if (M2C_FIELD(n, u16 *, 0xB5A) == 0) {
-                func_0023C3C0(n);
+                BY_VERSION(func_0023C3C0, func_JP_00236D80)(n);
                 func_0023B2D0(n);
                 func_0023B840(n);
                 func_0023BC30(n);
                 func_0023C5E8(n);
+#ifdef VERSION_SCPS_15025
+                func_00224F48(3);
+#else
                 func_0023CAF8(n);
                 func_003332F0(0.75f, 0.9f, 2, 0x14);
+#endif
                 if (func_00223660(0) == 1 || M2C_FIELD(pad_data(0), s32 *, 0x60) == 1) {
                     option_is_open();
                     return WinProcDef((s32) &a, arg1, arg2, arg3);

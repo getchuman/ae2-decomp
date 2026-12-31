@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "vec_random_xz.h"
 
 s128 func_001E2070(s128, s32);
 s128 func_001E2110(s32, s128, s128, s32);

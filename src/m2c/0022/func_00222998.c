@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 func_00221FE8(s32, s32, s32);
 s32 plamp_new(s32);
@@ -10,7 +11,7 @@ void func_00222998(s32 arg0) {
     s32 temp_v0_2;
     void *temp_v0;
 
-    temp_v0 = func_00221FE8(arg0, (s32) (void *)D_00516AA0, 0x32E);
+    temp_v0 = func_00221FE8(arg0, (s32) (void *)D_00516AA0, BY_VERSION(0x32E, 0x32B));
     if (M2C_FIELD(temp_v0, s32 *, 0x374) == -1) {
         temp_v0_2 = plamp_new(2);
         M2C_FIELD(temp_v0, s32 *, 0x374) = temp_v0_2;

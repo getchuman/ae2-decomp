@@ -18,6 +18,8 @@ void mes_send_effect_fade_out(Handle handle, s32 arg1, s128 arg2) {
         M2C_FIELD(temp_s0, s32 *, 0x118) = arg1;
         M2C_FIELD(temp_s0, s128 *, 0x120) = arg2;
         func_00235C98(temp_s0);
+#ifndef VERSION_SCPS_15025
         win_post((s32) &handle, D_005192C0[0], arg2);
+#endif
     }
 }

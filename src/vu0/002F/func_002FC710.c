@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "version.h"
 
 void func_00224F48(s32);
 void func_002FC0C0(s32, s128, s32, f32);
@@ -18,9 +19,9 @@ void func_002FC710(s32 self) {
     s128 color;
 
     if (M2C_FIELD(self, s32 *, 0x9BC) != 0) {
-        func_00224F48(8);
+        func_00224F48(BY_VERSION(8, 7));
     }
-    if (M2C_FIELD(self, f32 *, 0x9C0) >= 0.95f) {
+    if (M2C_FIELD(self, f32 *, 0x9C0) >= BY_VERSION(0.95f, 0.99995f)) {
         return;
     }
     depth = 0x14;

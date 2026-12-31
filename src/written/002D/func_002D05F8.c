@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -19,7 +20,7 @@ typedef struct {
     u8 unk1D0[0xA0];
     s128 pos;
     s32 time;
-    u8 unk284[0x2B4];
+    u8 unk284[BY_VERSION(0x2B4, 0x294)];
     s32 count;
 } State;
 typedef struct {

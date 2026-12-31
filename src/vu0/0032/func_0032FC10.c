@@ -7,6 +7,7 @@
 #include "script_stack.h"
 #include "globals/D_003E0660.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -39,6 +40,9 @@ s32 func_0032F358(s32);
 void func_003306D8(s128, s32, s32, s32);
 void func_00331258(Menu *);
 void func_00332628(f32, s32, f32, s32, s128, s128);
+#ifdef VERSION_SCPS_15025
+void func_00333178(f32, f32, s32, s32);
+#endif
 s32 texture_find_text(char *);
 int sprintf(char *, const char *, ...);
 
@@ -69,10 +73,12 @@ static inline s32 goal_of(s32 stage) {
 /* Draws the menu in which a stage is chosen: the names of the stages on a wheel, how many were caught and how many there are, the two arrows,
    and the buttons. */
 void func_0032FC10(f32 x, f32 y) {
+#ifndef VERSION_SCPS_15025
     char text[16];
     VecUnion decide;
     VecUnion cancel;
     VecUnion adjust;
+#endif
     Sprite *sprite;
     s128 color;
     s128 bright;
@@ -108,6 +114,7 @@ void func_0032FC10(f32 x, f32 y) {
         dim = func_0032F358(i) > 0 ? 0x40 : 0x80;
         func_003306D8(vec_set(left, top, size, size), i, dim, 0x14);
     }
+#ifndef VERSION_SCPS_15025
     stage = func_0032F110(D_00535EC0->ids[D_00535EC0->selected]);
     scale = 1.0f - D_00535EC0->fade * 0.5f;
     color = vec_set(128.0f, 128.0f, 128.0f, (1.0f - D_00535EC0->fade) * 128.0f);
@@ -172,6 +179,7 @@ void func_0032FC10(f32 x, f32 y) {
     }
     sprintf(text, D_00535E90, n % 10);
     func_0019A758(text, 1, at, 0.647f, scale * 0.039f, scale * 0.055f, 0.0f, bright, 0x1F);
+#endif
     shift = 0.0f;
     arrows = 3;
     texture = texture_find_text(D_00535E98);
@@ -204,6 +212,13 @@ void func_0032FC10(f32 x, f32 y) {
         }
         shift += 0.6f;
     }
+#ifdef VERSION_SCPS_15025
+    {
+        s128 place = dvt_send_read_value(D_00525870, D_00525880, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+
+        func_00333178(low_float(place), low_float(prot3w(place)), 0xC, 0x100);
+    }
+#else
     decide.v = dvt_send_read_value(D_00525870, D_00525880, vec_set(0.5f, 0.5f, 1.0f, 1.0f));
     cancel.v = dvt_send_read_value(D_00525890, D_005258A0, vec_set(0.5f, 0.5f, 1.0f, 1.0f));
     adjust.v = dvt_send_read_value(D_005258B0, D_005258C0, vec_unit_w());
@@ -212,6 +227,7 @@ void func_0032FC10(f32 x, f32 y) {
     cancel.v = vec_add(cancel.v, adjust.v);
     func_00332628(decide.f[0], 8, decide.f[1], 0x1E, vec_set(decide.f[2], decide.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     func_00332628(cancel.f[0], 4, cancel.f[1], 0x1E, vec_set(cancel.f[2], cancel.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+#endif
     if (D_00535EC0->flags & 1) {
         func_00331258(D_00535EC0);
     }

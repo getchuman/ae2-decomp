@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "version.h"
 
 typedef union {
     s128 v;
@@ -31,7 +32,7 @@ s32 func_0018C860(s32 cmd, s32 param, s128 arg) {
     case 22:
         return func_0018B458();
     case 23:
-        func_0018B508(vec_set(0.0f, -0.42f, 0.0f, 0.0f));
+        func_0018B508(vec_set(0.0f, -BY_VERSION(0.42f, 0.35f), 0.0f, 0.0f));
         break;
     case 24:
         func_0018B680();

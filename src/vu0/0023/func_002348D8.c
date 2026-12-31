@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -27,7 +28,7 @@ typedef struct {
     s16 unk22A6;
     s16 unk22A8;
     s16 unk22AA;
-    u8 pad22AC[0x428];
+    u8 pad22AC[BY_VERSION(0x428, 0x414)];
     s32 unk26D4;
     u8 pad26D8[0xC];
     s32 unk26E4;

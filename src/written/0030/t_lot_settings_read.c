@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "globals/D_003E0660.h"
+#include "version.h"
 
 typedef struct {
     s128 name;  /* 0x00 */
@@ -218,7 +219,7 @@ void t_lot_settings_read(Settings *settings) {
         }
         settings_deselect();
     }
-    settings->pairs = (Pair *) heap_alloc(0x7E0, (s32) D_005235A0, D_0053479C);
+    settings->pairs = (Pair *) heap_alloc(BY_VERSION(0x7E0, 0x7C8), (s32) D_005235A0, D_0053479C);
     pair = settings->pairs;
     for (i = 0; i < 15; i++) {
         settings_select(reader, D_005235B0[0].v, D_004D7B70.lists[i]);

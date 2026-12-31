@@ -3,6 +3,8 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "float_minmax.h"
+#include "version.h"
 
 /* What the function shows of the menu. The names are guesses. */
 typedef struct {
@@ -17,7 +19,12 @@ typedef struct {
 typedef struct {
     u8 pad0[0x1D4];
     f32 shift;
+#ifdef VERSION_SCPS_15025
+    f32 times[9];              /* 0x1D8 */
+    u8 pad1FC[0x14];
+#else
     u8 pad1D8[0x38];
+#endif
     MenuSide sides[2];
 } Menu;
 typedef struct {
@@ -39,11 +46,26 @@ static inline VecUnion *picture_part(s32 i) {
     return &D_004D6650[i];
 }
 
+#ifdef VERSION_SCPS_15025
+/* One of the pictures that sway: its place in the texture and on the screen. */
+typedef struct {
+    s32 u, v;
+    f32 x, y;
+} Letter;
+
+#endif
+
 /* Draws the menu: its pictures, the sides, one more picture that sways, and the bars of the sides. */
 void func_002F2BD8(Menu *self) {
     Place places[4] = {{0, 0.0f, 0.0f}, {1, 0.5f, 0.0f}, {2, 0.5f, 0.45f}, {3, 0.5f, 0.61f}};
     s32 i;
     f32 shift = self->shift;
+#ifdef VERSION_SCPS_15025
+    Letter letters[9] = {
+        {0x00, 0x00, 0.025f, -0.03f}, {0x20, 0x00, 0.075f, -0.03f}, {0x40, 0x00, 0.125f, -0.03f}, {0x60, 0x00, 0.175f, -0.03f}, {0x00, 0x20, 0.1f, 0.025f},
+        {0x20, 0x20, 0.025f, 0.08f}, {0x40, 0x20, 0.075f, 0.08f}, {0x60, 0x20, 0.125f, 0.08f}, {0x40, 0x40, 0.175f, 0.08f},
+    };
+#endif
     f32 light;
     Sprite *sprite;
 
@@ -60,7 +82,7 @@ void func_002F2BD8(Menu *self) {
         height = size[1];
         sprite = sprite_new(0);
         sprite->unk4 = 1;
-        sprite->unk8 = i / 3 + 1;
+        sprite->unk8 = BY_VERSION(i / 3 + 1, 1);
         sprite->unkC = texture_find_text((char *) &D_004D6650[places[i].picture * 2]);
         sprite->unk84 = width * 16;
         sprite->unk80 = 8;
@@ -95,6 +117,29 @@ void func_002F2BD8(Menu *self) {
         func_002F3A20(self, 0);
         func_002F3A20(self, 1);
     }
+#ifdef VERSION_SCPS_15025
+    for (i = 0; i < 9; i++) {
+        f32 sway;
+
+        self->times[i] = float_mod(self->times[i] + 0.2f, 18.849555f);
+        sway = 0.0f;
+        if (self->times[i] < 3.1415926f) {
+            sway = float_cos(float_mod(self->times[i], 3.1415926f) - 1.5707963f);
+        }
+        sprite = sprite_new(0);
+        sprite->unk4 = 1;
+        sprite->unk8 = i + 2;
+        sprite->unkC = texture_find_text(D_004D66D0);
+        set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+        sprite->unk84 = 0x200;
+        sprite->unk80 = (u16) letters[i].u * 16 + 8;
+        sprite->unk86 = 0x200;
+        sprite->unk82 = (u16) letters[i].v * 16 + 8;
+        ((VecUnion *) &sprite->unk10)->v = vec_set(letters[i].x + 0.4f, letters[i].y + 0.45571426f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(0.0625f / D_003B20A0.width_ratio, sway * 0.03f + 0.07142857f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 1.0f, 0.0f, 0.0f);
+    }
+#else
     sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 2;
@@ -115,6 +160,7 @@ void func_002F2BD8(Menu *self) {
     sprite->unk88 = float_cos(D_00535A7C * 0.033f - 1.5707963f) * 0.05f;
     sprite->unk8C = 0.0f;
     D_00535A7C++;
+#endif
     light = self->sides[0].unk97C != 0 ? 64.0f : 128.0f;
     func_002F3230(0.464f, shift + 0.763f, self->sides[0].unk6E8, 2, self->sides[0].last, vec_set(light, light, light, light));
     if (D_00535A80->unkA0 == 2 || D_00535A80->unkA0 == 0) {

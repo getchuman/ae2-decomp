@@ -1,9 +1,10 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
-s32 func_002243B0(s128, s128, s32, s32);
+TYPE_BY_VERSION(s32, void) func_002243B0(s128, s128, s32, s32);
 void func_00323C98(f32, f32, s128, s32);
 s128 func_00335FB0(s32);
 

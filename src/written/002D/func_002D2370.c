@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s128 dvt_send_read_value(s128, s128, s128);
 s32 func_002D2BB0(s32, f32, f32);
@@ -27,7 +28,7 @@ s32 func_002D2370(s32 arg0) {
     s32 temp_v0_2;
     void *temp_s3;
 
-    temp_s3 = M2C_FIELD(arg0, void **, 0x734) + 0x2E0;
+    temp_s3 = M2C_FIELD(arg0, void **, 0x734) + BY_VERSION(0x2E0, 0x2C0);
     temp_f21 = func_00301588(arg0);
     temp_f20 = func_00301590(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x9BC) != 0) {

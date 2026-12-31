@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 strcmp(s32, s32);
 extern M2C_UNK D_004E73D0[];
@@ -86,28 +87,28 @@ block_35:
     }
     goto block_39;
 block_37:
-    return (s32) M2C_FIELD((arg2 + arg0), s8 *, 0x13B);
+    return (s32) M2C_FIELD((arg2 + arg0), s8 *, BY_VERSION(0x13B, 0x138));
 block_39:
     if (strcmp(arg1, (s32) (void *)D_00534168) == 0) {
         goto block_41;
     }
     goto block_43;
 block_41:
-    return (s32) M2C_FIELD((arg2 + arg0), s8 *, 0x140);
+    return (s32) M2C_FIELD((arg2 + arg0), s8 *, BY_VERSION(0x140, 0x13D));
 block_43:
     if (strcmp(arg1, (s32) (void *)D_00534170) == 0) {
         goto block_45;
     }
     goto block_47;
 block_45:
-    return (s32) M2C_FIELD((arg2 + arg0), s8 *, 0x14A);
+    return (s32) M2C_FIELD((arg2 + arg0), s8 *, BY_VERSION(0x14A, 0x147));
 block_47:
     if (strcmp(arg1, (s32) (void *)D_00534178) == 0) {
         goto block_49;
     }
     goto block_51;
 block_49:
-    return (s32) (M2C_FIELD((arg2 + arg0), s8 *, 0x14B));
+    return (s32) (M2C_FIELD((arg2 + arg0), s8 *, BY_VERSION(0x14B, 0x148)));
 block_51:
     if (strcmp(arg1, (s32) (void *)D_00534180) == 0) {
         goto block_53;
@@ -115,11 +116,11 @@ block_51:
         goto block_55;
     }
 block_53:
-    return (s32) M2C_FIELD((arg2 + arg0), s8 *, 0x14C);
+    return (s32) M2C_FIELD((arg2 + arg0), s8 *, BY_VERSION(0x14C, 0x149));
 block_55:
     if (strcmp(arg1, (s32) (void *)D_00534188) == 0) {
-        return (s32) M2C_FIELD((arg2 + arg0), s8 *, 0x14D);
+        return (s32) M2C_FIELD((arg2 + arg0), s8 *, BY_VERSION(0x14D, 0x14A));
     }
     return 0;
-    return (s32) M2C_FIELD((arg2 + arg0), s8 *, 0x14D);
+    return (s32) M2C_FIELD((arg2 + arg0), s8 *, BY_VERSION(0x14D, 0x14A));
 }

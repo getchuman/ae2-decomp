@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -51,13 +52,16 @@ extern VecUnion D_00515C80[], D_00515C90[], D_00515CA0[], D_00515CB0[], D_00515C
 extern VecUnion D_00515D20[], D_00515D30[], D_00515D40[], D_00515D50[], D_00515D60[], D_00515D70[], D_00515D80[], D_00515D90[];
 extern VecUnion D_00515DA0[], D_00515DB0[], D_00515DC0[], D_00515DD0[], D_00515E00[], D_00515E10[], D_00515E20[], D_00515E30[];
 extern VecUnion D_00515E40[], D_00515E50[];
+#ifdef VERSION_SCPS_15025
+extern VecUnion D_JP_003E6F70[];
+#endif
 extern f32 D_00535300, D_00535304;
 
 /* The window of the briefing: it places the pictures around the text each frame. */
 s32 WinProcBrief(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_003EEA10, message, kind, 5)) {
     case 0: {
-        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, 0x17BA, D_00515890);
+        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, BY_VERSION(0x17BA, 0x151D), D_00515890);
 
         self->time = 0;
         self->pos.v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
@@ -79,6 +83,10 @@ s32 WinProcBrief(Handle window, s128 message, s32 kind, s128 value) {
             sprite_window_set_place(self->first[i], vec_add(vec_add(D_003EEB60[0].v, self->pos.v), vec_set(D_003EEB60[0].f[2] * i, 0.0f, 0.0f, 0.0f)));
             func_0026A918(self->first[i], 2, D_003EEB70[0].v);
         }
+#ifdef VERSION_SCPS_15025
+        sprite_window_set_place(self->end, vec_add(vec_add(vec_add(D_003EEB60[0].v, self->pos.v), vec_set(D_003EEB60[0].f[2] * 3.0f, 0.0f, 0.0f, 0.0f)), D_JP_003E6F70[0].v));
+        func_0026A918(self->end, 2, D_003EEB80[0].v);
+#else
         {
             VecUnion shift, size;
 
@@ -87,6 +95,7 @@ s32 WinProcBrief(Handle window, s128 message, s32 kind, s128 value) {
             sprite_window_set_place(self->end, vec_add(vec_add(vec_add(D_003EEB60[0].v, self->pos.v), shift.v), unit_w()));
             func_0026A918(self->end, 2, size.v);
         }
+#endif
         D_003EEB90[0].v = D_003EEAB0[0].v;
         D_003EEB90[0].v = dvt_send_read_value(D_00515B40[0].v, D_00515B50[0].v, D_003EEB90[0].v);
         D_003EEBA0[0].v = dvt_send_read_value(D_00515B60[0].v, D_00515B70[0].v, D_003EEBA0[0].v);
@@ -94,10 +103,15 @@ s32 WinProcBrief(Handle window, s128 message, s32 kind, s128 value) {
             sprite_window_set_place(self->second[j], vec_add(vec_add(D_003EEB90[0].v, self->pos.v), vec_set(D_003EEB90[0].f[2] * j, 0.0f, 0.0f, 0.0f)));
             func_0026A918(self->second[j], 2, D_003EEBA0[0].v);
         }
+#ifdef VERSION_SCPS_15025
+        sprite_window_set_place(self->marks[0], vec_sub(func_0026B370(self->second[0]), vec_set(0.06f, 0.0f, 0.0f, 0.0f)));
+        sprite_window_set_place(self->signs[0], vec_sub(func_0026B370(self->marks[0]), vec_set(0.07f, 0.0f, 0.0f, 0.0f)));
+#else
         sprite_window_set_place(self->marks[0], vec_sub(func_0026B370(self->second[0]), dvt_send_read_value(D_00515BA0[0].v, D_00515BB0[0].v, vec_set(0.06f, 0.0f, 0.0f, 0.0f))));
         func_0026A918(self->marks[0], 2, dvt_send_read_value(D_00515BC0[0].v, D_00515BD0[0].v, vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
         sprite_window_set_place(self->signs[0], vec_sub(func_0026B370(self->marks[0]), dvt_send_read_value(D_00515BE0[0].v, D_00515BF0[0].v, vec_set(0.07f, 0.0f, 0.0f, 0.0f))));
         func_0026A918(self->signs[0], 2, dvt_send_read_value(D_00515C00[0].v, D_00515C10[0].v, vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
+#endif
         D_003EEBB0[0].v = D_003EEAB0[0].v;
         D_003EEBB0[0].f[1] += D_003EEAB0[0].f[3];
         D_003EEBB0[0].v = dvt_send_read_value(D_00515C40[0].v, D_00515C50[0].v, D_003EEBB0[0].v);
@@ -106,10 +120,15 @@ s32 WinProcBrief(Handle window, s128 message, s32 kind, s128 value) {
             sprite_window_set_place(self->third[k], vec_add(vec_add(D_003EEBB0[0].v, self->pos.v), vec_set(D_003EEBB0[0].f[2] * k, 0.0f, 0.0f, 0.0f)));
             func_0026A918(self->third[k], 2, D_003EEBC0[0].v);
         }
+#ifdef VERSION_SCPS_15025
+        sprite_window_set_place(self->marks[1], vec_sub(func_0026B370(self->third[0]), vec_set(0.06f, 0.0f, 0.0f, 0.0f)));
+        sprite_window_set_place(self->signs[1], vec_sub(func_0026B370(self->marks[1]), vec_set(0.07f, 0.0f, 0.0f, 0.0f)));
+#else
         sprite_window_set_place(self->marks[1], vec_sub(func_0026B370(self->third[0]), dvt_send_read_value(D_00515C80[0].v, D_00515C90[0].v, vec_set(0.06f, 0.0f, 0.0f, 0.0f))));
         func_0026A918(self->marks[1], 2, dvt_send_read_value(D_00515CA0[0].v, D_00515CB0[0].v, vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
         sprite_window_set_place(self->signs[1], vec_sub(func_0026B370(self->marks[1]), dvt_send_read_value(D_00515CC0[0].v, D_00515CD0[0].v, vec_set(0.07f, 0.0f, 0.0f, 0.0f))));
         func_0026A918(self->signs[1], 2, dvt_send_read_value(D_00515CE0[0].v, D_00515CF0[0].v, vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
+#endif
         D_003EEBD0[0].v = D_003EEAB0[0].v;
         D_003EEBD0[0].f[1] += D_003EEAB0[0].f[3] * 2.0f;
         D_003EEBD0[0].v = dvt_send_read_value(D_00515D20[0].v, D_00515D30[0].v, D_003EEBD0[0].v);
@@ -118,10 +137,15 @@ s32 WinProcBrief(Handle window, s128 message, s32 kind, s128 value) {
             sprite_window_set_place(self->fourth[m], vec_add(vec_add(D_003EEBD0[0].v, self->pos.v), vec_set(D_003EEBD0[0].f[2] * m, 0.0f, 0.0f, 0.0f)));
             func_0026A918(self->fourth[m], 2, D_003EEBE0[0].v);
         }
+#ifdef VERSION_SCPS_15025
+        sprite_window_set_place(self->marks[2], vec_sub(func_0026B370(self->fourth[0]), vec_set(0.06f, 0.0f, 0.0f, 0.0f)));
+        sprite_window_set_place(self->signs[2], vec_sub(func_0026B370(self->marks[2]), vec_set(0.07f, 0.0f, 0.0f, 0.0f)));
+#else
         sprite_window_set_place(self->marks[2], vec_sub(func_0026B370(self->fourth[0]), dvt_send_read_value(D_00515D60[0].v, D_00515D70[0].v, vec_set(0.06f, 0.0f, 0.0f, 0.0f))));
         func_0026B578(&self->marks[2], dvt_send_read_value(D_00515D80[0].v, D_00515D90[0].v, vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
         sprite_window_set_place(self->signs[2], vec_sub(func_0026B370(self->marks[2]), dvt_send_read_value(D_00515DA0[0].v, D_00515DB0[0].v, vec_set(0.07f, 0.0f, 0.0f, 0.0f))));
         func_0026B578(&self->signs[2], dvt_send_read_value(D_00515DC0[0].v, D_00515DD0[0].v, vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
+#endif
         if (self->unk230 == 0) {
             VecUnion at;
 

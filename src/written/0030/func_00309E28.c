@@ -52,25 +52,33 @@ s32 func_00309E28(s32 arg0, s32 arg1) {
         if (M2C_FIELD(arg0, f32 *, 0xEA0) <= 0.005f) {
             M2C_FIELD(arg0, s32 *, 0x2E4) = 3;
         }
+#ifndef VERSION_SCPS_15025
         D_00536700 = 0x1E;
+#endif
         return 1;
     case 3:
+#ifndef VERSION_SCPS_15025
         timer = D_00536700;
+#endif
         M2C_FIELD(arg0, f32 *, 0xEA0) *= 0.6f;
+#ifndef VERSION_SCPS_15025
         if (timer != 0 && (D_00536700 = timer - 1) == 0) {
             func_00238468(D_005E0DA0, M2C_FIELD(arg0, s128 *, 0xE80));
             mes_read_dvt(D_005E0DA0, D_00523860[0]);
             WinSetPriority(D_005E0DA0, 0x6F);
         }
+#endif
         return 1;
     case 4:
         M2C_FIELD(arg0, f32 *, 0xEA4) += (1.0f - M2C_FIELD(arg0, f32 *, 0xEA4)) * 0.40000004f;
         if (M2C_FIELD(arg0, f32 *, 0xEA4) >= 0.995f) {
             M2C_FIELD(arg0, s32 *, 0x2E4) = 5;
         }
+#ifndef VERSION_SCPS_15025
         if (D_00536700 == 0 && window_exists(D_005E0DA0) != 0) {
             window_close(D_005E0DA0);
         }
+#endif
         return 1;
     case 5:
         return 1;

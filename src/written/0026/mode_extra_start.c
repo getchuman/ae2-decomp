@@ -45,6 +45,16 @@ extern s128 D_0051D7B0;
 extern s128 D_0051D7E0;
 extern s128 D_0051D7F0;
 
+#ifdef VERSION_SCPS_15025
+void pack_load(s128);
+void map_request(s32);
+void func_JP_00229388(void);
+extern s32 D_JP_005104F8;
+extern s128 D_JP_004F4440;
+extern s128 D_JP_004F4460;
+extern s128 D_JP_004F4470;
+#endif
+
 void mode_extra_start(void) {
     VecUnion name;
     s32 id;
@@ -58,6 +68,13 @@ void mode_extra_start(void) {
         name.v = D_0051D780;
     } else if (id == 0x76) {
         name.v = D_0051D790;
+#ifdef VERSION_SCPS_15025
+        if (D_JP_005104F8 != 0) {
+            name.v = D_JP_004F4440;
+            map_request(0x2A);
+            id = map_next();
+        }
+#endif
     } else if (id == 0x77) {
         name.v = D_0051D7B0;
     }
@@ -70,16 +87,35 @@ void mode_extra_start(void) {
     scene_start(0x100000);
     func_00281C30();
     covers_init();
+#ifdef VERSION_SCPS_15025
+    if (D_JP_005104F8 != 0) {
+        pack_load(D_JP_004F4460);
+        pack_load(name.v);
+        pack_load(D_JP_004F4470);
+    } else {
+        func_0019EA20(id, 0);
+    }
+#else
     func_0019EA20(id, 0);
+#endif
     func_001D3BC0();
     func_001D29B8(pack_file_data(name.v, D_0051D7E0));
     mode_extra_camera_make();
+#ifdef VERSION_SCPS_15025
+    if (D_JP_005104F8 == 0) {
+#endif
     func_001DA080();
     func_001DA1B8(pack_file_data(name.v, D_0051D7F0), 0);
     func_001DA9A0();
     func_001DA580();
+#ifdef VERSION_SCPS_15025
+    }
+#endif
     objects_update();
     func_002233E8();
+#ifdef VERSION_SCPS_15025
+    func_JP_00229388();
+#endif
     func_00221F30();
     messages_load(1, id);
     func_0018C860(0x16, 0, 0);

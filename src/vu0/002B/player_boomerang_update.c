@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -206,7 +207,7 @@ void player_boomerang_update(Player *self) {
         }
         self->speed.f[0] *= 0.94f;
         self->speed.f[2] *= 0.94f;
-        if (float_trunc(self->frame) == float_trunc(frame)) {
+        if (BY_VERSION(float_trunc(self->frame) == float_trunc(frame), self->frame == frame)) {
             shot_make(D_0051F870[0], hand, self->facing.v, 5, vec_set(54.0f, 100.0f, 0.0f, 0.0f));
             self->unkDAB = 0;
             if (low) {

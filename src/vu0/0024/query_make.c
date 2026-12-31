@@ -3,6 +3,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 Handle WinCreate(s32, s128, s128);
 s32 WinProcQuery();
@@ -48,18 +49,20 @@ Handle query_make(s128 arg1) {
     b.f[0] = 0.7999999523162842f;
     b.f[1] = 0.3999999761581421f;
     M2C_FIELD(o, Handle *, 0x30) = mes_make(arg1, a.v, b.v);
+#ifndef VERSION_SCPS_15025
     window_exists(o + 0x30);
+#endif
     func_00238BD8(o + 0x30, &t);
     func_002389C0(o + 0x30, 1);
     WinSetMargin(o + 0x30, vec_set(0.06999999284744263f, 0.1f, 0.06999999284744263f, 0.0f));
     M2C_FIELD(o, Handle *, 0x20) = func_0022CC88(D_0051A570, D_0051A580, vec_set(1.1999999284744263f, 1.1999999284744263f, 0.0f, 0.0f));
-    M2C_FIELD(o, Handle *, 0x40) = sprite_window_make_picture(func_00224510(0x4D));
+    M2C_FIELD(o, Handle *, 0x40) = sprite_window_make_picture(func_00224510(BY_VERSION(0x4D, 0x4C)));
     sprite_window_set_place(o + 0x40, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
     func_0026B578(o + 0x40, func_0020BF90(M2C_FIELD(o, s128 *, 0x4E0), D_0051A590, vec_set(1.6999999284744263f, 1.6999999284744263f, 0.0f, 0.0f)));
     sprite_window_set_color(o + 0x40, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B508(o + 0x40);
     sprite_window_set_depth(o + 0x40, 20.0f);
-    M2C_FIELD(o, Handle *, 0x50) = sprite_window_make_picture(func_00224510(0x4E));
+    M2C_FIELD(o, Handle *, 0x50) = sprite_window_make_picture(func_00224510(BY_VERSION(0x4E, 0x4D)));
     sprite_window_set_place(o + 0x50, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
     func_0026B578(o + 0x50, func_0020BF90(M2C_FIELD(o, s128 *, 0x4E0), D_0051A5A0, vec_set(1.6999999284744263f, 1.6999999284744263f, 0.0f, 0.0f)));
     sprite_window_set_color(o + 0x50, vec_set(128.0f, 128.0f, 128.0f, 0.0f));

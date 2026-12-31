@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "pair64.h"
+#include "version.h"
 
 s32 window_exists();
 s32 win_memory_checked(s32, s32, s32, s32);
@@ -14,7 +15,7 @@ s32 WinPostMsg(void *arg0, s128 arg1, s32 arg2, s128 arg3) {
     void *temp_v0;
 
     if ((*(Pair64 *)sp = *(Pair64 *)((u8 *)arg0 + 0), window_exists((s32) sp)) == 1) {
-        temp_v0 = win_memory_checked((s32) sp, (s32) (void *)D_005355F0, 0x39F, (s32) (void *)D_0051A9F0);
+        temp_v0 = win_memory_checked((s32) sp, (s32) (void *)D_005355F0, BY_VERSION(0x39F, 0x36C), (s32) (void *)D_0051A9F0);
         temp_v0_2 = M2C_FIELD(temp_v0, M2C_UNK (**)(void *, s128, s32, s128), 0x64);
         if (temp_v0_2 != NULL) {
             temp_v0_2(sp, arg1, arg2, arg3);
