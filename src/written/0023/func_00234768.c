@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 pack_file_data(s128, s128);
 s32 pack_file_size(s128, s128);
@@ -27,7 +28,7 @@ typedef struct {
     u8 unk0[0x22AC];
     u8 flags[0x400];
     s32 count;
-    u8 unk26B0[0x50];
+    u8 unk26B0[BY_VERSION(0x50, 0x40)];
     u8 blocks[2][0x40];
 } State;
 

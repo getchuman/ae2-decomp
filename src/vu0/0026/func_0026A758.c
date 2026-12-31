@@ -18,7 +18,9 @@ HandleWide func_0026A758(HandleWide a, u32 arg2) {
     case 4: r.v = M2C_FIELD(n, s128 *, 0x100); break;
     case 5: r.v = M2C_FIELD(n, s128 *, 0x120); break;
     case 6: r.v = vec_set(M2C_FIELD(n, f32 *, 0x154), 0.0f, 0.0f, 0.0f); break;
+#ifndef VERSION_SCPS_15025
     case 7: r.v = vec_words(M2C_FIELD(n, s32 *, 0x14C), 0, 0, 0); break;
+#endif
     }
     return r.h;
 }

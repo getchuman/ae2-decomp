@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "vec_random_xz.h"
 extern s128 D_00510E30;
 s32 effect_cont_new(s128, s128, s128, f32, s128);
 static inline f32 VEC_X(s128 v) {

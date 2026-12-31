@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 
 typedef struct {
@@ -19,8 +20,8 @@ typedef struct {
     Size *sizes;
     s32 unk28;
     s32 *textures;
-    s32 unk30[8];
-} Set; /* size 0x50 */
+    s32 unk30[BY_VERSION(8, 4)];
+} Set; /* size 0x50, in the Japanese version 0x40 */
 typedef struct {
     s32 unk0[11];
     s32 set;

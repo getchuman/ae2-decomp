@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "handle.h"
+#include "version.h"
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
@@ -23,9 +24,9 @@ s32 WinGetLocalMem(s32 arg0) {
     s32 temp_s0;
 
     copy_pair(sp, arg0);
-    temp_s0 = win_memory_checked((s32) sp, (s32) (void *)D_005355F0, 0x34C, (s32) (void *)D_0051A9C8) + 0x50;
+    temp_s0 = win_memory_checked((s32) sp, (s32) (void *)D_005355F0, BY_VERSION(0x34C, 0x319), (s32) (void *)D_0051A9C8) + 0x50;
     window_exists(temp_s0);
-    return win_memory_checked(temp_s0, (s32) (void *)D_005355F0, 0x355, (s32) (void *)D_0051A9C8);
+    return win_memory_checked(temp_s0, (s32) (void *)D_005355F0, BY_VERSION(0x355, 0x322), (s32) (void *)D_0051A9C8);
 }
 
 void WinProcDelay(HandleWide arg0, s128 arg1, s32 arg2, s128 arg3) {
@@ -41,7 +42,7 @@ void WinProcDelay(HandleWide arg0, s128 arg1, s32 arg2, s128 arg3) {
     case 2:
         M2C_FIELD(sp, s128 *, 0x0) = arg3;
         WinAllocLocalMem((s32) (sp + 0x10), (s32) &arg0, 0x50);
-        temp_v0_2 = win_memory_checked((s32) (sp + 0x10), (s32) (void *)D_005355F0, 0x415, (s32) (void *)D_0051AA00);
+        temp_v0_2 = win_memory_checked((s32) (sp + 0x10), (s32) (void *)D_005355F0, BY_VERSION(0x415, 0x3E2), (s32) (void *)D_0051AA00);
         memory_clear(temp_v0_2, 0x50);
         M2C_FIELD(temp_v0_2, s32 *, 0) = 0;
     case 1:

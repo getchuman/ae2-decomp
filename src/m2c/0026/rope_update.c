@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 void func_0025EC30(s32);
 void func_0025FA20(s32);
@@ -50,7 +51,7 @@ void rope_update(void *arg0) {
     }
     func_00263980((s32) arg0);
     func_00262870((s32) arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x424) != 0) {
+    if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x424, 0x414)) != 0) {
         func_002636D8((s32) arg0);
     }
 }

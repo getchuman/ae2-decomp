@@ -1,6 +1,7 @@
 #include "script_stack.h"
 #include "globals/D_0053C078.h"
 #include "game.h"
+#include "version.h"
 
 extern char D_00534688[];
 
@@ -42,5 +43,5 @@ void func_00199C68(void) {
         func_00224820(vec_set(x, y + offset, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), func_001A4198(D_0053C078.icon), 0xFFFA, 0.0f, vec_splat(128.0f), 0);
     }
     func_00224820(vec_set(x - 0x1.eb851ep-4f, y + 0x1.47ae14p-7f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f),
-                  0x51, 0xFFFA, 0.0f, vec_splat(128.0f), 0);
+                  BY_VERSION(0x51, 0x50), 0xFFFA, 0.0f, vec_splat(128.0f), 0);
 }

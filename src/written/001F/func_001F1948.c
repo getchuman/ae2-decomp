@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -23,6 +24,7 @@ void func_00208008(s32, s128, f32);
 s32 body_set_motion(s32, s128);
 void body_set_motion_time(s32, f32);
 s32 func_00208630(s32, f32);
+s32 func_00208608(s32, f32);
 s32 func_002087A8(s32);
 s32 effect_make_turned(s128, s128, s128, f32);
 void *player_first(void);
@@ -82,7 +84,7 @@ s32 func_001F1948(s32 input) {
         }
         spawn_upright(M2C_FIELD((void *)D_00512330, s128 *, 0), position, 0.5f);
         M2C_FIELD(timer, s32 *, 0) = body_set_motion(model, M2C_FIELD(config, s128 *, 0x110));
-        func_00208630(model, 2.0f);
+        BY_VERSION(func_00208630, func_00208608)(model, 2.0f);
         return minion_next_step(actor);
     } else {
         temp_v0_2 = M2C_FIELD(timer, s32 *, 0) - 1;

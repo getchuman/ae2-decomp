@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -56,7 +57,7 @@ void func_002FDCA0(Scene *self) {
     if (panorama->state == 1) {
         return;
     }
-    if (self->unk9C0 >= 0.95f) {
+    if (self->unk9C0 >= BY_VERSION(0.95f, 0.99995f)) {
         return;
     }
     alpha = (s32) (panorama->opacity * 128.0f) << 24;

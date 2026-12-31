@@ -6,6 +6,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u32 width, height, b, c;
@@ -17,8 +18,8 @@ typedef struct {
     Line *lines;
     u8 pad28[4];
     s32 *images;
-    u8 pad30[0x20];
-} Text; /* size 0x50 */
+    u8 pad30[BY_VERSION(0x20, 0x10)];
+} Text; /* size 0x50, in the Japanese version 0x40 */
 
 /* One letter of a window. A first byte of 0xFF makes it a command; the second byte says which. */
 typedef struct {
@@ -67,13 +68,13 @@ typedef struct {
     s32 index;
     f32 x;
     f32 y;
-    u8 pad38[0x1C];
+    u8 pad38[BY_VERSION(0x1C, 0x14)];
     f32 alpha;
     u8 pad58[0xC];
     s32 layer;
     s32 shadowKind;
     s32 shadowColor;
-    u8 pad70[0x10];
+    u8 pad70[BY_VERSION(0x10, 0x18)];
     Handle object;
 } Window;
 
@@ -114,7 +115,7 @@ s32 func_00194798(s128);
 void func_00194B30(s128, s128, s128, s32, s32);
 void func_001954D8(Letter *, Window *);
 void func_00197150(Window *, Letter *, s32);
-s32 func_002243B0(s128, s128, s32, s32);
+TYPE_BY_VERSION(s32, void) func_002243B0(s128, s128, s32, s32);
 s32 window_exists(Handle *);
 s128 window_inner_rect(Handle);
 s32 texture_find_text(char *);
@@ -302,9 +303,11 @@ void func_00197150(Window *self, Letter *letter, s32 depth) {
         case 7:
             shade.v = vec_set(0.0f, 0.0f, 0.0f, 128.0f);
             break;
+#ifndef VERSION_SCPS_15025
         case 8:
             shade.v = vec_set(128.0f, 128.0f, 128.0f, 128.0f);
             break;
+#endif
         default:
             shade.f[0] = colors[color].f[0];
             shade.f[1] = colors[color].f[1];

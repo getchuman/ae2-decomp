@@ -5,6 +5,7 @@
 #include "float_minmax.h"
 #include "vu0.h"
 #include "pair64.h"
+#include "version.h"
 
 void pack_load_2(s128);
 void func_0019BBC0(void);
@@ -71,6 +72,22 @@ void mem_seq_staff_roll_update(void *arg0) {
     screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f));
     switch (M2C_FIELD(arg0, s32 *, 4)) {
     case 0x64:
+#ifdef VERSION_SCPS_15025
+        if (M2C_FIELD(arg0, s32 *, 8) == 1) {
+            load_group_set(0x10000000);
+            pack_load_2(M2C_FIELD((void *)D_0051CC40, s128 *, 0));
+            pack_load_2(M2C_FIELD((void *)D_0051CC50, s128 *, 0));
+        }
+        if (M2C_FIELD(arg0, s32 *, 8) == 2) {
+            D_00535764 = D_003E0664[0] == 2;
+            func_0019BBC0();
+        }
+        if (M2C_FIELD(arg0, s32 *, 8) == 0x1E) {
+            mem_card_menu_make(0, 1, 0);
+            func_00265B40((s32) arg0, 0x67);
+        }
+        break;
+#else
         load_group_set(0x10000000);
         pack_load_2(M2C_FIELD((void *)D_0051CC40, s128 *, 0));
         pack_load_2(M2C_FIELD((void *)D_0051CC50, s128 *, 0));
@@ -85,6 +102,7 @@ void mem_seq_staff_roll_update(void *arg0) {
             func_00265B40((s32) arg0, 0x67);
         }
         break;
+#endif
     case 0x67:
         state = mem_card_menu_send_sync();
         if (state == 0) {
@@ -148,18 +166,24 @@ check_time:
         break;
     case 0x98:
         if (D_00535764 != 0) {
+#ifndef VERSION_SCPS_15025
             M2C_FIELD(arg0, s8 *, 0x40) = 0;
+#endif
             func_00265B40((s32) arg0, 0x99);
             break;
         }
         func_00265B40((s32) arg0, 0xA1);
         break;
     case 0x99:
+#ifdef VERSION_SCPS_15025
+        M2C_FIELD(arg0, Pair64 *, 0x30) = sprite_window_make((s32) (void *)D_0051CC80, 0, 0, 0x200, 0x200);
+#else
         if (M2C_FIELD(arg0, s8 *, 0x40) == 1) {
             M2C_FIELD(arg0, Pair64 *, 0x30) = sprite_window_make((s32) (void *)D_0051CC80, 0, 0, 0x200, 0x200);
         } else {
             M2C_FIELD(arg0, Pair64 *, 0x30) = sprite_window_make((s32) (void *)D_0051CC90, 0, 0, 0x200, 0x200);
         }
+#endif
         sprite_window_set_place((s32) (arg0 + 0x30), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
         sprite_window_set_color(arg0 + 0x30, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         func_0026B9C8((s32) (arg0 + 0x30), 0);
@@ -191,9 +215,13 @@ check_time:
         sprite_window_set_color(arg0 + 0x30, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         scale = dvt_send_read_value(M2C_FIELD((void *)D_0051CD00, s128 *, 0), M2C_FIELD((void *)D_0051CD10, s128 *, 0), vec_unit_w());
         sprite_window_set_place((s32) (arg0 + 0x30), scale);
+#ifdef VERSION_SCPS_15025
+        if (low_float(pcpyud_a0(dvt_send_read_value(M2C_FIELD((void *)D_0051CD20, s128 *, 0), M2C_FIELD((void *)D_0051CD30, s128 *, 0), vec_unit_w()))) < time) {
+#else
         if (M2C_FIELD(arg0, s8 *, 0x40) == 1 && sp20.f[3] - (sp20.f[0] + sp20.f[1]) <= time) {
             func_00265B40((s32) arg0, 0x9C);
         } else if (low_float(pcpyud_a0(dvt_send_read_value(M2C_FIELD((void *)D_0051CD20, s128 *, 0), M2C_FIELD((void *)D_0051CD30, s128 *, 0), vec_unit_w()))) < time) {
+#endif
             if (is_pressed()) {
                 func_00265B40((s32) arg0, 0x9C);
             }
@@ -218,11 +246,15 @@ check_time:
     case 0x9D:
         if (M2C_FIELD(arg0, s32 *, 8) >= 0x3D) {
             window_kill((s32) (arg0 + 0x30));
+#ifdef VERSION_SCPS_15025
+            func_00265B40((s32) arg0, 0xA1);
+#else
             if (M2C_FIELD(arg0, s8 *, 0x40) == 1) {
                 func_00265B40((s32) arg0, 0x65);
             } else {
                 func_00265B40((s32) arg0, 0xA6);
             }
+#endif
         }
         break;
     case 0xA2:
@@ -246,14 +278,14 @@ check_time:
         if (M2C_FIELD(arg0, s32 *, 8) == 0x3C) {
             M2C_FIELD(arg0, s32 *, 0x20) = 0x1F;
             func_00266518();
-            func_00265B40((s32) arg0, 0xCC);
+            func_00265B40((s32) arg0, BY_VERSION(0xCC, 0xC2));
         }
         break;
     case 0xAB:
         if (M2C_FIELD(arg0, s32 *, 8) == 0x3C) {
             M2C_FIELD(arg0, s32 *, 0x20) = 1;
             func_00266518();
-            func_00265B40((s32) arg0, 0xCC);
+            func_00265B40((s32) arg0, BY_VERSION(0xCC, 0xC2));
         }
         break;
     }

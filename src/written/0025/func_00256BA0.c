@@ -1,5 +1,6 @@
 #include "common.h"
 #include "globals/D_0048E300.h"
+#include "version.h"
 
 void func_00214458(Handle *);
 void *func_00224510(s32);
@@ -24,7 +25,7 @@ static inline void update_flags(T0048E300 *state) {
 
 static inline void show_picture(T0048E300 *state) {
     if (state->unk36280 == 2) {
-        state->unk3D180 = sprite_window_make_picture(func_00224510(state->unk3D170 == 0 ? 0x74 : 0x75));
+        state->unk3D180 = sprite_window_make_picture(func_00224510(state->unk3D170 == 0 ? BY_VERSION(0x74, 0x73) : BY_VERSION(0x75, 0x74)));
         func_00214458(&state->unk3D180);
         sprite_window_set_depth(&state->unk3D180, 4.0f);
     }

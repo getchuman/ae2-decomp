@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -119,7 +120,7 @@ void func_001C0940(void) {
         if (D_005364A4 <= 0) {
             D_005364A4 = 25;
             D_005364A8 = 25;
-            D_00534F14 = 99;
+            D_00534F14 = BY_VERSION(99, 10);
         } else {
             f32 wave = float_cos(D_0053649C - 1.5707963f) * ((f32) D_005364A4 / D_005364A8);
 
@@ -280,7 +281,7 @@ void func_001C0940(void) {
     }
     set_center(D_0054A960[0], 0.5f, 0.6f);
     set_part(D_0054A960[0], 0, 0, 0x200, 0x100);
-    set_size(D_0054A960[0], wide + D_005364A0, (high + D_005364A0) * 0.57142854f * 1.0666667f);
+    set_size(D_0054A960[0], wide + D_005364A0, BY_VERSION((high + D_005364A0) * 0.57142854f * 1.0666667f, (high + D_005364A0) * 0.57142854f));
     set_place(D_0054A960[0], D_00536490, VEC(D_0054A960[0]->unk50).f[1] * 0.57142854f + 0.035714284f - (1.0f - D_00536494) * 0.5f - D_0054A8D0[0].unk18 * 0.8f);
     set_turn(D_0054A960[0], D_00536498, 0.0f);
 }

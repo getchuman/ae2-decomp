@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "stage_entry.h"
 #include "game.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -176,7 +177,7 @@ s32 func_002F07B0(Screen *self) {
 
                 side->unkC24 += (1.0f - side->unkC24) * 0.15000004f;
                 sprintf(text, "%d", side->seconds);
-                func_0019A758(text, 0, i * 0.48f + 0.08f, 0.32f, 0.06f, 0.1f, 0.0f, color_set(128.0f, 128.0f, 128.0f, side->unkC24 * 128.0f), 60);
+                func_0019A758(text, 0, BY_VERSION(i * 0.48f + 0.08f, i * 0.533f + 0.23f - (0.1f / D_003B20A0.width_ratio + -0.1f) + i * (0.03f / D_003B20A0.width_ratio + -0.03f)), BY_VERSION(0.32f, 0.42f), 0.06f, 0.1f, 0.0f, color_set(128.0f, 128.0f, 128.0f, side->unkC24 * 128.0f), 60);
             }
             switch (func_002491A0(side->texts[choice.of[i]])) {
             case 0:

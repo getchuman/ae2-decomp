@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -128,7 +129,7 @@ void boss_yellow_idle(s64 arg0, s32 arg1) {
                 func_00148F20(arg1);
                 if (0 == boss_motion(who))
             {
-                func_00148370(who, M2C_FIELD((0x10 * tmp22) + arg1, s128 *, 0xC0), -1, 8, M2C_FIELD((4 * tmp22) + arg1, f32 *, 0x280));
+                func_00148370(who, M2C_FIELD((0x10 * tmp22) + arg1, s128 *, 0xC0), -1, BY_VERSION(8, 0x14), M2C_FIELD((4 * tmp22) + arg1, f32 *, 0x280));
             }
                 if (0 >= (M2C_FIELD(arg1, s32 *, 0xC)--))
             {
@@ -204,7 +205,9 @@ void boss_yellow_idle(s64 arg0, s32 arg1) {
             }
                 break;
             case 6:
+#ifndef VERSION_SCPS_15025
                 if ((!(0 >= (M2C_FIELD(arg1, s32 *, 0xC)--))) || (func_00139998(who) != 0))
+#endif
             {
                 func_00148498(arg1, 1, M2C_FIELD(arg1, f32 *, 0x54));
                 if (M2C_FIELD(arg1, f32 *, 0x5C) >= boss_player_distance(who))
@@ -222,12 +225,14 @@ void boss_yellow_idle(s64 arg0, s32 arg1) {
                 }
                 break;
             }
+#ifndef VERSION_SCPS_15025
             else
             {
                 func_00148FE8(arg1);
                 M2C_FIELD(arg1, s32 *, 8) = 0;
                 break;
             }
+#endif
                 break;
             case 7:
                 boss_turn_to_player(who);

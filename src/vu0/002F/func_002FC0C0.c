@@ -69,8 +69,13 @@ void func_002FC0C0(Window *self, s128 rect, s32 depth, f32 alpha) {
     sprite->unk8 = depth + 1;
     sprite->unkC = -1;
     set_colors(sprite, vec_set(0.0f, 0.0f, 0.0f, self->page->fade * 128.0f));
+#ifdef VERSION_SCPS_15025
+    ((VecUnion *) &sprite->unk10)->v = vec_set(low_float(rect), low_float(prot3w(rect)), 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(low_float(pcpyud_a0(rect)) / D_003B20A0.width_ratio, low_float(prot3w(pcpyud_a0(rect))), 0.0f, 0.0f);
+#else
     ((VecUnion *) &sprite->unk10)->v = vec_set(mix(low_float(rect), 0.5f, self->grown), mix(low_float(prot3w(rect)), 0.5f, self->grown), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk30)->v = vec_set(mix(low_float(pcpyud_a0(rect)), 1.0f, self->grown) / D_003B20A0.width_ratio, mix(low_float(prot3w(pcpyud_a0(rect))), 1.0f, self->grown), 0.0f, 0.0f);
+#endif
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk40)->v = vec_set(low_float(scale), low_float(scale), 0.0f, 0.0f);
 

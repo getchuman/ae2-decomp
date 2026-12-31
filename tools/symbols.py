@@ -97,10 +97,11 @@ def version_map():
             for line in direct.read_text(encoding="utf-8").splitlines():
                 m = ENTRY.match(line)
                 if m:
-                    _map["direct"][m.group(1)] = int(m.group(2), 16)
+                    place = int(m.group(2), 16) or None  # 0: that version does not have it
+                    _map["direct"][m.group(1)] = place
                     base = base_address_of(m.group(1))
                     if base is not None:
-                        _map["moved"].setdefault(base, int(m.group(2), 16))
+                        _map["moved"].setdefault(base, place)
     return _map
 
 

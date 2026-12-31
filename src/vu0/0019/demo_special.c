@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
@@ -165,6 +166,7 @@ s32 demo_special(lua_State *state) {
         sprite->color[2] = color;
         sprite->color[3] = color;
         set_part(sprite, 0, 0, 0x200, 0x200);
+#ifndef VERSION_SCPS_15025
     } else if (vec_equal(D_004F9210[0], name)) {
         s32 step = lua_tonumber(state, 2);
         s32 first = arr_find(D_004F9220[0], 0);
@@ -184,6 +186,7 @@ s32 demo_special(lua_State *state) {
             func_00345418(first, 1);
             func_00345418(second, 1);
         }
+#endif
     }
     return 0;
 }

@@ -1,4 +1,6 @@
 #include "common.h"
+#include "game.h"
+#include "version.h"
 #include "m2c_macros.h"
 
 s128 sound_play(s32);
@@ -52,7 +54,25 @@ s32 player_new_gadget_end(s32 arg0, s32 arg1) {
     s32 var_s0;
 
     temp_s1 = player_get(0);
+#ifdef VERSION_SCPS_15025
+    if (arg0 != 0) {
+        /* A new gadget: the slot it goes to and what was there before. */
+        if (M2C_FIELD(temp_s1, s8 *, 0xB3E) != 0) return 1;
+        if (D_003B20A0.stage == 0x1E) return 1;
+        M2C_FIELD(temp_s1, s32 *, 0xB10) = arg1;
+        M2C_FIELD(temp_s1, s32 *, 0xB6C) = M2C_FIELD(temp_s1, s32 *, 0xB0C);
+        M2C_FIELD(temp_s1, s32 *, 0xB0C) = arg1;
+        M2C_FIELD(temp_s1, f32 *, 0xB60) = 0.0f;
+        M2C_FIELD(temp_s1, f32 *, 0xB64) = 0.0f;
+        M2C_FIELD(temp_s1, s32 *, 0xB70) = M2C_FIELD(temp_s1, s32 *, 0xB74) = M2C_FIELD((arg1 * 4) + temp_s1, s32 *, 0xAFC);
+        M2C_FIELD(temp_s1, s8 *, 0xB3E) = 1;
+        M2C_FIELD(temp_s1, s8 *, 0xB3F) = 0;
+        sound_play(2);
+        goto done;
+    }
+#else
     if (arg0 != 0) return 1;
+#endif
     var_s0 = -1;
     if (M2C_FIELD(temp_s1, s8 *, 0xB3E) == 0) return 1;
     if (M2C_FIELD(gadget_entry(M2C_FIELD(temp_s1, s32 *, 0xB70)), s8 *, 0x43) != 1) {
@@ -90,5 +110,8 @@ s32 player_new_gadget_end(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_s1, s8 *, 0xB3E) = 0;
     M2C_FIELD(temp_s1, s8 *, 0xB3F) = 0;
     sound_play(5);
+#ifdef VERSION_SCPS_15025
+done:
+#endif
     return 0;
 }

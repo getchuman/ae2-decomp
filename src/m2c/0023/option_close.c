@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 
 typedef struct {
@@ -6,7 +7,12 @@ typedef struct {
 } Row;
 
 typedef struct {
+#ifdef VERSION_SCPS_15025
+    u8 unk0[0x840];
+    HandleWide unk840;
+#else
     u8 unk0[0x850];
+#endif
     HandleWide unk850;
     HandleWide unk860;
     HandleWide unk870;
@@ -43,6 +49,9 @@ void option_close(Menu *self) {
     HandleWide *p;
     HandleWide *q;
 
+#ifdef VERSION_SCPS_15025
+    release(&self->unk840);
+#endif
     release(&self->unk850);
     release(&self->unk860);
     release(&self->unk870);

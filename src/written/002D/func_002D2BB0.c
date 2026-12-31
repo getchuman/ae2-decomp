@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -13,7 +14,7 @@ typedef struct {
     f32 unk44;
 } Gauge;
 typedef struct {
-    u8 pad0[0x2E0];
+    u8 pad0[BY_VERSION(0x2E0, 0x2C0)];
     Gauge gauge;
 } Panel;
 typedef struct {
@@ -101,9 +102,9 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         set_uv(sprite, 8, 8, 0x2000, 0x1C00);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         if (self->unk9BC != 0) {
-            func_00224F80(dvt_send_read_value(D_00520490[0], D_005204A0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 8, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+            func_00224F80(dvt_send_read_value(D_00520490[0], D_005204A0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), BY_VERSION(8, 7), 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         } else {
-            func_00224F80(dvt_send_read_value(D_005204B0[0], D_005204C0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 7, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+            func_00224F80(dvt_send_read_value(D_005204B0[0], D_005204C0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), BY_VERSION(7, 6), 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         }
     }
 }

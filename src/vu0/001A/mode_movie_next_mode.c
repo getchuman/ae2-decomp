@@ -28,31 +28,48 @@ extern s32 D_00534804;
 extern s32 D_00534814;
 extern s32 D_00534844;
 
+#ifdef VERSION_SCPS_15025
+/* In the Japanese version both values are one structure. */
+extern struct {
+    s32 mode;
+    s32 map;
+} D_JP_00511440;
+#define NEXT_MODE D_JP_00511440.mode
+#define NEXT_MAP D_JP_00511440.map
+#else
+#define NEXT_MODE D_005363C0
+#define NEXT_MAP D_005363C4
+#endif
+
 void mode_movie_next_mode(void) {
-    switch (D_005363C0) {
+    switch (NEXT_MODE) {
+#ifndef VERSION_SCPS_15025
     case 0:
         mode_request(0);
         return;
+#endif
     case 1:
         mode_request(1);
         return;
     case 3:
-        map_request(D_005363C4);
+        map_request(NEXT_MAP);
         mode_request(3);
         return;
     case 12:
-        map_request(D_005363C4);
+        map_request(NEXT_MAP);
         mode_request(0xC);
         return;
     case 2:
-        D_003B20A0.unk84 = D_005363C4;
+        D_003B20A0.unk84 = NEXT_MAP;
         mode_request(2);
         return;
+#ifndef VERSION_SCPS_15025
     case 11:
         movie_select(0);
         movie_set_next(1, 0);
         mode_request(0xB);
         return;
+#endif
     default:
         return;
     }
@@ -99,8 +116,10 @@ void mode_movie_update(void) {
             }
             if (D_00534804 == 0) {
                 background_color_set(0xFF, 0xFF, 0xFF, 0x80);
+#ifndef VERSION_SCPS_15025
             } else {
                 background_color_set(0, 0, 0, 0x80);
+#endif
             }
         }
         if (movie_state() == 0) {

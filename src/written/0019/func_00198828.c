@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
@@ -16,7 +17,7 @@ void *memset(void *, s32, u32);
 void func_0019A758(u8 *, s32, f32, f32, f32, f32, f32, s128, s32);
 s32 sound_play(s32);
 void sound_set_volume(s32, f32);
-s32 func_002243B0(s128, s128, s32, s32);
+TYPE_BY_VERSION(s32, void) func_002243B0(s128, s128, s32, s32);
 s32 player_new_gadget_slot(void);
 f32 player_new_gadget_fade(void);
 extern u8 D_00534660[];

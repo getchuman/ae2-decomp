@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -34,7 +35,7 @@ void rope_create(s32 arg0) {
     value1 = M2C_FIELD((void *)D_0051C510, s128 *, 0);
     player_pack_free(value1);
     func_001C9D20();
-    memory_clear_inline(arg0, 0x450);
+    memory_clear_inline(arg0, BY_VERSION(0x450, 0x440));
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 0x264) = -1;
     M2C_FIELD(arg0, s32 *, 0x260) = -1;
@@ -52,15 +53,15 @@ void rope_create(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x60) = temp_v0;
     camera_switch(temp_v0, 0.0f, 0);
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x420) = 1;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x420, 0x410)) = 1;
     func_00262B50(arg0);
-    M2C_FIELD(arg0, s32 *, 0x424) = 0;
-    M2C_FIELD(arg0, s32 *, 0x438) = 4;
-    M2C_FIELD(arg0, s32 *, 0x42C) = 0x64;
-    M2C_FIELD(arg0, s32 *, 0x43C) = 6;
-    M2C_FIELD(arg0, s32 *, 0x440) = 4;
-    M2C_FIELD(arg0, s32 *, 0x428) = 0;
-    M2C_FIELD(arg0, s32 *, 0x430) = 0;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x424, 0x414)) = 0;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x438, 0x428)) = 4;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x42C, 0x41C)) = 0x64;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x43C, 0x42C)) = 6;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x440, 0x430)) = 4;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x428, 0x418)) = 0;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x430, 0x420)) = 0;
     func_001B85E0(0, 0);
     channel_close(0);
     channel_play(0, 0x33, 0);

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 HandleWide WinAllocLocalMem(s32, s32);
@@ -28,8 +29,8 @@ void WinProcRope(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     case 2: {
         HandleWide h;
         s32 n;
-        h = WinAllocLocalMem((s32) &a, 0x450);
-        n = win_memory_checked((s32) &h, (s32) D_0051B9F0, 0x2C3D, (s32) D_0051C530);
+        h = WinAllocLocalMem((s32) &a, BY_VERSION(0x450, 0x440));
+        n = win_memory_checked((s32) &h, (s32) D_0051B9F0, BY_VERSION(0x2C3D, 0x2B79), (s32) D_0051C530);
         D_0053564C = n;
         rope_create(n);
         M2C_FIELD(n, s32 *, 0) = 0;

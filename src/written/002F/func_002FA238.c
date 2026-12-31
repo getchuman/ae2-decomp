@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "float_minmax.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. A record is StageRecord of stage_entry.h with the names of
    its last fields. */
@@ -154,6 +155,9 @@ void stage_background_set_size(s32, s32);
 
 extern Kind D_004D6DE0[];
 extern VecUnion D_00522370[];
+#ifdef VERSION_SCPS_15025
+extern s32 D_003E01C4[];
+#endif
 
 /* Gives all pictures the same grade. */
 static inline void cells_reset(Cell *cells, s32 grade) {
@@ -162,6 +166,34 @@ static inline void cells_reset(Cell *cells, s32 grade) {
     for (i = 11; i >= 0; i--) {
         cells[i].grade = grade;
     }
+}
+
+s32 func_002FB100(s32, s32);
+s32 func_002FB200(s32, s32);
+
+/* Together with the function after it: alone, the assembler of the time writes a wrong first word for a store in the Japanese version of that one. */
+s32 func_002FA1A8(void) {
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_v0;
+    var_s2 = 2;
+loop_1:
+    temp_v0 = func_002FB100(var_s2, 0);
+    for (var_s0 = 0; var_s0 < temp_v0; var_s0++) {
+        var_v0 = func_002FB200(var_s2, var_s0);
+        if (var_v0 == 1) {
+            goto block_7;
+        }
+    }
+block_5:
+    var_s2 += 1;
+    if (var_s2 < 0x1E) {
+        goto loop_1;
+    }
+    var_v0 = 0;
+block_7:
+    return var_v0;
 }
 
 /* One step of the menu with the pages of stage pictures. Returns 1 when it is left. */
@@ -335,9 +367,18 @@ s32 func_002FA238(Menu *self) {
     case 12: {
         s32 moved = 0;
         s32 turned = 0;
+#ifdef VERSION_SCPS_15025
+        s32 busy;
+#endif
 
         func_00301320(self, 0);
-        if (!func_002FE190(self) && func_00335098(self->page->picture) && func_00335098(self->page->motion)) {
+#ifdef VERSION_SCPS_15025
+        if ((D_003E01C4[0] & 8) && func_00335098(self->page->picture) && func_00335098(self->page->motion)) {
+            func_JP_002F73C0(self);
+        }
+        busy = func_002FE190(self);
+#endif
+        if (!BY_VERSION(func_002FE190(self), busy) && func_00335098(self->page->picture) && func_00335098(self->page->motion)) {
             f32 turn;
             f32 way = func_00333B88(func_0032F268());
 

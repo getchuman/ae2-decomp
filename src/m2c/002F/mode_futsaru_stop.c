@@ -14,6 +14,11 @@ s32 sound_bank_close(s32);
 void channel_close(s32);
 void channel_stop(s32);
 void func_001D3BF0(void);
+#ifdef VERSION_SCPS_15025
+void func_001DB7F0(void);
+void gmf_free(void);
+void path_points_free(void);
+#endif
 void func_001DA120(void);
 void func_001DAA38(void);
 void func_00200048(void);
@@ -79,7 +84,14 @@ void mode_futsaru_stop(void) {
     func_001DA120();
     func_001DAA38();
     func_00200048();
+#ifdef VERSION_SCPS_15025
+    func_001DB7F0();
+#endif
     func_001D3BF0();
+#ifdef VERSION_SCPS_15025
+    gmf_free();
+    path_points_free();
+#endif
     func_0027A068(0x100000);
     func_00238510();
     saru_radar_send_close();

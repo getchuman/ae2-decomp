@@ -5,6 +5,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 
 extern M2C_UNK D_003EE850[];
@@ -14,7 +15,7 @@ void func_00219C68(s32 arg0) {
     VecUnion v_;
     Sprite *temp_v0;
 
-    if (M2C_FIELD(arg0, u16 *, 0x4EE) != 1) {
+    if (M2C_FIELD(arg0, u16 *, BY_VERSION(0x4EE, 0x4DC)) != 1) {
         v_.v = vec_sub(M2C_FIELD((void *)D_003EE850, s128 *, 0), M2C_FIELD(arg0, s128 *, 0x480));
         v_.v = vec_scale(v_.v, D_005352EC);
         M2C_FIELD(arg0, s128 *, 0x480) = vec_add(M2C_FIELD(arg0, s128 *, 0x480), v_.v);

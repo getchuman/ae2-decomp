@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 strcmp(s32, s32);
 extern M2C_UNK D_004E73D0[];
@@ -56,21 +57,21 @@ void func_00125810(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD((var_s0 + var_s3), s8 *, 0x121) = var_s1;
     }
     if (strcmp(var_s2, (s32) (void *)D_004E73F0) == 0) {
-        M2C_FIELD((var_s0 + var_s3), s8 *, 0x13B) = var_s1;
+        M2C_FIELD((var_s0 + var_s3), s8 *, BY_VERSION(0x13B, 0x138)) = var_s1;
     }
     if (strcmp(var_s2, (s32) (void *)D_00534168) == 0) {
-        M2C_FIELD((var_s0 + var_s3), s8 *, 0x140) = var_s1;
+        M2C_FIELD((var_s0 + var_s3), s8 *, BY_VERSION(0x140, 0x13D)) = var_s1;
     }
     if (strcmp(var_s2, (s32) (void *)D_00534170) == 0) {
-        M2C_FIELD((var_s0 + var_s3), s8 *, 0x14A) = var_s1;
+        M2C_FIELD((var_s0 + var_s3), s8 *, BY_VERSION(0x14A, 0x147)) = var_s1;
     }
     if (strcmp(var_s2, (s32) (void *)D_00534178) == 0) {
-        M2C_FIELD((var_s0 + var_s3), s8 *, 0x14B) = var_s1;
+        M2C_FIELD((var_s0 + var_s3), s8 *, BY_VERSION(0x14B, 0x148)) = var_s1;
     }
     if (strcmp(var_s2, (s32) (void *)D_00534180) == 0) {
-        M2C_FIELD((var_s0 + var_s3), s8 *, 0x14C) = var_s1;
+        M2C_FIELD((var_s0 + var_s3), s8 *, BY_VERSION(0x14C, 0x149)) = var_s1;
     }
     if (strcmp(var_s2, (s32) (void *)D_00534188) == 0) {
-        M2C_FIELD((var_s0 + var_s3), s8 *, 0x14D) = var_s1;
+        M2C_FIELD((var_s0 + var_s3), s8 *, BY_VERSION(0x14D, 0x14A)) = var_s1;
     }
 }

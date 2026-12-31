@@ -1,12 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "game.h"
+#ifdef VERSION_SCPS_15025
+#include "player_values.h"
+#define player_init_values player_values_set
+#endif
 
 void func_0019A6E0(s32, f32);
 void func_001AD330(s32, s128, s32, s32);
 void gadgets_reset(void);
 void water_net_set_texture(void);
+#ifndef VERSION_SCPS_15025
 void player_init_values(s32);
+#endif
 s128 player_message(s32, s32, s128);
 void player_update(s32);
 void player_init_model(s32);
@@ -17,7 +23,12 @@ void player_stop_sounds(void);
 void player_set_face(s32);
 s32 memset(s32, s32, s32);
 extern M2C_UNK D_004D4220[];
+#ifdef VERSION_SCPS_15025
+extern u8 D_JP_005109A7;
+#define D_0053592F D_JP_005109A7
+#else
 extern u8 D_0053592F;
+#endif
 extern s32 D_0053595C;
 
 s128 player_create(s128 arg0, s128 arg1, s128 arg2, s32 arg3) {

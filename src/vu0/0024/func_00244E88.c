@@ -5,6 +5,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -208,7 +209,7 @@ void func_00244E88(State *state) {
     if (state->done == 0) {
         if (state->index == 1) {
             if (!hidden) {
-                Icon *icon = (Icon *) func_00224510(0x58);
+                Icon *icon = (Icon *) func_00224510(BY_VERSION(0x58, 0x57));
                 Sprite *sprite;
                 VecUnion at;
 

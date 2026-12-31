@@ -1,5 +1,6 @@
 #include "common.h"
 #include "globals/D_003E0660.h"
+#include "version.h"
 
 typedef struct {
     u8 pad0[0x98C];
@@ -88,13 +89,13 @@ s32 func_002FEFC8(Album *self, s32 kind) {
         }
         break;
     case 6:
-        for (i = 0; i < 26; i++) {
+        for (i = 0; i < BY_VERSION(26, 23); i++) {
             if (D_003E0660.finds.unkD1[i]) {
                 count++;
             }
         }
         self->counts[6] = count;
-        grade = count / 26;
+        grade = count / BY_VERSION(26, 23);
         if (grade > 1) {
             grade = 1;
         }

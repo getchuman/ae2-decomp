@@ -7,6 +7,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 s128 func_0019B5B0(s32);
 f32 func_0019B638(s32);
@@ -28,7 +29,11 @@ static inline void set_uv(Sprite *s, u16 x, u16 y, u16 w, u16 h) {
     s->unk86 = h * 0x10;
 }
 
+#ifdef VERSION_SCPS_15025
+void func_001BE8F8(s32 arg0, Row *rows, s32 arg2, f32 fparg1) {
+#else
 void func_001BE8F8(s32 arg0, Row *rows, s32 arg2, f32 fparg0, f32 fparg1) {
+#endif
     s32 highlight;
     f32 temp_f20;
     f32 temp_f23;
@@ -71,7 +76,7 @@ void func_001BE8F8(s32 arg0, Row *rows, s32 arg2, f32 fparg0, f32 fparg1) {
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.0f, 0.0f, 0.0f);
         set_uv(sprite, texture->x, texture->y, texture->w, texture->h);
         ((VecUnion *) &sprite->unk30)->v = vec_set((s16) texture->w * 0.001953125f * scale, (s16) texture->h * 0x1.249248p-9f * scale, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk10)->v = vec_set(fparg0, fparg1 + (rows[i].y - fparg1) * scale + temp_f23, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk10)->v = vec_set(BY_VERSION(fparg0, 0.5f), fparg1 + (rows[i].y - fparg1) * scale + temp_f23, 0.0f, 0.0f);
     }
     if (highlight != 0) {
         cursor = D_0054A8D0.frame * 8;

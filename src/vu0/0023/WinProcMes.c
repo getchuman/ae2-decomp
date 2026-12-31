@@ -1,6 +1,8 @@
 #include "common.h"
+#include "version.h"
 #include "float_minmax.h"
 #include "handle.h"
+#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
@@ -11,7 +13,11 @@ typedef struct Mes {
     void (*step)(struct Mes *);
     void (*unk4)(struct Mes *);
     void (*unk8)(struct Mes *, s32);
+#ifdef VERSION_SCPS_15025
+    void (*unkC)(struct Mes *, s32, s32, s32);
+#else
     void (*unkC)(struct Mes *, s32, s32, s32, s32);
+#endif
     Handle window;
     u8 pad20[0x10];
     VecUnion name;
@@ -40,10 +46,14 @@ typedef struct Mes {
     VecUnion color;
     VecUnion unk220;
     VecUnion unk230;
+#ifdef VERSION_SCPS_15025
+    u8 pad240[0x10];
+#else
     u8 pad240[0x5244];
     s8 unk5484;
     u8 pad5485[0xB];
     VecUnion zoom;
+#endif
 } Mes;
 
 typedef struct {
@@ -65,7 +75,11 @@ Handle WinGetSpBMP(Handle);
 s32 WinPostMsg(Handle *, s128, s32, s128);
 s32 WinProcDef(Handle *, s128, s32, s128);
 void WinSetPos(Handle *, s128);
+#ifdef VERSION_SCPS_15025
+void CMesWin_OnGetTexInfo(Mes *, s32, s32, s32);
+#else
 void CMesWin_OnGetTexInfo(Mes *, s32, s32, s32, s32);
+#endif
 s32 func_0018C860(s32, s32, s128);
 s32 sound_play(s32);
 s128 func_0020BF90(s128, s128, s128);
@@ -78,7 +92,9 @@ void func_002364A8(Mes *);
 void func_00236CB8(Mes *);
 void mes_3d_cont_command(Mes *, s32, s32);
 void mes_update_text(Mes *, s128);
+#ifndef VERSION_SCPS_15025
 void mes_create(Mes *);
+#endif
 void func_00239680(Mes *, s128);
 void mes_effect_shot_zoom(Mes *);
 void mes_effect_fade_out(Mes *, s128);
@@ -112,21 +128,68 @@ extern const char D_00518FE0[];
 extern Name D_00519000[];
 extern VecUnion D_0048C190[], D_0048C1D0[], D_00519010[], D_00519020[], D_00519030[], D_00519040[], D_00519080[], D_00519090[];
 
+#ifdef VERSION_SCPS_15025
+Handle window_none(void);
+void func_00235EE8(s32);
+void func_00237130(void *);
+#endif
+
 /* The window of a message: the text, the picture of who speaks and its layers. */
 s32 WinProcMes(Handle window, s128 message, s32 kind, s128 value) {
-    switch (win_message_id(&window, D_0048BDF0, message, kind, 29)) {
+    switch (win_message_id(&window, D_0048BDF0, message, kind, BY_VERSION(29, 20))) {
     case 2: {
-        Mes *self = win_memory_checked(WinAllocLocalMem(window, 0x54A0), D_00535528, 0x557, D_00518FD0);
+        Mes *self = win_memory_checked(WinAllocLocalMem(window, sizeof(Mes)), D_00535528, BY_VERSION(0x557, 0x476), D_00518FD0);
+#ifdef VERSION_SCPS_15025
+        f32 zero;
+#endif
 
-        memory_clear(self, 0x54A0);
+        memory_clear(self, sizeof(Mes));
         self->step = func_00236CB8;
+#ifdef VERSION_SCPS_15025
+        M2C_FIELD(self, f32 *, 0x50) = 0.0f;
+#endif
         self->unk4 = func_002364A8;
         self->unk8 = func_00236338;
         self->unkC = CMesWin_OnGetTexInfo;
+#ifdef VERSION_SCPS_15025
+        zero = M2C_FIELD(self, f32 *, 0x50);
+#endif
         self->window = window;
+#ifdef VERSION_SCPS_15025
+        M2C_FIELD(self, s32 *, 0x4C) = 0;
+        M2C_FIELD(self, s128 *, 0x60) = vec_set(zero, zero, zero, zero);
+        M2C_FIELD(self, s32 *, 0x118) = 0x5555;
+        M2C_FIELD(self, s128 *, 0x210) = vec_splat(128.0f);
+        M2C_FIELD(self, s16 *, 0x80) = 0;
+        M2C_FIELD(self, s16 *, 0x82) = 0;
+        M2C_FIELD(self, f32 *, 0xA0) = 1.0f;
+        M2C_FIELD(self, f32 *, 0x9C) = 1.0f;
+        M2C_FIELD(self, s16 *, 0x86) = 0;
+        M2C_FIELD(self, s16 *, 0x84) = 0;
+        M2C_FIELD(self, s16 *, 0x112) = 0;
+        M2C_FIELD(self, s32 *, 0x114) = 0;
+        M2C_FIELD(self, s16 *, 0x160) = 0;
+        M2C_FIELD(self, s16 *, 0x88) = 0;
+        M2C_FIELD(self, s16 *, 0x8C) = 0;
+        M2C_FIELD(self, s16 *, 0x8E) = 0;
+        M2C_FIELD(self, s16 *, 0x90) = 0;
+        M2C_FIELD(self, s16 *, 0x92) = 0;
+        M2C_FIELD(self, s16 *, 0x8A) = 0;
+        func_00237130(self);
+        func_00235EE8((s32) self);
+        M2C_FIELD(self, f32 *, 0x1A0) = 1.0f;
+        M2C_FIELD(self, s32 *, 0x1A8) = -1;
+        M2C_FIELD(self, Handle *, 0x1B0) = window_none();
+        M2C_FIELD(self, s128 *, 0x1C0) = vec_set(0.12f, -0.29f, zero, zero);
+        M2C_FIELD(self, Handle *, 0x1D0) = M2C_FIELD(self, Handle *, 0x1E0) = M2C_FIELD(self, Handle *, 0x1F0) = window_none();
+        M2C_FIELD(self, s16 *, 0x200) = 0;
+        M2C_FIELD(self, s16 *, 0x202) = 0;
+#else
         mes_create(self);
+#endif
         return WinProcDef(&window, message, kind, value);
     }
+#ifndef VERSION_SCPS_15025
     case 28: {
         Mes *self = WinGetLocalMem(window);
         VecUnion name;
@@ -141,6 +204,7 @@ s32 WinProcMes(Handle window, s128 message, s32 kind, s128 value) {
         func_0023A290(self);
         break;
     }
+#endif
     case 3: {
         Mes *self = WinGetLocalMem(window);
         VecUnion data;
@@ -159,7 +223,11 @@ s32 WinProcMes(Handle window, s128 message, s32 kind, s128 value) {
         b = data.w[1];
         c = data.w[2];
         if (self->unk90 == 1) {
+#ifdef VERSION_SCPS_15025
+            self->unkC(self, a, b, c);
+#else
             self->unkC(self, a, b, c, 0);
+#endif
         }
         break;
     }
@@ -214,7 +282,9 @@ s32 WinProcMes(Handle window, s128 message, s32 kind, s128 value) {
         if (window_exists(WinGetSpBMP(window))) {
             WinPostMsg(&window, D_00519030[0].v, 6, (s128) 0);
         }
+#ifndef VERSION_SCPS_15025
         mes_update(self);
+#endif
         return WinProcDef(&window, message, kind, value);
     }
     case 5: {
@@ -384,6 +454,7 @@ s32 WinProcMes(Handle window, s128 message, s32 kind, s128 value) {
         }
         break;
     }
+#ifndef VERSION_SCPS_15025
     case 20:
         mes_iso_8859_1(WinGetLocalMem(window), value);
         break;
@@ -413,6 +484,7 @@ s32 WinProcMes(Handle window, s128 message, s32 kind, s128 value) {
     case 27:
         mes_effect_shot_zoom(WinGetLocalMem(window));
         break;
+#endif
     }
     return WinProcDef(&window, message, kind, value);
 }

@@ -2,6 +2,7 @@
 #include "float_minmax.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 s32 heap_alloc(s32, s32, s32);
 s32 func_001BB2A8(s32);
 s32 func_001BB350(void);
@@ -26,11 +27,11 @@ extern M2C_UNK D_005E0E50[];
 void func_0032F4A8(s32 flags) {
     int i, count = 0;
     void *state;
-    state = D_00535EC0 = (void *)heap_alloc(0xA10, (s32)D_00535E88, D_0053479C);
+    state = D_00535EC0 = (void *)heap_alloc(BY_VERSION(0xA10, 0xA00), (s32)D_00535E88, D_0053479C);
     STATE(0x20) = flags;
     STATE(0x14) = 0;
     STATE(0x10) = 0;
-    STATE(0xA00) = 0;
+    STATE(BY_VERSION(0xA00, 0x9F0)) = 0;
     M2C_FIELD(state, f32 *, 8) = 0.0f;
     M2C_FIELD(state, f32 *, 0xC) = 0.0f;
     M2C_FIELD(state, f32 *, 0x1C) = 0.0f;

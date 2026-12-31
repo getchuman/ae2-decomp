@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 
 void menu_free(s32);
 void func_00221A08(s32);
@@ -10,8 +11,8 @@ void window_clear(void *);
 
 typedef struct {
     u8 unk0[0x10];
-    s8 kinds[0x800];
-    s32 ids[0x800];
+    s8 kinds[BY_VERSION(0x800, 0x400)];
+    s32 ids[BY_VERSION(0x800, 0x400)];
     HandleBits slots[1];
 } Pool;
 extern Pool D_005C2720;

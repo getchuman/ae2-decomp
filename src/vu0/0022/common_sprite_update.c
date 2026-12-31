@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "handle.h"
+#include "version.h"
 
 s128 func_0019B5B0(s32);
 f32 func_0019B638(s32);
@@ -58,6 +59,7 @@ void func_0026AA20(s32, s128);
 void sprite_window_set_place(s32, s128);
 void sprite_window_set_depth(s32, f32);
 void func_0026A3F8(s32, s32);
+void func_0026A390(s32, s32);
 void func_0026B490(void *);
 void func_0026B508(void *);
 void common_sprite_send_fade_in_pointer(void *);
@@ -69,7 +71,7 @@ void WinProcCommonSprite(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     case 2: {
         s32 n;
         h = WinAllocLocalMem(a, 0x70);
-        n = win_memory_checked((s32) &h, (s32) D_00535420, 0x5DC, (s32) D_005181C0);
+        n = win_memory_checked((s32) &h, (s32) D_00535420, BY_VERSION(0x5DC, 0x5B2), (s32) D_005181C0);
         memory_clear(n, 0x70);
         M2C_FIELD(n, s32 *, 0) = 0;
         M2C_FIELD(n, f32 *, 4) = 0.0f;
@@ -143,7 +145,7 @@ void WinProcCommonSprite(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         s32 n = WinGetLocalMem(a);
         VecUnion v;
         v.v = arg3;
-        func_0026A3F8(n + 0x20, (u16) v.w[0]);
+        BY_VERSION(func_0026A3F8, func_0026A390)(n + 0x20, (u16) v.w[0]);
         break;
     }
     case 6: {

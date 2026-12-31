@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "screen_point.h"
 #include "pair64.h"
+#include "version.h"
 
 s32 window_exists(s32);
 s32 win_memory_checked(s32, s32, s32, s32);
@@ -16,7 +17,7 @@ s32 AutoModel_IsClipIn(void *arg0) {
     Thing *r;
     h = *(Pair64 *) arg0;
     window_exists((s32) &h);
-    r = (Thing *) win_memory_checked((s32) &h, (s32) D_005172C8, 0xC84, (s32) D_00517300);
+    r = (Thing *) win_memory_checked((s32) &h, (s32) D_005172C8, BY_VERSION(0xC84, 0xBE1), (s32) D_00517300);
     r->point.v = screen_point(mat_apply(r->m, vec_unit_w()));
     if (r->point.w[0] != 0 && r->point.w[1] != 0) return 1;
     return 0;

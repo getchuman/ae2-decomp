@@ -5,6 +5,7 @@
 
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 f32 float_cos(f32);
 s32 texture_find_text(s32);
@@ -19,8 +20,8 @@ void func_001C05C0(void) {
     f32 y;
     Sprite *sprite;
 
-    if (D_0054A8E0[0] >= 0x3C) {
-        if (D_0054A8E0[0] == 0x3C) {
+    if (D_0054A8E0[0] >= BY_VERSION(0x3C, 0xE6)) {
+        if (D_0054A8E0[0] == BY_VERSION(0x3C, 0xE6)) {
             D_0053648C = 1.0f;
         }
         D_0053648C *= 0.9f;

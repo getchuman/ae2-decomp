@@ -38,7 +38,9 @@ block_4:
     voBufDecCount((s32) (void *)D_003DF5C0);
     return;
 block_8:
+#ifndef VERSION_SCPS_15025
     D_005363FC += 1;
+#endif
 block_9:
     return;
 }

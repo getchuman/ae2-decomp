@@ -3,6 +3,7 @@
 #include "packed_halves.h"
 
 #include "vu0.h"
+#include "version.h"
 s32 map_find_hulls(s128, f32, s32, s32, s32);
 s32 map_hit_line(s128, s128, s32, s32, s32, s32);
 s32 func_001DB9E0(s32);
@@ -62,11 +63,13 @@ s32 monkey_banana_start(s32 arg0) {
     packed_upper_to(high, high);
     packed_join_to(high, high, low);
     if (map_hit_line(temp_v0, vec_sub(temp_v0, high), (s32) (sp + 0x100), (s32) (sp + 0x110), 7, 0) == 2) {
+#ifndef VERSION_SCPS_15025
         s128 hit = M2C_MEMBER(sp, s128 *, 0x100);
+#endif
         if (temp_s0 != NULL) {
-            M2C_MEMBER(temp_s0, s128 *, 0) = hit;
+            M2C_MEMBER(temp_s0, s128 *, 0) = BY_VERSION(hit, M2C_MEMBER(sp, s128 *, 0x100));
         }
-        var_a0x = region_find(temp_s1, hit);
+        var_a0x = region_find(temp_s1, BY_VERSION(hit, M2C_MEMBER(sp, s128 *, 0x100)));
     } else {
         var_a0x = 0;
     }

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 s32 window_exists(s32);
@@ -34,7 +35,7 @@ void WinProcDance(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     switch (win_message_id((s32) &a, (s32) D_003EE2F0, arg1, arg2, 7)) {
     case 2: {
         h = WinAllocLocalMem(a, 0x340);
-        dance_create(win_memory_checked((s32) &h, (s32) D_005136C0, 0x1479, (s32) D_00513F08));
+        dance_create(win_memory_checked((s32) &h, (s32) D_005136C0, BY_VERSION(0x1479, 0x13D9), (s32) D_00513F08));
         break;
     }
     case 0: {
@@ -79,7 +80,7 @@ void WinProcDance(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         p = n + 0x1E0;
         window_exists(p);
         if (M2C_FIELD(n, s32 *, 0x1D0) == 1) {
-            h = sprite_window_make_picture(func_00224510(v.w[0] == 1 ? 0x76 : 0x77));
+            h = sprite_window_make_picture(func_00224510(v.w[0] == 1 ? BY_VERSION(0x76, 0x75) : BY_VERSION(0x77, 0x76)));
             M2C_FIELD(n, Handle *, 0x1E0) = h;
             func_00214458(p);
         } else {

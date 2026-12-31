@@ -17,9 +17,11 @@ s32 script_exit_rdemo(void) {
         player_freeze(0);
         func_0019A748(1);
     }
+#ifndef VERSION_SCPS_15025
     if ((func_0018EBE0() == 0xD) || (func_0018EBE0() == 0xE) || (func_0018EBE0() == 0x11)) {
         camera_switch(-2, 0.0f, 0);
     }
+#endif
     player_set_visible(1);
     cinema_bars_hide();
     mecha_info_make();

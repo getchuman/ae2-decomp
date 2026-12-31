@@ -13,12 +13,12 @@ extern s32 D_005351E8;
 extern s32 D_005351F8;
 extern M2C_UNK D_00535220[];
 
+typedef struct { s32 count; s32 pad[3]; s128 v[64]; } Side;
+typedef struct { u8 pad[0x11090]; Side sides[2]; } Big;
 void dvt_create(void *arg0) {
     s32 n;
     s32 var_a1;
     s32 var_s3;
-    void *var_a0;
-    void *var_a2;
     void *var_s0;
     void *var_s1;
     var_s0 = arg0 + 0x11030;
@@ -37,16 +37,14 @@ void dvt_create(void *arg0) {
     }
     M2C_MEMBER(arg0, s32 *, 0x11070) = 0;
     M2C_MEMBER(arg0, Handle *, 0x11080) = window_none();
-    n = 0;
-    var_a2 = arg0 + 0x11090;
-    for (; n < 2; n++) {
-        M2C_MEMBER(var_a2, s32 *, 0) = 0;
-        var_a0 = var_a2 + 0x10;
+    for (n = 0; n < 2; n++) {
+        Side *side = &((Side *) (arg0 + 0x11090))[n];
+        side->count = 0;
         for (var_a1 = 0; var_a1 < 64; var_a1++) {
-            M2C_MEMBER(var_a0, s128 *, 0) = (s128) M2C_MEMBER((void *)D_005131D0, s128 *, 0);
-            var_a0 += 0x10;
+            side->v[var_a1] = *(s128 *) D_005131D0;
         }
-        var_a2 += 0x410;
     }
+#ifndef VERSION_SCPS_15025
     M2C_MEMBER(arg0, s32 *, 0x11930) = 0;
+#endif
 }

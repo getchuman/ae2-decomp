@@ -18,6 +18,8 @@ s128 func_001446F8(void) {
     func_0013B4C0(temp_s0, 4);
     func_0013B560(temp_s0, M2C_FIELD(temp_v0, f32 *, 0x10));
     func_0013B578(temp_s0, M2C_FIELD(temp_v0, f32 *, 0x14));
+#ifndef VERSION_SCPS_15025
     player_stop_damage();
+#endif
     return M2C_FIELD(temp_v0, s128 *, 0x400);
 }

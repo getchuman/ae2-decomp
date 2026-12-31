@@ -17,6 +17,9 @@ M2C_UNK objects_draw(s32, s32);
 M2C_UNK cameras_update();
 M2C_UNK effects_message();
 M2C_UNK func_002F8B28();
+#ifdef VERSION_SCPS_15025
+void func_001DBB48(s32);
+#endif
 M2C_UNK stage_draw();
 M2C_UNK model_queue_draw();
 M2C_UNK depth_list_draw_number(s32);
@@ -33,6 +36,9 @@ void mode_futsaru_update(void) {
         effects_message(5);
     }
     objects_update();
+#ifdef VERSION_SCPS_15025
+    func_001DBB48(0);
+#endif
     cameras_update();
     func_002F8B28();
     objects_draw(0, 0);

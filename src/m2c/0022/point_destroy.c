@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 void menu_free(s32);
 void func_00221E20(s32);
@@ -12,7 +13,7 @@ void point_destroy(s32 arg0) {
     s32 temp_s0;
     s32 var_s2;
 
-    temp_s0 = arg0 + 0x3730;
+    temp_s0 = arg0 + BY_VERSION(0x3730, 0xBF0);
     if (window_exists(temp_s0) == 1) {
         func_002261A8(temp_s0);
     }

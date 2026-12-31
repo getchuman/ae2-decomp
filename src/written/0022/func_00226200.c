@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 void mat_from_angles(s32, s128);
 s128 dvt_send_read_value(s128, s128, s128);
@@ -38,8 +39,8 @@ void func_00226200(u8 *item) {
     }
 
     memory_clear((s32)(sp + 0xA0), 0x140);
-    M2C_FIELD(sp, s32 *, 0xE4) = model_find(M2C_FIELD(item, s128 *, 0x3740));
-    M2C_FIELD(sp, s32 *, 0xE0) = motion_find(M2C_FIELD(item, s128 *, 0x3750));
+    M2C_FIELD(sp, s32 *, 0xE4) = model_find(M2C_FIELD(item, s128 *, BY_VERSION(0x3740, 0xC00)));
+    M2C_FIELD(sp, s32 *, 0xE0) = motion_find(M2C_FIELD(item, s128 *, BY_VERSION(0x3750, 0xC10)));
     M2C_FIELD(sp, s32 *, 0xE8) = 0;
     mat_copy(sp + 0xA0, sp + 0x40);
     M2C_FIELD(sp, s32 *, 0xEC) = 1;

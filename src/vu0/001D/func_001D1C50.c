@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -78,7 +79,7 @@ s32 biggun_step(s32 arg0, s32 arg1) {
         end = vec_add(ray[0], vec_scale(ray[1], 300.0f));
         if (M2C_FIELD(arg1, s32 *, 0x4C) == 0xB4) {
             M2C_FIELD(arg1, s32 *, 0x38) = beam(D_005032C0, ray[0], ray[1]);
-            M2C_FIELD(arg1, s32 *, 0x3C) = beam(D_005032D0, mid, ray[1]);
+            M2C_FIELD(arg1, s32 *, 0x3C) = beam(D_005032D0, mid, BY_VERSION(ray[1], ((VecUnion *) &ray[1])->v));
             sound_stop(M2C_FIELD(arg1, s32 *, 0x40));
             sound_play(0x2197);
             M2C_FIELD(arg1, s32 *, 0x40) = sound_play(0x2464);

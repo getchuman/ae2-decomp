@@ -9,6 +9,6 @@
     "SCES_511.03": {"label": "PAL (Italian)", "tag": "IT", "sha1": null},
     "SCES_511.04": {"label": "PAL (German)", "tag": "DE", "sha1": null},
     "SCES_511.05": {"label": "PAL (Spanish)", "tag": "ES", "sha1": null},
-    "SCPS_150.25": {"label": "NTSC-J", "tag": "JP", "sha1": null}
+    "SCPS_150.25": {"label": "NTSC-J", "tag": "JP", "sha1": "8e498fe5bdf51de87acfe93dfa724ed90df11124"}
   }
 }

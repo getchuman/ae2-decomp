@@ -1,5 +1,6 @@
 #include "common.h"
 #include "handle.h"
+#include "version.h"
 
 void pack_free(s128);
 void scene_stop(s32);
@@ -21,7 +22,7 @@ void WinProcGameOver(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     switch (win_message_id((s32) &a, (s32) D_004CB900, arg1, arg2, 3)) {
     case 2: {
         HandleWide h = WinAllocLocalMem((s32) &a, 0x2F0);
-        game_over_create(win_memory_checked((s32) &h, (s32) D_0051D040, 0x5B5, (s32) D_0051D260));
+        game_over_create(win_memory_checked((s32) &h, (s32) D_0051D040, BY_VERSION(0x5B5, 0x582), (s32) D_0051D260));
         break;
     }
     case 0:

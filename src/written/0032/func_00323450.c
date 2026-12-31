@@ -1,6 +1,8 @@
 #include "common.h"
 
 void func_001940C0(s128, f32, f32);
+void func_00194018(s128, f32, f32);
+f32 func_00197890(s128);
 void func_001945A0(s128);
 void func_00194860(s128, s32, s32);
 void func_001948F8(s128, s32, s32);
@@ -42,7 +44,11 @@ void func_00323450(int i) {
         func_001945A0(place->icons[i].handle);
         place = &D_00535A80[i].cards[func_00318088(D_004D9EC8[S.current])];
         card = place->icons[i].handle;
+#ifdef VERSION_SCPS_15025
+        func_00194018(card, 0.225f - func_00197890(card) * 0.8f + i * 0.5575f, 0.85f);
+#else
         func_001940C0(card, i * 0.565f + 0.225f, 0.86f);
+#endif
         func_00194948(card, 20);
         func_00194AB0(card);
         STEP = 2;

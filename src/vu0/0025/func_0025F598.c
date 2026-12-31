@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -13,7 +14,7 @@ typedef struct {
     u8 pad260[0x10];
     Handle at270[6];
     Handle at2D0[6];
-    Handle at330[6];
+    Handle at330[BY_VERSION(6, 5)];
     u8 pad390[0xB0];
     s32 unk440;
 } Panel;

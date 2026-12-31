@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -71,7 +72,9 @@ typedef struct {
     s32 unk524;
     s32 unk528;
     u8 pad52C[4];
+#ifndef VERSION_SCPS_15025
     s128 unk530;
+#endif
 } Menu; /* 0x540 */
 
 typedef struct {
@@ -121,7 +124,11 @@ s32 win_post(Handle, s128, s128);
 void func_0024C1C0(Handle *, s32);
 s128 window_rect(Handle);
 s128 window_inner_rect(Handle);
+#ifdef VERSION_SCPS_15025
+void func_0026A390(Handle, u16);
+#else
 void func_0026A3F8(Handle, s32);
+#endif
 void sprite_window_set_color(Handle, s128);
 void func_0026A5B0(Handle, s128, s32);
 void func_0026A688(Handle, s128);
@@ -139,6 +146,9 @@ void sprite_window_set_depth(Handle, f32);
 extern System D_003E0660;
 extern u8 D_0048CCB0[], D_0051A330[], D_0051A340[];
 extern VecUnion D_0048CF70[], D_0048CF80[], D_0048CF90[], D_0048CFA0[], D_0048CFB0[];
+#ifdef VERSION_SCPS_15025
+extern VecUnion D_JP_0046A010[], D_JP_0046A020[], D_JP_0046A030[];
+#endif
 extern VecUnion D_0051A320[], D_0051A350[], D_0051A360[], D_0051A370[], D_0051A380[], D_0051A390[], D_0051A3A0[], D_0051A3E0[], D_0051A3F0[];
 extern VecUnion D_0051A400[], D_0051A410[], D_0051A420[], D_0051A430[], D_0051A460[], D_0051A470[], D_0051A480[], D_0051A490[], D_0051A4A0[];
 extern VecUnion D_0051A4B0[], D_0051A4C0[], D_0051A4D0[], D_0051A4E0[], D_0051A4F0[];
@@ -169,7 +179,9 @@ s32 WinProcQuery(Handle window, s128 message, s32 kind, s128 value) {
         self->unk480 = 1;
         self->unk484 = 0;
         self->unk4C0 = self->unk4C4 = 0.8f;
+#ifndef VERSION_SCPS_15025
         self->unk530 = vec_set(-0.04f, 0.08f, 0.0f, 0.0f);
+#endif
         self->has_rows = 0;
         self->rows = 0;
         self->place = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
@@ -532,17 +544,25 @@ s32 WinProcQuery(Handle window, s128 message, s32 kind, s128 value) {
                     func_0026A710(yes);
                     func_0026B578(&yes, size->v);
                     func_0026A918(yes, 4, size->v);
-                    func_0026A3F8(yes, 1);
+                    BY_VERSION(func_0026A3F8, func_0026A390)(yes, 1);
                     func_0026AA20(no, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                 }
             } else if (self->kind == 0x19A) {
                 if (self->leaving == 1) {
                     s32 i;
 
+#ifdef VERSION_SCPS_15025
+                    mes_send_effect_fade_out(self->line[self->chosen], 0x5556, 0);
+#else
                     win_post(self->line[self->chosen], D_0051A3E0[0].v, 0);
+#endif
                     for (i = 0; i < self->lines; i++) {
                         if (self->chosen != i) {
+#ifdef VERSION_SCPS_15025
+                            mes_send_effect_fade_out(self->line[i], 0x5558, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+#else
                             win_post(self->line[i], D_0051A3F0[0].v, 0);
+#endif
                         }
                     }
                 }
@@ -554,7 +574,7 @@ s32 WinProcQuery(Handle window, s128 message, s32 kind, s128 value) {
                         Handle piece = self->row[self->chosen][i];
 
                         if (window_exists(piece)) {
-                            func_0026A3F8(piece, 1);
+                            BY_VERSION(func_0026A3F8, func_0026A390)(piece, 1);
                             if (self->unk488 == 0x21) {
                                 func_0026B578(&piece, vec_set(2.3f, 2.3f, 0.0f, 0.0f));
                                 func_0026B5F8(piece, vec_set(1.0f, 1.0f, 0.0f, 0.0f));
@@ -609,20 +629,35 @@ s32 WinProcQuery(Handle window, s128 message, s32 kind, s128 value) {
             common_sprite_send_set_pos(self->pointer, at);
         } else if (self->kind == 0x19A) {
             if (window_exists(self->line[self->chosen]) == 1) {
-                common_sprite_send_set_pos(self->pointer, vec_add(window_inner_rect(self->line[self->chosen]), self->unk530));
+                common_sprite_send_set_pos(self->pointer, vec_add(window_inner_rect(self->line[self->chosen]), BY_VERSION(self->unk530, D_0048CFB0[0].v)));
             }
         } else if (self->kind == 0x19B) {
             Handle piece = self->row[self->chosen][0];
 
             if (window_exists(piece) == 1) {
-                common_sprite_send_set_pos(self->pointer, vec_add(func_0026B370(piece), D_0048CFB0[0].v));
+                common_sprite_send_set_pos(self->pointer, vec_add(func_0026B370(piece), BY_VERSION(D_0048CFB0, D_JP_0046A010)[0].v));
             }
         }
+#ifdef VERSION_SCPS_15025
+        {
+#else
         if (self->time >= 11) {
+#endif
             s32 i;
 
             for (i = 0; i < 2; i++) {
                 if (D_005355D0[i] & self->unk486) {
+#ifdef VERSION_SCPS_15025
+                    Handle own;
+                    VecUnion area, corner;
+                    ScriptValue shift;
+
+                    own = func_00249260(window);
+                    area.v = window_rect(own);
+                    corner.v = vec_add(vec_set(area.f[0], area.f[1], 0.0f, 0.0f), vec_set(area.f[2], area.f[3], 0.0f, 0.0f));
+                    shift.q = D_005355D0[i] == 2 ? unit_w() : D_JP_0046A020[0].v;
+                    func_002243B0(vec_add(corner.v, shift.q), D_JP_0046A030[0].v, D_005355D0[i] == 2 ? 4 : 5, WinGetPriority(own) + 10);
+#else
                     Handle own;
                     VecUnion area, corner, shift, first, second;
                     ScriptValue up, down;
@@ -640,6 +675,7 @@ s32 WinProcQuery(Handle window, s128 message, s32 kind, s128 value) {
                     func_002243B0(vec_mul(vec_add(corner.v, shift.v), vec_set(1.0f, 1.0f, 1.0f, 1.0f)),
                         dvt_send_read_value(D_0051A4C0[0].v, D_0051A4D0[0].v, vec_set(1.0f, 1.0f, 0.0f, 1.0f)), D_005355D0[i] == 2 ? 4 : 5,
                         WinGetPriority(own) + 10);
+#endif
                 }
             }
         }

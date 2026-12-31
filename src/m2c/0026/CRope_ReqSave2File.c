@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 disc_path();
 M2C_UNK window_exists();
@@ -22,7 +23,7 @@ void CRope_ReqSave2File(s32 arg0) {
 
     temp_s0 = arg0 + 0xA0;
     window_exists(temp_s0);
-    temp_s1 = win_memory_checked(temp_s0, (void *)D_0051B9F0, 0x2B78, (void *)D_0051C478);
+    temp_s1 = win_memory_checked(temp_s0, (void *)D_0051B9F0, BY_VERSION(0x2B78, 0x2ABE), (void *)D_0051C478);
     sprintf(sp, (void *)D_0051C490);
     sprintf((sp + 0x80), (void *)D_005356C8, (void *)D_0051AE40, sp);
     temp_v0 = sceOpen(disc_path((sp + 0x80)), 0x202);

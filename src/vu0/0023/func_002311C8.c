@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -169,13 +170,13 @@ void func_002311C8(Body *body, Runner *self) {
 
         length.v = vec_distance(left.v, right.v);
         distance = length.f[0];
-        pause = self->unk30 != 0 ? 10 : 5;
+        pause = self->unk30 != 0 ? BY_VERSION(10, 33) : BY_VERSION(5, 20);
         if ((distance - 1.7f) * (self->unk7854 - 1.7f) < 0.0f && pause < D_003B20A0.frame - self->unk7850 && distance < 1.7f && self->unk38 == 0x406) {
             self->unk7850 = D_003B20A0.frame;
             self->unk7858 = 255;
             effect_make_turned(D_005187A0[0], vec_scale(vec_add(left.v, right.v), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), D_005354AC);
         } else {
-            self->unk7858 -= 0x100;
+            self->unk7858 -= BY_VERSION(0x100, 0x20);
         }
         self->unk7858 = int_clamp(self->unk7858, 0, 255);
         self->unk785C = int_clamp(self->unk785C, 0, 255);

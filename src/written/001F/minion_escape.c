@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 /* vec_distance_xz with the subtraction as a statement of its own, as vec_distance has it.
    matching device: only the number of statements differs; the helper of vu0.h gives another order at the comparison. */
 static inline s128 distance_xz(s128 a, s128 b) {
@@ -55,7 +56,7 @@ s32 minion_escape(void *obj) {
     }
     pos = s->pos;
     distance = low_float(distance_xz(pos, body_place(actor)));
-    if (distance < 2.0f ||
+    if (distance < BY_VERSION(2.0f, 1.0f) ||
         s->ticks > D_0053456C) {
         return func_001E76C0(obj);
     }

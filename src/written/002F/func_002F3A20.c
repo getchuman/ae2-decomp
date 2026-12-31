@@ -1,5 +1,6 @@
 #include "stage_entry.h"
 #include "float_minmax.h"
+#include "version.h"
 
 /* What the function shows of the menu. The names are guesses. */
 typedef struct {
@@ -170,7 +171,7 @@ void func_002F3A20(Menu *self, s32 number) {
         case 0:
             if (side->entries[0].number >= 0) {
                 if (vec_is_nonzero(side->entries[0].names[number * 2])) {
-                    func_00194508(side->entries[0].names[number * 2], number * 0.595f + 0.043f, shift + 0.33f);
+                    func_00194508(side->entries[0].names[number * 2], number * BY_VERSION(0.595f, 0.6f) + BY_VERSION(0.043f, 0.035f), shift + BY_VERSION(0.33f, 0.32f));
                     func_00194860(side->entries[0].names[number * 2], 0, 9);
                     func_001948F8(side->entries[0].names[number * 2], 0, 7);
                 }
@@ -184,7 +185,7 @@ void func_002F3A20(Menu *self, s32 number) {
         case 4:
             if (side->entries[0].number >= 0) {
                 if (vec_is_nonzero(side->entries[0].names[number * 2])) {
-                    func_00194508(side->entries[0].names[number * 2], number * 0.595f + 0.043f, shift + 0.33f);
+                    func_00194508(side->entries[0].names[number * 2], number * BY_VERSION(0.595f, 0.6f) + BY_VERSION(0.043f, 0.035f), shift + BY_VERSION(0.33f, 0.32f));
                     func_00194860(side->entries[0].names[number * 2], 0, 9);
                     func_001948F8(side->entries[0].names[number * 2], 0, 7);
                 }
@@ -192,7 +193,7 @@ void func_002F3A20(Menu *self, s32 number) {
             }
             if (side->entries[1].number >= 0) {
                 if (vec_is_nonzero(side->entries[1].names[number * 2 + 1])) {
-                    func_00194508(side->entries[1].names[number * 2 + 1], number * 0.595f + 0.043f, shift + 0.368f);
+                    func_00194508(side->entries[1].names[number * 2 + 1], number * BY_VERSION(0.595f, 0.6f) + BY_VERSION(0.043f, 0.035f), shift + BY_VERSION(0.368f, 0.358f));
                     func_00194860(side->entries[1].names[number * 2 + 1], 0, 9);
                     func_001948F8(side->entries[1].names[number * 2 + 1], 0, 7);
                 }

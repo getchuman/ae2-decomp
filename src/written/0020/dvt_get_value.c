@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct { s128 name; s16 first, count; s32 unk14[3]; } Group;
@@ -73,12 +74,12 @@ s32 dvt_set_select_class(s32,s32);
 s32 WinProcDvt(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     Handle h;
 
-    switch (win_message_id((s32) &a, (s32) D_003ED980, arg1, arg2, 13)) {
+    switch (win_message_id((s32) &a, (s32) D_003ED980, arg1, arg2, BY_VERSION(13, 12))) {
     case 2: {
             s32 n;
-            h = WinAllocLocalMem(a, 0x11940);
-            n = win_memory_checked((s32) &h, (s32) D_00535210, 0x3DA, (s32) D_00513220);
-            memory_clear(n, 0x11940);
+            h = WinAllocLocalMem(a, BY_VERSION(0x11940, 0x11930));
+            n = win_memory_checked((s32) &h, (s32) D_00535210, BY_VERSION(0x3DA, 0x3C4), (s32) D_00513220);
+            memory_clear(n, BY_VERSION(0x11940, 0x11930));
             M2C_FIELD(n, Handle *, 0) = a;
             dvt_create(n);
             break;
@@ -101,8 +102,10 @@ s32 WinProcDvt(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     case 4:
         dvt_read_value(WinGetLocalMem((s32) &a), arg3);
         break;
+#ifndef VERSION_SCPS_15025
     case 12:
         return M2C_FIELD(WinGetLocalMem((s32) &a), s32 *, 0x11930);
+#endif
     case 7:
         dvt_save_2db(WinGetLocalMem((s32) &a));
         break;
@@ -113,11 +116,11 @@ s32 WinProcDvt(Handle a, s128 arg1, s32 arg2, s128 arg3) {
                 /* Matching device: one idle instruction stands here. An unused vec_set (mmi.h) would leave exactly this. */
                 __asm__ volatile("nop");
                 M2C_FIELD(n, E32 *, 0x11070) = 0;
-                h = func_00249DA0(0x40, (s32) D_00535230);
+                h = func_00249DA0(BY_VERSION(0x40, 0x30), (s32) D_00535230);
                 M2C_FIELD(n, Handle *, 0x11080) = h;
                 p = n + 0x11080;
-                win_memory_checked(p, (s32) D_00535210, 0x410, (s32) D_00513220);
-                dvt_open_class_lst(win_memory_checked(p, (s32) D_00535210, 0x412, (s32) D_00513220), a);
+                win_memory_checked(p, (s32) D_00535210, BY_VERSION(0x410, 0x3F5), (s32) D_00513220);
+                dvt_open_class_lst(win_memory_checked(p, (s32) D_00535210, BY_VERSION(0x412, 0x3F7), (s32) D_00513220), a);
             }
             break;
         }
@@ -151,9 +154,13 @@ s32 WinProcDvt(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         s32 i, found;
         VecUnion name;
 
+#ifndef VERSION_SCPS_15025
         if (((Items *) n)->count < 0) {
             return WinProcDef((s32) &a, arg1, arg2, arg3);
         } else {
+#else
+        {
+#endif
             name.v = arg3;
             for (found = 0; found < ((Items *) n)->count && !vec_equal(((Group *) (n + 0x20))[found].name, name.v); found++) {
             }

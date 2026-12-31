@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 
 s32 window_exists(s32);
@@ -15,14 +16,16 @@ void func_00261900(s32 arg0) {
     s32 temp_v1;
 
     func_00260F08();
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x80);
+    temp_a1 = M2C_FIELD(arg0, s32 *, BY_VERSION(0x80, 0x70));
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 1);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x84) + 1;
-    M2C_FIELD(arg0, s32 *, 0x84) = temp_v1;
+    temp_v1 = M2C_FIELD(arg0, s32 *, BY_VERSION(0x84, 0x74)) + 1;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x84, 0x74)) = temp_v1;
     switch (temp_a1) {
     case 0x64:
+#ifndef VERSION_SCPS_15025
         func_00261650(arg0);
-        if (M2C_FIELD(arg0, s32 *, 0x84) < 0xAB) {
+#endif
+        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x84, 0x74)) < 0xAB) {
             return;
         }
         func_00261A78(arg0, 0x67);
@@ -32,19 +35,23 @@ void func_00261900(s32 arg0) {
         func_00260FF0(arg0, arg0 + 0x30);
         func_00260FF0(arg0, arg0 + 0x40);
         func_00260FF0(arg0, arg0 + 0x50);
+#ifndef VERSION_SCPS_15025
         func_00260FF0(arg0, arg0 + 0x60);
+#endif
         func_00261A78(arg0, 0x69);
         return;
     case 0x69:
         if (temp_v1 < 0xB5) {
             return;
         }
-        temp_s1 = arg0 + 0x70;
+        temp_s1 = arg0 + BY_VERSION(0x70, 0x60);
         window_kill(arg0 + 0x20);
         window_kill(arg0 + 0x30);
         window_kill(arg0 + 0x40);
         window_kill(arg0 + 0x50);
+#ifndef VERSION_SCPS_15025
         window_kill(arg0 + 0x60);
+#endif
         if (window_exists(temp_s1) != 0) {
             timer_window_kill(temp_s1);
         }

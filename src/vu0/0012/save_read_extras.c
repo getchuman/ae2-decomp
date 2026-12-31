@@ -1,5 +1,6 @@
 #include "common.h"
 #include "float_minmax.h"
+#include "version.h"
 
 char *save_read_line(char *, char *, char *, s32 *);
 char *text_skip_lines(char *, s32);
@@ -97,49 +98,49 @@ void save_read_extras(u8 *arg0, char *text) {
             }
         } else if (strcmp(key, D_00534160) == 0) {
             if (strcmp(type, D_00534200) == 0) {
-                text = save_read_flags(text, arg0 + 289, int_min(length, 0x1A));
-                text = text_skip_lines(text, length - 0x1A);
+                text = save_read_flags(text, arg0 + 289, int_min(length, BY_VERSION(0x1A, 0x17)));
+                text = text_skip_lines(text, length - BY_VERSION(0x1A, 0x17));
             } else {
                 text = text_skip_lines(text, length);
             }
         } else if (strcmp(key, D_004E73F0) == 0) {
             if (strcmp(type, D_00534200) == 0) {
-                text = save_read_flags(text, arg0 + 315, int_min(length, 5));
+                text = save_read_flags(text, arg0 + BY_VERSION(315, 312), int_min(length, 5));
                 text = text_skip_lines(text, length - 5);
             } else {
                 text = text_skip_lines(text, length);
             }
         } else if (strcmp(key, D_00534168) == 0) {
             if (strcmp(type, D_00534200) == 0) {
-                text = save_read_flags(text, arg0 + 320, int_min(length, 0xA));
+                text = save_read_flags(text, arg0 + BY_VERSION(320, 317), int_min(length, 0xA));
                 text = text_skip_lines(text, length - 0xA);
             } else {
                 text = text_skip_lines(text, length);
             }
         } else if (strcmp(key, D_00534170) == 0) {
             if (strcmp(type, D_00534200) == 0) {
-                text = save_read_flags(text, arg0 + 330, int_min(length, 1));
+                text = save_read_flags(text, arg0 + BY_VERSION(330, 327), int_min(length, 1));
                 text = text_skip_lines(text, length - 1);
             } else {
                 text = text_skip_lines(text, length);
             }
         } else if (strcmp(key, D_00534178) == 0) {
             if (strcmp(type, D_00534200) == 0) {
-                text = save_read_flags(text, arg0 + 331, int_min(length, 1));
+                text = save_read_flags(text, arg0 + BY_VERSION(331, 328), int_min(length, 1));
                 text = text_skip_lines(text, length - 1);
             } else {
                 text = text_skip_lines(text, length);
             }
         } else if (strcmp(key, D_00534180) == 0) {
             if (strcmp(type, D_00534200) == 0) {
-                text = save_read_flags(text, arg0 + 332, int_min(length, 1));
+                text = save_read_flags(text, arg0 + BY_VERSION(332, 329), int_min(length, 1));
                 text = text_skip_lines(text, length - 1);
             } else {
                 text = text_skip_lines(text, length);
             }
         } else if (strcmp(key, D_00534188) == 0) {
             if (strcmp(type, D_00534200) == 0) {
-                text = save_read_flags(text, arg0 + 333, int_min(length, 1));
+                text = save_read_flags(text, arg0 + BY_VERSION(333, 330), int_min(length, 1));
                 text = text_skip_lines(text, length - 1);
             } else {
                 text = text_skip_lines(text, length);

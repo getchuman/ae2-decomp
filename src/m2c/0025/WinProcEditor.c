@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 HandleWide WinAllocLocalMem(s32, s32);
@@ -24,7 +25,7 @@ void WinProcEditor(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
         HandleWide h;
         s32 n;
         h = WinAllocLocalMem((s32) &a, 0x2620);
-        n = win_memory_checked((s32) &h, (s32) D_0051B9F0, 0x1D75, (s32) D_0051BA00);
+        n = win_memory_checked((s32) &h, (s32) D_0051B9F0, BY_VERSION(0x1D75, 0x1D81), (s32) D_0051BA00);
         M2C_FIELD(n, s32 *, 0) = 0;
         editor_create(n);
         break;

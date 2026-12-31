@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 s32 sprite_new(s32);
 f32 float_cos(f32);
@@ -46,18 +47,24 @@ void func_002F8098(s32 arg0) {
         sprite->unk8 = 1;
         sprite->unkC = texture_find_text((s32) &D_004D6A80);
         set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+#ifdef VERSION_SCPS_15025
+        sprite->unk80 = 8;
+        sprite->unk82 = 8;
+        sprite->unk84 = (s16) (width * 0x10);
+#else
         sprite->unk84 = (s16) (width * 0x10);
         sprite->unk80 = 8;
         sprite->unk82 = 8;
+#endif
         sprite->unk86 = (s16) (height * 0x10);
         sprite->unk10 = vec_set(0.5f, 0.28f, 0.0f, 0.0f);
         sprite_3 = M2C_FIELD(temp_s4, s128 *, 0x130);
-        sprite->unk30 = vec_set(((f32) ((s32) (width + (width >> 0x1F)) >> 1) * 1.5f * (low_float(sprite_3) * 0.001953125f)) / D_003B20A0.width_ratio, (f32) ((s32) (height + (height >> 0x1F)) >> 1) * 1.5f * (low_float(prot3w(sprite_3)) * 0.0022321428f), 0.0f, 0.0f);
+        sprite->unk30 = vec_set(((f32) BY_VERSION((s32) (width + (width >> 0x1F)) >> 1, (s32) width) * 1.5f * (low_float(sprite_3) * 0.001953125f)) / D_003B20A0.width_ratio, (f32) BY_VERSION((s32) (height + (height >> 0x1F)) >> 1, (s32) height) * 1.5f * (low_float(prot3w(sprite_3)) * 0.0022321428f), 0.0f, 0.0f);
         temp_v1_2 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite->unk8C = 0.0f;
         sprite->unk50 = temp_v1_2;
         sprite->unk88 = (f32) (temp_f20 * 0.034906582f);
     }
-    func_002F8348(arg0, 0.5f - (D_003B20A0.width_ratio * 0.26f), ((f32) M2C_FIELD(temp_s4, s32 *, 0x104) * 0.08f) + 0.54f);
+    func_002F8348(arg0, BY_VERSION(0.5f - (D_003B20A0.width_ratio * 0.26f), 0.2f), ((f32) M2C_FIELD(temp_s4, s32 *, 0x104) * 0.08f) + BY_VERSION(0.54f, 0.55f));
     stage_draw(1);
 }

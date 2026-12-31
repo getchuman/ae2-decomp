@@ -16,8 +16,10 @@ void mem_seq_card_update(s32 arg0) {
     case 0x1112:
         func_00220998(arg0);
         return;
+#ifndef VERSION_SCPS_15025
     case 0x1113:
         func_00220448(arg0);
         return;
+#endif
     }
 }

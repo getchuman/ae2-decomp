@@ -4,6 +4,7 @@
 #include "handle.h"
 #include "messages.h"
 #include "game.h"
+#include "version.h"
 
 /* The menu in which one of the three small games is picked. The names are guesses. */
 typedef struct {
@@ -106,6 +107,9 @@ extern Game D_004D85D0[];
 extern s128 D_004D8660[], D_004D8670[], D_004D8680[], D_004D8690[], D_004D86A0[], D_004D86B0[];
 extern ScriptValue D_00523D80, D_00523D90, D_00523DA0, D_00523DB0, D_00523DC0, D_00523DD0, D_00523DE0, D_00523DF0;
 extern ScriptValue D_00523E00, D_00523E10, D_00523E20, D_00523E30, D_00523E40, D_00523E50, D_00523E60, D_00523E70;
+#ifdef VERSION_SCPS_15025
+extern ScriptValue D_JP_004FF290, D_JP_004FF2A0;
+#endif
 extern ScriptValue D_00523E80, D_00523E90, D_00523EA0, D_00523EB0, D_00523EC0;
 
 /* a float as a script value */
@@ -160,7 +164,15 @@ s32 t_minisel_menu(s32 unused, s32 unused2, Booth *self) {
             memset(menu, 0, sizeof(Menu));
             menu->frames = 0;
             self->menu.cursor = func_0022CC88(D_00523DA0.q, D_00523DB0.q, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+#ifdef VERSION_SCPS_15025
+            self->menu.unk520 = mes_make(D_JP_004FF290.q, vec_set(0.2f, 0.05f, 0.0f, 0.0f), vec_set(0.6f, 0.1f, 0.0f, 0.0f));
+            WinSetPos(self->menu.unk520, vec_set(0.21f, 0.04f, 0.0f, 0.0f));
+            WinSetSize(self->menu.unk520, vec_set(0.555519f, 0.152765f, 0.0f, 0.0f));
+            WinSetMargin(self->menu.unk520, vec_set(0.045f, 0.05f, 0.0f, 0.0f));
+            mes_read_dvt(self->menu.unk520, D_JP_004FF2A0.q);
+#else
             self->menu.unk520 = window_none();
+#endif
             for (i = 0; i < 3; i++) {
                 if (D_003E0660[i + 0x2F4]) {
                     self->menu.choice = i;
@@ -265,16 +277,18 @@ s32 t_minisel_menu(s32 unused, s32 unused2, Booth *self) {
 
             if (answer) {
                 self->menu.time = 0;
-                self->menu.mode = answer == 1 ? 107 : 106;
+                self->menu.mode = answer == 1 ? 107 : BY_VERSION(106, 100);
             }
             break;
         }
+#ifndef VERSION_SCPS_15025
         case 106:
             if (self->menu.time >= 0x1F) {
                 self->menu.time = 0;
                 self->menu.mode = 100;
             }
             break;
+#endif
         case 107:
             if (self->menu.time == 1) {
                 common_sprite_kill(self->menu.cursor);

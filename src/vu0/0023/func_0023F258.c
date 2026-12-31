@@ -6,6 +6,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
     s128 r;
@@ -75,8 +76,8 @@ void func_0026D628(void);
 extern s32 D_003E0688[];
 
 void func_0023F258(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x98C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x990) = 0;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x98C, 0x988)) = arg1;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x990, 0x98C)) = 0;
 }
 
 void func_0023F4B0(s32 arg0) {
@@ -85,11 +86,11 @@ void func_0023F4B0(s32 arg0) {
 
     func_00241D68(arg0);
     M2C_FIELD(arg0, s32 *, 0x98) += 1;
-    M2C_FIELD(arg0, s32 *, 0x990) += 1;
+    M2C_FIELD(arg0, s32 *, BY_VERSION(0x990, 0x98C)) += 1;
     func_0023F268(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x98C)) {
+    switch (M2C_FIELD(arg0, s32 *, BY_VERSION(0x98C, 0x988))) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x990) >= 4) {
+        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x990, 0x98C)) >= 4) {
             func_0023F258(arg0, 0x67);
         }
         break;
@@ -136,6 +137,10 @@ void func_0023F4B0(s32 arg0) {
             func_0026AA20(&item, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
         }
         func_0026AA20((Handle *) (arg0 + 0x240), vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+#ifdef VERSION_SCPS_15025
+        func_0026AA20((Handle *) (arg0 + 0x210), vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+        func_0026AA20((Handle *) (arg0 + 0x220), vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+#endif
         func_0023F258(arg0, 0x6B);
         break;
     case 0x6B:

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "handle.h"
+#include "version.h"
 
 s32 window_exists(Handle *);
 Handle func_00249DA0(s32, s32);
@@ -9,7 +10,7 @@ extern M2C_UNK D_00535520[];
 
 void func_00235F68(HBox *arg0) {
     if (window_exists(&arg0->b) == 0) {
-        Handle h = func_00249DA0(0x38000, (s32) D_00535520);
+        Handle h = func_00249DA0(BY_VERSION(0x38000, 0x1A000), (s32) D_00535520);
         {
             /* Matching device: preserve the order of the four handle stores. */
             s64 hi = M2C_FIELD(&h, s64 *, 8);

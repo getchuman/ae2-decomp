@@ -3,6 +3,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 HandleWide WinAllocLocalMem(s32, s32);
@@ -28,7 +29,7 @@ void WinProcCntDown(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     switch (win_message_id((s32) &a, (s32) D_004CBA70, arg1, arg2, 4)) {
     case 3:
         h = WinAllocLocalMem((s32) &a, 0x70);
-        n = win_memory_checked((s32) &h, (s32) D_0051D640, 0x334, (s32) D_0051D6C0);
+        n = win_memory_checked((s32) &h, (s32) D_0051D640, BY_VERSION(0x334, 0x32C), (s32) D_0051D6C0);
         memory_clear(n, 0x70);
         cnt_down_create(n);
         break;

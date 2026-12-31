@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 
 void *func_00224510(s32);
 void func_002505F0(s32);
@@ -27,7 +28,7 @@ void func_00250A08(s32 arg0) {
     for (i = 0; i < 5; i++) {
         func_002505F0(arg0 + 0x3A820 + i * 0x40);
     }
-    h = sprite_window_make_picture(func_00224510(0x58));
+    h = sprite_window_make_picture(func_00224510(BY_VERSION(0x58, 0x57)));
     {
         s64 a = *(s64 *) &h, b = ((s64 *) &h)[1];
         M2C_FIELD(arg0, Half *, 0x3A810).l = a;

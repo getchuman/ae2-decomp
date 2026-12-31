@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -26,11 +27,13 @@ typedef struct {
     u8 unk340[0x10];
     s128 unk350;
     s16 unk360;
-    u8 pad362[0x30E];
-    s128 unk670[0xC0][4];
+    u8 pad362[BY_VERSION(0x30E, 0x8E)];
+    s128 unk670[BY_VERSION(0xC0, 0x20)][4];
+#ifndef VERSION_SCPS_15025
     s8 unk3670[0xC0];
+#endif
     u8 unk3730[0x40];
-} Menu; /* size 0x3770 */
+} Menu; /* size 0x3770, in the Japanese version 0xC30 */
 
 void memory_clear(s32, s32);
 s32 func_00221A48(s128, s128);
@@ -66,9 +69,11 @@ void point_create(Menu *self, HandleWide owner) {
     mat_identity(self->unk2C0);
     mat_identity(self->unk300);
     mat_identity(self->unk200);
-    for (i = 0; i < 0xC0; i++) {
+    for (i = 0; i < BY_VERSION(0xC0, 0x20); i++) {
         mat_identity(self->unk670[i]);
+#ifndef VERSION_SCPS_15025
         self->unk3670[i] = 0x61;
+#endif
     }
     for (i = 0; i < 4; i++) {
         mat_identity(self->unkC0[i]);

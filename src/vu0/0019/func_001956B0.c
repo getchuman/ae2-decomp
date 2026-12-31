@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -8,11 +9,11 @@ typedef struct {
     u32 width, height, b, c;
 } Line;
 
-/* One of the sets of windows (0x50 bytes). */
+/* One of the sets of windows (0x50 bytes, Japanese 0x40). */
 typedef struct {
     u8 pad0[0x24];
     Line *lines;
-    u8 pad28[0x28];
+    u8 pad28[BY_VERSION(0x28, 0x18)];
 } Text;
 
 /* The four bytes of one code. A first byte of 0xFF makes it a command; the second byte says which. */
@@ -37,7 +38,9 @@ typedef struct {
     f32 unk34;
     f32 x;
     f32 y;
+#ifndef VERSION_SCPS_15025
     u8 pad40[8];
+#endif
     s32 line;
     s32 unk4C;
     s32 unk50;
@@ -51,6 +54,9 @@ typedef struct {
     s32 state;
     s32 most;
     s32 count;
+#ifdef VERSION_SCPS_15025
+    u8 pad78[8];
+#endif
     Handle object;
     s32 unk90;
 } Window;
@@ -70,7 +76,6 @@ void func_001945A0(s128);
 void func_001952C0(s128);
 void func_001950E8(f32, Window *, f32, Code *, s32, s32, f32, f32, s32, s32);
 void func_00195578(Window *);
-s32 func_00195738(void);
 void func_001969C0(Window *, Code *);
 f32 func_00197848(s128);
 Code *func_00197928(Window *, Code *);
@@ -88,6 +93,9 @@ s128 WinGetGroupName(Handle);
 s32 WinPostMsg(Handle *, s128, s32, s128);
 void WinSetPos(Handle *, s128);
 void WinSetSize(Handle *, s128);
+#ifdef VERSION_SCPS_15025
+void func_JP_00195898(Window *, Code *, s32);
+#endif
 extern Text D_003DCEE0[];
 extern VecUnion D_004F98A0, D_004F98B0, D_004F98F0, D_004F9900, D_004F9910, D_004F9920, D_004F9930, D_004F9940, D_004F9950, D_004F9960;
 extern VecUnion D_004F9970, D_004F9980, D_004F9990;
@@ -104,6 +112,14 @@ void func_001956B0(Window *self) {
     self->state = 0;
     self->count = 0;
     D_00534638 = (s32) D_003B20A0.frame;
+}
+
+extern s32 D_00534650;
+
+/* Here and not in a file of its own: without it, the assembler of the time writes a wrong first word for the
+   jump table of the last function in the Japanese version. */
+s32 func_00195738(void) {
+    return (u32) ((s32) D_003B20A0.frame - D_00534650) < 3U;
 }
 
 void func_00195760(Handle *object, s32 number) {
@@ -138,8 +154,8 @@ void func_001957D0(Handle *object, s32 number) {
 void func_00195CE8(Window *self) {
     s32 more = 1;
     s32 joined = 0;
-    Text *text = &D_003DCEE0[self->index];
     Code *code = &self->codes[self->at];
+    Text *text = &D_003DCEE0[self->index];
     f32 wide, high;
     s32 c;
 
@@ -173,13 +189,26 @@ void func_00195CE8(Window *self) {
                 self->x += text->lines[self->line].width * 0.001953125f * 0.5f;
                 break;
             case '\n':
+#ifndef VERSION_SCPS_15025
                 push_1byte_code(self, '\n');
+#endif
                 func_00195578(self);
                 break;
             case 'b':
+#ifdef VERSION_SCPS_15025
+                self->x += 0.0234375f;
+                joined = 0;
+                func_JP_00195898(self, code, code->b[2]);
+                self->x += 0.0703125f;
+                self->state++;
+                if (self->most < self->state) {
+                    self->most++;
+                }
+#else
                 if (window_exists(&self->object)) {
                     win_post(self->object, D_004F9910.v, vec_words(code->b[2] + 0x80, 0, 0, 0));
                 }
+#endif
                 break;
             case 'w':
                 self->wait = code->b[2];
@@ -202,6 +231,7 @@ void func_00195CE8(Window *self) {
                     func_00195760(&self->object, 0x32);
                 } else if (code->b[2] == 'f') {
                     func_00195760(&self->object, 0x33);
+#ifndef VERSION_SCPS_15025
                 } else if (code->b[2] == 'n') {
                     func_00195760(&self->object, 0x34);
                 } else if (code->b[2] == 'o') {
@@ -210,20 +240,21 @@ void func_00195CE8(Window *self) {
                     func_00195760(&self->object, 0x36);
                 } else if (code->b[2] == 'q') {
                     func_00195760(&self->object, 0x37);
+#endif
                 } else if (code->b[2] == 'g') {
-                    func_001957D0(&self->object, 0x38);
+                    func_001957D0(&self->object, BY_VERSION(0x38, 0x34));
                 } else if (code->b[2] == 'h') {
-                    func_001957D0(&self->object, 0x39);
+                    func_001957D0(&self->object, BY_VERSION(0x39, 0x35));
                 } else if (code->b[2] == 'i') {
-                    func_001957D0(&self->object, 0x3A);
+                    func_001957D0(&self->object, BY_VERSION(0x3A, 0x36));
                 } else if (code->b[2] == 'j') {
-                    func_001957D0(&self->object, 0x3B);
+                    func_001957D0(&self->object, BY_VERSION(0x3B, 0x37));
                 } else if (code->b[2] == 'k') {
-                    func_001957D0(&self->object, 0x3C);
+                    func_001957D0(&self->object, BY_VERSION(0x3C, 0x38));
                 } else if (code->b[2] == 'l') {
-                    func_001957D0(&self->object, 0x3D);
+                    func_001957D0(&self->object, BY_VERSION(0x3D, 0x39));
                 } else if (code->b[2] == 'm') {
-                    func_001957D0(&self->object, 0x3E);
+                    func_001957D0(&self->object, BY_VERSION(0x3E, 0x3A));
                 }
                 break;
             case 'k':
@@ -265,9 +296,11 @@ void func_00195CE8(Window *self) {
             case 'c':
                 self->unk50 = code->b[2];
                 self->unk4C = code->b[3];
+#ifndef VERSION_SCPS_15025
                 if (window_exists(&self->object)) {
                     win_post(self->object, D_004F9940.v, vec_words(self->unk50, self->unk4C, 0, 0));
                 }
+#endif
                 break;
             case 'a':
                 self->unk68 = code->b[2];
@@ -280,7 +313,9 @@ void func_00195CE8(Window *self) {
                     s32 clear = 1;
 
                     if (window_exists(&self->object) == 1) {
+#ifndef VERSION_SCPS_15025
                         win_post(self->object, D_004F9950.v, 0);
+#endif
                         clear = func_00238F70(self->object) != 1;
                     }
                     if (clear) {
@@ -304,6 +339,7 @@ void func_00195CE8(Window *self) {
                     WinPostMsg(&self->object, D_004F9960.v, 6, vec_words(code->b[2], code->b[3], 0, 0));
                 }
                 break;
+#ifndef VERSION_SCPS_15025
             case 'u':
                 if (window_exists(&self->object)) {
                     win_post(self->object, D_004F9970.v, vec_words(code->b[2], 0, 0, 0));
@@ -311,6 +347,7 @@ void func_00195CE8(Window *self) {
                     push_1byte_code(self, code->b[2]);
                 }
                 break;
+#endif
             case 'n':
                 if (window_exists(&self->object) == 1) {
                     WinPostMsg(&self->object, D_004F9980.v, 6, vec_words(code->b[2], code->b[3], 0, 0));

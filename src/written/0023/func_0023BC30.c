@@ -4,23 +4,34 @@
 #include "handle.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
     u8 pad0[0x840];
     HandleWide entries[10];    /* 0x840 */
+#ifdef VERSION_SCPS_15025
+    HandleWide frames[3];      /* 0x8E0 */
+    HandleWide marks[5];       /* 0x910 */
+#else
     u8 pad8E0[0x10];
     HandleWide frames[2];      /* 0x8F0 */
     u8 pad910[0x10];
     HandleWide marks[4];       /* 0x920 */
+#endif
     HandleWide pages[2];       /* 0x960 */
     HandleWide buttons[3];     /* 0x980 */
     u8 pad9B0[0x1A0];
     s32 place;                 /* 0xB50 */
     s32 unkB54;
     u16 unkB58;
+#ifdef VERSION_SCPS_15025
+    u8 padB5A[6];
+    s8 on[4];                  /* 0xB60 */
+#else
     u8 padB5A[7];
     s8 on[3];                  /* 0xB61 */
+#endif
     u8 padB64[2];
     s8 unkB66;
     u8 padB67[0x11];
@@ -49,12 +60,17 @@ extern s128 D_005197B0;
 extern s128 D_005197C0;
 extern s128 D_005197D0;
 
+/* The two marks of the last switch. */
+#define MARK BY_VERSION(2, 3)
+
 /* Lights the chosen entry of the menu, sorts what belongs to its switches and buttons into a lit and a dark list, writes the
    mark of each of the three buttons beside it, and colours the two lists. */
 void func_0023BC30(Dial *self) {
     HandleWide chosen;
     s32 i;
+#ifndef VERSION_SCPS_15025
     s128 size, grey, at;
+#endif
 
     window_clear(&chosen);
     switch (self->kinds[self->place]) {
@@ -123,12 +139,21 @@ void func_0023BC30(Dial *self) {
             lit[lights++] = self->marks[1];
             dark[darks++] = self->frames[1];
         }
+#ifdef VERSION_SCPS_15025
         if (self->on[2] == 1) {
-            lit[lights++] = self->marks[2];
-            dark[darks++] = self->marks[3];
-        } else {
-            lit[lights++] = self->marks[3];
+            lit[lights++] = self->frames[2];
             dark[darks++] = self->marks[2];
+        } else {
+            lit[lights++] = self->marks[2];
+            dark[darks++] = self->frames[2];
+        }
+#endif
+        if (self->on[BY_VERSION(2, 3)] == 1) {
+            lit[lights++] = self->marks[MARK];
+            dark[darks++] = self->marks[MARK + 1];
+        } else {
+            lit[lights++] = self->marks[MARK + 1];
+            dark[darks++] = self->marks[MARK];
         }
         if (self->unkB66 == 1) {
             lit[lights++] = self->pages[1];
@@ -137,40 +162,60 @@ void func_0023BC30(Dial *self) {
             lit[lights++] = self->pages[0];
             dark[darks++] = self->pages[1];
         }
+#ifndef VERSION_SCPS_15025
         grey = vec_set(50.0f, 50.0f, 50.0f, 128.0f);
         size = dvt_send_read_value(D_00519760, D_00519770, vec_set(1.0f, 1.0f, 0.0f, 1.0f));
+#endif
+#ifndef VERSION_SCPS_15025
         at = vec_add(func_0026B370(&self->buttons[0]), dvt_send_read_value(D_00519780, D_00519790, unit_w()));
+#endif
         if (self->place == 7) {
             lit[lights++] = self->buttons[0];
             if (!(D_003B20A0.frame & 31)) {
                 func_0026A710(&self->buttons[0]);
             }
+#ifndef VERSION_SCPS_15025
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+#endif
         } else {
             dark[darks++] = self->buttons[0];
+#ifndef VERSION_SCPS_15025
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, grey);
+#endif
         }
+#ifndef VERSION_SCPS_15025
         at = vec_add(func_0026B370(&self->buttons[1]), dvt_send_read_value(D_005197A0, D_005197B0, unit_w()));
+#endif
         if (self->place == 8) {
             lit[lights++] = self->buttons[1];
             if (!(D_003B20A0.frame & 31)) {
                 func_0026A710(&self->buttons[1]);
             }
+#ifndef VERSION_SCPS_15025
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+#endif
         } else {
             dark[darks++] = self->buttons[1];
+#ifndef VERSION_SCPS_15025
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, grey);
+#endif
         }
+#ifndef VERSION_SCPS_15025
         at = vec_add(func_0026B370(&self->buttons[2]), dvt_send_read_value(D_005197C0, D_005197D0, unit_w()));
+#endif
         if (self->place == 9) {
             lit[lights++] = self->buttons[2];
             if (!(D_003B20A0.frame & 31)) {
                 func_0026A710(&self->buttons[2]);
             }
+#ifndef VERSION_SCPS_15025
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+#endif
         } else {
             dark[darks++] = self->buttons[2];
+#ifndef VERSION_SCPS_15025
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, grey);
+#endif
         }
         for (i = 0; i < 12; i++) {
             if (window_exists(&lit[i]) == 1) {

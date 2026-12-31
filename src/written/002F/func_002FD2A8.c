@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 void func_002FD660(s32, f32, f32);
 void func_002FE700(s32, s32, f32, f32);
@@ -15,7 +16,7 @@ void func_002FD2A8(s32 arg0) {
     if ((u32) (M2C_FIELD(arg0, s32 *, 0x73C) - 2) >= 0xDU) {
         goto block_6;
     }
-    if (0.95f <= M2C_FIELD(arg0, f32 *, 0x9C0)) {
+    if (BY_VERSION(0.95f, 0.99995f) <= M2C_FIELD(arg0, f32 *, 0x9C0)) {
         goto block_6;
     }
     temp_a0 = func_00335F80(M2C_FIELD(state, s32 *, 8));

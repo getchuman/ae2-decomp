@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -30,6 +31,8 @@ s32 sprite_new(s32 arg0) {
     M2C_FIELD(temp_v0, f32 *, 0x88) = 0.0f;
     M2C_FIELD(temp_v0, f32 *, 0x8C) = 0.0f;
     M2C_FIELD(temp_v0, s32 *, 0x7C) = 0;
+#ifndef VERSION_SCPS_15025
     M2C_FIELD(temp_v0, s128 *, 0x10) = vec_set(0.2f, 0.2f, 0.0f, 0.0f);
+#endif
     return temp_v0;
 }

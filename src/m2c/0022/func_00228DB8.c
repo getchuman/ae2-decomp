@@ -1,26 +1,22 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game.h"
+#include "globals/D_003E0660.h"
 
 void func_0019E018(void);
-u16 options_apply(void);
-extern s8 D_003B20B5[];
-extern M2C_UNK D_003E0660[];
+void options_apply(void);
 extern s32 D_005353A0;
 
 void func_00228DB8(void) {
-    void *base_D_003B20B5 = D_003B20B5;
-    void *base_D_003E0660;
-    s8 var_s0;
-
-    base_D_003E0660 = D_003E0660;
-    M2C_FIELD(base_D_003E0660, u8 *, 0x44) = D_005353A0 = 0;
-    M2C_FIELD(base_D_003E0660, s32 *, 8) = 1;
-    var_s0 = base_D_003E0660;
-    (*(u8 *)base_D_003B20B5) = 0;
-    var_s0 = base_D_003E0660;
-    M2C_FIELD(base_D_003E0660, s8 *, 0x41) = 1;
+    D_003B20A0.unk15 = 0;
+    D_005353A0 = 0;
+    D_003E0660.unk8 = 1;
+    D_003E0660.unk44 = 0;
+#ifndef VERSION_SCPS_15025
+    D_003E0660.unk41 = 1;
+#endif
     options_apply();
     func_0019E018();
-    M2C_FIELD(base_D_003E0660, s32 *, 0x10) = 0x309;
-    return;
+#ifndef VERSION_SCPS_15025
+    D_003E0660.unk10 = 0x309;
+#endif
 }

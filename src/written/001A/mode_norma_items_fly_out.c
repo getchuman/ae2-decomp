@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -57,10 +58,10 @@ void mode_norma_items_fly_out(void) {
     s32 i;
     Item *item;
 
-    item_from(&D_003DFA10[0], -0.5f);
+    item_from(&D_003DFA10[0], BY_VERSION(-0.5f, -0.625f));
     item_from_left(&D_003DFA10[3]);
     item_from(&D_003DFA10[13], -0.765625f);
-    item_from(&D_003DFA10[2], 1.5f);
+    item_from(&D_003DFA10[2], BY_VERSION(1.5f, 1.625f));
     item_from(&D_003DFA10[1], 1.718f);
     /* matching device: one variable for items 6 to 10 and 15, so that the compiler does not know where it points. */
     for (i = 0; i < 5; i++) {

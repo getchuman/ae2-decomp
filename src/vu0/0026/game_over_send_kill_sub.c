@@ -67,16 +67,24 @@ void game_over_letters_update(Row *self) {
     }
     for (i = 0; i < 8; i++) {
         Handle item;
+#ifndef VERSION_SCPS_15025
         VecUnion name = {0};
         s128 text;
+#endif
 
         item = self->item[i];
+#ifndef VERSION_SCPS_15025
         snprintf((char *) &name, sizeof(name), D_0051D0D0, i);
         text = name.v;
+#endif
         if (window_exists(&item)) {
+#ifdef VERSION_SCPS_15025
+            func_0026B408(&item, vec_add(self->place.v, vec_set(i * 0.11f, 0.0f, 0.0f, 0.0f)));
+#else
             s128 unit = vec_unit_w();
 
             func_0026B408(&item, vec_add(self->place.v, dvt_send_read_value(D_0051D0E0[0], text, unit)));
+#endif
         }
     }
 }

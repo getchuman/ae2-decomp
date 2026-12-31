@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -45,6 +46,14 @@ Fade *screen_fill(s128);
 s128 func_00235410(s128, s128);
 void func_00235860(s32, s32, s32, s32, s32);
 Handle func_00238468(s128);
+#ifdef VERSION_SCPS_15025
+Handle mes_make(s128, s128, s128);
+void WinSetPos(Handle *, s128);
+void WinSetSize(Handle *, s128);
+void WinSetMargin(Handle *, s128);
+void func_0026A390(Handle, u16);
+extern VecUnion D_JP_003E66D0[], D_JP_003E66E0[];
+#endif
 void window_close(Handle);
 void mes_read_dvt(Handle, s128);
 s32 window_exists(Handle);
@@ -82,7 +91,7 @@ void func_00213178(State *self) {
         func_00235410(vec_words(0xC, 0, 0, 0), vec_words(0, 1, 0, 0));
         func_00235410(vec_words(0xC, 0, 0, 0), vec_words(1, 1, 0, 0));
         for (i = 0; i < 2; i++) {
-            self->cursors[i] = sprite_window_make_picture(func_00224510(i == 0 ? 0x7B : 0x7C));
+            self->cursors[i] = sprite_window_make_picture(func_00224510(i == 0 ? BY_VERSION(0x7B, 0x7A) : BY_VERSION(0x7C, 0x7B)));
             sprite_window_set_place(self->cursors[i], vec_set(-0.19999999f, -0.19999999f, 0.0f, 0.0f));
             func_0026B508(self->cursors[i]);
         }
@@ -99,7 +108,14 @@ void func_00213178(State *self) {
             screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 1;
         }
         if (self->time == 30) {
+#ifdef VERSION_SCPS_15025
+            self->text = mes_make(D_00513D40[0].v, D_JP_003E66D0[0].v, D_JP_003E66E0[0].v);
+            WinSetPos(&self->text, vec_set(0.04f, 0.059f, 0.0f, 0.0f));
+            WinSetSize(&self->text, vec_set(0.9f, 0.24582f, 0.0f, 0.0f));
+            WinSetMargin(&self->text, vec_set(0.075f, 0.1f, 0.0f, 0.0f));
+#else
             self->text = func_00238468(D_00513D40[0].v);
+#endif
             mes_read_dvt(self->text, D_00513D50[0].v);
         }
         if (self->time == 60) {
@@ -130,7 +146,7 @@ void func_00213178(State *self) {
                         }
                     }
                     if (is_free == 1) {
-                        func_0026A3F8(self->cursors[j], 1);
+                        BY_VERSION(func_0026A3F8, func_0026A390)(self->cursors[j], 1);
                         func_00235410(vec_words(0xA, 0, 0, 0), vec_words(7, 9, self->picks[j], 0));
                         if (self->players == 1) {
                             func_00235410(vec_words(0xA, 0, 0, 0), vec_words(9, 7, (self->picks[j] + 1) & 1, 0));
@@ -143,7 +159,7 @@ void func_00213178(State *self) {
                     self->is_back = 1;
                     func_0026AA20(self->cursors[0], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                     func_0026AA20(self->cursors[1], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
-                    func_0020F0F8(self, 0xCB);
+                    func_0020F0F8(self, BY_VERSION(0xCB, 0xC1));
                 }
             }
         }
@@ -155,11 +171,11 @@ void func_00213178(State *self) {
         }
         if (is_all) {
             self->unk27C = 1;
-            func_0020F0F8(self, 0xCB);
+            func_0020F0F8(self, BY_VERSION(0xCB, 0xC1));
         }
         break;
     }
-    case 0xCB:
+    case BY_VERSION(0xCB, 0xC1):
         func_00235410(vec_words(1, 0, 0, 0), 0);
         func_0020F0F8(self, 0x83);
         if (window_exists(self->text)) {

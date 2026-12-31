@@ -1,7 +1,9 @@
 #include "common.h"
 #include "game.h"
+#include "version.h"
 
 extern u64 D_003E01C0[];
+extern s32 D_003E01C4[];
 extern s32 D_00534730;
 s32 movie_state(void);
 void spad_unlock(void);
@@ -24,8 +26,7 @@ void game_frame_sync(void) {
             movie_stop();
         } else {
             s32 mode = 0;
-
-            if (D_003E01C0[0] & 0x900800000000ULL) {
+            if (BY_VERSION(D_003E01C0[0] & 0x900800000000ULL, D_003E01C4[0] & 8)) {
                 mode = 2;
             }
             if (mode) {

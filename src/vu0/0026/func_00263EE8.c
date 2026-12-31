@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* A row of up to 256 signs in three layers. The names are guesses. */
 typedef struct {
@@ -73,7 +74,11 @@ void func_00263EF8(Row *self) {
 void func_00263F80(Row *self) {
     VecUnion way, pos;
     f32 widths[8];
+#ifndef VERSION_SCPS_15025
     VecUnion a, b, c, d, lead;
+#else
+    VecUnion a, b, d, lead;
+#endif
     s32 i, j, k;
 
     way.v = vec_normalize(vec_sub(self->to.v, self->from.v));
@@ -89,9 +94,14 @@ void func_00263F80(Row *self) {
     pos.v = vec_add(self->from.v, vec_scale(way.v, self->shift));
     a.v = dvt_send_read_value(D_0051C7E0[0], D_0051C7F0[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
     b.v = dvt_send_read_value(D_0051C800[0], D_0051C810[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
+#ifdef VERSION_SCPS_15025
+    d.v = dvt_send_read_value(D_0051C820[0], D_0051C830[0], unit_w());
+    lead.v = dvt_send_read_value(D_0051C840[0], D_0051C850[0], unit_w());
+#else
     c.v = dvt_send_read_value(D_0051C820[0], D_0051C830[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
     d.v = dvt_send_read_value(D_0051C840[0], D_0051C850[0], unit_w());
     lead.v = dvt_send_read_value(D_0051C860[0], D_0051C870[0], unit_w());
+#endif
     widths[0] = a.f[0];
     widths[1] = a.f[1];
     widths[2] = a.f[2];
@@ -124,10 +134,13 @@ void func_00263F80(Row *self) {
         if (single) {
             s32 kind = func_00228510(self->signs[0][i]);
 
-            width = widths[(u32) kind < 8 ? kind : 7];
+            width = widths[BY_VERSION((u32) kind < 8 ? kind : 7, kind)];
         } else if (window_exists(self->signs[2][i])) {
             s32 kind = func_00228510(self->signs[2][i]);
 
+#ifdef VERSION_SCPS_15025
+            width = widths[kind];
+#else
             switch (kind) {
             case 0:
             case 1:
@@ -148,6 +161,7 @@ void func_00263F80(Row *self) {
                 }
                 break;
             }
+#endif
         }
         pos.v = vec_sub(pos.v, vec_scale(way.v, self->spacing * (width - 1.0f)));
         if (single) {

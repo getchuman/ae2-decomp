@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -81,7 +82,11 @@ s32 window_exists(Handle);
 Radar *win_memory_checked(Handle, const void *, s32, const void *);
 void window_clear(Handle *);
 s32 win_message_id(Handle *, void *, s128, s32, s32);
+#ifdef VERSION_SCPS_15025
+void func_0026A390(Handle, u16);
+#else
 void func_0026A3F8(Handle, s32);
+#endif
 void func_0026A4C0(Handle, u16, u16, u16, u16);
 void sprite_window_set_color(Handle, s128);
 void func_0026A5B0(Handle, s128, s32);
@@ -117,7 +122,7 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
         Radar *self;
 
         WinSetGroupName(&window, D_00517BD0[0].v);
-        self = win_memory_checked(WinAllocLocalMem(window, sizeof(Radar)), D_00535420, 0x25B, D_00517BE0);
+        self = win_memory_checked(WinAllocLocalMem(window, sizeof(Radar)), D_00535420, BY_VERSION(0x25B, 0x257), D_00517BE0);
         self->time = 0;
         self->unk4 = 0.0f;
         self->mode = 0;
@@ -128,7 +133,11 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
 
         self->time++;
         self->unk4 += 1.0f;
+#ifdef VERSION_SCPS_15025
+        if (window_exists(self->title)) {
+#else
         if (window_exists(self->title) && self->mode == 0) {
+#endif
             if ((self->time & 15) == 0) {
                 if ((self->time & 32) == 0) {
                     func_0026AA20(self->title, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
@@ -136,7 +145,9 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
                     func_0026AA20(self->title, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                 }
             }
+#ifndef VERSION_SCPS_15025
             func_0026B408(self->title, dvt_send_read_value(D_00517C00[0].v, D_00517C10[0].v, func_0026B370(self->title)));
+#endif
         }
         switch (self->step) {
         case 1:
@@ -180,15 +191,15 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
         self->unkB0 = sprite_window_make_picture(func_00224510(0x22));
         sprite_window_set_place(self->unkB0, vec_set(0.09f, 0.36f, 0.0f, 0.0f));
         func_0026B578(self->unkB0, vec_set(1.3333333f, 1.3333333f, 0.0f, 0.0f));
-        func_0026A3F8(self->unkB0, 1);
+        BY_VERSION(func_0026A3F8, func_0026A390)(self->unkB0, 1);
         sprite_window_set_color(self->unkB0, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         sprite_window_set_color(self->unkA0, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         func_0026A5B0(self->unkB0, vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
         func_0026A5B0(self->unkA0, vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
-        self->rows[0] = sprite_window_make(D_00517C48, 0, 0, 0x80, 0x18);
-        self->rows[2] = sprite_window_make(D_00517C48, 0, 0x18, 0x80, 0x18);
-        self->rows[1] = sprite_window_make(D_00517C48, 0, 0x30, 0x80, 0x18);
-        self->rows[3] = sprite_window_make(D_00517C48, 0, 0x48, 0x80, 0x18);
+        self->rows[0] = sprite_window_make(D_00517C48, 0, 0, BY_VERSION(0x80, 0x60), 0x18);
+        self->rows[2] = sprite_window_make(D_00517C48, 0, 0x18, BY_VERSION(0x80, 0x60), 0x18);
+        self->rows[1] = sprite_window_make(D_00517C48, 0, 0x30, BY_VERSION(0x80, 0x60), 0x18);
+        self->rows[3] = sprite_window_make(D_00517C48, 0, 0x48, BY_VERSION(0x80, 0x60), 0x18);
         func_0026B508(self->rows[0]);
         func_0026B508(self->rows[1]);
         func_0026B508(self->rows[2]);
@@ -211,7 +222,7 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
             func_0026B408(self->rows[2], pixels_to_window(0x20, 0xE8));
             func_0026B408(self->rows[3], pixels_to_window(0x150, 0xE8));
             for (k = 0; k < 4; k++) {
-                Handle mark = sprite_window_make_picture(func_00224510(0x6B));
+                Handle mark = sprite_window_make_picture(func_00224510(BY_VERSION(0x6B, 0x6A)));
 
                 self->marks[k] = mark;
                 func_0026ABF8(self->marks[k], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
@@ -224,9 +235,12 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
             sprite_window_set_place(self->marks[2], pixels_to_window(0x28, 0xF8));
             sprite_window_set_place(self->marks[3], pixels_to_window(0x158, 0xF8));
         } else if (self->mode == 1) {
+#ifndef VERSION_SCPS_15025
             VecUnion size, way;
+#endif
             f32 y;
 
+#ifndef VERSION_SCPS_15025
             size.v = vec_set(4.0f, 4.0f, 0.0f, 0.0f);
             way.v = vec_set(1.0f, 1.0f, 0.0f, 0.0f);
             func_0026B578(self->rows[0], size.v);
@@ -237,26 +251,35 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
             func_0026B5F8(self->rows[1], way.v);
             func_0026B5F8(self->rows[2], way.v);
             func_0026B5F8(self->rows[3], way.v);
+#endif
             sprite_window_set_place(self->rows[0], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             func_0026B408(self->rows[0], vec_set(D_00535430, 0.30410713f, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
             func_0026BA18(self->rows[0], D_00517C60[0].v);
+#endif
             sprite_window_set_place(self->rows[1], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             func_0026B408(self->rows[1], vec_set(D_00535430, 0.42440472f, 0.0f, 0.0f));
             line = 0.42440472f;
+#ifndef VERSION_SCPS_15025
             func_0026BA18(self->rows[1], D_00517C70[0].v);
+#endif
             sprite_window_set_place(self->rows[2], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             y = 0.5447023f;
             func_0026B408(self->rows[2], vec_set(D_00535430, y, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
             func_0026BA18(self->rows[2], D_00517C80[0].v);
+#endif
             sprite_window_set_place(self->rows[3], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             y = 0.66499991f;
             func_0026B408(self->rows[3], vec_set(D_00535430, y, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
             func_0026BA18(self->rows[3], D_00517C90[0].v);
+#endif
         }
         monkey = &self->monkey;
         if (monkey != NULL && monkey->id >= 0) {
-            VecUnion color;
             char first[0x10], second[0x10];
+            VecUnion color;
 
             sprintf(first, D_00517CA0, monkey->id);
             sprintf(second, D_00517CB0, monkey->id);
@@ -364,7 +387,9 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
             sprite_window_set_place(self->face, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             func_0026B408(self->face, vec_set(0.89999992f, 0.65999f, 0.0f, 0.0f));
             func_0026B578(self->face, vec_set(1.19999993f, 1.19999993f, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
             func_0026BA18(self->face, D_00517DF0[0].v);
+#endif
         }
         switch (self->color.b[0]) {
         case 'y':
@@ -444,7 +469,9 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
             func_0026B408(self->weapon, vec_set(0.845f, 0.31f, 0.0f, 0.0f));
         } else if (self->mode == 1) {
             func_0026B408(self->weapon, vec_set(0.771875f, line, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
             func_0026BA18(self->weapon, D_00517F30[0].v);
+#endif
         }
         func_0026B508(self->weapon);
         self->unk660 = 0;

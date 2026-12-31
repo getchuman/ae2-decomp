@@ -1,7 +1,9 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "vec_random_xz.h"
 #include "matrix_stack.h"
 
 void func_001D8480(s32 arg0, s128 arg1, s128 arg2) {
@@ -21,8 +23,8 @@ void func_001D8480(s32 arg0, s128 arg1, s128 arg2) {
     {
         s128 axis = vec_random();
 
-        angle = 0.3f;
-        angle += random_unit() * 0.20000002f;
+        angle = BY_VERSION(0.3f, 0x1.333332p-3f);
+        angle += random_unit() * BY_VERSION(0.20000002f, 0x1.666666p-2f);
         M2C_FIELD(arg0, s128 *, 0x30) = quat_axis_angle(axis, angle);
     }
     M2C_FIELD(arg0, s32 *, 0x40) = 0x19;

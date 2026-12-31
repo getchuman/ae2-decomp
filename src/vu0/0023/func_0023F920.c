@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 
@@ -56,8 +57,10 @@ void func_0023F920(Panel *self, s32 page) {
         func_0026B918(self->text[0], func_00224490(name, 0));
         func_0026AA20(self->text[0], vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         sprite_window_set_place(self->text[0], D_0048C740[0].v);
+#ifndef VERSION_SCPS_15025
         set_offset(D_0048C750, page);
         func_0026B578(self->text[1], vec_set(1.2f, 1.2f, 0, 0));
+#endif
         func_0026B918(self->text[1], func_00224490(name, 1));
         func_0026AA20(self->text[1], vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         sprite_window_set_place(self->text[1], vec_add(func_0026B370(self->text[0]), D_0048C750[0].v));

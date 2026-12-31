@@ -5,11 +5,12 @@
 
 /* The names are guesses. */
 typedef struct {
-    u8 pad0[0x850];
+    u8 pad0[0x840];
+    HandleWide first_entry;    /* 0x840, the Japanese version alone lights the first of each kind */
     HandleWide entries[9];     /* 0x850 */
-    u8 pad8E0[0x10];
+    HandleWide first_frame;    /* 0x8E0 */
     HandleWide frames[2];      /* 0x8F0 */
-    u8 pad910[0x10];
+    HandleWide first_mark;     /* 0x910 */
     HandleWide marks[4];       /* 0x920 */
     u8 pad960[0x50];
     HandleWide left[2];        /* 0x9B0 */
@@ -62,6 +63,11 @@ void func_0023B840(Dial *self) {
     if (self->unkB58 == 1) {
         switch (self->kinds[self->selected]) {
         case 1:
+#ifdef VERSION_SCPS_15025
+            chosen[0] = self->first_entry;
+            chosen[1] = self->first_frame;
+            chosen[2] = self->first_mark;
+#endif
             break;
         case 2:
             chosen[0] = self->entries[0];

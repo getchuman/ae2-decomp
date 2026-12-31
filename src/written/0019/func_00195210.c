@@ -1,9 +1,10 @@
 #include "common.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[0x38];
     s32 count;
-    u8 rest[0x14];
+    u8 rest[BY_VERSION(0x14, 0x4)];
 } Group;
 
 typedef struct {
@@ -21,7 +22,7 @@ typedef struct {
     Header *header;
     u8 padC[0x20];
     s32 group;
-    u8 pad30[0x40];
+    u8 pad30[BY_VERSION(0x40, 0x38)];
     s32 count;
 } Pool;
 

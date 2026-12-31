@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "float_minmax.h"
 #include "handle.h"
 #include "mmi.h"
@@ -53,7 +54,7 @@ typedef struct {
     u16 unk22AA;
     u8 pad22AC[0x400];
     s32 unk26AC;
-    u8 pad26B0[0x30];
+    u8 pad26B0[BY_VERSION(0x30, 0x1C)];
     s32 unk26E0;
     s32 unk26E4;
     s32 unk26E8;
@@ -133,6 +134,7 @@ void func_00234618(Table *, u8 *, u8 *, f32);
 void func_002346D0(Table *, s32, s32, f32);
 Handle window_none(void);
 void func_0026A3F8(Handle, s32);
+void func_0026A390(Handle, u16);
 void func_0026A478(Handle, s128);
 void sprite_window_set_color(Handle, s128);
 void func_0026A688(Handle, s128);
@@ -177,7 +179,9 @@ static inline void limit_to(Levels *to, s32 i, f32 low, f32 high) {
    without it the registers differ. */
 void func_00233400(Dance *self) {
     s32 every = 1;
+#ifndef VERSION_SCPS_15025
     f32 x;
+#endif
 
     self->frame++;
     self->unk4 += 1.0f;
@@ -249,13 +253,15 @@ void func_00233400(Dance *self) {
         for (i = 0; i < count; i++) {
             f32 step;
 
+#ifndef VERSION_SCPS_15025
             x = speed.f[0];
+#endif
             if (self->unk7C == 1) {
                 step = self->unk1C;
             } else {
                 step = *(f32 *) &self->table.unk0[2];
             }
-            step /= x;
+            step /= BY_VERSION(x, speed.f[0]);
             self->time += step;
             if (self->time > self->unk70) {
                 self->unk2284 = 2.2f;
@@ -272,8 +278,12 @@ void func_00233400(Dance *self) {
         every = func_00232D20(self);
         a.v = 0;
         b.v = 0;
+#ifdef VERSION_SCPS_15025
+        a.f[0] *= 512.0f;
+#else
         x = a.f[0] * 512.0f;
         a.f[0] = x;
+#endif
         a.f[1] *= 220.0f;
         b.f[0] *= 512.0f;
         b.f[1] *= 220.0f;
@@ -454,7 +464,7 @@ void func_00233400(Dance *self) {
                         s128 at;
                         s128 way;
 
-                        handle = sprite_window_make_picture(func_00224510(hits == 0 ? 0x7A : hits == 1 ? 0x79 : hits == 2 ? 0x78 : 0x7A));
+                        handle = sprite_window_make_picture(func_00224510(hits == 0 ? BY_VERSION(0x7A, 0x79) : hits == 1 ? BY_VERSION(0x79, 0x78) : hits == 2 ? BY_VERSION(0x78, 0x77) : BY_VERSION(0x7A, 0x79)));
                         func_0026B978(handle, 0x3C);
                         if (i == 0) {
                             at = vec_set(0.25f, 0.75f, 0.0f, 0.0f);
@@ -465,10 +475,16 @@ void func_00233400(Dance *self) {
                         }
                         sprite_window_set_place(handle, at);
                         func_0026B578(handle, vec_set(0.6f, 0.6f, 0.0f, 0.0f));
+#ifdef VERSION_SCPS_15025
+                        sprite_window_set_color(handle, color_set(255.0f, 255.0f, 255.0f, 255.0f));
+#else
                         sprite_window_set_color(handle, color_set(128.0f, 128.0f, 128.0f, 128.0f));
+#endif
                         func_0026AA20(handle, color_set(128.0f, 128.0f, 128.0f, 0.0f));
-                        func_0026A688(handle, vec_set(0.4f, 0.4f, 0.4f, 0.4f));
+                        func_0026A688(handle, vec_set(BY_VERSION(0.4f, 0.07f), BY_VERSION(0.4f, 0.07f), BY_VERSION(0.4f, 0.07f), BY_VERSION(0.4f, 0.07f)));
+#ifndef VERSION_SCPS_15025
                         func_0026A6D0(handle, 0x23);
+#endif
                         if (hits == 0) {
                             way = vec_set(0.0f, 0.02f, 0.0f, 0.0f);
                         } else if (hits == 1) {
@@ -476,7 +492,7 @@ void func_00233400(Dance *self) {
                         } else if (hits == 2) {
                             way = vec_set(0.0f, -0.02f, 0.0f, 0.0f);
                         } else {
-                            way = 0x7A;
+                            way = BY_VERSION(0x7A, 0x79);
                         }
                         func_0026A478(handle, way);
                         if (hits == player->last) {
@@ -503,11 +519,11 @@ void func_00233400(Dance *self) {
                         }
                         if (player->unk7874 >= 3) {
                             sprite_window_set_color(handle, color_set(255.0f, 60.0f, 60.0f, 155.0f));
-                            func_0026A3F8(handle, 1);
+                            BY_VERSION(func_0026A3F8, func_0026A390)(handle, 1);
                         }
                         if (player->unk7870 >= 3) {
                             sprite_window_set_color(handle, color_set(255.0f, 255.0f, 255.0f, 155.0f));
-                            func_0026A3F8(handle, 1);
+                            BY_VERSION(func_0026A3F8, func_0026A390)(handle, 1);
                         }
                         player->last = hits;
                     }

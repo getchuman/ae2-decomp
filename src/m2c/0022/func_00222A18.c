@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 func_00221FE8(s32, void *, s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
@@ -18,7 +19,7 @@ void func_00222A18(u32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_v0 = func_00221FE8_inline(arg0, base_D_00516AB0, 0x341);
+    temp_v0 = func_00221FE8_inline(arg0, base_D_00516AB0, BY_VERSION(0x341, 0x33E));
     if ((temp_v0 == 0)) {
         return;
     } else {

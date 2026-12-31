@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 s32 func_00249260(s32, s32);
 s32 WinGetPriority(s32);
@@ -23,6 +24,9 @@ typedef struct { s8 a[0x30]; s32 b[0x5C]; Handle at1A0[6]; Handle at200[6]; s8 c
 typedef struct { f32 f[60]; } Gf;
 /* D_003B20A0 */ extern s8 D_0051BC10[];
 
+#ifdef VERSION_SCPS_15025
+extern s8 D_JP_004F7470[];
+#endif
 void func_0025F160(Obj *arg0) {
     Handle s, h;
     f32 z;
@@ -45,8 +49,8 @@ void func_0025F160(Obj *arg0) {
         { Gf *g_ = (Gf *) &D_003B20A0;
         func_0026B578((s32) &arg0->at270[i], vec_set(1.0f / g_->f[49], 1.0f, 0.0f, 0.0f)); }
         sprite_window_set_depth((s32) &arg0->at270[i], z - 2.0f);
-        arg0->at2D0[i] = sprite_window_make_picture(func_00224510(0x4A));
-        arg0->at330[i] = sprite_window_make_picture(func_00224510(0x4B));
+        arg0->at2D0[i] = BY_VERSION(sprite_window_make_picture(func_00224510(0x4A)), sprite_window_make((s32) D_JP_004F7470, 0, 0, 0x50, 0x18));
+        arg0->at330[i] = BY_VERSION(sprite_window_make_picture(func_00224510(0x4B)), sprite_window_make((s32) D_JP_004F7470, 0, 0x18, 0x50, 0x18));
         sprite_window_set_depth((s32) &arg0->at2D0[i], z - 4.0f);
         sprite_window_set_depth((s32) &arg0->at330[i], z - 4.0f);
     }

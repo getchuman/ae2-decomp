@@ -80,7 +80,9 @@ void station_char_step(s32 arg0) {
 }
                 func_00238900(temp_s1 = arg0 + 0xE0, vec_set(-0.075f, 0.145f, 0.0f, 0.0f), 0);
                 func_00238A28(temp_s1);
+#ifndef VERSION_SCPS_15025
                 mes_read_dvt(temp_s1, M2C_FIELD((void *)D_00528880, s128 *, 0));
+#endif
                 M2C_FIELD(arg0, s32 *, 0x80) = 1;
             } else {
             block_25:

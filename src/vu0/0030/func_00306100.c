@@ -24,6 +24,7 @@ typedef struct {
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s128 func_003076A8(s32, s32);
 s128 func_003078C0(s32);
@@ -91,7 +92,7 @@ void func_00306100(Player *self) {
     for (i = 0; i < 27; i++) {
         self->progress.finds.unkB6[i] = D_003E0660.finds.unkB6[i];
     }
-    for (i = 0; i < 26; i++) {
+    for (i = 0; i < BY_VERSION(26, 23); i++) {
         self->progress.finds.unkD1[i] = D_003E0660.finds.unkD1[i];
     }
     for (i = 0; i < 5; i++) {

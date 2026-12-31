@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "ground.h"
 #include "ground_origin.h"
 #include "messages.h"
@@ -104,10 +105,12 @@ s32 monkey_sub_launcher_fly_update(s32 self, s32 events) {
             work->goal = to;
             func_001FE640(owner, reached, 0);
             length = 54.0f;
-            work->frames = body_set_motion(mover, D_004E6450);
+            work->frames = body_set_motion(mover, D_004E6450) - BY_VERSION(0, 54);
             func_00208660(mover);
             body_hold_motion(mover, length);
+#ifndef VERSION_SCPS_15025
             work->frames -= length / body_motion_speed(mover);
+#endif
             effect_cont_free(work->effect, 0);
             work->effect = 0;
             effect_make(D_004E6460, at);

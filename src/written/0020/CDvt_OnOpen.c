@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "handle.h"
+#include "version.h"
 void memory_clear(s32, s32);
 Handle func_00249DA0(s32, s32);
 s32 win_memory_checked(s32, s32, s32, s32);
@@ -47,9 +48,9 @@ void CDvt_OnOpen(Handle *arg0) {
         M2C_FIELD(temp_s0, s64 *, 0x0) = a_;
         M2C_FIELD(temp_s0, s64 *, 0x8) = b_;
     }
-    win_memory_checked((s32) temp_s0, (s32) (void *)D_00535210, 0x354, (s32) (void *)D_00513200);
+    win_memory_checked((s32) temp_s0, (s32) (void *)D_00535210, BY_VERSION(0x354, 0x341), (s32) (void *)D_00513200);
     __asm__ volatile("nop");
-    temp_v0 = win_memory_checked((s32) temp_s0, (s32) (void *)D_00535210, 0x35A, (s32) (void *)D_00513200);
+    temp_v0 = win_memory_checked((s32) temp_s0, (s32) (void *)D_00535210, BY_VERSION(0x35A, 0x347), (s32) (void *)D_00513200);
     memory_clear(temp_v0, 0x480);
     M2C_FIELD(temp_v0, s32 *, 0) = var_s4;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;

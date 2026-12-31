@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s32 heap_alloc(s32, s32, s32);
 void func_001C29D8(s32, s32, s32);
@@ -32,7 +33,7 @@ void mode_title_env_init(s32 arg0) {
     M2C_MEMBER(D_005364B8, s32 *, 0x4F4) = -1;
     goto block_5;
 block_4:
-    M2C_MEMBER(D_005364B8, s32 *, 0x4F4) = (s32) (f32) (random_below(0x1F4) + 0x12C);
+    M2C_MEMBER(D_005364B8, s32 *, 0x4F4) = BY_VERSION((s32) (f32) (random_below(0x1F4) + 0x12C), random_below(0x1F4) + 0x12C);
 block_5:
     M2C_MEMBER(D_005364B8, s128 *, 0x4E0) = vec_set(0.0f, 10.0f, 0.0f, 1.0f);
     M2C_MEMBER(D_005364B8, s32 *, 0x4F0) = 0;

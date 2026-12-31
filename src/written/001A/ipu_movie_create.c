@@ -25,6 +25,8 @@ s32 ipu_movie_create(s32 *ctx, void *work, u32 size, s32 start, s32 end) {
     sceIpuSync(0, 0);
     *(volatile u32 *)0x10002000 = 0;
     sceIpuSync(0, 0);
+#ifndef VERSION_SCPS_15025
     D_005363FC = 0;
+#endif
     return 1;
 }

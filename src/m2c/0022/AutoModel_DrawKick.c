@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
@@ -25,7 +26,7 @@ void AutoModel_DrawKick(s32 arg0) {
 
     copy_pair(sp, arg0);
     window_exists((s32) sp);
-    temp_v0 = win_memory_checked((s32) sp, (s32) (void *)D_005172C8, 0xC92, (s32) (void *)D_00517318);
+    temp_v0 = win_memory_checked((s32) sp, (s32) (void *)D_005172C8, BY_VERSION(0xC92, 0xBEF), (s32) (void *)D_00517318);
     if (M2C_FIELD(temp_v0, s32 *, 0x10) != 0x123) {
         goto block_5;
     }

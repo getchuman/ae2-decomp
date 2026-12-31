@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "pair64.h"
+#include "version.h"
 f32 float_cos(f32);
 s128 window_close(s32);
 void mes_read_dvt(s32, s128);
@@ -46,7 +47,7 @@ s32 func_002CFED0(s32 arg0) {
     f32 turn;
     s32 i, step;
 
-    func_00301320(arg0, M2C_FIELD(work, s32 *, 0x530));
+    func_00301320(arg0, M2C_FIELD(work, s32 *, BY_VERSION(0x530, 0x510)));
     switch (M2C_FIELD(arg0, u32 *, 0x73C)) {
     case 0:
         *(Pair64 *) (work + 0x10) = mes_make(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B4))), vec_set(0.12f, 0.68f, 0.0f, 0.0f), vec_set(0.78f, 0.2f, 0.0f, 0.0f));
@@ -58,7 +59,7 @@ s32 func_002CFED0(s32 arg0) {
         break;
     case 1:
         if (func_0032EE78(work + 0x1D0, func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B0)), 0) != 0) {
-            if (M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, 0x538) <= ++M2C_FIELD(work, s32 *, 0x1B0)) {
+            if (M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, BY_VERSION(0x538, 0x518)) <= ++M2C_FIELD(work, s32 *, 0x1B0)) {
                 for (i = 0; i < 5; i++) {
                     if (((Menu *) work)->items[i].state != -1) {
                         ((Menu *) work)->items[i].name = func_0032EDB8(i);
@@ -90,12 +91,12 @@ s32 func_002CFED0(s32 arg0) {
             }
         }
         M2C_FIELD(work, f32 *, 0x1C8) += (1.0f - M2C_FIELD(work, f32 *, 0x1C8)) * 0.15000004f;
-        turn = func_003336B8(M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, 0x538));
+        turn = func_003336B8(M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, BY_VERSION(0x538, 0x518)));
         if (turn != 0.0f) {
             M2C_FIELD(work, f32 *, 0x284) = 0.0f;
             do {
                 step = turn < 0.0f ? 1 : -1;
-                M2C_FIELD(work, s32 *, 0x1B4) = (M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, 0x538) + M2C_FIELD(work, s32 *, 0x1B4) - step) % M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, 0x538);
+                M2C_FIELD(work, s32 *, 0x1B4) = (M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, BY_VERSION(0x538, 0x518)) + M2C_FIELD(work, s32 *, 0x1B4) - step) % M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, BY_VERSION(0x538, 0x518));
             } while (((Menu *) work)->items[func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B4))].state == -1);
             M2C_FIELD(work, f32 *, 0x1C4) = (f32) step;
             close(work + 0x10);
@@ -108,7 +109,7 @@ s32 func_002CFED0(s32 arg0) {
         if (float_abs(M2C_FIELD(work, f32 *, 0x1C4)) < 0.01f) {
             M2C_FIELD(work, f32 *, 0x1C4) = 0.0f;
         }
-        M2C_FIELD(work, f32 *, 0x1C0) = -6.2831851f / (f32) M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, 0x538) * ((f32) M2C_FIELD(work, s32 *, 0x1B4) + M2C_FIELD(work, f32 *, 0x1C4));
+        M2C_FIELD(work, f32 *, 0x1C0) = -6.2831851f / (f32) M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, BY_VERSION(0x538, 0x518)) * ((f32) M2C_FIELD(work, s32 *, 0x1B4) + M2C_FIELD(work, f32 *, 0x1C4));
         if (func_00333660(0x6000) != 0) {
             close(work + 0x10);
             M2C_FIELD(work, s32 *, 0x1B8) = M2C_FIELD(work, s32 *, 0x1B4);
@@ -133,7 +134,7 @@ s32 func_002CFED0(s32 arg0) {
         }
         break;
     case 5:
-        M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, 0x530) = 1;
+        M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x734), s32 *, BY_VERSION(0x530, 0x510)) = 1;
         if (func_003015A0(arg0) != 0) {
             return 1;
         }

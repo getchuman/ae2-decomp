@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -49,10 +50,16 @@ typedef struct {
     /* 0x550 */ Handle pictures[32];
     /* 0x750 */ Handle unk750;
     /* 0x760 */ Handle cursors[2];
+#ifdef VERSION_SCPS_15025
+    /* 0x780 */ s32 unk784;
+    /* 0x784 */ Swing swings[32];
+    /* 0x984 */ u16 unk988;
+#else
     /* 0x780 */ f32 unk780;
     /* 0x784 */ s32 unk784;
     /* 0x788 */ Swing swings[32];
     /* 0x988 */ u16 unk988;
+#endif
 } Menu;
 /* The monkeys of a stage and which of them are caught. */
 typedef struct {
@@ -91,6 +98,11 @@ void func_0026B508(Handle);
 void func_0026B578(Handle, s128);
 void sprite_window_set_depth(Handle, f32);
 void func_0026B918(Handle, s32);
+#ifdef VERSION_SCPS_15025
+extern u8 D_JP_004F5810[], D_JP_004F5820[];
+void func_0026B408(Handle, s128);
+Handle func_JP_00264A00(Handle);
+#endif
 extern Stage D_003AF9F8[];
 extern s128 D_0048C6E0[];
 extern u8 D_00519B80[], D_00519B90[], D_00519D40[], D_00519D50[], D_00519D60[], D_00519D70[], D_00519D80[], D_00519D90[], D_00519DA0[], D_00519DB0[], D_00519DC0[];
@@ -114,7 +126,9 @@ void func_00241E00(Menu *self) {
     self->unk18 = 1;
     self->unk20 = 0;
     self->unk784 = 0;
+#ifndef VERSION_SCPS_15025
     self->unk780 = 1.3f;
+#endif
     func_001A4128(&list, D_003B20A0.stage);
     self->unk78 = 7.0f;
     self->unk74 = 7.0f;
@@ -144,12 +158,12 @@ void func_00241E00(Menu *self) {
     func_0026B508(self->choices[2]);
     self->choices[3] = sprite_window_make(D_00519D50, 0, 0, 0x100, 0x20);
     func_0026B508(self->choices[3]);
-    self->unk100 = sprite_window_make_picture(func_00224510(0x51));
+    self->unk100 = sprite_window_make_picture(func_00224510(BY_VERSION(0x51, 0x50)));
     sprite_window_set_place(self->unk100, vec_set(-0.825f, 0.315f, 0.0f, 0.0f));
     sprite_window_set_color(self->unk100, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B490(self->unk100);
     func_0026B508(self->unk100);
-    self->unk110 = sprite_window_make_picture(func_00224510(0x52));
+    self->unk110 = sprite_window_make_picture(func_00224510(BY_VERSION(0x52, 0x51)));
     sprite_window_set_place(self->unk110, vec_set(1.4f, 0.564999f, 0.0f, 0.0f));
     sprite_window_set_color(self->unk110, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B490(self->unk110);
@@ -184,11 +198,24 @@ void func_00241E00(Menu *self) {
         }
     }
     self->unk200 = func_0026B148(D_00519DA0, vec_words(0x1B8, 0, 0x1EF, 0x30));
+#ifdef VERSION_SCPS_15025
+    self->unk210 = func_0026B148(D_JP_004F5810, vec_words(0, 0, 0x80, 0x38));
+    func_0026B578(self->unk210, vec_set(0.7f, 0.7f, 0.0f, 0.0f));
+    sprite_window_set_place(self->unk210, vec_set(-0.10000003f, 0.93f, 0.0f, 0.0f));
+    func_0026B408(self->unk210, vec_set(0.9f, 0.93f, 0.0f, 0.0f));
+    sprite_window_set_depth(self->unk210, 3000.0f);
+    self->unk220 = func_0026B148(D_JP_004F5820, vec_words(0, 0, 0x80, 0x38));
+    func_0026B578(self->unk220, vec_set(0.7f, 0.7f, 0.0f, 0.0f));
+    sprite_window_set_place(self->unk220, vec_set(1.76f, 0.925f, 0.0f, 0.0f));
+    func_0026B408(self->unk220, vec_set(0.76f, 0.925f, 0.0f, 0.0f));
+    sprite_window_set_depth(self->unk220, 3015.0f);
+#else
     self->unk210 = self->unk220 = window_none();
+#endif
     if (self->unk988 == 0) {
-        self->unk230 = sprite_window_make_picture(func_00224510(0x55));
+        self->unk230 = sprite_window_make_picture(func_00224510(BY_VERSION(0x55, 0x54)));
     } else {
-        self->unk230 = sprite_window_make_picture(func_00224510(0x54));
+        self->unk230 = sprite_window_make_picture(func_00224510(BY_VERSION(0x54, 0x53)));
     }
     func_0026A5B0(self->unk230, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 0);
     func_0026B578(self->unk230, vec_set(1.0f, 1.0f, 0.0f, 0.0f));
@@ -323,10 +350,14 @@ void func_00241E00(Menu *self) {
             self->swings[i].speed = random_fraction() * 0.062831842f + 0.031415921f;
             self->swings[i].x = self->swings[i].y = 0.0f;
             if (list.monkeys[i].caught) {
+#ifdef VERSION_SCPS_15025
+                Handle copy = func_JP_00264A00(self->rows[i]);
+#else
                 Handle copy = func_0026B1A0(self->rows[i]);
+#endif
 
                 self->pictures[i] = copy;
-                func_0026B918(self->pictures[i], func_00224510(0x53));
+                func_0026B918(self->pictures[i], func_00224510(BY_VERSION(0x53, 0x52)));
                 sprite_window_set_depth(self->pictures[i], 6.0f);
             }
         }

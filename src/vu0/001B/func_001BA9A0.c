@@ -1,6 +1,7 @@
 #include "mmi.h"
 #include "script_stack.h"
 #include "settings.h"
+#include "version.h"
 
 typedef struct {
     s32 unk0;
@@ -25,6 +26,9 @@ s32 func_001BA820(s128);
 void func_001BA938(s32, s32);
 
 extern T003E0660 D_003E0660[];
+#ifdef VERSION_SCPS_15025
+extern s8 D_JP_003DC855[];
+#endif
 extern ScriptValue D_00500C60;
 extern ScriptValue D_00500C70;
 extern ScriptValue D_00500C80;
@@ -44,7 +48,7 @@ static inline s32 name_number(s128 name) {
 static inline s32 number_allowed(s32 number) {
     s32 allowed = 0;
 
-    if (number < 0 || !(D_003E0660[0].flags & 1)) {
+    if (number < 0 || BY_VERSION(!(D_003E0660[0].flags & 1), D_JP_003DC855[number + 0x40])) {
         allowed = 1;
     }
     return allowed;
@@ -61,6 +65,9 @@ Counts *func_001BA9A0(Item *item, s32 arg1) {
         s32 value;
         s128 name;
         s32 number;
+#ifdef VERSION_SCPS_15025
+        s32 kind;
+#endif
 
         settings_next();
         value = low_word(setting_value(D_00500C90.q));
@@ -71,11 +78,24 @@ Counts *func_001BA9A0(Item *item, s32 arg1) {
         }
         if (number_allowed(number)) {
             item->unk0 = value;
+#ifdef VERSION_SCPS_15025
+            kind = 2;
+            if (!vec_equal(name, D_00500C60.q)) {
+                kind = vec_from_byte(name, 0) == 'r' ? 3 : 1;
+            }
+            item->kind = kind;
+#else
             item->kind = vec_equal(name, D_00500C60.q) ? 2 : 1;
+#endif
             item->unk8 = low_word(setting_value(D_00500CB0.q));
             if (item->kind == 2) {
                 counts->unk4++;
             }
+#ifdef VERSION_SCPS_15025
+            else if (item->kind == 3) {
+                counts->unk8++;
+            }
+#endif
             item++;
             counts->unk0++;
         }

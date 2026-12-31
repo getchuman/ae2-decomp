@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 func_00195048(s128);
 f32 func_00197890(s128);
@@ -14,7 +15,7 @@ void func_00194450(s128 arg0, f32 fparg0, f32 fparg1) {
         M2C_FIELD(temp_v0, s32 *, 0x3C) = 0;
         M2C_FIELD(temp_v0, f32 *, 0x30) = (f32) (fparg0 * 0.001953125f);
         M2C_FIELD(temp_v0, f32 *, 0x34) = (f32) (fparg1 * 0.0022321428f);
-        if (M2C_FIELD(temp_v0, s32 *, 0x5C) != 0) {
+        if (M2C_FIELD(temp_v0, s32 *, BY_VERSION(0x5C, 0x54)) != 0) {
             M2C_FIELD(temp_v0, f32 *, 0x30) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x30) - (func_00197890(arg0) * 512.0f));
         }
     }

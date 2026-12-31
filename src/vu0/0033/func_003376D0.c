@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "version.h"
 
 /* What func_003376D0 shows of its second argument. The names are guesses. */
 typedef struct {
@@ -17,7 +18,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x10];
     s32 unk10;
-    u8 pad14[0x4DA];
+    u8 pad14[BY_VERSION(0x4DA, 0x4D6)];
     s8 unk4EE[8];
 } Save;
 
@@ -75,7 +76,9 @@ void func_003376D0(s32 arg0, Goal *self) {
             WinPostMsg(&self->unk3D0, D_00525D30[0], 6, 0);
             D_003E0660.unk4EE[self->unk3E4] = 1;
             self->unk3E0 = 4;
+#ifndef VERSION_SCPS_15025
             mes_read_dvt(&self->unk3D0, D_00525D40.v);
+#endif
             func_00199790(0);
             func_00199AF8(0);
             func_00199648(0, 2);
@@ -121,7 +124,9 @@ void func_003376D0(s32 arg0, Goal *self) {
             func_00238900(&self->unk3D0, vec_set(-0.075f, 0.145f, 0.0f, 0.0f), 0);
             func_00238A28(&self->unk3D0);
             WinPostMsg(&self->unk3D0, D_00525D60[0], 6, 0);
+#ifndef VERSION_SCPS_15025
             mes_read_dvt(&self->unk3D0, D_00525D70[0]);
+#endif
             self->unk3E0 = 6;
         } else {
             self->unk3E0 = 7;
@@ -148,7 +153,7 @@ void func_003376D0(s32 arg0, Goal *self) {
         break;
     case 7:
     case 8:
-        if (self->unk3E4 == 3 && D_00535B60 != 7) {
+        if (self->unk3E4 == 3 && BY_VERSION(D_00535B60 != 7, 1)) {
             func_0033C288(1, 1, 1);
         }
         if (self->unk3E0 == 7) {

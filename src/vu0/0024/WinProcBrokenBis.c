@@ -3,6 +3,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -88,7 +89,7 @@ static inline void move_piece(Handle *piece, Motion *motion) {
 s32 WinProcBrokenBis(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_0048C9B0, message, kind, 3)) {
     case 2: {
-        State *state = win_memory_checked(WinAllocLocalMem(window, 0xC40), D_00519E20, 0xD7B, D_00519F00);
+        State *state = win_memory_checked(WinAllocLocalMem(window, 0xC40), D_00519E20, BY_VERSION(0xD7B, 0xD2C), D_00519F00);
         s32 i;
 
         memory_clear(state, 0xC40);

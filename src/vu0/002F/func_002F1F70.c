@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "stage_entry.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -95,7 +96,7 @@ s32 func_002F1F70(Screen *self, s32 player) {
             side->chosen[0] = *func_002F5688(self, D_00535A80->sides[player].entries[from].number);
             if (side->chosen[0].number >= 0) {
                 func_00194018(side->chosen[0].names[player * 2], 0.0f, 0.0f);
-                func_00194930(side->chosen[0].names[player * 2], 0.55f);
+                func_00194930(side->chosen[0].names[player * 2], BY_VERSION(0.55f, 0.6f));
                 func_00194AB0(side->chosen[0].names[player * 2]);
             }
             break;
@@ -109,7 +110,7 @@ s32 func_002F1F70(Screen *self, s32 player) {
             side->chosen[0] = *func_002F5688(self, D_00535A80->sides[player].entries[from].number);
             if (side->chosen[0].number >= 0) {
                 func_00194018(side->chosen[0].names[player * 2], 0.0f, 0.0f);
-                func_00194930(side->chosen[0].names[player * 2], 0.55f);
+                func_00194930(side->chosen[0].names[player * 2], BY_VERSION(0.55f, 0.6f));
                 func_00194AB0(side->chosen[0].names[player * 2]);
             }
             if (side->chosen[1].number >= 0 && side->change != 2) {
@@ -125,7 +126,7 @@ s32 func_002F1F70(Screen *self, s32 player) {
             if (side->chosen[1].number >= 0) {
                 if (vec_is_nonzero(side->chosen[1].names[player * 2 + 1])) {
                     func_00194018(side->chosen[1].names[player * 2 + 1], 0.0f, 0.0f);
-                    func_00194930(side->chosen[1].names[player * 2 + 1], 0.55f);
+                    func_00194930(side->chosen[1].names[player * 2 + 1], BY_VERSION(0.55f, 0.6f));
                     func_00194AB0(side->chosen[1].names[player * 2 + 1]);
                 }
             }

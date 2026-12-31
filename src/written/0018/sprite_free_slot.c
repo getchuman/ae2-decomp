@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 typedef struct {
     s32 active;
@@ -10,12 +11,12 @@ extern s32 D_005344F8;
 Item *sprite_free_slot(void) {
     s32 i, start;
     Item *p;
-    if (D_005344F8 >= 704) {
+    if (D_005344F8 >= BY_VERSION(704, 512)) {
         D_005344F8 = 0;
     }
     start = D_005344F8;
     p = &D_005344F0[start];
-    for (i = start; i < 704; i++, p++) {
+    for (i = start; i < BY_VERSION(704, 512); i++, p++) {
         if (!p->active) {
             D_005344F8 = i + 1;
             return p;

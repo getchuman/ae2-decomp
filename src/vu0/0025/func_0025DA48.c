@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 void debug_printf(s32);
 void func_00223458(s32);
@@ -118,7 +119,7 @@ void WinProcEne(H2 a, s128 arg1, s32 arg2, s128 arg3) {
         H2 h;
         s32 n;
         h = WinAllocLocalMem((s32) &a, 0x90);
-        n = win_memory_checked((s32) &h, (s32) D_0051B9F0, 0x203B, (s32) D_0051BB10);
+        n = win_memory_checked((s32) &h, (s32) D_0051B9F0, BY_VERSION(0x203B, 0x2047), (s32) D_0051BB10);
         memory_clear(n, 0x90);
         ene_create(n, (s32) &a);
         break;

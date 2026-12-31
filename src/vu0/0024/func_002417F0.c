@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -15,15 +16,21 @@ typedef struct {
     s32 count;
     u8 pad44[0x4C];
     s32 time;
-    u8 pad94[0x19C];
+    u8 pad94[0x17C];
+    s128 unk210;
+    s128 unk220;
     s128 mark;
     s128 title;
     u8 pad250[0x100];
     s128 from[0x20];
     s128 rows[0x20];
     u8 pad750[0x30];
+#ifdef VERSION_SCPS_15025
+    u8 pad780[0x204];
+#else
     f32 unk780;
     u8 pad784[0x204];
+#endif
     u16 unk988;
     u8 pad98A[0xA];
     s32 unk994;
@@ -75,7 +82,11 @@ static inline s128 twice(f32 x) {
 }
 
 void func_002417F0(Menu *self) {
+#ifdef VERSION_SCPS_15025
+    Vector right;
+#else
     Vector left, right;
+#endif
     s32 i, time, step;
     f32 grey;
     s128 *row;
@@ -107,6 +118,19 @@ void func_002417F0(Menu *self) {
         return;
     }
     if (self->mode == 3 || self->mode == 1 || self->unk988 == 1) {
+#ifdef VERSION_SCPS_15025
+        func_0026B408(&self->unk210, vec_set(0.9f - 1.0f, 0.93f, 0.0f, 0.0f));
+        func_0026B408(&self->unk220, vec_set(1.76f, 0.925f, 0.0f, 0.0f));
+    } else {
+        f32 x = 0.9f;
+        f32 d = 0.14f;
+
+        d *= D_003B20A0.width_ratio;
+
+        func_0026B408(&self->unk210, vec_set(x, 0.93f, 0.0f, 0.0f));
+        func_0026B408(&self->unk220, vec_set(x - d, 0.925f, 0.0f, 0.0f));
+    }
+#else
         left.v = dvt_send_read_value(D_00519C90[0], D_00519CA0[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
         right.v = dvt_send_read_value(D_00519CB0[0], D_00519CC0[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
         func_00332628(left.f[0] + self->unk780, 0x40, left.f[1], 0x1E, vec_set(left.f[2], left.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
@@ -126,6 +150,7 @@ void func_002417F0(Menu *self) {
         func_00332628(right.f[0], 0x40, right.f[1], 0x1E, vec_set(right.f[2], right.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         func_00332628(left.f[0], 4, left.f[1], 0x1E, vec_set(left.f[2], left.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     }
+#endif
     /* The first test is in the original too: both branches do the same. */
     if (self->unk988 == 1 && self->mode == 3) {
         func_0026B408(&self->mark, D_0048C840[0]);

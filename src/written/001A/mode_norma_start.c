@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "game.h"
 #include "globals/D_003E0660.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef union {
@@ -153,35 +154,58 @@ void mode_norma_start(void) {
     }
     if (special) {
         D_003DFA10[0].name.v = D_004FABC0;
+#ifndef VERSION_SCPS_15025
         D_003DFA10[0].width = 0x180;
         D_003DFA10[0].height = 0x60;
         D_003DFA10[0].u2 = 0x1000;
         D_003DFA10[0].v2 = 0x400;
+#endif
     } else {
         D_003DFA10[0].name.v = D_004FABD0;
+#ifndef VERSION_SCPS_15025
         D_003DFA10[0].width = 0x200;
         D_003DFA10[0].height = 0x40;
         D_003DFA10[0].u2 = 0x2000;
         D_003DFA10[0].v2 = 0x400;
+#endif
     }
     if (!D_003B20A0.unkCC) {
         if (special) {
             func_001AC130(0);
+#ifdef VERSION_SCPS_15025
+            func_001AC130(2);
+#else
             func_001AC158(3, 6);
+#endif
             func_001AC158(5, 4);
         } else if (func_001C6808(D_003DFF60.stage)) {
+#ifdef VERSION_SCPS_15025
+            func_001AC130(0);
+            func_001AC130(1);
+#endif
             func_001AC158(3, 6);
             func_001AC130(2);
             func_001AC158(5, 4);
         } else if (total == found) {
             func_001AC130(12);
             func_001AC130(13);
+#ifdef VERSION_SCPS_15025
+            func_001AC130(11);
+            func_001AC130(14);
+#endif
             mode_norma_set_counts(found, best);
         } else if (found >= needed) {
             func_001AC130(12);
+#ifdef VERSION_SCPS_15025
+            func_001AC130(11);
+            func_001AC130(14);
+#endif
             mode_norma_set_counts(found, best);
         } else {
             func_001AC130(0);
+#ifdef VERSION_SCPS_15025
+            func_001AC130(1);
+#endif
             func_001AC130(2);
             func_001AC158(4, 4);
             func_001AC158(5, 4);
@@ -217,20 +241,34 @@ void mode_norma_start(void) {
         func_001AC158(15, 5);
     } else if (special) {
         func_001AC130(0);
+#ifdef VERSION_SCPS_15025
+        func_001AC130(2);
+#else
         func_001AC158(3, 6);
+#endif
     } else {
         if (func_001C6808(D_003DFF60.stage)) {
             func_001AC158(3, 6);
+#ifdef VERSION_SCPS_15025
+        }
+        func_001AC130(0);
+        func_001AC130(1);
+        func_001AC130(2);
+        func_001AC158(5, 4);
+#else
         } else {
             func_001AC130(0);
         }
         func_001AC130(2);
         func_001AC158(5, 4);
+#endif
     }
     {
         Item *first = &D_003DFA10[4];
         Item *second = &D_003DFA10[5];
+#ifndef VERSION_SCPS_15025
         Item *word = &D_003DFA10[2];
+#endif
         s32 digit;
 
         digit = list.left / 10;
@@ -242,6 +280,7 @@ void mode_norma_start(void) {
         }
         second->u = D_003DF9C0[digit][0];
         second->v = D_003DF9C0[digit][1];
+#ifndef VERSION_SCPS_15025
         if (list.left == 1 || func_001C6808(D_003DFF60.stage)) {
             word->u = 0x1000;
             word->v = 0x400;
@@ -255,6 +294,7 @@ void mode_norma_start(void) {
             word->width = 0xD4;
             word->height = 0x40;
         }
+#endif
     }
     mode_norma_items_make();
     {
@@ -262,6 +302,18 @@ void mode_norma_start(void) {
 
         item->state = 2;
         if (D_003B20A0.unkCC) {
+#ifdef VERSION_SCPS_15025
+            if (list.left >= 10) {
+                item->from_x = 0.265625f;
+            } else {
+                item->from_x = 0.3671875f;
+            }
+            item->from_y = 0.5f;
+        } else {
+            item->from_x = 0.375f;
+            item->from_y = special ? 0.4f : 0.214f;
+        }
+#else
             if (special) {
                 item->from_x = 0.5f;
                 item->from_y = 0.55f;
@@ -280,6 +332,7 @@ void mode_norma_start(void) {
                 item->from_y = 0.2f;
             }
         }
+#endif
         item->x = item->from_x - 1.0f;
         item->y = item->from_y;
     }
@@ -288,11 +341,11 @@ void mode_norma_start(void) {
 
         item->state = 6;
         if (!D_003B20A0.unkCC) {
-            item->x = 0.5f;
-            item->y = 0.2f;
+            item->x = BY_VERSION(0.5f, 0.35625f);
+            item->y = BY_VERSION(0.2f, 0.5f);
         } else {
-            item->x = 0.5f;
-            item->y = 0.4f;
+            item->x = BY_VERSION(0.5f, 0.20625002f);
+            item->y = BY_VERSION(0.4f, 0.62f);
         }
     }
     {
@@ -307,18 +360,18 @@ void mode_norma_start(void) {
         item->state = 2;
         if (D_003B20A0.unkCC) {
             if (special) {
-                item->from_x = 0.5f;
+                item->from_x = BY_VERSION(0.5f, 0.625f);
                 item->from_y = 0.5f;
             } else {
-                item->from_x = 0.69921875f;
-                item->from_y = 0.60714281f;
+                item->from_x = BY_VERSION(0.69921875f, 0.4375f);
+                item->from_y = BY_VERSION(0.60714281f, 0.6428571f);
             }
         } else {
-            item->from_x = 0.5f;
+            item->from_x = BY_VERSION(0.5f, 0.625f);
             if (special) {
                 item->from_y = 0.4f;
             } else {
-                item->from_y = 0.57599992f;
+                item->from_y = BY_VERSION(0.57599992f, 0.546f);
             }
         }
         item->x = item->from_x + 1.0f;
@@ -364,10 +417,10 @@ void mode_norma_start(void) {
         Item *item = &D_003DFA10[4];
 
         if (D_003B20A0.unkCC) {
-            item->x = 0.203125f;
-            item->y = 0.60714281f;
+            item->x = BY_VERSION(0.203125f, 0.484375f);
+            item->y = BY_VERSION(0.60714281f, 0.46428f);
         } else {
-            item->x = 0.40625f;
+            item->x = BY_VERSION(0.40625f, 0.3125f);
             item->y = 0.3821f;
         }
     }
@@ -376,12 +429,16 @@ void mode_norma_start(void) {
 
         if (D_003B20A0.unkCC) {
             if (list.left >= 10) {
-                item->x = 0.390625f;
+                item->x = BY_VERSION(0.390625f, 0.671875f);
             } else {
-                item->x = 0.390625f;
+                item->x = BY_VERSION(0.390625f, 0.585937f);
             }
-            item->y = 0.60714281f;
+            item->y = BY_VERSION(0.60714281f, 0.46428f);
         } else {
+#ifdef VERSION_SCPS_15025
+            item->x = 0.5f;
+            item->y = 0.3821f;
+#else
             if (list.left >= 10) {
                 item->x = 0.59375f;
                 item->y = 0.3821f;
@@ -389,6 +446,7 @@ void mode_norma_start(void) {
                 item->x = 0.5f;
                 item->y = 0.3821f;
             }
+#endif
         }
     }
     if (list.left < 10) {
@@ -399,7 +457,7 @@ void mode_norma_start(void) {
     }
     if (D_003B20A0.unkCC) {
         D_003DFF60.unk20 = func_001BD4C0(D_003DFF60.unk20, 0.546875f, 0.8035714f, func_001BD340(D_003DFF60.stage));
-        D_003DFF60.unk30 = func_001BD4C0(D_003DFF60.unk30, 0.5f, 0.28571427f, 0.0f);
+        D_003DFF60.unk30 = func_001BD4C0(D_003DFF60.unk30, BY_VERSION(0.5f, 0.2421875f), 0.28571427f, 0.0f);
     } else {
         D_003DFF60.unk20 = D_003DFF60.unk30 = window_none();
     }

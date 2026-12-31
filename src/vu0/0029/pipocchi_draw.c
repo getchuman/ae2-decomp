@@ -51,7 +51,10 @@ void pipocchi_draw(s32 arg0) {
             return;
         }
     }
-    if (!(D_003B20A0.pause & 0x8001)) {
+#ifndef VERSION_SCPS_15025
+    if (!(D_003B20A0.pause & 0x8001))
+#endif
+    {
         u32 time = D_003B20A0.frame % 300;
         s32 way;
 

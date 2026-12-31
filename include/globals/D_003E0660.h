@@ -2,6 +2,7 @@
 #define D_003E0660_H
 
 #include "common.h"
+#include "version.h"
 
 /*
  * One byte for each thing that can be found, by kind; not 0 once it is there (func_002FEFC8). A structure of its own, since
@@ -17,7 +18,11 @@ typedef struct {
     s8 unk52[50];
     s8 unk84[50];
     s8 unkB6[27];
+#ifdef VERSION_SCPS_15025
+    s8 unkD1[23];
+#else
     s8 unkD1[26];
+#endif
     s8 unkEB[5];
     s8 unkF0[10];
     s8 unkFA[1], unkFB[1], unkFC[1], unkFD[1];
@@ -63,7 +68,7 @@ typedef struct {
     u8 unk2A0[2];
     s32 unk2A4[20];
     Finds finds;
-    u8 pad3F2[0x3AB];
+    u8 pad3F2[BY_VERSION(0x3AB, 0x3AA)];
     s8 unk79D;
     u8 pad79E[0x146];
     s8 unk8E4;

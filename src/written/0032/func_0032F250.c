@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
+#include "version.h"
 
 f32 float_atan(f32);
 s32 sound_play(s32);
@@ -30,7 +31,7 @@ typedef struct {
     } state;
     u8 gap[0x1DC - 0x10C];
     int cursor;
-    u8 unused[0xA00 - 0x1E0];
+    u8 unused[BY_VERSION(0xA00, 0x9F0) - 0x1E0];
     int lock;
 } Menu;
 extern Pad D_003E01C0;
@@ -109,7 +110,9 @@ s128 func_0032F758(void) {
                 flags |= 1;
                 sound_play(22);
                 S.timer = 0.0f;
+#ifndef VERSION_SCPS_15025
                 G->cursor = 0;
+#endif
             }
         }
     }

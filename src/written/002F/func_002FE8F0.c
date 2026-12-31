@@ -1,5 +1,6 @@
 #include "common.h"
 #include "globals/D_003E0660.h"
+#include "version.h"
 
 extern s32 D_004D84E0[];
 
@@ -48,7 +49,7 @@ void func_002FE8F0(s32 kind, s32 percent, s32 fill) {
         }
         break;
     case 6:
-        for (i = 0; i < 26; i++) {
+        for (i = 0; i < BY_VERSION(26, 23); i++) {
             D_003E0660.finds.unkD1[i] = 0;
         }
         break;
@@ -102,7 +103,7 @@ void func_002FE8F0(s32 kind, s32 percent, s32 fill) {
         }
         break;
     case 6:
-        for (i = 0; i < percent * 26 / 100; i++) {
+        for (i = 0; i < percent * BY_VERSION(26, 23) / 100; i++) {
             D_003E0660.finds.unkD1[i] = 1;
         }
         break;

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 func_00302890(s32 arg0) {
     u32 temp_v1;
@@ -15,7 +16,7 @@ s32 func_00302890(s32 arg0) {
     case 5:
         return 0x32;
     case 6:
-        return 0x1A;
+        return BY_VERSION(0x1A, 0x17);
     case 7:
         return 0x14;
     case 8:

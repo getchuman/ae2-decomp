@@ -70,9 +70,13 @@ typedef struct {
 } Table;
 extern const f32 D_005350F8[];
 
+#ifdef VERSION_SCPS_15025
+#define at_least(v, least) (v)
+#else
 static inline s32 at_least(s32 v, s32 least) {
     return v < least ? least : v;
 }
+#endif
 
 void func_001DF9D0(Table *self, Data *data) {
     Entry *e;

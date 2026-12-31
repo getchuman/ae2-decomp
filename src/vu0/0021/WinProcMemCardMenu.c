@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -25,11 +26,20 @@ typedef struct {
     Handle unk4A0;
     u8 pad4B0[0x10];
     Handle unk4C0;
+#ifdef VERSION_SCPS_15025
+    u8 pad4D0[4];
+#else
     Handle unk4D0;
     u8 pad4E0[4];
+#endif
     s32 result;
+#ifdef VERSION_SCPS_15025
+    s16 unk4E8, unk4EA, unk4EE, unk4F0, unk4F2;
+    u8 pad4E2[0xE];
+#else
     s16 unk4E8, unk4EA, unk4EC, unk4EE, unk4F0, unk4F2;
     u8 pad4F4[0xC];
+#endif
     Handle unk500;
     VecUnion unk510;
     s32 unk520;
@@ -75,9 +85,9 @@ static inline void close(Handle *handle) {
  * and 0 runs one step.
  */
 s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
-    switch (win_message_id(&window, D_003EE8D0, message, kind, 10)) {
+    switch (win_message_id(&window, D_003EE8D0, message, kind, BY_VERSION(10, 9))) {
     case 2: {
-        State *state = win_memory_checked(WinAllocLocalMem(window, 0x550), D_00514478, 0x168B, D_00515768);
+        State *state = win_memory_checked(WinAllocLocalMem(window, BY_VERSION(0x550, 0x540)), D_00514478, BY_VERSION(0x168B, 0x1405), D_00515768);
 
         state->unkC = 0;
         state->unk18 = 0;
@@ -92,7 +102,12 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
         window_clear(&state->icons[0]);
         window_clear(&state->icons[1]);
         window_clear(&state->icons[2]);
+#ifdef VERSION_SCPS_15025
+        state->unk4C0 = window_none();
+        state->unk500 = window_none();
+#else
         state->unk4C0 = state->unk500 = state->unk4D0 = window_none();
+#endif
         state->unk510.v = (s128) 0;
         break;
     }
@@ -117,13 +132,13 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
         for (i = 0; i < 3; i++) {
             switch (i) {
             case 0:
-                state->icons[i] = sprite_window_make_picture(func_00224510(0x6D));
+                state->icons[i] = sprite_window_make_picture(func_00224510(BY_VERSION(0x6D, 0x6C)));
                 break;
             case 1:
-                state->icons[i] = sprite_window_make_picture(func_00224510(0x6E));
+                state->icons[i] = sprite_window_make_picture(func_00224510(BY_VERSION(0x6E, 0x6D)));
                 break;
             case 2:
-                state->icons[i] = sprite_window_make_picture(func_00224510(0x6F));
+                state->icons[i] = sprite_window_make_picture(func_00224510(BY_VERSION(0x6F, 0x6E)));
                 break;
             }
             func_0026B490(state->icons[i]);
@@ -133,7 +148,9 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
         }
         state->unk4E8 = 0;
         state->unk4EA = 0;
+#ifndef VERSION_SCPS_15025
         state->unk4EC = 0;
+#endif
         state->unk4EE = 0;
         state->unk4F0 = 0;
         state->unk4F2 = 0;
@@ -170,9 +187,11 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
     case 7:
         WinGetLocalMem(window)->unk4EA = 1;
         break;
+#ifndef VERSION_SCPS_15025
     case 9:
         WinGetLocalMem(window)->unk4EC = 1;
         break;
+#endif
     case 8: {
         State *state = WinGetLocalMem(window);
 

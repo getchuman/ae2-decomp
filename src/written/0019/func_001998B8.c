@@ -1,10 +1,11 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "game.h"
 
 void func_0019A758(s32, s32, f32, f32, f32, f32, f32, s128, s32);
-s32 func_002243B0(s128, s128, s32, s32);
+TYPE_BY_VERSION(s32, void) func_002243B0(s128, s128, s32, s32);
 s32 sprintf(s32, s32, s32, ...);
 
 extern s32 D_003E0668[];

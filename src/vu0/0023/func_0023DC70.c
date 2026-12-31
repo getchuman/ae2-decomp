@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "globals/D_003E0660.h"
 #include "handle.h"
 #include "mmi.h"
@@ -46,6 +47,7 @@ void func_00224F48(s32);
 void common_sprite_send_fade_in_pointer(Handle *);
 void func_0023B238(s32, s32);
 void func_0023DB70(s32);
+void func_003332F0(f32, f32, s32, s32);
 void func_00332628(f32, s32, f32, s32, s128, s128);
 extern s128 D_00519970[], D_00519980[], D_00519990[], D_005199A0[];
 extern s8 D_00535574;
@@ -61,8 +63,10 @@ static inline s32 repeats(s32 frames) {
 }
 
 void func_0023DC70(Menu *self) {
+#ifndef VERSION_SCPS_15025
     VecUnion left;
     VecUnion right;
+#endif
     s32 a, b, c, d;
     s32 first, second, third, fourth;
     s32 x, y;
@@ -147,7 +151,7 @@ void func_0023DC70(Menu *self) {
     func_00224820(vec_set(distance + self->push.f[1] + 0.5f, 0.5f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), 1, 0x1E, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
     func_00224820(vec_set(0.5f, distance + self->push.f[2] + 0.5f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), 3, 0x1E, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
     func_00224820(vec_set(-distance - self->push.f[3] + 0.5f, 0.5f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), 0, 0x1E, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
-    func_00224F48(5);
+    func_00224F48(BY_VERSION(5, 4));
     if (((Pad *) pad_data(0))->unk64 == 1) {
         self->y = 0;
         self->x = 0;
@@ -179,8 +183,12 @@ void func_0023DC70(Menu *self) {
     func_001A0AB8(self->y);
     D_003E0660.unk48 = self->x;
     D_003E0660.unk4C = self->y;
+#ifdef VERSION_SCPS_15025
+    func_003332F0(0.75f, 0.9f, 3, 0x14);
+#else
     left.v = dvt_send_read_value(D_00519970[0], D_00519980[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
     right.v = dvt_send_read_value(D_00519990[0], D_005199A0[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
     func_00332628(left.f[0], 0x40, left.f[1], 0x1E, vec_set(left.f[2], left.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     func_00332628(right.f[0], 4, right.f[1], 0x1E, vec_set(right.f[2], right.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+#endif
 }

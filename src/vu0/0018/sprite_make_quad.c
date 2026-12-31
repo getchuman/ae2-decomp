@@ -4,6 +4,7 @@
 #include "sprite.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* A quad as sprite_list_add_quad draws it. The names are guesses. */
 typedef struct {
@@ -73,13 +74,15 @@ void sprite_make_quad(Sprite *sprite, Quad *quad) {
     quad->uv[3][1] = top + tall;
     if (sprite->unk88 == 0.0f) {
         if (sprite->unk7C == 0) {
+#ifndef VERSION_SCPS_15025
             f32 height = 1.0f; /* matching device: a variable of its own, not a third 1.0f below */
+#endif
             s32 x, y, w, h;
             s128 wide;
 
             place = vec_to_fixed4(vec_mul(sprite->unk10, D_003DD250.v));
             size = vec_mul(sprite->unk30, sprite->unk40);
-            wide = vec_mul(size, vec_set(D_003B20A0.width_ratio, height, 1.0f, 1.0f));
+            wide = vec_mul(size, vec_set(D_003B20A0.width_ratio, BY_VERSION(height, 1.0f), 1.0f, 1.0f));
             origin = vec_to_fixed4(vec_mul(vec_mul(sprite->unk50, wide), D_003DD250.v));
             size = vec_to_fixed4(vec_mul(wide, D_003DD250.v));
             x = int_x(place) - int_x(origin);

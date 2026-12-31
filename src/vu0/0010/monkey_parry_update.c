@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "mmi.h"
 #include "vu0.h"
 
@@ -90,7 +91,7 @@ s32 monkey_parry_update(s32 self, s32 events) {
             return 1;
         } else if (jump->kind == 3) {
             if (monkey_task_has_child(self) == 0) {
-                monkey_jump(self, jump->goal, D_004E5C80, 0x2A, 0x19, D_003E0664[0] < 3 ? 0 : 8, 10.0f);
+                monkey_jump(self, jump->goal, D_004E5C80, 0x2A, 0x19, BY_VERSION(D_003E0664[0] < 3 ? 0 : 8, 0), 10.0f);
             }
             monkey_task_run(self, events);
             if (monkey_task_has_child(self) == 0) {
@@ -104,16 +105,18 @@ s32 monkey_parry_update(s32 self, s32 events) {
             if (jump->time == 0) {
                 jump->length = body_set_motion(mover, D_004E5C90);
                 body_set_motion_time(mover, 0.0f);
+#ifndef VERSION_SCPS_15025
                 if (is_late()) {
                     func_00208630(mover, 1.5f);
                     jump->length = jump->length * 0.66666663f;
                 }
+#endif
             }
             frames = func_00208700(mover, 0);
             if (jump->time < frames) {
                 body_set_place(mover, vec_lerp(jump->goal, jump->start, way_left(jump->time, frames)));
             } else if (jump->time == jump->length) {
-                monkey_task_set_step(self, step + 1);
+                monkey_task_set_step(self, BY_VERSION(step + 1, 2));
                 return monkey_parry_update(self, events);
             }
             jump->time++;
@@ -139,22 +142,22 @@ s32 monkey_parry_update(s32 self, s32 events) {
             }
             if (jump->time < jump->rise) {
                 body_set_place(mover, vec_lerp(jump->goal, jump->start, way_left(jump->time, jump->rise)));
-            } else if (jump->time == jump->length || is_late()) {
+            } else if (jump->time == jump->length || BY_VERSION(is_late(), 0)) {
                 monkey_task_set_step(self, 2);
                 return monkey_parry_update(self, events);
             }
             jump->time++;
         } else {
-            s32 frames = is_late() ? 0x1E : 0x50;
+            s32 frames = BY_VERSION(is_late() ? 0x1E : 0x50, 0x50);
 
             if (jump->time == 0) {
                 body_set_motion(mover, D_004E5CC0);
-                func_00208630(mover, 1.5f);
+                BY_VERSION(func_00208630, func_00208608)(mover, 1.5f);
                 body_set_motion_time(mover, 0.0f);
                 show_effect(D_004E5CD0, jump->start, 0.75f);
             }
             if (jump->time < frames) {
-                f32 part = ((f32) jump->time + 1.0f) / (f32) frames;
+                f32 part = BY_VERSION(((f32) jump->time + 1.0f) / (f32) frames, ((f32) jump->time + 1.0f) * 0.0125f);
                 f32 left = 1.0f - part;
                 s128 at;
 
@@ -162,7 +165,7 @@ s32 monkey_parry_update(s32 self, s32 events) {
                 at = vec_lerp(jump->goal, jump->start, left);
 
                 body_set_place(mover, at);
-                if (jump->time < frames / 3 && !(jump->time & 1)) {
+                if (jump->time < BY_VERSION(frames / 3, 0x1A) && !(jump->time & 1)) {
                     show_effect(D_004E5CE0, at, 0.5f);
                 }
             } else {

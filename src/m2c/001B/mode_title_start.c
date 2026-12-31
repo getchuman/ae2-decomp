@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "game.h"
+#include "version.h"
 
 void pack_load_2(s128);
 void pack_load_end(s128, s32);
@@ -46,7 +47,7 @@ void mode_title_start(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        total += M2C_FIELD((void *) D_003E2030 + i * 0x8E8, s32 *, 0);
+        total += M2C_FIELD((void *) D_003E2030 + i * BY_VERSION(0x8E8, 0x8E4), s32 *, 0);
     }
     D_00534F01 = total > 0;
     D_003B20A0.stage = 0x1F;

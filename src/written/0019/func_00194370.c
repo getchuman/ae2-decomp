@@ -2,13 +2,14 @@
 #include "mmi.h"
 #include "pair64.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[12];
     s32 flags;
-    u8 pad10[0x4C];
+    u8 pad10[BY_VERSION(0x4C, 0x44)];
     s32 mode;
-    u8 pad60[32];
+    u8 pad60[BY_VERSION(32, 40)];
     Pair64 pair;
     s32 pad90, reset, start, frame;
 } Slot;

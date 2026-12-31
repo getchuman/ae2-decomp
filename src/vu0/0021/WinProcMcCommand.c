@@ -1,7 +1,11 @@
 #include "common.h"
+#include "version.h"
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+
+/* The step after a command that did not work. */
+#define STEP_FAILED BY_VERSION(197, 192)
 
 /* Commands for the memory card (m_card.c): one window works on one command, step by step. The names are guesses. */
 typedef struct {
@@ -51,8 +55,10 @@ typedef struct {
     s32 kind;
     s32 job;
     u8 pad144[0xC];
+#ifndef VERSION_SCPS_15025
     Handle system;
-} State; /* 0x160 */
+#endif
+} State; /* 0x160, Japanese 0x150 */
 
 typedef struct {
     s32 count;
@@ -62,7 +68,7 @@ typedef struct {
 } System; /* 0x800 */
 
 typedef struct {
-    u8 bytes[0x8E8];
+    u8 bytes[BY_VERSION(0x8E8, 0x8E4)];
 } Slot;
 
 Handle WinAllocLocalMem(Handle, s32);
@@ -116,7 +122,7 @@ void mem_card_load_send_close(void) {
 s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_003EE780, message, kind, 5)) {
     case 2: {
-        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, 0x51A, D_00514540);
+        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, BY_VERSION(0x51A, 0x420), D_00514540);
 
         self->step = 100;
         self->is_busy = 1;
@@ -143,7 +149,9 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
         window_clear(&self->window);
         window_clear(&self->save);
         self->job = 0;
+#ifndef VERSION_SCPS_15025
         self->system = window_none();
+#endif
         self->slot = 0;
         break;
     }
@@ -182,10 +190,12 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             self->command = 505;
             strcpy(self->name, (char *) msg.w[1]);
             break;
+#ifndef VERSION_SCPS_15025
         case 512:
             self->command = 512;
             sprintf(self->name, D_005352C8, D_00514220, D_005352D0);
             break;
+#endif
         case 506:
             self->command = 506;
             strcpy(self->name, (char *) msg.w[1]);
@@ -225,6 +235,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             debug_printf(D_00514558, self->time, self->command, self->from);
         }
         switch (self->command) {
+#ifndef VERSION_SCPS_15025
         case 512: {
             switch (self->step) {
             case 100:
@@ -245,7 +256,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         self->opened = answer->file;
                         self->step = 105;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -255,7 +266,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 if (func_003778D0(self->opened, win_memory_checked(self->system, D_00514478, 0x5DD, D_00514540), 0x800) == 0) {
                     self->step = 107;
                 } else {
-                    self->step = 197;
+                    self->step = STEP_FAILED;
                 }
                 break;
             case 107:
@@ -269,16 +280,16 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         switch (self->result) {
                         case -8:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         case -5:
                         case -4:
                         case -3:
                         case -2:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         default:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         }
                     }
@@ -299,7 +310,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 if (sceMcWrite(self->opened, &D_003E43D0, 0x800) == 0) {
                     self->step = 124;
                 } else {
-                    self->step = 197;
+                    self->step = STEP_FAILED;
                 }
                 break;
             case 124: {
@@ -318,16 +329,16 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         switch (result) {
                         case -8:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         case -5:
                         case -4:
                         case -3:
                         case -2:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         default:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         }
                     }
@@ -348,7 +359,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     if (answer->failed == 0) {
                         self->step = 191;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -359,7 +370,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->answer.failed = 0;
                 self->is_busy = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 self->answer.written = 0;
@@ -367,6 +378,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             }
             break;
         }
+#endif
         case 506: {
             switch (self->step) {
             case 100:
@@ -385,7 +397,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         self->opened = answer->file;
                         self->step = 105;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -409,7 +421,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 if (failed == 0) {
                     self->step = 107;
                 } else {
-                    self->step = 197;
+                    self->step = STEP_FAILED;
                 }
                 break;
             }
@@ -429,16 +441,16 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         switch (result) {
                         case -8:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         case -5:
                         case -4:
                         case -3:
                         case -2:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         default:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         }
                     }
@@ -459,7 +471,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     if (answer->failed == 0) {
                         self->step = 191;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -470,7 +482,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->answer.failed = 0;
                 self->is_busy = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 self->answer.written = 0;
@@ -501,7 +513,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         System *system, *to;
 
                         self->step = 191;
-                        system = win_memory_checked(answer->data, D_00514478, 0x740, D_00514540);
+                        system = win_memory_checked(answer->data, D_00514478, BY_VERSION(0x740, 0x579), D_00514540);
                         to = NULL;
                         if (self->command == 508) {
                             to = &D_003E43D0;
@@ -513,7 +525,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                             func_001BB020();
                         }
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -523,7 +535,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->is_busy = 0;
                 self->answer.failed = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 break;
@@ -547,9 +559,9 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 if (answer != NULL) {
                     if (answer->failed == 0) {
                         self->step = 191;
-                        *(System *) D_003E1830 = *(System *) win_memory_checked(answer->data, D_00514478, 0x787, D_00514540);
+                        *(System *) D_003E1830 = *(System *) win_memory_checked(answer->data, D_00514478, BY_VERSION(0x787, 0x5BE), D_00514540);
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -559,7 +571,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->is_busy = 0;
                 self->answer.failed = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 break;
@@ -584,7 +596,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         self->opened = answer->file;
                         self->step = 105;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -594,11 +606,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 s32 failed;
 
                 self->save = func_00249DA0(0x503C, D_005352E0);
-                failed = func_003778D0(self->opened, win_memory_checked(self->save, D_00514478, 0x7CE, D_00514540), 0x503C);
+                failed = func_003778D0(self->opened, win_memory_checked(self->save, D_00514478, BY_VERSION(0x7CE, 0x603), D_00514540), 0x503C);
                 if (failed == 0) {
                     self->step = 107;
                 } else if (failed != -200 && failed != -100) {
-                    self->step = 197;
+                    self->step = STEP_FAILED;
                 }
                 break;
             }
@@ -618,17 +630,17 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         switch (result) {
                         case -5:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         case -4:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         case -3:
                         case -2:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         default:
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                             break;
                         }
                     }
@@ -649,7 +661,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     if (answer->failed == 0) {
                         self->step = 191;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -661,7 +673,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->answer.failed = 0;
                 self->answer.size = self->read;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 self->answer.data = window_none();
@@ -676,7 +688,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 if (func_003776B0(self->file) == 0) {
                     self->step = 103;
                 } else {
-                    self->step = 197;
+                    self->step = STEP_FAILED;
                 }
                 break;
             case 103:
@@ -690,14 +702,14 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         self->step = 191;
                         break;
                     case -2:
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                         break;
                     case -5:
                     case -4:
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                         break;
                     default:
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                         break;
                     }
                     break;
@@ -707,7 +719,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->is_busy = 0;
                 self->answer.failed = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 break;
@@ -720,7 +732,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 if (sceMcOpen(0, 0, self->name, self->mode) == 0) {
                     self->step = 103;
                 } else {
-                    self->step = 197;
+                    self->step = STEP_FAILED;
                 }
                 break;
             case 103:
@@ -735,25 +747,25 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         } else {
                             switch (self->result) {
                             case -7:
-                                self->step = 197;
+                                self->step = STEP_FAILED;
                                 break;
                             case -6:
-                                self->step = 197;
+                                self->step = STEP_FAILED;
                                 break;
                             case -5:
-                                self->step = 197;
+                                self->step = STEP_FAILED;
                                 break;
                             case -4:
-                                self->step = 197;
+                                self->step = STEP_FAILED;
                                 break;
                             case -3:
-                                self->step = 197;
+                                self->step = STEP_FAILED;
                                 break;
                             case -2:
-                                self->step = 197;
+                                self->step = STEP_FAILED;
                                 break;
                             default:
-                                self->step = 197;
+                                self->step = STEP_FAILED;
                                 break;
                             }
                         }
@@ -766,7 +778,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->answer.failed = 0;
                 self->is_busy = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 break;
@@ -791,7 +803,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         }
                         self->step = 191;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -801,7 +813,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->is_busy = 0;
                 self->answer.failed = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.failed = 1;
                 break;
@@ -851,7 +863,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     if (answer->failed == 0) {
                         self->step = 112;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -871,7 +883,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     if (answer->failed == 0) {
                         self->step = 114;
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     mc_command_kill(self->window);
                 }
@@ -886,7 +898,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
 
                 if (answer != NULL) {
                     if (answer->failed == 1) {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     } else {
                         self->step = 116;
                     }
@@ -906,7 +918,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
-                        void *data = win_memory_checked(answer->data, D_00514478, 0x97C, D_00514540);
+                        void *data = win_memory_checked(answer->data, D_00514478, BY_VERSION(0x97C, 0x7AD), D_00514540);
 
                         if (self->slot == 0) {
                             save_read(data, &D_003E2030[0], 1);
@@ -920,7 +932,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                             self->step = 191;
                         }
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     if (window_exists(answer->data)) {
                         func_0024A048(answer->data);
@@ -936,7 +948,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 self->answer.failed = 0;
                 self->is_busy = 0;
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->answer.failed = 1;
                 self->answer.unk8 = self->result;
                 self->answer.unk12 = 0;
@@ -963,19 +975,19 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     self->answer.unk14 = 0;
                     if (self->type == 2) {
                         if (self->result < 0) {
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                         } else if (self->result == 0) {
                             self->step = 191;
                         } else {
-                            self->step = 197;
+                            self->step = STEP_FAILED;
                         }
                     } else {
-                        self->step = 197;
+                        self->step = STEP_FAILED;
                     }
                     break;
                 }
                 break;
-            case 197:
+            case STEP_FAILED:
                 self->is_busy = 0;
                 self->answer.unk10 = 1;
                 break;
@@ -1065,9 +1077,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             save_make_free(self->job);
         }
         if (self->is_busy != 1) {
+#ifndef VERSION_SCPS_15025
             if (window_exists(self->system)) {
                 func_0024A048(self->system);
             }
+#endif
             if (window_exists(self->window) != 1 && window_exists(self->save) == 1) {
                 func_0024A048(self->save);
             }

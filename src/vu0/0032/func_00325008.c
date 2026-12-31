@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "globals/D_004DAFC0.h"
+#include "version.h"
 
 typedef struct {
     s32 number[5];
@@ -20,7 +21,9 @@ static inline s32 left_of(s32 i) {
 s32 func_00325008(s32 duration, s32 arg1, f32 speed) {
     Pictures pictures = D_00525120[0];
     s32 i;
+#ifndef VERSION_SCPS_15025
     s32 last = 4;
+#endif
 
     func_00326100();
     switch (D_004DAFC0.state) {
@@ -64,7 +67,7 @@ s32 func_00325008(s32 duration, s32 arg1, f32 speed) {
     }
     for (i = 0; i < 5; i++) {
         if ((D_004DAFC0.flags >> i) & 1) {
-            func_00326738(pictures.number[i], vec_set((left_of(i) + D_004DAFC0.place[i]) * 0.001953125f, 0.2f, 0.1953125f, 0.11160714f),
+            func_00326738(pictures.number[i], vec_set(BY_VERSION(left_of(i) + D_004DAFC0.place[i], i * 64 + D_004DAFC0.place[i] + 0x60) * 0.001953125f, 0.2f, 0.1953125f, 0.11160714f),
                           vec_words(0, 0, 0x40, 0x40), vec_set(128.0f, 128.0f, 128.0f, 128.0f), i + 0x400);
             D_004DAFC0.place[i] -= (s32)(speed * 512.0f);
             if (D_004DAFC0.place[i] < 0) {
@@ -86,10 +89,10 @@ s32 func_00325008(s32 duration, s32 arg1, f32 speed) {
             }
         }
         if (D_004DAFC0.flags & 0x400) {
-            func_00326738(pictures.number[i], vec_set((left_of(i) + D_004DAFC0.place[i]) * 0.001953125f, 0.2f, 0.1953125f, 0.11160714f),
+            func_00326738(pictures.number[i], vec_set(BY_VERSION(left_of(i) + D_004DAFC0.place[i], i * 64 + D_004DAFC0.place[i] + 0x60) * 0.001953125f, 0.2f, 0.1953125f, 0.11160714f),
                           vec_words(0, 0, 0x40, 0x40), vec_set(128.0f, 128.0f, 128.0f, 128.0f), i + 0x400);
             D_004DAFC0.place[i] -= (s32)(speed * 512.0f);
-            if (D_004DAFC0.place[last] + 0x1A0 < 0) {
+            if (D_004DAFC0.place[BY_VERSION(last, 4)] + 0x1A0 < 0) {
                 D_004DAFC0.flags = 0x800;
             }
         }

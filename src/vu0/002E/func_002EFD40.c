@@ -3,6 +3,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s128 sound_play(s32);
 typedef struct { s64 a[2]; } Pair;
@@ -37,9 +38,13 @@ void func_002EFD40(s32 arg0) {
                 Handle h = mes_make(D_004D67B0[7], vec_set(0.05f, 0.05f, 0.0f, 0.0f), vec_set(0.85f, 0.85f, 0.0f, 0.0f));
             copy_handle((Handle *) (arg0 + 0x190), &h);
             }
-            func_00238E18(arg0 + 0x190, 0.75f);
+            func_00238E18(arg0 + 0x190, BY_VERSION(0.75f, 0.8f));
+#ifdef VERSION_SCPS_15025
+            mes_read_dvt(arg0 + 0x190, D_00521BB0);
+#else
             win_post(arg0 + 0x190, D_00521BB0, 0);
             mes_read_dvt(arg0 + 0x190, D_00521BC0);
+#endif
             if (p[0].now & 1) M2C_FIELD(arg0, s32 *, 0x1C10) = 1;
             if (p[1].now & 1) M2C_FIELD(arg0, s32 *, 0x1C10) = 2;
         }

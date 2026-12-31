@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "globals/D_003E0660.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -48,8 +49,8 @@ typedef struct {
     s8 allTaken;         /* 0xADD */
     u8 unkADE[2];
     s32 taken[20];       /* 0xAE0 */
-    u8 unkB30[0x270];
-    s8 *groupTaken[15];  /* 0xDA0 */
+    u8 unkB30[BY_VERSION(0x270, 0x26C)];
+    s8 *groupTaken[15];  /* 0xDA0; Japanese version 0xD9C */
 } State;
 
 typedef struct {

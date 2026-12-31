@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -178,9 +179,9 @@ void func_0020FE20(s32 arg0) {
         }
         func_00249950((s32) (arg0 + 0x20), 1);
         func_00249470((s32) (arg0 + 0x20), (s32) (void *)D_00513800, 0x280, 0xE0, 0x140, 0x20);
-        func_002495F8((s32) (arg0 + 0x20), (s32) (void *)D_00513800, 0x280, 0x100, 0x140, 0x20, 1, 0.22f);
+        func_002495F8((s32) (arg0 + 0x20), (s32) (void *)D_00513800, 0x280, 0x100, 0x140, 0x20, 1, BY_VERSION(0.22f, 0.19f));
         func_00249470((s32) (arg0 + 0x20), (s32) (void *)D_00513800, 0x280, 0xE0, 0x140, 0x20);
-        func_002495F8((s32) (arg0 + 0x20), (s32) (void *)D_00513800, 0x280, 0x120, 0x140, 0x20, 1, 0.22f);
+        func_002495F8((s32) (arg0 + 0x20), (s32) (void *)D_00513800, 0x280, 0x120, 0x140, 0x20, 1, BY_VERSION(0.22f, 0.19f));
         func_00249840((s32) (arg0 + 0x20), vec_set(-0.01f, 0.0f, 0.0f, 0.0f));
         func_002498F0((s32) (arg0 + 0x20), 2);
         query_send_set_rect((s32) (arg0 + 0x20), vec_set(0.26f, 0.33f, 0.477f, 0.51631f));
@@ -294,10 +295,14 @@ void func_00213938(s32 arg0) {
             M2C_FIELD(arg0, s64 *, 0x28) = b;
         }
         func_00249950(arg0 + 0x20, 1);
+#ifdef VERSION_SCPS_15025
+        func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x1A0, 0xAA, 0x20);
+#else
         func_00249470(arg0 + 0x20, (s32) D_00513800, 0x140, 0x160, 0x50, 0x20);
+#endif
         func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x40, 0x140, 0x20);
         func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x60, 0x140, 0x20);
-        func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x1A0, 0x180, 0x20);
+        func_00249470(arg0 + 0x20, (s32) D_00513800, 0, 0x1A0, BY_VERSION(0x180, 0x140), 0x20);
         func_00249840(arg0 + 0x20, vec_set(0.04f, 0.03f, 0.0f, 0.0f));
         func_002498F0(arg0 + 0x20, 2);
         query_send_set_rect(arg0 + 0x20, vec_set(0.14f, 0.53f, 0.73272f, 0.402767f));
@@ -575,10 +580,10 @@ void func_00212000(s32 arg0) {
             s32 x = result.word[1], y = result.word[2];
             M2C_MEMBER(arg0, s32 *, 0xF0) = x;
             M2C_MEMBER(arg0, s32 *, 0xF4) = y;
-            func_0020F0F8(arg0, 0xCB);
+            func_0020F0F8(arg0, BY_VERSION(0xCB, 0xC1));
         }
         break;
-    case 0xCB:
+    case BY_VERSION(0xCB, 0xC1):
         D_00535248 = 0;
         dance_set_state(arg0, 0x2722);
         break;

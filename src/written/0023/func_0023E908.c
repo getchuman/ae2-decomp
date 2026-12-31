@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "menu_input.h"
 #include "float_minmax.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -10,7 +11,7 @@ typedef struct {
     s32 selected;
     u8 pad64[0x2C];
     s32 unk90;
-    u8 pad94[0x8F4];
+    u8 pad94[BY_VERSION(0x8F4, 0x8F0)];
     u16 unk988;
     u8 pad98A[0xA];
     s32 unk994;

@@ -62,7 +62,7 @@ def main():
         if b"\0" in data[:8192]:
             problems.append(f"{rel}: binary file")
             continue
-        if rel.endswith("symbol_addrs.txt"):
+        if rel == "config/symbol_addrs.txt":  # the lists of other versions are read by tools/symbols.py, not by splat
             problems += [f"{rel}:{problem}" for problem in symbol_problems(data.decode("utf-8", "replace"))]
         for number, line in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
             if LOCAL_TEXT.search(line):

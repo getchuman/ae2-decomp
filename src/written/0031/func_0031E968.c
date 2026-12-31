@@ -11,7 +11,14 @@ void func_003336A0(void);
 float func_00334220(int, int);
 int func_00333520(int, int);
 int window_exists(void *);
+#ifdef VERSION_SCPS_15025
+Pair64 query_make(s128);
+void query_send_set_pad(void *, int);
+void query_send_set_quick_close(void *);
+void func_002499A8(void *, s128);
+#else
 void query_make(void *, s128);
+#endif
 void WinSetNCal(void *, int);
 void query_send_set_rect(void *, s128);
 void query_send_set_cur(void *, int);
@@ -25,7 +32,11 @@ void func_002F9218(int);
 
 extern int D_003B2104[];
 extern s128 D_004DAA80[], D_00524950[], D_00524970[], D_00524980[];
+#ifdef VERSION_SCPS_15025
+extern s128 D_JP_004FFE30[];
+#else
 extern Pair64 D_00524960[];
+#endif
 extern int D_003E01C0[];
 extern u8 D_005E0DB0[];
 extern void *D_00535A80;
@@ -36,7 +47,11 @@ extern void *D_00535A80;
 #define CHOICE FIELD(0x37B8)
 #define PAD FIELD(0x37BC)
 #define ACTION M2C_FIELD(D_00535A80, int *, 0xDC)
+#ifdef VERSION_SCPS_15025
+#define MENU ((Pair64 *)((u8 *)obj + 0x37A0))
+#else
 #define MENU D_005E0DB0
+#endif
 
 int func_0031E968(void *obj) {
     int done = 0;
@@ -69,6 +84,13 @@ int func_0031E968(void *obj) {
         case 7:
             if (window_exists(HANDLE)) window_close(HANDLE);
             if (CHOICE) {
+#ifdef VERSION_SCPS_15025
+                *MENU = query_make(D_004DAA80[1]);
+                query_send_set_pad(MENU, PAD);
+                query_send_set_quick_close(MENU);
+                query_send_set_cur(MENU, 1);
+                func_002499A8(MENU, D_JP_004FFE30[0]);
+#else
                 union { Pair64 pair; s128 v; } data;
                 s128 setup;
                 Pair64 menu;
@@ -83,6 +105,7 @@ int func_0031E968(void *obj) {
                 WinSetSize(&menu, vec_set(0.91f, 0.35f, 1.0f, 1.0f));
                 WinSetMargin(&menu, vec_set(0.13f, 0.08f, 0.0f, 0.0f));
                 win_post(&menu, D_00524970[0], D_00524980[0]);
+#endif
                 STEP = 8;
             } else STEP = 12;
             break;

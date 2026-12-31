@@ -98,7 +98,9 @@ void boss_rex_bite(s32 arg0, s32 state) {
             }
             break;
         case 3:
+#ifndef VERSION_SCPS_15025
             func_0017F720();
+#endif
             func_0013B4C0(actor, 3);
             func_0013B3F8(actor);
             M2C_FIELD(state, s128 *, 0x190) = func_001641A0(state);

@@ -6,11 +6,15 @@
 void func_00266798(s32);
 
 #include "matrix_stack.h"
+#include "version.h"
 
 void func_001B2B10(s128);
 s128 func_001B28A8(s128, s128);
 extern s32 D_0051CFA0[];
 extern s32 D_0051CFB0[];
+#ifdef VERSION_SCPS_15025
+extern s32 D_JP_004F8650[];
+#endif
 s32 sound_play_levels(s32, s32, s32);
 s32 random_int(void);
 s32 random_int_positive(void);
@@ -79,10 +83,18 @@ void func_002669F0(s32 arg0, s32 arg1) {
         }
         break;
     case 0x1113:
-        p = arg1 + 0x1F0;
+#ifdef VERSION_SCPS_15025
         func_00266820(arg0, 0x1114);
         for (i = 0; i < 8; i++) {
-            delay_make(p, M2C_FIELD(D_0051CFA0, s128 *, 0), 6, (s128) 0, 0x50);
+            delay_make(arg1 + 0x1F0 + i * 0x10, M2C_FIELD(D_0051CFA0, s128 *, 0), 6, (s128) 0, i * 7);
+        }
+        p = arg1 + 0x1F0;
+#else
+        p = arg1 + 0x1F0;
+        func_00266820(arg0, 0x1114);
+#endif
+        for (i = 0; i < 8; i++) {
+            delay_make(p, M2C_FIELD(BY_VERSION(D_0051CFA0, D_JP_004F8650), s128 *, 0), 6, (s128) 0, 0x50);
             p += 0x10;
         }
         break;

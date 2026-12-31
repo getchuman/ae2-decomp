@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -33,8 +34,12 @@ typedef struct {
     u8 open[1024];             /* 0x22AC */
     u8 pad26AC[4];
     VecUnion shake;            /* 0x26B0 */
+#ifdef VERSION_SCPS_15025
+    u8 pad26C0[0x10];
+#else
     VecUnion unk26C0;
     u8 pad26D0[0x14];
+#endif
     s32 unk26E4;
     s32 unk26E8;
 } Dance;
@@ -108,8 +113,10 @@ void func_0020DFC8(Dance *self) {
             }
         }
     }
-    if (self->unk26E4 == 0 && self->unk26E8 == 1 && self->unk40 == 1) {
-        self->unk26E4 = 1;
+    if (self->unk26E4 == 0) {
+        if (self->unk26E8 == 1 && self->unk40 == 1) {
+            self->unk26E4 = 1;
+        }
     }
     self->unk26E8 = open;
     if (self->unk10 == 2 && shown != 0 && open == 0) {
@@ -117,7 +124,7 @@ void func_0020DFC8(Dance *self) {
     }
     D_003EDBC0[0].v = dvt_send_read_value(D_005135A0[0], D_005135B0[0], D_003EDBC0[0].v);
     D_003EDBB0[0].v = dvt_send_read_value(D_005135C0[0], D_005135D0[0], D_003EDBB0[0].v);
-    kind = 0x81;
+    kind = BY_VERSION(0x81, 0x80);
     dvt_send_read_value(D_005135E0[0], D_005135F0[0], vec_set(30.0f, 0.0f, 0.0f, 0.0f));
     D_00554D10[0].v = dvt_send_read_value(D_00513600[0], D_00513610[0], vec_set(1.0f, 5.0f, 0.0f, 0.0f));
     D_00554D20[0].v = dvt_send_read_value(D_00513620[0], D_00513630[0], vec_set(3.0f, 10.0f, 0.0f, 0.0f));
@@ -126,45 +133,55 @@ void func_0020DFC8(Dance *self) {
         s32 to = D_00554D10[0].f[1];
 
         if (self->unk40 >= from && self->unk40 <= to) {
-            kind = 0x82;
+            kind = BY_VERSION(0x82, 0x81);
             if (self->unk40 == from) {
                 self->shake.v = dvt_send_read_value(D_00513640[0], D_00513650[0], unit_w());
+#ifndef VERSION_SCPS_15025
                 self->unk26C0.v = dvt_send_read_value(D_00513660[0], D_00513670[0], unit_w());
                 D_00535278 = D_003B20A0.frame;
+#endif
             }
         }
     }
     self->shake.f[0] -= self->shake.f[0] / D_00554D20[0].f[0];
     self->shake.f[1] -= self->shake.f[1] / D_00554D20[0].f[1];
     self->shake.v = vec_negate(self->shake.v);
+#ifdef VERSION_SCPS_15025
+    if (self->unk2288 != 1) {
+#else
     if (self->unk2288 == 1) {
         return;
     }
-    func_00224820(vec_add(vec_set(0.5f - D_003EDBB0[0].f[0], D_003EDBB0[0].f[1] + 0.80000002f, 0.0f, 0.0f), self->shake.v),
-                  D_003EDBC0[0].v, kind, 10, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
-    func_00224820(vec_add(vec_set(D_003EDBB0[0].f[0] + 0.5f, D_003EDBB0[0].f[1] + 0.80000002f, 0.0f, 0.0f), self->shake.v),
-                  vec_mul(D_003EDBC0[0].v, vec_set(-1.0f, 1.0f, 0.0f, 0.0f)), kind, 10, 0.0f,
-                  vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
     {
-        s32 image = texture_find_text((s32) D_00513680);
-        s32 frame = (u32) D_003B20A0.frame / 10 % 3;
-        f32 side = 0.16f;
-        f32 light = frame;
-        s32 j;
+#endif
+        func_00224820(vec_add(vec_set(0.5f - D_003EDBB0[0].f[0], D_003EDBB0[0].f[1] + 0.80000002f, 0.0f, 0.0f), self->shake.v),
+                      D_003EDBC0[0].v, kind, 10, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
+        func_00224820(vec_add(vec_set(D_003EDBB0[0].f[0] + 0.5f, D_003EDBB0[0].f[1] + 0.80000002f, 0.0f, 0.0f), self->shake.v),
+                      vec_mul(D_003EDBC0[0].v, vec_set(-1.0f, 1.0f, 0.0f, 0.0f)), kind, 10, 0.0f,
+                      vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
+#ifndef VERSION_SCPS_15025
+        {
+            s32 image = texture_find_text((s32) D_00513680);
+            s32 frame = (u32) D_003B20A0.frame / 10 % 3;
+            f32 side = 0.16f;
+            f32 light = frame;
+            s32 j;
 
-        for (j = 0; j < 2; j++) {
-            Sprite *sprite = sprite_new(0);
+            for (j = 0; j < 2; j++) {
+                Sprite *sprite = sprite_new(0);
 
-            set_image(sprite, 1, 11, image);
-            set_part(sprite, (u32) (light * 80.0f), 0xC0, 0x50, 0x40);
-            set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, light * 24.0f + 96.0f));
-            VEC(sprite->unk50).v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-            VEC(sprite->unk10).v = vec_set(side + 0.5f, D_003EDBB0[0].f[1] + 0.80000002f - 0.03f, 0.0f, 0.0f);
-            VEC(sprite->unk30).v = vec_set(0.15625f / D_003B20A0.width_ratio, 0.14285714f, 0.0f, 0.0f);
-            VEC(sprite->unk40).v = vec_set(0.7f, 0.65f, 0.0f, 0.0f);
-            sprite->unk8C = 0.0f;
-            sprite->unk88 = j * 3.1415926f;
-            side = -side;
+                set_image(sprite, 1, 11, image);
+                set_part(sprite, (u32) (light * 80.0f), 0xC0, 0x50, 0x40);
+                set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, light * 24.0f + 96.0f));
+                VEC(sprite->unk50).v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
+                VEC(sprite->unk10).v = vec_set(side + 0.5f, D_003EDBB0[0].f[1] + 0.80000002f - 0.03f, 0.0f, 0.0f);
+                VEC(sprite->unk30).v = vec_set(0.15625f / D_003B20A0.width_ratio, 0.14285714f, 0.0f, 0.0f);
+                VEC(sprite->unk40).v = vec_set(0.7f, 0.65f, 0.0f, 0.0f);
+                sprite->unk8C = 0.0f;
+                sprite->unk88 = j * 3.1415926f;
+                side = -side;
+            }
         }
+#endif
     }
 }

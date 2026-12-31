@@ -4,6 +4,7 @@
 #include "sprite.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 Sprite *sprite_new(s32);
 s32 texture_find(s128);
@@ -19,7 +20,7 @@ typedef struct {
     f32 progress;
     u8 pad1B8[0x4];
     s32 state;
-    u8 pad1C0[0x30];
+    u8 pad1C0[BY_VERSION(0x30, 0x20)];
     u8 unk1F0[1];
 } Self;
 

@@ -39,7 +39,9 @@ void saru_radar_make_texts(Menu *self) {
     if (self->unk14 == 0) {
         WinSetPos(&window, pixels_to_window(0x38, 0x40));
         WinSetSize(&window, vec_set(0.4296875f, tall, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
         mes_read_dvt(&window, D_00517B40[0]);
+#endif
     } else {
         WinSetPos(&window, pixels_to_window(0x10, 0x50));
         WinSetSize(&window, vec_set(0.4296875f, tall, 0.0f, 0.0f));
@@ -52,7 +54,9 @@ void saru_radar_make_texts(Menu *self) {
     if (self->unk14 == 0) {
         WinSetPos(&second, pixels_to_window(0x128, 0x40));
         WinSetSize(&second, vec_set(0.2578125f, tall, 0.0f, 0.0f));
+#ifndef VERSION_SCPS_15025
         mes_read_dvt(&second, D_00517B90[0]);
+#endif
     } else {
         WinSetPos(&second, pixels_to_window(0x130, 0x50));
         WinSetSize(&second, vec_set(0.2578125f, tall, 0.0f, 0.0f));

@@ -159,7 +159,9 @@ void player_dead_update(Player *self) {
                     transition = 0;
                     self->speed.v = zero;
                     self->position.v = func_00144770();
+#ifndef VERSION_SCPS_15025
                     player_punch_reset((s32) self);
+#endif
                     player_fall((s32) self, 1, 0.0f, 0.0f);
                     self->unk380 = (s32) self->unk440;
                 }

@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "pair64.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -17,7 +18,9 @@ typedef struct {
             s32 unk90;
         } a;
     } u;
+#ifndef VERSION_SCPS_15025
     u8 pad780[4];
+#endif
     s32 unk784;
     u8 pad788[0x200];
     u16 unk988;
@@ -81,7 +84,11 @@ s32 player_get(s32);
 void player_set_water_net(s32);
 s32 player_has_water_net(void);
 extern Input D_003E01C0;
+#ifdef VERSION_SCPS_15025
+extern s8 D_JP_003DC895[];
+#else
 extern s32 D_003E0664[];
+#endif
 extern char D_00519AB0[];
 
 /* Puts an item on a button; if another button had it, that one gets the old item. */
@@ -228,7 +235,7 @@ void func_0023EA58(Menu *self) {
             }
         }
     }
-    if (self->u.a.chosen == 2 && (D_003E01C0.pressed & 0x800) && D_003E0664[0] >= 3) {
+    if (self->u.a.chosen == 2 && (D_003E01C0.pressed & 0x800) && BY_VERSION(D_003E0664[0] >= 3, D_JP_003DC895[3])) {
         sound_play(0x24);
         player_set_water_net(player_has_water_net() ^ 1);
     }
