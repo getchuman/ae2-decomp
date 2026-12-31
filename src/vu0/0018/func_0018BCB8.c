@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game.h"
 
 typedef struct {
     s8 active;
@@ -17,7 +18,6 @@ typedef struct {
 typedef struct {
     s128 rows[4];
 } Matrix;
-extern s32 D_003B20E4[];
 extern Matrix D_003B6040[];
 extern State D_005382C0;
 
@@ -29,10 +29,10 @@ Slot *func_0018BCB8(s32 i, s32 value) {
     slot->value = value >= 0 ? value * 2 : -1;
     slot->unk8 = 0;
     slot->unkC = 0;
-    if ((u32)(D_003B20E4[0] - slot->frame) >= 2) {
+    if ((u32)((s32) D_003B20A0.frame - slot->frame) >= 2) {
         D_005382C0.pos = D_003B6040[i].rows[0];
     }
-    slot->frame = D_003B20E4[0];
+    slot->frame = (s32) D_003B20A0.frame;
     D_005382C0.unk368 = 3.5f;
     return slot;
 }

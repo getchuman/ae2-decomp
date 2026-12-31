@@ -36,13 +36,13 @@ typedef struct {
     s128 direction;    /* 0x400 */
 } Ball;
 
-f32 func_001A2C40(f32); /* the cosine */
-void func_001C9108(void *, f32);
+f32 float_cos(f32); /* the cosine */
+void mat_turn_x(void *, f32);
 s128 func_001C9B90(s128, s128, s128);
 s32 func_001D2D68(s128, s128, s128 *, s128 *);
-s128 func_001DA888(s32);
+s128 object_position(s32);
 s128 func_00200588(s32);
-void func_00272070(f32, f32, f32, f32, s32, s128);
+void camera_shake_at(f32, f32, f32, f32, s32, s128);
 s128 func_0031A590(void *, f32, s32, s128);
 
 #define TURN ((void *) 0x70003210)
@@ -95,7 +95,7 @@ void func_00319E08(s32 object, Ball *self) {
     self->position = position = vec_set(x, self->height, z, 1.0f);
     self->position = vec_add_xyz(position, motion.v);
     self->height = low_float(prot3w(self->position));
-    distance.v = vec_length(vec_sub(func_001DA888(object), self->position));
+    distance.v = vec_length(vec_sub(object_position(object), self->position));
     self->turn = distance.f[0] * 0.01f;
     self->turn = float_clamp(self->turn, 0.0f, 3.1415926f);
     forward = vec_normalize(func_00200588(self->unkBC));
@@ -103,7 +103,7 @@ void func_00319E08(s32 object, Ball *self) {
     self->unkA0 = forward;
     self->unkB0 = 1.0f;
     for (i = 0; i < 1; i++) {
-        s128 from = func_0031A590(self, self->radius, i, func_001DA888(object));
+        s128 from = func_0031A590(self, self->radius, i, object_position(object));
         s128 to = func_0031A590(self, self->radius, i, self->position);
         s32 kind = func_001D2D68(from, to, &hit.v, &normal.v);
 
@@ -117,11 +117,11 @@ void func_00319E08(s32 object, Ball *self) {
             motion.v = vec_normalize(vec_sub_xyz(motion.v, hit.v));
             facing.v = vec_dot(motion.v, vec_axis_y());
             speed = float_abs(facing.f[0]);
-            if (speed < func_001A2C40(0.08726645f) && speed != 0.0f) {
+            if (speed < float_cos(0.08726645f) && speed != 0.0f) {
                 temp = vec_normalize(func_00200588(self->unkBC));
                 self->direction = vec_normalize(vec_with_y(temp, 50.0f));
                 self->unkB8 = 0.0f;
-                func_00272070(1.9999999f, 8.0f, 0.0f, 500.0f, 0x10, self->position);
+                camera_shake_at(1.9999999f, 8.0f, 0.0f, 500.0f, 0x10, self->position);
                 self->flags |= 0x4000;
             }
             self->factor = float_max(self->bounce * (self->turn * 42.0f), 0.5f);
@@ -155,7 +155,7 @@ void func_00319E08(s32 object, Ball *self) {
     self->time += 1.0f;
     identity(TURN);
     self->angle = float_mod(self->angle + self->turn * self->unk3F4, 6.2831851f);
-    func_001C9108(STEP, self->angle);
+    mat_turn_x(STEP, self->angle);
     mat_mul(TURN, TURN, STEP);
     mat_copy(self->matrix, TURN);
 }

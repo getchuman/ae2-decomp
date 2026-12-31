@@ -1,6 +1,6 @@
 # Original file and function names
 
-92 functions of the game call `func_00249FA0(handle, file, line, function)`, some of them more than once. The last three
+92 functions of the game call `win_memory_checked(handle, file, line, function)`, some of them more than once. The last three
 arguments are what `__FILE__`, `__LINE__` and `__FUNCTION__` give, so the executable still holds the names of 19 source files
 and of these 92 functions. `tools/source_names.py` prints the list again.
 

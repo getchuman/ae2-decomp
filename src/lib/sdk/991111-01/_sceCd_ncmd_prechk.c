@@ -19,7 +19,7 @@ extern SifRpcClient D_004E2090;
 extern char D_00529508[];
 extern char D_00529530[];
 
-void func_0036D710(void);
+void cmd_sem_init(void);
 s32 PollSema(s32 sema);
 s32 SignalSema(s32 sema);
 void scePrintf(const char *fmt, ...);
@@ -37,7 +37,7 @@ static inline void nopdelay(void)
 
 s32 _sceCd_ncmd_prechk(s32 cmd)
 {
-    func_0036D710();
+    cmd_sem_init();
     if (D_004E0EE8 != PollSema(D_004E0EE8)) {
         if (D_004E0ED0 > 0) {
             scePrintf(D_00529508, cmd, D_004E0EDC);

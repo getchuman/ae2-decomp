@@ -1,25 +1,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "setting_entries.h"
 
-s128 func_0019F128(s128);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
 void func_00202CD0(s32);
 void func_00202D18(s32);
-extern M2C_UNK D_00512880[];
-extern M2C_UNK D_00512890[];
 
 void func_00202DA8(s32 arg0, s32 arg1) {
     s32 temp_s0;
     s32 temp_s2;
     s32 var_s0;
     s32 var_s0_2;
-    func_0019F300(arg1, 0, 0);
-    func_0019F340();
-    temp_s0 = low_word(func_0019F128(M2C_FIELD((void *)D_00512880, s128 *, 0)));
-    temp_s2 = low_word(func_0019F128(M2C_FIELD((void *)D_00512890, s128 *, 0)));
+    settings_select(arg1, 0, 0);
+    settings_next();
+    temp_s0 = low_word(setting_value(NAME("path_num")));
+    temp_s2 = low_word(setting_value(NAME("area_num")));
     for (var_s0 = 0; var_s0 < temp_s0; var_s0++) {
         func_00202CD0(arg0);
     }
@@ -35,6 +30,6 @@ loop_4:
         goto loop_4;
     }
 block_6:
-    func_0019F408();
+    settings_deselect();
     return;
 }

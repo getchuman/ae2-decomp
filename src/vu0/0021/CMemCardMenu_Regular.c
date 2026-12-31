@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -96,18 +97,18 @@ s32 sceMcWrite(s32, void *, s32);
 s32 sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 s32 strlen(const char *);
-void *func_00192D80(s128, s128);
-s32 func_00192DE8(s128, s128);
-void func_001A2838(void);
-void func_001B50F0(void);
-void *func_001B5470(Slot *, s32);
-void func_001B5630(void *);
-void func_001B5660(void *, Slot *, s32);
-s32 func_001B79C0(s32);
+void *pack_file_data(s128, s128);
+s32 pack_file_size(s128, s128);
+void file_last_size(void);
+void save_progress_reset(void);
+void *save_make(Slot *, s32);
+void save_make_free(void *);
+void save_read(void *, Slot *, s32);
+s32 sound_play(s32);
 void func_002168C8(Handle);
 void func_00216988(Handle);
-Answer *func_00218E88(Handle);
-void func_00218ED0(Handle);
+Answer *mc_command_send_sync(Handle);
+void mc_command_kill(Handle);
 s32 func_00219DE8(State *);
 Handle func_00219048(s128);
 Handle func_00219148(void);
@@ -120,37 +121,37 @@ void func_00219C68(State *);
 void func_00219DB0(State *, s128);
 void func_0021A090(State *);
 void func_0021A1E0(State *);
-void func_0021DA30(void);
+void mem_card_menu_send_close(void);
 void func_0021ED98(s32, s32);
 void func_00220140(s32);
 void func_00220148(void);
-void func_00223480(const char *, ...);
+void debug_printf(const char *, ...);
 s32 func_00223660(s32);
 s32 func_00223738(s32);
 s32 func_00223FE0(s32);
-void func_0022CE20(Handle);
-void func_0022CE78(Handle);
-void func_0022CF40(Handle, s128);
-Handle func_00238348(s128, s128, s128);
+void common_sprite_send_fade_out_pointer(Handle);
+void common_sprite_send_fade_in_pointer(Handle);
+void common_sprite_send_set_pos(Handle, s128);
+Handle mes_make(s128, s128, s128);
 Handle func_00238468(s128);
-void func_00238590(Handle);
+void window_close(Handle);
 s32 func_002385D0(Handle);
-void func_00238A90(Handle, s128);
-void func_002466B0(void);
-Handle func_00248AC0(s128);
+void mes_read_dvt(Handle, s128);
+void mecha_info_send_dont_update(void);
+Handle query_make(s128);
 s32 func_002491A0(Handle);
 void func_002499A8(Handle, s128);
-s32 func_00249F10(Handle);
-void *func_00249FA0(Handle, const char *, s32, const char *);
-void func_0024A138(Handle);
-s32 func_0024B318(Handle, s128, s128);
-void func_0026A560(Handle, s128);
+s32 window_exists(Handle);
+void *win_memory_checked(Handle, const char *, s32, const char *);
+void window_clear(Handle);
+s32 win_post(Handle, s128, s128);
+void sprite_window_set_color(Handle, s128);
 void func_0026A918(Handle, s32, s128);
 void func_0026AA20(Handle, s128);
 s128 func_0026B370(Handle);
 void func_0026B408(Handle, s128);
 void func_0026B578(Handle, s128);
-void func_0026B630(Handle, f32);
+void sprite_window_set_depth(Handle, f32);
 void func_003332F0(f32, f32, s32, s32);
 s32 func_003776B0(s32); /* sceMcClose, a guess */
 s32 WinProcMcCommand(s32, s128, s32, s128);
@@ -158,13 +159,12 @@ Handle WinCreate(void *, s128, s128);
 void WinSetGroupName(Handle, s128);
 void WinSetRegularDrawKick(Handle, s32, s128);
 void func_00219958(State *, s32, s32);
-void func_002199C8(State *, s32);
-Handle func_0026AC68(const VecUnion *, u16, u16, u16, u16);
-void func_0026B2F8(Handle);
-void func_0026B3B8(Handle, s128);
+void mem_card_menu_set_state(State *, s32);
+Handle sprite_window_make(const VecUnion *, u16, u16, u16, u16);
+void sprite_window_kill(Handle);
+void sprite_window_set_place(Handle, s128);
 void func_0026B508(Handle);
 void func_0026B7B8(Handle, s32, s32);
-extern s32 D_003B2178[];
 extern HandleBits D_005149D0[], D_005149E0[];
 extern VecUnion D_005149F0[], D_00514A00[], D_00514BA0[];
 extern s8 D_003E1830[], D_003E53D0[];
@@ -204,7 +204,7 @@ static inline Handle new_node(void *proc, Handle x, Handle y) {
     return WinCreate(proc, *(s128 *) &x, *(s128 *) &y);
 }
 
-Handle func_00218DB8(s128 command) {
+Handle mc_command_send_command(s128 command) {
     Handle node;
     VecUnion data;
 
@@ -223,7 +223,7 @@ void func_00219938(State *self, s32 kind) {
 
 void func_00219958(State *self, s32 mode, s32 next) {
     self->unk8 = next;
-    func_002199C8(self, mode);
+    mem_card_menu_set_state(self, mode);
 }
 
 void func_00219970(State *self, s8 is_on) {
@@ -234,7 +234,7 @@ void func_00219970(State *self, s8 is_on) {
     self->unk54C = 0;
 }
 
-void func_002199C8(State *self, s32 mode) {
+void mem_card_menu_set_state(State *self, s32 mode) {
     s32 i;
     s32 n;
 
@@ -244,13 +244,13 @@ void func_002199C8(State *self, s32 mode) {
     self->unk10 = 0;
     if (self->mode == 0x197) {
         for (i = 0; i < 4; i++) {
-            func_0026B2F8(self->buttons[i]);
+            sprite_window_kill(self->buttons[i]);
         }
-        if (func_00249F10(self->title)) {
-            func_00238590(self->title);
+        if (window_exists(self->title)) {
+            window_close(self->title);
         }
         if (self->unk4EE != 0 && mode == 0x195) {
-            func_002199C8(self, 0x19D);
+            mem_card_menu_set_state(self, 0x19D);
             return;
         }
     }
@@ -266,12 +266,12 @@ void func_002199C8(State *self, s32 mode) {
         break;
     case 0x197:
         self->mode = mode;
-        self->slot = D_003B2178[0];
+        self->slot = D_003B20A0.unkD8;
         for (n = 0; n < 4; n++) {
-            self->buttons[n] = func_0026AC68(D_00514BA0, (n * 40 + 0x50) & 0xFFF8, 0, 0x28, 0x30);
+            self->buttons[n] = sprite_window_make(D_00514BA0, (n * 40 + 0x50) & 0xFFF8, 0, 0x28, 0x30);
             func_0026B7B8(self->buttons[n], n + 1, 2);
-            func_0026B3B8(self->buttons[n], vec_set(1.19999993f, 0.22f, 0.0f, 0.0f));
-            func_0026A560(self->buttons[n], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+            sprite_window_set_place(self->buttons[n], vec_set(1.19999993f, 0.22f, 0.0f, 0.0f));
+            sprite_window_set_color(self->buttons[n], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             if (n == 0) {
                 func_0026AA20(self->buttons[0], vec_set(70.0f, 70.0f, 70.0f, 128.0f));
             } else {
@@ -302,11 +302,11 @@ void func_00219E10(State *self) {
 
     switch (self->state) {
     case 0x64:
-        self->command = func_00218DB8(vec_words(0x1F4, 0, 0, 0x9B2));
+        self->command = mc_command_send_command(vec_words(0x1F4, 0, 0, 0x9B2));
         self->state = 0x67;
         break;
     case 0x67:
-        answer = func_00218E88(self->command);
+        answer = mc_command_send_sync(self->command);
         if (answer != NULL) {
             if (answer->failed == 0) {
                 self->state = 0x69;
@@ -329,17 +329,17 @@ void func_00219E10(State *self) {
                     break;
                 }
             }
-            func_00218ED0(self->command);
+            mc_command_kill(self->command);
         } else {
             func_002195A0(self, D_00514290, D_00514CE0[0].v);
         }
         break;
     case 0x69:
-        self->command = func_00218DB8(vec_words(0x1F6, 0, 0, 0));
+        self->command = mc_command_send_command(vec_words(0x1F6, 0, 0, 0));
         self->state = 0x6B;
         break;
     case 0x6B:
-        answer = func_00218E88(self->command);
+        answer = mc_command_send_sync(self->command);
         if (answer != NULL) {
             if (answer->failed != 0) {
                 self->reason = 0x244E;
@@ -354,7 +354,7 @@ void func_00219E10(State *self) {
                 self->reason = 0x244E;
                 self->state = 0xBF;
             }
-            func_00218ED0(self->command);
+            mc_command_kill(self->command);
         }
         func_002195A0(self, D_00514CF0, D_00514D20[0].v);
         break;
@@ -363,9 +363,9 @@ void func_00219E10(State *self) {
         break;
     case 0xCB:
         if (self->unk8 == 0x19E) {
-            func_002199C8(self, 0x195);
+            mem_card_menu_set_state(self, 0x195);
         } else {
-            func_002199C8(self, self->unk8);
+            mem_card_menu_set_state(self, self->unk8);
         }
         break;
     }
@@ -392,12 +392,12 @@ void CMemCardMenu_Regular(State *self) {
     case 0x190: {
         switch (self->state) {
         case 0x64:
-            func_00223480(D_00514D50);
-            self->command = func_00218DB8(vec_words(0x1F5, 0, 0, 0));
+            debug_printf(D_00514D50);
+            self->command = mc_command_send_command(vec_words(0x1F5, 0, 0, 0));
             self->state = 0x67;
             break;
         case 0x67: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             if (answer != NULL) {
                 if (answer->failed == 0) {
@@ -422,14 +422,14 @@ void CMemCardMenu_Regular(State *self) {
                         break;
                     }
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             } else {
                 func_002195A0(self, D_00514290, D_00514D90[0].v);
             }
             break;
         }
         case 0x69:
-            func_002199C8(self, 0x194);
+            mem_card_menu_set_state(self, 0x194);
             break;
         case 0x6D:
         case 0x6F:
@@ -449,7 +449,7 @@ void CMemCardMenu_Regular(State *self) {
                     break;
                 case 2:
                     func_00220148();
-                    func_002199C8(self, 0x195);
+                    mem_card_menu_set_state(self, 0x195);
                     return;
                 }
             }
@@ -465,8 +465,8 @@ void CMemCardMenu_Regular(State *self) {
             s32 command, result;
 
             if (sceMcSync(1, &command, &result) == 1) {
-                if (func_00249F10(self->text)) {
-                    func_00238590(self->text);
+                if (window_exists(self->text)) {
+                    window_close(self->text);
                 }
                 if (result == 0) {
                     self->state = 0x91;
@@ -484,8 +484,8 @@ void CMemCardMenu_Regular(State *self) {
             break;
         case 0x92:
             if (++self->wait == 0x78) {
-                func_00238590(self->text);
-                func_002199C8(self, 0x196);
+                window_close(self->text);
+                mem_card_menu_set_state(self, 0x196);
             }
             break;
         case 0x95:
@@ -496,13 +496,13 @@ void CMemCardMenu_Regular(State *self) {
         case 0x96:
         case 0x98:
             if (func_002385D0(self->text)) {
-                func_00238590(self->text);
-                func_002199C8(self, 0x195);
+                window_close(self->text);
+                mem_card_menu_set_state(self, 0x195);
             }
             break;
         case 0x97:
             self->text = func_00238468(D_00514DD0[0].v);
-            func_00238A90(self->text, D_00514DE0[0].v);
+            mes_read_dvt(self->text, D_00514DE0[0].v);
             self->state = 0x98;
             break;
         }
@@ -520,7 +520,7 @@ void CMemCardMenu_Regular(State *self) {
             if (choice != 0) {
                 switch (choice) {
                 case 1:
-                    func_002199C8(self, 0x195);
+                    mem_card_menu_set_state(self, 0x195);
                     break;
                 case 2:
                     self->state = 0x79;
@@ -536,8 +536,8 @@ void CMemCardMenu_Regular(State *self) {
             break;
         case 0x7A:
             if (func_002385D0(self->text)) {
-                func_00238590(self->text);
-                func_002199C8(self, 0x190);
+                window_close(self->text);
+                mem_card_menu_set_state(self, 0x190);
             }
             break;
         }
@@ -546,11 +546,11 @@ void CMemCardMenu_Regular(State *self) {
     case 0x194: {
         switch (self->state) {
         case 0x64:
-            self->command = func_00218DB8(vec_words(0x1F6, 0, 0, 0));
+            self->command = mc_command_send_command(vec_words(0x1F6, 0, 0, 0));
             self->state = 0x67;
             break;
         case 0x67: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             if (answer != NULL) {
                 if (answer->unk12 == 1) {
@@ -558,57 +558,57 @@ void CMemCardMenu_Regular(State *self) {
                 } else {
                     self->state = 0x79;
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             }
             func_002195A0(self, D_00514CF0, D_00514E00[0].v);
             break;
         }
         case 0x69:
-            func_002199C8(self, 0x19A);
+            mem_card_menu_set_state(self, 0x19A);
             func_00219970(self, 1);
             break;
         case 0x79:
-            self->command = func_00218DB8(vec_words(0x1FB, 0, 0, 0));
+            self->command = mc_command_send_command(vec_words(0x1FB, 0, 0, 0));
             self->state = 0x7A;
             break;
         case 0x7A: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             if (answer != NULL) {
                 if (answer->failed == 0) {
                     if (answer->unk4 == 1) {
-                        func_002199C8(self, 0x196);
+                        mem_card_menu_set_state(self, 0x196);
                     } else {
                         self->state = 0x83;
                     }
                 } else {
                     self->state = 0x8D;
                 }
-                func_00218ED0(self->command);
-                if (func_00249F10(self->text)) {
-                    func_00238590(self->text);
+                mc_command_kill(self->command);
+                if (window_exists(self->text)) {
+                    window_close(self->text);
                 }
             }
             break;
         }
         case 0x83:
             self->text = func_00238468(D_00514E10[0].v);
-            func_00238A90(self->text, D_00514E20[0].v);
+            mes_read_dvt(self->text, D_00514E20[0].v);
             WinPostMsg(self->text, D_00514E30[0].v, 6, 0);
-            func_0024B318(self->text, D_00514E40[0].v, 0);
+            win_post(self->text, D_00514E40[0].v, 0);
             self->state = 0x84;
             self->time = 0;
             break;
         case 0x84:
             if (func_002385D0(self->text)) {
-                if (func_00249F10(self->text)) {
-                    func_00238590(self->text);
+                if (window_exists(self->text)) {
+                    window_close(self->text);
                 }
-                func_002199C8(self, 0x195);
+                mem_card_menu_set_state(self, 0x195);
             }
             break;
         case 0x8D:
-            func_002199C8(self, 0x190);
+            mem_card_menu_set_state(self, 0x190);
             break;
         }
         break;
@@ -619,7 +619,7 @@ void CMemCardMenu_Regular(State *self) {
 
         if (self->unk4EE == 0 && self->unk4F0 == 1) {
             func_00220148();
-            func_0021DA30();
+            mem_card_menu_send_close();
             return;
         }
         if (self->unk4EE == 1) {
@@ -653,11 +653,11 @@ void CMemCardMenu_Regular(State *self) {
                     func_0026AA20(self->icons[2], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                 }
             }
-            func_0026B630(self->icons[i], 65530.0f);
+            sprite_window_set_depth(self->icons[i], 65530.0f);
         }
-        if (func_00249F10(self->hand) == 1) {
-            func_0022CE78(self->hand);
-            func_0022CF40(self->hand, vec_add(func_0026B370(self->icons[self->cursor]), D_003EE890[0].v));
+        if (window_exists(self->hand) == 1) {
+            common_sprite_send_fade_in_pointer(self->hand);
+            common_sprite_send_set_pos(self->hand, vec_add(func_0026B370(self->icons[self->cursor]), D_003EE890[0].v));
         }
         is_idle = 1;
         if (self->menu == 0x3E8) {
@@ -694,28 +694,28 @@ void CMemCardMenu_Regular(State *self) {
                 self->cursor += is_right == 1 && self->cursor < 2;
             }
             if (old != self->cursor) {
-                func_001B79C0(0);
+                sound_play(0);
                 func_0026A918(self->icons[self->cursor], 4, vec_set(1.19999993f, 1.19999993f, 0.0f, 0.0f));
-                func_0026A560(self->icons[self->cursor], vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+                sprite_window_set_color(self->icons[self->cursor], vec_set(255.0f, 255.0f, 255.0f, 255.0f));
             }
         }
         if (self->menu == 0x3E8 && is_idle) {
             if (func_00223660(0)) {
                 self->menu = 0x3E9;
-                func_001B79C0(5);
+                sound_play(5);
             } else if (func_00223738(0)) {
                 switch (self->cursor) {
                 case 0:
                     self->menu = 0x3E9;
-                    func_001B79C0(5);
+                    sound_play(5);
                     break;
                 case 1:
                     self->menu = 0x3EB;
-                    func_001B79C0(2);
+                    sound_play(2);
                     break;
                 case 2:
                     self->menu = 0x3EA;
-                    func_001B79C0(2);
+                    sound_play(2);
                     break;
                 }
             }
@@ -731,11 +731,11 @@ void CMemCardMenu_Regular(State *self) {
             }
             switch (menu) {
             case 0x3E8:
-                self->command = func_00218DB8(vec_words(0x1F5, 0, 0, 0));
+                self->command = mc_command_send_command(vec_words(0x1F5, 0, 0, 0));
                 self->state = 0x67;
                 break;
             case 0x3E9:
-                func_0021DA30();
+                mem_card_menu_send_close();
                 return;
             case 0x3EA:
                 func_00219938(self, 1);
@@ -751,12 +751,12 @@ void CMemCardMenu_Regular(State *self) {
             break;
         }
         case 0x67: {
-            Answer *p = func_00218E88(self->command);
+            Answer *p = mc_command_send_sync(self->command);
 
             if (p != NULL) {
                 Answer answer = *p;
 
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
                 /* Both are the same in the game. */
                 if (answer.failed == 1) {
                     self->state = 0x64;
@@ -767,7 +767,7 @@ void CMemCardMenu_Regular(State *self) {
             break;
         }
         case 0x79:
-            self->dialog = func_00248AC0(D_00514E70[0].v);
+            self->dialog = query_make(D_00514E70[0].v);
             func_002499A8(self->dialog, D_00514E80[0].v);
             self->state = 0x7A;
             break;
@@ -780,7 +780,7 @@ void CMemCardMenu_Regular(State *self) {
                     self->state = 0x7B;
                     break;
                 case 2:
-                    func_0021DA30();
+                    mem_card_menu_send_close();
                     return;
                 }
             }
@@ -788,70 +788,70 @@ void CMemCardMenu_Regular(State *self) {
         }
         case 0x7B:
             self->text = func_00238468(D_00514E90[0].v);
-            func_00238A90(self->text, D_00514EA0[0].v);
-            self->command = func_00218DB8(vec_words(0x1F6, 0, 0, 0));
+            mes_read_dvt(self->text, D_00514EA0[0].v);
+            self->command = mc_command_send_command(vec_words(0x1F6, 0, 0, 0));
             self->state = 0x7C;
             break;
         case 0x7C: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             if (answer != NULL) {
                 if (answer->unk12 == 1) {
                     self->state = 0x7D;
                 } else {
-                    if (func_00249F10(self->text)) {
-                        func_00238590(self->text);
+                    if (window_exists(self->text)) {
+                        window_close(self->text);
                     }
                     self->state = 0xC5;
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             }
             break;
         }
         case 0x7D:
-            self->command = func_00218DB8(vec_words(0x200, 0, 0, 0));
+            self->command = mc_command_send_command(vec_words(0x200, 0, 0, 0));
             self->state = 0x7E;
             break;
         case 0x7E: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             if (answer != NULL) {
-                if (func_00249F10(self->text)) {
-                    func_00238590(self->text);
+                if (window_exists(self->text)) {
+                    window_close(self->text);
                 }
                 if (answer->failed == 0) {
                     self->state = 0xBF;
                 } else {
                     self->state = 0xC5;
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             }
             break;
         }
         case 0xBF:
             self->text = func_00238468(D_00514EB0[0].v);
-            func_00238A90(self->text, D_00514EC0[0].v);
+            mes_read_dvt(self->text, D_00514EC0[0].v);
             self->state = 0xC0;
-            func_001B79C0(0x20);
+            sound_play(0x20);
             break;
         case 0xC0:
             if (func_002385D0(self->text)) {
-                func_00238590(self->text);
+                window_close(self->text);
                 self->state = 0xC1;
             }
             break;
         case 0xC1:
         case 0xC7:
-            func_0021DA30();
+            mem_card_menu_send_close();
             break;
         case 0xC5:
             self->text = func_00238468(D_00514ED0[0].v);
-            func_00238A90(self->text, D_00514EE0[0].v);
+            mes_read_dvt(self->text, D_00514EE0[0].v);
             self->state = 0xC6;
             break;
         case 0xC6:
             if (func_002385D0(self->text)) {
-                func_00238590(self->text);
+                window_close(self->text);
                 self->state = 0xC7;
             }
             break;
@@ -861,12 +861,12 @@ void CMemCardMenu_Regular(State *self) {
     case 0x19B: {
         switch (self->state) {
         case 0x64:
-            self->command = func_00218DB8(vec_words(0x1F5, 0, 0, 0xD0E));
+            self->command = mc_command_send_command(vec_words(0x1F5, 0, 0, 0xD0E));
             self->state = 0x67;
             self->index = 0;
             break;
         case 0x67: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             func_002195A0(self, D_00514EF0, D_00514F00[0].v);
             if (answer != NULL) {
@@ -875,7 +875,7 @@ void CMemCardMenu_Regular(State *self) {
                 } else {
                     self->state = 0x6B;
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             }
             break;
         }
@@ -883,11 +883,11 @@ void CMemCardMenu_Regular(State *self) {
             self->state = 0xC5;
             break;
         case 0x6D:
-            self->command = func_00218DB8(vec_words(0x1FE, 0, 0, 0xE05));
+            self->command = mc_command_send_command(vec_words(0x1FE, 0, 0, 0xE05));
             self->state = 0x6F;
             break;
         case 0x6F: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             if (answer != NULL) {
                 if (answer->failed == 0) {
@@ -895,7 +895,7 @@ void CMemCardMenu_Regular(State *self) {
                 } else {
                     self->state = 0xC5;
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             }
             break;
         }
@@ -907,19 +907,19 @@ void CMemCardMenu_Regular(State *self) {
             sprintf(name, D_00514598, D_00514220, D_005145A8, self->index);
             data.w[0] = 0x1F9;
             data.w[1] = (s32) name;
-            self->command = func_00218DB8(data.v);
+            self->command = mc_command_send_command(data.v);
             self->state = 0x75;
             break;
         }
         case 0x75: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             func_002195A0(self, D_00514EF0, D_00514F20[0].v);
             if (answer != NULL) {
                 if (answer->failed != 0) {
                     self->state = 0xC5;
                 } else {
-                    func_001B5660(func_00249FA0(answer->data, D_00514478, 0x10F9, D_00514F30), &D_003E2030[self->index], 1);
+                    save_read(win_memory_checked(answer->data, D_00514478, 0x10F9, D_00514F30), &D_003E2030[self->index], 1);
                     self->index++;
                     if (self->index < 4) {
                         self->state = 0x74;
@@ -929,7 +929,7 @@ void CMemCardMenu_Regular(State *self) {
                         self->state = 0x79;
                     }
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             }
             break;
         }
@@ -937,12 +937,12 @@ void CMemCardMenu_Regular(State *self) {
             if (D_003B20A0.unkD4 == 1) {
                 self->state = 0xBF;
             } else {
-                self->command = func_00218DB8(vec_words(0x1FC, 0, 0, 0));
+                self->command = mc_command_send_command(vec_words(0x1FC, 0, 0, 0));
                 self->state = 0x7A;
             }
             break;
         case 0x7A: {
-            Answer *answer = func_00218E88(self->command);
+            Answer *answer = mc_command_send_sync(self->command);
 
             if (answer != NULL) {
                 /* Both are the same in the game. */
@@ -951,7 +951,7 @@ void CMemCardMenu_Regular(State *self) {
                 } else {
                     self->state = 0xBF;
                 }
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
             }
             break;
         }
@@ -962,7 +962,7 @@ void CMemCardMenu_Regular(State *self) {
                 memcpy(&D_003EECD0, &D_003E2030[self->slot], sizeof(Slot));
             }
             D_003B20A0.unkD6 = 1;
-            func_002466B0();
+            mecha_info_send_dont_update();
             self->count = 0;
             self->state = 0x8D;
             break;
@@ -973,7 +973,7 @@ void CMemCardMenu_Regular(State *self) {
             if (self->count > 0x3C) {
                 func_00220148();
                 self->result = 3;
-                func_0021DA30();
+                mem_card_menu_send_close();
                 self->state = 0x8E;
                 self->count = 0;
             }
@@ -987,7 +987,7 @@ void CMemCardMenu_Regular(State *self) {
             self->count++;
             func_002195A0(self, D_00514F70, D_00514F90[0].v);
             if (self->count > 0xB4) {
-                func_002199C8(self, 0x195);
+                mem_card_menu_set_state(self, 0x195);
             }
             break;
         }
@@ -1008,18 +1008,18 @@ void CMemCardMenu_Regular(State *self) {
             data.w[1] = (s32) name;
             data.w[2] = 0x64;
             data.w[3] = 0;
-            self->command = func_00218DB8(data.v);
+            self->command = mc_command_send_command(data.v);
             self->state = 0x7C;
             func_002195A0(self, D_00514FA0, D_00514FB0[0].v);
             break;
         case 0x7C: {
-            Answer *p = func_00218E88(self->command);
+            Answer *p = mc_command_send_sync(self->command);
 
             func_002195A0(self, D_00514FA0, D_00514FC0[0].v);
             if (p != NULL) {
                 Answer answer = *p;
 
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
                 self->count = 0;
                 if (answer.failed == 1) {
                     self->state = 0xC5;
@@ -1035,18 +1035,18 @@ void CMemCardMenu_Regular(State *self) {
             data.w[1] = (s32) name2;
             data.w[2] = 0x65;
             data.w[3] = 0;
-            self->command = func_00218DB8(data.v);
+            self->command = mc_command_send_command(data.v);
             self->state = 0x84;
             func_002195A0(self, D_00514FA0, D_00514FD0[0].v);
             break;
         case 0x84: {
-            Answer *p = func_00218E88(self->command);
+            Answer *p = mc_command_send_sync(self->command);
 
             func_002195A0(self, D_00514FA0, D_00514FE0[0].v);
             if (p != NULL) {
                 Answer answer = *p;
 
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
                 self->count = 0;
                 if (answer.failed == 1) {
                     self->state = 0xC5;
@@ -1061,21 +1061,21 @@ void CMemCardMenu_Regular(State *self) {
             if (func_002195A0(self, D_00514FF0, D_00515010[0].v)) {
                 func_00220148();
                 self->result = 4;
-                func_002199C8(self, 0x195);
+                mem_card_menu_set_state(self, 0x195);
             }
             break;
         case 0xBF:
             self->count++;
             if (self->count == 1) {
-                func_001B79C0(0x20);
+                sound_play(0x20);
             }
             D_003B20A0.unkD6 = 1;
             D_003B20A0.unkD8 = self->slot;
             if (func_002195A0(self, D_00515020, D_00515030[0].v)) {
-                func_001B79C0(5);
+                sound_play(5);
                 func_00220148();
                 self->result = 2;
-                func_0021DA30();
+                mem_card_menu_send_close();
             }
             break;
         }
@@ -1091,7 +1091,7 @@ void CMemCardMenu_Regular(State *self) {
         switch (self->state) {
         case 0x64:
             self->text = func_00238468(D_00515040[0].v);
-            func_00238A90(self->text, D_00515050[0].v);
+            mes_read_dvt(self->text, D_00515050[0].v);
             self->state = 0x67;
             self->time = 0;
             break;
@@ -1149,13 +1149,13 @@ void CMemCardMenu_Regular(State *self) {
             s32 i;
 
             memcpy(&D_003E2030[1], &D_003E0660, sizeof(Slot));
-            func_001B50F0();
+            save_progress_reset();
             memcpy(&D_003E2030[2], &D_003E0660, sizeof(Slot));
             memcpy(&D_003E0660, &D_003E2030[1], sizeof(Slot));
             memcpy(&D_003E2030[0], &D_003E2030[2], sizeof(Slot));
             memcpy(&D_003E2030[1], &D_003E2030[2], sizeof(Slot));
             memcpy(&D_003E2030[3], &D_003E2030[2], sizeof(Slot));
-            buffer = func_001B5470(&D_003E2030[2], 0);
+            buffer = save_make(&D_003E2030[2], 0);
             for (i = 0; i < 4; i++) {
                 sprintf(name3, D_00514598, D_00514220, D_005145A8, i);
                 result = sceMcOpen(0, 0, name3, 0x203);
@@ -1183,7 +1183,7 @@ void CMemCardMenu_Regular(State *self) {
                     break;
                 }
             }
-            func_001B5630(buffer);
+            save_make_free(buffer);
             if (is_bad == 1) {
                 self->state = 0xC5;
             } else {
@@ -1202,9 +1202,9 @@ void CMemCardMenu_Regular(State *self) {
                 s32 size;
 
                 sprintf(name4, D_005352C8, D_00514220, D_003EE840[kind]);
-                buffer = func_00192D80(D_00515080[0].v, set_vec(&data, kind == 0 ? D_00515060[0].v : D_00515070[0].v));
-                size = func_00192DE8(D_00515090[0].v, data.v);
-                func_001A2838();
+                buffer = pack_file_data(D_00515080[0].v, set_vec(&data, kind == 0 ? D_00515060[0].v : D_00515070[0].v));
+                size = pack_file_size(D_00515090[0].v, data.v);
+                file_last_size();
                 if (sceMcOpen(0, 0, name4, 0x203)) {
                     self->state = 0xC5;
                 return;
@@ -1311,18 +1311,18 @@ void CMemCardMenu_Regular(State *self) {
             break;
         }
         case 0xBF:
-            if (func_00249F10(self->text)) {
-                func_00238590(self->text);
+            if (window_exists(self->text)) {
+                window_close(self->text);
             }
-            func_002199C8(self, 0x19A);
+            mem_card_menu_set_state(self, 0x19A);
             func_00219970(self, 0);
             break;
         case 0xC5:
-            if (func_00249F10(self->text)) {
-                func_00238590(self->text);
+            if (window_exists(self->text)) {
+                window_close(self->text);
             }
             if (func_002195A0(self, D_00514FF0, D_005150C0[0].v)) {
-                func_002199C8(self, 0x195);
+                mem_card_menu_set_state(self, 0x195);
             }
             break;
         }
@@ -1330,13 +1330,13 @@ void CMemCardMenu_Regular(State *self) {
     }
     case 0x197: {
         self->wait++;
-        func_00223480(D_005150D0, self->state);
+        debug_printf(D_005150D0, self->state);
         switch (self->state) {
         case 0x64:
             self->sub = 0x64;
             self->menu = 0x3E8;
             if (self->reason != 0x244F) {
-                self->command = func_00218DB8(vec_words(0x1FF, 0, 0, 0x109D));
+                self->command = mc_command_send_command(vec_words(0x1FF, 0, 0, 0x109D));
                 self->state = 0x65;
                 return;
             }
@@ -1345,12 +1345,12 @@ void CMemCardMenu_Regular(State *self) {
             self->time = 0;
             break;
         case 0x65: {
-            Answer *p = func_00218E88(self->command);
+            Answer *p = mc_command_send_sync(self->command);
 
             if (p != NULL) {
                 Answer answer = *p;
 
-                func_00218ED0(self->command);
+                mc_command_kill(self->command);
                 if (answer.unk10 == 1) {
                     func_002197F8(self, D_005150F0[0].v, 0x195);
                 } else {
@@ -1383,7 +1383,7 @@ void CMemCardMenu_Regular(State *self) {
             if (self->unk10 > 60) {
                 func_00219DB0(self, func_0026B370(self->buttons[self->slot]));
             }
-            func_0022CE78(self->hand);
+            common_sprite_send_fade_in_pointer(self->hand);
             if (self->wait == 10) {
                 self->wait = 0;
                 self->state = 0x67;
@@ -1397,9 +1397,9 @@ void CMemCardMenu_Regular(State *self) {
             s32 i, j;
             Handle made;
 
-            func_0022CE78(self->hand);
-            if (func_00249F10(self->title) == 0) {
-                made = func_00238348(self->unk408 == 1 ? D_00515150[0].v : D_00515160[0].v, D_003EE8A0[0].v, D_003EE8B0[0].v);
+            common_sprite_send_fade_in_pointer(self->hand);
+            if (window_exists(self->title) == 0) {
+                made = mes_make(self->unk408 == 1 ? D_00515150[0].v : D_00515160[0].v, D_003EE8A0[0].v, D_003EE8B0[0].v);
                 self->title = made;
                 func_002168C8(self->title);
             }
@@ -1409,13 +1409,13 @@ void CMemCardMenu_Regular(State *self) {
             }
             if (self->menu == 0x3E8) {
                 if (func_00223738(0)) {
-                    func_0022CE20(self->hand);
+                    common_sprite_send_fade_out_pointer(self->hand);
                     if (self->unk408 == 1) {
                         if (func_00216888(self->slot) != 1) {
                             self->menu = 0x3EA;
                             return;
                         }
-                        func_001B79C0(0x18);
+                        sound_play(0x18);
                     } else {
                         self->menu = 0x3EB;
                         return;
@@ -1436,43 +1436,43 @@ void CMemCardMenu_Regular(State *self) {
                     }
                     func_00219DB0(self, func_0026B370(self->buttons[self->slot]));
                     if (old != self->slot) {
-                        func_001B79C0(0);
-                        func_001B79C0(0x17);
+                        sound_play(0);
+                        sound_play(0x17);
                         self->menu = 0x3EC;
                     }
                 }
             }
             switch (self->sub) {
             case 0x64:
-                self->command = func_00218DB8(vec_words(0x1F4, 0, 0, 0x10B3));
+                self->command = mc_command_send_command(vec_words(0x1F4, 0, 0, 0x10B3));
                 self->sub = 0x65;
                 break;
             case 0x65: {
-                Answer *p = func_00218E88(self->command);
+                Answer *p = mc_command_send_sync(self->command);
 
                 if (p != NULL) {
                     Answer answer = *p;
 
-                    func_00218ED0(self->command);
+                    mc_command_kill(self->command);
                     if (self->unk408 == 1) {
                         if (answer.failed == 1) {
-                            func_001B79C0(1);
+                            sound_play(1);
                             func_00220148();
                             func_002197F8(self, D_00515180[0].v, 0x195);
                             D_003B20A0.unkD8 = 0;
-                            if (func_00249F10(self->title)) {
-                                func_00238590(self->title);
+                            if (window_exists(self->title)) {
+                                window_close(self->title);
                             }
                             return;
                         }
                     } else {
                         if (answer.failed == 1 && answer.unk10 == 1) {
-                            func_001B79C0(1);
+                            sound_play(1);
                             func_00220148();
                             func_002197F8(self, D_00515190[0].v, 0x195);
                             D_003B20A0.unkD8 = 0;
-                            if (func_00249F10(self->title)) {
-                                func_00238590(self->title);
+                            if (window_exists(self->title)) {
+                                window_close(self->title);
                             }
                             return;
                         }
@@ -1482,24 +1482,24 @@ void CMemCardMenu_Regular(State *self) {
                         self->sub = 0x64;
                         break;
                     case 0x3EA:
-                        if (func_00249F10(self->title)) {
-                            func_00238590(self->title);
+                        if (window_exists(self->title)) {
+                            window_close(self->title);
                         }
                         self->state = 0x69;
                         return;
                     case 0x3EB:
-                        if (func_00249F10(self->title)) {
-                            func_00238590(self->title);
+                        if (window_exists(self->title)) {
+                            window_close(self->title);
                         }
                         self->state = 0x79;
                         break;
                     case 0x3E9:
-                        func_001B79C0(5);
+                        sound_play(5);
                         func_00220148();
                         if (self->unk4F0 != 0) {
-                            func_0021DA30();
+                            mem_card_menu_send_close();
                         } else {
-                            func_002199C8(self, 0x195);
+                            mem_card_menu_set_state(self, 0x195);
                         }
                         break;
                     case 0x3EC:
@@ -1528,14 +1528,14 @@ void CMemCardMenu_Regular(State *self) {
 
             switch (self->sub) {
             case 0x64:
-                self->command = func_00218DB8(vec_words(0x1F4, 0, 0, 0x11C7));
+                self->command = mc_command_send_command(vec_words(0x1F4, 0, 0, 0x11C7));
                 self->sub = 0x65;
                 break;
             case 0x65: {
-                answer = func_00218E88(self->command);
+                answer = mc_command_send_sync(self->command);
                 if (answer != NULL) {
                     self->sub = 0x64;
-                    func_00218ED0(self->command);
+                    mc_command_kill(self->command);
                     if (answer->failed == 1) {
                         self->is_done = 1;
                     }
@@ -1543,7 +1543,7 @@ void CMemCardMenu_Regular(State *self) {
                     choice = func_002491A0(self->list);
                     if (choice != 0) {
                         func_00220140(0);
-                        func_0024A138(self->list);
+                        window_clear(self->list);
                         if (self->is_done == 0) {
                             switch (choice) {
                             case 1:
@@ -1553,7 +1553,7 @@ void CMemCardMenu_Regular(State *self) {
                                 break;
                             case 2:
                                 func_00220148();
-                                func_002199C8(self, 0x195);
+                                mem_card_menu_set_state(self, 0x195);
                                 break;
                             }
                         } else {
@@ -1568,7 +1568,7 @@ void CMemCardMenu_Regular(State *self) {
             break;
         }
         case 0x6D:
-            func_002199C8(self, 0x19B);
+            mem_card_menu_set_state(self, 0x19B);
             break;
         case 0x6F:
             self->count++;
@@ -1584,7 +1584,7 @@ void CMemCardMenu_Regular(State *self) {
             if (self->count > 60) {
                 func_00220148();
                 self->result = 3;
-                func_0021DA30();
+                mem_card_menu_send_close();
             }
             break;
         case 0x79:
@@ -1604,21 +1604,21 @@ void CMemCardMenu_Regular(State *self) {
 
             switch (self->sub) {
             case 0x64:
-                self->command = func_00218DB8(vec_words(0x1F4, 0, 0, 0x11C7));
+                self->command = mc_command_send_command(vec_words(0x1F4, 0, 0, 0x11C7));
                 self->sub = 0x65;
                 break;
             case 0x65: {
-                answer = func_00218E88(self->command);
+                answer = mc_command_send_sync(self->command);
                 if (answer != NULL) {
                     self->sub = 0x64;
-                    func_00218ED0(self->command);
+                    mc_command_kill(self->command);
                     if (answer->unk10 == 1) {
                         self->is_done = 1;
                     }
                     choice = func_002491A0(self->list);
                     if (choice != 0) {
                         func_00220140(0);
-                        func_0024A138(self->list);
+                        window_clear(self->list);
                         if (self->is_done == 0) {
                             switch (choice) {
                             case 1:
@@ -1627,7 +1627,7 @@ void CMemCardMenu_Regular(State *self) {
                                 break;
                             case 2:
                                 func_00220148();
-                                func_002199C8(self, 0x195);
+                                mem_card_menu_set_state(self, 0x195);
                                 break;
                             }
                         } else {
@@ -1643,7 +1643,7 @@ void CMemCardMenu_Regular(State *self) {
         }
         case 0x7B:
             func_00220148();
-            func_002199C8(self, 0x190);
+            mem_card_menu_set_state(self, 0x190);
             return;
         }
         break;
@@ -1655,7 +1655,7 @@ void CMemCardMenu_Regular(State *self) {
     switch (self->mode) {
     case 0x195:
     case 0x197:
-        if (func_00249F10(self->list) == 0) {
+        if (window_exists(self->list) == 0) {
             func_003332F0(0.75f, 0.9f, 3, 0xFFFA);
         } else {
             func_003332F0(0.75f, 0.9f, 1, 0xFFFA);

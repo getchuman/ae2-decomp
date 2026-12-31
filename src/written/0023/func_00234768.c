@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s32 func_00192D80(s128, s128);
-s32 func_00192DE8(s128, s128);
-void func_00221A20(s32, s32);
-s32 func_00392E14(s32, s32, s32);
+s32 pack_file_data(s128, s128);
+s32 pack_file_size(s128, s128);
+void memory_clear(s32, s32);
+s32 memcpy(s32, s32, s32);
 
 extern M2C_UNK D_00518C50[];
 extern M2C_UNK D_00518C60[];
@@ -43,7 +43,7 @@ s32 func_00234768(s128 arg0, s32 arg1) {
     VecUnion key; /* matching device: the game stores the key on the stack and does not read it */
 
     key.v = arg0;
-    func_00392E14(D_005354D4 + 0x100, func_00192D80(M2C_MEMBER((void *)D_00518C50, s128 *, 0), arg0), func_00192DE8(M2C_MEMBER((void *)D_00518C60, s128 *, 0), arg0));
+    memcpy(D_005354D4 + 0x100, pack_file_data(M2C_MEMBER((void *)D_00518C50, s128 *, 0), arg0), pack_file_size(M2C_MEMBER((void *)D_00518C60, s128 *, 0), arg0));
     for (i = 0; i < 0x400; i++) {
         /* matching device: the start of the table is part of the index, here and in the next loop */
         s32 index = 0x100 + arg1 * 4;
@@ -63,7 +63,7 @@ s32 func_00234768(s128 arg0, s32 arg1) {
     }
     for (k = 0; k < 2; k++) {
         block = ((State *) D_005354D4)->blocks[k];
-        func_00221A20((s32) block, 0x40);
+        memory_clear((s32) block, 0x40);
         *(s32 *) block = 0;
     }
     return 0;

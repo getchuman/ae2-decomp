@@ -4,7 +4,7 @@
 
 #include "script_stack.h"
 s32 func_0014E460(s32);
-s128 func_001DA888(s32);
+s128 object_position(s32);
 s32 func_001DABD0(s128, s128, s128, s128);
 
 extern ScriptValue D_004EF6F0;
@@ -23,7 +23,7 @@ s32 func_0014DCE0(s32 arg0, s32 arg1, s32 arg2) {
         if (actor == 0) {
             return 0;
         }
-        position = func_001DA888(actor);
+        position = object_position(actor);
     }
     script_begin();
     script_push(script_int(arg0));

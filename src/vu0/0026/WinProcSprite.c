@@ -5,6 +5,7 @@
 #include "sprite.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -67,26 +68,26 @@ typedef struct {
 Handle WinAllocLocalMem(Handle, s32);
 State *WinGetLocalMem(Handle);
 s32 WinProcDef(Handle *, s128, s32, s128);
-void func_0018A4D0(Sprite *);
-Sprite *func_0018A3F8(s32);
-f32 func_001A2C40(f32);
-void func_00221A20(void *, s32);
-void func_00223480(const char *, ...);
-s32 func_00249F10(Handle);
-State *func_00249FA0(Handle, void *, s32, void *);
+void sprite_delete(Sprite *);
+Sprite *sprite_new(s32);
+f32 float_cos(f32);
+void memory_clear(void *, s32);
+void debug_printf(const char *, ...);
+s32 window_exists(Handle);
+State *win_memory_checked(Handle, void *, s32, void *);
 void func_0024A038(Handle);
-Handle func_0024A150(void);
-s32 func_0024B140(Handle *, void *, s128, s32, s32);
+Handle window_none(void);
+s32 win_message_id(Handle *, void *, s128, s32, s32);
 /* Does nothing. */
-void func_002691C0(State *self) {
+void sprite_window_update(State *self) {
 }
 
 void func_002691C8(State *);
 void func_002692E0(void *);
 void func_0026A5B0(Handle, s128, s32);
-void func_0026B2F8(Handle);
+void sprite_window_kill(Handle);
 s128 func_0026B370(Handle);
-s16 func_0034BE98(char *);
+s16 texture_find_text(char *);
 extern f32 D_003B2164[], D_004CBA00[], D_004CBA04[];
 extern u8 D_004CB960[], D_0051D420[], D_005357F0[];
 extern const char D_0051D430[];
@@ -106,12 +107,12 @@ static inline void set_xy(s128 *to, f32 x, f32 y) {
 
 /* The window that draws one picture: it moves, fades, shakes and blinks here. */
 s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
-    switch (func_0024B140(&window, D_004CB960, message, kind, 5)) {
+    switch (win_message_id(&window, D_004CB960, message, kind, 5)) {
     case 2: {
-        State *self = func_00249FA0(WinAllocLocalMem(window, sizeof(State)), D_005357F0, 0x125, D_0051D420);
+        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_005357F0, 0x125, D_0051D420);
         s32 i;
 
-        func_00221A20(self, sizeof(State));
+        memory_clear(self, sizeof(State));
         self->window = window;
         self->second = NULL;
         self->sprite = NULL;
@@ -126,18 +127,18 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
             self->shifts[i].v = vec_unit_w();
         }
         self->unk234 = 0x40000000;
-        self->unk1D0 = func_0024A150();
+        self->unk1D0 = window_none();
         break;
     }
     case 1: {
         State *self = WinGetLocalMem(window);
 
         if (self->sprite != NULL) {
-            func_0018A4D0(self->sprite);
+            sprite_delete(self->sprite);
             self->sprite = NULL;
         }
         if (self->second != NULL) {
-            func_0018A4D0(self->second);
+            sprite_delete(self->second);
             self->second = NULL;
         }
         return WinProcDef(&window, message, kind, value);
@@ -146,16 +147,16 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
         State *self = WinGetLocalMem(window);
 
         if (self->sprite != NULL) {
-            self->sprite->unkC = func_0034BE98(self->name);
+            self->sprite->unkC = texture_find_text(self->name);
         }
         if (self->second != NULL) {
-            self->second->unkC = func_0034BE98(self->name);
+            self->second->unkC = texture_find_text(self->name);
         }
         break;
     }
     case 4:
         WinGetLocalMem(window)->unk234 = 3;
-        func_00223480(D_0051D430);
+        debug_printf(D_0051D430);
         return WinProcDef(&window, message, kind, value);
     case 0: {
         State *self = WinGetLocalMem(window);
@@ -168,11 +169,11 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
         self->unk154 += 1.0f;
         self->unk234 -= self->unk234 > 0;
         if (self->has_limit == 1 && --self->limit <= 0) {
-            func_0026B2F8(window);
+            sprite_window_kill(window);
             return WinProcDef(&window, message, kind, value);
         }
         if (self->unk193 == 1) {
-            func_002691C0(self);
+            sprite_window_update(self);
         }
         if (!vec_equal(self->unk240.v, D_0051D440[0].v)) {
             func_002691C8(self);
@@ -215,9 +216,9 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
         } else if (self->follows == 1) {
             VecUnion goal, step;
 
-            if (!func_00249F10(self->target)) {
+            if (!window_exists(self->target)) {
                 func_0024A038(self->target);
-                func_0026B2F8(window);
+                sprite_window_kill(window);
                 return WinProcDef(&window, message, kind, value);
             }
             goal.v = func_0026B370(self->target);
@@ -226,13 +227,13 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
             step.f[1] /= self->slowness.f[1];
             self->pos.v = vec_add(self->pos.v, step.v);
             if (distance_to(self->pos.v, goal.v) < 0.01f) {
-                func_0026B2F8(window);
+                sprite_window_kill(window);
                 return WinProcDef(&window, message, kind, value);
             }
         }
         self->pos.v = vec_add(self->pos.v, self->speed.v);
         if (self->dies == 1 && self->time > 20) {
-            func_0026B2F8(window);
+            sprite_window_kill(window);
             return WinProcDef(&window, message, kind, value);
         }
         if (self->slides == 1) {
@@ -287,13 +288,13 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
         }
         switch (self->blinks) {
         case 1: {
-            f32 alpha = func_001A2C40(self->time * 32 * 3.1415926f * 0.0055555553f - 1.5707963f);
+            f32 alpha = float_cos(self->time * 32 * 3.1415926f * 0.0055555553f - 1.5707963f);
 
             func_0026A5B0(self->window, vec_set(1.0f, 1.0f, 1.0f, float_clamp((alpha * 64.0f + 64.0f) * 0.0078125f, 0.0f, 1.0f)), 3);
             break;
         }
         case 2: {
-            f32 alpha = func_001A2C40(self->time * 32 * 3.1415926f * 0.0055555553f - 1.5707963f);
+            f32 alpha = float_cos(self->time * 32 * 3.1415926f * 0.0055555553f - 1.5707963f);
 
             func_0026A5B0(self->window, vec_set(1.0f, 1.0f, 1.0f, float_clamp((alpha * 127.0f + 128.0f) * 0.0078125f, 0.0f, 1.0f)), 3);
             break;
@@ -322,7 +323,7 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
         sprite->unk8C = 0.0f;
         if (self->shadow == 1) {
             if (self->color.f[3] > 20.0f) {
-                Sprite *shadow = func_0018A3F8(0);
+                Sprite *shadow = sprite_new(0);
 
                 *shadow = *self->sprite;
                 shadow->unk4 = 1;
@@ -333,7 +334,7 @@ s32 WinProcSprite(Handle window, s128 message, s32 kind, s128 value) {
                 set_colors(shadow, self->unk234 != 0 ? vec_mul(vec_set(0.0f, 0.0f, 0.0f, self->color.f[3] * 0.0039215684f * 80.0f), color.v) : vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             }
         } else if (self->shadow == 2) {
-            Sprite *shadow = func_0018A3F8(0);
+            Sprite *shadow = sprite_new(0);
 
             *shadow = *self->sprite;
             shadow->unk4 = 1;

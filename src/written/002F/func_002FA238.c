@@ -95,15 +95,15 @@ typedef struct {
 } Kind; /* size 0x30 */
 
 void func_00192068(s32);
-s32 func_001B79C0(s32);
-void func_001B7BD0(s32, f32);
-void func_0022C4F8(void);
+s32 sound_play(s32);
+void sound_set_volume(s32, f32);
+void saru_radar_send_close(void);
 s128 func_0026F558(s128, s128, s128, s32, s128);
-s32 func_0026F598(s32);
-s32 func_0026F938(void);
-s128 func_0026FCD8(s32, s128);
-s128 func_0026FD40(s32, s128);
-s32 func_00270608(s32, f32, s32);
+s32 camera_kill(s32);
+s32 camera_current(void);
+s128 camera_set_eye(s32, s128);
+s128 camera_set_look(s32, s128);
+s32 camera_switch(s32, f32, s32);
 s32 func_002FA1A8(void);
 void func_002FB330(Page *);
 void func_002FB3F8(Page *, Record *, s32);
@@ -144,13 +144,13 @@ void func_00334FF0(void *);
 void func_00335058(void *);
 s32 func_00335098(void *);
 s32 func_003357A8(void *, s128);
-s32 func_00342F38(s128);
-s32 func_00342F70(s32);
+s32 motion_find(s128);
+s32 motion_length(s32);
 void func_00344C48(s32);
 void func_00344C50(void);
-void func_00346798(void);
-void func_003467B8(s128);
-void func_003467C8(s32, s32);
+void stage_background_clear(void);
+void stage_background_set_texture(s128);
+void stage_background_set_size(s32, s32);
 
 extern Kind D_004D6DE0[];
 extern VecUnion D_00522370[];
@@ -172,7 +172,7 @@ s32 func_002FA238(Menu *self) {
     switch (self->state) {
     case 0:
         if (!func_002FA1A8()) {
-            func_001B79C0(0x18);
+            sound_play(0x18);
             func_00334FF0(self->page->picture);
             func_00334FF0(self->page->motion);
             func_00335058(self->page->picture);
@@ -217,7 +217,7 @@ s32 func_002FA238(Menu *self) {
             self->page->kind = func_002FBEF0(self, self->page);
             func_002FC068(self->page);
             func_002FBC88(self);
-            func_001B79C0(2);
+            sound_play(2);
             self->state = 3;
         } else if (flags & 2) {
             D_004D6DE0[self->selected].unk20 = 0;
@@ -248,7 +248,7 @@ s32 func_002FA238(Menu *self) {
     case 6: {
         s32 camera;
 
-        self->page->last_camera = func_0026F938();
+        self->page->last_camera = camera_current();
         camera = low_word(func_0026F558(D_00522370[0].v, (s128) 0, (s128) 0, 0, vec_with_word_x((s128) 0, 5)));
         self->page->camera = camera;
         func_002FB330(self->page);
@@ -292,13 +292,13 @@ s32 func_002FA238(Menu *self) {
             self->page->shown.length = self->page->next.length;
             self->page->shown.unk100 = self->page->next.unk100;
             if (!(self->page->flags & 7)) {
-                self->page->shown.length = (f32) func_00342F70(func_00342F38(self->page->shown.unkF0)) - 1.0f;
+                self->page->shown.length = (f32) motion_length(motion_find(self->page->shown.unkF0)) - 1.0f;
                 self->page->shown.frame = self->page->shown.length * random_unit();
             }
             if (!(self->page->flags & 8)) {
-                func_00346798();
-                func_003467B8(func_00334C68(self->page->picture));
-                func_003467C8(0x200, 0x1C0);
+                stage_background_clear();
+                stage_background_set_texture(func_00334C68(self->page->picture));
+                stage_background_set_size(0x200, 0x1C0);
             }
             func_002FDB48(self, 1);
             func_002FCE38(self, 0);
@@ -315,9 +315,9 @@ s32 func_002FA238(Menu *self) {
     case 9:
         if (func_00301320(self, 0) < 0.005f) {
             func_00344C48(1);
-            func_0026FD40(self->page->camera, self->page->next.unk120);
-            func_0026FCD8(self->page->camera, self->page->next.unk110);
-            func_00270608(self->page->camera, 0.0f, 0);
+            camera_set_look(self->page->camera, self->page->next.unk120);
+            camera_set_eye(self->page->camera, self->page->next.unk110);
+            camera_switch(self->page->camera, 0.0f, 0);
             func_003336A0();
             self->state = 12;
         }
@@ -370,12 +370,12 @@ s32 func_002FA238(Menu *self) {
                     func_002FC068(self->page);
                     func_002FC0A0(self->page);
                     if (!turned) {
-                        func_001B79C0(0x11);
-                        func_001B7BD0(func_001B79C0(0x180), 1.0f);
-                        func_001B7BD0(func_001B79C0(0x70), 0.7f);
+                        sound_play(0x11);
+                        sound_set_volume(sound_play(0x180), 1.0f);
+                        sound_set_volume(sound_play(0x70), 0.7f);
                     } else {
-                        func_001B79C0(0x11);
-                        func_001B79C0(0x194);
+                        sound_play(0x11);
+                        sound_play(0x194);
                     }
                     self->unk9BC = 0;
                     self->unk9C0 = 0.0f;
@@ -388,10 +388,10 @@ s32 func_002FA238(Menu *self) {
             } else if (func_00333660(0x9000)) {
                 func_00344C50();
                 cells_reset(self->cells, 1);
-                func_0022C4F8();
-                func_0026F598(self->page->camera);
+                saru_radar_send_close();
+                camera_kill(self->page->camera);
                 self->page->camera = -1;
-                func_00270608(self->page->last_camera, 0.0f, 0);
+                camera_switch(self->page->last_camera, 0.0f, 0);
                 self->unk9BC = 0;
                 self->unk9C0 = 0.0f;
                 self->state = 11;
@@ -403,15 +403,15 @@ s32 func_002FA238(Menu *self) {
             func_002FE1A0(self);
         }
         if (!(self->page->flags & 8) && func_00334DB0(self->page->picture) == 1) {
-            func_00346798();
-            func_003467B8(func_00334C68(self->page->picture));
-            func_003467C8(0x200, 0x1C0);
-            func_0026FD40(self->page->camera, self->page->next.unk120);
-            func_0026FCD8(self->page->camera, self->page->next.unk110);
+            stage_background_clear();
+            stage_background_set_texture(func_00334C68(self->page->picture));
+            stage_background_set_size(0x200, 0x1C0);
+            camera_set_look(self->page->camera, self->page->next.unk120);
+            camera_set_eye(self->page->camera, self->page->next.unk110);
         }
         if (!(self->page->flags & 7) && func_00334DB0(self->page->motion) == 1) {
             func_002FB3F8(self->page, &self->page->shown, low_word(func_00334C70(self->page->motion)));
-            self->page->shown.length = (f32) func_00342F70(func_00342F38(self->page->shown.unkF0)) - 1.0f;
+            self->page->shown.length = (f32) motion_length(motion_find(self->page->shown.unkF0)) - 1.0f;
             self->page->shown.frame = self->page->shown.length * random_unit();
             func_002FBBC8(self->page, &self->page->shown);
         }
@@ -433,7 +433,7 @@ s32 func_002FA238(Menu *self) {
             case 0:
                 self->unk9C0 *= 0.5f;
                 if (func_00333660(1)) {
-                    func_0022C4F8();
+                    saru_radar_send_close();
                     self->unk9BC = 1;
                 }
                 break;
@@ -452,7 +452,7 @@ s32 func_002FA238(Menu *self) {
         break;
     }
     case 13: {
-        func_00346798();
+        stage_background_clear();
         self->unk748 = 1;
         self->state = 5;
         func_002FDB48(self, 1);
@@ -477,7 +477,7 @@ s32 func_002FA238(Menu *self) {
     case 15:
         func_002FE110(self);
         func_002FD388(self);
-        func_001B79C0(5);
+        sound_play(5);
         return 1;
     case 10:
         break;

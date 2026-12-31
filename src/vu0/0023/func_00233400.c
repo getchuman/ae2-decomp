@@ -3,6 +3,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -103,12 +104,12 @@ typedef struct {
 } Choice;
 
 void func_00192E70(s32);
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 void func_0020DFC8(Dance *);
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 void func_00222A18(u32, s32);
-s64 func_00223290(void);
-Pad *func_00223810(s32);
+s64 random_int_positive(void);
+Pad *pad_data(s32);
 void *func_00224510(u32);
 void func_0022D650(void);
 void func_0022F118(Lamp *);
@@ -130,15 +131,15 @@ void func_002332C0(Dance *, s32);
 void func_00234530(Table *, f32);
 void func_00234618(Table *, u8 *, u8 *, f32);
 void func_002346D0(Table *, s32, s32, f32);
-Handle func_0024A150(void);
+Handle window_none(void);
 void func_0026A3F8(Handle, s32);
 void func_0026A478(Handle, s128);
-void func_0026A560(Handle, s128);
+void sprite_window_set_color(Handle, s128);
 void func_0026A688(Handle, s128);
 void func_0026A6D0(Handle, s32);
 void func_0026AA20(Handle, s128);
-Handle func_0026B108(void *);
-void func_0026B3B8(Handle, s128);
+Handle sprite_window_make_picture(void *);
+void sprite_window_set_place(Handle, s128);
 void func_0026B578(Handle, s128);
 void func_0026B978(Handle, s32);
 extern f32 D_0046AC90[4], D_0046ACA0[4];
@@ -232,7 +233,7 @@ void func_00233400(Dance *self) {
         s32 count, over;
         s32 i;
 
-        speed.v = func_0020BE98(D_00518BB0[0], D_00518BC0[0], vec_set(10.0f, 0.0f, 0.0f, 0.0f));
+        speed.v = dvt_send_read_value(D_00518BB0[0], D_00518BC0[0], vec_set(10.0f, 0.0f, 0.0f, 0.0f));
         count = *(s32 *) &D_003B20A0 - D_005354DC;
         over = self->unk26E0 > 0;
         self->unk26E0 -= over;
@@ -327,7 +328,7 @@ void func_00233400(Dance *self) {
                 func_002346D0(&self->table, D_0046D900[0].held.b[0], D_0046D900[0].held.b[1], whole(self->time));
             }
         }
-        if (D_0046AF00.unk2918->unk22A4 == 1 && func_00223810(0)->unk30 == 1 && D_0046D900[0].held.h == 0) {
+        if (D_0046AF00.unk2918->unk22A4 == 1 && pad_data(0)->unk30 == 1 && D_0046D900[0].held.h == 0) {
             func_00234530(&self->table, whole(self->time));
         }
         if (((self->unk10 == 2 && self->unk22A8 == 0) || D_00535248 != 0) && self->unk7C == 0) {
@@ -335,7 +336,7 @@ void func_00233400(Dance *self) {
             VecUnion early;
             s32 wait = 1;
 
-            early.v = func_0020BE98(D_00518BD0[0], D_00518BE0[0], unit_w());
+            early.v = dvt_send_read_value(D_00518BD0[0], D_00518BE0[0], unit_w());
             if (D_00535244 == 1) {
                 func_00234618(&self->table, &now[0], &now[1], self->time + early.f[0]);
             } else {
@@ -344,7 +345,7 @@ void func_00233400(Dance *self) {
             if (now[0] != 0 || now[1] != 0) {
                 if (D_00535248 == 0) {
                     self->unk40 = 0;
-                    func_001B79C0(0x31E0);
+                    sound_play(0x31E0);
                     self->unk26EC[0] = now[0];
                     self->unk26EC[1] = now[1];
                     self->unk6C = self->time;
@@ -353,11 +354,11 @@ void func_00233400(Dance *self) {
             if (D_00535248 != 0) {
                 f32 beat = whole(self->time);
 
-                if ((self->time - beat) * (D_0053524C - beat) < 0.0f && float_abs(self->time - D_0053524C) < 2.0f && (u64) func_00223290() % 100 < 0x58) {
+                if ((self->time - beat) * (D_0053524C - beat) < 0.0f && float_abs(self->time - D_0053524C) < 2.0f && (u64) random_int_positive() % 100 < 0x58) {
                     self->unk40 = 0;
                     D_0053524C = self->time;
-                    self->unk26EC[0] = D_00489140[(s32) ((u64) func_00223290() % 9)];
-                    self->unk26EC[1] = D_00489140[(s32) ((u64) func_00223290() % 9)];
+                    self->unk26EC[0] = D_00489140[(s32) ((u64) random_int_positive() % 9)];
+                    self->unk26EC[1] = D_00489140[(s32) ((u64) random_int_positive() % 9)];
                     self->unk6C = self->time;
                 }
             }
@@ -385,9 +386,9 @@ void func_00233400(Dance *self) {
                 D_0046D900[1].unk7878 = self->time;
             }
             if (D_00535244 == 1) {
-                wait = low_float(func_0020BE98(D_00518BF0[0], D_00518C00[0], unit_w()));
+                wait = low_float(dvt_send_read_value(D_00518BF0[0], D_00518C00[0], unit_w()));
             } else {
-                wait = low_float(prot3w(func_0020BE98(D_00518C10[0], D_00518C20[0], unit_w())));
+                wait = low_float(prot3w(dvt_send_read_value(D_00518C10[0], D_00518C20[0], unit_w())));
             }
             if (self->unk40 == wait) {
                 f32 gain = self->unk26AC;
@@ -421,7 +422,7 @@ void func_00233400(Dance *self) {
                     } else {
                         limit = 0.8f;
                     }
-                    player->unk7864 = D_003B20A0.unk44;
+                    player->unk7864 = D_003B20A0.frame;
                     late = 0;
                     if (self->time - player->unk40[0] < limit) {
                         late = 1;
@@ -449,11 +450,11 @@ void func_00233400(Dance *self) {
                         (&self->levels)->v[i] -= gain * 3.0f;
                     }
                     if (player->unk7860 != 0x9823 && D_00535248 == 0 && player->unk18 != 0) {
-                        Handle handle = func_0024A150();
+                        Handle handle = window_none();
                         s128 at;
                         s128 way;
 
-                        handle = func_0026B108(func_00224510(hits == 0 ? 0x7A : hits == 1 ? 0x79 : hits == 2 ? 0x78 : 0x7A));
+                        handle = sprite_window_make_picture(func_00224510(hits == 0 ? 0x7A : hits == 1 ? 0x79 : hits == 2 ? 0x78 : 0x7A));
                         func_0026B978(handle, 0x3C);
                         if (i == 0) {
                             at = vec_set(0.25f, 0.75f, 0.0f, 0.0f);
@@ -462,9 +463,9 @@ void func_00233400(Dance *self) {
                         } else {
                             at = 0;
                         }
-                        func_0026B3B8(handle, at);
+                        sprite_window_set_place(handle, at);
                         func_0026B578(handle, vec_set(0.6f, 0.6f, 0.0f, 0.0f));
-                        func_0026A560(handle, color_set(128.0f, 128.0f, 128.0f, 128.0f));
+                        sprite_window_set_color(handle, color_set(128.0f, 128.0f, 128.0f, 128.0f));
                         func_0026AA20(handle, color_set(128.0f, 128.0f, 128.0f, 0.0f));
                         func_0026A688(handle, vec_set(0.4f, 0.4f, 0.4f, 0.4f));
                         func_0026A6D0(handle, 0x23);
@@ -498,14 +499,14 @@ void func_00233400(Dance *self) {
                             player->unk7870 = 0;
                         }
                         if (player->unk7874 > 0) {
-                            func_001B79C0(0x31E7);
+                            sound_play(0x31E7);
                         }
                         if (player->unk7874 >= 3) {
-                            func_0026A560(handle, color_set(255.0f, 60.0f, 60.0f, 155.0f));
+                            sprite_window_set_color(handle, color_set(255.0f, 60.0f, 60.0f, 155.0f));
                             func_0026A3F8(handle, 1);
                         }
                         if (player->unk7870 >= 3) {
-                            func_0026A560(handle, color_set(255.0f, 255.0f, 255.0f, 155.0f));
+                            sprite_window_set_color(handle, color_set(255.0f, 255.0f, 255.0f, 155.0f));
                             func_0026A3F8(handle, 1);
                         }
                         player->last = hits;

@@ -133,7 +133,7 @@ void func_00318250(s32);
 void func_00318388(s32);
 void func_003183D0(Runner *, s32, s32);
 f32 func_0031B9D8(s32, s32);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 f32 func_00336338(s32);
 
 extern Pad D_003E01C0[];
@@ -174,9 +174,9 @@ void func_002E9158(void) {
         D_00535C38->state = 5;
     case 5:
         if (D_00535C38->unk58 == 0) {
-            thrower->angle = func_00336210(func_0031B9D8(0, thrower->target->player.number) + 3.1415926f);
+            thrower->angle = angle_wrap_turn(func_0031B9D8(0, thrower->target->player.number) + 3.1415926f);
         }
-        thrower->unkD4 = func_00336210(-thrower->angle);
+        thrower->unkD4 = angle_wrap_turn(-thrower->angle);
         thrower->unk14++;
         D_004D9EC8[0]->player.ball->unk54 = -1;
         if (thrower->unk14 >= 29) {
@@ -230,7 +230,7 @@ void func_002E9158(void) {
                 if (push != 0.0f) {
                     f32 turn = func_002D88B0();
 
-                    thrower->angle = func_00336210(turn + func_00336338(side));
+                    thrower->angle = angle_wrap_turn(turn + func_00336338(side));
                     hit = func_002E8FB8(thrower, thrower->angle);
                 } else {
                     hit = 1;
@@ -280,8 +280,8 @@ void func_002E9158(void) {
             target = func_003181C0(side, choice);
             thrower->target = target;
             D_004D9EC8[0]->player.ball->unk54 = -1;
-            thrower->angle = func_00336210(func_0031B9D8(0, target->player.number) + 3.1415926f);
-            thrower->unkD4 = func_00336210(-thrower->angle);
+            thrower->angle = angle_wrap_turn(func_0031B9D8(0, target->player.number) + 3.1415926f);
+            thrower->unkD4 = angle_wrap_turn(-thrower->angle);
             thrower->power = func_002E9B00(target, 0);
         }
         if (who >= 0) {

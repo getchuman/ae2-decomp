@@ -34,15 +34,15 @@ typedef struct {
     f32 unk9C0;
 } Menu;
 
-s32 func_001B79C0(s32);
-void func_001B7BD0(s32, f32);
-HandleWide func_00238348(s128, s128, s128);
-void func_00238590(void *);
-void func_00238A90(void *, s128);
+s32 sound_play(s32);
+void sound_set_volume(s32, f32);
+HandleWide mes_make(s128, s128, s128);
+void window_close(void *);
+void mes_read_dvt(void *, s128);
 void func_00238DB0(void *);
 void func_00238F00(void *);
 s32 WinSetPriority(void *, s32);
-s32 func_00249F10(void *);
+s32 window_exists(void *);
 s32 func_003021A8(s32, s32, s32);
 s128 func_003022D0(s32, s32);
 s128 func_00302310(s32, s32);
@@ -62,8 +62,8 @@ extern s128 D_005203B0[], D_005203C0[], D_005203D0[], D_005203E0[];
 extern s32 D_003E01C4[];
 
 static inline void close_window(void *window) {
-    if (func_00249F10(window)) {
-        func_00238590(window);
+    if (window_exists(window)) {
+        window_close(window);
     }
 }
 
@@ -97,22 +97,22 @@ s32 func_002D2510(Menu *self) {
             return 0;
         }
         func_0032EFB8(self->unk3C0, -0.1f, -0.1f);
-        func_001B79C0(0x70);
-        func_001B7BD0(func_001B79C0(0x192), 0.4f);
+        sound_play(0x70);
+        sound_set_volume(sound_play(0x192), 0.4f);
         close_window(&gauge->windows[1]);
         close_window(&gauge->windows[0]);
         close_window(&gauge->windows[2]);
         func_00302350(self->kind);
-        gauge->windows[0] = func_00238348(func_003022D0(self->kind, gauge->current), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
+        gauge->windows[0] = mes_make(func_003022D0(self->kind, gauge->current), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
         WinSetPriority(&gauge->windows[0], 0xE6);
         func_00238F00(&gauge->windows[0]);
         func_00238DB0(&gauge->windows[0]);
-        func_00238A90(&gauge->windows[0], D_005203B0[0]);
-        gauge->windows[2] = func_00238348(func_00302310(self->kind, gauge->current), vec_set(0.12f, 0.78f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
+        mes_read_dvt(&gauge->windows[0], D_005203B0[0]);
+        gauge->windows[2] = mes_make(func_00302310(self->kind, gauge->current), vec_set(0.12f, 0.78f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
         WinSetPriority(&gauge->windows[2], 0xE6);
         func_00238F00(&gauge->windows[2]);
         func_00238DB0(&gauge->windows[2]);
-        func_00238A90(&gauge->windows[2], D_005203C0[0]);
+        mes_read_dvt(&gauge->windows[2], D_005203C0[0]);
         gauge->state = 2;
         return 1;
     case 2:
@@ -160,16 +160,16 @@ s32 func_002D2510(Menu *self) {
         case 1:
             self->unk9C0 += (1.0f - self->unk9C0) * 0.5f;
             if (func_00333660(1)) {
-                gauge->windows[0] = func_00238348(func_003022D0(self->kind, gauge->current), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
+                gauge->windows[0] = mes_make(func_003022D0(self->kind, gauge->current), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
                 WinSetPriority(&gauge->windows[0], 0xE6);
                 func_00238F00(&gauge->windows[0]);
                 func_00238DB0(&gauge->windows[0]);
-                func_00238A90(&gauge->windows[0], D_005203D0[0]);
-                gauge->windows[2] = func_00238348(func_00302310(self->kind, gauge->current), vec_set(0.12f, 0.78f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
+                mes_read_dvt(&gauge->windows[0], D_005203D0[0]);
+                gauge->windows[2] = mes_make(func_00302310(self->kind, gauge->current), vec_set(0.12f, 0.78f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
                 WinSetPriority(&gauge->windows[2], 0xE6);
                 func_00238F00(&gauge->windows[2]);
                 func_00238DB0(&gauge->windows[2]);
-                func_00238A90(&gauge->windows[2], D_005203E0[0]);
+                mes_read_dvt(&gauge->windows[2], D_005203E0[0]);
                 self->unk9BC = 0;
             }
             break;
@@ -190,7 +190,7 @@ s32 func_002D2510(Menu *self) {
             if (func_003021A8(self->kind, gauge->current, (s32) stick) == gauge->current) {
                 gauge->state = 5;
             } else {
-                func_001B79C0(0x16);
+                sound_play(0x16);
             }
         }
         return 1;

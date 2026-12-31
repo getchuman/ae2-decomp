@@ -18,8 +18,8 @@ typedef struct {
 } Rows;
 
 void *func_00224510(s32);
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 extern const Rows D_00534690[];
 extern s32 D_004F9D20[];
 
@@ -38,32 +38,32 @@ void func_0019AAE0(s32 layer, s32 marked, f32 x, f32 y, f32 bright0, f32 bright1
     s32 i;
 
     picture = (Picture *)func_00224510(0x20);
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = layer;
     set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, bright0));
     sprite->unk70 = 0x44;
     ((VecUnion *)&sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-    sprite->unkC = func_0034BE98(picture->name);
+    sprite->unkC = texture_find_text(picture->name);
     set_uv(sprite, picture->u, picture->v, picture->width, picture->height);
     ((VecUnion *)&sprite->unk30)->v = vec_set(0.0625f, 0.04910714f, 0.0f, 0.0f);
     ((VecUnion *)&sprite->unk10)->v = vec_set(x, y + rows.y[1], 0.0f, 0.0f);
     picture = (Picture *)func_00224510(0x22);
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = layer;
     set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, bright1));
     sprite->unk70 = 0x44;
     ((VecUnion *)&sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-    sprite->unkC = func_0034BE98(picture->name);
+    sprite->unkC = texture_find_text(picture->name);
     set_uv(sprite, picture->u, picture->v, picture->width, picture->height);
     ((VecUnion *)&sprite->unk30)->v = vec_set(0.0625f, 0.07142857f, 0.0f, 0.0f);
     ((VecUnion *)&sprite->unk10)->v = vec_set(x, y + rows.y[0], 0.0f, 0.0f);
     for (i = 0; i < 2; i++) {
         if ((marked >> i) & 1) {
-            sprite = func_0018A3F8(0);
+            sprite = sprite_new(0);
             sprite->unk4 = 1;
-            sprite->unkC = func_0034BE98((s32)D_004F9D20);
+            sprite->unkC = texture_find_text((s32)D_004F9D20);
             sprite->unk8 = layer + 1;
             set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 96.0f));
             sprite->unk70 = 0x44;

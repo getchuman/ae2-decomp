@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "handle.h"
 
-void func_0024A138(void *);
+void window_clear(void *);
 
 extern struct { u8 header[0x10]; HandleBits slots[800]; } D_005CDF40;
 
@@ -14,7 +14,7 @@ void func_0024A7F0(HandleBits key) {
     for (i = 0; i < 800; i++) {
         if (vec_equal(key.v, D_005CDF40.slots[i].v)) {
             func_0024A048(key);
-            func_0024A138(&D_005CDF40.slots[i]);
+            window_clear(&D_005CDF40.slots[i]);
             return;
         }
     }

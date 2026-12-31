@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -54,15 +55,14 @@ typedef struct {
     s32 unkDC;
 } Clock;
 
-s32 func_001AE520(s32, s32, s32);
-s32 func_001B7A08(s32, s32, s32);
+s32 pad_set_vibration(s32, s32, s32);
+s32 sound_play_levels(s32, s32, s32);
 void func_00222AA0(s32, Matrix *);
 void func_002303B0(Runner *);
-s32 func_002812C0(s128, s128, s128, f32);
-s32 func_003433D0(s32);
-Matrix *func_00343410(s32, s128);
-s32 func_00348628(Matrix *, Body *, s128);
-extern u32 D_003B20E4[];
+s32 effect_make_turned(s128, s128, s128, f32);
+s32 motion_bone_count(s32);
+Matrix *motion_bone_matrix(s32, s128);
+s32 model_point_matrix(Matrix *, Body *, s128);
 extern s8 D_003E06A2[];
 extern s32 D_0046D810[];
 extern VecUnion D_005186E0[], D_005186F0[], D_00518700[], D_00518710[], D_00518720[], D_00518730[], D_00518740[], D_00518750[], D_00518760[];
@@ -84,7 +84,7 @@ void func_002311C8(Body *body, Runner *self) {
     s128 points[64];
     VecUnion origin;
     PointUnion at;
-    s32 count = func_003433D0(body->unk40);
+    s32 count = motion_bone_count(body->unk40);
 
     self->joints[0].before = self->joints[0].now;
     self->joints[1].before = self->joints[1].now;
@@ -105,23 +105,23 @@ void func_002311C8(Body *body, Runner *self) {
         }
     }
     origin.v = vec_set(0.0f, 0.0f, 0.0f, 1.0f);
-    at.v = mat_apply(func_00343410(body->unk40, D_005186E0[0].v), origin.v);
+    at.v = mat_apply(motion_bone_matrix(body->unk40, D_005186E0[0].v), origin.v);
     point_set(&self->joints[0].now, at.p);
-    at.v = mat_apply(func_00343410(body->unk40, D_005186F0[0].v), origin.v);
+    at.v = mat_apply(motion_bone_matrix(body->unk40, D_005186F0[0].v), origin.v);
     point_set(&self->joints[1].now, at.p);
-    at.v = right.v = mat_apply(func_00343410(body->unk40, D_00518700[0].v), origin.v);
+    at.v = right.v = mat_apply(motion_bone_matrix(body->unk40, D_00518700[0].v), origin.v);
     point_set(&self->joints[2].now, at.p);
-    at.v = mat_apply(func_00343410(body->unk40, D_00518710[0].v), origin.v);
+    at.v = mat_apply(motion_bone_matrix(body->unk40, D_00518710[0].v), origin.v);
     point_set(&self->joints[5].now, at.p);
-    at.v = mat_apply(func_00343410(body->unk40, D_00518720[0].v), origin.v);
+    at.v = mat_apply(motion_bone_matrix(body->unk40, D_00518720[0].v), origin.v);
     point_set(&self->joints[6].now, at.p);
-    at.v = mat_apply(func_00343410(body->unk40, D_00518730[0].v), origin.v);
+    at.v = mat_apply(motion_bone_matrix(body->unk40, D_00518730[0].v), origin.v);
     point_set(&self->joints[7].now, at.p);
-    at.v = mat_apply(func_00343410(body->unk40, D_00518740[0].v), origin.v);
+    at.v = mat_apply(motion_bone_matrix(body->unk40, D_00518740[0].v), origin.v);
     point_set(&self->joints[8].now, at.p);
-    at.v = left.v = mat_apply(func_00343410(body->unk40, D_00518750[0].v), origin.v);
+    at.v = left.v = mat_apply(motion_bone_matrix(body->unk40, D_00518750[0].v), origin.v);
     point_set(&self->joints[3].now, at.p);
-    at.v = mat_apply(func_00343410(body->unk40, D_00518760[0].v), origin.v);
+    at.v = mat_apply(motion_bone_matrix(body->unk40, D_00518760[0].v), origin.v);
     point_set(&self->joints[4].now, at.p);
     func_002303B0(self);
     if (!(self->unk10 & 3)) {
@@ -151,15 +151,15 @@ void func_002311C8(Body *body, Runner *self) {
                 way.x = way.x * scale * 2.0f;
                 way.y = way.y * scale * 2.0f;
                 way.z = way.z * scale * 2.0f;
-                func_001B7A08(0xC0, 2000, 2000);
-                func_002812C0(D_00518770[0], vec_set(now->x, now->y, now->z, 0.0f), vec_set(-way.x, -way.y, -way.z, 0.0f), 1.0f);
+                sound_play_levels(0xC0, 2000, 2000);
+                effect_make_turned(D_00518770[0], vec_set(now->x, now->y, now->z, 0.0f), vec_set(-way.x, -way.y, -way.z, 0.0f), 1.0f);
             }
         }
     }
     {
         Matrix place;
 
-        func_00348628(&place, body, D_00518780[0]);
+        model_point_matrix(&place, body, D_00518780[0]);
         func_00222AA0(self->unk18, &place);
     }
     if (self->player < 2u && (u32) (self->unk7860 - 0x9821) < 3) {
@@ -170,18 +170,18 @@ void func_002311C8(Body *body, Runner *self) {
         length.v = vec_distance(left.v, right.v);
         distance = length.f[0];
         pause = self->unk30 != 0 ? 10 : 5;
-        if ((distance - 1.7f) * (self->unk7854 - 1.7f) < 0.0f && pause < D_003B20E4[0] - self->unk7850 && distance < 1.7f && self->unk38 == 0x406) {
-            self->unk7850 = D_003B20E4[0];
+        if ((distance - 1.7f) * (self->unk7854 - 1.7f) < 0.0f && pause < D_003B20A0.frame - self->unk7850 && distance < 1.7f && self->unk38 == 0x406) {
+            self->unk7850 = D_003B20A0.frame;
             self->unk7858 = 255;
-            func_002812C0(D_005187A0[0], vec_scale(vec_add(left.v, right.v), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), D_005354AC);
+            effect_make_turned(D_005187A0[0], vec_scale(vec_add(left.v, right.v), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), D_005354AC);
         } else {
             self->unk7858 -= 0x100;
         }
         self->unk7858 = int_clamp(self->unk7858, 0, 255);
         self->unk785C = int_clamp(self->unk785C, 0, 255);
         if (D_003E06A2[0] != 0 && self->player < D_0046D810[0] && !(self->unk7860 == 0x9823 && D_0046D810[0] == 2) && (u32) (((Clock *) &D_003B20A0)->unk44 - ((Clock *) &D_003B20A0)->unkDC) > 300) {
-            func_001AE520(self->player, 0, self->unk7858);
-            func_001AE520(self->player, 1, self->unk785C);
+            pad_set_vibration(self->player, 0, self->unk7858);
+            pad_set_vibration(self->player, 1, self->unk785C);
         }
         self->unk7854 = distance;
     }

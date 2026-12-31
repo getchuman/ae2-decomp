@@ -36,14 +36,14 @@ typedef struct {
 
 void func_001A0AB0(s32);
 void func_001A0AB8(s32);
-s32 func_001B79C0(s32);
-s128 func_0020BE98(s128, s128, s128);
+s32 sound_play(s32);
+s128 dvt_send_read_value(s128, s128, s128);
 u32 func_00223660(s32);
 u32 func_00223738(s32);
-void *func_00223810(s32);
+void *pad_data(s32);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 void func_00224F48(s32);
-void func_0022CE78(Handle *);
+void common_sprite_send_fade_in_pointer(Handle *);
 void func_0023B238(s32, s32);
 void func_0023DB70(s32);
 void func_00332628(f32, s32, f32, s32, s128, s128);
@@ -72,10 +72,10 @@ void func_0023DC70(Menu *self) {
     s32 moved = 0;
     s32 limit, low, high;
 
-    a = ((Pad *) func_00223810(0))->unk0;
-    b = ((Pad *) func_00223810(0))->unk4;
-    c = ((Pad *) func_00223810(0))->unk8;
-    d = ((Pad *) func_00223810(0))->unkC;
+    a = ((Pad *) pad_data(0))->unk0;
+    b = ((Pad *) pad_data(0))->unk4;
+    c = ((Pad *) pad_data(0))->unk8;
+    d = ((Pad *) pad_data(0))->unkC;
     distance = self->distance;
     high = 0x28;
     x = self->x;
@@ -148,16 +148,16 @@ void func_0023DC70(Menu *self) {
     func_00224820(vec_set(0.5f, distance + self->push.f[2] + 0.5f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), 3, 0x1E, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
     func_00224820(vec_set(-distance - self->push.f[3] + 0.5f, 0.5f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), 0, 0x1E, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
     func_00224F48(5);
-    if (((Pad *) func_00223810(0))->unk64 == 1) {
+    if (((Pad *) pad_data(0))->unk64 == 1) {
         self->y = 0;
         self->x = 0;
-        func_001B79C0(2);
+        sound_play(2);
     } else {
         u16 done = func_00223738(0);
         u16 back = func_00223660(0);
         s32 leave;
 
-        if (((Pad *) func_00223810(0))->unk60 == 1) {
+        if (((Pad *) pad_data(0))->unk60 == 1) {
             back |= 1;
         }
         leave = done | back;
@@ -172,15 +172,15 @@ void func_0023DC70(Menu *self) {
         if (leave) {
             self->unkB5A = 0;
             func_0023DB70((s32) self);
-            func_0022CE78(&self->unkB40);
+            common_sprite_send_fade_in_pointer(&self->unkB40);
         }
     }
     func_001A0AB0(self->x);
     func_001A0AB8(self->y);
     D_003E0660.unk48 = self->x;
     D_003E0660.unk4C = self->y;
-    left.v = func_0020BE98(D_00519970[0], D_00519980[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
-    right.v = func_0020BE98(D_00519990[0], D_005199A0[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
+    left.v = dvt_send_read_value(D_00519970[0], D_00519980[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
+    right.v = dvt_send_read_value(D_00519990[0], D_005199A0[0], vec_set(0.5f, 0.5f, 1.0f, 1.0f));
     func_00332628(left.f[0], 0x40, left.f[1], 0x1E, vec_set(left.f[2], left.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     func_00332628(right.f[0], 4, right.f[1], 0x1E, vec_set(right.f[2], right.f[3], 1.0f, 1.0f), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
 }

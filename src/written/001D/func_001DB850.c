@@ -13,7 +13,7 @@ extern Node *D_00536550;
 extern Node *D_00536554;
 extern s32 D_00536558;
 extern ScriptValue D_00510B90;
-void func_001B2608(s32, s128, Node *);
+void table_add(s32, s128, Node *);
 
 Node *func_001DB850(s128 name, s128 value, s32 a, s32 b)
 {
@@ -30,6 +30,6 @@ Node *func_001DB850(s128 name, s128 value, s32 a, s32 b)
     node->value = value;
     node->current = 0;
     node->initial = D_00510B90.q;
-    func_001B2608(D_00536558, name, node);
+    table_add(D_00536558, name, node);
     return node;
 }

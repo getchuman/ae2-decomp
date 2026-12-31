@@ -16,9 +16,9 @@ typedef struct {
 typedef struct Text Text;
 
 Handle func_00249DA0(s32, const void *);
-Text *func_00249FA0(Handle *, const void *, s32, const void *);
+Text *win_memory_checked(Handle *, const void *, s32, const void *);
 void func_0023AEA8(Text *, Handle *);
-s32 func_0024B318(Handle *, s128, s128);
+s32 win_post(Handle *, s128, s128);
 extern const char D_00519430[], D_00535528[], D_00535558[];
 extern VecUnion D_00519450[];
 
@@ -29,8 +29,8 @@ void CFontStyle_OnOpen(FontStyle *self) {
         vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         self->unk30 = 0;
         self->memory = func_00249DA0(0x40, D_00535558);
-        func_00249FA0(&self->memory, D_00535528, 0xCE6, D_00519430);
-        func_0023AEA8(func_00249FA0(&self->memory, D_00535528, 0xCE9, D_00519430), &self->window);
-        func_0024B318(&self->window, D_00519450[0].v, 0);
+        win_memory_checked(&self->memory, D_00535528, 0xCE6, D_00519430);
+        func_0023AEA8(win_memory_checked(&self->memory, D_00535528, 0xCE9, D_00519430), &self->window);
+        win_post(&self->window, D_00519450[0].v, 0);
     }
 }

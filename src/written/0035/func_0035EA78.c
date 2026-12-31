@@ -3,13 +3,13 @@
 #include "mmi.h"
 
 #include "vu0.h"
-s32 func_001C8D40(s32);
-s32 func_001C8DF8(s32);
-void func_001C9178(s32, f32);
+#include "game.h"
+s32 vu0_program_use(s32);
+s32 vu1_program_use(s32);
+void mat_turn_y(s32, f32);
 void func_00365D78(s32, s32);
-void func_003665C8(s32);
+void vu1_send_projection(s32);
 
-extern u32 D_003B20E4[];
 extern M2C_UNK D_003DD2A0[];
 extern f32 D_00535F88[];
 extern f32 D_00535F8C[];
@@ -47,9 +47,9 @@ void func_0035EA78(void) {
     void *var_v1;
 
     if (D_00536758 != -1) {
-        func_001C8D40(0x10001);
-        func_003665C8((s32) (void *)D_003DD2A0);
-        func_001C8DF8(0x110001);
+        vu0_program_use(0x10001);
+        vu1_send_projection((s32) (void *)D_003DD2A0);
+        vu1_program_use(0x110001);
         temp_s0 = (void *)D_006014A0 + (D_00536758 * 0xF0);
         var_f6 = D_00535F88[0];
         var_f4 = D_00535F8C[0];
@@ -115,9 +115,9 @@ void func_0035EA78(void) {
         M2C_FIELD(sp, f32 *, 0x30) = temp_f3;
         M2C_FIELD(sp, f32 *, 0x34) = temp_f4;
         M2C_FIELD(sp, f32 *, 0x38) = temp_f2;
-        temp_hi = (u32) D_003B20E4[0] % 720U;
+        temp_hi = (u32) D_003B20A0.frame % 720U;
         var_f0 = (f32)temp_hi;
-        func_001C9178((s32) (sp + 0x40), var_f0 * 0.00872222055f);
+        mat_turn_y((s32) (sp + 0x40), var_f0 * 0.00872222055f);
         mat_mul((sp + 0x80), (sp + 0x40), sp);
         M2C_FIELD(sp, f32 *, 0xB8) -= 10.0f;
         func_00365D78((s32) temp_s0, (s32) (sp + 0x80));

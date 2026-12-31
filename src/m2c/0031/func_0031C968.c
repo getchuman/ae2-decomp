@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001C9F70(void);
+void fade_stop(void);
 void func_00318388(s32);
 void func_0031C7B0(s32);
 void func_0031C9D8(void);
@@ -24,5 +24,5 @@ void func_0031C968(s32 arg0) {
     M2C_MEMBER(D_00535C38, s32 *, 0x58) = 0;
     M2C_MEMBER(M2C_MEMBER(D_004D9EC8[0], void **, 0x84), s32 *, 0x84) = 0;
     func_00318388(0x1E);
-    func_001C9F70();
+    fade_stop();
 }

@@ -15,11 +15,11 @@ typedef struct {
 extern Entry *D_005345B0;
 extern s32 D_00536340;
 
-s32 func_001B7340(void);
-s32 func_001B83F8(s32);
-void func_001B8488(s32);
-void func_001B86E8(s32, s32, s32);
-void func_002C3A20(s32);
+s32 channels_get_volume(void);
+s32 channel_start(s32);
+void channel_stop(s32);
+void channel_set_volume(s32, s32, s32);
+void player_freeze(s32);
 
 void func_0018EBF8(void) {
     if (D_005345B0 != NULL) {
@@ -28,14 +28,14 @@ void func_0018EBF8(void) {
         }
         D_00536340 = 0;
         if (D_005345B0->mode == 1) {
-            func_001B8488(1);
-            func_001B83F8(1);
-            func_001B86E8(1, func_001B7340(), 10);
+            channel_stop(1);
+            channel_start(1);
+            channel_set_volume(1, channels_get_volume(), 10);
         } else if (D_005345B0->mode == 3) {
-            func_001B86E8(1, func_001B7340(), 10);
+            channel_set_volume(1, channels_get_volume(), 10);
         }
         if (D_005345B0->id != 15) {
-            func_002C3A20(0);
+            player_freeze(0);
         }
     }
 }

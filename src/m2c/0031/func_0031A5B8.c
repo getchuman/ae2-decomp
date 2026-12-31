@@ -6,7 +6,7 @@ void func_00194860(s128, s32, s32);
 void func_001948F8(s128, s32, s32);
 void func_00194930(s128, f32);
 void func_00194AB0(s128);
-s32 func_001A39B8(s32, s32, s32);
+s32 heap_alloc_end(s32, s32, s32);
 s128 func_002EFAB8(void);
 void func_0031A760(void);
 void func_0031C920(void);
@@ -27,7 +27,7 @@ void func_0031A5B8(void) {
     s32 var_v1;
     void *var_v0;
 
-    D_00535C38 = func_001A39B8(0x37E0, (s32) (void *)D_005246F0, D_00534618);
+    D_00535C38 = heap_alloc_end(0x37E0, (s32) (void *)D_005246F0, D_00534618);
     func_0031A760();
     var_v1 = 1;
     var_v0 = D_00535C38 + 0x3730;

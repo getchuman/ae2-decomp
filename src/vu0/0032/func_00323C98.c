@@ -3,12 +3,12 @@
 #include "vu0.h"
 #include "screen_vertex.h"
 
-s32 func_001C85F8(void *);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
-void func_0034D208(s32);
-void func_0034D6E8(s32);
-void func_001C9178(void *, f32);
+s32 packet_call(void *);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
+void texture_load(s32);
+void texture_send_direct(s32);
+void mat_turn_y(void *, f32);
 
 extern s128 D_003DD630[], D_003DD660[], D_004DD860[], D_004DD8A0[];
 extern s32 D_004DADBC[];
@@ -26,11 +26,11 @@ void func_00323C98(f32 angle, f32 size, s128 pos, u32 color) {
     s32 i, tex;
     f32 s;
 
-    func_001C85F8(D_003DD660);
+    packet_call(D_003DD660);
     at.v = pos;
     at.f[1] = 0.1f;
     move_to(&a, at.v);
-    func_001C9178(&b, -1.5707963f - angle);
+    mat_turn_y(&b, -1.5707963f - angle);
     mat_mul(&m, &a, &b);
     size *= 12.0f;
     s = size + 1.0f;
@@ -40,18 +40,18 @@ void func_00323C98(f32 angle, f32 size, s128 pos, u32 color) {
         v[i].f[3] = 1.0f;
         v[i].v = mat_apply(&m, v[i].v);
     }
-    p = (GsEntry *) func_001C87E8(0x11);
+    p = (GsEntry *) packet_open_direct(0x11);
     n = 0;
     tag = p;
     vertex_begin();
     if (tag != p) {
         tag->l[0] |= n;
     }
-    func_001C8658((s32) p, 1);
+    packet_close((s32) p, 1);
     tex = D_004DADBC[0];
-    func_0034D208(tex);
-    func_0034D6E8(tex);
-    p = (GsEntry *) func_001C87E8(0x11);
+    texture_load(tex);
+    texture_send_direct(tex);
+    p = (GsEntry *) packet_open_direct(0x11);
     p->l[1] = 0x512;
     p->l[0] = 0x302A400000008000LL;
     tag = p;
@@ -79,6 +79,6 @@ void func_00323C98(f32 angle, f32 size, s128 pos, u32 color) {
     if (tag != p) {
         tag->l[0] |= n;
     }
-    func_001C8658((s32) p, 1);
-    func_001C85F8(D_003DD630);
+    packet_close((s32) p, 1);
+    packet_call(D_003DD630);
 }

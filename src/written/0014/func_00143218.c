@@ -9,19 +9,19 @@ typedef struct {
     s32 active;
 } State;
 
-extern s128 func_001383B8(void *);
-extern f32 func_00138518(void *);
-extern f32 func_00138580(void *);
+extern s128 boss_place(void *);
+extern f32 boss_player_distance(void *);
+extern f32 boss_player_angle(void *);
 
 s32 func_00143218(State *s) {
     void *actor = s->actor;
     s32 result = 0;
     /* The original discards this position after the VU0 addition. */
-    (void)vec_add(func_001383B8(actor), vec_with_y(0, 13.9999991f));
-    if (s->active && func_00138518(actor) < s->nearLimit) {
+    (void)vec_add(boss_place(actor), vec_with_y(0, 13.9999991f));
+    if (s->active && boss_player_distance(actor) < s->nearLimit) {
         result = 2;
     }
-    if (float_abs(func_00138580(actor)) <= s->angle && func_00138518(actor) <= s->farLimit) {
+    if (float_abs(boss_player_angle(actor)) <= s->angle && boss_player_distance(actor) <= s->farLimit) {
         result = 1;
     }
     return result;

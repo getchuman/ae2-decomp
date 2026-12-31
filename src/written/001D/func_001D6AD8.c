@@ -10,8 +10,8 @@ extern Record *D_0053651C;
 extern s32 D_00536520;
 extern s32 D_0053479C;
 
-void func_00200270(s32);
-void func_001A3BC0(void *, s32);
+void move_path_free(s32);
+void heap_free(void *, s32);
 
 void func_001D6AD8(void)
 {
@@ -19,8 +19,8 @@ void func_001D6AD8(void)
 
     if (D_0053651C) {
         for (i = 0; i < D_00536520; i++)
-            func_00200270(D_0053651C[i].object);
-        func_001A3BC0(D_0053651C, D_0053479C);
+            move_path_free(D_0053651C[i].object);
+        heap_free(D_0053651C, D_0053479C);
         D_0053651C = NULL;
     }
 }

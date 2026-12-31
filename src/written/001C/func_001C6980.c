@@ -8,7 +8,7 @@ typedef struct {
 
 extern Entry D_00501FF0[];
 extern s32 D_00534F1C;
-s32 func_001D3428(s128, f32, s32, s64 *, s32);
+s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 s32 func_001DB9E0(s32);
 
 s32 func_001C6980(void) {
@@ -18,7 +18,7 @@ s32 func_001C6980(void) {
 /* The value of the first entry that fits one of the things at a point, or the usual value. */
 s32 func_001C6988(s128 point) {
     s64 found[32];
-    s32 count = func_001D3428(point, 0.0f, 0x80, found, 32);
+    s32 count = map_find_hulls(point, 0.0f, 0x80, found, 32);
     s32 i, following, mask, flags;
     Entry *entry, *next;
 

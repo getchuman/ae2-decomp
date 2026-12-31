@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_0020BE98(s128, s128, s128);
-s32 func_00249F10(s32);
+s128 dvt_send_read_value(s128, s128, s128);
+s32 window_exists(s32);
 void func_0026B408(s32, s128);
 
 extern M2C_UNK D_003EE870[];
@@ -31,9 +31,9 @@ void func_0021A090(s32 arg0) {
 
     one = 1;
     target = arg0 + 0x450;
-    position.v = func_0020BE98(M2C_FIELD((void *)D_00514D30, s128 *, 0), M2C_FIELD((void *)D_00514D40, s128 *, 0), M2C_FIELD((void *)D_003EE870, s128 *, 0));
+    position.v = dvt_send_read_value(M2C_FIELD((void *)D_00514D30, s128 *, 0), M2C_FIELD((void *)D_00514D40, s128 *, 0), M2C_FIELD((void *)D_003EE870, s128 *, 0));
     do {
-        if (func_00249F10(cursor) != 0) {
+        if (window_exists(cursor) != 0) {
             base = vec_with_y(position.v, height);
             offset = vec_set(position.f[2] * (f32) index, 0.0f, 0.0f, 0.0f);
             scale = 0.5f;

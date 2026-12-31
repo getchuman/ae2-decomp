@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game.h"
 
 typedef struct {
     f32 t;
@@ -16,13 +17,12 @@ typedef struct {
 } Trail;
 
 extern Trail D_0054A980[];
-extern s32 D_003B2104[];
 
 void func_001C4D20(void) {
     Trail *t;
     s32 i, j;
 
-    if (D_003B2104[0] & 0x8001) {
+    if (D_003B20A0.pause & 0x8001) {
         return;
     }
     for (i = 0, t = D_0054A980; i < 8; i++, t++) {

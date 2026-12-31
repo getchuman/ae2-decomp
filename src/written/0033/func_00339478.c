@@ -4,8 +4,8 @@
 #include "float_minmax.h"
 #include "vu0.h"
 
-void func_001C9178(void *, f32);
-void func_001C93B8(void *, s128);
+void mat_turn_y(void *, f32);
+void mat_from_angles(void *, s128);
 s32 func_003357A8(void *, s128);
 
 #define PARENT ((s128 *)0x70003210)
@@ -38,7 +38,7 @@ void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 act
         func_003357A8(LOCAL, vec_lerp(M2C_FIELD(actor, s128 *, 0xA0), M2C_FIELD(actor, s128 *, 0x90), amount));
         turn = M2C_FIELD(actor, f32 *, 0xB4);
         if (0.0f < float_abs(turn)) {
-            func_001C9178(ROTATION, turn);
+            mat_turn_y(ROTATION, turn);
             mat_mul(LOCAL, LOCAL, ROTATION);
         }
         if (!(flags & 1)) {
@@ -51,10 +51,10 @@ void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 act
         f32 turn;
         translation = position;
         mat_translation(LOCAL, &translation);
-        func_001C93B8(ROTATION, angles);
+        mat_from_angles(ROTATION, angles);
         turn = M2C_FIELD(actor, f32 *, 0xB4);
         if (0.0f < float_abs(turn)) {
-            func_001C9178(TURN, turn);
+            mat_turn_y(TURN, turn);
             mat_mul(ROTATION, ROTATION, TURN);
         }
         mat_mul(LOCAL, LOCAL, ROTATION);

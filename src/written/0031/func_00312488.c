@@ -3,10 +3,10 @@
 #include "mmi.h"
 
 #include "vu0.h"
-f32 func_001A2C40(f32);
-f32 func_001A2D50(f32);
-void func_001C9108(s32, f32);
-void func_001C91E8(s32, f32);
+f32 float_cos(f32);
+f32 float_atan(f32);
+void mat_turn_x(s32, f32);
+void mat_turn_z(s32, f32);
 
 s32 func_00312488(s32 arg0, s32 arg1) {
     VecUnion offset;
@@ -34,7 +34,7 @@ s32 func_00312488(s32 arg0, s32 arg1) {
         M2C_FIELD(object, f32 *, 0x3D8) = 0.0f;
         M2C_FIELD(object, f32 *, 0x3C8) = (f32) (M2C_FIELD(object, f32 *, 0x3C8) * 0.7f);
     }
-    temp_f0 = func_001A2C40(M2C_FIELD(object, f32 *, 0x3D8) - 1.5707963f);
+    temp_f0 = float_cos(M2C_FIELD(object, f32 *, 0x3D8) - 1.5707963f);
     amplitude = M2C_FIELD(object, f32 *, 0x3C8);
     offset.f[1] = -amplitude * temp_f0;
     if (amplitude < 0.1f) {
@@ -48,7 +48,7 @@ s32 func_00312488(s32 arg0, s32 arg1) {
         var_f21 = 0.0f;
         angle = 1.5707963f;
         if (var_f20 != var_f21) {
-            angle = func_001A2D50(100.0f / var_f20);
+            angle = float_atan(100.0f / var_f20);
             if (var_f20 < var_f21) {
                 angle += 3.1415926f;
             }
@@ -63,7 +63,7 @@ s32 func_00312488(s32 arg0, s32 arg1) {
                 angle = -1.5707963f;
             }
         } else {
-            angle = func_001A2D50(height / var_f20);
+            angle = float_atan(height / var_f20);
             if (var_f20 < 0.0f) {
                 if (height < var_f22) {
                     var_f0 = -3.1415926f;
@@ -79,8 +79,8 @@ s32 func_00312488(s32 arg0, s32 arg1) {
         var_f22 = 0.1f;
         var_f20 *= var_f22;
         var_f22 *= pitch;
-        func_001C91E8(0x70003290, var_f20 * (func_001A2C40(M2C_FIELD(object, f32 *, 0x3D8) - var_f21) * M2C_FIELD(object, f32 *, 0x3C8)));
-        func_001C9108(0x70003250, var_f22 * (func_001A2C40(M2C_FIELD(object, f32 *, 0x3D8) - var_f21) * M2C_FIELD(object, f32 *, 0x3C8)));
+        mat_turn_z(0x70003290, var_f20 * (float_cos(M2C_FIELD(object, f32 *, 0x3D8) - var_f21) * M2C_FIELD(object, f32 *, 0x3C8)));
+        mat_turn_x(0x70003250, var_f22 * (float_cos(M2C_FIELD(object, f32 *, 0x3D8) - var_f21) * M2C_FIELD(object, f32 *, 0x3C8)));
         mat_mul((void *) 0x70003210, (void *) 0x70003290, (void *) 0x70003250);
     }
     M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = offset.v;

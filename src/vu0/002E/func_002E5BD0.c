@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -62,9 +63,9 @@ typedef struct {
     s32 flag, unk4;
 } Choice;
 
-s32 func_00281290(s128, s128);
-s32 func_002812C0(s128, s128, s128, f32);
-f32 func_001A2C40(f32);
+s32 effect_make(s128, s128);
+s32 effect_make_turned(s128, s128, s128, f32);
+f32 float_cos(f32);
 s32 func_002E65B0(s32);
 void func_002E8D28(s32, void *);
 void func_002EA358(s32);
@@ -295,11 +296,11 @@ s32 func_002E5BD0(Player *player, Body *body, Orders *orders, Plan *plan) {
                 if (push > 0.0f) {
                     body->speed.v = vec_add(body->speed.v, vec_mul(body->unkB0.v, vec_set(push, 0.0f, push, 1.0f)));
                     push = 0.0f; /* matching device: the 0 of the comparison in the variable. */
-                    if (body->pos.f[1] <= push && !(D_003B20A0.unk44 & 1)) {
+                    if (body->pos.f[1] <= push && !(D_003B20A0.frame & 1)) {
                         if (random_below(2) != 0) {
-                            func_00281290(D_005216E0.v, body->pos.v);
+                            effect_make(D_005216E0.v, body->pos.v);
                         }
-                        func_002812C0(D_005216F0.v, body->pos.v, (s128) 0, 0.6f);
+                        effect_make_turned(D_005216F0.v, body->pos.v, (s128) 0, 0.6f);
                     }
                 } else {
                     player->push = 0.0f;
@@ -324,9 +325,9 @@ s32 func_002E5BD0(Player *player, Body *body, Orders *orders, Plan *plan) {
                 orders->unk10 = kinds & ~0x3C00;
             } else {
                 f32 angle = func_0031B9D8(-2, player->number);
-                f32 x = -func_001A2C40(angle - 1.5707963f);
+                f32 x = -float_cos(angle - 1.5707963f);
 
-                body->way.v = vec_set(x, 0.0f, func_001A2C40(angle), 1.0f);
+                body->way.v = vec_set(x, 0.0f, float_cos(angle), 1.0f);
                 func_002E8D28((s32) player, body);
             }
         }

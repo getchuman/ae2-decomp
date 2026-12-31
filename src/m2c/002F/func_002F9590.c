@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
-extern s32 D_003B20A0[];
 extern void *D_00535A80;
 extern void *D_00535C38;
 
@@ -20,7 +20,7 @@ void func_002F9590(void) {
         goto block_9;
     block_4:
     block_6:
-        var_a2 = D_003B20A0[0] - M2C_MEMBER(D_00535A80, s32 *, 0x6C);
+        var_a2 = D_003B20A0.unk0 - M2C_MEMBER(D_00535A80, s32 *, 0x6C);
         goto block_10;
     }
 block_8:

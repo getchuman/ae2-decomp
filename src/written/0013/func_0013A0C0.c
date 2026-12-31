@@ -12,8 +12,8 @@ typedef struct {
     s32 flat;
 } Mover;
 
-f32 func_0017C480(s128, s128);
-f32 func_0017C4C0(s128, s128);
+f32 distance_between(s128, s128);
+f32 distance_flat(s128, s128);
 
 /* The time that the way to the target takes. */
 f32 func_0013A0C0(Mover *self) {
@@ -23,9 +23,9 @@ f32 func_0013A0C0(Mover *self) {
     f32 way;
 
     if (self->flat) {
-        way = func_0017C4C0(place, self->target);
+        way = distance_flat(place, self->target);
     } else {
-        way = func_0017C480(place, self->target);
+        way = distance_between(place, self->target);
     }
     return accel > 0.0f ? (speed * -2.0f + __builtin_sqrtf(speed * 4.0f * speed + accel * 8.0f * way)) / (accel * 2.0f) : way / speed;
 }

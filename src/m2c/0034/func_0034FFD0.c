@@ -1,15 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0034C7D8(s32);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
-void func_0034C6F0(s32);
+s32 gs_memory_find_locked(s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
+void gs_memory_unlock(s32);
 #include "gs_packet.h"
 
 void func_0034FFD0(void) {
-    s32 n = func_0034C7D8(0x1000);
-    GsEntry *p = (GsEntry *) func_001C87E8(0x11);
+    s32 n = gs_memory_find_locked(0x1000);
+    GsEntry *p = (GsEntry *) packet_open_direct(0x11);
     p->l[0] = 0x1000000000008009LL;
     p->l[1] = 0xE;
     p++;
@@ -41,6 +41,6 @@ void func_0034FFD0(void) {
     p->l[0] = (s32) 0x87009400;
     p->l[1] = 5;
     p++;
-    func_001C8658((s32) p, 1);
-    func_0034C6F0(0x1000);
+    packet_close((s32) p, 1);
+    gs_memory_unlock(0x1000);
 }

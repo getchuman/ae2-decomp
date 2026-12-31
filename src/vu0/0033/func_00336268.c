@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline f32 func_001A2D50_inline(f32 a0) { return func_001A2D50(a0); }
+static inline f32 float_atan_inline(f32 a0) { return float_atan(a0); }
 extern M2C_UNK D_003E01D0[];
 
 f32 func_00336268(s32 arg0) {
@@ -27,7 +27,7 @@ f32 func_00336268(s32 arg0) {
             var_f1 = -1.5707963f;
         }
     } else {
-        var_f1 = func_001A2D50_inline(var_f21 / var_f20);
+        var_f1 = float_atan_inline(var_f21 / var_f20);
         if (var_f20 < 0.0f) {
             if (var_f21 < 0.0f) {
                 var_f0 = -3.1415926f;

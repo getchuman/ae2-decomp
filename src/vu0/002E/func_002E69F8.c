@@ -5,7 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 extern s32 D_00535A80;
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 f32 func_0031B928(s32, s32);
 f32 func_0031B9D8(s32, s32);
 void func_002E6928(s32, s32);
@@ -49,8 +49,8 @@ s32 func_002E69F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             M2C_FIELD(arg0, s32 *, 0x34) &= 0xFFFEFFFF;
             break;
         }
-        x = -func_001A2C40(turn - 1.5707963f);
-        M2C_FIELD(arg1, s128 *, 0x60) = vec_set(x, 0.0f, func_001A2C40(turn), 1.0f);
+        x = -float_cos(turn - 1.5707963f);
+        M2C_FIELD(arg1, s128 *, 0x60) = vec_set(x, 0.0f, float_cos(turn), 1.0f);
         if (M2C_FIELD(arg0, AnyF *, 0x34).w & 2) {
             break;
         }

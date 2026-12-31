@@ -6,6 +6,7 @@
 #include "screen_point.h"
 #include "handle.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 /* The scene of the tug of war: the two sides on their ropes and the script that runs it. The names are guesses. */
 typedef struct {
@@ -137,17 +138,17 @@ typedef struct {
 void func_00192E70(u32);
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
-s32 func_001B7170(s32);
-void func_001B72D8(void *);
-s32 func_001B79C0(s32);
-void func_001B7B80(void);
-void func_001B7BD0(s32, f32);
-s32 func_001B83F8(s32);
-void func_001B8488(s32);
-void func_001C9D38(s32, s32, s128);
-void func_001C9F70(void);
+s32 sound_step_to_level(s32);
+void channels_set_volume(void *);
+s32 sound_play(s32);
+void sounds_stop(void);
+void sound_set_volume(s32, f32);
+s32 channel_start(s32);
+void channel_stop(s32);
+void fade_start(s32, s32, s128);
+void fade_stop(void);
 s32 func_001C9FC0(void);
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 void func_0020C308(Script *, s32);
 void func_00221D88(s32, u16);
 void func_00221DB0(s32, Matrix *);
@@ -166,10 +167,10 @@ s128 func_00222940(s32);
 void func_00222B10(s32, s128);
 u8 func_00222B70(s32, f32, f32, f32);
 void func_00222BC8(s32, u16);
-s64 func_00223290(void);
-f32 func_002232C0(void);
-void func_00223480(char *, ...);
-Pressed *func_00223810(s32);
+s64 random_int_positive(void);
+f32 random_fraction_signed(void);
+void debug_printf(char *, ...);
+Pressed *pad_data(s32);
 s32 func_002240D8(s32);
 void func_00224138(s32, s32);
 void func_00224158(s32, s32, s32);
@@ -177,7 +178,7 @@ void *func_00224510(s32);
 void func_00224F48(s32);
 void func_00228D20(s128);
 void func_0022CFA0(s32);
-s32 func_00249F10(s32);
+s32 window_exists(s32);
 void func_0024B3D0(s128, s128, s32, s128);
 void func_0024D1F0(void);
 void func_0024D288(s32);
@@ -231,23 +232,23 @@ void func_0025CF60(s32);
 void func_0025D358(void);
 s32 func_0025E5F8(void);
 s32 func_002604C8(void);
-s128 func_0026A560(s32, s128);
+s128 sprite_window_set_color(s32, s128);
 void func_0026A5B0(s32, s128, s32);
 f32 func_0026A8B0(s32, s128);
 void func_0026AA20(s32, s128);
-Handle func_0026B108(void *);
-void func_0026B3B8(s32, s128);
+Handle sprite_window_make_picture(void *);
+void sprite_window_set_place(s32, s128);
 void func_0026B408(s32, s128);
 void func_0026B508(s32);
 void func_0026B578(s32, s128);
 void func_0026B5F8(s32, s128);
 void func_0026B978(s32, s32);
-s128 func_0026FCD8(s32, s128);
-s128 func_0026FD40(s32, s128);
-f32 func_0026FDA8(s32, f32);
-s32 func_00270608(s32, f32, s32);
-s32 func_002812C0(s128, s128, s128, f32);
-s32 func_0034BE40(s128);
+s128 camera_set_eye(s32, s128);
+s128 camera_set_look(s32, s128);
+f32 camera_set_roll(s32, f32);
+s32 camera_switch(s32, f32, s32);
+s32 effect_make_turned(s128, s128, s128, f32);
+s32 texture_find(s128);
 
 extern s32 D_003E06B0[];
 extern Script D_003EE4F0;
@@ -357,8 +358,8 @@ void func_00250D40(World *self) {
         func_0026B578(slot, D_0048D2D0.v);
         position.f[0] += D_0048D2C0.f[2];
     }
-    position.v = func_0020BE98(D_0051B020.v, D_0051B030.v, D_0048D2E0.v);
-    func_0026B3B8((s32) self + 0x3A810, position.v);
+    position.v = dvt_send_read_value(D_0051B020.v, D_0051B030.v, D_0048D2E0.v);
+    sprite_window_set_place((s32) self + 0x3A810, position.v);
 }
 
 void func_002513E0(World *self, s32 arg1) {
@@ -372,7 +373,7 @@ void func_00253650(World *self) {
     s32 i;
 
     screen = func_002240D8(1);
-    func_00224138(screen, func_0034BE40(D_0051B260[0]));
+    func_00224138(screen, texture_find(D_0051B260[0]));
     func_00224158(func_002240D8(1), 0x42, 0xA);
     trail = (s32) self + 0x280;
     for (k = 0; k < 32; k++, trail += sizeof(Trail)) {
@@ -404,7 +405,7 @@ void func_00253650(World *self) {
             if (at.w[1] > 270) {
                 continue;
             }
-            if (((Trail *) trail)->blink != 0 && !((D_003B20A0.unk44 >> 2) & 3)) {
+            if (((Trail *) trail)->blink != 0 && !((D_003B20A0.frame >> 2) & 3)) {
                 continue;
             }
             func_0024E480(points[i], points[i + 1], vec_set(128.0f, 128.0f, 128.0f, 128.0f));
@@ -465,16 +466,16 @@ s32 func_00254160(World *self) {
     f32 reach;
     s32 n, i, j, k;
 
-    func_00223290();
-    if (func_00223810(0)->unk30 > 0) {
-        func_00223290();
+    random_int_positive();
+    if (pad_data(0)->unk30 > 0) {
+        random_int_positive();
     }
-    if (func_00223810(0)->unk34 > 0) {
-        func_00223290();
+    if (pad_data(0)->unk34 > 0) {
+        random_int_positive();
     }
     func_00222880(self->sides[0].model, 44.0f);
     func_00222880(self->sides[1].model, 44.0f);
-    limits.v = func_0020BE98(D_0051B280.v, D_0051B290.v, unit_w());
+    limits.v = dvt_send_read_value(D_0051B280.v, D_0051B290.v, unit_w());
     if (D_0048E300.count != 1) {
         length.v = vec_distance(D_0048E300.sides[0].end.v, D_0048E300.sides[1].end.v);
         reach = float_clamp(length.f[0] * D_00535690, limits.f[0], limits.f[1]);
@@ -526,25 +527,25 @@ s32 func_00254160(World *self) {
             kind = func_0024D948();
             if (self->sides[j].end.f[1] < height) {
                 self->unk3D190 = j;
-                func_001B79C0(0x1147);
+                sound_play(0x1147);
                 if (kind == 0x4B0) {
-                    func_001B79C0(0x191);
-                    func_001B79C0(0x3B42);
+                    sound_play(0x191);
+                    sound_play(0x3B42);
                     return 1;
                 }
                 if (kind == 0x4B2) {
-                    func_001B79C0(0x892);
-                    func_001B79C0(0x8D5);
+                    sound_play(0x892);
+                    sound_play(0x8D5);
                     func_00222BC8(self->sides[j].model, 0);
                     func_002513E8(&D_0048E300, 0.0f);
                     func_00250B90(&D_0048E300, 0.0f);
                     return 2;
                 }
                 if (kind == 0x4B1) {
-                    func_001B79C0(0x3B40);
-                    func_001B79C0(0x3B41);
-                    func_001B8488(1);
-                    func_001B79C0(0x1143);
+                    sound_play(0x3B40);
+                    sound_play(0x3B41);
+                    channel_stop(1);
+                    sound_play(0x1143);
                     func_002513E8(&D_0048E300, 0.0f);
                     func_00250B90(&D_0048E300, 0.0f);
                     return 3;
@@ -579,19 +580,19 @@ void func_00255610(World *self) {
     case 0x99:
         if (D_004CB498[0] == 0) {
             if (temp_a2 >= 0x1F) {
-                if ((M2C_FIELD(func_00223810(0), s32 *, 0x60) == 1) || (M2C_FIELD(func_00223810(1), s32 *, 0x60) == 1)) {
-                    func_001B79C0(4);
+                if ((M2C_FIELD(pad_data(0), s32 *, 0x60) == 1) || (M2C_FIELD(pad_data(1), s32 *, 0x60) == 1)) {
+                    sound_play(4);
                     func_00221FD8(1);
-                    func_001B72D8(0);
+                    channels_set_volume(0);
                     for (var_s1 = 0; var_s1 < 5; var_s1++) {
                         var_a0 = ((struct { u8 h[0x3ac54]; struct { s32 b; } e[1]; } *) (arg0))->e[var_s1].b;
                         func_00222BC8(var_a0, 0);
                     }
-                    M2C_FIELD(arg0, Handle *, 0x3D330) = func_0026B108(func_00224510(0x85));
-                    func_0026B3B8((s32) (arg0 + 0x3D330), vec_set(0.5f, 0.3f, 0.0f, 0.0f));
+                    M2C_FIELD(arg0, Handle *, 0x3D330) = sprite_window_make_picture(func_00224510(0x85));
+                    sprite_window_set_place((s32) (arg0 + 0x3D330), vec_set(0.5f, 0.3f, 0.0f, 0.0f));
                     func_0026B578((s32) (arg0 + 0x3D330), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                     func_0026B5F8((s32) (arg0 + 0x3D330), vec_set(1.0f, 1.0f, 0.0f, 0.0f));
-                    func_0026A560((s32) (arg0 + 0x3D330), vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+                    sprite_window_set_color((s32) (arg0 + 0x3D330), vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                     func_0026AA20((s32) (arg0 + 0x3D330), vec_set(128.0f, 128.0f, 128.0f, 128.0f));
                     func_0026B508((s32) (arg0 + 0x3D330));
                     func_0026A8B0((s32) (arg0 + 0x3D330), vec_set(0.015f, 0.015f, 0.0f, 0.0f));
@@ -624,10 +625,10 @@ void func_00255610(World *self) {
             func_0026A5B0((s32) temp_a0, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 2);
         }
         if (M2C_FIELD(arg0, s32 *, 0x3D208) >= 0x1F) {
-            if ((M2C_FIELD(func_00223810(0), s32 *, 0x60) == 1) || (M2C_FIELD(func_00223810(1), s32 *, 0x60) == 1)) {
+            if ((M2C_FIELD(pad_data(0), s32 *, 0x60) == 1) || (M2C_FIELD(pad_data(1), s32 *, 0x60) == 1)) {
                 temp_s1_3 = arg0 + 0x3D330;
-                func_001B79C0(5);
-                if (func_00249F10((s32) temp_s1_3) != 0) {
+                sound_play(5);
+                if (window_exists((s32) temp_s1_3) != 0) {
                     func_0026B5F8((s32) temp_s1_3, vec_set(2.0f, 0.0f, 0.0f, 0.0f));
                     func_0026AA20((s32) temp_s1_3, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                     func_0026B978((s32) temp_s1_3, 0x3C);
@@ -642,7 +643,7 @@ void func_00255610(World *self) {
                 if (D_0048E300.count == 2) {
                     func_00222BC8(D_0048E300.sides[1].model, 1);
                 }
-                func_001B72D8(func_001B7170((s128) D_003E06B0[0]));
+                channels_set_volume(sound_step_to_level((s128) D_003E06B0[0]));
                 for (var_s2_3 = 0; var_s2_3 < 5; var_s2_3++) {
                     if (((struct { u8 h[0x3acc0]; struct { u16 b; } e[1]; } *) (arg0))->e[var_s2_3].b == 1) {
                         func_00222BC8(((struct { u8 h[0x3ac54]; struct { s32 b; } e[1]; } *) (arg0))->e[var_s2_3].b, 1);
@@ -671,12 +672,12 @@ void func_00255BB8(World *self) {
     Settings *settings;
     Stage *view = &D_005D1350;
 
-    func_00223480(D_0051B3F0);
+    debug_printf(D_0051B3F0);
     if (D_004C4580[0] == 2) {
         *view = D_0048DF00[0];
     }
     func_00255BA0();
-    pos.v = func_0020BE98(D_0051B420.v, view->unk70.v, unit_w());
+    pos.v = dvt_send_read_value(D_0051B420.v, view->unk70.v, unit_w());
     which = view->unk70.v;
     if (vec_equal(which, D_0051B430.v) || vec_equal(which, D_0051B440.v)) {
         found = 1;
@@ -694,7 +695,7 @@ void func_00255BB8(World *self) {
         D_0048D270.f[1] = func_0024D938();
     } else {
         height = func_0024D938();
-        height += low_float(prot3w(func_0020BE98(D_0051B450.v, D_0048DF00[settings->stage].unk70.v, unit_w())));
+        height += low_float(prot3w(dvt_send_read_value(D_0051B450.v, D_0048DF00[settings->stage].unk70.v, unit_w())));
         D_0048D270.f[1] = height;
     }
     if (found) {
@@ -796,7 +797,7 @@ void func_00257668(void) {
             func_00222BC8(self->sides[self->unk3D190].model, 0);
             func_002574A0(self);
             self->unk3AC50 = 0.0f;
-            func_002812C0(D_0051B5A0.v, vec_scale(vec_add(func_0024DE10(self->sides[self->unk3D190].rope, 2), func_0024DE10(self->sides[self->unk3D190].rope, 3)), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 2.0f);
+            effect_make_turned(D_0051B5A0.v, vec_scale(vec_add(func_0024DE10(self->sides[self->unk3D190].rope, 2), func_0024DE10(self->sides[self->unk3D190].rope, 3)), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 2.0f);
             if (D_0048E300.count == 2) {
                 func_00257580(self);
             }
@@ -806,9 +807,9 @@ void func_00257668(void) {
 
             func_0020C308(script, 0xE2A8F);
             restart_models(self);
-            func_002812C0(D_0051B5B0.v, vec_scale(vec_add(func_0024DE10(self->sides[self->unk3D190].rope, 2), func_0024DE10(self->sides[self->unk3D190].rope, 3)), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 3.5f);
+            effect_make_turned(D_0051B5B0.v, vec_scale(vec_add(func_0024DE10(self->sides[self->unk3D190].rope, 2), func_0024DE10(self->sides[self->unk3D190].rope, 3)), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 3.5f);
             for (i = 0; i < 5; i++) {
-                func_002812C0(D_0051B5C0.v, vec_scale(vec_add(func_0024DE10(self->sides[self->unk3D190].rope, 2), func_0024DE10(self->sides[self->unk3D190].rope, 3)), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 3.5f);
+                effect_make_turned(D_0051B5C0.v, vec_scale(vec_add(func_0024DE10(self->sides[self->unk3D190].rope, 2), func_0024DE10(self->sides[self->unk3D190].rope, 3)), 0.5f), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 3.5f);
             }
             if (D_0048E300.count == 2) {
                 func_00257580(self);
@@ -819,9 +820,9 @@ void func_00257668(void) {
             f32 x, y, z;
 
             func_0020C308(script, 0xE2A91);
-            x = func_002232C0() * 0.12217303f;
-            y = func_002232C0() * 0.08726645f;
-            z = func_002232C0() * 0.19198618f;
+            x = random_fraction_signed() * 0.12217303f;
+            y = random_fraction_signed() * 0.08726645f;
+            z = random_fraction_signed() * 0.19198618f;
             D_0048E300.unk3D210.v = vec_set(x, y, z, 1.0f);
             func_00222BC8(self->sides[self->unk3D190].model, 0);
             func_002574A0(self);
@@ -844,18 +845,18 @@ void func_00257668(void) {
         break;
     case 0xE2A8B:
         speed = 0.0f;
-        func_001B8488(1);
-        func_001B7B80();
+        channel_stop(1);
+        sounds_stop();
         set_speed(self, speed);
         restart_models(self);
         func_0020C308(&D_003EE4F0, 0xE2A8C);
-        func_001B79C0(7);
+        sound_play(7);
         func_00253650(self);
         break;
     case 0xE2A8C:
         if (script->time == 0xB4) {
-            func_001C9D38(7, 0x3C, vec_with_word_x((s128) 0, 1));
-            func_001B79C0(0x39);
+            fade_start(7, 0x3C, vec_with_word_x((s128) 0, 1));
+            sound_play(0x39);
             func_0020C308(&D_003EE4F0, 0xE2A8D);
             func_0024D1F0();
         }
@@ -869,7 +870,7 @@ void func_00257668(void) {
         break;
     case 0xE2A8E:
         if (script->time == 0x3C) {
-            func_001C9F70();
+            fade_stop();
             func_00254B00();
         }
         break;
@@ -882,13 +883,13 @@ void func_00257668(void) {
         a.v = func_0024F5C8(self->unk36290.v);
         self->unk36290.v = vec_add(self->unk36290.v, self->unk362B0.v);
         speed = 0.0f;
-        func_0026FCD8(self->unk36288, self->unk36290.v);
-        func_0026FD40(self->unk36288, self->unk362A0.v);
-        func_0026FDA8(self->unk36288, self->unk3A740);
+        camera_set_eye(self->unk36288, self->unk36290.v);
+        camera_set_look(self->unk36288, self->unk362A0.v);
+        camera_set_roll(self->unk36288, self->unk3A740);
         self->unk3A740 += self->unk3A744;
         set_speed(self, speed);
         func_00192E70(D_005356A0);
-        if (D_003B20A0.unk44 % 20u == 19) {
+        if (D_003B20A0.frame % 20u == 19) {
             s128 way = vec_normalize(vec_sub(self->unk36290.v, self->unk362A0.v));
 
             D_005D12B0.v = vec_add_xyz(self->unk36290.v, vec_scale(way, -30.0f));
@@ -897,22 +898,22 @@ void func_00257668(void) {
         done = 0;
         b.v = func_0024F5C8(self->unk36290.v);
         if ((a.f[2] - -40.0f) * (b.f[2] - -40.0f) < 0.0f) {
-            func_001B83F8(0);
+            channel_start(0);
         }
         if (!func_00255BA8()) {
             if (b.f[2] > 20.0f) {
                 done = 1;
             }
         } else if (script->time >= 0xB5) {
-            func_001B83F8(0);
+            channel_start(0);
             done = 1;
         }
         if (done) {
             func_00192E70(0);
             func_0022CFA0(1);
             func_00256BA0();
-            func_001B79C0(9);
-            func_001B7BD0(func_001B79C0(0x48), 0.3f);
+            sound_play(9);
+            sound_set_volume(sound_play(0x48), 0.3f);
             restart_models(self);
             func_00222338(self->sides[self->unk3D170].model, D_0051B5E0.v);
             func_002228B8(self->sides[self->unk3D170].model, 1.0f);
@@ -940,7 +941,7 @@ void func_00257668(void) {
         func_00250D40(self);
         func_00256CD0();
         if (script->time == 0x168) {
-            func_001C9D38(9, 0xF0, vec_words(1, 2, 0, 0));
+            fade_start(9, 0xF0, vec_words(1, 2, 0, 0));
             func_0020C308(script, 0xE2A86);
         }
         break;
@@ -955,7 +956,7 @@ void func_00257668(void) {
         break;
     case 0xE2A87:
         if (script->time == 0x78) {
-            func_001C9F70();
+            fade_stop();
             func_00254B00();
         }
         break;
@@ -972,9 +973,9 @@ void func_00257668(void) {
             self->unk3AC50 = 33.0f;
         }
         if (self->unk3D200 != 0) {
-            s128 place = vec_add(self->sides[self->unk3D190].hand.v, func_0020BE98(D_0051B610.v, D_0051B620.v, unit_w()));
+            s128 place = vec_add(self->sides[self->unk3D190].hand.v, dvt_send_read_value(D_0051B610.v, D_0051B620.v, unit_w()));
 
-            func_00222B10(self->unk3D200, vec_with_y(place, low_float(prot3w(func_0020BE98(D_0051B630.v, D_0051B640.v, unit_w())))));
+            func_00222B10(self->unk3D200, vec_with_y(place, low_float(prot3w(dvt_send_read_value(D_0051B630.v, D_0051B640.v, unit_w())))));
             if (func_002228F0(self->unk3D200) > 33.0f) {
                 func_002228B8(self->unk3D200, 0.0f);
             }
@@ -999,17 +1000,17 @@ void func_00257668(void) {
         func_00253650(self);
         step_marks(self);
         b.v = D_0048E300.sides[self->unk3D170].pos.v;
-        func_0026FD40(self->unk36288, b.v);
-        func_0026FCD8(self->unk36288, vec_sub(b.v, vec_add(vec_set(0.0f, 0.0f, -35.0f, 0.0f), vec_set(0.0f, script->time * -0.1f, 0.0f, 0.0f))));
+        camera_set_look(self->unk36288, b.v);
+        camera_set_eye(self->unk36288, vec_sub(b.v, vec_add(vec_set(0.0f, 0.0f, -35.0f, 0.0f), vec_set(0.0f, script->time * -0.1f, 0.0f, 0.0f))));
         func_00256CD0();
         if (D_003EE4F0.unk1EC == 0) {
             if (script->time == 0xB4) {
-                func_001C9D38(9, 0x78, vec_words(1, 2, 0, 0));
+                fade_start(9, 0x78, vec_words(1, 2, 0, 0));
             } else if (script->time >= 0xB5) {
                 if (func_001C9FC0()) {
-                    func_001B7B80();
+                    sounds_stop();
                     func_00254B00();
-                    func_001C9F70();
+                    fade_stop();
                 }
             }
         }
@@ -1034,7 +1035,7 @@ void func_00257668(void) {
         break;
     case 0xE2A88:
         if (D_0048E300.unk3D198 == 0) {
-            func_001C9D38(7, 0x1E, vec_with_word_x((s128) 0, 1));
+            fade_start(7, 0x1E, vec_with_word_x((s128) 0, 1));
             func_0020C308(script, 0xE2A89);
         }
         break;
@@ -1042,7 +1043,7 @@ void func_00257668(void) {
         if (func_001C9FC0()) {
             s32 i, n;
 
-            func_001B7B80();
+            sounds_stop();
             n = 0;
             for (i = 0; i < 5; i++) {
                 if (self->unk3ACC0[i] == 1) {
@@ -1056,7 +1057,7 @@ void func_00257668(void) {
     case 0xE2A8A:
         if (script->time == 0xB4) {
             func_00254B00();
-            func_001C9F70();
+            fade_stop();
         }
         break;
     }
@@ -1066,9 +1067,9 @@ void func_00257668(void) {
 
         func_00255BB8(world);
         if ((D_003EE4F0.state >= 0xE2A84 && D_003EE4F0.state <= 0xE2A86) || D_003EE4F0.state == 0xE2A90) {
-            func_00270608(world->unk36288, 0.0f, 0);
+            camera_switch(world->unk36288, 0.0f, 0);
         } else {
-            func_00270608(world->unk36284, 0.0f, 0);
+            camera_switch(world->unk36284, 0.0f, 0);
         }
     }
     {
@@ -1100,11 +1101,11 @@ void func_00257668(void) {
                 size.y = D_0048D5C0.y;
                 size.z = D_0048D5C0.z;
                 func_00222240(world->models[i], &size);
-                a.v = func_0020BE98(D_0051B650.v, D_0051B660.v, 0);
+                a.v = dvt_send_read_value(D_0051B650.v, D_0051B660.v, 0);
                 turn.x = turn.y = turn.z = 0.0f;
                 turn.x = a.f[0];
                 turn.z = a.f[2];
-                turn.y = (D_003B20A0.unk44 * 7 + i * 72) % 360u * 3.1415926f * 0.0055555553f;
+                turn.y = (D_003B20A0.frame * 7 + i * 72) % 360u * 3.1415926f * 0.0055555553f;
                 func_00222458(world->models[i], &turn);
             }
         }
@@ -1112,7 +1113,7 @@ void func_00257668(void) {
     {
         World *world = &D_0048E300;
 
-        b.v = D_003B20A0.unk44 & 1 ? world->shake.v : vec_negate(world->shake.v);
+        b.v = D_003B20A0.frame & 1 ? world->shake.v : vec_negate(world->shake.v);
         world->shake.v = vec_add(world->shake.v, vec_scale(vec_sub(vec_set(0.0f, 0.0f, 0.0f, 0.0f), world->shake.v), 0.1f));
         a.v = vec_set(0.0f, 10.0f, 0.0f, 1.0f);
         e.v = func_0024F548(a.v);
@@ -1121,18 +1122,18 @@ void func_00257668(void) {
             f.f[1] = e.f[1];
         }
         if (D_0048E300.unk3D198 == 1) {
-            g.v = D_0053564C->unk44C == 0 ? func_0020BE98(D_0051B670.v, D_0051B680.v, unit_w()) : D_0053564C->unk44C == 1 ? func_0020BE98(D_0051B690.v, D_0051B6A0.v, unit_w()) : unit_w();
+            g.v = D_0053564C->unk44C == 0 ? dvt_send_read_value(D_0051B670.v, D_0051B680.v, unit_w()) : D_0053564C->unk44C == 1 ? dvt_send_read_value(D_0051B690.v, D_0051B6A0.v, unit_w()) : unit_w();
         } else {
             g.v = unit_w();
         }
-        if ((u32) (D_003B20A0.unk44 - D_0048E300.unk3D2E0) >= 0x3D) {
+        if ((u32) (D_003B20A0.frame - D_0048E300.unk3D2E0) >= 0x3D) {
             D_0048E300.unk3D2F0.v = unit_w();
         }
-        func_0026FCD8(world->unk36284, vec_add(vec_add(vec_add(f.v, b.v), g.v), func_0020BE98(D_0051B6B0.v, D_0048DF00[D_0053564C->stage].unk90.v, unit_w())));
+        camera_set_eye(world->unk36284, vec_add(vec_add(vec_add(f.v, b.v), g.v), dvt_send_read_value(D_0051B6B0.v, D_0048DF00[D_0053564C->stage].unk90.v, unit_w())));
         if (D_0048E300.unk3D20C == 0) {
-            func_0026FD40(world->unk36284, vec_add(vec_add(vec_add(vec_add(vec_add(vec_add(script->unk150.v, D_0048D280.v), D_0048D290.v), unit_w()), b.v), g.v), func_0020BE98(D_0051B6C0.v, D_0048DF00[D_0053564C->stage].unkA0.v, unit_w())));
+            camera_set_look(world->unk36284, vec_add(vec_add(vec_add(vec_add(vec_add(vec_add(script->unk150.v, D_0048D280.v), D_0048D290.v), unit_w()), b.v), g.v), dvt_send_read_value(D_0051B6C0.v, D_0048DF00[D_0053564C->stage].unkA0.v, unit_w())));
         } else if (world->unk3D200 != 0) {
-            func_0026FD40(world->unk36284, func_00222940(world->unk3D200));
+            camera_set_look(world->unk36284, func_00222940(world->unk3D200));
         }
         if (script->unk1E4 == 1) {
             func_00256860(&D_0048E300);

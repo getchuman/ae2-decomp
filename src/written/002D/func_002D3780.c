@@ -8,16 +8,16 @@ void func_00194508(s128, f32, f32);
 void func_001945A0(s128);
 void func_00194680(s128);
 void func_00194948(s128, s32);
-void func_001B82B8(s32);
-s32 func_001B8390(s32, s32, s32);
-s32 func_001B83F8(s32);
-void func_001B8488(s32);
-s32 func_001B8670(s32);
+void channel_close(s32);
+s32 channel_play(s32, s32, s32);
+s32 channel_start(s32);
+void channel_stop(s32);
+s32 channel_state(s32);
 /* This caller passes the entire vector returned by func_002D3D50. */
-void func_001C7720(s128);
-s32 func_001C7748(void);
-s32 func_001C7850(void);
-s128 func_0020BE98(s128, s128, s128);
+void pcm_play(s128);
+s32 pcm_is_stopped(void);
+s32 pcm_request_stop(void);
+s128 dvt_send_read_value(s128, s128, s128);
 s32 func_002D3D10(s32);
 s32 func_002D3D30(s32);
 s128 func_002D3D50(s32);
@@ -53,8 +53,8 @@ s32 func_002D3780(s32 arg0) {
     void *temp_s2;
 
     temp_s2 = M2C_FIELD(arg0, void **, 0x734) + 0x350;
-    temp_v0 = func_0020BE98(M2C_FIELD((void *)D_00520550, s128 *, 0), M2C_FIELD((void *)D_00520560, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    temp_f22 = low_float(func_0020BE98(M2C_FIELD((void *)D_00520570, s128 *, 0), M2C_FIELD((void *)D_00520580, s128 *, 0), vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
+    temp_v0 = dvt_send_read_value(M2C_FIELD((void *)D_00520550, s128 *, 0), M2C_FIELD((void *)D_00520560, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    temp_f22 = low_float(dvt_send_read_value(M2C_FIELD((void *)D_00520570, s128 *, 0), M2C_FIELD((void *)D_00520580, s128 *, 0), vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
     temp_f20 = low_float(temp_v0);
     temp_f21 = low_float(prot3w(temp_v0));
     temp_f0 = func_00302F28(arg0);
@@ -98,13 +98,13 @@ update:
 pending:
         break;
     case 2:
-        func_001B8488(1);
-        func_001B82B8(1);
+        channel_stop(1);
+        channel_close(1);
         if (func_002D3D10(M2C_FIELD(temp_s2, s32 *, 0x20)) == 0) {
-            func_001B8390(1, func_002D3D30(M2C_FIELD(temp_s2, s32 *, 0x20)), 1);
-            func_001B83F8(1);
+            channel_play(1, func_002D3D30(M2C_FIELD(temp_s2, s32 *, 0x20)), 1);
+            channel_start(1);
         } else {
-            func_001C7720(func_002D3D50(M2C_FIELD(temp_s2, s32 *, 0x20)));
+            pcm_play(func_002D3D50(M2C_FIELD(temp_s2, s32 *, 0x20)));
         }
         func_0032EFB8(arg0 + 0x3C0, -0.1f, -0.1f);
         M2C_FIELD(arg0, u32 *, 0x73C) = 4U;
@@ -113,22 +113,22 @@ pending:
         var_s0 = 0;
         if (func_002D3D80(M2C_FIELD(temp_s2, s32 *, 0x20)) == 0) {
             if (func_002D3D10(M2C_FIELD(temp_s2, s32 *, 0x20)) == 0) {
-                if (func_001B8670(1) == 1) {
+                if (channel_state(1) == 1) {
                     var_s0 = 1;
                 }
             } else {
-                var_s0 = func_001C7748() != 0;
+                var_s0 = pcm_is_stopped() != 0;
             }
         }
         if ((func_00333660(0x9000) != 0) || var_s0 != 0) {
             if (func_002D3D10(M2C_FIELD(temp_s2, s32 *, 0x20)) == 0) {
-                func_001B8488(1);
-                func_001B82B8(1);
+                channel_stop(1);
+                channel_close(1);
             } else {
-                func_001C7850();
+                pcm_request_stop();
             }
-            func_001B8390(1, 1, 1);
-            func_001B83F8(1);
+            channel_play(1, 1, 1);
+            channel_start(1);
             M2C_FIELD(arg0, u32 *, 0x73C) = 1U;
             goto pending;
         }

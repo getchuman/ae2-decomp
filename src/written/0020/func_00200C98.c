@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 
 extern s32 D_005365D8;
-s32 func_0019F030(s32);
-void func_0019F088(s32);
+s32 settings_open(s32);
+void settings_close(s32);
 
 void func_00200C98(void)
 {
-    s32 saved = func_0019F030(0);
+    s32 saved = settings_open(0);
     s32 group, item;
 
     /* The executable walks each chain twice with no loop body. */
@@ -15,5 +15,5 @@ void func_00200C98(void)
         for (item = M2C_FIELD(group, s32 *, 0x24); item; item = M2C_FIELD(item, s32 *, 0x50)) {}
         for (item = M2C_FIELD(group, s32 *, 0x24); item; item = M2C_FIELD(item, s32 *, 0x50)) {}
     }
-    func_0019F088(saved);
+    settings_close(saved);
 }

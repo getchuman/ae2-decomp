@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "any_field.h"
-f32 func_001A2C40(f32);
-s128 func_001B79C0(s32);
+f32 float_cos(f32);
+s128 sound_play(s32);
 void func_002EA278(s32, s32);
 f32 func_00318890(s32, s32);
 
@@ -23,14 +23,14 @@ s32 func_002E6C28(void *arg0, void *arg1, void *arg2, void *arg3) {
     temp_v1 = M2C_FIELD(arg3, s32 *, 0x34);
     switch (temp_v1) {
         case 0:
-            func_001B79C0(0xB1);
+            sound_play(0xB1);
             M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) & 0xFFEFFFFF);
             M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) & 0x1FFFFFFF);
             M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) | 0x80000);
             M2C_FIELD(arg2, s32 *, 8) = (s32) (M2C_FIELD(arg2, s32 *, 8) | 0x200000);
             M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) | 0xC);
-            temp_f20 = -func_001A2C40(M2C_FIELD(arg0, f32 *, 0x14) - 1.5707963f);
-            temp_v0 = vec_set(temp_f20 * 0.5f, 0.2f, func_001A2C40(M2C_FIELD(arg0, f32 *, 0x14)) * 0.5f, 1.0f);
+            temp_f20 = -float_cos(M2C_FIELD(arg0, f32 *, 0x14) - 1.5707963f);
+            temp_v0 = vec_set(temp_f20 * 0.5f, 0.2f, float_cos(M2C_FIELD(arg0, f32 *, 0x14)) * 0.5f, 1.0f);
             M2C_FIELD(arg1, VecUnion *, 0x1E0).v = temp_v0;
             M2C_FIELD(arg1, VecUnion *, 0x220).v = temp_v0;
             M2C_FIELD(arg1, VecUnion *, 0x60).v = vec_normalize(vec_sub(M2C_FIELD(arg1, VecUnion *, 0xA0).v, M2C_FIELD(arg1, VecUnion *, 0x80).v));

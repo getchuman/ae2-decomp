@@ -45,9 +45,9 @@ typedef struct {
     s32 unk24;
 } Round;
 
-s32 func_00281290(s128, s128);
-s32 func_002812C0(s128, s128, s128, f32);
-s32 func_002816E0(s32, s128 *, s128 *, s32, s128);
+s32 effect_make(s128, s128);
+s32 effect_make_turned(s128, s128, s128, f32);
+s32 effect_follow(s32, s128 *, s128 *, s32, s128);
 s32 func_002DDF08(Fighter *, Fighter *, s128 *, s128 *, s128, s128, f32);
 void func_002DE768(Fighter *, s128, f32);
 void func_002F9FF0(s32);
@@ -114,8 +114,8 @@ void func_002DB8E0(Fighter *self) {
                 func_002F9FF0(0);
                 other->unkB8 |= 0x80000000;
                 if (self->unk98 >= 2.0f) {
-                    func_002812C0(D_005209C0[0], self->unk1A0.v, self->unk180.v, 0.0f);
-                    func_002816E0(func_00281290(D_005209D0[0], 0), &self->unk1A0.v, &self->unk180.v, 0, 0);
+                    effect_make_turned(D_005209C0[0], self->unk1A0.v, self->unk180.v, 0.0f);
+                    effect_follow(effect_make(D_005209D0[0], 0), &self->unk1A0.v, &self->unk180.v, 0, 0);
                 }
             }
             return;

@@ -32,7 +32,7 @@ typedef union {
     s128 v;
     s32 w[4];
 } Pixels;
-s128 func_0034C170(s32);
+s128 texture_size(s32);
 extern Set D_003DCEE0[];
 extern TileList D_00554D40;
 
@@ -56,7 +56,7 @@ void func_002156E8(s32 arg0, Command *command, Owner *owner, s32 kind) {
         if (y + height >= 0x400) {
             height = height - (y + height) + 0x3FF;
         }
-        size.v = func_0034C170(texture);
+        size.v = texture_size(texture);
         size.w[0] *= 16;
         size.w[1] *= 16;
         right = width * 16 - 8;

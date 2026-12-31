@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 s32 func_0019FA48(void);
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
 extern u32 D_0053462C;
 extern s32 D_00534630;
 
@@ -28,7 +28,7 @@ void func_00193060(void) {
     temp_s1 = (u32) D_0053462C;
     if ((temp_s1 != 0) && (D_00534630 == 0)) {
         temp_s0 = func_0019FA48();
-        temp_v0 = func_001C87E8(0x11);
+        temp_v0 = packet_open_direct(0x11);
         M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x100000000000800DLL;
         M2C_FIELD(temp_v0, s64 *, 0x8) = 0xE;
         temp_v0 += 0x10;
@@ -71,6 +71,6 @@ void func_00193060(void) {
         temp_v0 += 0x10;
         M2C_FIELD(temp_v0, s64 *, 0x0) = (s32) 0x8E009000;
         M2C_FIELD(temp_v0, s64 *, 0x8) = 5;
-        func_001C8658((s32) (temp_v0 + 0x10), 1);
+        packet_close((s32) (temp_v0 + 0x10), 1);
     }
 }

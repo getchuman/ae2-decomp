@@ -9,13 +9,13 @@ typedef struct {
     Handle items[64];
 } Owner;
 
-Handle func_0024A150(void);
+Handle window_none(void);
 
 void func_0021EB98(Owner *self) {
     u32 i;
 
     self->count = 0;
     for (i = 0; i < 64; i++) {
-        self->items[i] = func_0024A150();
+        self->items[i] = window_none();
     }
 }

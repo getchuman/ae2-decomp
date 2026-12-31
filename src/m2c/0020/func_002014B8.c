@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001A3BC0(s32, s32);
+void heap_free(s32, s32);
 void func_002013C8(s32);
 void func_00201460(s32);
 extern s32 D_0053479C;
@@ -31,7 +31,7 @@ void func_002014B8(s32 arg0) {
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_a0_5 != 0) {
-        func_001A3BC0(temp_a0_5, D_0053479C);
+        heap_free(temp_a0_5, D_0053479C);
     }
     M2C_FIELD(arg0, s32 *, 0) = -1;
 }

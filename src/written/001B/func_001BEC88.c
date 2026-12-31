@@ -13,26 +13,26 @@ extern Sprite *D_0054A960[];
 extern s32 D_003EC2D8[][3];
 extern char D_00500FE0[];
 extern s8 D_00534F01;
-Sprite *func_0018A3F8(s32);
-void func_001BE2B8(s32);
-void func_001BE380(s32);
-s32 func_001C83C8(s128, s32);
-void func_001C9D38(s32, s32, s128);
-void func_001C9F70(void);
-s32 func_0034BE98(char *);
+Sprite *sprite_new(s32);
+void title_change_state(s32);
+void title_tune_play(s32);
+s32 vibration_stop(s128, s32);
+void fade_start(s32, s32, s128);
+void fade_stop(void);
+s32 texture_find_text(char *);
 
 void func_001BEC88(void) {
     s32 i;
     Sprite **p;
     s32 index;
 
-    func_001C83C8(0, 0);
+    vibration_stop(0, 0);
     D_0054A8D0.mode = 0;
     D_0054A8D0.x = 0;
     D_0054A8D0.y = 0;
-    func_001BE380(1);
-    func_001C9F70();
-    func_001C9D38(3, 32, vec_words(0, 0, 0, 0));
+    title_tune_play(1);
+    fade_stop();
+    fade_start(3, 32, vec_words(0, 0, 0, 0));
     index = D_00534F01 != 0;
     D_0054A8D0.timer = 0;
     D_0054A8D0.index = index;
@@ -40,12 +40,12 @@ void func_001BEC88(void) {
     D_0054A8D0.id = D_003EC2D8[D_0054A8D0.index][0];
     if (!D_0054A960[0]) {
         for (i = 0, p = D_0054A960; i < 5; i++, p++) {
-            *p = func_0018A3F8(0);
+            *p = sprite_new(0);
             (*p)->unk8 = 9 - i;
-            (*p)->unkC = func_0034BE98(D_00500FE0);
+            (*p)->unkC = texture_find_text(D_00500FE0);
             (*p)->unk70 = 0x44;
             set_colors(*p, 0);
         }
     }
-    func_001BE2B8(1);
+    title_change_state(1);
 }

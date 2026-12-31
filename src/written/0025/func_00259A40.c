@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-void *func_00223810(s32);
+void *pad_data(s32);
 void func_00259750(s32, s32);
 void func_00259760(s32, s32);
 void func_0025E620(s32);
@@ -19,14 +19,14 @@ void func_00259A40(s32 arg0) {
     switch (temp_a1) {
     case 0x64:
         if (temp_a2 >= 0xB) {
-            if (M2C_FIELD(func_00223810(0), s32 *, 0) == 1 || M2C_FIELD(func_00223810(0), s32 *, 0) >= 11) {
+            if (M2C_FIELD(pad_data(0), s32 *, 0) == 1 || M2C_FIELD(pad_data(0), s32 *, 0) >= 11) {
                 M2C_FIELD(arg0, s32 *, 0xB8) -= M2C_FIELD(arg0, s32 *, 0xB8) > 0;
-            } else if (M2C_FIELD(func_00223810(0), s32 *, 4) == 1 || M2C_FIELD(func_00223810(0), s32 *, 4) >= 11) {
+            } else if (M2C_FIELD(pad_data(0), s32 *, 4) == 1 || M2C_FIELD(pad_data(0), s32 *, 4) >= 11) {
                 M2C_FIELD(arg0, s32 *, 0xB8) += M2C_FIELD(arg0, s32 *, 0xB8) < 99;
             }
         }
         if (M2C_FIELD(arg0, s32 *, 0xC) >= 0xB) {
-            if (M2C_FIELD(func_00223810(0), s32 *, 0x14) == 1) {
+            if (M2C_FIELD(pad_data(0), s32 *, 0x14) == 1) {
                 func_00259750(arg0, 0x67);
             }
         }

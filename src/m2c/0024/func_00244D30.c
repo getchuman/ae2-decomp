@@ -2,16 +2,16 @@
 #include "m2c_macros.h"
 #include "handle.h"
 #include "mmi.h"
+#include "game.h"
 
-Handle func_0024A150(void);
-s32 func_00249F10(s32);
+Handle window_none(void);
+s32 window_exists(s32);
 void WinCreate(s32, s32, s128, s128);
 s32 WinProcBrokenBis();
 void WinSetRegularDrawKick(s32, s32, s128);
 void WinSetGroupName(s32, s128);
 s32 WinGetLocalMem(s32);
 extern s128 D_00519F90;
-extern u32 D_003B20E4[];
 extern u32 D_005355C8;
 extern Handle D_00519F70[];
 extern Handle D_00519F80[];
@@ -19,13 +19,13 @@ extern Handle D_00519F80[];
 typedef struct { s32 k; s32 a_[2]; s64 h[2]; } State0;
 typedef struct { s32 k0; s32 a; s32 p[2]; s64 h[2]; s32 p2[4]; s16 f; } St;
 Handle func_00244D30(s32 arg1, Handle a, s32 arg3) {
-    Handle h = func_0024A150();
+    Handle h = window_none();
     HandleBits x, y;
     s32 f = 0;
     s32 n;
-    func_00249F10((s32) &a);
-    if ((u32) (D_003B20E4[0] - D_005355C8) >= 0x1E || arg1 == 2) {
-        D_005355C8 = D_003B20E4[0];
+    window_exists((s32) &a);
+    if ((u32) (D_003B20A0.frame - D_005355C8) >= 0x1E || arg1 == 2) {
+        D_005355C8 = D_003B20A0.frame;
         f = 1;
     }
     if (arg3 == 0) f = 0;

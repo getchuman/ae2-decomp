@@ -14,11 +14,11 @@ typedef struct {
     s128 unk0[2];
     Vertex corner[4];
 } Quad;
-void func_00223480(const char *, ...);
+void debug_printf(const char *, ...);
 s32 func_002240D8(s32);
 void func_00224138(s32, s32);
 void func_00224158(s32, s32, s32);
-s32 func_0034BE40(s128);
+s32 texture_find(s128);
 extern Pair64 D_0051D190[];
 extern const char D_0051D1A0[];
 extern s128 D_0051D1B0[];
@@ -30,10 +30,10 @@ void func_00268600(void) {
     s32 slot;
 
     color.p = D_0051D190[0];
-    func_00223480(D_0051D1A0);
+    debug_printf(D_0051D1A0);
     func_00224158(func_002240D8(1), 0x42, 0xA);
     slot = func_002240D8(1);
-    func_00224138(slot, func_0034BE40(D_0051D1B0[0]));
+    func_00224138(slot, texture_find(D_0051D1B0[0]));
     func_00224158(func_002240D8(1), 0x42, 0x48);
     quad = (Quad *)func_002240D8(1);
     quad->corner[0].pos = vec_set(-D_005357B8, 0.0f, -D_005357B8, 1.0f);

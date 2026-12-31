@@ -8,13 +8,13 @@
 #include "vu0.h"
 #include "pair64.h"
 
-void func_001C9108(s32, f32);
-void func_001C9178(s32, f32);
-void func_001C91E8(s32, f32);
+void mat_turn_x(s32, f32);
+void mat_turn_y(s32, f32);
+void mat_turn_z(s32, f32);
 f32 func_0031B9D8(s32, s32);
-f32 func_00336210(f32);
-void *func_00343410(s32, s128);
-void func_00343638(s32, s128, s32);
+f32 angle_wrap_turn(f32);
+void *motion_bone_matrix(s32, s128);
+void motion_bone_turn(s32, s128, s32);
 
 /* Matching device: retain the alias with float stores so the pointer is fetched after setting the angles. */
 extern union { f32 f; void *p; } D_004D9EC8[];
@@ -35,12 +35,12 @@ void func_00316070(void *arg0, void *arg1) {
     if (M2C_FIELD(arg0, s32 *, 0xC0) == 5 && (M2C_FIELD(arg0, s32 *, 0x10) & 0x70000))
         return;
     if (!(M2C_FIELD(arg0, s32 *, 0x10) & 0x102) && ((u32) (M2C_FIELD(arg0, s32 *, 4) - 6) >= 4U) && !(M2C_FIELD(arg0, s32 *, 0x1F8) & 0xF0)) {
-        source = func_00343410(M2C_FIELD(arg1, s32 *, 0x40), M2C_FIELD((void *)D_005244F0, s128 *, 0));
+        source = motion_bone_matrix(M2C_FIELD(arg1, s32 *, 0x40), M2C_FIELD((void *)D_005244F0, s128 *, 0));
         matrix = *(__typeof__(matrix) *)source;
         mat_identity(rotZ);
         mat_identity(rotX);
         mat_identity(rotY);
-        angle = func_00336210(func_0031B9D8(0, M2C_FIELD(arg0, s32 *, 0xC4)) - M2C_FIELD(arg0, f32 *, 0x94));
+        angle = angle_wrap_turn(func_0031B9D8(0, M2C_FIELD(arg0, s32 *, 0xC4)) - M2C_FIELD(arg0, f32 *, 0x94));
         if (angle < 1.1780972f || angle > 5.105088f) {
             if (angle > 3.1415926f)
                 angle -= 6.2831851f;
@@ -60,13 +60,13 @@ void func_00316070(void *arg0, void *arg1) {
         FLT(0x2B0) += delta.f[0] * 0.1f;
         FLT(0x2B4) += delta.f[1] * 0.1f;
         FLT(0x2B8) += delta.f[2] * 0.1f;
-        func_001C91E8((s32) &rotZ, FLT(0x2B8));
-        func_001C9108((s32) &rotX, M2C_FIELD(arg0, f32 *, 0x2B0));
-        func_001C9178((s32) &rotY, M2C_FIELD(arg0, f32 *, 0x2B4));
+        mat_turn_z((s32) &rotZ, FLT(0x2B8));
+        mat_turn_x((s32) &rotX, M2C_FIELD(arg0, f32 *, 0x2B0));
+        mat_turn_y((s32) &rotY, M2C_FIELD(arg0, f32 *, 0x2B4));
         mat_mul(&matrix, &matrix, rotZ);
         mat_mul(&matrix, &matrix, rotX);
         mat_mul(&matrix, &matrix, rotY);
-        func_00343638(M2C_FIELD(arg1, s32 *, 0x40), M2C_FIELD((void *)D_00524500, s128 *, 0), (s32) &matrix);
+        motion_bone_turn(M2C_FIELD(arg1, s32 *, 0x40), M2C_FIELD((void *)D_00524500, s128 *, 0), (s32) &matrix);
     }
 }
 
@@ -477,7 +477,7 @@ void func_00316460(Actor *self, void *draw) {
         }
     }
     if ((self->unk10 & 0x10) && !(self->unk1F8 & 0x4000)) {
-        turn = func_00336210(self->unk254 - self->angle);
+        turn = angle_wrap_turn(self->unk254 - self->angle);
         if (turn > 0.39269909f && turn <= 1.1780972f) {
             self->motion = self->shape->point + 0x3F;
         } else if (turn > 1.1780972f && turn <= 1.9634953f) {
@@ -500,7 +500,7 @@ void func_00316460(Actor *self, void *draw) {
         self->unk1F8 |= 0x4000;
     }
     if ((self->unk10 & 0x20) && !(self->unk1F8 & 0x4000)) {
-        turn = func_00336210(self->unk254 - self->angle);
+        turn = angle_wrap_turn(self->unk254 - self->angle);
         if (turn > 0.39269909f && turn <= 1.1780972f) {
             if (self->unk230 < 1.5f) {
                 self->motion = self->shape->point + 0x45;

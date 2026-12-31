@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_001C9178(s32, f32);
+void mat_turn_y(s32, f32);
 
 void func_0017C8F8(s128 arg0, f32 fparg0) {
     u8 sp[0x240];
@@ -12,7 +12,7 @@ void func_0017C8F8(s128 arg0, f32 fparg0) {
     void *var_a1;
 
     var_s0 = vec_set(0.0f, 0.0f, fparg0, 1.0f);
-    func_001C9178((s32) (sp + 0x200), 0.19634951f);
+    mat_turn_y((s32) (sp + 0x200), 0.19634951f);
     var_a1 = sp;
     var_a0 = 0x1F;
     do {

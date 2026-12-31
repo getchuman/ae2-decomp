@@ -4,9 +4,9 @@
 
 typedef struct Mark Mark;
 
-Mark *func_00184D20(void *, s128);
+Mark *saru_part_find(void *, s128);
 void func_001C4CB8(s32);
-s32 func_00281330(s128, Mark *, f32);
+s32 effect_make_on(s128, Mark *, f32);
 extern VecUnion D_00527460[], D_00527470[], D_00527480[], D_00527490[], D_005274A0[], D_005274B0[];
 
 void func_00357688(u8 *obj)
@@ -17,17 +17,17 @@ void func_00357688(u8 *obj)
 
     M2C_FIELD(obj, s32 *, 0xFD8) = 0xFF;
     M2C_FIELD(state, s32 *, 0x78) = 0;
-    mark = func_00184D20(model, D_00527460[0].v);
+    mark = saru_part_find(model, D_00527460[0].v);
     if (mark) {
-        func_00281330(D_00527470[0].v, mark, 1.0f);
+        effect_make_on(D_00527470[0].v, mark, 1.0f);
     }
-    mark = func_00184D20(model, D_00527480[0].v);
+    mark = saru_part_find(model, D_00527480[0].v);
     if (mark) {
-        func_00281330(D_00527490[0].v, mark, 1.0f);
+        effect_make_on(D_00527490[0].v, mark, 1.0f);
     }
-    mark = func_00184D20(model, D_005274A0[0].v);
+    mark = saru_part_find(model, D_005274A0[0].v);
     if (mark) {
-        func_00281330(D_005274B0[0].v, mark, 1.0f);
+        effect_make_on(D_005274B0[0].v, mark, 1.0f);
     }
     if (M2C_FIELD(state, s32 *, 0x94) >= 0) {
         func_001C4CB8(M2C_FIELD(state, s32 *, 0x94));

@@ -5,9 +5,9 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
-s32 func_0034BE98(s32);
+s32 texture_find_text(s32);
 
 typedef struct { s32 x, y, w, h; } Rect;
 
@@ -23,10 +23,10 @@ void func_001BDA10(s32 arg0) {
     Sprite *sprite;
 
     if ((arg0 != -1) && (arg0 < 3)) {
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 5;
-        texture = func_0034BE98((s32) (void *)D_00500EC0);
+        texture = texture_find_text((s32) (void *)D_00500EC0);
         sprite->unk70 = 0x44;
         sprite->unkC = (s16) texture;
         sprite->unk82 = 0x800;
@@ -38,10 +38,10 @@ void func_001BDA10(s32 arg0) {
         sprite->unk50 = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         sprite->unk10 = vec_set(0.0625f, 0.66964281f, 0.0f, 0.0f);
         func_00224820(vec_set(0.421875f, 0.8035714f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), arg0 + 0x26, 0xA, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0);
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 5;
-        sprite->unkC = func_0034BE98((s32) (void *)D_00500EC0);
+        sprite->unkC = texture_find_text((s32) (void *)D_00500EC0);
         sprite->unk70 = 0x44;
         sprite->unk80 = to_texel(D_003EC250[arg0].x);
         sprite->unk82 = to_texel(D_003EC250[arg0].y);

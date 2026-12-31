@@ -3,6 +3,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -42,20 +43,19 @@ s128 WinGetSizeView(Handle);
 void WinSetMargin(Handle *, s128);
 void WinSetPos(Handle *, s128);
 void WinSetSize(Handle *, s128);
-Times *func_00223810(s32);
-s32 func_00249F10(Handle *);
-Window *func_00249FA0(Handle *, void *, s32, void *);
+Times *pad_data(s32);
+s32 window_exists(Handle *);
+Window *win_memory_checked(Handle *, void *, s32, void *);
 void func_0024AF68(Window *);
-s32 func_0024B140(Handle *, void *, s128, s32, s32);
-s32 func_0024B318(Handle *, s128, s128);
-void func_0026B2F8(Handle);
-s32 func_0034BE98(s128 *);
-extern f32 D_003B2164[];
+s32 win_message_id(Handle *, void *, s128, s32, s32);
+s32 win_post(Handle *, s128, s128);
+void sprite_window_kill(Handle);
+s32 texture_find_text(s128 *);
 extern u8 D_0048D0A0[], D_0051AA40[], D_005355F0[];
 extern VecUnion D_0051AA50[];
 
 /* A button that has just been pressed, or that is held for a while */
-#define is_moved(button) (func_00223810(0)->button == 1 || func_00223810(0)->button >= 10)
+#define is_moved(button) (pad_data(0)->button == 1 || pad_data(0)->button >= 10)
 
 /* The four buttons move a value of a window. */
 static inline void move(VecUnion *at, f32 step) {
@@ -79,9 +79,9 @@ static inline void move(VecUnion *at, f32 step) {
  */
 s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
     VecUnion place, size, margin, a, b, c;
-    Window *window = func_00249FA0(&handle, D_005355F0, 0x465, D_0051AA40);
+    Window *window = win_memory_checked(&handle, D_005355F0, 0x465, D_0051AA40);
 
-    switch (func_0024B140(&handle, D_0048D0A0, message, kind, 8)) {
+    switch (win_message_id(&handle, D_0048D0A0, message, kind, 8)) {
     case 2:
         window->draw = func_0024AF68;
         break;
@@ -89,7 +89,7 @@ s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
         window->time++;
         window->seconds += 1.0f;
         if (window->is_edited == 1 && window->time >= 6) {
-            if (func_00223810(0)->l1 == 0 && func_00223810(0)->r1 == 0) {
+            if (pad_data(0)->l1 == 0 && pad_data(0)->r1 == 0) {
                 place.v = WinGetPosView(handle);
                 move(&place, 0.01f);
                 WinSetPos(&handle, place.v);
@@ -98,23 +98,23 @@ s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
             move(&size, 0.01f);
             size.f[0] = float_clamp(size.f[0], 0.01f, 2.0f);
             size.f[1] = float_clamp(size.f[1], 0.01f, 2.0f);
-            if (func_00223810(0)->l1 > 0) {
+            if (pad_data(0)->l1 > 0) {
                 WinSetSize(&handle, size.v);
             }
             margin.v = WinGetMargin(handle);
             move(&margin, 0.005f);
             margin.f[0] = float_clamp(margin.f[0], 0.01f, 2.0f);
             margin.f[1] = float_clamp(margin.f[1], 0.01f, 2.0f);
-            if (func_00223810(0)->r1 > 0) {
+            if (pad_data(0)->r1 > 0) {
                 WinSetMargin(&handle, margin.v);
             }
             c.v = WinGetMargin(handle);
             a.v = b.v = WinGetPosView(handle);
             b.f[0] = float_clamp(b.f[0], 0.07f, 1.0f);
             b.f[1] = float_clamp(b.f[1], 0.07f, 1.0f);
-            func_00223810(0);
+            pad_data(0);
         }
-        if (func_00223810(0)->r2 == 1 && window->is_shown == 1) {
+        if (pad_data(0)->r2 == 1 && window->is_shown == 1) {
             c.v = WinGetPosView(handle);
             b.v = WinGetSizeView(handle);
             a.v = WinGetMargin(handle);
@@ -132,14 +132,14 @@ s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
         window->unk130 = 0.0f;
         break;
     case 1:
-        if (func_00249F10(&window->unk150) == 1) {
-            func_0026B2F8(window->unk150);
+        if (window_exists(&window->unk150) == 1) {
+            sprite_window_kill(window->unk150);
         }
         break;
     case 6: {
         c.v = value;
         strlen((char *) &c);
-        window->image = func_0034BE98(&c.v);
+        window->image = texture_find_text(&c.v);
         window->name = c.v;
         break;
     }
@@ -148,11 +148,11 @@ s32 WinProcDef(Handle handle, s128 message, s32 kind, s128 value) {
         break;
     case 5: {
         b.v = WinGetSize(handle);
-        b.f[0] *= D_003B2164[0];
+        b.f[0] *= D_003B20A0.width_ratio;
         WinSetSize(&handle, b.v);
         a.v = WinGetPos(handle);
         a.f[0] = 0.5f - b.f[0] * 0.5f;
-        func_0024B318(&handle, D_0051AA50[0].v, (s128) 0);
+        win_post(&handle, D_0051AA50[0].v, (s128) 0);
         WinSetPos(&handle, a.v);
         break;
     }

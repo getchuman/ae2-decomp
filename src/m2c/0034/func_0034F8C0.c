@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
-void func_0034C1A8(void);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
+void gs_memory_clear(void);
 
 void func_0034F8C0(s32 arg0) {
     s32 temp_s0;
@@ -28,8 +28,8 @@ void func_0034F8C0(s32 arg0) {
     void *temp_v0_9;
 
     temp_s0 = (arg0 & 1) ? 0 : 0x46;
-    func_0034C1A8();
-    temp_v0 = func_001C87E8(0x13);
+    gs_memory_clear();
+    temp_v0 = packet_open_direct(0x13);
     M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x100000000000000DLL;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 0xE;
     temp_v0 += 0x10;
@@ -86,5 +86,5 @@ void func_0034F8C0(s32 arg0) {
     temp_v0 += 0x10;
     M2C_FIELD(temp_v0, s64 *, 0x0) = 0;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 0x3F;
-    func_001C8658((s32) (temp_v0 + 0x10), 1);
+    packet_close((s32) (temp_v0 + 0x10), 1);
 }

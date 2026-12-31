@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "matrix_stack.h"
-void func_001B22F8(void *);
-void func_001C9178(Matrix *, f32);
+void shape_draw(void *);
+void mat_turn_y(Matrix *, f32);
 
 extern M2C_UNK D_003E0370[];
 extern M2C_UNK D_003E0440[];
@@ -49,26 +49,26 @@ void func_001B2048(void *object) {
             color = ((frame % 5) == 0) ? dim : color;
         }
         packet.color = color;
-        func_001C9178((Matrix *)0x70003210, angle);
+        mat_turn_y((Matrix *)0x70003210, angle);
         M2C_MEMBER(scratch, s128 *, 0x240) = M2C_MEMBER(object, s128 *, 0x10);
         quarterTurn = 1.5707963f;
         packet.count = 0xD;
         packet.data = (void *)D_003E0370;
         packet.transform = (Matrix *)0x70003210;
         packet.mode = 4;
-        func_001B22F8(&packet);
+        shape_draw(&packet);
         arm = 0;
         do {
             mat_identity((void *)0x70003290);
             M2C_MEMBER((void *)0x70003000, f32 *, 0x2C8) = -packet.radius;
-            func_001C9178((Matrix *)0x70003250, ((f32) arm * quarterTurn) + angle);
+            mat_turn_y((Matrix *)0x70003250, ((f32) arm * quarterTurn) + angle);
             M2C_MEMBER((void *)0x70003000, s128 *, 0x280) = M2C_MEMBER(object, s128 *, 0x10);
             mat_mul((void *)0x70003210, (void *)0x70003250, (void *)0x70003290);
             packet.count = 0x12;
             packet.data = (void *)D_003E0440;
             packet.transform = (Matrix *)0x70003210;
             packet.mode = 4;
-            func_001B22F8(&packet);
+            shape_draw(&packet);
             arm += 1;
         } while (arm < 4);
         layer += 1;

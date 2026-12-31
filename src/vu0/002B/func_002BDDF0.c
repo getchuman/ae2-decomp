@@ -2,27 +2,28 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "player.h"
 
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
-s128 func_002AE690(s32, s32);
-s32 func_0029BBC8(s32, s32);
-void func_0029BDD8(s32, s32, s32, s32, f32);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, s64);
+s128 player_set_stand(s32, s32);
+s32 player_set_state(s32, s32);
+void player_set_motion(s32, s32, s32, s32, f32);
 
-s32 func_002BDDF0(s32 arg0, s128 arg1, s128 arg2) {
+s32 func_002BDDF0(Player *self, s128 arg1, s128 arg2) {
     s128 out[2];
     VecUnion pos;
     s128 here, back, from, to;
     s32 r;
 
-    here = vec_with_y(M2C_FIELD(arg0, s128 *, 0x8A0), M2C_FIELD(arg0, f32 *, 0xBB4));
-    if (func_001D3CE0(here, vec_add(arg1, vec_with_length(vec_sub(arg1, here), 4.9999996f)), &out[0], &out[1], 0x100, 0) == 2) {
+    here = vec_with_y(self->position.v, self->mouth.f[1]);
+    if (map_hit_line(here, vec_add(arg1, vec_with_length(vec_sub(arg1, here), 4.9999996f)), &out[0], &out[1], 0x100, 0) == 2) {
         arg2 = out[1];
     }
     back = vec_scale(arg2, -1.0f);
-    pos.v = M2C_FIELD(arg0, s128 *, 0x8A0);
-    to = vec_with_y(vec_sub_xyz(arg1, vec_scale(back, 7.9999996f)), M2C_FIELD(arg0, f32 *, 0xBB4));
+    pos.v = self->position.v;
+    to = vec_with_y(vec_sub_xyz(arg1, vec_scale(back, 7.9999996f)), self->mouth.f[1]);
     from = vec_sub(vec_with_y(arg1, low_float(prot3w(to))), vec_scale(back, 0.1f));
-    r = func_001D3CE0(from, to, &out[0], &out[1], 3, 0);
+    r = map_hit_line(from, to, &out[0], &out[1], 3, 0);
     if (r == 0) {
         f32 x = low_float(to);
         f32 z = low_float(pcpyud_a0(to));
@@ -33,7 +34,7 @@ s32 func_002BDDF0(s32 arg0, s128 arg1, s128 arg2) {
         pos.f[0] = ((VecUnion *) out)[0].f[0];
         pos.f[2] = ((VecUnion *) out)[0].f[2];
     } else if (r == 1) {
-        r = func_001D3CE0(to, from, &out[0], &out[1], 3, 0);
+        r = map_hit_line(to, from, &out[0], &out[1], 3, 0);
         if (r == 2) {
             f32 x = low_float(to);
             f32 z = low_float(pcpyud_a0(to));
@@ -43,17 +44,17 @@ s32 func_002BDDF0(s32 arg0, s128 arg1, s128 arg2) {
         }
     }
     if (vec_x(vec_length(vec_with_y(vec_sub(pos.v, arg1), 0.0f))) < 7.1999994f || r == 1) {
-        func_002AE690(arg0, 0xD);
+        player_set_stand((s32) self, 0xD);
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x364) != 0x24) {
-        func_0029BDD8(arg0, 0xB6, 1, 0, 1.4f);
-        M2C_FIELD(arg0, f32 *, 0x524) = 4.0f;
-        func_0029BBC8(arg0, 0x24);
+    if (self->state != 0x24) {
+        player_set_motion((s32) self, 0xB6, 1, 0, 1.4f);
+        self->frame = 4.0f;
+        player_set_state((s32) self, 0x24);
     }
-    M2C_FIELD(arg0, s128 *, 0x8A0) = pos.v;
-    M2C_FIELD(arg0, s128 *, 0x8E0) = back;
-    M2C_FIELD(arg0, s128 *, 0x8D0) = back;
-    M2C_FIELD(arg0, s128 *, 0x8F0) = (s128) 0;
+    self->position.v = pos.v;
+    self->direction.v = back;
+    self->way.v = back;
+    self->speed.v = (s128) 0;
     return 0;
 }

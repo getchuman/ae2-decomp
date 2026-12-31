@@ -1,10 +1,10 @@
 #include "common.h"
 #include "gs_packet.h"
 
-s32 func_0034C858(s32, s32);
-s32 func_001A0490(s32, s32, s32);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+s32 gs_memory_take_locked(s32, s32);
+s32 gs_pages(s32, s32, s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 
 /* matching device: the word and float stores keep their relative order. */
 typedef union { s32 w; f32 f; } Word;
@@ -15,9 +15,9 @@ s32 func_0034A7E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 a, b;
     GsEntry *p;
 
-    a = func_0034C858(func_001A0490(arg0, arg2, arg3), 0x1003);
-    b = func_0034C858(func_001A0490(arg1, arg2, arg3), 0x1003);
-    p = (GsEntry *) func_001C87E8(0x13);
+    a = gs_memory_take_locked(gs_pages(arg0, arg2, arg3), 0x1003);
+    b = gs_memory_take_locked(gs_pages(arg1, arg2, arg3), 0x1003);
+    p = (GsEntry *) packet_open_direct(0x13);
     p[0].l[0] = 0x100000000000800ALL;
     p[0].l[1] = 0xE;
     p[1].l[0] = (s64) a | (((s64) arg0 << 24) | ((s64) (arg2 >> 6) << 16));
@@ -40,7 +40,7 @@ s32 func_0034A7E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     p[9].l[1] = 5;
     p[10].l[0] = 0x50000;
     p[10].l[1] = 0x47;
-    func_001C8658((s32) (p + 11), 1);
+    packet_close((s32) (p + 11), 1);
     D_003DD2A0[16] = arg2 / 2;
     D_003DD2A0[17] = arg3 / 2;
     D_003DD300[64] = arg2 / 2;

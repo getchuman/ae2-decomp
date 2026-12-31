@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "globals/D_0053C078.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -20,8 +21,8 @@ extern VecUnion D_003DCFF0, D_003DD000;
 extern VecUnion D_003DD010, D_003DD020;
 extern s128 D_004F9D30, D_004F9D40, D_004F9D50, D_004F9D60;
 
-f32 func_001A2C40(f32);
-s128 func_0020BE98(s128, s128, s128);
+f32 float_cos(f32);
+s128 dvt_send_read_value(s128, s128, s128);
 s32 func_002243B0(s128, s128, s32, s32);
 void func_0019AAE0(s32, s32, f32, f32, f32, f32);
 
@@ -35,7 +36,7 @@ void func_0019AEE0(s32 kind) {
     VecUnion size;
     f32 bright;
 
-    bright = float_min(func_001A2C40((f32) (u32) (SCREEN->frame * 23) * 3.1415926f * 0.0055555553f - 1.5707963f) + 0.7f, 1.0f) * 0.6f + 0.39999998f;
+    bright = float_min(float_cos((f32) (u32) (SCREEN->frame * 23) * 3.1415926f * 0.0055555553f - 1.5707963f) + 0.7f, 1.0f) * 0.6f + 0.39999998f;
     if (SCREEN->flags != 0) {
         bright = 1.0f;
     }
@@ -48,8 +49,8 @@ void func_0019AEE0(s32 kind) {
     label.v = vec_add(place.v, vec_mul(D_003DD010.v, vec_set(SCREEN->ratio, 1.0f, 0.0f, 0.0f)));
     back.v = vec_add(place.v, vec_mul(D_003DD020.v, vec_set(SCREEN->ratio, 1.0f - D_0053C078.unk70 * 0.39999998f, 0.0f, 0.0f)));
     size.v = vec_set(1.0f, 1.0f - D_0053C078.unk70 * 0.98999995f, 0.0f, 0.0f);
-    zoom.v = func_0020BE98(D_004F9D30, D_004F9D40, vec_set(1.0f, 1.0f, 1.0f, 1.0f));
-    offset.v = func_0020BE98(D_004F9D50, D_004F9D60, vec_unit_w());
+    zoom.v = dvt_send_read_value(D_004F9D30, D_004F9D40, vec_set(1.0f, 1.0f, 1.0f, 1.0f));
+    offset.v = dvt_send_read_value(D_004F9D50, D_004F9D60, vec_unit_w());
     switch (kind) {
     case 0x9234:
     case 0x9238:

@@ -8,11 +8,11 @@ void func_00214458(s32);
 void func_00214938(s32, s32);
 void func_00214948(s32, s32);
 void *func_00224510(s32);
-s32 func_00224DB0(s128);
+s32 screen_fill(s128);
 void func_0026A3F8(s32, s32);
-Handle func_0026B108(void *);
-void func_0026B3B8(s32, s128);
-void func_0026B630(s32, f32);
+Handle sprite_window_make_picture(void *);
+void sprite_window_set_place(s32, s128);
+void sprite_window_set_depth(s32, f32);
 
 void func_00215960(s32 arg0) {
   s32 t0;
@@ -24,17 +24,17 @@ void func_00215960(s32 arg0) {
   temp_v1 = M2C_FIELD(arg0, s32 *, 8);
   switch (temp_v1) {
     case 0x64:
-      M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+      M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
       M2C_FIELD(arg0, VecUnion *, 0x20).v = vec_set(751.3567f, 3.0f, -274.32276f, 0.0f);
       M2C_FIELD(arg0, VecUnion *, 0x30).v = vec_set(294.694f, -13.0f, -315.32276f, 0.0f);
       if (M2C_FIELD(arg0, s32 *, 0xC) == 0x14) {
-      c_0 = func_0026B108(func_00224510((M2C_FIELD(arg0, s32 *, 0x2B4) == 0) ? (0x7F) : (0x80)));
+      c_0 = sprite_window_make_picture(func_00224510((M2C_FIELD(arg0, s32 *, 0x2B4) == 0) ? (0x7F) : (0x80)));
       copy_handle(arg0 + 0x2c0, &c_0);
       func_00214458(arg0 + 0x2C0);
-      func_0026B3B8(arg0 + 0x2C0, vec_set(0.1f, 0.2f, 0.0f, 0.0f));
+      sprite_window_set_place(arg0 + 0x2C0, vec_set(0.1f, 0.2f, 0.0f, 0.0f));
       t0 = 0x2C0;
       func_0026A3F8(arg0 + t0, 1);
-      func_0026B630(arg0 + 0x2C0, 65530.0f);
+      sprite_window_set_depth(arg0 + 0x2C0, 65530.0f);
       func_00214938(arg0, 0x67);
     }
       return;

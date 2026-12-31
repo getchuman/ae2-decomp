@@ -21,7 +21,7 @@ typedef struct {
 } SearchFileBuf;
 
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_0036D710(void);
+extern void cmd_sem_init(void);
 extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceCdSync(int);
@@ -50,7 +50,7 @@ int sceCdSearchFile(sceCdlFILE *fp, const char *name)
     int ret;
     int j;
 
-    func_0036D710();
+    cmd_sem_init();
     if (D_004E0EE8 != PollSema(D_004E0EE8)) {
         return 0;
     }

@@ -27,7 +27,7 @@ typedef struct {
     s32 kind;
 } Game;
 
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 
 extern Runner *D_004D9EC8[];
 extern s32 D_00535A80;
@@ -45,8 +45,8 @@ static inline s32 count_goal(s32 col, s32 row, s32 points, s32 most) {
     s32 offset;
     Member *member;
 
-    func_001B79C0(0x1045);
-    func_001B79C0(0x1046);
+    sound_play(0x1045);
+    sound_play(0x1046);
     base = D_00535A80;
     offset = col * 0x130 + row * 0x15790 + 0x153B0;
     member = member_at(base, offset);
@@ -62,8 +62,8 @@ static inline void count_own_goal(s32 col, s32 row, s32 points, s32 most) {
     s32 offset;
     Member *member;
 
-    func_001B79C0(0x1050);
-    func_001B79C0(0x2843);
+    sound_play(0x1050);
+    sound_play(0x2843);
     base = D_00535A80;
     offset = col * 0x130 + row * 0x15790 + 0x153B0;
     member = member_at(base, offset);
@@ -101,19 +101,19 @@ s32 func_0031CCA8(s32 *goals) {
         goals[0] = int_min(goals[0] + points, most);
         if (owner < 6) {
             if (count_goal(col, row, points, most) >= 3) {
-                func_001B79C0(0x2845);
+                sound_play(0x2845);
                 return 3;
             }
-            func_001B79C0(0x2844);
+            sound_play(0x2844);
             return 1;
         } else if (owner == 10) {
             owner = D_004D9EC8[0]->ball->before;
             if (owner < 6) {
                 if (count_goal(col, row, points, most) >= 3) {
-                    func_001B79C0(0x2845);
+                    sound_play(0x2845);
                     return 3;
                 }
-                func_001B79C0(0x2844);
+                sound_play(0x2844);
                 return 1;
             } else {
                 count_own_goal(col, row, points, most);
@@ -135,10 +135,10 @@ s32 func_0031CCA8(s32 *goals) {
                     return 5;
                 } else {
                     if (count_goal(col, row, points, most) >= 3) {
-                        func_001B79C0(0x2845);
+                        sound_play(0x2845);
                         return 4;
                     }
-                    func_001B79C0(0x2844);
+                    sound_play(0x2844);
                     return 2;
                 }
             } else {
@@ -147,10 +147,10 @@ s32 func_0031CCA8(s32 *goals) {
             }
         } else {
             if (count_goal(col, row, points, most) >= 3) {
-                func_001B79C0(0x2845);
+                sound_play(0x2845);
                 return 4;
             }
-            func_001B79C0(0x2844);
+            sound_play(0x2844);
             return 2;
         }
     }

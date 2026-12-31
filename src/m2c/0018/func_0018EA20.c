@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00292060(void);
+s32 pipocchi_refresh(void);
 extern M2C_UNK D_003E0B9E[];
 extern s32 D_005345A4;
 
@@ -13,5 +13,5 @@ void func_0018EA20(s32 arg0) {
     if (temp_a0 > 0) {
         *(s8 *)((void *)D_003E0B9E + temp_a0) = 1;
     }
-    func_00292060();
+    pipocchi_refresh();
 }

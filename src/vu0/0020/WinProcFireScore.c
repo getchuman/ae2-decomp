@@ -31,11 +31,11 @@ Handle WinAllocLocalMem(Handle, s32);
 State *WinGetLocalMem(Handle);
 void WinKill(Handle *);
 void WinProcDef(Handle *, s128, s32, s128);
-void func_0020E750(void *, f32, f32);
-s128 func_0020BE98(s128, s128, s128);
-void func_00223480(void *, ...);
-s32 func_0024B140(Handle *, void *, s128, s32, s32);
-State *func_00249FA0(Handle, void *, s32, void *);
+void fire_score_update(void *, f32, f32);
+s128 dvt_send_read_value(s128, s128, s128);
+void debug_printf(void *, ...);
+s32 win_message_id(Handle *, void *, s128, s32, s32);
+State *win_memory_checked(Handle, void *, s32, void *);
 extern Figure D_003EDBD0[];
 extern u8 D_003EE030[], D_005136C0[], D_005136D0[], D_005136E8[];
 extern s128 D_00513710[], D_00513720[];
@@ -47,9 +47,9 @@ extern f32 D_00535280;
  * and after 70 steps all of them together, and the window goes away.
  */
 void WinProcFireScore(Handle window, s128 message, s32 kind, s128 value) {
-    switch (func_0024B140(&window, D_003EE030, message, kind, 4)) {
+    switch (win_message_id(&window, D_003EE030, message, kind, 4)) {
     case 2: {
-        State *state = func_00249FA0(WinAllocLocalMem(window, 0x80), D_005136C0, 0x991, D_005136D0);
+        State *state = win_memory_checked(WinAllocLocalMem(window, 0x80), D_005136C0, 0x991, D_005136D0);
 
         state->time = 0;
         state->offset = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
@@ -68,9 +68,9 @@ void WinProcFireScore(Handle window, s128 message, s32 kind, s128 value) {
         Figure *figure;
 
         state->time++;
-        func_00223480(D_005136E8, state->time);
+        debug_printf(D_005136E8, state->time);
         figure = &D_003EDBD0[state->figure];
-        D_00535280 = low_float(func_0020BE98(D_00513710[0], D_00513720[0], vec_set(40.0f, 0.0f, 0.0f, 0.0f)));
+        D_00535280 = low_float(dvt_send_read_value(D_00513710[0], D_00513720[0], vec_set(40.0f, 0.0f, 0.0f, 0.0f)));
         for (i = 0; figure->lines[i].from != -1; i++) {
             VecUnion from, to, length, at;
             f32 step, part;
@@ -90,7 +90,7 @@ void WinProcFireScore(Handle window, s128 message, s32 kind, s128 value) {
 
                     x -= 160.0f;
                     y -= 160.0f;
-                    func_0020E750(state->matrix, x, y);
+                    fire_score_update(state->matrix, x, y);
                 }
             }
         }

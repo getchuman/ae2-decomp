@@ -61,8 +61,8 @@ typedef struct {
     f32 radius;
 } Focus;
 
-f32 func_001A2D50(f32); /* the arc tangent */
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
+f32 float_atan(f32); /* the arc tangent */
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, u64);
 void func_002710C8(s32, s32, s128);
 extern Focus D_004D08F0;
 
@@ -76,7 +76,7 @@ static inline f32 angle_of(f32 z, f32 x) {
             angle = -1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / z);
+        angle = float_atan(x / z);
         if (z < 0.0f) {
             if (x < 0.0f) {
                 angle += -3.1415926f;
@@ -107,7 +107,7 @@ void func_00275BB8(Camera *self) {
 
         at.v = self->target.v;
         way.v = vec_with_length(vec_with_y(vec_sub(at.v, self->eye.v), 0.0f), 1.9999999f);
-        kind = func_001D3CE0(vec_add(self->eye.v, vec_with_length(way.v, extra)), vec_sub(self->eye.v, way.v), &hit.v, &normal.v, 5, 0);
+        kind = map_hit_line(vec_add(self->eye.v, vec_with_length(way.v, extra)), vec_sub(self->eye.v, way.v), &hit.v, &normal.v, 5, 0);
         if (kind == 0) {
             clear = 1;
             if (pulled) {
@@ -128,7 +128,7 @@ void func_00275BB8(Camera *self) {
                 break;
             }
             if (self->eye.f[1] < self->pos.f[1]) {
-                kind = func_001D3CE0(vec_with_y(self->eye.v, self->pos.f[1]), self->eye.v, &hit.v, &normal.v, 5, 0);
+                kind = map_hit_line(vec_with_y(self->eye.v, self->pos.f[1]), self->eye.v, &hit.v, &normal.v, 5, 0);
                 if (kind == 1) {
                     self->eye.f[1] = self->pos.f[1];
                 } else if (kind == 2) {

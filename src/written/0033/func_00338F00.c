@@ -3,16 +3,16 @@
 #include "mmi.h"
 
 #include "vu0.h"
-s128 func_001C9500(s128);
-void func_001DA890(s32, s128);
-void func_001DA8A0(s32, s128);
+s128 direction_from_angles(s128);
+void object_set_position(s32, s128);
+void object_set_direction(s32, s128);
 void func_001DA8D0(s32, s32);
-void func_00200470(s32, f32);
+void move_path_set_param(s32, f32);
 s128 func_00200518(s32);
 s128 func_002005E8(s32);
 void func_00338140(s32, s32, s32);
 void func_0033BE60(s32, s32);
-void func_00345D00(s32);
+void arr_unhide(s32);
 
 void func_00338F00(s32 arg0, s32 arg1) {
     f32 angle;
@@ -62,7 +62,7 @@ void func_00338F00(s32 arg0, s32 arg1) {
     M2C_FIELD(arg1, s32 *, 0x364) = 0;
     M2C_FIELD(arg1, s32 *, 0x36C) = 0;
     if ((sound >= 0) && (M2C_FIELD(arg1, s32 *, 0x2E0) == 0)) {
-        func_00345D00(sound);
+        arr_unhide(sound);
     }
     M2C_FIELD(arg1, s128 *, 0x230) = vec_unit_w();
     mat_identity((void *)(arg1 + 0x1B0));
@@ -76,18 +76,18 @@ void func_00338F00(s32 arg0, s32 arg1) {
         } else if (time >= 2.0f * limit) {
             time = 0.0f;
         }
-        func_00200470(path, time);
+        move_path_set_param(path, time);
         M2C_FIELD(arg1, s128 *, 0) = func_00200518(M2C_FIELD(arg1, s32 *, 0xBC));
         turn = func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC));
         direction = low_float(prot3w(turn));
         M2C_FIELD(arg1, s128 *, 0x10) = turn;
         M2C_FIELD(arg1, f32 *, 0x70) = direction;
-        forward = func_001C9500(func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC)));
+        forward = direction_from_angles(func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC)));
         M2C_FIELD(arg1, s128 *, 0x80) = pcpyld(prot3w(ppacw(1.0f, forward)), forward);
     }
     func_0033BE60(arg0, arg1);
     func_00338140(arg0, arg1, M2C_FIELD(arg1, s32 *, 0x3B4));
-    func_001DA890(arg0, M2C_FIELD(arg1, s128 *, 0));
-    func_001DA8A0(arg0, mat_apply((void *)arg1 + 0x170, vec_axis_z()));
+    object_set_position(arg0, M2C_FIELD(arg1, s128 *, 0));
+    object_set_direction(arg0, mat_apply((void *)arg1 + 0x170, vec_axis_z()));
     func_001DA8D0(arg0, M2C_FIELD(arg1, s32 *, 0x2CC));
 }

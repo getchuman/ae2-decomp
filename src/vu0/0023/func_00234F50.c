@@ -7,9 +7,9 @@
 void func_002344A0(s32);
 void func_002325E8(s32);
 void func_0022D108(s32);
-s32 func_00394048(s32, s32, s32);
+s32 sprintf(s32, s32, s32);
 void func_002331B0(s32, s32);
-Handle func_0024A150(void);
+Handle window_none(void);
 s32 func_002233D0(void);
 void WinCreate(s32, s32, s128, s128);
 s32 WinProcDanceApp(Handle *, s128, s32, s128);
@@ -51,7 +51,7 @@ void func_00234F50(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
     M2C_FIELD(arg0, s16 *, 0x2180) = 0;
-    func_00394048(arg0 + 0x2182, (s32) D_005354E8, 0);
+    sprintf(arg0 + 0x2182, (s32) D_005354E8, 0);
     func_002331B0(arg0, 0);
     M2C_FIELD(arg0, f32 *, 0x2284) = 1.0f;
     M2C_FIELD(arg0, s16 *, 0x2288) = 0;
@@ -61,7 +61,7 @@ void func_00234F50(s32 arg0) {
     M2C_FIELD(arg0, s16 *, 0x22A6) = 0;
     M2C_FIELD(arg0, s16 *, 0x22A8) = 0;
     M2C_FIELD(arg0, s16 *, 0x22AA) = 0;
-    h = func_0024A150();
+    h = window_none();
     copy_handle((s32 *) (arg0 + 0x2780), &h);
     if (func_002233D0() == 1) {
         Handle g;

@@ -8,9 +8,9 @@ int func_0037AA28(int, Track *);
 
 int func_00379058(Track *t)
 {
-    Bank *bank = func_00378A68(t->bank);
-    SoundState *s = func_00378A58();
-    Context *ctx = func_00378AC8();
+    Bank *bank = snd_bank(t->bank);
+    SoundState *s = snd_state();
+    Context *ctx = snd_context();
     int slot, index;
     Voice *v;
     u64 mask = 1;
@@ -32,7 +32,7 @@ int func_00379058(Track *t)
         return 0;
     }
     mask <<= index;
-    v = func_00378A08(index);
+    v = snd_voice(index);
     if ((u8)(ctx->program[15] & 1))
         v->flags |= 4;
     else
@@ -78,8 +78,8 @@ int func_00379058(Track *t)
     func_0037A9D8(index, ctx->program[2], ctx->event[1], (s8)ctx->program[3],
                   ctx->channels[t->channel * 16 + 0x1a], ctx->program[13], t->volume);
     func_0037AA28(index, t);
-    func_00378FC0(3, index, (bank->reserved + *(u16 *)(ctx->program + 4)) << bank->loaded, 0);
-    func_00378FC0(2, index, *(u16 *)(ctx->program + 6), *(u16 *)(ctx->program + 8));
+    snd_command(3, index, (bank->reserved + *(u16 *)(ctx->program + 4)) << bank->loaded, 0);
+    snd_command(2, index, *(u16 *)(ctx->program + 6), *(u16 *)(ctx->program + 8));
     if (t->flags & 0x1000)
         s->flags |= mask;
     else if (ctx->program[15] & 0x80)
@@ -89,7 +89,7 @@ int func_00379058(Track *t)
     s->start |= mask;
     if (ctx->program[15] & 2) {
         s->active |= mask;
-        func_00378FC0(50, 8, index, ctx->program[2]);
+        snd_command(50, 8, index, ctx->program[2]);
     } else {
         s->active &= ~mask;
     }

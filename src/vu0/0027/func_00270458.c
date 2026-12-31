@@ -2,15 +2,15 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-f32 func_001A2D50(f32);
-void func_001C9178(s32, f32);
-s32 func_0026F8E0(s32);
-void func_00270598(s32);
+#include "camera.h"
+f32 float_atan(f32);
+void mat_turn_y(s32, f32);
+s32 camera_index(s32);
+void camera_reset(s32);
 
-extern M2C_UNK D_004CBAF0[];
 
-static inline void func_001C9178_inline(s32 a0, f32 a1) {
-    func_001C9178(a0, a1);
+static inline void mat_turn_y_inline(s32 a0, f32 a1) {
+    mat_turn_y(a0, a1);
 }
 
 void func_00270458(s32 arg0, s128 arg1, f32 fparg0) {
@@ -28,13 +28,13 @@ void func_00270458(s32 arg0, s128 arg1, f32 fparg0) {
     f32 fparg0_ = fparg0;
     f32 tmp25;
     f32 var_f0;
-    void *temp_s1;
+    Camera *temp_s1;
     f32 var_f1;
     f32 var_f0x;
     u8 sp[0x40];
 
-    temp_s1 = (void *)D_004CBAF0 + (func_0026F8E0(arg0) * 0x270);
-    func_001C9178_inline((s32) sp, fparg0_);
+    temp_s1 = &D_004CBAF0[camera_index(arg0)];
+    mat_turn_y_inline((s32) sp, fparg0_);
     temp_v1_2_6_9_7 = mat_apply(sp, arg1_);
     tmp25 = low_float(pcpyud_a0(temp_v1_2_6_9_7));
     temp_f20 = -tmp25;
@@ -45,7 +45,7 @@ void func_00270458(s32 arg0, s128 arg1, f32 fparg0) {
             var_f1 = -1.5707963f;
         }
     } else {
-        var_f1 = func_001A2D50(temp_f21_3_7 / temp_f20);
+        var_f1 = float_atan(temp_f21_3_7 / temp_f20);
         if (0.0f > temp_f20) {
             if (0.0f > temp_f21_3_7) {
                 var_f0x = -3.1415926f;
@@ -56,7 +56,7 @@ void func_00270458(s32 arg0, s128 arg1, f32 fparg0) {
             }
         }
     }
-    M2C_MEMBER(temp_s1, f32 *, 0x218) = var_f1;
-    M2C_MEMBER(temp_s1, f32 *, 0x214) = var_f1;
-    func_00270598(arg0);
+    temp_s1->pitch = var_f1;
+    temp_s1->angle = var_f1;
+    camera_reset(arg0);
 }

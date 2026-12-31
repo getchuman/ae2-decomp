@@ -24,8 +24,8 @@ static inline s128 circle_next(s32 i) {
 }
 
 void func_001C8ED8(f32);
-s32 func_0034BE40(s128);
-s128 func_003533D0(s32);
+s32 texture_find(s128);
+s128 depth_list_texture(s32);
 
 extern s128 D_004FAEB0;
 
@@ -45,9 +45,9 @@ void func_001B0258(Ring *ring) {
         __asm__ volatile("sqc2 $vf1,%0" : "=m"(circle[i]));
     }
     CIRCLE[i] = *circle;
-    list = func_00352DE8(1);
-    packet = func_0034A510();
-    texture = func_003533D0(func_0034BE40(D_004FAEB0));
+    list = depth_list_get(1);
+    packet = frame_memory_begin();
+    texture = depth_list_texture(texture_find(D_004FAEB0));
     vu0_set_matrix((s128 *) 0x70003000);
     bottom_color = pextlb_0b(ring->bottom_color);
     bottom_color = pextlh_0b(bottom_color);
@@ -79,5 +79,5 @@ void func_001B0258(Ring *ring) {
             TRIANGLES_DRAW_TEXTURED(packet, texture, list, 0x302EC00000008000LL);
         }
     }
-    func_0034A520(packet);
+    frame_memory_end(packet);
 }

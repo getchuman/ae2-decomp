@@ -4,7 +4,7 @@
 #include "gs_packet.h"
 typedef volatile s32 vs32;
 s32 sceGsSyncPath(s32, s32);
-void func_0039CDA0(s32);
+void FlushCache(s32);
 extern s32 D_00535F38;
 
 s32 func_00350470(void) {
@@ -28,12 +28,12 @@ s32 func_00350470(void) {
     p[4].l[1] = n << 24;
     p[5].l[0] = 0xFFFFFFFF79006C00;
     p[5].l[1] = (s32) 0x87009400;
-    func_0039CDA0(0);
+    FlushCache(0);
     sceGsSyncPath(0, 0);
     *((vs32 *) 0x1000A020) = 6;
     *((vs32 *) 0x1000A010) = ((s32) p) & 0x0FFFFFFF;
     *((vs32 *) 0x1000E010) = 4;
-    func_0039CDA0(0);
+    FlushCache(0);
     *((vs32 *) 0x1000A000) = 0x101;
     sceGsSyncPath(0, 0);
     return n;

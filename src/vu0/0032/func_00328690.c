@@ -39,17 +39,17 @@ typedef struct {
     f32 unk460;
 } Camera;
 
-void func_001C9178(s128 *, f32);
-s128 func_001C9500(s128);
-s32 func_001DA650(s128);
-s128 func_001DA888(s32);
+void mat_turn_y(s128 *, f32);
+s128 direction_from_angles(s128);
+s32 object_find(s128);
+s128 object_position(s32);
 s128 func_002005E8(s32);
-s128 func_0026FB20(s32);
+s128 camera_eye(s32);
 void func_0026FFF8(s32, f32);
 void func_00270040(s32, f32);
 void func_00270088(s32, f32);
-void func_002700D0(s32, f32);
-s32 func_002C3208(void);
+void camera_set_view_angle(s32, f32);
+s32 player_first(void);
 s32 func_0033B780(s32);
 
 extern s32 D_00536710;
@@ -79,19 +79,19 @@ void func_00328690(s32 arg0, Camera *self) {
     }
     close = 0;
     self->unk3E8 = 0;
-    func_002700D0(self->id, self->unk460);
+    camera_set_view_angle(self->id, self->unk460);
     if (vec_is_nonzero(self->name)) {
-        s32 object = func_0033B780(func_001DA650(self->name));
+        s32 object = func_0033B780(object_find(self->name));
 
         if (object == 0) {
             return;
         }
-        target = func_001DA888(object);
+        target = object_position(object);
         point = vec_add_xyz(self->unk30, vec_scale(self->unk60, 30.0f));
         self->way = vec_sub_xyz(target, self->position);
     } else if (self->flags & 0x18) {
         if (self->flags & 0x10) {
-            way = func_001C9500(func_002005E8(self->path));
+            way = direction_from_angles(func_002005E8(self->path));
             target = vec_add_xyz(self->position, vec_scale(way, 30.0f));
             point = vec_add_xyz(self->unk30, vec_scale(self->unk60, 30.0f));
             self->way = way;
@@ -100,17 +100,17 @@ void func_00328690(s32 arg0, Camera *self) {
                 target = vec_add_xyz(self->unk30, vec_scale(self->unk60, 30.0f));
                 self->way = self->unk60;
             } else {
-                target = vec_add_xyz(self->position, vec_scale(func_001C9500(func_002005E8(self->path)), 30.0f));
+                target = vec_add_xyz(self->position, vec_scale(direction_from_angles(func_002005E8(self->path)), 30.0f));
                 self->way = self->unk60;
             }
             point = target;
         }
     } else if (self->flags & 0x60) {
-        target = M2C_FIELD(func_002C3208(), s128 *, 0x10);
+        target = M2C_FIELD(player_first(), s128 *, 0x10);
         point = target;
         self->way = self->unk60;
     } else {
-        target = M2C_FIELD(func_002C3208(), s128 *, 0x10);
+        target = M2C_FIELD(player_first(), s128 *, 0x10);
         point = target;
         if (self->path == 0) {
             self->way = self->unk80;
@@ -119,12 +119,12 @@ void func_00328690(s32 arg0, Camera *self) {
         }
     }
     if (!(self->flags & 2)) {
-        way = vec_sub_xyz(point, func_0026FB20(-2));
+        way = vec_sub_xyz(point, camera_eye(-2));
         turn = angle_of(self->unk60) - angle_of(way);
     } else {
         s128 offset;
 
-        way = vec_sub_xyz(point, func_0026FB20(-2));
+        way = vec_sub_xyz(point, camera_eye(-2));
         offset = vec_sub_xyz(point, self->unk30);
         turn = angle_of(way) - angle_of(offset);
     }
@@ -146,7 +146,7 @@ void func_00328690(s32 arg0, Camera *self) {
             if (rest < 0.0f) {
                 limit = -limit;
             }
-            func_001C9178(matrix, limit);
+            mat_turn_y(matrix, limit);
             point = mat_apply(matrix, self->way);
             way = vec_add_xyz(vec_scale(point, vec_x(vec_length(way))), self->position);
             target = vec_set(low_float(way), low_float(prot3w(target)), low_float(pcpyud_a0(way)), 1.0f);

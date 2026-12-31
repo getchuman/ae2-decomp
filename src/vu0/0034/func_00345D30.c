@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-void func_00345CA0(s32);
+void arr_hide(s32);
 extern M2C_UNK D_005E12A0[];
 
 s32 func_00345D30(s128 arg0) {
@@ -20,7 +20,7 @@ s32 func_00345D30(s128 arg0) {
     for (var_s2 = 0; var_s2 < 0xBE; var_s2 += 1) {
         if ((M2C_FIELD(var_s3, s32 *, 0x10) != 0) && (vec_equal(var_s1, pand(var_s0, M2C_FIELD(var_s3, s128 *, 0))) != 0)) {
             var_s4 += 1;
-            func_00345CA0(var_s2);
+            arr_hide(var_s2);
         }
         var_s3 = (s8 *)((s8 *)var_s3 + 0x90);
     }

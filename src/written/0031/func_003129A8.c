@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-void func_001C93B8(s32, s128);
+void mat_from_angles(s32, s128);
 void func_001DBA28(s32, s32);
 
 void func_003129A8(s32 arg0, s128 arg1, s128 arg2) {
@@ -31,7 +31,7 @@ void func_003129A8(s32 arg0, s128 arg1, s128 arg2) {
         __asm__ volatile("qmfc2 %0,$vf2" : "=r"(w));
         m[3] = w;
     }
-    func_001C93B8(0x70003250, arg2);
+    mat_from_angles(0x70003250, arg2);
     mat_mul((void *)0x70003210, (void *)0x70003210, (void *)0x70003250);
     if ((M2C_MEMBER(arg0, f32 *, 0x3E0) != 0.0f)) {
         if ((M2C_MEMBER(arg0, s32 *, 0x2BC) & 0x10)) {

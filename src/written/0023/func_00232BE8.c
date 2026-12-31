@@ -17,7 +17,7 @@ typedef struct {
     f32 unk108;
 } Meter;
 
-void func_001B8820(s32, s32);
+void channel_set_tempo(s32, s32);
 
 static inline s32 count_of(Timer *timer) {
     return timer->b;
@@ -42,9 +42,9 @@ void func_00232BE8(Meter *self) {
     }
     if (self->unk10 == 4 || self->unk10 == 2) {
         if (self->unk7C == 1) {
-            func_001B8820(1, self->unk1C);
+            channel_set_tempo(1, self->unk1C);
         } else {
-            func_001B8820(1, self->unk108);
+            channel_set_tempo(1, self->unk108);
         }
     }
 }

@@ -36,5 +36,5 @@ typedef struct {
 } Work;
 
 extern Item D_00601470[];
-void func_00342D70(Work *);
+void motion_pose(Work *);
 #endif

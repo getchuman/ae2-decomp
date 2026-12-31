@@ -76,26 +76,26 @@ s32 sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 f32 func_001AEFD0(void);
 void func_001B5228(void);
-s32 func_001B5470(void *, s32);
-void func_001B5630(s32);
-void func_001B5660(void *, void *, s32);
+s32 save_make(void *, s32);
+void save_make_free(s32);
+void save_read(void *, void *, s32);
 void func_001BB020(void);
-Handle func_00218DB8(s128);
-Answer *func_00218E88(Handle);
-void func_00218ED0(Handle);
-void func_00221A20(void *, s32);
-void func_00223480(const char *, ...);
+Handle mc_command_send_command(s128);
+Answer *mc_command_send_sync(Handle);
+void mc_command_kill(Handle);
+void memory_clear(void *, s32);
+void debug_printf(const char *, ...);
 Handle func_00249DA0(s32, const char *);
-s32 func_00249F10(Handle);
-void *func_00249FA0(Handle, const char *, s32, const char *);
+s32 window_exists(Handle);
+void *win_memory_checked(Handle, const char *, s32, const char *);
 void func_0024A048(Handle);
-void func_0024A138(Handle *);
-Handle func_0024A150(void);
-s32 func_0024A170(s128);
-s32 func_0024B140(Handle *, void *, s128, s32, s32);
+void window_clear(Handle *);
+Handle window_none(void);
+s32 window_is_none(s128);
+s32 win_message_id(Handle *, void *, s128, s32, s32);
 s32 func_003776B0(s32); /* sceMcClose, a guess */
 s32 func_003778D0(s32, void *, s32); /* sceMcRead, a guess */
-s32 func_00377D18(s32, s32, s32 *, s32 *, s32 *); /* sceMcGetInfo, a guess */
+s32 sceMcGetInfo(s32, s32, s32 *, s32 *, s32 *);
 extern System D_003E0660;
 extern f32 D_003E0690[];
 extern s8 D_003E1830[];
@@ -107,16 +107,16 @@ extern const char D_00514220[], D_00514478[], D_00514540[], D_00514558[], D_0051
     D_005352D8[], D_005352E0[];
 
 /* Together with the function after it: alone, the assembler of the time writes a wrong first word for the jump table there. */
-void func_00217498(void) {
-    if (func_0024A170(D_00555700[0]) == 0) {
+void mem_card_load_send_close(void) {
+    if (window_is_none(D_00555700[0]) == 0) {
         WinPostMsg((s32) (void *)D_00555700, D_00514530[0], 6, 0);
     }
 }
 
 s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
-    switch (func_0024B140(&window, D_003EE780, message, kind, 5)) {
+    switch (win_message_id(&window, D_003EE780, message, kind, 5)) {
     case 2: {
-        State *self = func_00249FA0(WinAllocLocalMem(window, sizeof(State)), D_00514478, 0x51A, D_00514540);
+        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, 0x51A, D_00514540);
 
         self->step = 100;
         self->is_busy = 1;
@@ -126,7 +126,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
         self->file = -1;
         self->opened = -1;
         self->unk8C = self->unk74 = self->result = self->type = self->free = self->formatted = self->unk88 = 0;
-        func_00221A20(&self->answer, sizeof(Answer));
+        memory_clear(&self->answer, sizeof(Answer));
         self->answer.failed = 1;
         self->answer.file = -1;
         self->answer.unk8 = 0;
@@ -139,11 +139,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
         self->answer.unk14 = 0;
         self->answer.unk16 = 0;
         self->answer.unk18 = 0;
-        func_0024A138(&self->answer.data);
-        func_0024A138(&self->window);
-        func_0024A138(&self->save);
+        window_clear(&self->answer.data);
+        window_clear(&self->window);
+        window_clear(&self->save);
         self->job = 0;
-        self->system = func_0024A150();
+        self->system = window_none();
         self->slot = 0;
         break;
     }
@@ -222,23 +222,23 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
         VecUnion msg;
 
         if (++self->time >= 100) {
-            func_00223480(D_00514558, self->time, self->command, self->from);
+            debug_printf(D_00514558, self->time, self->command, self->from);
         }
         switch (self->command) {
         case 512: {
             switch (self->step) {
             case 100:
                 self->system = func_00249DA0(0x800, D_005352D8);
-                func_00221A20(func_00249FA0(self->system, D_00514478, 0x5B9, D_00514540), 0x800);
+                memory_clear(win_memory_checked(self->system, D_00514478, 0x5B9, D_00514540), 0x800);
                 msg.w[0] = 0x1F7;
                 msg.w[1] = (s32) self->name;
                 msg.w[2] = 3;
                 msg.w[3] = 0;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 103;
                 break;
             case 103: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -247,12 +247,12 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
             case 105:
-                if (func_003778D0(self->opened, func_00249FA0(self->system, D_00514478, 0x5DD, D_00514540), 0x800) == 0) {
+                if (func_003778D0(self->opened, win_memory_checked(self->system, D_00514478, 0x5DD, D_00514540), 0x800) == 0) {
                     self->step = 107;
                 } else {
                     self->step = 197;
@@ -286,7 +286,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 }
                 break;
             case 109: {
-                System *system = func_00249FA0(self->system, D_00514478, 0x607, D_00514540);
+                System *system = win_memory_checked(self->system, D_00514478, 0x607, D_00514540);
 
                 D_003E43D0.flags[0] |= system->flags[0];
                 D_003E43D0.flags[1] |= system->flags[1];
@@ -338,11 +338,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             case 125:
                 msg.w[0] = 0x1F8;
                 msg.w[1] = self->opened;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 126;
                 break;
             case 126: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -350,7 +350,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -374,11 +374,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 msg.w[1] = (s32) self->name;
                 msg.w[2] = 2;
                 msg.w[3] = 0;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 103;
                 break;
             case 103: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -387,7 +387,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -396,7 +396,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
 
                 if (self->kind == 100) {
                     D_003E0660.count++;
-                    self->job = func_001B5470(&D_003E0660, 1);
+                    self->job = save_make(&D_003E0660, 1);
                     failed = sceMcWrite(self->opened, (void *) self->job, 0x503C);
                 } else if (self->kind == 101) {
                     if (D_003E1830[0] != 0) {
@@ -449,11 +449,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             case 109:
                 msg.w[0] = 0x1F8;
                 msg.w[1] = self->opened;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 111;
                 break;
             case 111: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -461,7 +461,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -487,21 +487,21 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 sprintf(name, D_005352C8, D_00514220, D_005352D0);
                 msg.w[0] = 0x1F9;
                 msg.w[1] = (s32) name;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 103;
                 if (self->command == 508) {
                     func_001B5228();
                 }
                 break;
             case 103: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
                         System *system, *to;
 
                         self->step = 191;
-                        system = func_00249FA0(answer->data, D_00514478, 0x740, D_00514540);
+                        system = win_memory_checked(answer->data, D_00514478, 0x740, D_00514540);
                         to = NULL;
                         if (self->command == 508) {
                             to = &D_003E43D0;
@@ -515,7 +515,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -538,20 +538,20 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 sprintf(name, D_005352C8, D_00514220, D_00514220);
                 msg.w[0] = 0x1F9;
                 msg.w[1] = (s32) name;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 103;
                 break;
             case 103: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
                         self->step = 191;
-                        *(System *) D_003E1830 = *(System *) func_00249FA0(answer->data, D_00514478, 0x787, D_00514540);
+                        *(System *) D_003E1830 = *(System *) win_memory_checked(answer->data, D_00514478, 0x787, D_00514540);
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -573,11 +573,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 msg.w[1] = (s32) self->name;
                 msg.w[2] = 1;
                 msg.w[3] = 0;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 103;
                 break;
             case 103: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -586,7 +586,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -594,7 +594,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 s32 failed;
 
                 self->save = func_00249DA0(0x503C, D_005352E0);
-                failed = func_003778D0(self->opened, func_00249FA0(self->save, D_00514478, 0x7CE, D_00514540), 0x503C);
+                failed = func_003778D0(self->opened, win_memory_checked(self->save, D_00514478, 0x7CE, D_00514540), 0x503C);
                 if (failed == 0) {
                     self->step = 107;
                 } else if (failed != -200 && failed != -100) {
@@ -639,11 +639,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             case 109:
                 msg.w[0] = 0x1F8;
                 msg.w[1] = self->opened;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 111;
                 break;
             case 111: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -651,7 +651,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -664,7 +664,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             case 197:
                 self->is_busy = 0;
                 self->answer.failed = 1;
-                self->answer.data = func_0024A150();
+                self->answer.data = window_none();
                 self->answer.size = 0;
                 break;
             }
@@ -776,11 +776,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
         case 507: {
             switch (self->step) {
             case 100:
-                self->window = func_00218DB8(vec_words(501, 0, 0, 0));
+                self->window = mc_command_send_command(vec_words(501, 0, 0, 0));
                 self->step = 103;
                 break;
             case 103: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -793,7 +793,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -815,11 +815,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
 
             switch (self->step) {
             case 100:
-                self->window = func_00218DB8(vec_words(501, 0, 0, 0));
+                self->window = mc_command_send_command(vec_words(501, 0, 0, 0));
                 self->step = 103;
                 break;
             case 103: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -827,7 +827,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 107;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -841,11 +841,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 sprintf(name, D_005352C8, D_00514220, D_00514220);
                 msg.w[0] = 0x1F9;
                 msg.w[1] = (s32) name;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 111;
                 break;
             case 111: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -853,7 +853,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -861,11 +861,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 sprintf(name2, D_005352C8, D_00514220, D_00514588);
                 msg.w[0] = 0x1F9;
                 msg.w[1] = (s32) name2;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 113;
                 break;
             case 113: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
@@ -873,16 +873,16 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
             case 114:
-                self->window = func_00218DB8(vec_words(509, 0, 0, 0x762));
+                self->window = mc_command_send_command(vec_words(509, 0, 0, 0x762));
                 self->step = 115;
                 break;
             case 115: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 1) {
@@ -890,7 +890,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 116;
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -898,20 +898,20 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 sprintf(name3, D_00514598, D_00514220, D_005145A8, self->slot);
                 msg.w[0] = 0x1F9;
                 msg.w[1] = (s32) name3;
-                self->window = func_00218DB8(msg.v);
+                self->window = mc_command_send_command(msg.v);
                 self->step = 117;
                 break;
             case 117: {
-                Answer *answer = func_00218E88(self->window);
+                Answer *answer = mc_command_send_sync(self->window);
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
-                        void *data = func_00249FA0(answer->data, D_00514478, 0x97C, D_00514540);
+                        void *data = win_memory_checked(answer->data, D_00514478, 0x97C, D_00514540);
 
                         if (self->slot == 0) {
-                            func_001B5660(data, &D_003E2030[0], 1);
+                            save_read(data, &D_003E2030[0], 1);
                         } else {
-                            func_001B5660(data, &D_003E2030[self->slot], 0);
+                            save_read(data, &D_003E2030[self->slot], 0);
                         }
                         self->slot++;
                         if (self->slot < 4) {
@@ -922,11 +922,11 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                     } else {
                         self->step = 197;
                     }
-                    if (func_00249F10(answer->data)) {
+                    if (window_exists(answer->data)) {
                         func_0024A048(answer->data);
-                        answer->data = func_0024A150();
+                        answer->data = window_none();
                     }
-                    func_00218ED0(self->window);
+                    mc_command_kill(self->window);
                 }
                 break;
             }
@@ -949,7 +949,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             switch (self->step) {
             case 100:
                 self->free = 0;
-                if (func_00377D18(0, 0, &self->type, &self->formatted, &self->free) != 0) {
+                if (sceMcGetInfo(0, 0, &self->type, &self->formatted, &self->free) != 0) {
                     return 0;
                 }
                 self->step = 103;
@@ -991,7 +991,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             switch (self->step) {
             case 100:
                 self->free = 0;
-                if (func_00377D18(0, 0, &self->type, &self->formatted, &self->free) != 0) {
+                if (sceMcGetInfo(0, 0, &self->type, &self->formatted, &self->free) != 0) {
                     return 0;
                 }
                 self->step = 103;
@@ -1062,13 +1062,13 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
         State *self = WinGetLocalMem(window);
 
         if (self->job != 0) {
-            func_001B5630(self->job);
+            save_make_free(self->job);
         }
         if (self->is_busy != 1) {
-            if (func_00249F10(self->system)) {
+            if (window_exists(self->system)) {
                 func_0024A048(self->system);
             }
-            if (func_00249F10(self->window) != 1 && func_00249F10(self->save) == 1) {
+            if (window_exists(self->window) != 1 && window_exists(self->save) == 1) {
                 func_0024A048(self->save);
             }
         }

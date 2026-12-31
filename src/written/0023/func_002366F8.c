@@ -5,7 +5,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 
-s128 func_0024C608(void *);
+s128 window_rect(void *);
 Sprite *func_0024C958(void *, void *);
 
 extern M2C_UNK D_0048BD90[];
@@ -21,7 +21,7 @@ void func_002366F8(void *arg0, void *arg1) {
 
     handle = arg0 + 0x10;
     sprite = func_0024C958(handle, M2C_FIELD(arg1, void **, 0));
-    base = func_0024C608(handle);
+    base = window_rect(handle);
     position.v = base;
     position.v = vec_add(base, M2C_FIELD((void *)D_0048BD90, s128 *, 0));
     intensity = float_min(128.0f, M2C_FIELD(arg0, f32 *, 0x50) * 3.0f);

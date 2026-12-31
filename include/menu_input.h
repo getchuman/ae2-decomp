@@ -4,8 +4,8 @@
 #include "common.h"
 #include "mmi.h"
 
-void func_001B79C0(s32);
-f32 func_001A2D50(f32);
+void sound_play(s32);
+f32 float_atan(f32);
 
 typedef struct {
     s32 buttons;
@@ -36,7 +36,7 @@ static inline f32 menu_stick_angle(s128 stick) {
             angle = -1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / negY);
+        angle = float_atan(x / negY);
         if (negY < 0.0f) {
             if (x < 0.0f) {
                 offset = -3.1415926f;

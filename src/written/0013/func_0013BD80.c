@@ -5,8 +5,8 @@
 #include "float_minmax.h"
 #include "vu0.h"
 extern float fabsf(float);
-s128 func_0017C378(s128, s128);
-f32 func_0017C480(s128, s128);
+s128 direction_between(s128, s128);
+f32 distance_between(s128, s128);
 
 void func_0013BD80(s32 arg0) {
     f32 distance;
@@ -83,14 +83,14 @@ void func_0013BD80(s32 arg0) {
             M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x64);
         }
     }
-    if (!(func_0017C480(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x50)) > 5.0f)) {
+    if (!(distance_between(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x50)) > 5.0f)) {
         M2C_FIELD(arg0, s32 *, 0x74) = 0;
         M2C_FIELD(arg0, s128 *, 0x10) = M2C_FIELD(arg0, s128 *, 0x50);
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x74) != 0) {
-        direction = func_0017C378(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x50));
-        distance = func_0017C480(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x50));
+        direction = direction_between(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x50));
+        distance = distance_between(M2C_FIELD(arg0, s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x50));
         speed = 16.0f;
         if (!(distance > 200.0f)) {
             speed = 8.0f;

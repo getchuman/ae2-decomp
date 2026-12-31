@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 extern M2C_UNK D_003E0210[];
 
 f32 func_00336338(s32 arg0) {
@@ -23,7 +23,7 @@ f32 func_00336338(s32 arg0) {
             var_f1 = -1.5707963f;
         }
     } else {
-        var_f1 = func_001A2D50(var_f21 / var_f20);
+        var_f1 = float_atan(var_f21 / var_f20);
         if (var_f20 < 0.0f) {
             if (var_f21 < 0.0f) {
                 var_f0 = -3.1415926f;

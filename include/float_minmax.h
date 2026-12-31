@@ -5,7 +5,7 @@
 /* matching device: the absolute value with abs.s in inline assembly. The compiler can produce abs.s by itself (fabsf), but then it
    loads the constant of a comparison before it. The game loads the constant after abs.s in 90 places and before it in 12, so the
    original probably did the same as here; that is an inference. It has to be volatile: without, as many drafts get worse as
-   better (22 and 22), with it 47 get better and 12 worse. Use fabsf where that matches. func_001539B8 */
+   better (22 and 22), with it 47 get better and 12 worse. Use fabsf where that matches. bossrobo_step */
 static inline f32 float_abs(f32 x) {
     __asm__ volatile("abs.s %0,%1" : "=f"(x) : "f"(x));
     return x;
@@ -22,7 +22,7 @@ static inline f32 float_max(f32 a, f32 b) {
     __asm__ volatile("max.s %0,%0,%1" : "=f"(a) : "f"(b), "0"(a));
     return a;
 }
-/* x limited to low..high. A helper of its own: the game loads both limits before the first of the two instructions. func_001AD7C0 */
+/* x limited to low..high. A helper of its own: the game loads both limits before the first of the two instructions. stick_dead_zone */
 static inline f32 float_clamp(f32 x, f32 low, f32 high) {
     __asm__ volatile("max.s %0,%0,%1" : "=f"(x) : "f"(low), "0"(x));
     __asm__ volatile("min.s %0,%0,%1" : "=f"(x) : "f"(high), "0"(x));
@@ -32,7 +32,7 @@ static inline f32 float_clamp(f32 x, f32 low, f32 high) {
 /* matching device: the remainder of x / n, with the sign of x. In 175 places the game has exactly these five instructions next to each
    other, with the result in a register of its own. The compiler never makes this from C: its cast to a whole number goes
    through a general register, and it puts two nop before div.s. So inline assembly in the original is an inference.
-   It is volatile because 20 drafts get better with it and 3 worse. func_0033BE20, func_00272210 */
+   It is volatile because 20 drafts get better with it and 3 worse. func_0033BE20, camera_shake_update */
 static inline f32 float_mod(f32 x, f32 n) {
     f32 r;
 
@@ -66,7 +66,7 @@ static inline f32 float_sqrt_own(f32 x) {
 
 /* The smaller or larger of two whole numbers. The compiler makes slt and movn from a comparison, never pminw; its built-in
    functions for these instructions add moves that the game does not have. In the 233 uses the 128-bit result is in a register
-   of its own, and the result is not in the register of an operand. func_001C7BB0, func_002890A0 */
+   of its own, and the result is not in the register of an operand. vibrations_read, pachinko_shoot */
 static inline s32 int_min(s32 a, s32 b) {
     s32 r;
     s128 wide;

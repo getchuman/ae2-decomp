@@ -44,7 +44,7 @@ extern const u32 D_004E2AE8[];
 extern const char D_00529C88[], D_005298A8[];
 int sprintf(char *, const char *, ...);
 void func_00370C48(Decoder *, const char *);
-void func_00376708(Decoder *, Picture *);
+void _sceMpegCscStoreRefImage(Decoder *, Picture *);
 void _cpr8(Decoder *, Picture *);
 void func_00375B78(Decoder *);
 
@@ -116,7 +116,7 @@ void _dispRefImage(Decoder *s, Picture *p, int field)
     s->vertical[2] = p->vertical[2];
     if (func_00375868(s, p) && p->decoded == 1) {
         if (s->convertColor)
-            func_00376708(s, p);
+            _sceMpegCscStoreRefImage(s, p);
         else
             _cpr8(s, p);
         func_00375B78(s);
@@ -152,7 +152,7 @@ void _dispRefImageField(Decoder *s, Picture *top, Picture *bottom, int field)
     if (func_00375868(s, top) && top->decoded == 1 && bottom->decoded == 1) {
         top->mbHeight <<= 1;
         if (s->convertColor)
-            func_00376708(s, top);
+            _sceMpegCscStoreRefImage(s, top);
         else
             _cpr8(s, top);
         top->mbHeight >>= 1;

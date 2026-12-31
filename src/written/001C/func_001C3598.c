@@ -19,7 +19,7 @@ typedef struct {
     s32 cells[ROWS][COLUMNS];
 } Cells;
 
-s32 func_003458C8(s128, Matrix *);
+s32 arr_add_matrix(s128, Matrix *);
 
 static inline s128 along_x(f32 x) {
     s128 r;
@@ -52,7 +52,7 @@ void func_001C3598(Grid *grid, f32 height) {
         matrix_push();
         matrix_translate(along_x(-half_width));
         for (col = 0; col < COLUMNS; col++) {
-            view->cells[row][col] = func_003458C8(grid->name, matrix_top());
+            view->cells[row][col] = arr_add_matrix(grid->name, matrix_top());
             matrix_translate(along_x(SIZE));
         }
         matrix_pop();

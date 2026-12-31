@@ -3,14 +3,14 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+#include "game.h"
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 
-extern M2C_UNK D_003B20A0[];
 extern M2C_UNK D_00521EB0[];
 
-static inline s32 func_0034BE98_inline(s32 a0) {
-    return func_0034BE98(a0);
+static inline s32 texture_find_text_inline(s32 a0) {
+    return texture_find_text(a0);
 }
 
 void func_002F6E80(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, s128 arg1, s32 arg2) {
@@ -56,10 +56,10 @@ void func_002F6E80(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
         var_s4 = var_s2_4 % 5;
         var_s3 = var_s2_4 / 5;
         block_9:
-        temp_v0 = func_0018A3F8(0);
+        temp_v0 = sprite_new(0);
         temp_v0->unk8 = sp0_6_7;
         temp_v0->unk4 = 1;
-        temp_v0->unkC = func_0034BE98_inline((s32) ((void *) D_00521EB0));
+        temp_v0->unkC = texture_find_text_inline((s32) ((void *) D_00521EB0));
         set_colors(temp_v0, arg1);
         temp_v0->unk84 = 0xC0;
         temp_v0->unk80 = (s16) (var_s4 * 0xC0);
@@ -67,7 +67,7 @@ void func_002F6E80(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
         temp_v0->unk82 = (s16) (var_s3 * 0xC0);
         tmp74 = vec_set(var_f20_8, fparg1, 0.0f, 0.0f);
         ((VecUnion *) (&temp_v0->unk10))->v = tmp74;
-        tmp15 = M2C_MEMBER((void *) D_003B20A0, f32 *, 0xC4);
+        tmp15 = D_003B20A0.width_ratio;
         tmp68 = vec_set(fparg2 / tmp15, fparg3, 0.0f, 0.0f);
         ((VecUnion *) (&temp_v0->unk30))->v = tmp68;
         tmp28 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);

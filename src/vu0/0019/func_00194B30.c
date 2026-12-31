@@ -4,7 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 
 static inline void set_uv(Sprite *sprite, s16 u, s16 v, s16 width, s16 height) {
     sprite->unk80 = u;
@@ -22,7 +22,7 @@ void func_00194B30(s128 rect, s128 color, s128 frame, s32 texture, s32 depth) {
         Sprite *sprite;
 
         outer.v = vec_add(rect, vec_set(-0.00390625f, -0.0044642855f, 0.0078125f, 0.008928571f));
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = depth - 5;
         sprite->unkC = -1;
@@ -34,7 +34,7 @@ void func_00194B30(s128 rect, s128 color, s128 frame, s32 texture, s32 depth) {
     if (texture < 0) {
         Sprite *sprite;
 
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = depth - 4;
         sprite->unkC = texture;
@@ -57,7 +57,7 @@ void func_00194B30(s128 rect, s128 color, s128 frame, s32 texture, s32 depth) {
             for (j = 0; j < 4; j++, n++) {
                 VecUnion *place, *size, *centre;
 
-                tiles[n] = func_0018A3F8(0);
+                tiles[n] = sprite_new(0);
                 tiles[n]->unk4 = 1;
                 tiles[n]->unk8 = depth - 4;
                 tiles[n]->unk70 = 0x44;

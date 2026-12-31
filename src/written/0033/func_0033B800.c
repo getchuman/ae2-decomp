@@ -8,9 +8,9 @@
 
 void func_001B9958(s32, f32, f32);
 void func_001B99E0(s32, f32, f32);
-s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
-s128 func_001DA888(s32);
-s128 func_001DA898(s32);
+s32 map_hit_line(s128, s128, s32, s32, s32, u64);
+s128 object_position(s32);
+s128 object_direction(s32);
 s32 func_001DA978(s32);
 s128 func_00335718(s128, s128, s128);
 s32 func_003357A8(s32, s128);
@@ -21,10 +21,10 @@ void func_0033B800(s32 object, s32 kind, f32 width, f32 depth, f32 range) {
     s128 origin, direction, end;
     f32 fade;
 
-    origin = func_001DA888(object);
-    direction = func_001DA898(object);
+    origin = object_position(object);
+    direction = object_direction(object);
     end = vec_add_xyz(origin, vec_with_y((s128) 0, -300.0f));
-    if (func_001D3CE0(origin, end, (s32) &hit[0], (s32) &hit[1], 1, (u32) func_001DA978(object)) != 2) {
+    if (map_hit_line(origin, end, (s32) &hit[0], (s32) &hit[1], 1, (u32) func_001DA978(object)) != 2) {
         return;
     }
     hit[0] = vec_add_xyz(hit[0], vec_scale(hit[1], 0.49999998f));

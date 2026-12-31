@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "sprite.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -24,8 +25,8 @@ typedef struct {
     f32 unkC4;
 } ScreenState;
 
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE40(s128);
+Sprite *sprite_new(s32);
+s32 texture_find(s128);
 
 static inline void set_ends(Sprite *sprite, s128 from, s128 to) {
     ((VecUnion *) &sprite->unk10)->v = from;
@@ -64,7 +65,7 @@ void func_002FDCA0(Scene *self) {
     clear = 0xFFFFFF;
     white = alpha | clear;
 
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 1;
     sprite->unk70 = 0x46;
@@ -77,7 +78,7 @@ void func_002FDCA0(Scene *self) {
     ((VecUnion *) &sprite->unk30)->v = vec_set(1.0f / ((ScreenState *) &D_003B20A0)->unkC4, 0.3f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
 
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 1;
     sprite->unk70 = 0x46;
@@ -104,10 +105,10 @@ void func_002FDCA0(Scene *self) {
         }
         right = left + 2.0f;
 
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 2;
-        sprite->unkC = func_0034BE40(self->panorama->texture);
+        sprite->unkC = texture_find(self->panorama->texture);
         sprite->color[0] = faded;
         sprite->color[1] = faded;
         sprite->color[2] = grey;
@@ -118,10 +119,10 @@ void func_002FDCA0(Scene *self) {
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         y += 0.15f;
 
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 2;
-        sprite->unkC = func_0034BE40(self->panorama->texture);
+        sprite->unkC = texture_find(self->panorama->texture);
         sprite->color[0] = grey;
         sprite->color[1] = grey;
         sprite->color[2] = grey;
@@ -131,10 +132,10 @@ void func_002FDCA0(Scene *self) {
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         y += 0.3f;
 
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 2;
-        sprite->unkC = func_0034BE40(self->panorama->texture);
+        sprite->unkC = texture_find(self->panorama->texture);
         sprite->color[0] = grey;
         sprite->color[1] = grey;
         sprite->color[2] = faded;

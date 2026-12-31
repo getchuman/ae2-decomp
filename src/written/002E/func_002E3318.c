@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "script_stack.h"
 #include "vu0.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -59,9 +60,9 @@ typedef struct {
     s32 unk4[0x23];
 } Pad;
 
-s128 func_001B79C0(s32);
-s32 func_00281290(s128, s128);
-s32 func_002812C0(s128, s128, s128, f32);
+s128 sound_play(s32);
+s32 effect_make(s128, s128);
+s32 effect_make_turned(s128, s128, s128, f32);
 void func_002EA278(Player *, State *);
 void func_002EA358(Input *);
 void func_002EA360(Player *, Input *);
@@ -99,9 +100,9 @@ s32 func_002E3318(Player *player, Input *input, Motion *motion, State *state) {
         input->buttons &= ~0xE;
         body->flags &= ~4;
         func_00318388(10);
-        func_001B79C0(0x1050);
-        func_001B79C0(0x1048);
-        func_001B79C0(0x172);
+        sound_play(0x1050);
+        sound_play(0x1048);
+        sound_play(0x172);
         func_002F9FF0(2);
         func_002EA358(input);
         player->stopped = 0;
@@ -121,12 +122,12 @@ s32 func_002E3318(Player *player, Input *input, Motion *motion, State *state) {
                 s128 step = vec_mul(input->ahead, vec_set(speed, 0.0f, speed, 1.0f));
 
                 input->step = vec_add(input->step, step);
-                if (input->pos.f[1] <= 0.0f && !(D_003B20A0.unk44 & 1)) {
+                if (input->pos.f[1] <= 0.0f && !(D_003B20A0.frame & 1)) {
                     if (random_below(2) != 0) {
-                        func_00281290(D_00521680[0], input->pos.v);
+                        effect_make(D_00521680[0], input->pos.v);
                     }
-                    func_002812C0(D_00521690[0], input->pos.v, (s128) 0, 0.6f);
-                    func_00281290(D_005216A0[0], input->pos.v);
+                    effect_make_turned(D_00521690[0], input->pos.v, (s128) 0, 0.6f);
+                    effect_make(D_005216A0[0], input->pos.v);
                 }
             } else {
                 player->speed = 0.0f;

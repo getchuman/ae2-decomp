@@ -3,11 +3,11 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_001383B8(s32);
-void func_00138408(s32, s128);
-f32 func_00138500(s32, s128);
+s128 boss_place(s32);
+void boss_set_place(s32, s128);
+f32 boss_distance_to(s32, s128);
 void func_00138FA8(s32, s32);
-s32 func_001397C8(s32, s128, f32);
+s32 boss_turn_toward(s32, s128, f32);
 void func_00139858(s32, s128, f32, s32);
 s32 func_00139998(s32);
 void func_001785C8(s32, f32, f32, f32);
@@ -31,16 +31,16 @@ void func_00178440(s32 arg0) {
         temp_f13 = M2C_FIELD(var_s1, f32 *, 0x6C) + (sinf(var_f20 * 0.7333f) * M2C_FIELD(var_s1, f32 *, 0x70));
         var_s0 = func_0017A328(M2C_FIELD((void *)D_004F6870, s128 *, 0), var_f20, temp_f13, temp_f13 * M2C_FIELD(var_s1, f32 *, 0x74));
         var_s0 = vec_with_y(var_s0, M2C_FIELD(var_s1, f32 *, 0x5C));
-        if (func_00138500(var_s2, var_s0) >= 10.0f) {
+        if (boss_distance_to(var_s2, var_s0) >= 10.0f) {
             func_00139858(var_s2, var_s0, M2C_FIELD(var_s1, f32 *, 0x68), 0);
             func_00138FA8(var_s2, 0);
         } else {
-            func_00138408(var_s2, var_s0);
+            boss_set_place(var_s2, var_s0);
             func_001785C8(var_s1, M2C_FIELD(var_s1, f32 *, 0x5C), M2C_FIELD(var_s1, f32 *, 0x60), M2C_FIELD(var_s1, f32 *, 0x64));
         }
         M2C_FIELD(var_s1, f32 *, 0x544) = (f32) (M2C_FIELD(var_s1, f32 *, 0x544) + M2C_FIELD(var_s1, f32 *, 0x68));
     } else {
         func_001785C8(var_s1, M2C_FIELD(var_s1, f32 *, 0x5C), M2C_FIELD(var_s1, f32 *, 0x60) * 0.5f, M2C_FIELD(var_s1, f32 *, 0x64));
     }
-    func_001397C8(var_s2, vec_add(func_001383B8(var_s2), vec_with_z((s128) 0, 1.0f)), 2.0f);
+    boss_turn_toward(var_s2, vec_add(boss_place(var_s2), vec_with_z((s128) 0, 1.0f)), 2.0f);
 }

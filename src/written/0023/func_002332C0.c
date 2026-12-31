@@ -19,16 +19,16 @@ typedef struct {
     Effect effects[2];
 } Dance;
 
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 void *func_00224510(s32);
-void func_0026A560(Handle, s128);
+void sprite_window_set_color(Handle, s128);
 void func_0026A918(Handle, s32, s128);
 void func_0026AA20(Handle, s128);
-Handle func_0026B108(void *);
-void func_0026B3B8(Handle, s128);
+Handle sprite_window_make_picture(void *);
+void sprite_window_set_place(Handle, s128);
 void func_0026B578(Handle, s128);
 void func_0026B5F8(Handle, s128);
-void func_0026B630(Handle, f32);
+void sprite_window_set_depth(Handle, f32);
 void func_0026B978(Handle, s32);
 extern s32 D_0046D810[];
 extern s128 D_00518B90[];
@@ -38,16 +38,16 @@ extern s32 D_00535248;
 void func_002332C0(Dance *self, s32 i) {
     if (self->effects[i].state == 1 && D_00535248 == 0 && D_0046D810[0] == 1) {
         Effect *effect = &self->effects[i];
-        Handle handle = func_0026B108(func_00224510(effect->picture));
+        Handle handle = sprite_window_make_picture(func_00224510(effect->picture));
 
 
-        func_0026B3B8(handle, effect->position);
+        sprite_window_set_place(handle, effect->position);
         func_0026B578(handle, effect->scale);
-        func_0026B5F8(handle, func_0020BE98(D_00518B90[0], D_00518BA0[0], vec_set(3.0f, 3.0f, 0.0f, 0.0f)));
+        func_0026B5F8(handle, dvt_send_read_value(D_00518B90[0], D_00518BA0[0], vec_set(3.0f, 3.0f, 0.0f, 0.0f)));
         func_0026A918(handle, 0, vec_set(effect->unk30, 0.0f, 0.0f, 0.0f));
         func_0026B978(handle, 30);
-        func_0026A560(handle, vec_set(0.0f, 0.0f, 0.0f, 255.0f));
+        sprite_window_set_color(handle, vec_set(0.0f, 0.0f, 0.0f, 255.0f));
         func_0026AA20(handle, vec_set(255.0f, 255.0f, 255.0f, 0.0f));
-        func_0026B630(handle, 65530.0f);
+        sprite_window_set_depth(handle, 65530.0f);
     }
 }

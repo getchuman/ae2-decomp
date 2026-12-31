@@ -7,12 +7,12 @@ typedef struct {
 } __attribute__((aligned(16))) Pair;
 
 extern Pair D_00526660;
-void func_001C8658(GsEntry *, int);
-GsEntry *func_001C87E8(int);
+void packet_close(GsEntry *, int);
+GsEntry *packet_open_direct(int);
 void func_00347470(void *, float);
-int func_0034BE40(s128);
-void func_0034D208(int);
-void func_0034D6E8(int);
+int texture_find(s128);
+void texture_load(int);
+void texture_send_direct(int);
 s128 *func_00352280(s128);
 extern s128 D_003DD3C0[];
 
@@ -111,7 +111,7 @@ void func_00347628(Model *model, s128 *world) {
     face = model->faces;
     textures = model->textures;
     count = 0;
-    p = func_001C87E8(0x11);
+    p = packet_open_direct(0x11);
     tag = p;
     for (i = 0; i < model->count; i++, face++) {
         s32 texture = face->texture;
@@ -122,12 +122,12 @@ void func_00347628(Model *model, s128 *world) {
             if (tag != p) {
                 tag->l[0] |= count;
             }
-            func_001C8658(p, 1);
-            id = func_0034BE40(textures[texture]);
+            packet_close(p, 1);
+            id = texture_find(textures[texture]);
             last = texture;
-            func_0034D208(id);
-            func_0034D6E8(id);
-            p = func_001C87E8(0x11);
+            texture_load(id);
+            texture_send_direct(id);
+            p = packet_open_direct(0x11);
             tag = p;
         }
         if (tag != p) {
@@ -160,5 +160,5 @@ void func_00347628(Model *model, s128 *world) {
     if (tag != p) {
         tag->l[0] |= count;
     }
-    func_001C8658(p, 1);
+    packet_close(p, 1);
 }

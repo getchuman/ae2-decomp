@@ -1,13 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 func_0017C3B0(s128, s128);
-f32 func_0017C4C0(s128, s128);
-f32 func_0017C520(s128);
+s128 direction_between_flat(s128, s128);
+f32 distance_flat(s128, s128);
+f32 direction_to_yaw(s128);
 
 s32 func_00170990(s32 arg0, s128 arg1) {
-    f32 a = func_0017C520(func_0017C3B0(0, arg1)) * 180.0f * 0.3183099f;
-    f32 d = func_0017C4C0(0, arg1);
+    f32 a = direction_to_yaw(direction_between_flat(0, arg1)) * 180.0f * 0.3183099f;
+    f32 d = distance_flat(0, arg1);
     s32 i, j;
 
     if (a < -30.0f) {

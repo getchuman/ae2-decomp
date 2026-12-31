@@ -4,7 +4,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_00200470(s32, f32);
+void move_path_set_param(s32, f32);
 s128 func_00200518(s32);
 s32 func_003422F8(s32, s32);
 extern f32 D_00535EDC[];
@@ -25,7 +25,7 @@ void func_00341C58(s32 arg0, s32 arg1) {
         temp_s1 = M2C_FIELD(temp_v0, s128 *, 0x10);
         temp_f23 = M2C_FIELD(arg1, f32 *, 0x3E8);
         do {
-            func_00200470(M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, f32 *, 0x3D0) * var_f20);
+            move_path_set_param(M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, f32 *, 0x3D0) * var_f20);
             sp0_x = vec_x(vec_distance(func_00200518(M2C_FIELD(arg1, s32 *, 0xBC)), temp_s1));
             if (sp0_x < var_f21) {
                 var_f21 = sp0_x;

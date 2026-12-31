@@ -3,6 +3,7 @@
 #include "sprite.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "game.h"
 
 typedef struct {
     u8 pad[0x80];
@@ -15,15 +16,14 @@ typedef struct {
     int id;
 } Actor;
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 int func_002F9B38(int);
 int func_00318088(Actor *);
 f32 func_0031B9D8(int, int);
 Sprite *func_003268B8(int, s128, s128, s128, int);
 int func_0032CEE8(int, int, int, int, int, int);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 
-extern u32 D_003B20E4[];
 extern Actor *D_004D9EC8[];
 extern int D_004DAF40[][5];
 extern int D_004DAF68[];
@@ -60,7 +60,7 @@ void func_003229E0(Actor *obj) {
             float dir = func_0031B9D8(TARGET->id, obj->id);
             void *game = D_00535C38;
 
-            angle = func_00336210(D_004D9EC8[M2C_MEMBER((u8 *)game + obj->side * 64, int *, 0x371C)]->angle - dir + 3.1415926f);
+            angle = angle_wrap_turn(D_004D9EC8[M2C_MEMBER((u8 *)game + obj->side * 64, int *, 0x371C)]->angle - dir + 3.1415926f);
             if (angle > 5.4977866f || angle <= 0.78539813f) {
                 if (!func_0032CEE8(TARGET->id, obj->id, 0, obj->side, 0, 1))
                     size = 26.399998f;
@@ -110,9 +110,9 @@ void func_003229E0(Actor *obj) {
             return;
         sprite = func_002F9B38(side) ? 128 : D_004DAF68[side];
         offset = !side ? x - 0.046875f : x + 0.046875f;
-        angle = (D_003B20E4[0] * 5 % 180U) * 3.1415926f * 0.0055555553f - 1.5707963f;
+        angle = (D_003B20A0.frame * 5 % 180U) * 3.1415926f * 0.0055555553f - 1.5707963f;
         func_003268B8(sprite,
-                      vec_set(offset, (y + func_001A2C40(angle) * 5.0f * 0.0022321428f - 0.035714284f) * 0.5f, 0.0625f, 0.035714284f),
+                      vec_set(offset, (y + float_cos(angle) * 5.0f * 0.0022321428f - 0.035714284f) * 0.5f, 0.0625f, 0.035714284f),
                       vec_words(0, 0, 32, 32), vec_set(128.0f, 128.0f, 128.0f, 128.0f), side + 31);
         func_003268B8(101,
                       vec_set(x, y * 0.5f, scale * 22.0f * 0.001953125f, scale * 0.0022321428f * 11.0f),

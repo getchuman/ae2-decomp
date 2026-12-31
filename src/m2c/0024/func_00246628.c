@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00249F10(s32);
+s32 window_exists(s32);
 s32 WinPostMsg(s32, s128, s32, s128);
 extern M2C_UNK D_0048CC70[];
 extern s128 D_0051A1E0[];
@@ -17,7 +17,7 @@ u8 func_00246628(s32 arg0) {
     var_s0 = base_D_0048CC70;
     var_s0 = base_D_0048CC70;
     var_s1 = arg0 & 0xFFFF;
-    if (func_00249F10((s32) base_D_0048CC70) != 1) {
+    if (window_exists((s32) base_D_0048CC70) != 1) {
         goto block_9;
     }
     if (var_s1 == 0) {

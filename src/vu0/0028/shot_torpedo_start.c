@@ -1,0 +1,11 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "vu0.h"
+
+void shot_set_motion(s32, s32, s32, s32, s32, f32);
+extern M2C_UNK D_004D19D0[];
+
+void shot_torpedo_start(s32 arg0, s128 arg1) {
+    M2C_FIELD(arg0, s128 *, 0x3F0) = vec_scale(arg1, 4.1999994f);
+    shot_set_motion(arg0, (s32) (void *)D_004D19D0, 0, 0, 0, 0.0f);
+}

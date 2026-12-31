@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00348A68(s32);
-s32 func_003495F8(s32, s32);
+s32 model_queue_add(s32);
+s32 model_is_visible(s32, s32);
 extern s32 D_00536510;
 extern s32 D_00536514;
 
@@ -21,10 +21,10 @@ loop_2:
     temp_s0_2 = D_00536510 + var_s1;
     var_s1 += 0x150;
     temp_s0_3 = temp_s0_2 + 0x10;
-    if (func_003495F8(M2C_FIELD(temp_s0_3, s32 *, 0x44), (s32) temp_s0_3) == 0) {
+    if (model_is_visible(M2C_FIELD(temp_s0_3, s32 *, 0x44), (s32) temp_s0_3) == 0) {
         goto block_4;
     }
-    func_00348A68((s32) temp_s0_3);
+    model_queue_add((s32) temp_s0_3);
 block_4:
     var_s2 += 1;
     if (var_s2 < D_00536514) {

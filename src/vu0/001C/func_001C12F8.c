@@ -4,7 +4,7 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 
-s32 func_0034BE98(s32);
+s32 texture_find_text(s32);
 extern M2C_UNK D_00501330[];
 extern M2C_UNK D_0054A8D0[];
 
@@ -15,9 +15,9 @@ void func_001C12F8(void) {
 
     if (((u32) (M2C_FIELD(base_D_0054A8D0, s32 *, 4) - 1) < 2U) && (M2C_FIELD(base_D_0054A8D0, s32 *, 0x10) >= 0x28)) {
         temp_f20 = float_min((f32) (M2C_FIELD(base_D_0054A8D0, s32 *, 0x10) - 0x28) * 0.05f, 1.0f);
-        temp_v0 = func_0018A3F8(0);
+        temp_v0 = sprite_new(0);
         temp_v0->unk4 = 1;
-        temp_v0->unkC = func_0034BE98((s32) (void *)D_00501330);
+        temp_v0->unkC = texture_find_text((s32) (void *)D_00501330);
         set_colors(temp_v0, vec_set(128.0f, 128.0f, 128.0f, temp_f20 * 128.0f));
         temp_v0->unk70 = 0x44;
         temp_v0->unk50 = vec_set(0.5f, 0.0f, 0.0f, 0.0f);

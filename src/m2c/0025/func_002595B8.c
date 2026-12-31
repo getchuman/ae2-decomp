@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_00223810(s32);
+void *pad_data(s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline void *func_00223810_inline(s32 a0) { return func_00223810(a0); }
+static inline void *pad_data_inline(s32 a0) { return pad_data(a0); }
 u8 func_00259578(s32, f32, f32);
 static inline void func_00259578_inline(s32 a0, f32 a1, f32 a2) { func_00259578(a0, a1, a2); }
 
@@ -38,7 +38,7 @@ s16 func_002595B8(void *arg0) {
     M2C_FIELD(var_s0, u32 *, 0x14) = temp_v0;
     if (6 <= temp_v0) {
         var_s1 = 1;
-        if ((M2C_FIELD(func_00223810_inline(0), u32 *, 8)) == 1) {
+        if ((M2C_FIELD(pad_data_inline(0), u32 *, 8)) == 1) {
             value4 = M2C_FIELD(var_s0, s32 *, 0xC);
             var_s2 = value4;
             value13 = M2C_FIELD(var_s0, u32 *, 0x10);
@@ -46,7 +46,7 @@ s16 func_002595B8(void *arg0) {
             value10 = M2C_FIELD(var_s0, s32 *, 0x10);
             M2C_FIELD(var_s0, s32 *, 0x10) = (s32) ((value9) - ((value10) > 0));
         } else {
-            value7 = M2C_FIELD(func_00223810_inline(0), s32 *, 0xC);
+            value7 = M2C_FIELD(pad_data_inline(0), s32 *, 0xC);
             var_s2 = (M2C_FIELD(var_s0, s32 *, 0xC));
             if (value7 == 1) {
                 temp_v1 = M2C_FIELD(var_s0, s32 *, 0x10);

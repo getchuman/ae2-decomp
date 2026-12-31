@@ -1,0 +1,17 @@
+#include "common.h"
+#include "mmi.h"
+
+s128 light_set_value(s32, s32, s128);
+f64 lua_tonumber(s32, s32);
+
+s32 script_lightsetvec(s32 arg0) {
+    VecUnion sp0;
+    s32 temp_s1;
+
+    temp_s1 = (lua_tonumber(arg0, 1));
+    sp0.f[0] = ((f32) lua_tonumber(arg0, 2));
+    sp0.f[1] = ((f32) lua_tonumber(arg0, 3));
+    sp0.f[2] = ((f32) lua_tonumber(arg0, 4));
+    light_set_value(temp_s1, 0, sp0.v);
+    return 0;
+}

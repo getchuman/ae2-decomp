@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 void func_002243B0(s128, s128, int, int);
 typedef struct { f32 x, y; } Point;
 extern Point D_004D86C0[];
@@ -13,8 +13,8 @@ void func_003106F8(void *obj, int dir, int type, f32 x, f32 y) {
     s128 pos, label;
     int icon;
 
-    offset = func_001A2C40(M2C_FIELD(obj, f32 *, 0x3EC) - 1.5707963f) * 0.05f;
-    scale = func_001A2C40(M2C_FIELD(obj, f32 *, 0x3F0) - 1.5707963f) * 0.2f;
+    offset = float_cos(M2C_FIELD(obj, f32 *, 0x3EC) - 1.5707963f) * 0.05f;
+    scale = float_cos(M2C_FIELD(obj, f32 *, 0x3F0) - 1.5707963f) * 0.2f;
     switch (dir) {
     case 0: dy = -offset; icon = 2; break;
     case 1: dy = offset; icon = 3; break;

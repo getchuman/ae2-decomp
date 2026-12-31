@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
 /* A part of a picture. The names are guesses. */
 typedef struct {
@@ -10,10 +11,10 @@ typedef struct {
     u16 u, v, width, height;
 } Icon;
 
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 void *func_00224510(u32);
-s128 func_00228CB8(s32, s32);
-s32 func_0034BE98(s32);
+s128 pixels_to_window(s32, s32);
+s32 texture_find_text(s32);
 extern Icon D_003EFA60[], D_003EFA84[], D_003EFA90[], D_003EFAA8[], D_003EFACC[], D_003EFAF0[], D_003EFAFC[], D_003EFB08[], D_003EFB14[], D_003EFB20[], D_003EFB2C[];
 extern Icon D_003F0318[], D_003F0328[], D_003F0338[], D_003F0348[];
 
@@ -27,7 +28,7 @@ static inline void set_part(Sprite *sprite, s32 u, s32 v, s32 width, s32 height)
 static inline void set_image(Sprite *sprite, s32 first, s32 layer, s32 image) {
     sprite->unk4 = first;
     sprite->unk8 = layer;
-    sprite->unkC = func_0034BE98(image);
+    sprite->unkC = texture_find_text(image);
 }
 
 /* Draws an icon, with a shadow if it should have one. */
@@ -35,7 +36,7 @@ s32 func_00224820(s128 at, s128 scale, s32 kind, s32 layer, f32 turn, s128 color
     VecUnion place, size;
     Icon *icon = 0;
     s32 shift = 0;
-    u32 step = D_003B20A0.unk44 / 5 % 3;
+    u32 step = D_003B20A0.frame / 5 % 3;
     Sprite *sprite;
 
     place.v = at;
@@ -50,7 +51,7 @@ s32 func_00224820(s128 at, s128 scale, s32 kind, s32 layer, f32 turn, s128 color
     case 0x74 ... 0x86:
         icon = (Icon *) func_00224510(kind);
         if (kind == 0x1F) {
-            s32 n = (D_003B20A0.unk44 >> 2) % 10;
+            s32 n = (D_003B20A0.frame >> 2) % 10;
 
             if (n >= 6) {
                 n = 6;
@@ -110,20 +111,20 @@ s32 func_00224820(s128 at, s128 scale, s32 kind, s32 layer, f32 turn, s128 color
     switch (kind) {
     case 4:
     case 5:
-        if ((D_003B20A0.unk44 & 0x1F) == 0) {
+        if ((D_003B20A0.frame & 0x1F) == 0) {
             color = vec_set(255.0f, 255.0f, 255.0f, 255.0f);
         }
         break;
     case 11:
     case 12:
     case 13:
-        if (((D_003B20A0.unk44 + 10) & 0x1F) == 0) {
+        if (((D_003B20A0.frame + 10) & 0x1F) == 0) {
             color = vec_set(255.0f, 255.0f, 255.0f, 255.0f);
         }
         shadow = 0;
         break;
     }
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     set_image(sprite, 1, layer, icon->image);
     set_part(sprite, icon->u + shift, icon->v, icon->width, icon->height);
     set_colors(sprite, color);
@@ -134,16 +135,16 @@ s32 func_00224820(s128 at, s128 scale, s32 kind, s32 layer, f32 turn, s128 color
     sprite->unk88 = turn;
     sprite->unk8C = 0.0f;
     if (shadow == 1) {
-        Sprite *copy = func_0018A3F8(0);
+        Sprite *copy = sprite_new(0);
         VecUnion offset, light;
 
         *copy = *sprite;
         if (kind == 0x7D || kind == 8 || kind == 0x81) {
-            offset.v = func_00228CB8(5, 5);
+            offset.v = pixels_to_window(5, 5);
         } else if ((u32) (kind - 0x2C) < 7) {
-            offset.v = func_00228CB8(2, 2);
+            offset.v = pixels_to_window(2, 2);
         } else {
-            offset.v = func_00228CB8(2, 2);
+            offset.v = pixels_to_window(2, 2);
         }
         copy->unk4 = 1;
         ((VecUnion *) &copy->unk10)->v = vec_set(place.f[0] + offset.f[0], place.f[1] + offset.f[1], 0.0f, 0.0f);

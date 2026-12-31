@@ -2,28 +2,29 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-s32 func_001D3428(s128, f32, s32, s64 *, s32);
+#include "objects/minion.h"
+s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 static inline s32 same_id(s64 a, s64 b) {
     return (s32) a == (s32) b;
 }
 
-s128 func_00207D60(s32) __attribute__((pure));
-s32 func_002C3208(void);
+s128 body_place(s32) __attribute__((pure));
+s32 player_first(void);
 
-s32 func_001E95A8(s32 arg0, s128 dir) {
+s32 func_001E95A8(Minion *self, s128 dir) {
     s64 list[32];
-    s32 p = M2C_FIELD(arg0, s32 *, 0);
-    u64 id = (u32) func_002C3208();
-    s128 at = func_00207D60(M2C_FIELD(arg0, s32 *, 0x88));
-    f32 r = M2C_FIELD(p, f32 *, 0x50) * 0.75f;
+    MinionConfig *config = self->config;
+    u64 id = (u32) player_first();
+    s128 at = body_place(self->model);
+    f32 r = config->radius * 0.75f;
     s32 n, i;
 
     at = vec_add(vec_add(at, vec_with_length(dir, r + r)), vec_only_y(r));
-    n = func_001D3428(at, r, 0xF, list, 32);
+    n = map_find_hulls(at, r, 0xF, list, 32);
     for (i = 0; i < n; i++) {
         s64 t = list[i];
 
-        if (!(same_id(t, id) | same_id(t, M2C_FIELD(arg0, s64 *, 0x70)) | same_id(t, M2C_FIELD(arg0, s64 *, 0x78)))) {
+        if (!(same_id(t, id) | same_id(t, self->unk70) | same_id(t, self->unk78))) {
             return 1;
         }
     }

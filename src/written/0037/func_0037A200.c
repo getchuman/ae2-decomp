@@ -2,7 +2,7 @@
 
 int func_0037A200(Track *t)
 {
-    Context *ctx = func_00378AC8();
+    Context *ctx = snd_context();
     BankHeader *header;
     u16 *table;
     int result;
@@ -11,7 +11,7 @@ int func_0037A200(Track *t)
 
     if (t->bank < 1 || t->bank >= 128)
         return -1;
-    header = func_00378A68(t->bank)->header;
+    header = snd_bank(t->bank)->header;
     if (!header || !(sequence = t->sequence))
         return -1;
     ctx->data = (u8 *)header;

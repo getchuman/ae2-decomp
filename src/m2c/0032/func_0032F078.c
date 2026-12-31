@@ -1,8 +1,8 @@
 #include "common.h"
 #include "handle.h"
 
-void func_0022CDD8(void *);
+void common_sprite_kill(void *);
 
 void func_0032F078(Handle handle) {
-    func_0022CDD8((s32) &handle);
+    common_sprite_kill((s32) &handle);
 }

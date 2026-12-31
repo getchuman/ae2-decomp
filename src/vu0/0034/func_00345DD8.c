@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-void *func_00345D00(s32);
+void *arr_unhide(s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline void func_00345D00_inline(s32 a0) { func_00345D00(a0); }
+static inline void arr_unhide_inline(s32 a0) { arr_unhide(a0); }
 extern M2C_UNK D_005E12A0[];
 
 void *func_00345DD8(s128 arg0) {
@@ -24,7 +24,7 @@ void *func_00345DD8(s128 arg0) {
     do {
         if ((M2C_FIELD(var_s3, s32 *, 0x10) != 0) && (vec_equal(var_s1, pand(var_s0, M2C_FIELD(var_s3, s128 *, 0))) != 0)) {
             var_s4 += 1;
-            func_00345D00_inline(var_s2);
+            arr_unhide_inline(var_s2);
         }
         var_s2 += 1;
         var_s3 = (s8 *)((s8 *)var_s3 + 0x90);

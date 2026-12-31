@@ -38,7 +38,7 @@ typedef struct {
 
 s32 func_001C6450(Query *, s128, s128, s128);
 s32 func_002087A8(s32);
-s32 func_002C6738(void);
+s32 player_vehicle(void);
 
 /* The names are guesses. */
 static inline void prepare(Query *query, f32 range) {
@@ -46,7 +46,7 @@ static inline void prepare(Query *query, f32 range) {
     u64 handle;
 
     query->range = range;
-    owner = func_002C6738();
+    owner = player_vehicle();
     if (owner != 0) {
         handle = (u32) owner;
     } else {

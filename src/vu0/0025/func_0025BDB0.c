@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "screen_point.h"
 #include "script_stack.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -45,8 +46,8 @@ typedef struct {
     Rope ropes[32];
 } World;
 
-Pressed *func_00223810(s32);
-void func_00223480(char *, ...);
+Pressed *pad_data(s32);
+void debug_printf(char *, ...);
 void func_0024DC18(Rope *, s32);
 s32 func_0024DC20(Rope *);
 void func_0024DC48(Rope *, s32);
@@ -70,7 +71,7 @@ extern char D_0051B980[], D_0051B9A8[];
    (107). The camera follows the rope. */
 void func_0025BDB0(Menu *self) {
     self->timer++;
-    func_00223480(D_0051B980, self->index);
+    debug_printf(D_0051B980, self->index);
     switch (self->mode) {
     case 100:
         if (self->timer >= 6) {
@@ -79,9 +80,9 @@ void func_0025BDB0(Menu *self) {
 
             point.v = screen_point_any(func_0024DE10(&D_0048E580[self->index], 0));
             old = self->index;
-            if (func_00223810(0)->left == 1) {
+            if (pad_data(0)->left == 1) {
                 self->index -= self->index > 0;
-            } else if (func_00223810(0)->right == 1) {
+            } else if (pad_data(0)->right == 1) {
                 self->index++;
                 if (self->index >= 32) {
                     self->index = 31;
@@ -90,10 +91,10 @@ void func_0025BDB0(Menu *self) {
             if (old != self->index) {
                 func_0024DC18(&D_0048E580[old], 0);
             }
-            if (func_00223810(0)->unk14 == 1) {
+            if (pad_data(0)->unk14 == 1) {
                 self->mode = 103;
                 func_00259580(&self->actions, D_0048D668, 4, 200.0f, 100.0f);
-            } else if (func_00223810(0)->unk1C == 1) {
+            } else if (pad_data(0)->unk1C == 1) {
                 func_00259760(self, 0);
                 return;
             }
@@ -119,7 +120,7 @@ void func_0025BDB0(Menu *self) {
             self->mode = 100;
             break;
         }
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->mode = 100;
         }
         break;
@@ -135,11 +136,11 @@ void func_0025BDB0(Menu *self) {
         s32 left, right, up, down;
         VecInts move;
 
-        left = func_00223810(0)->left;
-        right = func_00223810(0)->right;
-        up = func_00223810(0)->up;
-        down = func_00223810(0)->down;
-        if (!(D_003B20A0.unk44 & 0xF)) {
+        left = pad_data(0)->left;
+        right = pad_data(0)->right;
+        up = pad_data(0)->up;
+        down = pad_data(0)->down;
+        if (!(D_003B20A0.frame & 0xF)) {
             if (D_003E01D0[0] < -0.2f) {
                 self->step -= 1.0f;
             } else if (D_003E01D0[0] > 0.2f) {
@@ -163,7 +164,7 @@ void func_0025BDB0(Menu *self) {
         at.v = vec_add(*place, vec_set(move.f[0] - float_mod(move.f[0], self->step), move.f[1] - float_mod(move.f[1], self->step), 0.0f, 0.0f));
         D_0048E300.places[self->index] = at.v;
         func_0024DEA8(&D_0048E300.ropes[self->index], func_0024F548(at.v));
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->mode = 103;
         }
     }
@@ -176,8 +177,8 @@ void func_0025BDB0(Menu *self) {
         s32 length;
 
         point.v = screen_point_any(func_0024DE10(&D_0048E580[self->index], 0));
-        left = func_00223810(0)->left;
-        right = func_00223810(0)->right;
+        left = pad_data(0)->left;
+        right = pad_data(0)->right;
         rope = &D_0048E580[self->index];
         length = func_0024DC20(rope);
         if (left == 1 || left > 10) {
@@ -187,7 +188,7 @@ void func_0025BDB0(Menu *self) {
             length += length < 125;
         }
         func_0024DC48(rope, length);
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->mode = 103;
         }
         break;
@@ -195,5 +196,5 @@ void func_0025BDB0(Menu *self) {
     }
     func_0024DC18(&D_0048E580[self->index], 1);
     D_0048D2A0[0].v = vec_add(D_0048D2A0[0].v, vec_scale(vec_sub(vec_add(func_0024F5C8(func_0024DE10(&D_0048E580[self->index], 0)), vec_set(0.0f, -30.0f, 0.0f, 0.0f)), D_0048D2A0[0].v), 0.2f));
-    func_00223480(D_0051B9A8, D_0048D2A0[0].f[0]);
+    debug_printf(D_0051B9A8, D_0048D2A0[0].f[0]);
 }

@@ -3,8 +3,8 @@
 #include "mmi.h"
 
 f32 func_002002D0(s32);
-s32 func_00200330(s32, f32);
-void func_00200470(s32, f32);
+s32 move_path_step(s32, f32);
+void move_path_set_param(s32, f32);
 s128 func_00200518(s32);
 s128 func_002005E8(s32);
 
@@ -25,13 +25,13 @@ void func_0033BCA0(s32 arg0, s32 arg1) {
         M2C_FIELD(arg1, s32 *, 0x2C4) |= 0x20;
         if (M2C_FIELD(arg1, f32 *, 0xC4) > 0.0f) M2C_FIELD(arg1, s32 *, 0x2C4) |= 0x40;
     }
-    r = func_00200330(M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, f32 *, 0xC4) * s);
+    r = move_path_step(M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, f32 *, 0xC4) * s);
     if (r == -1) {
         if (!(M2C_FIELD(arg1, s32 *, 0x2C4) & 8)) M2C_FIELD(arg1, s32 *, 0x2C4) |= 0x100;
         if (M2C_FIELD(arg1, f32 *, 0xC4) < 0.0f) M2C_FIELD(arg1, s32 *, 0x2C4) |= 0x10;
         else M2C_FIELD(arg1, s32 *, 0x2C4) |= 0x80;
         if (M2C_FIELD(arg1, s32 *, 0x2B8) & 0x40000000) M2C_FIELD(arg1, f32 *, 0xC4) = -M2C_FIELD(arg1, f32 *, 0xC4);
-        else if (!(M2C_FIELD(arg1, s32 *, 0x2B8) & 4)) func_00200470(M2C_FIELD(arg1, s32 *, 0xBC), 0.0f);
+        else if (!(M2C_FIELD(arg1, s32 *, 0x2B8) & 4)) move_path_set_param(M2C_FIELD(arg1, s32 *, 0xBC), 0.0f);
         M2C_FIELD(arg1, s32 *, 0x2C4) |= 8;
     } else if (r == 0) {
         M2C_FIELD(arg1, s128 *, 0) = func_00200518(M2C_FIELD(arg1, s32 *, 0xBC));

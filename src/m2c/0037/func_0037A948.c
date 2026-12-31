@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00378AC8(void);
+s32 snd_context(void);
 
 s32 func_0037A948(s32 arg0, s32 arg1, s32 arg2) {
     s32 t0;
@@ -14,7 +14,7 @@ s32 func_0037A948(s32 arg0, s32 arg1, s32 arg2) {
     var_s0 = arg1;
     var_s1 = arg0;
     var_s2 = arg2;
-    temp_a0 = func_00378AC8();
+    temp_a0 = snd_context();
     var_s0 *= 0x10;
     if (var_s1 == 0xFF) {
         var_s1 = 1;

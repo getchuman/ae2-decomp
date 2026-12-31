@@ -13,9 +13,9 @@ typedef struct {
     s32 unk50;
 } T001D5178;
 
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
+void settings_select(s32, s128, s128);
+s32 settings_next(void);
+void settings_deselect(void);
 
 extern s128 D_00504B10[];
 extern ScriptValue D_00504B50;
@@ -43,16 +43,16 @@ static inline s32 name_index(s128 name) {
 }
 
 void func_001D5178(s32 list, T001D5178 *item) {
-    func_0019F300(list, D_00504B50.q, D_00504B60.q);
-    while (func_0019F340() == 0) {
-        s128 range = func_0019F128(D_00504B70.q);
+    settings_select(list, D_00504B50.q, D_00504B60.q);
+    while (settings_next() == 0) {
+        s128 range = setting_value(D_00504B70.q);
 
-        item->name = func_0019F128(D_00504B80.q);
-        item->unk20 = func_0019F128(D_00504B90.q);
-        item->kind = name_index(func_0019F128(D_00504BA0.q));
-        item->unk10 = vec_with_w(func_0019F128(D_00504BB0.q), 0.0f);
-        item->unk30 = func_0019F128(D_00504BC0.q);
-        item->unk4C = low_float(func_0019F128(D_00504BD0.q));
+        item->name = setting_value(D_00504B80.q);
+        item->unk20 = setting_value(D_00504B90.q);
+        item->kind = name_index(setting_value(D_00504BA0.q));
+        item->unk10 = vec_with_w(setting_value(D_00504BB0.q), 0.0f);
+        item->unk30 = setting_value(D_00504BC0.q);
+        item->unk4C = low_float(setting_value(D_00504BD0.q));
         item->unk50 = low_word(setting_or_zero(D_00504BE0.q));
         item->unk44 = low_float(range);
         item->unk48 = low_float(prot3w(range));
@@ -64,5 +64,5 @@ void func_001D5178(s32 list, T001D5178 *item) {
         }
         item++;
     }
-    func_0019F408();
+    settings_deselect();
 }

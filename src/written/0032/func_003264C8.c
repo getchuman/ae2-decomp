@@ -1,11 +1,11 @@
 #include "common.h"
 
-void *func_001C8570(void);
-void func_001C8658(void *, int);
-void func_001C87C8(void *, int);
-u64 func_0034BEB8(int);
-int func_0034D208(int);
-void func_0034D6E8(int);
+void *packet_open(void);
+void packet_close(void *, int);
+void packet_set_direct(void *, int);
+u64 texture_tex0(int);
+int texture_load(int);
+void texture_send_direct(int);
 
 /* The texture table size is inferred. */
 extern struct { int unused; struct {int handle, gap;} entries[128]; } D_004DAAA0;
@@ -18,13 +18,13 @@ typedef union { u64 packed; int words[2]; } Unit;
 void func_003264C8(int id, Rect *src, Rect *dst, u64 color) {
     u64 texture;
     Unit *packet;
-    func_0034D208(TEX);
-    func_0034D6E8(TEX);
-    texture = func_0034BEB8(TEX);
+    texture_load(TEX);
+    texture_send_direct(TEX);
+    texture = texture_tex0(TEX);
     dst->h *= 2;
     dst->y = dst->y * 2 - 0x7200;
-    packet = func_001C8570();
-    func_001C87C8(packet - 2, 19);
+    packet = packet_open();
+    packet_set_direct(packet - 2, 19);
 
     packet[0].packed = 0x3000000000000001ULL;
     packet[1].packed = 0xEEE;
@@ -58,5 +58,5 @@ void func_003264C8(int id, Rect *src, Rect *dst, u64 color) {
     packet += 2;
     packet[0].packed = 0x8000;
     packet[1].packed = 0;
-    func_001C8658(packet + 2, 1);
+    packet_close(packet + 2, 1);
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0034BE40(s128);
+s32 texture_find(s128);
 
 void func_003496F8(s32 arg0, s32 arg1) {
     s32 temp_v0;
@@ -45,7 +45,7 @@ void func_003496F8(s32 arg0, s32 arg1) {
     for (var_s1 = 0; var_s1 < M2C_FIELD(var_s3, u32 *, 4); var_s1++) {
         temp_v1 = M2C_FIELD(var_s0, s32 *, 8);
         if (temp_v1 != -1) {
-            M2C_FIELD(var_s0, s32 *, 0xC) = func_0034BE40(M2C_FIELD(((temp_v1 * 0x10) + var_s4), s128 *, 0));
+            M2C_FIELD(var_s0, s32 *, 0xC) = texture_find(M2C_FIELD(((temp_v1 * 0x10) + var_s4), s128 *, 0));
         } else {
             M2C_FIELD(var_s0, s32 *, 0xC) = temp_v1;
         }

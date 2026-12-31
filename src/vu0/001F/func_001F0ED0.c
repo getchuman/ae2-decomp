@@ -8,10 +8,10 @@ s128 func_001DA710(s32);
 static inline s128 func_001DA710_inline(s32 a0) { return func_001DA710(a0); }
 s32 func_001E7290(s32);
 static inline s32 func_001E7290_inline(s32 a0) { return func_001E7290(a0); }
-u8 func_001E7328(s32);
-static inline s32 func_001E7328_inline(s32 a0) { return func_001E7328(a0); }
-s128 func_00207D60(s32);
-s32 func_002C3208(void);
+u8 minion_model(s32);
+static inline s32 minion_model_inline(s32 a0) { return minion_model(a0); }
+s128 body_place(s32);
+s32 player_first(void);
 
 u32 func_001F0ED0(s32 arg0) {
     s32 value1;
@@ -22,8 +22,8 @@ u32 func_001F0ED0(s32 arg0) {
 
     var_v0 = func_001E7290_inline(arg0);
     if (var_v0 != 0) {
-        temp_s0 = func_00207D60(func_001E7328_inline(arg0));
-        value1 = func_002C3208();
+        temp_s0 = body_place(minion_model_inline(arg0));
+        value1 = player_first();
         sp0_x = vec_x(vec_dot((vec_normalize_xz(vec_sub(M2C_FIELD(value1, s128 *, 0x10), temp_s0))), vec_normalize_xz(vec_sub(func_001DA710_inline(var_v0), temp_s0))));
         var_v1 = 1;
         if (sp0_x > -0.5f) {

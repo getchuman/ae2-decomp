@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void func_001945A0(s128);
-void func_001A3BC0(s32, s32);
+void heap_free(s32, s32);
 void func_00335C78(s32);
 void func_00335F98(s32);
 extern M2C_UNK D_004DAFC0[];
@@ -44,6 +44,6 @@ void func_00320248(void) {
         var_s3 += 0x40;
     } while (var_s4 < 2);
     if (D_00535C40 != 0) {
-        func_001A3BC0(D_00535C40, D_0053479C);
+        heap_free(D_00535C40, D_0053479C);
     }
 }

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 422" width="680" height="422" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">
+<title>Functions with a name, by area of the game</title>
+<rect x="224" y="11" width="10" height="10" rx="2" fill="#257de0"/><text x="240" y="20" fill="#666666">from the game or a library</text>
+<rect x="424" y="11" width="10" height="10" rx="2" fill="#f47230"/><text x="440" y="20" fill="#666666">our guess</text>
+<g><title>All functions: 4,981 of 9,431 named, 2,250 of them guesses</title>
+<text x="212" y="55" text-anchor="end" fill="#191919" font-weight="600">All functions</text>
+<rect x="224" y="44" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="44" width="110.0" height="14" rx="3" fill="#257de0"/>
+<rect x="336.0" y="44" width="88.7" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="55" fill="#191919" font-weight="600">52.8 %</text></g>
+<g><title>The game&#x27;s own code: 3,890 of 8,101 named, 2,050 of them guesses</title>
+<text x="212" y="81" text-anchor="end" fill="#191919" font-weight="600">The game&#x27;s own code</text>
+<rect x="224" y="70" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="70" width="86.3" height="14" rx="3" fill="#257de0"/>
+<rect x="312.3" y="70" width="94.2" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="81" fill="#191919" font-weight="600">48.0 %</text></g>
+<g><title>Monkeys: 479 of 520 named, 43 of them guesses</title>
+<text x="212" y="115" text-anchor="end" fill="#191919">Monkeys</text>
+<rect x="224" y="104" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="104" width="318.6" height="14" rx="3" fill="#257de0"/>
+<rect x="544.6" y="104" width="29.4" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="115" fill="#191919">92.1 %</text></g>
+<g><title>Settings and scripts: 154 of 157 named, 33 of them guesses</title>
+<text x="212" y="141" text-anchor="end" fill="#191919">Settings and scripts</text>
+<rect x="224" y="130" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="130" width="292.9" height="14" rx="3" fill="#257de0"/>
+<rect x="518.9" y="130" width="77.9" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="141" fill="#191919">98.1 %</text></g>
+<g><title>Bosses: 418 of 1,113 named, 149 of them guesses</title>
+<text x="212" y="167" text-anchor="end" fill="#191919">Bosses</text>
+<rect x="224" y="156" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="156" width="91.8" height="14" rx="3" fill="#257de0"/>
+<rect x="317.8" y="156" width="48.9" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="167" fill="#191919">37.6 %</text></g>
+<g><title>Modes, files, cutscenes, movies: 569 of 945 named, 473 of them guesses</title>
+<text x="212" y="193" text-anchor="end" fill="#191919">Modes, files, cutscenes, movies</text>
+<rect x="224" y="182" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="182" width="38.6" height="14" rx="3" fill="#257de0"/>
+<rect x="264.6" y="182" width="188.2" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="193" fill="#191919">60.2 %</text></g>
+<g><title>Sound, saves, controllers: 273 of 594 named, 240 of them guesses</title>
+<text x="212" y="219" text-anchor="end" fill="#191919">Sound, saves, controllers</text>
+<rect x="224" y="208" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="208" width="21.1" height="14" rx="3" fill="#257de0"/>
+<rect x="247.1" y="208" width="151.5" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="219" fill="#191919">46.0 %</text></g>
+<g><title>Enemies, weapons, objects: 408 of 956 named, 192 of them guesses</title>
+<text x="212" y="245" text-anchor="end" fill="#191919">Enemies, weapons, objects</text>
+<rect x="224" y="234" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="234" width="85.9" height="14" rx="3" fill="#257de0"/>
+<rect x="311.9" y="234" width="74.3" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="245" fill="#191919">42.7 %</text></g>
+<g><title>Menus and font: 295 of 1,189 named, 66 of them guesses</title>
+<text x="212" y="271" text-anchor="end" fill="#191919">Menus and font</text>
+<rect x="224" y="260" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="260" width="73.2" height="14" rx="3" fill="#257de0"/>
+<rect x="299.2" y="260" width="19.1" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="271" fill="#191919">24.8 %</text></g>
+<g><title>Camera and effects: 115 of 219 named, 103 of them guesses</title>
+<text x="212" y="297" text-anchor="end" fill="#191919">Camera and effects</text>
+<rect x="224" y="286" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="286" width="20.8" height="14" rx="3" fill="#257de0"/>
+<rect x="246.8" y="286" width="176.7" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="297" fill="#191919">52.5 %</text></g>
+<g><title>Player, gadgets, vehicles: 569 of 614 named, 448 of them guesses</title>
+<text x="212" y="323" text-anchor="end" fill="#191919">Player, gadgets, vehicles</text>
+<rect x="224" y="312" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="312" width="74.9" height="14" rx="3" fill="#257de0"/>
+<rect x="300.9" y="312" width="275.3" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="323" fill="#191919">92.7 %</text></g>
+<g><title>Stages and their objects: 299 of 1,170 named, 38 of them guesses</title>
+<text x="212" y="349" text-anchor="end" fill="#191919">Stages and their objects</text>
+<rect x="224" y="338" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="338" width="84.8" height="14" rx="3" fill="#257de0"/>
+<rect x="310.8" y="338" width="10.3" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="349" fill="#191919">25.6 %</text></g>
+<g><title>Drawing, models, light: 311 of 624 named, 265 of them guesses</title>
+<text x="212" y="375" text-anchor="end" fill="#191919">Drawing, models, light</text>
+<rect x="224" y="364" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="364" width="28.0" height="14" rx="3" fill="#257de0"/>
+<rect x="254.0" y="364" width="159.4" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="375" fill="#191919">49.8 %</text></g>
+<g><title>Libraries: 1,091 of 1,330 named, 200 of them guesses</title>
+<text x="212" y="401" text-anchor="end" fill="#191919">Libraries</text>
+<rect x="224" y="390" width="380" height="14" rx="3" fill="#e6e8eb"/>
+<rect x="224" y="390" width="254.6" height="14" rx="3" fill="#257de0"/>
+<rect x="480.6" y="390" width="55.1" height="14" rx="3" fill="#f47230"/>
+<text x="614" y="401" fill="#191919">82.0 %</text></g>
+</svg>

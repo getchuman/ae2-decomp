@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
-void *func_00223810(s32);
-s32 func_00377BE0(s32, s32 *, s32 *);
-s32 func_00377D18(s32, s32, s32 *, s32 *, s32 *);
-s32 func_00377F10(s32, s32, void *, s32, s32, void *);
+void *pad_data(s32);
+s32 sceMcSync(s32, s32 *, s32 *);
+s32 sceMcGetInfo(s32, s32, s32 *, s32 *, s32 *);
+s32 sceMcGetDir(s32, s32, void *, s32, s32, void *);
 
-extern s32 D_003B20E4[];
 extern M2C_UNK D_005165C0[];
 extern M2C_UNK D_005165E0[];
 extern M2C_UNK D_00516600[];
@@ -14,7 +14,7 @@ extern M2C_UNK D_00516628[];
 extern M2C_UNK D_00516648[];
 extern M2C_UNK D_00555740[];
 
-/* The state of the memory card test. The names are guesses: 0x377D18 and 0x377BE0 are used like sceMcGetInfo and sceMcSync. */
+/* The state of the memory card test. The names are guesses: they fit the calls of the memory card library. */
 typedef struct {
     u8 unk0[0x10];
     s32 state;
@@ -33,10 +33,10 @@ typedef struct {
 } CardCheck;
 
 void func_002212A0(CardCheck *arg0, void *text) {
-    if (D_003B20E4[0] != arg0->frame) {
+    if ((s32) D_003B20A0.frame != arg0->frame) {
         arg0->unk34 = 140.0f;
     }
-    arg0->frame = D_003B20E4[0];
+    arg0->frame = (s32) D_003B20A0.frame;
     arg0->unk34 = arg0->unk34 + 15.0f;
 }
 
@@ -59,12 +59,12 @@ void func_00221310(CardCheck *arg0) {
         switch (arg0->step) {
         case 0x64:
             arg0->found = 0;
-            func_00377D18(0, 0, &arg0->type, &arg0->free, &arg0->format);
+            sceMcGetInfo(0, 0, &arg0->type, &arg0->free, &arg0->format);
             arg0->step = 0x67;
             func_002212A0(arg0, D_005165C0);
             break;
         case 0x67:
-            switch (func_00377BE0(1, &arg0->cmd, &arg0->result)) {
+            switch (sceMcSync(1, &arg0->cmd, &arg0->result)) {
             case -1:
             case 0:
                 break;
@@ -93,7 +93,7 @@ void func_00221310(CardCheck *arg0) {
         case 0x69:
             func_002212A0(arg0, D_005165E0);
             func_002212A0(arg0, D_00516600);
-            if (M2C_FIELD(func_00223810(0), s32 *, 0x14) == 1) {
+            if (M2C_FIELD(pad_data(0), s32 *, 0x14) == 1) {
                 arg0->step = 0x64;
             }
             break;
@@ -103,12 +103,12 @@ void func_00221310(CardCheck *arg0) {
         func_002212A0(arg0, D_00516628);
         switch (arg0->step) {
         case 0x64:
-            if (func_00377F10(0, 0, D_00516648, 0, 0x20, D_00555740) == 0) {
+            if (sceMcGetDir(0, 0, D_00516648, 0, 0x20, D_00555740) == 0) {
                 arg0->step = 0x67;
             }
             break;
         case 0x67:
-            if (func_00377BE0(1, &arg0->cmd, &arg0->result) == 1) {
+            if (sceMcSync(1, &arg0->cmd, &arg0->result) == 1) {
                 if (arg0->cmd == 0xD) {
                     if (arg0->result < 0) {
                         func_002212E0(arg0, 0xC9);

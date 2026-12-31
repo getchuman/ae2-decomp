@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "objects/minion.h"
 
-s64 func_001E7280(void *arg0) {
-    return M2C_FIELD(arg0, s64 *, 0x70);
+s64 func_001E7280(Minion *self) {
+    return self->unk70;
 }

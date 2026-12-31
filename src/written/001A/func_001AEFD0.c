@@ -1,6 +1,6 @@
 #include "float_minmax.h"
 
-extern void *func_00392EC4(void *, s32, u32);
+extern void *memset(void *, s32, u32);
 extern s32 func_001BB1B8(s32);
 extern void func_001AEC00(s32, s32 *);
 extern s8 func_001AED38(s32, s32 *);
@@ -14,7 +14,7 @@ f32 func_001AEFD0(void) {
     s32 first = 0, second = 0;
     f32 score, fraction;
 
-    func_00392EC4(counts, 0, sizeof(counts));
+    memset(counts, 0, sizeof(counts));
     for (i = 0; i < 47; i++) {
         kind = func_001BB1B8(i);
         if (kind == 1) {

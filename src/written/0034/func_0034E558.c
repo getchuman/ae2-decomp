@@ -3,7 +3,7 @@
 #include "texture_upload.h"
 
 void func_00198160(s32);
-s32 func_0034C858(s32, s32);
+s32 gs_memory_take_locked(s32, s32);
 
 extern s128 D_005268E0[];
 
@@ -14,7 +14,7 @@ void func_0034E558(s32 index) {
     s32 block;
 
     if (vec_equal(texture->name, D_005268E0[0])) {
-        block = func_0034C858((texture->size + 0x1F) >> 5, 0x1005);
+        block = gs_memory_take_locked((texture->size + 0x1F) >> 5, 0x1005);
         texture->state = state;
         texture->address = block << 5;
         texture->block = block - D_005FE7E8[0];

@@ -7,10 +7,10 @@ extern s32 D_00535BF8;
 s32 func_002F9FB8(s32, s32);
 void func_002F9FE8(s32);
 void func_00313340(s32);
-void func_003134D8(s32, s32);
+void futsaru_ball_read_settings(s32, s32);
 void func_00313638(void);
 void func_00336930(s32, s32, s32);
-s32 func_00394048(s32, s32);
+s32 sprintf(s32, s32);
 extern M2C_UNK D_00524250[];
 extern M2C_UNK D_00524288[];
 
@@ -32,9 +32,9 @@ void func_00313228(void) {
     q[0x42] = M2C_FIELD(p, f32 *, 0xA8);
     q[0x43] = M2C_FIELD(p, f32 *, 0xAC);
     for (i = 0; i < 5; i++) {
-        func_00394048((s32) buf, D_004D9DE0[i]);
+        sprintf((s32) buf, D_004D9DE0[i]);
         f = func_002F9FB8((s32) D_00524250, (s32) buf);
-        func_003134D8(f, M2C_FIELD(D_00535BF8 + i * 4, s32 *, 0x108));
+        futsaru_ball_read_settings(f, M2C_FIELD(D_00535BF8 + i * 4, s32 *, 0x108));
         func_002F9FE8(f);
     }
     func_00313638();

@@ -3,12 +3,12 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
+s32 map_hit_line(s128, s128, s32, s32, s32, s32);
 
 void func_00275408(s32 arg0) {
     u8 sp[0x20];
     s32 temp_v0;
-    temp_v0 = func_001D3CE0(M2C_FIELD(arg0, s128 *, 0x150), vec_add(M2C_FIELD(arg0, s128 *, 0x150), vec_only_y((20.0f))), (s32) sp, (s32) (sp + 0x10), 5, 0);
+    temp_v0 = map_hit_line(M2C_FIELD(arg0, s128 *, 0x150), vec_add(M2C_FIELD(arg0, s128 *, 0x150), vec_only_y((20.0f))), (s32) sp, (s32) (sp + 0x10), 5, 0);
     if (temp_v0 == 0) {
         goto block_3;
     }

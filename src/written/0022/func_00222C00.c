@@ -6,18 +6,18 @@
 #include "matrix_stack.h"
 typedef struct { s64 d[8]; } Words16;
 typedef void (*Draw)(s32, s32);
-f32 func_001A2C40(f32);
-void func_001C9108(Matrix *, f32);
-void func_001C9178(Matrix *, f32);
+f32 float_cos(f32);
+void mat_turn_x(Matrix *, f32);
+void mat_turn_y(Matrix *, f32);
 s32 func_00221FE0(void);
 s32 func_00221FE8(s32, s32 *, s32);
-void func_00281EC8(s32, s32);
-s32 func_00342D70(s32);
-s32 func_00342F70(s32);
-s32 func_00347EA0(s32, s128 *);
-s32 func_00348A68(s32);
+void plamp_draw(s32, s32);
+s32 motion_pose(s32);
+s32 motion_length(s32);
+s32 model_is_outside(s32, s128 *);
+s32 model_queue_add(s32);
 extern s32 D_00516B10[], D_00535328;
-/* The point that the VU0 program of func_00347EA0 leaves in $vf13. */
+/* The point that the VU0 program of model_is_outside leaves in $vf13. */
 static inline s128 clip_point(void) {
     s128 r;
 
@@ -39,7 +39,7 @@ void func_00222C00(s32 arg0) {
     }
     M2C_FIELD(item, s32 *, 0x280) += 1;
     M2C_FIELD(item, f32 *, 0x48) += M2C_FIELD(item, f32 *, 0x2D0);
-    if ((f32) (func_00342F70(M2C_FIELD(item, s32 *, 0x40)) - 1) < M2C_FIELD(item, f32 *, 0x48)) {
+    if ((f32) (motion_length(M2C_FIELD(item, s32 *, 0x40)) - 1) < M2C_FIELD(item, f32 *, 0x48)) {
         M2C_FIELD(item, f32 *, 0x48) = 0.0f;
         M2C_FIELD(item, s16 *, 0x2F4) = 1;
     }
@@ -53,11 +53,11 @@ void func_00222C00(s32 arg0) {
         M2C_FIELD(&m, volatile f32 *, 0x34) = M2C_FIELD(item, f32 *, 0x2C4);
         M2C_FIELD(&m, volatile f32 *, 0x38) = M2C_FIELD(item, f32 *, 0x2C8);
         if (M2C_FIELD(item, volatile u16 *, 0x2F2) == 1) {
-            func_001C9108(&turn, M2C_FIELD(item, f32 *, 0x2A0) - 1.5707963f);
+            mat_turn_x(&turn, M2C_FIELD(item, f32 *, 0x2A0) - 1.5707963f);
         } else {
-            func_001C9108(&turn, M2C_FIELD(item, f32 *, 0x2A0));
+            mat_turn_x(&turn, M2C_FIELD(item, f32 *, 0x2A0));
         }
-        func_001C9178(&tilt, M2C_FIELD(item, f32 *, 0x2A4));
+        mat_turn_y(&tilt, M2C_FIELD(item, f32 *, 0x2A4));
         mat_mul(&turn, &turn, &m);
         mat_mul((void *)0x70003210, &tilt, &turn);
         mat_scale((void *)0x70003210, (void *)0x70003210, vec_set(M2C_FIELD(item, f32 *, 0x2B0), M2C_FIELD(item, f32 *, 0x2B4), M2C_FIELD(item, f32 *, 0x2B8), 0.0f));
@@ -65,8 +65,8 @@ void func_00222C00(s32 arg0) {
         if (flag == 1) {
             mat_scale(&flat, (void *)0x70003210, vec_set(1.0f, 0.0f, 1.0f, 0.0f));
             M2C_FIELD(&flat, s32 *, 0x14) = 0;
-            M2C_FIELD(&flat, f32 *, 0x10) = 2.0f * func_001A2C40(4.6076684f);
-            M2C_FIELD(&flat, f32 *, 0x18) = 2.0f * func_001A2C40(3.0368722f);
+            M2C_FIELD(&flat, f32 *, 0x10) = 2.0f * float_cos(4.6076684f);
+            M2C_FIELD(&flat, f32 *, 0x18) = 2.0f * float_cos(3.0368722f);
         }
         mat_set_scale(&out, 1.0f);
         M2C_FIELD(&out, f32 *, 0x30) = M2C_FIELD(item, f32 *, 0x290);
@@ -81,7 +81,7 @@ void func_00222C00(s32 arg0) {
     } else {
         M2C_FIELD(item, s32 *, 0x4C) = 1;
     }
-    func_00342D70(item);
+    motion_pose(item);
     D_00535328 = arg0;
     draw = M2C_FIELD(item, Draw *, 0x368);
     if (draw != 0) {
@@ -89,7 +89,7 @@ void func_00222C00(s32 arg0) {
     }
     D_00535328 = 0;
     M2C_FIELD(item, s32 *, 0x4C) = 6;
-    func_00342D70(item);
+    motion_pose(item);
     D_00535328 = arg0;
     draw = M2C_FIELD(item, Draw *, 0x36C);
     if (draw != 0) {
@@ -102,14 +102,14 @@ void func_00222C00(s32 arg0) {
     } else {
         M2C_FIELD(item, s32 *, 0x4C) = 0;
     }
-    if (func_00347EA0(M2C_FIELD(item, s32 *, 0x44), (s128 *)item) != 0) {
+    if (model_is_outside(M2C_FIELD(item, s32 *, 0x44), (s128 *)item) != 0) {
         return;
     }
     if (7000.0f < low_float(pcpyud_a0(clip_point()))) {
         return;
     }
     if (M2C_FIELD(item, u16 *, 0x3C2) == 1 && M2C_FIELD(item, s32 *, 0x280) >= 3) {
-        func_00348A68(item);
+        model_queue_add(item);
     }
     if (M2C_FIELD(item, u16 *, 0x2F6) == 1) {
         M2C_FIELD(item, f32 *, 0x188) = M2C_FIELD(item, f32 *, 0x48);
@@ -117,17 +117,17 @@ void func_00222C00(s32 arg0) {
         mat_copy((void *)(item + 0x140), (void *)0x70003210);
         other = item + 0x140;
         M2C_FIELD(item, s32 *, 0x18C) = 7;
-        func_00342D70(other);
+        motion_pose(other);
         if (M2C_FIELD(item, u16 *, 0x2F0) == 1) {
             M2C_FIELD(item, s32 *, 0x18C) = 0xB00;
         } else {
             M2C_FIELD(item, s32 *, 0x18C) = 0;
         }
         if (M2C_FIELD(item, u16 *, 0x3C2) == 1 && M2C_FIELD(item, s32 *, 0x280) >= 3) {
-            func_00348A68(other);
+            model_queue_add(other);
         }
     }
     if (M2C_FIELD(item, s32 *, 0x374) != -1) {
-        func_00281EC8(M2C_FIELD(item, s32 *, 0x374), item + 0x380);
+        plamp_draw(M2C_FIELD(item, s32 *, 0x374), item + 0x380);
     }
 }

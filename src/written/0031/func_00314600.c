@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_001C9178(s32, f32);
+void mat_turn_y(s32, f32);
 void func_001D3118(void *, s128, void *, int, u64);
 extern u8 D_00503330[];
 
@@ -26,7 +26,7 @@ void func_00314600(void *obj) {
 
         pos = vec_with_y(M2C_MEMBER(obj, s128 *, 0x1A0), 15.0f);
         mat_translation(M, &pos);
-        func_001C9178(0x70003250, -M2C_MEMBER(obj, Word *, 0x94).f);
+        mat_turn_y(0x70003250, -M2C_MEMBER(obj, Word *, 0x94).f);
         mat_mul(M, M, R);
         mat_scale(M, M, vec_set(35.0f, 30.0f, 10.0f, 0.0f));
         mat_copy(B, M);

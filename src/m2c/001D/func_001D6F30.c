@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 void func_001D6B58(s32, s128);
-s32 func_00200330(s32, f32);
-void func_00200470(s32, f32);
-s32 func_00200508(s32);
+s32 move_path_step(s32, f32);
+void move_path_set_param(s32, f32);
+s32 move_path_is_end(s32);
 s128 func_00200518(s32);
 extern s32 D_0053651C;
 extern s32 D_00536520;
@@ -33,9 +33,9 @@ void func_001D6F30(void) {
                     func_001D6B58((s32) var_a0, var_s2);
                 } while (var_s3 < M2C_FIELD(var_s1, s32 *, 0x300));
             }
-            func_00200330(M2C_FIELD(var_s1, s32 *, 0x304), 0.2f);
-            if (func_00200508(M2C_FIELD(var_s1, s32 *, 0x304)) != 0) {
-                func_00200470(M2C_FIELD(var_s1, s32 *, 0x304), 0.0f);
+            move_path_step(M2C_FIELD(var_s1, s32 *, 0x304), 0.2f);
+            if (move_path_is_end(M2C_FIELD(var_s1, s32 *, 0x304)) != 0) {
+                move_path_set_param(M2C_FIELD(var_s1, s32 *, 0x304), 0.0f);
             }
             var_s5 += 1;
             var_s4 += 0x310;

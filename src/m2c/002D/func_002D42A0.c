@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 func_00238590(s32);
-s32 func_00249F10(s32);
+s128 window_close(s32);
+s32 window_exists(s32);
 void func_002CFCE8(s32);
 void func_00302F68(s32);
 
@@ -12,15 +12,15 @@ s32 func_002D42A0(s32 arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x734);
     temp_s0 = temp_v0 + 0x500;
-    if (func_00249F10(temp_s0) == 0) {
+    if (window_exists(temp_s0) == 0) {
         goto block_2;
     }
-    func_00238590(temp_s0);
+    window_close(temp_s0);
 block_2:
-    if (func_00249F10((temp_v0 + 0x510)) == 0) {
+    if (window_exists((temp_v0 + 0x510)) == 0) {
         goto block_4;
     }
-    func_00238590((temp_v0 + 0x510));
+    window_close((temp_v0 + 0x510));
 block_4:
     func_00302F68(arg0);
     func_002CFCE8(arg0);

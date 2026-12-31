@@ -2,11 +2,11 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_001A41B0(void *);
-s32 func_001B79C0(s32);
-void func_0022C550(s128, s128);
-s32 func_00394048(void *, void *, ...);
-s32 func_00394444(s32, s32);
+s128 name_from_text(void *);
+s32 sound_play(s32);
+void saru_radar_send_set_face(s128, s128);
+s32 sprintf(void *, void *, ...);
+s32 strcmp(s32, s32);
 typedef struct { s32 pad; u32 pressed; } Input;
 extern Input D_003E01C0[];
 extern M2C_UNK D_00522750[];
@@ -39,7 +39,7 @@ void func_002FE1A0(void *arg0) {
             M2C_FIELD(temp_s0, s32 *, 0x884) = 0;
             M2C_FIELD(temp_s0, s32 *, 0x888) = 0;
             M2C_FIELD(temp_s0, s32 *, 0x894) = 0;
-            func_001B79C0(2);
+            sound_play(2);
             M2C_FIELD(temp_s0, s32 *, 0x880) = 2;
             return;
         case 2:
@@ -61,8 +61,8 @@ void func_002FE1A0(void *arg0) {
                     }
                     if ((D_003E01C0[0].pressed & 0xF000) && (temp_a0 = M2C_FIELD(temp_s0, s32 *, 0x888), temp_v0 = temp_a0 + 1, M2C_FIELD(temp_s0, s32 *, 0x888) = temp_v0, (temp_v0 == 5))) {
                         M2C_FIELD((temp_a0 + temp_s0), s8 *, 0x88D) = 0;
-                        if (func_00394444(temp_s0 + 0x88C, code) == 0) {
-                            func_001B79C0(0x13);
+                        if (strcmp(temp_s0 + 0x88C, code) == 0) {
+                            sound_play(0x13);
                             M2C_FIELD(temp_s0, s32 *, 0x894) = 1;
                             M2C_FIELD(temp_s0, s32 *, 0x898) = 1;
                             M2C_FIELD(temp_s0, s32 *, 0x880) = 3;
@@ -71,14 +71,14 @@ void func_002FE1A0(void *arg0) {
                 }
             }
             if (D_003E01C0[0].pressed & 8) {
-                func_001B79C0(2);
+                sound_play(2);
                 M2C_FIELD(temp_s0, s32 *, 0x880) = 4;
                 return;
             }
             break;
         case 3:
-            func_00394048(sp, (void *)D_00522750, M2C_FIELD(temp_s1, s32 *, 0));
-            func_0022C550(M2C_FIELD(temp_s1, s128 *, 0x20), func_001A41B0(sp));
+            sprintf(sp, (void *)D_00522750, M2C_FIELD(temp_s1, s32 *, 0));
+            saru_radar_send_set_face(M2C_FIELD(temp_s1, s128 *, 0x20), name_from_text(sp));
             /* Matching device: keep this state transition separate from case 2. */
 
             M2C_FIELD(temp_s0, s32 *, 0x880) = 4;

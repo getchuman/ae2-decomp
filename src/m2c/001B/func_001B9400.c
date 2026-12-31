@@ -1,20 +1,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0034D208(s32);
-void func_0034D6E8(s32);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+void texture_load(s32);
+void texture_send_direct(s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 #include "gs_packet.h"
 
 void func_001B9400(s32 arg0) {
     GsEntry *p;
     s64 v;
     if (M2C_FIELD(arg0, s32 *, 0) != -1) {
-        func_0034D208(M2C_FIELD(arg0, s32 *, 0));
-        func_0034D6E8(M2C_FIELD(arg0, s32 *, 0));
+        texture_load(M2C_FIELD(arg0, s32 *, 0));
+        texture_send_direct(M2C_FIELD(arg0, s32 *, 0));
     }
-    p = (GsEntry *) func_001C87E8(0x13);
+    p = (GsEntry *) packet_open_direct(0x13);
     p[0].l[0] = 0x1000000000008006LL;
     p[0].l[1] = 0xE;
     v = 0x16;
@@ -47,5 +47,5 @@ void func_001B9400(s32 arg0) {
     p[6].h[1] = M2C_FIELD(arg0, u16 *, 0x24);
     p[6].w[1] = -1;
     p[6].l[1] = 5;
-    func_001C8658((s32) (p + 7), 1);
+    packet_close((s32) (p + 7), 1);
 }

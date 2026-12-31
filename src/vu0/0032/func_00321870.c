@@ -5,11 +5,11 @@
 #include "gs_packet.h"
 #include "screen_vertex.h"
 
-s32 func_001C85F8(void *);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
-void func_0034D208(s32);
-void func_0034D6E8(s32);
+s32 packet_call(void *);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
+void texture_load(s32);
+void texture_send_direct(s32);
 extern s128 D_003DD660[], D_003DD630[], D_004DD8A0[];
 extern s32 D_004DAE1C[];
 extern s128 D_004DAEB0[];
@@ -44,7 +44,7 @@ void func_00321870(s128 pos, f32 scale) {
     f32 d;
     s32 tex;
     GsEntry *p;
-    func_001C85F8(D_003DD660);
+    packet_call(D_003DD660);
     move_to(&m, low_float(pos_), 0.1f, low_float(pcpyud_a0(pos_)));
     d = low_float(prot3w(pos_)) * 0.02f;
     if (d > 0.7f)
@@ -61,7 +61,7 @@ void func_00321870(s128 pos, f32 scale) {
             v[i].v = mat_apply(&m, v[i].v);
         }
     }
-    p = (GsEntry *) func_001C87E8(0x11);
+    p = (GsEntry *) packet_open_direct(0x11);
     n = 0;
     head = p;
     vertex_begin();
@@ -69,11 +69,11 @@ void func_00321870(s128 pos, f32 scale) {
     {
         head->l[0] |= n;
     }
-    func_001C8658((s32) p, 1);
+    packet_close((s32) p, 1);
     tex = D_004DAE1C[0];
-    func_0034D208(tex);
-    func_0034D6E8(tex);
-    p = (GsEntry *) func_001C87E8(0x11);
+    texture_load(tex);
+    texture_send_direct(tex);
+    p = (GsEntry *) packet_open_direct(0x11);
     p[0].l[0] = 0x1000000000008001LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0x3000000062LL;
@@ -128,6 +128,6 @@ void func_00321870(s128 pos, f32 scale) {
     p[1].l[0] = 0x50000;
     p[1].l[1] = 0x47;
     p += 2;
-    func_001C8658((s32) p, 1);
-    func_001C85F8(D_003DD630);
+    packet_close((s32) p, 1);
+    packet_call(D_003DD630);
 }

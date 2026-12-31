@@ -1,5 +1,5 @@
 #include "common.h"
-#include "globals/D_003B20A0.h"
+#include "game.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -12,7 +12,7 @@ typedef struct {
     void *memory;
 } State;
 
-void func_00221A20(void *, s32);
+void memory_clear(void *, s32);
 s32 func_002233D0(void);
 void func_0022D3F8(s32, s32, s32);
 void func_00234F50(void *);
@@ -37,8 +37,8 @@ void func_00235860(s32 stage, s32 kind, s32 arg2, s32 arg3, s32 arg4) {
     }
     D_0046AF00.memory = D_00489580;
     D_005354D4 = D_00489580;
-    func_00221A20(D_00489580, 0x2800);
+    memory_clear(D_00489580, 0x2800);
     *(s32 *) &D_00489580[0x44] = 0;
     func_00234F50(D_00489580);
-    M2C_MEMBER(&D_003B20A0, s32 *, 0xDC) = D_003B20A0.frame;
+    D_003B20A0.unkDC = (s32) D_003B20A0.frame;
 }

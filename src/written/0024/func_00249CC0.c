@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 void func_00249CB0(s32);
-void func_0024A138(s32);
+void window_clear(s32);
 
 extern M2C_UNK D_005C2720[];
 extern M2C_UNK D_005CDF30[];
@@ -37,7 +37,7 @@ void func_00249CC0(void) {
     item = entry;
     do {
         itemCount += 1;
-        func_0024A138((s32) item);
+        window_clear((s32) item);
         entry += 0x10;
         item = entry;
     } while (itemCount < 0x800U);

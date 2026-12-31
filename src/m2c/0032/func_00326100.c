@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 func_001B79C0(s16);
-s8 func_001C9F70(void);
+s128 sound_play(s16);
+s8 fade_stop(void);
 extern M2C_UNK D_003E01C0[];
 extern u32 D_004DB010[];
 extern void *D_00535A80;
@@ -39,9 +39,9 @@ void func_00326100(void) {
         goto block_8;
     }
 block_6:
-    func_001B79C0(2);
+    sound_play(2);
     D_004DB010[0] = 8;
-    func_001C9F70();
+    fade_stop();
     M2C_FIELD(D_00535C38, s32 *, 0x37D4) = 1;
 block_7:
 block_8:

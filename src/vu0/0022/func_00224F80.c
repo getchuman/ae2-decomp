@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* Where the parts of a picture lie. The names are guesses. */
 typedef struct {
@@ -10,7 +11,6 @@ typedef struct {
 
 s128 func_0020BF90(s128, s128, s128);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
-extern f32 D_003B2164[];
 extern Layout D_003F0360[], D_003F03A0[], D_003F03E0[], D_003F0420[], D_003F0460[], D_003F04A0[];
 extern VecUnion D_00516FF0[], D_00517000[], D_00517010[], D_00517020[], D_00517030[], D_00517040[], D_00517050[], D_00517060[], D_00517070[], D_005170B0[], D_005170C0[], D_005170D0[], D_005170E0[], D_005170F0[], D_00517100[], D_00517110[], D_00517120[], D_00517130[], D_00517140[], D_00517150[], D_00517160[], D_00517170[], D_00517180[], D_00517190[], D_005171A0[], D_005171B0[], D_005171C0[], D_005171D0[], D_005171E0[], D_005171F0[], D_00517200[], D_00517210[], D_00517220[], D_00517230[], D_00517240[], D_00517250[], D_00517260[], D_00517270[], D_00517280[], D_00517290[];
 
@@ -18,7 +18,7 @@ extern VecUnion D_00516FF0[], D_00517000[], D_00517010[], D_00517020[], D_005170
 static inline s128 part_place(VecUnion *middle, VecUnion *way, s128 scale) {
     f32 x = low_float(scale), y = low_float(prot3w(scale));
 
-    return vec_add(middle->v, vec_mul(way->v, vec_set(D_003B2164[0] + x, y + 1.0f, 0.0f, 0.0f)));
+    return vec_add(middle->v, vec_mul(way->v, vec_set(D_003B20A0.width_ratio + x, y + 1.0f, 0.0f, 0.0f)));
 }
 
 /* Draws a picture of a kind out of its parts. */

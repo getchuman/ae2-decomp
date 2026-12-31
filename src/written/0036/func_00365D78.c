@@ -20,11 +20,11 @@ typedef struct {
 
 extern s128 D_003DD2A0[];
 
-u64 func_0034BF38(s32);
+u64 texture_tex1(s32);
 void func_0034D278(s32, s32, s32);
-void func_0034D458(s32);
+void texture_send(s32);
 void func_00365438(s128 *);
-GsEntry *func_001C85A8(void);
+GsEntry *packet_wait_next(void);
 
 /* The projection of a matrix: its four rows in vf17 to vf20, the result in vf25 to vf28. func_00366288 shows the same loads. */
 static inline void project(s128 *matrix) {
@@ -64,10 +64,10 @@ void func_00365D78(s128 *model, s128 *matrix) {
                     func_00365438(model);
                 }
                 if (part->texture == -1) {
-                    func_0034D458(0);
+                    texture_send(0);
                 } else {
                     VecUnion far, near;
-                    u64 tex1 = func_0034BF38(part->texture);
+                    u64 tex1 = texture_tex1(part->texture);
                     s32 k, l, near_level, far_level;
 
                     __asm__ volatile("sqc2 $vf13,%0" : "=m"(near.v));
@@ -78,7 +78,7 @@ void func_00365D78(s128 *model, s128 *matrix) {
                     far_level = float_exponent(far.f[3]);
                     func_0034D278(part->texture, (near_level << l) + k, (far_level << l) + k + 2);
                 }
-                packet = func_001C85A8();
+                packet = packet_wait_next();
                 packet->h[0] = part->size;
                 packet->w[1] = (s32) ((void *) group + part->offset);
             }

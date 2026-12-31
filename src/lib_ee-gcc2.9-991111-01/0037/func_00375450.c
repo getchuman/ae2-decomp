@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void func_00370C48(s32, s32);
-s32 func_00373778(s32);
+s32 _sceMpegPictureData0(s32);
 extern M2C_UNK D_00529C48[];
 extern M2C_UNK D_00529C68[];
 
@@ -29,7 +29,7 @@ s32 func_00375450(s32 arg0) {
         func_00370C48(arg0, (s32) (void *)D_00529C68);
         break;
     }
-    temp_v0 = func_00373778(arg0);
+    temp_v0 = _sceMpegPictureData0(arg0);
     if (temp_v0 != 0) {
         M2C_FIELD(var_s1, s32 *, 0x28) = 1;
     }

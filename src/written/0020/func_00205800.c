@@ -27,13 +27,13 @@ typedef struct {
 
 s128 func_00202818(struct BoxNode *, s128, s128, struct BoxNode **, s128 *);
 s32 func_00205DC0(s32, s32);
-s128 func_00207D60(s32);
-void func_00207D68(s32, s128);
-s128 func_00207D78(s32);
-void func_00207D88(s32, s128);
+s128 body_place(s32);
+void body_set_place(s32, s128);
+s128 body_direction(s32);
+void body_set_direction(s32, s128);
 void func_00208008(s32, s128, f32);
-s32 func_002C66B0(void);
-s32 func_002C6738(void);
+s32 player_vehicle_kind(void);
+s32 player_vehicle(void);
 extern Settings D_00554C20;
 
 /* Follows a line through the boxes. Both results may be left out. */
@@ -47,8 +47,8 @@ static inline s128 trace(struct BoxNode *box, s128 start, s128 end, struct BoxNo
 void func_00205800(Actor *self, s128 to) {
     s32 model = self->model;
     VecUnion distance, angle;
-    s128 pos = func_00207D60(model);
-    s128 dir = func_00207D78(model);
+    s128 pos = body_place(model);
+    s128 dir = body_direction(model);
     s128 point, hit, normal;
     f32 ahead, speed, far;
 
@@ -63,7 +63,7 @@ void func_00205800(Actor *self, s128 to) {
     }
     point = vec_add(pos, vec_scale(dir, ahead));
     point = trace(self->box, pos, point, &self->box, NULL);
-    func_00207D68(self->model, find_ground(point, 35.0f));
+    body_set_place(self->model, find_ground(point, 35.0f));
     point = vec_add(pos, vec_scale(dir, far));
     hit = trace(self->box, pos, point, NULL, &normal);
     if (vec_is_nonzero(normal)) {
@@ -71,7 +71,7 @@ void func_00205800(Actor *self, s128 to) {
         distance.v = vec_distance(pos, hit);
         if (distance.f[0] < 2.0f * ahead) {
             angle.v = vec_dot(normal, dir);
-            func_00207D88(self->model, vec_sub(dir, vec_scale(normal, angle.f[0])));
+            body_set_direction(self->model, vec_sub(dir, vec_scale(normal, angle.f[0])));
         }
     } else {
         to = vec_normalize_xz(to);

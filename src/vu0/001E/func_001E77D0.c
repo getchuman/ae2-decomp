@@ -26,6 +26,7 @@ static inline void model_place(void *model, f32 scale) {
 }
 
 #include "script_stack.h"
+#include "objects/minion.h"
 
 typedef struct {
     u8 unk0[0x20];
@@ -43,34 +44,34 @@ typedef struct {
 } Work;
 
 Definition *func_001E71B0(s128) __attribute__((pure));
-s128 func_00207D60(s32);
-s128 func_00207D78(s32);
+s128 body_place(s32);
+s128 body_direction(s32);
 void func_00209680(s32);
 
-void func_001E77D0(void *arg0, s128 arg1, s128 arg2) {
+void func_001E77D0(Minion *self, s128 arg1, s128 arg2) {
     s32 *parts;
-    void *data;
+    MinionConfig *config;
 
-    parts = &M2C_FIELD(arg0, s32 *, 0x8C);
+    parts = &self->unk8C;
     /* matching device: an empty statement, as a debug check that is compiled out would leave. It only changes the order of instructions */
     do { } while (0);
-    data = M2C_FIELD(arg0, void **, 0);
-    M2C_FIELD(arg0, void **, 0x88) = func_00209468(M2C_FIELD(data, s128 *, 0x40), arg1, arg2, M2C_FIELD(data, s128 *, 0xE0));
-    model_place(M2C_FIELD(arg0, void **, 0x88), M2C_FIELD(data, f32 *, 0x54));
-    func_00207C78(M2C_FIELD(arg0, void **, 0x88), D_00511AF0, 0x28, M2C_FIELD(arg0, s64 *, 0x70));
-    func_00207B78(M2C_FIELD(arg0, void **, 0x88), D_00511B00, M2C_FIELD(data, f32 *, 0x58));
-    parts[0] = func_00208750(M2C_FIELD(arg0, void **, 0x88), 0);
-    parts[1] = func_00208750(M2C_FIELD(arg0, void **, 0x88), D_00511B10);
-    parts[2] = func_00208750(M2C_FIELD(arg0, void **, 0x88), D_00511B20);
-    parts[3] = func_00208750(M2C_FIELD(arg0, void **, 0x88), D_00511B30);
-    parts[4] = func_00208750(M2C_FIELD(arg0, void **, 0x88), D_00511B40);
-    parts[5] = func_00208750(M2C_FIELD(arg0, void **, 0x88), D_00511B50);
+    config = self->config;
+    M2C_FIELD(self, void **, 0x88) = func_00209468(config->model, arg1, arg2, config->walk_anim);
+    model_place(M2C_FIELD(self, void **, 0x88), config->scale);
+    func_00207C78(M2C_FIELD(self, void **, 0x88), D_00511AF0, 0x28, self->unk70);
+    func_00207B78(M2C_FIELD(self, void **, 0x88), D_00511B00, config->shadow_rad);
+    parts[0] = func_00208750(M2C_FIELD(self, void **, 0x88), 0);
+    parts[1] = func_00208750(M2C_FIELD(self, void **, 0x88), D_00511B10);
+    parts[2] = func_00208750(M2C_FIELD(self, void **, 0x88), D_00511B20);
+    parts[3] = func_00208750(M2C_FIELD(self, void **, 0x88), D_00511B30);
+    parts[4] = func_00208750(M2C_FIELD(self, void **, 0x88), D_00511B40);
+    parts[5] = func_00208750(M2C_FIELD(self, void **, 0x88), D_00511B50);
 }
 
 void func_001E8C90(Work *work, s128 name) {
     s32 owner = work->unk88;
-    s128 position = func_00207D60(owner);
-    s128 rotation = func_00207D78(owner);
+    s128 position = body_place(owner);
+    s128 rotation = body_direction(owner);
     Definition *definition;
     s32 flags;
     s32 i;

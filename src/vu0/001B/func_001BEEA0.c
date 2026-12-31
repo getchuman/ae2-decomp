@@ -8,9 +8,9 @@
 typedef struct { u8 pad0[0x8]; s32 unk8; u8 padC[0x4]; s32 time; u8 pad14[0x10]; s32 unk24; u8 pad28[0xC]; f32 alpha; f32 unk38; } Fade;
 extern Fade D_0054A8D0;
 extern s8 D_00500FF0[];
-f32 func_001A2C40(f32);
-s32 func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+f32 float_cos(f32);
+s32 sprite_new(s32);
+s32 texture_find_text(s32);
 void func_001BF1D8(void);
 void func_001BF3D8(void);
 
@@ -20,11 +20,11 @@ void func_001BEEA0(void) {
     s32 a;
 
     if (fade->time >= 0x50) {
-        a = func_001A2C40((f32) ((fade->time * 7 + 0xA0) % 0x168) * 3.1415926f * 0.0055555553f - 1.5707963f) * 54.0f + 74.0f;
+        a = float_cos((f32) ((fade->time * 7 + 0xA0) % 0x168) * 3.1415926f * 0.0055555553f - 1.5707963f) * 54.0f + 74.0f;
         a = a * fade->alpha;
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
-        sprite->unkC = func_0034BE98((s32) D_00500FF0);
+        sprite->unkC = texture_find_text((s32) D_00500FF0);
         set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, a));
         sprite->unk70 = 0x44;
         sprite->unk50 = vec_set(0.5f, 0.0f, 0.0f, 0.0f);

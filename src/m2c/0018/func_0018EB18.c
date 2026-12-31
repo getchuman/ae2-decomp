@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001B7340(void);
-void func_001B86E8(s32, s32, s32);
-void func_002721F0(void);
+s32 channels_get_volume(void);
+void channel_set_volume(s32, s32, s32);
+void camera_shake_stop(void);
 extern void *D_005345B0;
 extern s32 D_00536340;
 
@@ -20,13 +20,13 @@ void func_0018EB18(void) {
         temp_v1_2 = M2C_FIELD(D_005345B0, u8 *, 0x14);
         D_00536340 = 3;
         if (temp_v1_2 == 3) {
-            func_001B86E8(1, (s32) ((f32) func_001B7340() * 0.5f), 0xA);
+            channel_set_volume(1, (s32) ((f32) channels_get_volume() * 0.5f), 0xA);
         } else if (temp_v1_2 != 0) {
-            func_001B86E8(1, 0, 0xA);
+            channel_set_volume(1, 0, 0xA);
         } else {
-            value1 = func_001B7340();
-            func_001B86E8(1, value1, 0xA);
+            value1 = channels_get_volume();
+            channel_set_volume(1, value1, 0xA);
         }
-        func_002721F0();
+        camera_shake_stop();
     }
 }

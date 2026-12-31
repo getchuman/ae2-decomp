@@ -3,10 +3,11 @@
 #include "mmi.h"
 #include "globals/D_003DD270.h"
 #include "globals/D_003EE4F0.h"
+#include "game.h"
 
 void func_00192E70(s32);
 void func_0019F960(void);
-void func_0019FAE8(s32);
+void projection_update(s32);
 void func_0020C920(s32, s128);
 void func_0020CDC8(void);
 void func_0020D048(void);
@@ -14,12 +15,11 @@ void func_0020D3F8(void);
 void func_0020D6C0(void);
 void func_0020D6C8(void);
 void func_0020D6D0(void);
-void func_00223480(s32, ...);
-void *func_00223810(s32);
+void debug_printf(s32, ...);
+void *pad_data(s32);
 void func_00257668(void);
-void func_0025CE78(void);
+void editor_make(void);
 
-extern u32 D_003B20E4[];
 extern M2C_UNK D_00513468[];
 extern M2C_UNK D_00513488[];
 extern M2C_UNK D_005134B0[];
@@ -68,7 +68,7 @@ void func_0020D6F0(void) {
         frames = frames * factor;
         D_003DD270.unk10 = (f32) (frames * 256.0f);
         D_003DD270.unk14 = (f32) (frames * 224.0f);
-        func_0019FAE8(0);
+        projection_update(0);
         func_00192E70(0x6E);
         if (D_003EE4F0.unk11C == 0x3C) {
             sp0.v = vec_words(D_003EE4F0.unkC, 0, 0, 0);
@@ -79,15 +79,15 @@ void func_0020D6F0(void) {
         }
         break;
     case 0x40:
-        func_00223480((s32) (void *)D_00513468);
+        debug_printf((s32) (void *)D_00513468);
         break;
     case 0x200:
-        func_00223480((s32) (void *)D_00513488);
-        if (((u32) D_003B20E4[0] >> 2) & 3) {
-            func_00223480((s32) (void *)D_005134B0);
+        debug_printf((s32) (void *)D_00513488);
+        if (((u32) D_003B20A0.frame >> 2) & 3) {
+            debug_printf((s32) (void *)D_005134B0);
         }
-        if (M2C_FIELD(func_00223810(0), s32 *, 0x14) == 1) {
-            func_0025CE78();
+        if (M2C_FIELD(pad_data(0), s32 *, 0x14) == 1) {
+            editor_make();
         }
         break;
     case 0x10:

@@ -22,8 +22,8 @@ typedef struct {
     Point storage[64];
 } Curve;
 
-s32 func_001A3868(s32, s32, s32);
-void func_001A3BC0(s32, s32);
+s32 heap_alloc(s32, s32, s32);
+void heap_free(s32, s32);
 
 extern M2C_UNK D_00526600[];
 extern s32 D_0053479C;
@@ -32,7 +32,7 @@ extern s32 D_00536720;
 s32 func_003437E8(s32 arg0) {
     void *owner = M2C_FIELD((u32)(D_00536720 + (arg0 << 6)), void **, 0x14);
     Curve *old = M2C_FIELD(owner, Curve **, 0x1C);
-    Curve *copy = (Curve *)func_001A3868(sizeof(Curve), (s32)D_00526600, D_0053479C);
+    Curve *copy = (Curve *)heap_alloc(sizeof(Curve), (s32)D_00526600, D_0053479C);
     s32 count;
     s32 i;
 
@@ -51,7 +51,7 @@ s32 func_003437E8(s32 arg0) {
     for (i = 0; i < count; i++) {
         copy->points[i] = old->points[i];
     }
-    func_001A3BC0((s32)old, D_0053479C);
+    heap_free((s32)old, D_0053479C);
     M2C_FIELD(owner, void **, 0x1C) = copy;
     return (s32)copy;
 }

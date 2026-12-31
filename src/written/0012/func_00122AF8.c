@@ -22,22 +22,22 @@ typedef struct {
 } State;
 
 void func_001FE640(s32, void *, s32);
-s32 func_001FE678(s32);
-s32 func_001FEE50(s32) __attribute__((pure));
+s32 monkey_model(s32);
+s32 monkey_task_owner(s32) __attribute__((pure));
 s32 func_001FEE58(s32);
-s32 func_002020C8(void *, s128, f32);
-s128 func_00207D60(s32);
+s32 box_touches_ball(void *, s128, f32);
+s128 body_place(s32);
 
 /* Not 0 if there is a target within 3.0f of the object's position. */
 static inline s32 is_near(s32 self, void *target) {
     if (target != 0) {
-        return func_002020C8(target, func_00207D60(func_001FE678(self)), 3.0f);
+        return box_touches_ball(target, body_place(monkey_model(self)), 3.0f);
     }
     return 0;
 }
 
 s32 func_00122AF8(s32 arg0) {
-    s32 self = func_001FEE50(arg0);
+    s32 self = monkey_task_owner(arg0);
     State *state = (State *) func_001FEE58(arg0);
     Params args = *(Params *) func_001FEE58(arg0);
     Params *params = &args;

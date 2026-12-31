@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 s32 func_001BB198(s32);
 s32 func_001BB2A8(s32);
 s32 func_001BB3B8(s32);
-extern s8 D_003B216C[];
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline s32 at_least(s32 a, s32 b) { return a >= b; }
 
@@ -28,7 +28,7 @@ void func_001A3FF0(s32 arg0, s32 arg1) {
 block_3:
     M2C_FIELD(arg0, s32 *, 0x108) = 0;
 block_4:
-    if (D_003B216C[0] == 0) {
+    if (D_003B20A0.unkCC == 0) {
         goto block_7;
     }
     temp_s0 = func_001BB3B8(arg1);

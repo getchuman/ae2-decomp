@@ -20,7 +20,7 @@ typedef struct {
 } Item;
 extern Item D_005D65B0[];
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 void func_0026ECF8(s32);
 
 void func_0026DFE0(void) {
@@ -43,7 +43,7 @@ void func_0026DFE0(void) {
         }
         switch (p->state) {
         case 0:
-            p->vel.f[2] = p->vel.f[0] = func_001A2C40(p->angle - 1.5707963f) * 0.1f;
+            p->vel.f[2] = p->vel.f[0] = float_cos(p->angle - 1.5707963f) * 0.1f;
             p->vel.f[1] += 0.004999999f;
             p->unk8 += 0.03f;
             if (p->unk8 >= 1.0f) {
@@ -51,10 +51,10 @@ void func_0026DFE0(void) {
             }
             break;
         case 1:
-            p->unk8 = func_001A2C40(p->angle - 1.5707963f) * 0.12f + 0.9f;
+            p->unk8 = float_cos(p->angle - 1.5707963f) * 0.12f + 0.9f;
             if (p->unk3 != 0) {
                 p->vel.f[0] = 0.0f;
-                p->vel.f[1] = func_001A2C40(p->angle - 1.5707963f) * 0.1f;
+                p->vel.f[1] = float_cos(p->angle - 1.5707963f) * 0.1f;
                 p->vel.f[2] = 0.0f;
             } else {
                 s128 v = vec_add(dir, vec_random());
@@ -75,9 +75,9 @@ void func_0026DFE0(void) {
             }
             break;
         case 3:
-            p->unk8 = func_001A2C40(p->angle - 1.5707963f) * 0.08f + 0.95f;
+            p->unk8 = float_cos(p->angle - 1.5707963f) * 0.08f + 0.95f;
             p->vel.f[0] = 0.0f;
-            p->vel.f[1] = func_001A2C40(p->angle - 1.5707963f) * 0.1f;
+            p->vel.f[1] = float_cos(p->angle - 1.5707963f) * 0.1f;
             p->vel.f[2] = 0.0f;
             if (p->time > 0 && p->unk4 != 0 && --p->time <= 0) {
                 func_0026ECF8(i);

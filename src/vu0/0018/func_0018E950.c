@@ -2,7 +2,7 @@
 #include "mmi.h"
 #include "globals/D_003DC5E0.h"
 
-s128 func_001A41B0(s32);
+s128 name_from_text(s32);
 typedef struct { s32 a; s32 b; } Extra;
 extern Extra D_004F8730[];
 
@@ -19,7 +19,7 @@ s32 func_0018E950(s32 kind, s128 *out) {
     }
     if (kind == 0x71) {
         for (q = D_004F8730; q->a >= 0; q++) {
-            *out++ = func_001A41B0(q->b);
+            *out++ = name_from_text(q->b);
             n++;
         }
     }

@@ -2,7 +2,7 @@
 #include "handle.h"
 #include "m2c_macros.h"
 
-void func_00248F00(s32);
+void query_send_close(s32);
 s32 WinGetLocalMem(s32);
 extern s128 D_0051A630[];
 
@@ -15,7 +15,7 @@ s128 func_002491F0(Handle handle) {
     temp_a2 = M2C_FIELD(temp_v0, s32 *, 0x84);
     if (temp_a2 != 0) {
         temp_s0 = M2C_FIELD(((temp_a2 * 0x10) + temp_v0), s128 *, 0x120);
-        func_00248F00((s32) &handle);
+        query_send_close((s32) &handle);
         return temp_s0;
     }
     return D_0051A630[0];

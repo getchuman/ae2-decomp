@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_003946B0(s32 arg0, s32 arg1) {
+s32 strcspn(s32 arg0, s32 arg1) {
     s32 temp_a5;
     s32 var_a0;
     s32 var_a2;

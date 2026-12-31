@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_001FEE58(s32, s32) __attribute__((pure));
-s32 func_001FF248(s32, s32);
+s32 monkey_task_callback12C(s32, s32);
 
 void func_00123640(s32 arg0, s32 arg1) {
     s32 temp_v1;
@@ -13,6 +13,6 @@ void func_00123640(s32 arg0, s32 arg1) {
     }
     M2C_FIELD(temp_v1, s32 *, 0x24) = 1;
 block_2:
-    func_001FF248(arg0, arg1);
+    monkey_task_callback12C(arg0, arg1);
     return;
 }

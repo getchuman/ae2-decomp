@@ -24,7 +24,7 @@ void func_003151E0(s32, s32);
 void func_003158D8(s32, s32);
 s32 func_00317D80(s32);
 void func_00318DA0(s32, s32);
-s32 func_00348A68(s32);
+s32 model_queue_add(s32);
 
 extern M2C_UNK D_00524410[];
 extern s32 D_00535A80;
@@ -41,7 +41,7 @@ void func_003142E0(s32 arg0) {
         func_003151E0(arg0, (s32) &draw);
         draw.mode = 7;
         func_00318DA0(arg0, (s32) &draw);
-        func_00348A68((s32) &draw);
+        model_queue_add((s32) &draw);
     } else {
         func_003158D8(arg0, (s32) &draw);
         mode = 0xB00;
@@ -69,6 +69,6 @@ void func_003142E0(s32 arg0) {
         }
         draw.count = count;
         func_00318DA0(arg0, (s32) &draw);
-        func_00348A68((s32) &draw);
+        model_queue_add((s32) &draw);
     }
 }

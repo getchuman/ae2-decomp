@@ -5,12 +5,12 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "pair64.h"
-f32 func_001A2C40(f32);
-s128 func_00238590(s32);
-void func_00238A90(s32, s128);
+f32 float_cos(f32);
+s128 window_close(s32);
+void mes_read_dvt(s32, s128);
 void func_00238DB0(s32);
 void func_00238F00(s32);
-s32 func_00249F10(s32);
+s32 window_exists(s32);
 s32 func_002CFE80(s32, s32);
 f32 func_00301320(s32, s32);
 s32 func_003015A0(s32);
@@ -24,20 +24,20 @@ void func_0032EFB8(s32, f32, f32);
 s32 func_00333660(s32);
 void func_003336A0(void);
 f32 func_003336B8(s32);
-s32 func_00342F38(s128);
-s32 func_00342F70(s32);
+s32 motion_find(s128);
+s32 motion_length(s32);
 extern s128 D_00520140[];
 extern s128 D_00520150[];
 typedef struct { s32 state; s32 pad1[3]; s128 name, model; f32 time, frames; s32 motion; s32 pad2; s128 at; } Item;
 typedef struct { u8 pad[0x20]; Item items[5]; } Menu;
-Pair64 func_00238348(s128, s128, s128);
+Pair64 mes_make(s128, s128, s128);
 static inline void swing(s32 self, s32 work) {
     M2C_FIELD(work, f32 *, 0x284) = float_min(M2C_FIELD(work, f32 *, 0x284) + 0.2f, 3.1415926f);
-    func_0032EFB8(self + 0x3C0, 0.4f, func_001A2C40(M2C_FIELD(work, f32 *, 0x284) - 1.5707963f) * 0.05f + 0.65f);
+    func_0032EFB8(self + 0x3C0, 0.4f, float_cos(M2C_FIELD(work, f32 *, 0x284) - 1.5707963f) * 0.05f + 0.65f);
 }
 static inline void close(s32 window) {
-    if (func_00249F10(window) != 0) {
-        func_00238590(window);
+    if (window_exists(window) != 0) {
+        window_close(window);
     }
 }
 
@@ -49,10 +49,10 @@ s32 func_002CFED0(s32 arg0) {
     func_00301320(arg0, M2C_FIELD(work, s32 *, 0x530));
     switch (M2C_FIELD(arg0, u32 *, 0x73C)) {
     case 0:
-        *(Pair64 *) (work + 0x10) = func_00238348(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B4))), vec_set(0.12f, 0.68f, 0.0f, 0.0f), vec_set(0.78f, 0.2f, 0.0f, 0.0f));
+        *(Pair64 *) (work + 0x10) = mes_make(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B4))), vec_set(0.12f, 0.68f, 0.0f, 0.0f), vec_set(0.78f, 0.2f, 0.0f, 0.0f));
         func_00238F00(work + 0x10);
         func_00238DB0(work + 0x10);
-        func_00238A90(work + 0x10, D_00520140[0]);
+        mes_read_dvt(work + 0x10, D_00520140[0]);
         M2C_FIELD(work, f32 *, 0x284) = 3.1415926f;
         M2C_FIELD(arg0, s32 *, 0x73C) = 1;
         break;
@@ -64,7 +64,7 @@ s32 func_002CFED0(s32 arg0) {
                         ((Menu *) work)->items[i].name = func_0032EDB8(i);
                         ((Menu *) work)->items[i].model = func_0032EDD0(i);
                         ((Menu *) work)->items[i].time = 0.0f;
-                        ((Menu *) work)->items[i].frames = (f32) (func_00342F70(func_00342F38(func_0032EDD0(i))) - 1);
+                        ((Menu *) work)->items[i].frames = (f32) (motion_length(motion_find(func_0032EDD0(i))) - 1);
                         ((Menu *) work)->items[i].state = 1;
                     }
                 }
@@ -99,10 +99,10 @@ s32 func_002CFED0(s32 arg0) {
             } while (((Menu *) work)->items[func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B4))].state == -1);
             M2C_FIELD(work, f32 *, 0x1C4) = (f32) step;
             close(work + 0x10);
-            *(Pair64 *) (work + 0x10) = func_00238348(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B4))), vec_set(0.12f, 0.68f, 0.0f, 0.0f), vec_set(0.78f, 0.2f, 0.0f, 0.0f));
+            *(Pair64 *) (work + 0x10) = mes_make(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), func_002CFE80(arg0, M2C_FIELD(work, s32 *, 0x1B4))), vec_set(0.12f, 0.68f, 0.0f, 0.0f), vec_set(0.78f, 0.2f, 0.0f, 0.0f));
         func_00238F00(work + 0x10);
         func_00238DB0(work + 0x10);
-            func_00238A90(work + 0x10, D_00520150[0]);
+            mes_read_dvt(work + 0x10, D_00520150[0]);
         }
         M2C_FIELD(work, f32 *, 0x1C4) *= 0.55f;
         if (float_abs(M2C_FIELD(work, f32 *, 0x1C4)) < 0.01f) {

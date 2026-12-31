@@ -16,7 +16,7 @@ typedef struct {
     f32 unkC, unk10, unk14;
 } Message;
 
-s128 func_00138468(void *);
+s128 boss_direction(void *);
 s32 func_001DABD0(s128, s128, s128, s128);
 
 extern ScriptValue D_004F2CD0;
@@ -35,6 +35,6 @@ void func_00161400(Owner *owner, s128 name, s32 value) {
     message.unk14 = z;
     script_begin();
     script_push(script_int((s32) &message));
-    func_001DABD0(D_004F2CD0.q, D_004F2CE0.q, name, func_00138468(owner->object));
+    func_001DABD0(D_004F2CD0.q, D_004F2CE0.q, name, boss_direction(owner->object));
     script_end();
 }

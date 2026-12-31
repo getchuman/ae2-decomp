@@ -103,7 +103,7 @@ typedef struct {
     Side sides[2];
 } Game;
 
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 f32 func_002D88B0(void);
 s32 func_002E9F38(s32, Player *, Motion *, Body *);
 void func_002EA278(Player *, Action *);
@@ -115,7 +115,7 @@ void func_003183D0(Runner *, s32, s32);
 f32 func_00318890(Player *, s32);
 f32 func_0031B9D8(s32, s32);
 s32 func_0031EE88(void);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 f32 func_00336338(s32);
 
 extern Pad D_003E01C0[];
@@ -151,7 +151,7 @@ s32 func_002E23E0(Player *player, Body *body, Motion *motion, Action *action) {
             D_00535C38->sides[side].push = 0.0f;
         }
         D_004D9EC8[0]->player.ball->unk88 &= ~0x80;
-        func_001B79C0(0x2833);
+        sound_play(0x2833);
         func_002EA358(body);
         action->state = 1;
     case 1:
@@ -173,7 +173,7 @@ s32 func_002E23E0(Player *player, Body *body, Motion *motion, Action *action) {
             if (push != 0.0f) {
                 if (D_00535C38->sides[side].push < push) {
                     turn = func_002D88B0();
-                    body->unk134 = func_00336210(turn + func_00336338(side));
+                    body->unk134 = angle_wrap_turn(turn + func_00336338(side));
                 }
                 D_00535C38->sides[side].push = push;
             } else if (push < 0.0625f) {
@@ -246,12 +246,12 @@ s32 func_002E23E0(Player *player, Body *body, Motion *motion, Action *action) {
         }
         D_004D9EC8[0]->player.ball->unk88 &= ~1;
         if (body->unk13C > D_004D9EC8[0]->player.ball->unk50) {
-            aim = func_00336210(body->unk134 - player->angle);
+            aim = angle_wrap_turn(body->unk134 - player->angle);
             if (aim < 3.1415926f) {
                 if (aim <= 0.78539813f) {
                     body->unk110 *= player->stats->unk6C * 0.01f;
                     if (body->unk110 > 1.8f) {
-                        func_001B79C0(0x2839);
+                        sound_play(0x2839);
                     }
                 } else if (0.78539813f < aim && aim <= 2.3561943f) {
                     if (player->stats->unk68 != 0) {
@@ -266,7 +266,7 @@ s32 func_002E23E0(Player *player, Body *body, Motion *motion, Action *action) {
                 if (5.4977866f <= aim) {
                     body->unk110 *= player->stats->unk6C * 0.01f;
                     if (body->unk110 > 1.8f) {
-                        func_001B79C0(0x2839);
+                        sound_play(0x2839);
                     }
                 } else if (3.9269906f <= aim && aim < 5.4977866f) {
                     if (player->stats->unk68 != 0) {

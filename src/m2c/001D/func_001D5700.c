@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00192490(u32);
+void sound_source_free(u32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline void func_00192490_inline(u32 a0) { func_00192490(a0); }
-void func_001A3BC0(s32, s32);
-void func_00280FA0(s32);
-void func_00351730(void *);
+static inline void sound_point_free_inline(u32 a0) { sound_source_free(a0); }
+void heap_free(s32, s32);
+void effect_end(s32);
+void light_delete(void *);
 extern s32 D_0053479C;
 extern u32 D_00536508;
 extern s32 D_0053650C;
@@ -46,7 +46,7 @@ loop_2:
         value2 = M2C_FIELD(temp_s0, s32 *, 0x18);
         temp_v0 = value2;
         if (!(0 > temp_v0)) {
-            func_00351730(temp_v0);
+            light_delete(temp_v0);
         } else {
             goto block_6;
         }
@@ -55,7 +55,7 @@ loop_2:
         if (temp_a0 == 0) {
             goto block_8;
         }
-        func_00280FA0(temp_a0);
+        effect_end(temp_a0);
     block_8:
         value5 = M2C_FIELD(temp_s0, s32 *, 0x14);
         value4 = value5;
@@ -63,7 +63,7 @@ loop_2:
         if (0 == temp_a0_2) {
             goto block_10;
         }
-        func_00192490_inline(temp_a0_2);
+        sound_point_free_inline(temp_a0_2);
     block_10:
         if (var_s2 >= M2C_FIELD(temp_s1, s32 *, 0x58)) {
             goto block_12;
@@ -77,12 +77,12 @@ block_13:
     var_s4 += 1;
     var_s3 += 0x60;
     value3 = M2C_FIELD(temp_s1, s32 *, 0x54);
-    func_001A3BC0(value3, D_0053479C);
+    heap_free(value3, D_0053479C);
     if (D_0053650C > var_s4) {
         goto loop_2;
     }
 block_14:
-    func_001A3BC0(D_00536508, D_0053479C);
+    heap_free(D_00536508, D_0053479C);
     D_00536508 = 0;
     return;
 }

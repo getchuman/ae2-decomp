@@ -3,8 +3,8 @@
 #include "mmi.h"
 
 #include "vu0.h"
-s128 func_0017C378(s128, s128);
-f32 func_0017C480(s128, s128);
+s128 direction_between(s128, s128);
+f32 distance_between(s128, s128);
 
 void func_00180240(s32 arg0) {
     f32 jitter = M2C_FIELD(arg0, f32 *, 0x7C);
@@ -15,8 +15,8 @@ void func_00180240(s32 arg0) {
     if (!M2C_FIELD(arg0, s32 *, 0x80)) return;
     M2C_FIELD(arg0, s128 *, 0x10) = (s128) 0;
     end = vec_add(M2C_FIELD(arg0, s128 *, 0), M2C_FIELD(arg0, s128 *, 0x20));
-    distance = func_0017C480(M2C_FIELD(arg0, s128 *, 0), end) / (f32) M2C_FIELD(arg0, s32 *, 0x64);
-    step = vec_scale(func_0017C378(M2C_FIELD(arg0, s128 *, 0), end), distance);
+    distance = distance_between(M2C_FIELD(arg0, s128 *, 0), end) / (f32) M2C_FIELD(arg0, s32 *, 0x64);
+    step = vec_scale(direction_between(M2C_FIELD(arg0, s128 *, 0), end), distance);
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
         f32 x, y, z;
         s128 offset, point;

@@ -25,7 +25,7 @@ extern Fade D_003ED470;
 
 void func_00192E70(s32);
 void func_00192068(s32);
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 
 void func_001CA420(s32 unused) {
     Vertex *base = D_003ED470.points;
@@ -44,7 +44,7 @@ void func_001CA420(s32 unused) {
             radius = 0.0f;
         }
         for (j = 0; j < 32; j++) {
-            Sprite *s = func_0018A3F8(0);
+            Sprite *s = sprite_new(0);
 
             s->unk4 = 1;
             s->unk8 = 0x200;

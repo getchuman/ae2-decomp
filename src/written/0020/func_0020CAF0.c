@@ -6,9 +6,9 @@
 #include "globals/D_003EE4F0.h"
 #include "pair64.h"
 
-void func_001C9108(Matrix *, f32);
-void func_001C9178(Matrix *, f32);
-void func_001C91E8(Matrix *, f32);
+void mat_turn_x(Matrix *, f32);
+void mat_turn_y(Matrix *, f32);
+void mat_turn_z(Matrix *, f32);
 void func_0022CFC0(s128, s128);
 
 extern f32 D_0053525C;
@@ -24,9 +24,9 @@ void func_0020CAF0(void) {
     mat_set_scale(&x, 1.0f);
     mat_set_scale(&y, 1.0f);
     mat_set_scale(&z, 1.0f);
-    func_001C9108(&x, state->angleX);
-    func_001C9178(&y, state->angleY);
-    func_001C91E8(&z, state->angleZ);
+    mat_turn_x(&x, state->angleX);
+    mat_turn_y(&y, state->angleY);
+    mat_turn_z(&z, state->angleZ);
 
     mat_mul(product, &x, &z);
     mat_mul(product, &y, product);

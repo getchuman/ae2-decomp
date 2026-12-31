@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
-s32 func_00281290(s128, s128);
-void *func_002816E0(void *, s32, s32, s32, s128);
-s32 func_00343410(s32, s128);
+s32 effect_make(s128, s128);
+void *effect_follow(void *, s32, s32, s32, s128);
+s32 motion_bone_matrix(s32, s128);
 
-extern s32 D_003B2104[];
 extern s128 D_0051F930;
 extern s128 D_0051F940;
 extern s32 D_005359F4;
@@ -28,7 +28,7 @@ void func_002BBAA0(s32 arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0xB14) != 4) {
         return;
     }
-    matrix = func_00343410(M2C_FIELD(arg1, s32 *, 0x40), D_0051F930);
+    matrix = motion_bone_matrix(M2C_FIELD(arg1, s32 *, 0x40), D_0051F930);
     D_005DFBD0 = vec_add_xyz(M2C_FIELD(matrix, s128 *, 0x30), M2C_FIELD(arg0, s128 *, 0x8F0));
     D_005DFBE0 = mat_apply((void *) matrix, vec_set(0.0f, 1.0f, 0.0f, 0.0f));
     amount = M2C_FIELD(arg0, f32 *, 0xD38);
@@ -44,9 +44,9 @@ void func_002BBAA0(s32 arg0, s32 arg1) {
         *(volatile f32 *) &D_005366CC = scaledH;
         *(volatile f32 *) &D_005366C8 = scaledW;
     }
-    if ((D_003B2104[0] == 0)) {
+    if ((D_003B20A0.pause == 0)) {
         if ((M2C_FIELD(arg0, u8 *, 0x491) == 0) && (D_005359F4 == 0)) {
-            D_005359F4 = (s32) func_002816E0((void *) func_00281290(D_0051F940, (s128) 0), (s32) (void *)&D_005DFBD0, (s32) (void *)&D_005DFBE0, (s32) &D_005366C8, (s128) 0);
+            D_005359F4 = (s32) effect_follow((void *) effect_make(D_0051F940, (s128) 0), (s32) (void *)&D_005DFBD0, (s32) (void *)&D_005DFBE0, (s32) &D_005366C8, (s128) 0);
         }
     }
 }

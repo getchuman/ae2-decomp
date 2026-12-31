@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_001D3428(s128, f32, s32, s64 *, s32);
+s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
     s32 answer = 0;
 
@@ -24,12 +24,12 @@ static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s12
 static inline s32 same_id(s64 a, s64 b) {
     return (s32) a == (s32) b;
 }
-s32 func_00281290(s128, s128);
+s32 effect_make(s128, s128);
 extern s128 D_004E5D50[], D_004E5D60[], D_004E5D70[];
 extern f32 D_0053454C;
 
-s32 func_002C3208(void);
-void func_00272058(f32, f32, f32, s32);
+s32 player_first(void);
+void camera_shake(f32, f32, f32, s32);
 
 s32 func_00105310(s128 arg0, s128 arg1, s64 arg2, s32 arg3) {
     s64 list[32];
@@ -45,8 +45,8 @@ s32 func_00105310(s128 arg0, s128 arg1, s64 arg2, s32 arg3) {
         kind = 0x10005;
     }
     hit = 0;
-    n = func_001D3428(arg0, D_0053454C, 0x20, list, 32);
-    me = func_002C3208();
+    n = map_find_hulls(arg0, D_0053454C, 0x20, list, 32);
+    me = player_first();
     all = 0;
     for (i = 0; i < n; i++) {
         s64 id = list[i];
@@ -60,10 +60,10 @@ s32 func_00105310(s128 arg0, s128 arg1, s64 arg2, s32 arg3) {
         }
     }
     if (hit && (kind & 0x10000)) {
-        func_00272058(0.7f, 12.0f, 0.0f, 0x14);
+        camera_shake(0.7f, 12.0f, 0.0f, 0x14);
     }
     if (all && !hit) {
-        func_00281290(D_004E5D70[0], arg0);
+        effect_make(D_004E5D70[0], arg0);
     }
     return all;
 }

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -51,13 +52,13 @@ typedef struct {
 s32 WinPostMsg(Handle *, s128, s32, s128);
 void func_00198828(f32, f32);
 void func_001998B8(f32, f32);
-f32 func_001A2C40(f32); /* the cosine */
-s32 func_001B79C0(s32);
-s128 func_0020BE98(s128, s128, s128);
-s64 func_00223290(void);
+f32 float_cos(f32); /* the cosine */
+s32 sound_play(s32);
+s128 dvt_send_read_value(s128, s128, s128);
+s64 random_int_positive(void);
 u32 func_00223660(s32);
 u32 func_00223738(s32);
-Pad *func_00223810(s32);
+Pad *pad_data(s32);
 s32 func_002244C0(s32);
 s32 func_00224750(void);
 void func_00224F48(s32);
@@ -66,15 +67,15 @@ void func_0023E908(Menu *);
 void func_00240350(Menu *);
 void func_002414A8(Menu *, u32, s128);
 void func_00241D68(Menu *);
-void func_00243428(void);
+void pause_menu_send_close(void);
 void func_002464C0(s32, f32);
 void func_00246628(s32);
-s32 func_00249F10(Handle);
+s32 window_exists(Handle);
 void func_0026A4C0(Handle, u16, u16, u16, u16);
 void func_0026A710(Handle);
 void func_0026A918(Handle, s32, s128);
 void func_0026AA20(Handle, s128);
-void func_0026B3B8(Handle, s128);
+void sprite_window_set_place(Handle, s128);
 void func_0026B408(Handle, s128);
 void func_0026B5F8(Handle, s128);
 void func_0026B918(Handle, s32);
@@ -94,7 +95,6 @@ static inline f32 wrap_low(f32 x, f32 half, f32 full) {
 static inline f32 wrap_high(f32 x, f32 half, f32 full) {
     return float_mod(x + half, full) - half;
 }
-
 
 /* The page of the pause menu with the four choices and the caught monkeys. */
 void func_00240628(Menu *self) {
@@ -117,16 +117,16 @@ void func_00240628(Menu *self) {
         func_00246628(0);
     }
     if (self->chosen != 1) {
-        if (func_00249F10(D_0048CC70[0])) {
+        if (window_exists(D_0048CC70[0])) {
             WinPostMsg(D_0048CC70, D_00519BA0[0], 6, 0);
         }
     }
     if (before != self->chosen || self->frames < 10) {
-        if (self->chosen == 0 && D_003B20A0.unk78 != 1 && D_003B20A0.unk78 != 0x1E) {
+        if (self->chosen == 0 && D_003B20A0.stage != 1 && D_003B20A0.stage != 0x1E) {
             func_0026AA20(self->unk100, color_set(128.0f, 128.0f, 128.0f, 128.0f));
-            func_0026B408(self->unk100, func_0020BE98(D_00519BC0[0], D_00519BD0[0], unit_w()));
+            func_0026B408(self->unk100, dvt_send_read_value(D_00519BC0[0], D_00519BD0[0], unit_w()));
             func_0026AA20(self->unk110, color_set(128.0f, 128.0f, 128.0f, 128.0f));
-            func_0026B408(self->unk110, func_0020BE98(D_00519BE0[0], D_00519BF0[0], unit_w()));
+            func_0026B408(self->unk110, dvt_send_read_value(D_00519BE0[0], D_00519BF0[0], unit_w()));
             func_0026A4C0(self->unk110, 0, self->total < 2 ? 0x60 : 0x20, 0x50, 0x20);
             func_0026AA20(self->tens, color_set(128.0f, 128.0f, 128.0f, 128.0f));
             if (self->total / 10 != 0) {
@@ -136,8 +136,8 @@ void func_00240628(Menu *self) {
             }
             func_0026A918(self->tens, 3, D_0048C6E0[0]);
             func_0026A918(self->ones, 3, D_0048C6E0[0]);
-            func_0026B408(self->tens, func_0020BE98(D_00519C00[0], D_00519C10[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)));
-            func_0026B408(self->ones, func_0020BE98(D_00519C20[0], D_00519C30[0], vec_set(0.6f, 0.5f, 0.0f, 0.0f)));
+            func_0026B408(self->tens, dvt_send_read_value(D_00519C00[0], D_00519C10[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)));
+            func_0026B408(self->ones, dvt_send_read_value(D_00519C20[0], D_00519C30[0], vec_set(0.6f, 0.5f, 0.0f, 0.0f)));
             if (self->count != 0) {
                 s32 i;
 
@@ -190,30 +190,30 @@ void func_00240628(Menu *self) {
             self->unk78 = -6.0f;
         }
     }
-    if (D_003B20A0.unk78 != 1 && D_003B20A0.unk78 != 0x1E) {
+    if (D_003B20A0.stage != 1 && D_003B20A0.stage != 0x1E) {
         s32 i;
 
         for (i = 0; i < count; i++) {
             s32 every = 200;
             f32 column = i & 7;
 
-            if (func_00249F10(self->pictures[i])) {
+            if (window_exists(self->pictures[i])) {
                 every = 20;
                 func_0026B918(self->pictures[i], func_002244C0((s32) (self->swings[i].phase * 26.043541f)));
             }
-            if ((u64) func_00223290() % every == 13) {
+            if ((u64) random_int_positive() % every == 13) {
                 func_0026A710(self->rows[i]);
             }
             self->swings[i].phase += self->swings[i].speed;
-            self->swings[i].x = func_001A2C40(self->swings[i].phase) * 0.010f + func_001A2C40(self->swings[i].phase * 0.33333332f - 1.5707963f) * 0.005f;
-            self->swings[i].y = func_001A2C40(self->swings[i].phase - 1.5707963f) * 0.010f - func_001A2C40(self->swings[i].phase * 0.09090909f) * 0.005f;
+            self->swings[i].x = float_cos(self->swings[i].phase) * 0.010f + float_cos(self->swings[i].phase * 0.33333332f - 1.5707963f) * 0.005f;
+            self->swings[i].y = float_cos(self->swings[i].phase - 1.5707963f) * 0.010f - float_cos(self->swings[i].phase * 0.09090909f) * 0.005f;
             self->swings[i].x *= 0.33333332f;
             self->swings[i].y *= 0.33333332f;
             if (self->chosen == 0) {
                 s32 row = i / 8;
 
                 func_0026B408(self->rows[i], vec_set(D_0048C7F0[3] + self->swings[i].x + D_0048C7F0[2] * column + 0.53f, self->swings[i].y + D_0048C7F0[0] + D_0048C7F0[1] * row, 0.0f, 0.0f));
-                func_0026A918(self->rows[i], 1, vec_set(func_001A2C40(self->swings[i].phase * 0.5f) * 0.31415922f, 0.0f, 0.0f, 0.0f));
+                func_0026A918(self->rows[i], 1, vec_set(float_cos(self->swings[i].phase * 0.5f) * 0.31415922f, 0.0f, 0.0f, 0.0f));
             } else {
                 f32 turn;
 
@@ -226,7 +226,7 @@ void func_00240628(Menu *self) {
                 }
                 func_0026A918(self->rows[i], 0, vec_set(turn, 0.0f, 0.0f, 0.0f));
             }
-            if ((u64) func_00223290() % 20 == 13 && i == 0) {
+            if ((u64) random_int_positive() % 20 == 13 && i == 0) {
                 func_00224750();
             }
         }
@@ -245,14 +245,14 @@ void func_00240628(Menu *self) {
         func_001998B8(D_0048C800[0], D_0048C800[1] + lower);
     }
     if (self->chosen == 0) {
-        s128 at = func_0020BE98(D_00519C40[0], D_00519C50[0], unit_w());
+        s128 at = dvt_send_read_value(D_00519C40[0], D_00519C50[0], unit_w());
 
         D_0048C810[0] = at;
         func_00198828(low_float(at), low_float(prot3w(at)));
     }
     if (self->chosen == 0) {
         if (self->frames >= 20) {
-            func_0026B3B8(self->unk750, D_0048C820[0]);
+            sprite_window_set_place(self->unk750, D_0048C820[0]);
             func_0026AA20(self->unk750, color_set(128.0f, 128.0f, 128.0f, 128.0f));
             func_0026B5F8(self->unk750, vec_set(1.0f, 1.0f, 0.0f, 0.0f));
         }
@@ -265,30 +265,30 @@ void func_00240628(Menu *self) {
                 switch (self->chosen) {
                 case 0:
                     func_0026A918(self->choices[3], 4, vec_set(1.5f, 0.7f, 0.0f, 0.0f));
-                    func_00243428();
+                    pause_menu_send_close();
                     return;
                 case 3:
-                    func_001B79C0(3);
+                    sound_play(3);
                     func_0026A918(self->choices[2], 4, vec_set(1.5f, 0.7f, 0.0f, 0.0f));
                     func_002414A8(self, 2, 0);
                     return;
                 case 1:
-                    if (D_003B20A0.unk78 == 0x1E) {
-                        func_001B79C0(0x18);
+                    if (D_003B20A0.stage == 0x1E) {
+                        sound_play(0x18);
                         return;
                     }
-                    func_001B79C0(3);
+                    sound_play(3);
                     func_0026A918(self->choices[1], 4, vec_set(1.5f, 0.7f, 0.0f, 0.0f));
                     func_002414A8(self, 3, 0);
                     return;
                 case 2:
                     func_0026A918(self->choices[0], 4, vec_set(1.5f, 0.7f, 0.0f, 0.0f));
                     func_002414A8(self, 1, 0);
-                    func_001B79C0(3);
+                    sound_play(3);
                     return;
                 }
-            } else if (func_00223810(0)->unk60 == 1 || func_00223660(0)) {
-                func_00243428();
+            } else if (pad_data(0)->unk60 == 1 || func_00223660(0)) {
+                pause_menu_send_close();
                 return;
             }
         } else if (self->unk988 == 1 && self->unk994 == 0 && self->frames == 20) {

@@ -3,14 +3,14 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_00192490(s32);
+void sound_source_free(s32);
 s32 func_001DA6F8(s32);
 /* This dispatch forwards the message number and payload to the object callback. */
 s128 func_001DA980(s32, s32, s128);
 s32 func_00205CD8(s32, s32);
-s128 func_00207D60(s32);
-s32 func_00208480(s32, s128);
-s32 func_002C3208(void);
+s128 body_place(s32);
+s32 body_set_motion(s32, s128);
+s32 player_first(void);
 
 extern M2C_UNK D_00512970[];
 extern f32 D_00554C50[];
@@ -26,16 +26,16 @@ s32 func_00205BC0(s32 arg0, s32 arg1) {
     state = M2C_FIELD(arg0, s32 *, 0x74) + arg1;
     M2C_FIELD(arg0, s32 *, 0x74) = state;
     if (state == 0) {
-        func_00208480(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD((void *)D_00512970, s128 *, 0));
+        body_set_motion(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD((void *)D_00512970, s128 *, 0));
         temp_a0 = M2C_FIELD(arg0, s32 *, 0x20);
         if (temp_a0 != 0) {
-            func_00192490(temp_a0);
+            sound_source_free(temp_a0);
             M2C_FIELD(arg0, s32 *, 0x20) = 0;
         }
         return func_00205BC0(arg0, 1);
     }
-    temp_s0 = M2C_FIELD(func_002C3208(), s128 *, 0x10);
-    distance = vec_x(vec_distance(func_00207D60(M2C_FIELD(arg0, s32 *, 0x14)), temp_s0));
+    temp_s0 = M2C_FIELD(player_first(), s128 *, 0x10);
+    distance = vec_x(vec_distance(body_place(M2C_FIELD(arg0, s32 *, 0x14)), temp_s0));
     if (distance < D_00554C50[0]) {
         return (s32) func_00205CD8;
     }

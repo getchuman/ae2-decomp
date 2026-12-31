@@ -1,8 +1,8 @@
 #include "sound_sequences.h"
 
 /* matching device: the voice lookup is a pure address calculation. */
-Voice *func_00378A08(int) __attribute__((pure));
-int func_00378AA0(int);
+Voice *snd_voice(int) __attribute__((pure));
+int snd_bank_volume_get(int);
 int func_0037AA28(int, Track *);
 
 /* What a sequence keeps for its 16 channels. The names are guesses. */
@@ -25,7 +25,7 @@ int func_0037A010(Track *track)
     Voice *v;
 
     if ((track->flags & 5) == 4) {
-        int value = func_00378AA0(track->bank);
+        int value = snd_bank_volume_get(track->bank);
         if (value & 0x80) {
             track->field30 = 0xffff;
             track->field34 = value & 0x7f;
@@ -38,7 +38,7 @@ int func_0037A010(Track *track)
 
     switch (mode) {
     case 1:
-        sequence = (Sequence *) func_00378A68(track->bank)->header->sequence;
+        sequence = (Sequence *) snd_bank(track->bank)->header->sequence;
         sequence->volume = track->field34;
         break;
     case 2:
@@ -58,7 +58,7 @@ int func_0037A010(Track *track)
         return -1;
     }
 
-    v = func_00378A08(0);
+    v = snd_voice(0);
     for (i = 0; i < 48; ++i, ++v) {
         if (v->kind && v->kind != 3 && v->track == track->index) {
             v->field1E = sequence->volume;

@@ -8,8 +8,8 @@ s32 func_001DA6F8(s32);
 s32 func_001DA978(s32);
 s32 func_001DABD0(s128, s128, s128, s128);
 void *func_002087A8(s32);
-s32 func_002812C0(s128, s128, s128, f32);
-static inline s32 func_002812C0_inline(s128 a0, s128 a1, s128 a2, f32 a3) { return func_002812C0(a0, a1, a2, a3); }
+s32 effect_make_turned(s128, s128, s128, f32);
+static inline s32 effect_make_turned_inline(s128 a0, s128 a1, s128 a2, f32 a3) { return effect_make_turned(a0, a1, a2, a3); }
 
 extern ScriptValue D_00510D00;
 extern ScriptValue D_00510D10;
@@ -33,5 +33,5 @@ void func_001DC9B0(s32 arg0) {
     script_push(handle);
     func_001DABD0((s128) 0, D_00510D00.q, position, vec_axis_y());
     script_end();
-    func_002812C0_inline(D_00510D10.q, position, direction, 3.0f);
+    effect_make_turned_inline(D_00510D10.q, position, direction, 3.0f);
 }

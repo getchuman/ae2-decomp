@@ -40,14 +40,14 @@ typedef struct {
 } Owner;
 
 void func_0018CE20(Curve *);
-s32 func_001A3868(s32, s32, s32);
+s32 heap_alloc(s32, s32, s32);
 extern char D_00526600[];
 extern s32 D_0053479C;
 
 /* Makes the curve of a source: the points are copied, then func_0018CE20 works out the tangents. */
 void func_00343730(Owner *owner) {
     Source *source = owner->source;
-    Curve *curve = (Curve *) func_001A3868(source->count * sizeof(Point) + 0x30, (s32) D_00526600, D_0053479C);
+    Curve *curve = (Curve *) heap_alloc(source->count * sizeof(Point) + 0x30, (s32) D_00526600, D_0053479C);
     SourcePoint *from = source->points;
     Point *to = curve->data;
     s32 i;

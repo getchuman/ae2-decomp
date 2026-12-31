@@ -3,9 +3,9 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_001A31F8(s32, s32);
-s32 func_001A39B8(s32, s32, s32);
-void func_001C93B8(s32, s128);
+s32 heap_new(s32, s32);
+s32 heap_alloc_end(s32, s32, s32);
+void mat_from_angles(s32, s128);
 void func_00277CB0(void);
 void func_002782F8(void);
 void func_00279FD8(void);
@@ -29,17 +29,17 @@ void func_00279DF0(void) {
     M2C_FIELD((void *)D_004D0FE0, s128 *, 0x30) = vec_set(0.0f, -1.0f, 0.0f, 0.0f);
     M2C_FIELD((void *)D_004D0FE0, s128 *, 0x40) = vec_set(0.0f, 0.0f, 1.0f, 0.0f);
     M2C_FIELD((void *)D_004D0FE0, s128 *, 0x50) = vec_set(0.0f, 0.0f, -1.0f, 0.0f);
-    func_001C93B8((s32) (void *)D_004D0E60, vec_set(0.0f, 0.0f, -1.5707961f, 0.0f));
-    func_001C93B8((s32) ((void *)D_004D0E60 + 0x40), vec_set(0.0f, 0.0f, 1.5707961f, 0.0f));
+    mat_from_angles((s32) (void *)D_004D0E60, vec_set(0.0f, 0.0f, -1.5707961f, 0.0f));
+    mat_from_angles((s32) ((void *)D_004D0E60 + 0x40), vec_set(0.0f, 0.0f, 1.5707961f, 0.0f));
     mat_copy((void *)D_004D0E60 + 0x80, 0x70003000);
-    func_001C93B8((s32) (void *)D_004D0F20, vec_set(0.0f, 3.1415921f, 0.0f, 0.0f));
-    func_001C93B8((s32) ((void *)D_004D0F20 + 0x40), vec_set(-1.5707961f, 0.0f, 0.0f, 0.0f));
-    func_001C93B8((s32) ((void *)D_004D0F20 + 0x80), vec_set(1.5707961f, 0.0f, 0.0f, 0.0f));
+    mat_from_angles((s32) (void *)D_004D0F20, vec_set(0.0f, 3.1415921f, 0.0f, 0.0f));
+    mat_from_angles((s32) ((void *)D_004D0F20 + 0x40), vec_set(-1.5707961f, 0.0f, 0.0f, 0.0f));
+    mat_from_angles((s32) ((void *)D_004D0F20 + 0x80), vec_set(1.5707961f, 0.0f, 0.0f, 0.0f));
     if (D_00535850 == 0) {
-        temp_v0_4 = func_001A31F8(0xE0000, (s32) (void *)D_00535870);
+        temp_v0_4 = heap_new(0xE0000, (s32) (void *)D_00535870);
         D_00535850 = temp_v0_4;
-        D_00535854 = func_001A39B8(0x11000, (s32) (void *)D_0051E020, temp_v0_4);
-        D_00535858 = func_001A39B8(0x20000, (s32) (void *)D_0051E030, D_00535850);
+        D_00535854 = heap_alloc_end(0x11000, (s32) (void *)D_0051E020, temp_v0_4);
+        D_00535858 = heap_alloc_end(0x20000, (s32) (void *)D_0051E030, D_00535850);
         func_00277CB0();
         func_002782F8();
     }

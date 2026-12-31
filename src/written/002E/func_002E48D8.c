@@ -69,7 +69,7 @@ void func_002EA3B0(Input *);
 void func_002F9FF0(s32);
 f32 func_0031B9D8(s32, s32);
 s32 func_0031EE88(void);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 extern Pad D_003E01C0[];
 extern Ball *D_004D9EC8[];
 extern Match *D_00535A80;
@@ -82,7 +82,7 @@ s32 func_002E48D8(Player *player, Input *input, Motion *motion, State *state) {
     }
     switch (state->step) {
     case 0: {
-        f32 angle = func_00336210(player->angle - func_0031B9D8(0, player->id));
+        f32 angle = angle_wrap_turn(player->angle - func_0031B9D8(0, player->id));
         s32 move;
 
         if (D_004D9EC8[0]->height.f < 6.9999996f) {

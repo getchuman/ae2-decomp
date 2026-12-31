@@ -3,12 +3,12 @@
 #include "handle.h"
 #include "mmi.h"
 #include "globals/D_0048E300.h"
-Handle func_0024A150(void);
+Handle window_none(void);
 void func_0026CA10(s32, s128);
 void func_0026CA50(s32, f32);
 void func_0026CBF0(s32, f32);
 void func_0026CC30(s32);
-Handle func_0026CC68(void);
+Handle timer_window_make(void);
 
 static inline void func_0026CA50_inline(s32 a0, f32 a1) {
     func_0026CA50(a0, a1);
@@ -34,11 +34,11 @@ void func_00250E28(s32 arg0) {
   void *var_s0;
   var_s0 = arg0_;
   M2C_MEMBER(var_s0, s16 *, 0x3A802) = (M2C_MEMBER(arg0, s16 *, 0x3A800) = (M2C_MEMBER(arg0, s32 *, 0x3A754) = 0));
-  c_0 = func_0024A150();
+  c_0 = window_none();
   M2C_FIELD(arg0_, u32 *, 0x3AD60) = 0;
   M2C_FIELD(arg0, Handle *, 0x3ad50) = c_0;
   if ((D_0048E300.unk36280 == 2) || (D_0048E300.unk3D198 != 0)) {
-    c_10 = func_0024A150();
+    c_10 = window_none();
     {
       s64 a_ = M2C_MEMBER(&c_10, s64 *, 0);
       s64 b_ = M2C_FIELD(&c_10, s64 *, 8);
@@ -47,7 +47,7 @@ void func_00250E28(s32 arg0) {
     }
     return;
   }
-  c_20 = func_0026CC68();
+  c_20 = timer_window_make();
   {
     s64 a_ = M2C_MEMBER(&c_20, s64 *, 0);
     s64 b_ = M2C_MEMBER(&c_20, s64 *, 8);

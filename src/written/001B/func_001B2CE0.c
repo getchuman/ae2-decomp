@@ -12,8 +12,8 @@ typedef struct {
 } Item;
 
 extern Item D_003E0570[];
-extern Sprite *func_0018A3F8(s32);
-extern s32 func_0034BE40(s128);
+extern Sprite *sprite_new(s32);
+extern s32 texture_find(s128);
 
 static inline void set_uv(Sprite *s, u16 u, u16 v, u16 u2, u16 v2) {
     s->unk80 = u;
@@ -36,13 +36,13 @@ void func_001B2CE0(s32 index) {
 
     sprite = item->sprite;
     if (!sprite) {
-        sprite = item->sprite = func_0018A3F8(0);
+        sprite = item->sprite = sprite_new(0);
     }
     item->field30 = 0;
     item->field20 = 0;
     item->field24 = 0;
     item->field28 = 1;
-    sprite->unkC = func_0034BE40(item->name);
+    sprite->unkC = texture_find(item->name);
     high = sprite_xy(0.0f, 0.0f);
     sprite->unk4 = -1;
     ((VecUnion *) &sprite->unk10)->v = below(high, item->x, item->y);

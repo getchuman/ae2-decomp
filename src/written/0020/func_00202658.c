@@ -20,7 +20,7 @@ typedef struct Link {
 } Link;
 
 extern f32 D_005351A8[];
-s32 func_002020C8(struct BoxNode *, s128, f32);
+s32 box_touches_ball(struct BoxNode *, s128, f32);
 
 f32 func_00202658(struct BoxNode *object, struct BoxNode **hit, s128 *point, s32 *axis) {
     struct BoxNode *other;
@@ -53,7 +53,7 @@ f32 func_00202658(struct BoxNode *object, struct BoxNode **hit, s128 *point, s32
     *point = vec_add(ray->start, vec_scale(ray->direction, distance));
     *axis = side;
     for (link = object->links; link && !ray->done; link = link->next) {
-        if (!link->disabled && !link->object->disabled && func_002020C8(link->object, *point, 0.0f)) {
+        if (!link->disabled && !link->object->disabled && box_touches_ball(link->object, *point, 0.0f)) {
             f32 d = func_00202658(link->object, &other, &nextPoint, &nextAxis);
             if (distance < d) {
                 distance = d;

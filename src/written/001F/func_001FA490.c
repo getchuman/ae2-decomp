@@ -20,9 +20,9 @@ typedef struct {
     s128 pos, speed, unk50, rotation, spin;
 } Obj;
 
-s32 func_001B7A88(s32, s128, f32);
-s32 func_001B7E98(s128);
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
+s32 sound_play_at(s32, s128, f32);
+s32 sound_find(s128);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, u64);
 
 void func_001FA490(Obj *obj) {
     Params *params = obj->params;
@@ -44,16 +44,16 @@ void func_001FA490(Obj *obj) {
         offset = vec_scale(offset, params->radius / length);
     }
     offset = vec_sub(offset, pcpyld_0b(pextlw_a0(params->radius)));
-    result = func_001D3CE0(vec_add(old, offset), vec_add(obj->pos, offset), &hit, &normal, 0xF, obj->key);
+    result = map_hit_line(vec_add(old, offset), vec_add(obj->pos, offset), &hit, &normal, 0xF, obj->key);
     if (result == 2) {
         obj->speed = vec_add(obj->speed, vec_scale(normal, vec_x(vec_dot(normal, obj->speed)) * -2.0f));
         obj->speed = vec_scale(obj->speed, params->bounce);
         if (vec_x(vec_length(obj->speed)) > params->unk34 / params->unk38) {
             s128 pos = obj->pos;
-            s32 sound = func_001B7E98(params->sound);
+            s32 sound = sound_find(params->sound);
 
             if (sound >= 0) {
-                func_001B7A88(sound, pos, 1.0f);
+                sound_play_at(sound, pos, 1.0f);
             }
         }
         obj->spin = vec_unit_w();

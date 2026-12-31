@@ -1,12 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 /* Matching device: keep the two trailing fields distinct from signed counters. */
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
-void func_00221A20(s32, s32);
-
-extern s32 D_003B20E4[];
+void memory_clear(s32, s32);
 
 void func_002234E0(s32 arg0)
 {
@@ -18,7 +17,7 @@ void func_002234E0(s32 arg0)
     void *rowD0;
     f32 zero;
 
-    func_00221A20(arg0, 0x100);
+    memory_clear(arg0, 0x100);
     rowE0 = (void *)((void *)(arg0 + 0xE0));
     M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 8) = (M2C_FIELD(arg0, s32 *, 0xC) = 0));
     row90 = (void *)((void *)(arg0 + 0x90));
@@ -42,7 +41,7 @@ void func_002234E0(s32 arg0)
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, E32 *, 0xF4) = D_003B20E4[0];
+    M2C_FIELD(arg0, E32 *, 0xF4) = (s32) D_003B20A0.frame;
     M2C_FIELD(row90, s32 *, 4) = 0;
     M2C_FIELD(row90, s32 *, 8) = 0;
     M2C_FIELD(row90, f32 *, 0xC) = 0.0f;

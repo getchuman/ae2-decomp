@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00345B60(s32);
+void arr_delete(s32);
 extern s32 D_00536610;
 extern s32 D_00536614;
 
@@ -14,7 +14,7 @@ void func_00207680(void) {
         do {
             temp_v0 = var_s0 * 4;
             var_s0 += 1;
-            func_00345B60(M2C_FIELD((temp_v0 + D_00536610), s32 *, 0));
+            arr_delete(M2C_FIELD((temp_v0 + D_00536610), s32 *, 0));
         } while (var_s0 < D_00536614);
     }
     D_00536614 = 0;

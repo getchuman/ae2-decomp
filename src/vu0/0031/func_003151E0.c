@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "script_stack.h"
 #include "vu0.h"
+#include "game.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -104,10 +105,10 @@ s32 func_00317DC0(void);
 s32 func_00317E98(void);
 s32 func_0031EE88(void);
 void func_00315048(void *);
-void func_001C9108(void *, f32);
-s32 func_00342F38(s128);
-s32 func_003480D0(s128);
-s32 func_00342F70(s32);
+void mat_turn_x(void *, f32);
+s32 motion_find(s128);
+s32 model_find(s128);
+s32 motion_length(s32);
 
 typedef struct {
     s32 model;
@@ -153,13 +154,13 @@ void func_003151E0(Actor *self, Draw *draw) {
     place.row[3] = self->position;
     place.f[15] = 1.0f;
     if (0.2f < self->unk1E0) {
-        if (D_003B20A0.unk64 == 0 && !func_00317E98() && !func_0031EE88()) {
+        if (D_003B20A0.pause == 0 && !func_00317E98() && !func_0031EE88()) {
             self->body->angle += float_min(self->unk1E0, 6.2831851f);
         }
     }
     func_00315048(&place);
     self->body->angle = float_mod(self->body->angle, 6.2831851f);
-    func_001C9108(&turn, self->body->angle);
+    mat_turn_x(&turn, self->body->angle);
     mat_copy((void *) 0x700032D0, &place);
     mat_mul(&place, &place, &turn);
     if (D_00535C38->mode == 2) {
@@ -186,11 +187,11 @@ void func_003151E0(Actor *self, Draw *draw) {
     if (self->lastMotion != self->motion) {
         self->time = 0.0f;
     }
-    draw->motion = func_00342F38(D_004D86E0[looks[D_00535C38->mode].model].name);
-    draw->model = func_003480D0(D_004D86E0[looks[D_00535C38->mode].model].name);
+    draw->motion = motion_find(D_004D86E0[looks[D_00535C38->mode].model].name);
+    draw->model = model_find(D_004D86E0[looks[D_00535C38->mode].model].name);
     draw->time = self->time;
-    self->length = (f32) func_00342F70(draw->motion) - 1.0f;
-    if (D_003B20A0.unk64 == 0 && !func_0031EE88() && self->length != 0.0f) {
+    self->length = (f32) motion_length(draw->motion) - 1.0f;
+    if (D_003B20A0.pause == 0 && !func_0031EE88() && self->length != 0.0f) {
         self->time += self->speed;
         if (D_004D86E0[self->motion].loops != 0) {
             self->time = float_mod(self->time + self->speed, self->length);

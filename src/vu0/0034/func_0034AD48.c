@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "gs_packet.h"
 #include "vu0.h"
+#include "game.h"
 
 /* The size of the picture and the buffers it is kept in. The names are guesses. */
 typedef struct {
@@ -27,9 +28,8 @@ extern View D_003DD270[];
 extern Cameras D_003DD300[];
 extern s32 D_00535F20;
 extern s32 D_00535F24;
-extern s32 D_003B2104[];
-GsEntry *func_001C87E8(s32);
-void func_001C8658(GsEntry *, s32);
+GsEntry *packet_open_direct(s32);
+void packet_close(GsEntry *, s32);
 void func_001C8ED8(f32);
 s32 func_0034AD70(s128 plane, s128 direction, s128 origin);
 
@@ -84,7 +84,7 @@ void func_0034AE28(s32 blend) {
     GsEntry *p;
     s32 i;
 
-    p = func_001C87E8(0x11);
+    p = packet_open_direct(0x11);
     p->l[0] = 0x1000000000008005LL;
     p->l[1] = 0xE;
     p++;
@@ -110,9 +110,9 @@ void func_0034AE28(s32 blend) {
         p->l[0] = 0x35001;
     }
     p->l[1] = 0x47;
-    func_001C8658(p + 1, 1);
+    packet_close(p + 1, 1);
 
-    p = func_001C87E8(0x11);
+    p = packet_open_direct(0x11);
     p->l[0] = 0x6400000000008071LL;
     p->l[1] = 0x513513;
     p++;
@@ -162,9 +162,9 @@ void func_0034AE28(s32 blend) {
             p += 3;
         }
     }
-    if (D_003B2104[0] == 0) {
+    if (D_003B20A0.pause == 0) {
         D_00535F20 += 6;
         D_00535F24 += 3;
     }
-    func_001C8658(p, 1);
+    packet_close(p, 1);
 }

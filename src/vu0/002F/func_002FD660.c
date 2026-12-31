@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "float_minmax.h"
+#include "game.h"
 
 typedef union {
     s8 c[16];
@@ -45,8 +46,7 @@ typedef struct {
 s8 func_002FB200(s32, s32);
 s32 func_001BB2F0(s32, s32);
 void func_00224820(s128, s128, s32, s32, f32, s128, u16);
-f32 func_001A2C40(f32);
-extern u32 D_003B20E4[];
+f32 float_cos(f32);
 
 /* Draws the row of things: six in a column, each swinging with its own delay, the chosen one larger. */
 void func_002FD660(Self *self, f32 x, f32 y) {
@@ -60,8 +60,8 @@ void func_002FD660(Self *self, f32 x, f32 y) {
         return;
     }
     slot = 0;
-    glow = func_001A2C40(row->phase - 1.5707963f) * 127.0f;
-    beat = func_001A2C40(row->phase * 0.125f - 1.5707963f);
+    glow = float_cos(row->phase - 1.5707963f) * 127.0f;
+    beat = float_cos(row->phase * 0.125f - 1.5707963f);
     row->phase = float_mod(row->phase + 0.3f, 3.1415926f);
     for (i = 0; i < self->work->count; i++) {
         s32 state = func_002FB200(self->work->unk0, i);
@@ -81,14 +81,14 @@ void func_002FD660(Self *self, f32 x, f32 y) {
                 chosen = 0;
                 size = 1.0f;
             }
-            turn = D_003B20E4[0] * 4 + slot * 150;
+            turn = D_003B20A0.frame * 4 + slot * 150;
             px = row->place[slot].x * row->scale;
             py = row->place[slot].y * row->scale;
             /* matching device: the game checks 30 and 10 for zero before the remainder by 360 and keeps no result. Two quotients
                without a use leave exactly that. */
             unused0 = turn / 30;
             unused1 = turn / 10;
-            swing = func_001A2C40((u32)turn % 360 * 3.1415926f * 0.0055555553f - 1.5707963f);
+            swing = float_cos((u32)turn % 360 * 3.1415926f * 0.0055555553f - 1.5707963f);
             right = (slot % 6) * 0.12f;
             down = (slot / 6) * 0.15f;
             if (state == 1) {

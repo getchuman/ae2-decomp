@@ -81,11 +81,11 @@ typedef struct {
     s32 unkC0;
 } Match;
 
-f32 func_001A2C40(f32); /* the cosine */
-f32 func_001A2D50(f32); /* the arc tangent */
-s128 func_001B79C0(s32);
-s32 func_00281290(s128, s128);
-s32 func_002816E0(s32, VecUnion *, s32, s32, s128);
+f32 float_cos(f32); /* the cosine */
+f32 float_atan(f32); /* the arc tangent */
+s128 sound_play(s32);
+s32 effect_make(s128, s128);
+s32 effect_follow(s32, VecUnion *, s32, s32, s128);
 f32 func_002D88B0(void);
 void func_002EA278(Player *, Action *);
 void func_002EA358(Body *);
@@ -97,7 +97,7 @@ void func_00318620(Player *, Body *, s32);
 f32 func_00318890(Player *, s32);
 f32 func_0031B9D8(s32, s32);
 s32 func_0031EE88(void);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 f32 func_00336338(s32);
 
 extern Runner *D_004D9EC8[];
@@ -105,7 +105,7 @@ extern VecUnion D_00521670;
 extern Match *D_00535A80;
 
 static inline s128 way_of(f32 angle) {
-    return vec_set(-func_001A2C40(angle - 1.5707963f), 0.0f, func_001A2C40(angle), 1.0f);
+    return vec_set(-float_cos(angle - 1.5707963f), 0.0f, float_cos(angle), 1.0f);
 }
 
 /* turns the player to the way of the body and sets speed and braking */
@@ -118,7 +118,7 @@ static inline void face_way(Player *player, Body *body) {
             angle = 1.5707963f;
         }
     } else {
-        angle = func_001A2D50(z / x);
+        angle = float_atan(z / x);
         if (x < 0.0f) {
             if (z < 0.0f) {
                 angle += -3.1415926f;
@@ -127,7 +127,7 @@ static inline void face_way(Player *player, Body *body) {
             }
         }
     }
-    player->angle = func_00336210(angle - 1.5707963f);
+    player->angle = angle_wrap_turn(angle - 1.5707963f);
     player->unk48 = body->unkC0 + player->stats->unk14;
     if (player->unk48 < 0.8f) {
         player->unk48 = 0.8f;
@@ -157,8 +157,8 @@ s32 func_002E2D28(Player *player, Body *body, Motion *motion, Action *action) {
         if ((u32) pad < 2) {
             base = func_0031B9D8(-1, player->number);
             wish = func_002D88B0();
-            wish = func_00336210(wish + func_00336338(pad));
-            turn = func_00336210(base - wish);
+            wish = angle_wrap_turn(wish + func_00336338(pad));
+            turn = angle_wrap_turn(base - wish);
             if (turn < 0.78539813f || 5.4977866f <= turn) {
                 body->way.v = way_of(base);
             } else {
@@ -175,8 +175,8 @@ s32 func_002E2D28(Player *player, Body *body, Motion *motion, Action *action) {
         motion->unk8 |= 2;
         motion->unk10 |= 1;
         body->unkC4 = 0.0f;
-        func_002816E0(func_00281290(D_00521670.v, 0), &body->pos, 0, 0, 0);
-        func_001B79C0(0x42);
+        effect_follow(effect_make(D_00521670.v, 0), &body->pos, 0, 0, 0);
+        sound_play(0x42);
         func_002EA360(player, body);
         func_002EA3B0(body);
         action->state = 2;

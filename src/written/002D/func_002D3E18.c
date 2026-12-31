@@ -9,14 +9,14 @@ void func_00194508(s128, f32, f32);
 void func_001945A0(s128);
 void func_00194680(s128);
 void func_00194948(s128, s32);
-s128 func_0020BE98(s128, s128, s128);
-Pair64 func_00238348(s128, s128, s128);
-void func_00238590(void *);
-void func_00238A90(void *, s128);
+s128 dvt_send_read_value(s128, s128, s128);
+Pair64 mes_make(s128, s128, s128);
+void window_close(void *);
+void mes_read_dvt(void *, s128);
 void func_00238DB0(void *);
 void func_00238F00(void *);
-s32 func_00249F10(s32);
-s32 func_0024C4B0(Pair64 *, s32);
+s32 window_exists(s32);
+s32 WinSetPriority(Pair64 *, s32);
 s32 func_002D43F0(s32);
 void func_00301308(s32);
 f32 func_00301320(void *, s32);
@@ -53,8 +53,8 @@ s32 func_002D3E18(s32 arg0) {
     void *temp_s3;
 
     temp_s3 = M2C_FIELD(arg0, void **, 0x734) + 0x500;
-    temp_s0 = func_0020BE98(M2C_FIELD((void *)D_005205D0, s128 *, 0), M2C_FIELD((void *)D_005205E0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    temp_s1 = func_0020BE98(M2C_FIELD((void *)D_005205F0, s128 *, 0), M2C_FIELD((void *)D_00520600, s128 *, 0), vec_set(1.0f, 1.0f, 1.0f, 1.0f));
+    temp_s0 = dvt_send_read_value(M2C_FIELD((void *)D_005205D0, s128 *, 0), M2C_FIELD((void *)D_005205E0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    temp_s1 = dvt_send_read_value(M2C_FIELD((void *)D_005205F0, s128 *, 0), M2C_FIELD((void *)D_00520600, s128 *, 0), vec_set(1.0f, 1.0f, 1.0f, 1.0f));
     temp_f20 = low_float(temp_s0);
     temp_s0 = prot3w(temp_s0);
     temp_f22 = low_float(temp_s0);
@@ -104,27 +104,27 @@ s32 func_002D3E18(s32 arg0) {
     case 2:
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x530) = 0;
         func_00301308(arg0);
-        if (func_00249F10((s32) temp_s3) != 0) {
-            func_00238590(temp_s3);
+        if (window_exists((s32) temp_s3) != 0) {
+            window_close(temp_s3);
         }
-        c_0 = func_00238348(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), vec_set(0.12f, 0.01f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
+        c_0 = mes_make(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s3, s32 *, 0x20)), vec_set(0.12f, 0.01f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
         M2C_FIELD(temp_s3, Pair64 *, 0x0) = c_0;
-        func_0024C4B0(temp_s3, 0xE6);
+        WinSetPriority(temp_s3, 0xE6);
         func_00238F00(temp_s3);
         func_00238DB0(temp_s3);
-        func_00238A90(temp_s3, M2C_FIELD((void *)D_00520610, s128 *, 0));
+        mes_read_dvt(temp_s3, M2C_FIELD((void *)D_00520610, s128 *, 0));
         M2C_FIELD(arg0, u32 *, 0x73C) = 3U;
         goto pending;
     case 3:
         temp_s0_3 = func_002D43F0(arg0);
         func_00301320((void *) arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x530));
         if (temp_s0_3 != 0) {
-            if (func_00249F10((s32) temp_s3) != 0) {
-                func_00238590(temp_s3);
+            if (window_exists((s32) temp_s3) != 0) {
+                window_close(temp_s3);
             }
             temp_s0_4 = temp_s3 + 0x10;
-            if (func_00249F10((s32) temp_s0_4) != 0) {
-                func_00238590(temp_s0_4);
+            if (window_exists((s32) temp_s0_4) != 0) {
+                window_close(temp_s0_4);
             }
             M2C_FIELD(arg0, u32 *, 0x73C) = 4U;
             goto pending;

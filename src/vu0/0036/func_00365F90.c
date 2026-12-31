@@ -39,11 +39,11 @@ typedef struct {
 #define PHYSICAL(p) (((u32) (p) << 4) >> 4)
 #define UNCACHED(p) (PHYSICAL(p) | 0x20000000)
 
-Entry *func_00352DE8(s32);
-s32 func_0034BFC0(s32);
-s128 func_003533D0(s32);
-Triangles *func_0034A510(void);
-void func_0034A520(Triangles *);
+Entry *depth_list_get(s32);
+s32 texture_offset_of(s32);
+s128 depth_list_texture(s32);
+Triangles *frame_memory_begin(void);
+void frame_memory_end(Triangles *);
 
 static inline s64 texture_offset(s64 offset) {
     s128 v;
@@ -120,7 +120,7 @@ static inline void entry_add(Entry *list, Entry *packet) {
 /* Draws the triangles of a part that needs clipping. */
 void func_00365F90(Part *part, Corner *corner) {
     u32 count = (part->size >> 1) / 3;
-    Entry *list = func_00352DE8(-1);
+    Entry *list = depth_list_get(-1);
     s32 id = part->id;
     s32 flags = part->flags;
     u32 n;
@@ -130,13 +130,13 @@ void func_00365F90(Part *part, Corner *corner) {
     Triangles *packet;
 
     if (id != -1) {
-        offset = func_0034BFC0(id);
+        offset = texture_offset_of(id);
     } else {
         offset = 0;
     }
     offset = texture_offset(offset);
-    texture = func_003533D0(id);
-    packet = func_0034A510();
+    texture = depth_list_texture(id);
+    packet = frame_memory_begin();
     if (count != 0) {
         unshifted = flags & 2;
         n = count;
@@ -233,5 +233,5 @@ void func_00365F90(Part *part, Corner *corner) {
             }
         } while (--n != 0);
     }
-    func_0034A520(packet);
+    frame_memory_end(packet);
 }

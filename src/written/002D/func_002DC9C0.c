@@ -41,10 +41,10 @@ typedef struct {
     s32 unkC0;
 } Stage;
 
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 s128 func_001C9B90(s128, s128, s128);
 s32 func_001D38E8(s128, s128, s128 *, s128 *, s32, s32);
-void func_00272058(f32, f32, f32, s32);
+void camera_shake(f32, f32, f32, s32);
 void func_002DE148(Thing *, s32, s32, s128 *, s128 *);
 void func_002EE988(s32, s32);
 void func_002F9FF0(s32);
@@ -71,7 +71,7 @@ void func_002DC9C0(Thing *self) {
                 } else if (self->speed < 2.5f) {
                     func_002EE988(1, 1);
                 } else {
-                    func_00272058(5.9999996f, 8.0f, 0.0f, 30);
+                    camera_shake(5.9999996f, 8.0f, 0.0f, 30);
                     func_002EE988(1, 2);
                 }
                 D_00535C38->state = 2;
@@ -81,13 +81,13 @@ void func_002DC9C0(Thing *self) {
             kind = 2;
             if (D_00535A80->unkC0 == 0xB && D_00535C38->state < 2) {
                 if (self->speed < 1.0f) {
-                    func_00272058(5.9999996f, 8.0f, 0.0f, 10);
+                    camera_shake(5.9999996f, 8.0f, 0.0f, 10);
                     func_002EE988(1, 0);
                 } else if (self->speed < 2.5f) {
-                    func_00272058(5.9999996f, 8.0f, 0.0f, 20);
+                    camera_shake(5.9999996f, 8.0f, 0.0f, 20);
                     func_002EE988(1, 1);
                 } else {
-                    func_00272058(5.9999996f, 8.0f, 0.0f, 30);
+                    camera_shake(5.9999996f, 8.0f, 0.0f, 30);
                     func_002EE988(1, 2);
                 }
                 D_00535C38->state = 2;
@@ -96,7 +96,7 @@ void func_002DC9C0(Thing *self) {
         if (kind != 0) {
             self->body->unkE8 = 0;
             func_002F9FF0(4);
-            func_001B79C0(0x2852);
+            sound_play(0x2852);
             if (self->unk98 > 2.0f) {
                 func_00315028(1.0f);
             } else {

@@ -10,9 +10,9 @@ int func_0037C8B8(u32 bank, Sequence *sequence)
 {
     int result = -1;
     if (bank < 128) {
-        Track *track = func_00378A30(0);
-        SoundState *state = func_00378A58();
-        Bank *b = func_00378A68(bank);
+        Track *track = snd_track(0);
+        SoundState *state = snd_state();
+        Bank *b = snd_bank(bank);
         int i;
 
         if (sequence->magic == 0x71735353 && b->loaded) {
@@ -44,8 +44,8 @@ int func_0037C8B8(u32 bank, Sequence *sequence)
 int func_0037CBC0(int type, int index)
 {
     int result = 0;
-    Voice *v = func_00378A08(index);
-    Track *tracks = func_00378A30(0);
+    Voice *v = snd_voice(index);
+    Track *tracks = snd_track(0);
 
     switch (type) {
     case 0:
@@ -66,11 +66,11 @@ int func_0037CBC0(int type, int index)
     return result;
 }
 
-int func_0037CD00(u32 index, int value, int key)
+int snd_track_set_volume(u32 index, int value, int key)
 {
     int result = -1;
     if (index < 48 && value >= 0 && value < 128) {
-        Track *t = func_00378A30(index);
+        Track *t = snd_track(index);
         t->flags |= 0x2000;
         result = 0;
         if (key == 0xffff) {
@@ -87,12 +87,12 @@ int func_0037CD00(u32 index, int value, int key)
     return result;
 }
 
-void func_0037CE30(u32 index)
+void snd_track_start(u32 index)
 {
     if (index < 48) {
-        Track *t = func_00378A30(index);
+        Track *t = snd_track(index);
         t->flags |= 0x2000;
-        if ((u16)(t->bank - 1) < 127 && (t->flags & 1) && func_00378A68(t->bank)->loaded) {
+        if ((u16)(t->bank - 1) < 127 && (t->flags & 1) && snd_bank(t->bank)->loaded) {
             t->flags |= 2;
             t->flags &= ~0x70;
         }
@@ -100,14 +100,14 @@ void func_0037CE30(u32 index)
     }
 }
 
-void func_0037CED8(u32 index, int mode)
+void snd_track_stop(u32 index, int mode)
 {
     if (index < 48) {
-        Track *t = func_00378A30(index);
+        Track *t = snd_track(index);
         t->flags |= 0x2000;
-        if ((u16)(t->bank - 1) < 127 && (t->flags & 1) && func_00378A68(t->bank)->loaded) {
-            Voice *v = func_00378A08(0);
-            SoundState *state = func_00378A58();
+        if ((u16)(t->bank - 1) < 127 && (t->flags & 1) && snd_bank(t->bank)->loaded) {
+            Voice *v = snd_voice(0);
+            SoundState *state = snd_state();
             int stop;
             int i;
             switch (mode) {
@@ -145,7 +145,7 @@ void func_0037CED8(u32 index, int mode)
                     v->flags &= ~0x100;
                     state->stop |= 1ULL << i;
                     if (stop == 1)
-                        func_00378FC0(2, i, 0, 0);
+                        snd_command(2, i, 0, 0);
                 }
             }
             if (((Sequence *)t->sequence)->magic == 0x71735353) {
@@ -161,8 +161,8 @@ done:
 
 void func_0037BEF0(Track *tracks)
 {
-    SoundReply *reply = func_00378AD8();
-    Voice *v = func_00378A08(0);
+    SoundReply *reply = snd_reply();
+    Voice *v = snd_voice(0);
     int i, j;
     for (i = 0; i < 48; ++i, ++v) {
         if (!(v->flags & 0x100)) {
@@ -180,11 +180,11 @@ void func_0037BEF0(Track *tracks)
 
     for (i = 0; i < 48; ++i, ++tracks) {
         if (!(tracks->flags & 0x2000) && (tracks->flags & 0x44) == 0x44) {
-            v = func_00378A08(0);
+            v = snd_voice(0);
             for (j = 0; j < 48; ++j, ++v)
                 if (v->track == i)
                     goto next;
-            memset(func_00378A30(i), 0, sizeof(*tracks));
+            memset(snd_track(i), 0, sizeof(*tracks));
 next:
             ;
         }
@@ -193,7 +193,7 @@ next:
 
 void func_0037BBC8(Track *t)
 {
-    Context *ctx = func_00378AC8();
+    Context *ctx = snd_context();
     switch (t->operation) {
     case 0:
         t->repeat = ctx->event[2];
@@ -211,7 +211,7 @@ void func_0037BBC8(Track *t)
 
 void func_0037BC50(Track *t)
 {
-    Context *ctx = func_00378AC8();
+    Context *ctx = snd_context();
     switch ((int)ctx->event[2]) {
     case 0 ... 15:
         t->target = ctx->event[2];
@@ -249,8 +249,8 @@ void func_0037BC50(Track *t)
 
 void func_0037AE40(Track *t)
 {
-    Voice *v = func_00378A08(0);
-    Context *ctx = func_00378AC8();
+    Voice *v = snd_voice(0);
+    Context *ctx = snd_context();
     int i;
     if (t->flags & 8) {
         for (i = 0; i < 48; ++i, ++v) {
@@ -275,9 +275,9 @@ void func_0037AE40(Track *t)
 
 int func_0037A718(Track *t)
 {
-    SoundState *state = func_00378A58();
-    Context *ctx = func_00378AC8();
-    Voice *v = func_00378A08(0);
+    SoundState *state = snd_state();
+    Context *ctx = snd_context();
+    Voice *v = snd_voice(0);
     int i = 0;
     u64 same = 0, other = 0;
     for (; i < 48; ++i, ++v) {

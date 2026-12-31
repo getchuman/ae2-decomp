@@ -1,13 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00192D80(s128, s128);
-s32 func_0019F030(u32);
-void func_0019F088(s32);
-s128 func_0019F128(s128);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
+s32 pack_file_data(s128, s128);
+s32 settings_open(u32);
+void settings_close(s32);
+s128 setting_value(s128);
+void settings_select(s32, s128, s128);
+s32 settings_next(void);
+void settings_deselect(void);
 s32 snprintf(char *, u32, const char *, ...);
 
 extern s128 D_005193D0;
@@ -22,11 +22,11 @@ void func_0023A888(s32 obj) {
     s32 id, stream, i;
     s128 *dest = (s128 *) (obj + 0x50);
 
-    id = func_00192D80(D_005193D0, D_005193E0);
+    id = pack_file_data(D_005193D0, D_005193E0);
     M2C_FIELD(obj, s32 *, 0x1070) = id;
-    stream = func_0019F030(id);
-    func_0019F300(stream, D_005193F0, D_00519400);
-    func_0019F340();
+    stream = settings_open(id);
+    settings_select(stream, D_005193F0, D_00519400);
+    settings_next();
     {
         s128 *buf = &text;
 
@@ -35,9 +35,9 @@ void func_0023A888(s32 obj) {
 
             snprintf((char *)buf, 16, D_00535548, i);
             name.raw = text;
-            *dest++ = func_0019F128(name.raw);
+            *dest++ = setting_value(name.raw);
         }
     }
-    func_0019F408();
-    func_0019F088(stream);
+    settings_deselect();
+    settings_close(stream);
 }

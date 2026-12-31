@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-s128 func_0019F128(s128);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
-s32 func_001A3868(s32, s32, s32);
+s128 setting_value(s128);
+void settings_select(s32, s128, s128);
+s32 settings_next(void);
+void settings_deselect(void);
+s32 heap_alloc(s32, s32, s32);
 s32 func_001D66B8(s32, s32);
 void func_001D6780(s32, s128, s32, s32);
 s32 func_001DA648(void);
-s32 func_00200150(s128);
-s32 func_002001F0(s32, s32);
+s32 path_find(s128);
+s32 move_path_new(s32, s32);
 s128 func_00200518(s32);
 
 extern M2C_UNK D_00504D30[];
@@ -39,21 +39,21 @@ void func_001D6920(void) {
     void *var_s0_2;
     void *var_s2;
 
-    func_0019F300(func_001DA648(), M2C_FIELD((void *) D_00504D30, VecUnion *, 0).v, M2C_FIELD((void *) D_00504D40, s128 *, 0));
+    settings_select(func_001DA648(), M2C_FIELD((void *) D_00504D30, VecUnion *, 0).v, M2C_FIELD((void *) D_00504D40, s128 *, 0));
     var_s1 = 0;
     var_s0 = sp;
-    while (func_0019F340() == 0) {
+    while (settings_next() == 0) {
         var_s1 += 1;
-        M2C_FIELD(var_s0, VecUnion *, 0).v = func_0019F128(M2C_FIELD((void *) D_00504D50, VecUnion *, 0).v);
-        M2C_FIELD(var_s0, s32 *, 0x10) = low_word(func_0019F128(M2C_FIELD((void *) D_00504D60, VecUnion *, 0).v));
-        M2C_FIELD(var_s0, s32 *, 0x14) = low_word(func_0019F128(M2C_FIELD((void *) D_00504D70, VecUnion *, 0).v));
+        M2C_FIELD(var_s0, VecUnion *, 0).v = setting_value(M2C_FIELD((void *) D_00504D50, VecUnion *, 0).v);
+        M2C_FIELD(var_s0, s32 *, 0x10) = low_word(setting_value(M2C_FIELD((void *) D_00504D60, VecUnion *, 0).v));
+        M2C_FIELD(var_s0, s32 *, 0x14) = low_word(setting_value(M2C_FIELD((void *) D_00504D70, VecUnion *, 0).v));
         var_s0 += 0x20;
     }
 
     D_00536520 = var_s1;
-    func_0019F408();
+    settings_deselect();
     if (var_s1 != 0) {
-        D_0053651C = func_001A3868(var_s1 * 0x310, (s32) ((void *) D_00534FB0), D_0053479C);
+        D_0053651C = heap_alloc(var_s1 * 0x310, (s32) ((void *) D_00534FB0), D_0053479C);
         if (var_s1 > 0) {
             var_s5 = var_s1;
             idBuffer = (s32) ids;
@@ -63,7 +63,7 @@ void func_001D6920(void) {
                 var_s3 = 0;
                 var_s0_2 = (void *) (D_0053651C + var_s6);
                 temp_s4 = func_001D66B8(M2C_FIELD(var_s2, s32 *, 0x14), idBuffer);
-                temp_v0 = func_002001F0(func_00200150(M2C_MEMBER(var_s2, s128 *, 0)), 2);
+                temp_v0 = move_path_new(path_find(M2C_MEMBER(var_s2, s128 *, 0)), 2);
                 M2C_MEMBER(var_s0_2, s32 *, 0x304) = temp_v0;
                 temp_s1 = func_00200518(temp_v0);
                 M2C_MEMBER(var_s0_2, s32 *, 0x300) = (s32) M2C_FIELD(var_s2, s32 *, 0x10);

@@ -37,17 +37,17 @@ typedef struct {
 } Menu;
 
 s32 sprintf(char *, const char *, ...);
-s128 func_001A41B0(char *);
-s32 func_001B79C0(s32);
-void func_001B7BD0(s32, f32);
-Handle func_00238348(s128, s128, s128);
+s128 name_from_text(char *);
+s32 sound_play(s32);
+void sound_set_volume(s32, f32);
+Handle mes_make(s128, s128, s128);
 Handle func_00238468(s128);
-void func_00238590(void *);
-void func_00238A90(void *, s128);
+void window_close(void *);
+void mes_read_dvt(void *, s128);
 void func_00238DB0(void *);
 void func_00238F00(void *);
 s32 WinSetPriority(void *, s32);
-s32 func_00249F10(void *);
+s32 window_exists(void *);
 s128 func_003022D0(s32, s32);
 void func_0032EFB8(void *, f32, f32);
 s32 func_00333660(s32);
@@ -66,8 +66,8 @@ extern VecUnion D_00520260[];
 extern s32 D_003E01C4[];
 
 static inline void close_window(void *window) {
-    if (func_00249F10(window)) {
-        func_00238590(window);
+    if (window_exists(window)) {
+        window_close(window);
     }
 }
 
@@ -103,7 +103,7 @@ s32 func_002D1270(Menu *self) {
             self->loading = 0;
         }
         sprintf(name, D_00520220, gauge->page, gauge->step);
-        self->picture = func_001A41B0(name);
+        self->picture = name_from_text(name);
         func_00334BD8(self->loader, D_00534618);
         func_00334C00(self->loader, D_00520238, 2);
         func_00334C50(self->loader, self->picture);
@@ -121,15 +121,15 @@ s32 func_002D1270(Menu *self) {
             return 0;
         }
         func_0032EFB8(self->unk3C0, -0.1f, -0.1f);
-        func_001B79C0(0x70);
-        func_001B7BD0(func_001B79C0(0x192), 0.4f);
+        sound_play(0x70);
+        sound_set_volume(sound_play(0x192), 0.4f);
         if (gauge->step == 0 && gauge->state != 3) {
             close_window(&gauge->title);
-            gauge->title = func_00238348(func_003022D0(self->kind, gauge->page), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
+            gauge->title = mes_make(func_003022D0(self->kind, gauge->page), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
             WinSetPriority(&gauge->title, 0xE6);
             func_00238F00(&gauge->title);
             func_00238DB0(&gauge->title);
-            func_00238A90(&gauge->title, D_00520250[0]);
+            mes_read_dvt(&gauge->title, D_00520250[0]);
         }
         gauge->state = 4;
         return 1;
@@ -140,8 +140,8 @@ s32 func_002D1270(Menu *self) {
             gauge->state = 7;
             gauge->wait = 0;
             if (gauge->step == 3) {
-                func_001B79C0(0x46);
-                func_001B7BD0(func_001B79C0(0x67), 0.65f);
+                sound_play(0x46);
+                sound_set_volume(sound_play(0x67), 0.65f);
             }
         }
         return 1;
@@ -167,7 +167,7 @@ s32 func_002D1270(Menu *self) {
         if (self->unk9C4 == 0) {
             if (++gauge->wait == 30) {
                 gauge->text = func_00238468(self->picture);
-                func_00238A90(&gauge->text, D_00520260[0].v);
+                mes_read_dvt(&gauge->text, D_00520260[0].v);
                 WinSetPriority(&gauge->text, 0xE6);
             }
         }
@@ -184,11 +184,11 @@ s32 func_002D1270(Menu *self) {
             self->unk9C8 += (1.0f - self->unk9C8) * 0.5f;
             if (func_00333660(1)) {
                 close_window(&gauge->title);
-                gauge->title = func_00238348(func_003022D0(self->kind, gauge->page), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
+                gauge->title = mes_make(func_003022D0(self->kind, gauge->page), vec_set(0.12f, 0.05f, 0.0f, 0.0f), vec_set(0.78f, 0.1f, 0.0f, 0.0f));
                 WinSetPriority(&gauge->title, 0xE6);
                 func_00238F00(&gauge->title);
                 func_00238DB0(&gauge->title);
-                func_00238A90(&gauge->title, D_00520270[0]);
+                mes_read_dvt(&gauge->title, D_00520270[0]);
                 self->unk9C4 = 0;
                 close_window(&gauge->text);
                 gauge->wait = 29;
@@ -210,7 +210,7 @@ s32 func_002D1270(Menu *self) {
         if ((gauge->step == 0 && stick < 0.0f) || (gauge->step == 3 && stick > 0.0f)) {
             gauge->state = 7;
         } else if (stick != 0.0f) {
-            func_001B79C0(0x16);
+            sound_play(0x16);
         }
         if (gauge->state != 7) {
             close_window(&gauge->text);

@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "game.h"
 
 typedef struct {
     s32 texture;
@@ -14,10 +15,9 @@ typedef struct {
 } Quad; /* size 0x50 */
 
 void func_00189BB8(s32);
-void func_00189BE8(Quad *, u16);
-s32 func_0034BE40(s128);
+void sprite_list_add_quad(Quad *, u16);
+s32 texture_find(s128);
 extern s128 D_00503070[];
-extern f32 D_003B2164[];
 extern struct { VecUnion scale, offset; } D_003DD250;
 extern struct {
     u8 pad0[0x38];
@@ -92,8 +92,8 @@ void func_001CA8C0(s32 kind) {
     func_00189BB8(0xFFFA);
     quad_set_plain(&back, 0);
     quad_set_edges(&back, 0x7000, -0x7000, 0x7200, -0x7200);
-    func_00189BE8(&back, 0xFFFB);
-    quad_set(&picture, func_0034BE40(D_00503070[0]), 0x18, 0x80808080);
+    sprite_list_add_quad(&back, 0xFFFB);
+    quad_set(&picture, texture_find(D_00503070[0]), 0x18, 0x80808080);
     quad_set_uv(&picture, 8, 8, 0xFF8, 0xFF8);
     if (D_003ED470.kind == 12) {
         step = 20 - D_003ED470.elapsed;
@@ -120,14 +120,14 @@ void func_001CA8C0(s32 kind) {
         size.f[0] = 1.0f;
         size.f[1] = 1.0f;
     }
-    scale = vec_mul(vec_set(1.0f / D_003B2164[0], 1.0f, 0, 0), size.v);
+    scale = vec_mul(vec_set(1.0f / D_003B20A0.width_ratio, 1.0f, 0, 0), size.v);
     middle = vec_set(0.5f, 0.5f, 0, 0);
     corner = vec_set(0.5f, 0.5f, 0, 0);
     middle = to_fixed(middle);
     scale = vec_mul(scale, vec_set(1.0f, 1.0f, 1.0f, 0.0f));
-    shown = vec_mul(scale, vec_set(D_003B2164[0], 1.0f, 1.0f, 1.0f));
+    shown = vec_mul(scale, vec_set(D_003B20A0.width_ratio, 1.0f, 1.0f, 1.0f));
     corner = to_fixed(vec_mul(corner, shown));
     area = to_fixed(shown);
     quad_set_box(&picture, low_word(middle) - low_word(corner), low_word(prot3w(middle)) - low_word(prot3w(corner)), low_word(area), low_word(prot3w(area)));
-    func_00189BE8(&picture, 0xFFFC);
+    sprite_list_add_quad(&picture, 0xFFFC);
 }

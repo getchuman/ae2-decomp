@@ -2,13 +2,12 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 s32 func_002243B0(s128, s128, s32, s32);
 void func_00323C98(f32, f32, s128, s32);
 s128 func_00335FB0(s32);
 
-extern s32 D_003B20E4[];
 extern void *D_00535A80;
-
 
 void func_00323B60(s32 arg0) {
     s128 pos;
@@ -27,7 +26,7 @@ void func_00323B60(s32 arg0) {
         mat_translation((void *)0x70003210, &pos);
         temp_v0_2 = func_00335FB0(0x70003210);
         func_002243B0(vec_set(low_float(temp_v0_2), low_float(prot3w(temp_v0_2)), 0.0f, 1.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), 6, 0xD);
-        if (D_003B20E4[0] & 2) {
+        if ((s32) D_003B20A0.frame & 2) {
             func_00323C98(M2C_FIELD(arg0, f32 *, 0xF4), M2C_FIELD(arg0, f32 *, 0x100), M2C_FIELD(arg0, s128 *, 0xE0), 0x80808080);
         }
     } else {

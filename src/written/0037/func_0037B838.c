@@ -7,8 +7,8 @@ void func_0037CB20(int, int);
 
 void func_0037B838(Track *t)
 {
-    Context *ctx = func_00378AC8();
-    Voice *v = func_00378A08(0);
+    Context *ctx = snd_context();
+    Voice *v = snd_voice(0);
     int i;
 
     switch (t->parameter) {
@@ -78,7 +78,7 @@ void func_0037B838(Track *t)
     for (i = 0; i < 48; ++i, ++v) {
         if (v->kind == 1 && v->channel == t->channel && v->track == t->index &&
             (t->target == 255 || v->slot == t->target)) {
-            func_00378FC0(2, i, ((u16 *)ctx->program)[3], ((u16 *)ctx->program)[4]);
+            snd_command(2, i, ((u16 *)ctx->program)[3], ((u16 *)ctx->program)[4]);
         }
     }
 done:

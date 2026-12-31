@@ -8,7 +8,7 @@ void func_0020CAF0(void);
 void func_0020D310(s32);
 void func_0020D330(f32, f32);
 s32 func_00223738(s32);
-void *func_00223810(s32);
+void *pad_data(s32);
 void func_00229690(s128, s128);
 
 typedef struct { s32 f0; u8 p0[0xC]; u32 f10; u8 p1[0x20]; f32 f34; u8 p2[0x8]; s128 f40; s128 f50; u8 p3[0xB0]; s32 f110; f32 f114; u8 p4[0xC4]; u32 f1DC; } T003EE4F0;
@@ -66,20 +66,20 @@ void func_0020D048(void) {
         func_0020D330(182.0f, 380.0f);
         break;
     }
-    if (M2C_MEMBER(func_00223810(0), s32 *, 8) == 1) {
+    if (M2C_MEMBER(pad_data(0), s32 *, 8) == 1) {
         old = state->f10;
         step = (s32)old > 0;
         var_v0 = old - step;
         goto block_18;
     }
-    if (M2C_MEMBER(func_00223810(0), s32 *, 0xC) == 1) {
+    if (M2C_MEMBER(pad_data(0), s32 *, 0xC) == 1) {
         old = state->f10;
         step = (s32)old < 4;
         var_v0 = old + step;
 block_18:
         state->f10 = var_v0;
     }
-    if (M2C_MEMBER(func_00223810(0), s32 *, 0x1C) != 1) {
+    if (M2C_MEMBER(pad_data(0), s32 *, 0x1C) != 1) {
         if (func_00223738(0) == 1) {
             state->f1DC = (u32) state->f10;
             func_0020C920(0x20, vec_words(4, 0, 0, 0));

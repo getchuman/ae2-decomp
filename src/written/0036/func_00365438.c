@@ -1,7 +1,7 @@
 #include "gs_packet.h"
 
-GsEntry *func_001C8570(void);
-void func_001C8658(void *, s32);
+GsEntry *packet_open(void);
+void packet_close(void *, s32);
 extern s128 D_003DD300[];
 
 static inline void view_matrix(s128 *model, GsEntry *out)
@@ -14,7 +14,7 @@ static inline void view_matrix(s128 *model, GsEntry *out)
 
 void func_00365438(s128 *model)
 {
-    GsEntry *p = func_001C8570();
+    GsEntry *p = packet_open();
     GsEntry *tag = p - 1;
     /* Matching device: hold the VIF tag in t0 and prepare the byte fields before the address. */
     s32 length = 9;
@@ -35,5 +35,5 @@ void func_00365438(s128 *model)
     tag->q = 0;
     tag->b[3] = 0x14;
     tag->h[0] = 4;
-    func_001C8658(tag + 1, 3);
+    packet_close(tag + 1, 3);
 }

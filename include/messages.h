@@ -8,7 +8,7 @@
    functions is an inference from the order in which their arguments are evaluated; what the messages mean is not known, so the
    functions are named by the message or by the kind of argument. */
 
-/* one argument, which is also passed in a register; the answer is used. func_002A2A88 */
+/* one argument, which is also passed in a register; the answer is used. player_vehicle_set */
 static inline s32 ask_message(s32 who, s32 message, s128 value) {
     s32 answer;
 
@@ -27,7 +27,7 @@ static inline void send_message(s32 who, s32 message, s128 value) {
     script_end();
 }
 
-/* Message 8 with six arguments, for an object that has a function at 0x3C. func_001E9FE8 */
+/* Message 8 with six arguments, for an object that has a function at 0x3C. minion_message11 */
 static inline void send_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
     if (*(s32 *) (who + 0x3C) != 0) {
         script_begin();
@@ -42,7 +42,7 @@ static inline void send_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s
     }
 }
 
-/* Message 11 with five arguments, for an object that has a function at 0x3C. func_001B6120 */
+/* Message 11 with five arguments, for an object that has a function at 0x3C. script2_message6 */
 static inline void send_message_11(s32 who, s32 a, s32 b, s32 c, s128 d, s128 e) {
     if (*(s32 *) (who + 0x3C) != 0) {
         script_begin();
@@ -56,7 +56,7 @@ static inline void send_message_11(s32 who, s32 a, s32 b, s32 c, s128 d, s128 e)
     }
 }
 
-/* Message 13 with a matrix and a number. func_0017EA30 */
+/* Message 13 with a matrix and a number. player_push */
 static inline void send_message_13(s32 who, VecUnion *m, s32 last) {
     script_begin();
     script_push(m[0].v);
@@ -68,7 +68,7 @@ static inline void send_message_13(s32 who, VecUnion *m, s32 last) {
     script_end();
 }
 
-/* Message 14 with a name and the address of a matrix, which the object fills in. func_0010B8F8 */
+/* Message 14 with a name and the address of a matrix, which the object fills in. monkey_base_snap_callback118 */
 static inline void send_message_14(s32 who, s128 name, void *m) {
     script_begin();
     script_push(name);

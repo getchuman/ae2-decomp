@@ -35,29 +35,29 @@ typedef struct {
     /* 0x334 */ f32 unk334;
 } Scene;
 
-f32 func_001A2C40(f32);
-s32 func_001B79C0(s32);
-void func_001C9D38(s32, s32, s128);
-void func_001C9F70(void);
+f32 float_cos(f32);
+s32 sound_play(s32);
+void fade_start(s32, s32, s128);
+void fade_stop(void);
 s32 func_001C9FC0(void);
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 void func_0020F0F8(Scene *, s32);
 s128 func_002107A8(Scene *);
 void func_002123B0(Scene *);
-void func_00213C60(Scene *, s32);
-f32 func_00223368(void);
+void dance_set_state(Scene *, s32);
+f32 random_fraction(void);
 void *func_00224510(u32);
-Sprite *func_00224DB0(s128);
+Sprite *screen_fill(s128);
 s128 func_00235410(s128, s128);
 void func_00235860(s32, s32, s32, s32, s32);
-s32 func_00249F10(Handle *);
-void func_0026A560(Handle *, s128);
+s32 window_exists(Handle *);
+void sprite_window_set_color(Handle *, s128);
 void func_0026A5B0(Handle *, s128, s32);
 void func_0026AA20(Handle *, s128);
 void func_0026AA60(Handle *, s128);
-Handle func_0026B108(void *);
-void func_0026B328(Handle *);
-void func_0026B3B8(Handle *, s128);
+Handle sprite_window_make_picture(void *);
+void window_kill(Handle *);
+void sprite_window_set_place(Handle *, s128);
 void func_0026B578(Handle *, s128);
 void func_0026B5F8(Handle *, s128);
 extern s128 D_00513BD0[];
@@ -83,7 +83,7 @@ void func_002123E0(Scene *self) {
     switch (self->state) {
     case 100:
         fade = 0;
-        func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 0xFFFF;
+        screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 0xFFFF;
         self->unk2C4 = 80.0f;
         func_002123B0(self);
         self->unkF8 = 0;
@@ -94,7 +94,7 @@ void func_002123E0(Scene *self) {
         break;
     case 103:
         fade = 0;
-        func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 0xFFFF;
+        screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 0xFFFF;
         if (self->time == 1) {
             if (self->unkEC == 1) {
                 func_00235410(vec_words(4, 0, 0, 0), 0);
@@ -109,12 +109,12 @@ void func_002123E0(Scene *self) {
     case 104:
         if (self->time < 21) {
             fade = 0;
-            func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 0xFFFF;
+            screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 0xFFFF;
         }
         if (self->time == 20) {
-            func_001C9D38(8, 40, 1);
+            fade_start(8, 40, 1);
         } else if (self->time >= 21 && func_001C9FC0() && self->time > 180) {
-            func_001C9F70();
+            fade_stop();
             if (self->unkEC == 0) {
                 func_00235410(vec_words(0, 0, 0, 0), 0);
                 func_00235410(vec_words(5, 0, 0, 0), 0);
@@ -125,16 +125,16 @@ void func_002123E0(Scene *self) {
     case 105:
         if (self->time == 10) {
             {
-                Handle picture = func_0026B108(func_00224510(0x83));
+                Handle picture = sprite_window_make_picture(func_00224510(0x83));
 
                 self->first = picture;
             }
-            func_0026B3B8(&self->first, func_0020BE98(D_00513BD0[0], D_00513BE0[0], unit_w()));
-            func_0026A560(&self->first, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+            sprite_window_set_place(&self->first, dvt_send_read_value(D_00513BD0[0], D_00513BE0[0], unit_w()));
+            sprite_window_set_color(&self->first, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
             func_0026AA20(&self->first, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
             func_0026B578(&self->first, vec_set(10.0f, 0.0f, 0.0f, 0.0f));
             func_0026B5F8(&self->first, vec_set(1.8f, 1.8f, 0.0f, 0.0f));
-            func_001B79C0(0x31F1);
+            sound_play(0x31F1);
             func_0020F0F8(self, 107);
         }
         break;
@@ -142,17 +142,17 @@ void func_002123E0(Scene *self) {
         if (self->time == 10) {
             /* nothing yet */
         } else if (self->time == 50) {
-            if (func_00249F10(&self->first)) {
+            if (window_exists(&self->first)) {
                 func_0026B5F8(&self->first, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                 func_0026AA20(&self->first, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
             }
             {
-                Handle picture = func_0026B108(func_00224510(0x84));
+                Handle picture = sprite_window_make_picture(func_00224510(0x84));
 
                 self->second = picture;
             }
-            func_0026B3B8(&self->second, func_0020BE98(D_00513BF0[0], D_00513C00[0], unit_w()));
-            func_0026A560(&self->second, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+            sprite_window_set_place(&self->second, dvt_send_read_value(D_00513BF0[0], D_00513C00[0], unit_w()));
+            sprite_window_set_color(&self->second, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
             func_0026AA20(&self->second, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
             func_0026B578(&self->second, vec_set(10.0f, 10.0f, 0.0f, 0.0f));
             func_0026B5F8(&self->second, vec_set(1.8f, 1.8f, 0.0f, 0.0f));
@@ -163,10 +163,10 @@ void func_002123E0(Scene *self) {
     case 109: {
         VecUnion answer;
 
-        if (func_00249F10(&self->second)) {
-            func_0026B3B8(&self->second, func_0020BE98(D_00513C10[0], D_00513C20[0], unit_w()));
+        if (window_exists(&self->second)) {
+            sprite_window_set_place(&self->second, dvt_send_read_value(D_00513C10[0], D_00513C20[0], unit_w()));
         }
-        if (self->time == 120 && func_00249F10(&self->second)) {
+        if (self->time == 120 && window_exists(&self->second)) {
             func_0026B5F8(&self->second, vec_set(2.0f, 12.0f, 0.0f, 0.0f));
             func_0026AA20(&self->second, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
         }
@@ -185,13 +185,13 @@ void func_002123E0(Scene *self) {
         }
         answer.v = func_00235410(vec_words(8, 0, 0, 0), 0);
         if (answer.w[0] == 1) {
-            func_0026B328(&self->second);
-            func_0026B328(&self->first);
+            window_kill(&self->second);
+            window_kill(&self->first);
             func_00235410(vec_words(1, 0, 0, 0), 0);
             func_0020F0F8(self, 111);
         } else if (answer.w[1] != 0) {
-            func_0026B328(&self->second);
-            func_0026B328(&self->first);
+            window_kill(&self->second);
+            window_kill(&self->first);
             func_0020F0F8(self, 121);
         }
         break;
@@ -210,11 +210,11 @@ void func_002123E0(Scene *self) {
     case 116:
         self->unk2C4 = 0.0f;
         func_002123B0(self);
-        func_00213C60(self, 0x2732);
+        dance_set_state(self, 0x2732);
         break;
     case 121:
         if (self->time == 30) {
-            func_00213C60(self, 0x2722);
+            dance_set_state(self, 0x2722);
         }
         break;
     }
@@ -227,9 +227,9 @@ void func_002123E0(Scene *self) {
 
         answer.v = func_00235410(vec_words(13, 0, 0, 0), 0);
         count = answer.w[1];
-        low.v = func_0020BE98(D_00513C30[0], D_00513C40[0], unit_w());
-        high.v = func_0020BE98(D_00513C50[0], D_00513C60[0], unit_w());
-        self->step.v = func_0020BE98(D_00513C70[0], D_00513C80[0], unit_w());
+        low.v = dvt_send_read_value(D_00513C30[0], D_00513C40[0], unit_w());
+        high.v = dvt_send_read_value(D_00513C50[0], D_00513C60[0], unit_w());
+        self->step.v = dvt_send_read_value(D_00513C70[0], D_00513C80[0], unit_w());
         self->turn.v = vec_add(self->turn.v, self->step.v);
         if (count > 50) {
             VecUnion half, middle, to;
@@ -238,9 +238,9 @@ void func_002123E0(Scene *self) {
             half.v = vec_scale(vec_sub(high.v, low.v), 0.5f);
             middle.v = vec_scale(vec_add(high.v, low.v), 0.5f);
             part *= 0.01f;
-            to.f[0] = middle.f[0] + part * half.f[0] * func_001A2C40(self->turn.f[0]);
-            to.f[1] = middle.f[1] + part * half.f[1] * func_001A2C40(self->turn.f[1] - 1.5707963f);
-            to.f[2] = middle.f[2] + part * half.f[2] * func_001A2C40(self->turn.f[2]);
+            to.f[0] = middle.f[0] + part * half.f[0] * float_cos(self->turn.f[0]);
+            to.f[1] = middle.f[1] + part * half.f[1] * float_cos(self->turn.f[1] - 1.5707963f);
+            to.f[2] = middle.f[2] + part * half.f[2] * float_cos(self->turn.f[2]);
             self->unk2F0 = 0.0f;
             self->place.v = vec_add(self->place.v, vec_mul(vec_sub(to.v, self->place.v), vec_set(0.0033333332f, 0.005f, 0.01f, 0.01f)));
         }
@@ -255,12 +255,12 @@ void func_002123E0(Scene *self) {
         answer.v = func_00235410(vec_words(14, 0, 0, 0), 0);
         if (count >= 40 && answer.w[0] == 1) {
             self->mode = 0x9192;
-            self->unk334 = func_00223368() * 1.04f + -0.21f;
+            self->unk334 = random_fraction() * 1.04f + -0.21f;
         }
         break;
     }
     case 0x9192:
-        self->place.v = func_0020BE98(D_00513C90[0], D_00513CA0[0], unit_w());
+        self->place.v = dvt_send_read_value(D_00513C90[0], D_00513CA0[0], unit_w());
         self->unk2F0 = self->unk334;
         break;
     }

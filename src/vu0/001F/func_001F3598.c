@@ -6,7 +6,7 @@
 s128 func_00201CE8(s32);
 s32 func_002021D0(s32, s128, f32);
 s128 func_002023B8(s32, s128, s128, s32);
-s32 func_002C3208(void);
+s32 player_first(void);
 extern f32 D_00535168[];
 
 s32 func_001F3598(s32 arg0) {
@@ -21,7 +21,7 @@ s32 func_001F3598(s32 arg0) {
 
     var_s4 = 0;
     var_s5 = 0;
-    temp_s0 = M2C_FIELD(func_002C3208(), s128 *, 0x10);
+    temp_s0 = M2C_FIELD(player_first(), s128 *, 0x10);
     var_f20 = D_00535168[0];
     if (M2C_FIELD(arg0, s32 *, 0x40) > 0) {
         var_s2 = arg0;

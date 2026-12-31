@@ -55,7 +55,7 @@ typedef struct {
     s32 released[2];
 } Buttons;
 
-void func_00223480(const char *, ...);
+void debug_printf(const char *, ...);
 void func_0024DA88(Model *, s32, s32, s32, s32);
 s128 func_0024DE10(Model *, s32);
 void func_0024DF98(Model *, s32, s128);
@@ -66,8 +66,8 @@ s128 func_0024F5C8(s128);
 Buttons *func_0024F878(s32);
 void func_0024FAE0(Part *, f32, s32);
 s32 func_0025E5F8(void);
-s32 func_001B79C0(s32);
-s32 func_001B7A08(s32, s32, s32);
+s32 sound_play(s32);
+s32 sound_play_levels(s32, s32, s32);
 
 extern World D_0048E300;
 extern Model D_0048E580[];
@@ -79,11 +79,11 @@ extern f32 D_0053567C;
 static inline void play_step(Part *part) {
     if (func_0025E5F8() - part->owner->soundTime > 10) {
         if (part->other == 0) {
-            func_001B79C0(0x1141);
+            sound_play(0x1141);
         } else {
-            func_001B79C0(0x1142);
+            sound_play(0x1142);
         }
-        func_001B7A08(0x3B43, 0xFFF, 0xFFF);
+        sound_play_levels(0x3B43, 0xFFF, 0xFFF);
     }
     part->owner->soundTime = func_0025E5F8();
 }
@@ -120,7 +120,7 @@ void func_0024F0A0(Part *part, s32 state, s32 side) {
     case 0x72:
         part->partner->state = 0x72;
         part->state = 0x72;
-        func_001B79C0(0x1143);
+        sound_play(0x1143);
         if (D_0048E300.unk3D198 != 0) {
             s128 *moved = side_moved(side);
 
@@ -184,11 +184,11 @@ void func_0024FF50(Part *part, s32 side) {
         part->pos = vec_add(part->pos, part->speed.v);
         part->speed.f[1] -= D_0053567C;
         if (part->unk78 == 13) {
-            func_001B7A08(0x8A0, 0xFFF, 0xFFF);
-            func_001B79C0(0x3B41);
+            sound_play_levels(0x8A0, 0xFFF, 0xFFF);
+            sound_play(0x3B41);
         }
         if (part->unk78 == 40) {
-            func_001B79C0(0x3B40);
+            sound_play(0x3B40);
         }
         hit = func_0024DFE0(&D_0048E300, func_0024F548(part->pos));
         if (hit.model != -1 && hit.joint != -1) {
@@ -217,8 +217,8 @@ void func_0024FF50(Part *part, s32 side) {
             hit = func_0024DFE0(&D_0048E300, func_0024F548(part->pos));
             if (hit.model != -1 && hit.joint != -1 && hit.model != part->partner->place.model) {
                 part->place = hit;
-                func_001B79C0(0x1141);
-                func_001B7A08(0x3B43, 0xFFF, 0xFFF);
+                sound_play(0x1141);
+                sound_play_levels(0x3B43, 0xFFF, 0xFFF);
                 func_0024F0A0(part, 0x70, side);
                 func_0024F0A0(part->partner, 0x6F, side);
                 return;
@@ -226,13 +226,13 @@ void func_0024FF50(Part *part, s32 side) {
         }
         break;
     case 0x6F:
-        func_00223480(D_0051AF70, part->other);
+        debug_printf(D_0051AF70, part->other);
         func_0024FAE0(part, 0.34f, side);
         if (pressed(part, side) == 1) {
             hit = func_0024DFE0(&D_0048E300, func_0024F548(part->pos));
             if (hit.model != -1 && hit.joint != -1 && hit.model != part->partner->place.model) {
-                func_001B79C0(0x1141);
-                func_001B7A08(0x3B43, 0xFFF, 0xFFF);
+                sound_play(0x1141);
+                sound_play_levels(0x3B43, 0xFFF, 0xFFF);
                 part->place = hit;
                 func_0024F0A0(part, 0x70, side);
                 func_0024EFE0(part);
@@ -246,7 +246,7 @@ void func_0024FF50(Part *part, s32 side) {
         break;
     case 0x70:
         part->unk70++;
-        func_00223480(D_0051AF88, part->other);
+        debug_printf(D_0051AF88, part->other);
         part->unk40 = vec_add(part->unk40, vec_sub(func_0024F5C8(func_0024DE10(&D_0048E580[part->place.model], part->place.joint)), part->pos));
         func_0024DA88(&D_0048E580[part->place.model], side, part->other, 0x70, part->place.joint);
         switch (part->unk74) {
@@ -275,7 +275,7 @@ void func_0024FF50(Part *part, s32 side) {
         }
         break;
     case 0x71:
-        func_00223480(D_0051AFA8, part->other);
+        debug_printf(D_0051AFA8, part->other);
         func_0024DF98(&D_0048E580[part->place.model], part->place.joint, func_0024F548(part->pos));
         func_0024DA88(&D_0048E580[part->place.model], side, part->other, 0x71, part->place.joint);
         func_0024FAE0(part, 0.34f, side);

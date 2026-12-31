@@ -24,10 +24,10 @@ typedef struct {
 
 extern f32 D_003E01D4[];
 
-void *func_00223810(s32);
-void func_0026B3B8(Handle *, s128);
+void *pad_data(s32);
+void sprite_window_set_place(Handle *, s128);
 
-#define PAD ((Pad *) func_00223810(0))
+#define PAD ((Pad *) pad_data(0))
 
 /* matching device: int_min and int_clamp with the 128-bit result as the first output, which gives it the higher register. */
 static inline s32 int_min_wide_first(s32 a, s32 b) {
@@ -80,7 +80,7 @@ s32 func_002692E8(Window *window) {
     }
     /* The game works out this value and the two below, and uses none of them. */
     int_clamp_wide_first((s32) window->alpha, 0, 0xFF);
-    func_0026B3B8(&handle, window->position.v);
+    sprite_window_set_place(&handle, window->position.v);
     x = window->position.f[0] * 512.0f - 32.0f;
     y = window->position.f[1] * 220.0f + 32.0f;
     if (x < 0.0f) {

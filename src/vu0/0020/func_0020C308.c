@@ -15,14 +15,14 @@ s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
 void func_00250B90(T0048E300 *, f32);
 void func_002513E8(T0048E300 *, f32);
-f32 func_001A2C40(f32);
-f32 func_002232C0(void);
-f32 func_00223368(void);
-f32 func_0026FDA8(s32, f32);
+f32 float_cos(f32);
+f32 random_fraction_signed(void);
+f32 random_fraction(void);
+f32 camera_set_roll(s32, f32);
 s128 func_0024F548(s128);
 s32 func_0022CFB0(void);
 void func_0019F960(void);
-void func_001B8488(s32);
+void channel_stop(s32);
 void func_00222038(s32, s32, s32, s32);
 void func_0022CFA0(s32);
 void func_0024B3D0(s128, s128, s32, s128);
@@ -33,7 +33,7 @@ void func_0020C308(s32 arg0, s32 arg1) {
     f32 t;
 
     func_0022CFA0(1);
-    func_0026FDA8(func_0022CFB0(), 0.0f);
+    camera_set_roll(func_0022CFB0(), 0.0f);
     func_0019F960();
     switch (arg1) {
     case 0xE2A85:
@@ -52,7 +52,7 @@ void func_0020C308(s32 arg0, s32 arg1) {
         D_0048E300.f362B0 = D_003EDB30[0];
         break;
     case 0xE2A84:
-        func_001B8488(1);
+        channel_stop(1);
         func_00222038(D_0048E300.item[0].unk4, 0, 0, 0);
         func_00222038(D_0048E300.item[1].unk4, 0, 0, 0);
 
@@ -63,13 +63,13 @@ void func_0020C308(s32 arg0, s32 arg1) {
     }
         func_0022CFA0(0);
         D_0048E300.f362A0 = func_0024F548(vec_scale(vec_add(D_0048E300.item[n].a, D_0048E300.item[n].b), 0.5f));
-        D_0048E300.f36290 = vec_add(D_0048E300.f362A0, vec_set(func_002232C0() * 150.0f, 20.0f, 130.0f, 0.0f));
-        t = func_00223368() * 3.1415926f * 2.0f;
+        D_0048E300.f36290 = vec_add(D_0048E300.f362A0, vec_set(random_fraction_signed() * 150.0f, 20.0f, 130.0f, 0.0f));
+        t = random_fraction() * 3.1415926f * 2.0f;
         mat_identity(m);
-        func_001B2B10(func_001B28A8(vec_set(0.0f, 0.0f, 1.0f, 0.0f), vec_set(func_001A2C40(t), func_001A2C40(t - 1.5707963f), 0.0f, 0.0f)));
+        func_001B2B10(func_001B28A8(vec_set(0.0f, 0.0f, 1.0f, 0.0f), vec_set(float_cos(t), float_cos(t - 1.5707963f), 0.0f, 0.0f)));
         mat_store_rotation(m);
         D_0048E300.f362B0 = vec_with_length(vec_sub(vec_add(D_0048E300.f362A0, mat_apply(m, vec_with_length(vec_sub(D_0048E300.f362A0, D_0048E300.f36290), 10.0f))), D_0048E300.f36290), 2.1599997f);
-        D_0048E300.f3A740 = func_002232C0() * 3.1415926f * 0.0625f;
+        D_0048E300.f3A740 = random_fraction_signed() * 3.1415926f * 0.0625f;
         D_0048E300.f3A744 = -D_0048E300.f3A740 / D_00535258;
         func_0024B3D0(D_00513370[0], D_00513380[0], 6, (s128) 0);
         break;
@@ -85,7 +85,7 @@ void func_0020C308(s32 arg0, s32 arg1) {
     case 0xE2A8F:
         func_002513E8(&D_0048E300, 0.0f);
         func_00250B90(&D_0048E300, 0.0f);
-        func_001B8488(1);
+        channel_stop(1);
         break;
     case 0xE2A7F:
     case 0xE2A90:

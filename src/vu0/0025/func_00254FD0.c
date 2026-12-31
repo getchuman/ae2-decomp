@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "script_stack.h"
+#include "game.h"
 
 typedef struct {
     f32 x, y, z;
@@ -48,19 +49,19 @@ extern s128 D_0051B320[];
 extern s128 D_0051B330[];
 extern s128 D_0051B340[];
 extern s128 D_0051B350[];
-void func_001C93B8(void *, s128);
-s128 func_0020BE98(s128, s128, s128);
+void mat_from_angles(void *, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 void func_00221D88(s32, s32);
 void func_00222458(s32, Vec3 *);
 void func_00222B70(s32, f32, f32, f32);
 void func_00222BC8(s32, s32);
 u16 func_002286F8(void *, s32, void *);
 void func_002287F0(void *, s128);
-void func_00228838(void *, s128);
+void point_send_set_pos(void *, s128);
 s128 func_002289A8(void *);
 void func_00254DB8(void);
 void func_00254F40(World *, Mark *, s32);
-s32 func_002812C0(s128, s128, s128, f32);
+s32 effect_make_turned(s128, s128, s128, f32);
 
 /* One step of a mark above one of the two sides. */
 void func_00254FD0(World *self, Mark *mark) {
@@ -76,12 +77,12 @@ void func_00254FD0(World *self, Mark *mark) {
     case 0x99:
         if (D_004C4580[0] == 2) {
             if (mark->side == 0) {
-                func_00228838(mark->body, vec_add(self->sides[mark->side].pos, func_0020BE98(D_0051B300[0], D_0051B310[0], unit_w())));
+                point_send_set_pos(mark->body, vec_add(self->sides[mark->side].pos, dvt_send_read_value(D_0051B300[0], D_0051B310[0], unit_w())));
             } else {
-                func_00228838(mark->body, vec_add(self->sides[mark->side].pos, func_0020BE98(D_0051B320[0], D_0051B330[0], unit_w())));
+                point_send_set_pos(mark->body, vec_add(self->sides[mark->side].pos, dvt_send_read_value(D_0051B320[0], D_0051B330[0], unit_w())));
             }
         } else if (D_004C4580[0] == 1) {
-            func_00228838(mark->body, func_0020BE98(D_0051B340[0], D_005D1350.unkB0, unit_w()));
+            point_send_set_pos(mark->body, dvt_send_read_value(D_0051B340[0], D_005D1350.unkB0, unit_w()));
         }
         break;
     case 0x9A:
@@ -94,15 +95,15 @@ void func_00254FD0(World *self, Mark *mark) {
     case 0x9C:
     case 0x9D:
         if (mark->kind == 0x9C) {
-            func_00228838(mark->body, vec_add_xyz(vec_with_w(D_0048E300.unk362A0, 1.0f), D_0048D550[0]));
+            point_send_set_pos(mark->body, vec_add_xyz(vec_with_w(D_0048E300.unk362A0, 1.0f), D_0048D550[0]));
         } else if (self->unk3D170 == mark->side) {
-            func_00228838(mark->body, self->sides[self->unk3D170].pos);
+            point_send_set_pos(mark->body, self->sides[self->unk3D170].pos);
         } else {
             mat_set_scale(m, 0.0f);
             func_002286F8(mark->body, 1, m);
         }
         if (mark->time == 5) {
-            func_002812C0(D_0051B350[0], func_002289A8(mark->body), 0, 1.0f);
+            effect_make_turned(D_0051B350[0], func_002289A8(mark->body), 0, 1.0f);
         }
         if (self->unk3D170 == mark->side) {
             offset = D_0048D560;
@@ -120,13 +121,13 @@ void func_00254FD0(World *self, Mark *mark) {
         break;
     }
     func_002287F0(mark->body, vec_set(0.0f, 1.0f, 0.0f, 0.0f));
-    pos.v = vec_set(0.0f, (f32) (D_003B20A0.unk44 * 2) * 3.1415926f * 0.0055555553f, 0.0f, 0.0f);
+    pos.v = vec_set(0.0f, (f32) (D_003B20A0.frame * 2) * 3.1415926f * 0.0055555553f, 0.0f, 0.0f);
     mat_identity(m);
-    func_001C93B8(m, pos.v);
+    mat_from_angles(m, pos.v);
     func_002286F8(mark->body, 3, m);
     size = 1.0f;
     if (mark->kind == 0x9A) {
-        if (!(D_003B20A0.unk44 & 3)) {
+        if (!(D_003B20A0.frame & 3)) {
             size = 0.0f;
         }
     } else if (mark->kind == 0x9B) {

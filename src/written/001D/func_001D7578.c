@@ -3,11 +3,8 @@
 #include "mmi.h"
 
 #include "vu0.h"
-s128 func_0019F128(s128);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
-void *func_001A3868(s32, char *, s32);
+#include "setting_entries.h"
+void *heap_alloc(s32, char *, s32);
 s32 func_001DA648(void) __attribute__((pure));
 
 typedef struct {
@@ -42,13 +39,13 @@ void func_001D7578(void)
     Fly *fly;
     f32 magnitude, sign;
 
-    func_0019F300(func_001DA648(), D_00504D90, D_00504DA0);
-    while (!func_0019F340())
-        positions[count++] = func_0019F128(D_00504DB0);
+    settings_select(func_001DA648(), D_00504D90, D_00504DA0);
+    while (!settings_next())
+        positions[count++] = setting_value(NAME("pos"));
     D_00536528 = count;
-    func_0019F408();
+    settings_deselect();
     if (!count) return;
-    pool = func_001A3868(count * (s32)sizeof(Swarm), D_00504DC0, D_0053479C);
+    pool = heap_alloc(count * (s32)sizeof(Swarm), D_00504DC0, D_0053479C);
 
     D_00536524 = pool;
     for (i = 0; i < count; i++) {

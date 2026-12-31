@@ -35,7 +35,7 @@ void func_00137EF8(s32);
 void func_00137F38(s32, s32, s128, s32);
 void func_00138DD8(s32, s128);
 s32 func_001DA978(s32);
-s32 func_003480D0(s128);
+s32 model_find(s128);
 
 /* Adds a child to the structure. */
 void func_0013C1C8(Parent *self, s128 name, s128 part, s32 kind, s128 model, s128 motion, s32 flags) {
@@ -58,7 +58,7 @@ void func_0013C1C8(Parent *self, s128 name, s128 part, s32 kind, s128 model, s12
     child->unk264 = 1;
     child->unk268 = flags;
     child->unk26C = 1;
-    child->unk54 = func_003480D0(model);
+    child->unk54 = model_find(model);
     child->unk58 = 0;
     child->unk64 = 0x20;
     child->model = (u32) func_001DA978((s32) self->model);

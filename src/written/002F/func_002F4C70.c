@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_001C9178(void *, f32);
+void mat_turn_y(void *, f32);
 void func_002F4E68(s32, s32, s32, s32);
 void func_002F9B88(s32, s32);
 
@@ -21,7 +21,7 @@ void func_002F4C70(s32 item) {
 
         position = vec_set(x, 0x1.999998p-4f, 40.0f - height, 1.0f);
         mat_translation((void *)0x70003210, &position);
-        func_001C9178((void *)0x70003250, 1.5707963f);
+        mat_turn_y((void *)0x70003250, 1.5707963f);
         mat_mul((void *)0x70003210, (void *)0x70003210, (void *)0x70003250);
         mat_copy(out - 0x30, (void *)0x70003210);
         height += 20.0f;

@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 void func_001945A0(s128);
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 s32 func_002F3518(void *, s32, s32, s32);
 s32 func_00333520(s32, s32);
 void func_00335D40(s32, s128, s128, f32);
@@ -59,7 +59,7 @@ check_buttons:
     case 0:
         M2C_FIELD(player, s32 *, 0x988) = 2;
         M2C_FIELD(player, s32 *, 0x774) = (s32) M2C_FIELD(player, s32 *, 0x770);
-        func_001B79C0(3);
+        sound_play(3);
         M2C_FIELD(player, s32 *, 0x6E0) = 1;
         goto finish;
     case 1:
@@ -69,7 +69,7 @@ check_buttons:
         if (M2C_FIELD(player, s32 *, 0xBA4) == 0) {
             goto reject;
         }
-        func_001B79C0(2);
+        sound_play(2);
         M2C_FIELD(player, s32 *, 0x6E0) = 3;
         M2C_FIELD(player, s32 *, 0x988) = state;
         return 0;
@@ -82,16 +82,16 @@ check_buttons:
         }
         goto block_27;
     block_25:
-        func_001B79C0(0x18);
+        sound_play(0x18);
         return 3;
     block_27:
         index = previous - 5;
         if (func_002F3518(arg0, arg1, index % 5, index / 5) >= 2) {
         reject:
-            func_001B79C0(0x18);
+            sound_play(0x18);
             return 0;
         }
-        func_001B79C0(2);
+        sound_play(2);
         M2C_FIELD(player, s32 *, 0x6E0) = 4;
         M2C_FIELD(player, s32 *, 0x988) = 1;
         return 1;

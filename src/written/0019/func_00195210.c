@@ -28,7 +28,7 @@ typedef struct {
 extern Group D_003DCEE0[];
 extern s32 D_0053479C;
 Pool *func_00195048(s128);
-void *func_001A3868(u32, void *, s32);
+void *heap_alloc(u32, void *, s32);
 
 Item *func_00195210(s128 key) {
     Pool *p = func_00195048(key);
@@ -36,7 +36,7 @@ Item *func_00195210(s128 key) {
     Item *item;
 
     if (!p->count) {
-        p->items = func_001A3868(p->header->capacity * sizeof(Item), p->header, D_0053479C);
+        p->items = heap_alloc(p->header->capacity * sizeof(Item), p->header, D_0053479C);
     }
     item = &p->items[p->count];
     g->count++;

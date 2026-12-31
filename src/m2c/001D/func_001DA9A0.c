@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A31F8(s32, s32);
-s32 func_001A3868(s32, s32, s32);
+s32 heap_new(s32, s32);
+s32 heap_alloc(s32, s32, s32);
 extern s32 D_0053479C;
 extern M2C_UNK D_00534FD0[];
 extern M2C_UNK D_00534FD8[];
@@ -16,9 +16,9 @@ void func_001DA9A0(void) {
     s32 var_a1;
     void *temp_v0_2;
 
-    D_00536540 = func_001A3868(0x5000, (s32) (void *)D_00534FD0, D_0053479C);
+    D_00536540 = heap_alloc(0x5000, (s32) (void *)D_00534FD0, D_0053479C);
     var_a1 = 0;
-    D_0053653C = func_001A31F8(0x30000, (s32) (void *)D_00534FD8);
+    D_0053653C = heap_new(0x30000, (s32) (void *)D_00534FD8);
     D_00536544 = 0;
     D_00536548 = D_00536540;
     do {

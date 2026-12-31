@@ -3,7 +3,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 
-void func_001C91E8(Matrix *, f32);
+void mat_turn_z(Matrix *, f32);
 void func_00232BD0(s32, s32, f32, f32, f32, f32);
 extern s128 D_00489030[];
 extern s128 D_004890B0[];
@@ -31,7 +31,7 @@ void func_00232D30(s32 object, u16 shape, f32 angle, f32 x, f32 y, f32 scale) {
     translation.f[3][1] = y * dimensions.f[1];
     translation.f[3][2] = 0.0f;
     mat_set_scale(&rotation, 1.0f);
-    func_001C91E8(&rotation, angle);
+    mat_turn_z(&rotation, angle);
     mat_mul(&rotation, &rotation, &size);
     mat_mul(&transform, &translation, &rotation);
 

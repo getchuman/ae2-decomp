@@ -5,7 +5,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_00249F10(Handle *);
+s32 window_exists(Handle *);
 void func_0026A5B0(Handle *, s128, s32);
 s128 func_0026A608(Handle *, s32);
 
@@ -22,7 +22,7 @@ void func_0026C6E0(void *arg0) {
         slot = arg0 + 0x20;
         i = 31;
         do {
-            if (func_00249F10(slot) != 0) {
+            if (window_exists(slot) != 0) {
                 current = func_0026A608(slot, 1);
                 work.v = current;
                 delta = vec_sub(vec_set(1.0f, 1.0f, 1.0f, alpha), current);

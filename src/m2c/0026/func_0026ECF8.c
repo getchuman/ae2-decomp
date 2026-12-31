@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_002812C0(s128, s128, s128, f32);
+s32 effect_make_turned(s128, s128, s128, f32);
 extern s128 D_0051D880[];
 extern M2C_UNK D_005D65B0[];
 
@@ -14,6 +14,6 @@ void func_0026ECF8(s32 arg0) {
     }
     if ((var_v1 != NULL) && (M2C_FIELD(var_v1, s8 *, 0) != 0)) {
         M2C_FIELD(var_v1, s8 *, 0) = 0;
-        func_002812C0(D_0051D880[0], M2C_FIELD(var_v1, s128 *, 0x20), 0, 1.3f);
+        effect_make_turned(D_0051D880[0], M2C_FIELD(var_v1, s128 *, 0x20), 0, 1.3f);
     }
 }

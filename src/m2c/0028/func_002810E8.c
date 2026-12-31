@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00280FD8(s32);
+void effect_kill(s32);
 extern s32 D_00535854;
 
 void func_002810E8(void) {
@@ -18,7 +18,7 @@ void func_002810E8(void) {
         if (M2C_FIELD(temp_a0, s32 *, 0xB4) <= 0) {
             goto block_4;
         }
-        func_00280FD8((s32) temp_a0);
+        effect_kill((s32) temp_a0);
     block_4:
     }
     return;

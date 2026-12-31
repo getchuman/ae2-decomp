@@ -47,8 +47,8 @@ typedef struct {
     Shown shown[2];            /* 0x2700 */
 } Dance;
 
-s128 func_0020BE98(s128, s128, s128);
-void func_00223480(const char *, ...);
+s128 dvt_send_read_value(s128, s128, s128);
+void debug_printf(const char *, ...);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 extern f32 D_003EDB80[];
 extern char D_00513530[];
@@ -92,7 +92,7 @@ void func_0020DC78(Dance *self, u8 left, u8 right, s32 keep, f32 place, f32 size
     if (self->unk22A8 == 1) {
         return;
     }
-    func_00223480(D_00513530, place);
+    debug_printf(D_00513530, place);
     bright = place * 320.0f;
     /* matching device: a loop that runs once. Its ends keep the instructions before and after it apart. */
     do {
@@ -102,14 +102,14 @@ void func_0020DC78(Dance *self, u8 left, u8 right, s32 keep, f32 place, f32 size
         bright *= size;
         high = pair(0.0f, 0.0f);
         scale.v = join(low, high);
-        scale.v = vec_mul(scale.v, func_0020BE98(D_00513540[0], D_00513550[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f)));
-        moved = func_0020BE98(D_00513560[0], D_00513570[0], vec_set(0.1f, 0.0f, 0.0f, 0.0f));
+        scale.v = vec_mul(scale.v, dvt_send_read_value(D_00513540[0], D_00513550[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f)));
+        moved = dvt_send_read_value(D_00513560[0], D_00513570[0], vec_set(0.1f, 0.0f, 0.0f, 0.0f));
         limit = 128.0f;
         small = float_min_apart(size, 1.92f);
         offset.v = moved;
     } while (0);
     small *= limit;
-    base.v = func_0020BE98(D_00513580[0], D_00513590[0], vec_set(1.4f, 1.0f, 1.0f, whole(1.0f)));
+    base.v = dvt_send_read_value(D_00513580[0], D_00513590[0], vec_set(1.4f, 1.0f, 1.0f, whole(1.0f)));
     turn = D_003EDB80[left] * 6.2831851f * 0.125f;
     turn2 = D_003EDB80[right] * 6.2831851f * 0.125f;
     color.v = vec_mul(vec_set(small, small, small, bright), base.v);

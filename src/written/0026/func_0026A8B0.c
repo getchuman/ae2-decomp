@@ -3,11 +3,11 @@
 #include "float_minmax.h"
 #include "mmi.h"
 
-s32 func_0024B0B8(s32);
+s32 WinGetLocalMem(s32);
 
 void func_0026A8B0(Handle h, s128 value) {
     VecUnion components;
-    s32 entry = func_0024B0B8((s32)&h);
+    s32 entry = WinGetLocalMem((s32)&h);
 
     components.v = value;
     /* Both abs.s operations survive although the second result is unused. */

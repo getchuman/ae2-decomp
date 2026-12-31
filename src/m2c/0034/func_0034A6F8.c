@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "float_minmax.h"
 #include "mmi.h"
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 extern M2C_UNK D_005E7F90[];
 typedef struct {
     s64 value;
@@ -15,7 +15,7 @@ void func_0034A6F8(void) {
     u64 x = (u32) M2C_MEMBER((void *)&D_005E7F90, s32 *, 0x10);
     u64 y = (u32) M2C_MEMBER((void *)&D_005E7F90, s32 *, 0x14);
 
-    p = (GsRegister *) func_001C87E8(0x13);
+    p = (GsRegister *) packet_open_direct(0x13);
     p[0].value = 0x1000000000000000LL | 0x8006;
     p[0].address = 0xE;
     p[1].value = 0x32001;
@@ -30,5 +30,5 @@ void func_0034A6F8(void) {
     p[5].address = 5;
     p[6].value = 0x50000;
     p[6].address = 0x47;
-    func_001C8658((s32) &p[7], 1);
+    packet_close((s32) &p[7], 1);
 }

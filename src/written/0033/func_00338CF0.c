@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 void func_00338CF0(s32 arg0, s32 object, s32 a, s32 b, s32 c)
 {

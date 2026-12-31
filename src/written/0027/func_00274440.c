@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "globals/D_004D08F0.h"
+#include "game.h"
 
 /* What the function shows of the camera and the player. The names are guesses. */
 typedef struct {
@@ -73,13 +74,12 @@ typedef struct {
     s32 unkFE4;
 } Player;
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 void func_002710C8(s32, s32, s128);
 void func_00274FA0(Camera *);
-Player *func_002C3258(s32);
-s128 func_002C67D8(void);
+Player *player_get(s32);
+s128 player_vehicle_speed(void);
 s32 func_002CF1E0(void);
-extern u32 D_003B20E4[];
 extern VecUnion D_005D6650;
 extern VecUnion D_005D6660;
 
@@ -94,7 +94,7 @@ static inline void place(f32 look, f32 eye) {
 /* Where the camera and the point it looks at stand for the present mode. The names are guesses. */
 void func_00274440(Camera *self) {
     VecUnion offset, dot;
-    Player *player = func_002C3258(0);
+    Player *player = player_get(0);
     f32 angle;
     s32 mode, area, kind;
     f32 facing;
@@ -103,8 +103,8 @@ void func_00274440(Camera *self) {
     offset.v = 0;
     area = self->area;
     angle = self->angle + 1.5707961f;
-    offset.f[0] = func_001A2C40(angle) * self->unk1D8;
-    offset.f[2] = func_001A2C40(angle - 1.5707963f) * self->unk1D8;
+    offset.f[0] = float_cos(angle) * self->unk1D8;
+    offset.f[2] = float_cos(angle - 1.5707963f) * self->unk1D8;
     D_005D6650.v = vec_add(self->target.v, offset.v);
     if (self->unk60 != 2) {
         EYE += self->unk1D0 + self->unk254;
@@ -141,7 +141,7 @@ void func_00274440(Camera *self) {
         place(LOOK, EYE + 15.0f);
         self->unk1DC = 65.0f;
         if (player->unkA08 != 0.0f) {
-            f32 wave = func_001A2C40((f32) (D_003B20E4[0] * 19 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f) * 20.0f;
+            f32 wave = float_cos((f32) (D_003B20A0.frame * 19 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f) * 20.0f;
 
             place(LOOK + wave, EYE - wave);
         }
@@ -185,7 +185,7 @@ void func_00274440(Camera *self) {
         return;
     }
     if (kind == 4) {
-        s128 way = func_002C67D8();
+        s128 way = player_vehicle_speed();
         s128 unit = vec_normalize(way);
         f32 rise = float_clamp(low_float(prot3w(way)) * 140.0f, -60.0f, 60.0f);
 
@@ -276,7 +276,7 @@ void func_00274440(Camera *self) {
         }
     }
     if (self->unk60 != 2) {
-        f32 limit = func_001A2C40(1.3962632f);
+        f32 limit = float_cos(1.3962632f);
 
         if (facing > limit) {
             f32 part = float_clamp((facing - limit) * 3.0f, 0.0f, 1.0f);

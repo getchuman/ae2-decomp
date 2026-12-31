@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00378A08(s16);
-u16 func_00378AC8(void);
+s32 snd_voice(s16);
+u16 snd_context(void);
 
 void func_0037AFA8(s32 arg0) {
     s32 value9;
@@ -20,8 +20,8 @@ void func_0037AFA8(s32 arg0) {
     s32 var_a0;
     s32 var_v0;
 
-    var_s0 = func_00378A08(0);
-    temp_v0 = func_00378AC8();
+    var_s0 = snd_voice(0);
+    temp_v0 = snd_context();
     value3 = M2C_FIELD((M2C_FIELD(temp_v0, void **, 0x10)), u8 *, 2);
     temp_a2 = 0xF0 / (0x3C - ((value3 * 0x3A) / 127));
     value6 = M2C_FIELD(arg0, s32 *, 0);

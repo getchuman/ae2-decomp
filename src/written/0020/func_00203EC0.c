@@ -13,7 +13,7 @@ typedef struct {
     s64 reg;
 } Step;
 
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 
 Step *func_00203EC0(Step *step, s128 v, s32 color, f32 height) {
     f32 scale = 2.0f / vec_x(vec_length(v));
@@ -26,7 +26,7 @@ Step *func_00203EC0(Step *step, s128 v, s32 color, f32 height) {
             angle = 0.0f;
         }
     } else {
-        angle = func_001A2D50(y / x) * 0.3183099f + 0.5f;
+        angle = float_atan(y / x) * 0.3183099f + 0.5f;
     }
     step->a.w = color;
     step->b = 1.0f / scale;

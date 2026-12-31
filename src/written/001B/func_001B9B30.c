@@ -14,7 +14,7 @@ void func_001B9B30(s128 position, f32 radius, f32 range) {
     } hit;
 
     if (!(range <= 0.0f)) {
-        if (func_001D3CE0(position, vec_add(position, vec_set(0.0f, -range, 0.0f, 0.0f)), (s32) &hit.point, (s32) &hit.normal, 1, 0) == 2) {
+        if (map_hit_line(position, vec_add(position, vec_set(0.0f, -range, 0.0f, 0.0f)), (s32) &hit.point, (s32) &hit.normal, 1, 0) == 2) {
             s128 way = vec_sub(position, hit.point);
             f32 part, size, strength;
 

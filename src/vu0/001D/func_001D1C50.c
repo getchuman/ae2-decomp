@@ -4,19 +4,19 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 
-s32 func_00345120(s32, s128);
+s32 arr_bone_matrix(s32, s128);
 extern M2C_UNK D_005032A0[];
 
 #include "messages.h"
 #include "float_minmax.h"
 
-s32 func_00192278(s128, s128, s128, f32, s128);
-void func_00192320(s32, s32);
+s32 effect_cont_new(s128, s128, s128, f32, s128);
+void effect_cont_free(s32, s32);
 s32 func_00192388(s32);
 void func_00192390(s32, s128, s128, f32);
-f32 func_001A2C40(f32);
-s32 func_001B79C0(s32);
-void func_001B7AF0(s32);
+f32 float_cos(f32);
+s32 sound_play(s32);
+void sound_stop(s32);
 s32 func_001DA6F8(s32);
 s32 func_001DA8C8(s32);
 void func_00281910(s32, s128, s128, s32, s32);
@@ -26,7 +26,7 @@ extern s128 D_005032E0;
 extern s128 D_005032F0;
 
 static inline s32 beam(s128 name, s128 at, s128 dir) {
-    return func_00192278(name, at, dir, 1.0f, (s128) 0);
+    return effect_cont_new(name, at, dir, 1.0f, (s128) 0);
 }
 
 typedef struct { s128 from, dir; } Ray;
@@ -37,7 +37,7 @@ void func_001D1C50(s32 arg0, s32 arg1, s32 arg2) {
 
     matrix_push();
     matrix_identity();
-    temp_v0 = func_00345120(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD((void *)D_005032A0, s128 *, 0));
+    temp_v0 = arr_bone_matrix(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD((void *)D_005032A0, s128 *, 0));
     temp_v1 = matrix_top();
     M2C_FIELD(temp_v1, s64 *, 0) = (s64) M2C_FIELD(temp_v0, s64 *, 0);
     M2C_FIELD(temp_v1, s64 *, 8) = (s64) M2C_FIELD(temp_v0, s64 *, 8);
@@ -53,7 +53,7 @@ void func_001D1C50(s32 arg0, s32 arg1, s32 arg2) {
     matrix_pop();
 }
 
-s32 func_001D20D8(s32 arg0, s32 arg1) {
+s32 biggun_step(s32 arg0, s32 arg1) {
     s128 ray[2];
     s128 mid, end;
     s32 id;
@@ -66,9 +66,9 @@ s32 func_001D20D8(s32 arg0, s32 arg1) {
     }
     if (M2C_FIELD(arg1, s32 *, 0x4C) == 0) {
         M2C_FIELD(arg1, f32 *, 0x48) = M2C_FIELD(arg1, f32 *, 0x44);
-        M2C_FIELD(arg1, s32 *, 0x40) = func_001B79C0(0x285);
+        M2C_FIELD(arg1, s32 *, 0x40) = sound_play(0x285);
     } else if (M2C_FIELD(arg1, s32 *, 0x4C) < 0x50) {
-        M2C_FIELD(arg1, f32 *, 0x44) = M2C_FIELD(arg1, f32 *, 0x48) - (1.0f - func_001A2C40((f32) M2C_FIELD(arg1, s32 *, 0x4C) * 0.039269902f)) * 0.39269907f;
+        M2C_FIELD(arg1, f32 *, 0x44) = M2C_FIELD(arg1, f32 *, 0x48) - (1.0f - float_cos((f32) M2C_FIELD(arg1, s32 *, 0x4C) * 0.039269902f)) * 0.39269907f;
     } else if (M2C_FIELD(arg1, s32 *, 0x4C) == 0x50) {
         M2C_FIELD(arg1, f32 *, 0x44) = M2C_FIELD(arg1, f32 *, 0x48) - 0.78539813f;
     } else if (M2C_FIELD(arg1, s32 *, 0x4C) < 0xB4) {
@@ -79,9 +79,9 @@ s32 func_001D20D8(s32 arg0, s32 arg1) {
         if (M2C_FIELD(arg1, s32 *, 0x4C) == 0xB4) {
             M2C_FIELD(arg1, s32 *, 0x38) = beam(D_005032C0, ray[0], ray[1]);
             M2C_FIELD(arg1, s32 *, 0x3C) = beam(D_005032D0, mid, ray[1]);
-            func_001B7AF0(M2C_FIELD(arg1, s32 *, 0x40));
-            func_001B79C0(0x2197);
-            M2C_FIELD(arg1, s32 *, 0x40) = func_001B79C0(0x2464);
+            sound_stop(M2C_FIELD(arg1, s32 *, 0x40));
+            sound_play(0x2197);
+            M2C_FIELD(arg1, s32 *, 0x40) = sound_play(0x2464);
         } else {
             func_00192390(M2C_FIELD(arg1, s32 *, 0x38), ray[0], ray[1], 1.0f);
             func_00192390(M2C_FIELD(arg1, s32 *, 0x3C), mid, ray[1], 1.0f);
@@ -94,9 +94,9 @@ s32 func_001D20D8(s32 arg0, s32 arg1) {
     } else if (M2C_FIELD(arg1, s32 *, 0x4C) == 0x118) {
         M2C_FIELD(arg1, s128 *, 0x10) = 0;
         M2C_FIELD(arg1, s128 *, 0x20) = 0;
-        func_00192320(M2C_FIELD(arg1, s32 *, 0x38), 0);
-        func_00192320(M2C_FIELD(arg1, s32 *, 0x3C), 0);
-        func_001B7AF0(M2C_FIELD(arg1, s32 *, 0x40));
+        effect_cont_free(M2C_FIELD(arg1, s32 *, 0x38), 0);
+        effect_cont_free(M2C_FIELD(arg1, s32 *, 0x3C), 0);
+        sound_stop(M2C_FIELD(arg1, s32 *, 0x40));
     }
     if (++M2C_FIELD(arg1, s32 *, 0x4C) == 0x1C6) {
         M2C_FIELD(arg1, s32 *, 0x4C) = 0;

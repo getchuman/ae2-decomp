@@ -27,7 +27,7 @@ typedef struct {
 extern const char D_005299F0[];
 void func_00370C10(Decoder *, const char *, int);
 void _getAllRefs(Decoder *, int, int, int, int, int [2][2][2], int [2][2], const int *);
-void func_00375FF8(Decoder *);
+void dmaRefImage(Decoder *);
 
 static inline void waitForDma(void)
 {
@@ -55,7 +55,7 @@ int _motionComp0(Decoder *s, int address, int increment, int flags, int mode,
         }
         _getAllRefs(s, pixelX, pixelY, flags, mode, vectors, fields, delta);
         waitForDma();
-        func_00375FF8(s);
+        dmaRefImage(s);
         s->block[s->index].motion = 1;
     }
     if (increment == 1 && (flags & 2))

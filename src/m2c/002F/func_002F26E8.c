@@ -7,7 +7,7 @@ void func_002EE800(void);
 void func_002F2BD8(s32);
 void func_002F4F68(s32);
 void func_002F50B8(s32);
-void func_00345E80(s32);
+void stage_draw(s32);
 extern void *D_00535A80;
 
 void func_002F26E8(void) {
@@ -18,7 +18,7 @@ void func_002F26E8(void) {
     func_002EE800();
     func_001D30E0();
     func_002F2BD8(temp_s0);
-    func_00345E80(1);
+    stage_draw(1);
     func_002F4F68(temp_s0);
     func_002F50B8(temp_s0);
 }

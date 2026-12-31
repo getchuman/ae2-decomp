@@ -4,11 +4,11 @@
 #include "vu0.h"
 #include "handle.h"
 
-s128 func_0024C450(HandleWide *);
-s32 func_00249F10(HandleWide *);
+s128 WinGetSize(HandleWide *);
+s32 window_exists(HandleWide *);
 void func_0026B760(void *, s32, s128);
 s128 func_0023A6A0(u8);
-s128 func_00228CB8(s32, s32);
+s128 pixels_to_window(s32, s32);
 
 void func_0023A430(s32 self) {
     VecUnion total;
@@ -29,11 +29,11 @@ void func_0023A430(s32 self) {
         if (ch == 10 || i == count - 1) {
             f32 offset;
 
-            size.v = func_0024C450((HandleWide *)(self + 0x10));
+            size.v = WinGetSize((HandleWide *)(self + 0x10));
             offset = (size.f[0] - total.f[0]) * 0.5f;
             for (j = first; j <= i; j++) {
                 item = ((HandleWide *)(self + 0x270))[j];
-                if (func_00249F10(&item)) {
+                if (window_exists(&item)) {
                     func_0026B760(&item, 1, vec_set(offset, 0.0f, 0.0f, 0.0f));
                 }
             }
@@ -43,7 +43,7 @@ void func_0023A430(s32 self) {
             s128 glyph = func_0023A6A0((u8)ch);
             f32 scale = M2C_FIELD(self, f32 *, 0x1A0) * low_float(M2C_FIELD(self, s128 *, 0x5490));
             size.v = vec_scale(glyph, scale);
-            total.v = vec_add(total.v, func_00228CB8((s32)size.f[1], 0));
+            total.v = vec_add(total.v, pixels_to_window((s32)size.f[1], 0));
         }
         count = M2C_FIELD(self, s32 *, 0x260);
     }

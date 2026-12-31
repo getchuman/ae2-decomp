@@ -47,14 +47,14 @@ typedef struct {
 } Pad;
 
 s128 func_002005E8(s32);
-s128 func_001C9500(s128);
-s128 func_0026FCD8(s32, s128);
-s32 func_001DA650(s128);
+s128 direction_from_angles(s128);
+s128 camera_set_eye(s32, s128);
+s32 object_find(s128);
 s32 func_0033B780(s32);
-s128 func_001DA888(s32);
-s128 func_0026FD40(s32, s128);
-f32 func_00336210(f32);
-f32 func_001A2C40(f32);
+s128 object_position(s32);
+s128 camera_set_look(s32, s128);
+f32 angle_wrap_turn(f32);
+f32 float_cos(f32);
 extern View *D_004D9EC8[];
 extern Pad *D_00535C38;
 
@@ -64,18 +64,18 @@ void func_002D7CC0(s32 arg0, Object *self) {
 
     if (!(self->flags & 1)) {
         if (self->parent != 0) {
-            self->way = func_001C9500(func_002005E8(self->parent));
+            self->way = direction_from_angles(func_002005E8(self->parent));
         } else {
             self->way = self->unk80;
         }
-        func_0026FCD8(self->camera, vec_add(self->pos, vec_set(0.0f, self->unk3D8, 0.0f, 1.0f)));
+        camera_set_eye(self->camera, vec_add(self->pos, vec_set(0.0f, self->unk3D8, 0.0f, 1.0f)));
         if (vec_is_nonzero(self->target)) {
-            s32 found = func_0033B780(func_001DA650(self->target));
+            s32 found = func_0033B780(object_find(self->target));
 
             if (found == 0) {
                 return;
             }
-            at = func_001DA888(found);
+            at = object_position(found);
             if (self->flags & 4) {
                 step = vec_sub_xyz(self->goal, at);
                 step = vec_scale(step, 0.5f);
@@ -101,24 +101,24 @@ void func_002D7CC0(s32 arg0, Object *self) {
             step = vec_sub_xyz(at, self->pos);
             at = vec_add(at, vec_set(0.0f, self->unk3D0, 0.0f, 1.0f));
         }
-        func_0026FD40(self->camera, at);
+        camera_set_look(self->camera, at);
     } else {
         if (self->mode & 0x800) {
             View *view = D_004D9EC8[0];
 
-            self->angle = self->wanted = func_00336210(angle_zx(view->front.f[0], view->front.f[2]));
+            self->angle = self->wanted = angle_wrap_turn(angle_zx(view->front.f[0], view->front.f[2]));
         } else if (self->mode & 0x4000000) {
             if (D_00535C38->unk37C4 == 2) {
                 self->reach += 0.99999995f;
                 self->unk3D8 += 0.99999995f;
             }
         }
-        at = vec_add(self->goal, vec_set(self->reach * func_001A2C40(self->angle), 0.0f, -self->reach * func_001A2C40(self->angle - 1.5707963f), 1.0f));
+        at = vec_add(self->goal, vec_set(self->reach * float_cos(self->angle), 0.0f, -self->reach * float_cos(self->angle - 1.5707963f), 1.0f));
         if (self->turn != 0.0f) {
             self->angle = float_mod(self->angle + self->turn, 6.2831851f);
         }
         at = vec_add(at, vec_set(0.0f, self->unk3D8, 0.0f, 1.0f));
-        func_0026FCD8(self->camera, vec_with_x(at, low_float(at) * 0.95f));
-        func_0026FD40(self->camera, vec_add(self->goal, vec_set(0.0f, self->unk3D0, 0.0f, 1.0f)));
+        camera_set_eye(self->camera, vec_with_x(at, low_float(at) * 0.95f));
+        camera_set_look(self->camera, vec_add(self->goal, vec_set(0.0f, self->unk3D0, 0.0f, 1.0f)));
     }
 }

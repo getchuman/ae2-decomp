@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
-s32 func_00129D30(s32, s128);
+s32 monkey_settings_find(s32, s128);
 s32 func_001BA878(s128);
 s32 func_001BB0D0(s32);
 s32 func_001BB0E8(s32);
 s32 func_001BB118(s32, s32);
-s32 func_001FE5B0(void);
+s32 monkey_profiles(void);
 
 extern M2C_UNK D_003E0758[];
 
@@ -13,8 +13,8 @@ static inline s32 func_001BA878_inline(s128 a0) {
     return func_001BA878(a0);
 }
 
-static inline s32 func_00129D30_inline(s32 a0, s128 a1) {
-    return func_00129D30(a0, a1);
+static inline s32 monkey_settings_find_inline(s32 a0, s128 a1) {
+    return monkey_settings_find(a0, a1);
 }
 
 static inline s32 func_001BB118_inline(s32 a0, s32 a1) {
@@ -44,8 +44,8 @@ s32 func_001C5468(s32 arg0, s128 arg1) {
         tmp11 = func_001BB118(temp_v0, 3);
         var_v0 = (tmp12 + tmp11) < temp_s2_2;
     } else {
-        tmp77 = func_001FE5B0();
-        temp_v0_2 = func_00129D30_inline(tmp77, arg1_);
+        tmp77 = monkey_profiles();
+        temp_v0_2 = monkey_settings_find_inline(tmp77, arg1_);
         var_v0 = 0;
         if (temp_v0_2 != 0) {
             temp_v1 = M2C_FIELD(temp_v0_2, u32 *, 0x40);

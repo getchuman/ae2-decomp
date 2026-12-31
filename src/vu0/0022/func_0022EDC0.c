@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_002812C0(s128, s128, s128, f32);
+s32 effect_make_turned(s128, s128, s128, f32);
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
 #define Fud(p, off) M2C_FIELD(p, u64 *, off)
 void func_002221B0(s32, s32);
@@ -72,7 +72,7 @@ void func_0022EDC0(s32 arg0) {
             if (M2C_FIELD(arg0, s32 *, 0x150) < 5) {
                 M2C_FIELD(arg0, f32 *, 0x144) = D_00535470 * M2C_FIELD(arg0, f32 *, 0x144);
                 M2C_FIELD(arg0, f32 *, 0x104) = floor;
-                func_002812C0(D_005184B0[0], vec_set(M2C_FIELD(arg0, f32 *, 0x100), M2C_FIELD(arg0, f32 *, 0x104), M2C_FIELD(arg0, f32 *, 0x108), 0.0f), vec_set(-M2C_FIELD(arg0, f32 *, 0x140), 0.0f, -M2C_FIELD(arg0, f32 *, 0x148), 0.0f), D_00535474);
+                effect_make_turned(D_005184B0[0], vec_set(M2C_FIELD(arg0, f32 *, 0x100), M2C_FIELD(arg0, f32 *, 0x104), M2C_FIELD(arg0, f32 *, 0x108), 0.0f), vec_set(-M2C_FIELD(arg0, f32 *, 0x140), 0.0f, -M2C_FIELD(arg0, f32 *, 0x148), 0.0f), D_00535474);
             } else {
                 func_00222BC8(M2C_FIELD(arg0, s32 *, 0xE0), 0);
                 func_0022EB18(arg0);

@@ -3,11 +3,11 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_0034D208(s32);
-s64 func_0034BEB8(s32);
-s32 func_001C87E8(s32);
-void func_001C91E8(s32, f32);
-void func_001C8658(s32, s32);
+void texture_load(s32);
+s64 texture_tex0(s32);
+s32 packet_open_direct(s32);
+void mat_turn_z(s32, f32);
+void packet_close(s32, s32);
 #include "gs_packet.h"
 extern s128 D_004D1250[], D_003DD250[];
 
@@ -18,10 +18,10 @@ void func_00282E40(s128 color, s32 part, s32 blend, s128 pos, f32 size, f32 angl
 
     pos = vec_with_z(pos, 268435440.0f);
     if (part >= 0) {
-        func_0034D208(part);
-        tex = func_0034BEB8(part);
+        texture_load(part);
+        tex = texture_tex0(part);
     }
-    p = (GsEntry *) func_001C87E8(0x13);
+    p = (GsEntry *) packet_open_direct(0x13);
     p->l[0] = 0x4000000000000001LL;
     p->l[1] = 0xEEEE;
     p++;
@@ -40,7 +40,7 @@ void func_00282E40(s128 color, s32 part, s32 blend, s128 pos, f32 size, f32 angl
     p->l[0] = part >= 0 ? 0x302A400000000004LL : 0x3022400000000004LL;
     p->l[1] = 0x512;
     p++;
-    func_001C91E8(0x70003210, angle);
+    mat_turn_z(0x70003210, angle);
     v0 = mat_apply(0x70003210, vec_scale(D_004D1250[0], size));
     v1 = mat_apply(0x70003210, vec_scale(D_004D1250[1], size));
     v2 = mat_apply(0x70003210, vec_scale(D_004D1250[2], size));
@@ -65,5 +65,5 @@ void func_00282E40(s128 color, s32 part, s32 blend, s128 pos, f32 size, f32 angl
     p->l[0] = 0x8000;
     p->l[1] = 0;
     p++;
-    func_001C8658((s32) p, 1);
+    packet_close((s32) p, 1);
 }

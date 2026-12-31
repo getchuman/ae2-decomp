@@ -10,9 +10,9 @@
 
    The compiler counts one statement as one instruction, however many it holds, and that count decides which value gets which
    register. So where a block is one statement and where it is several was found by trying both on every function that uses
-   it. func_001DDE70 (vec_distance), func_00335E08 (vec_lerp)
+   it. launcher_nearest (vec_distance), func_00335E08 (vec_lerp)
    The count matters in one more way: the first scheduling pass moves instructions across a branch only in functions of at most
-   about 100 instructions before it. That decided vec_scale (three statements) and random_below. func_001AC390, func_00108760 */
+   about 100 instructions before it. That decided vec_scale (three statements) and random_below. mode_norma_pipocchi_init, monkey_guard_start */
 
 static inline s128 vec_add(s128 a, s128 b) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b)); __asm__ volatile("vadd.xyzw $vf1,$vf1,$vf2"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_sub(s128 a, s128 b) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b)); __asm__ volatile("vsub.xyzw $vf1,$vf1,$vf2"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
@@ -60,7 +60,7 @@ static inline s128 vec_to_fixed4(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$
 static inline s128 vec_from_int(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vitof0.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 static inline s128 vec_from_fixed4(s128 a) { s128 r_; __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); __asm__ volatile("vitof4.xyzw $vf1,$vf1"); __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); return r_; }
 /* The direction of v with the given length. One helper, not two: the vector stays in the VU0 between the two steps.
-   func_001D4900 */
+   dummy_on_hit */
 static inline s128 vec_with_length(s128 v, f32 length) {
     s128 r;
 
@@ -118,7 +118,7 @@ static inline s128 mat_apply(void *m, s128 a) {
     return r_;
 }
 /* d = a * b, in four statements: load a, load b, multiply, store. Each row is an operand of its own, so the sources need no register
-   for their address, and without a clobber list the compiler forgets all addresses, as in the game. func_001C93B8, func_0017F348 */
+   for their address, and without a clobber list the compiler forgets all addresses, as in the game. mat_from_angles, func_0017F348 */
 static inline void mat_mul(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) a)[0]), "m"(((s128 *) a)[1]), "m"(((s128 *) a)[2]), "m"(((s128 *) a)[3]));
     __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,%1\n\tlqc2 $vf7,%2\n\tlqc2 $vf8,%3" : : "m"(((s128 *) b)[0]), "m"(((s128 *) b)[1]), "m"(((s128 *) b)[2]), "m"(((s128 *) b)[3]));
@@ -126,7 +126,7 @@ static inline void mat_mul(void *d, void *a, void *b) {
     __asm__ volatile("sqc2 $vf5,%0\n\tsqc2 $vf6,%1\n\tsqc2 $vf7,%2\n\tsqc2 $vf8,%3" : "=m"(((s128 *) d)[0]), "=m"(((s128 *) d)[1]), "=m"(((s128 *) d)[2]), "=m"(((s128 *) d)[3]));
 }
 #define mat_mul2(d, a, b) __asm__ volatile("lqc2 $vf5,%0\n\tlqc2 $vf6,16+%0\n\tlqc2 $vf7,32+%0\n\tlqc2 $vf8,48+%0\n\tlqc2 $vf1,0(%1)\n\tlqc2 $vf2,16(%1)\n\tlqc2 $vf3,32(%1)\n\tlqc2 $vf4,48(%1)\n\tvmulax.xyzw ACC,$vf5,$vf1x\n\tvmadday.xyzw ACC,$vf6,$vf1y\n\tvmaddaz.xyzw ACC,$vf7,$vf1z\n\tvmaddw.xyzw $vf1,$vf8,$vf1w\n\tvmulax.xyzw ACC,$vf5,$vf2x\n\tvmadday.xyzw ACC,$vf6,$vf2y\n\tvmaddaz.xyzw ACC,$vf7,$vf2z\n\tvmaddw.xyzw $vf2,$vf8,$vf2w\n\tvmulax.xyzw ACC,$vf5,$vf3x\n\tvmadday.xyzw ACC,$vf6,$vf3y\n\tvmaddaz.xyzw ACC,$vf7,$vf3z\n\tvmaddw.xyzw $vf3,$vf8,$vf3w\n\tvmulax.xyzw ACC,$vf5,$vf4x\n\tvmadday.xyzw ACC,$vf6,$vf4y\n\tvmaddaz.xyzw ACC,$vf7,$vf4z\n\tvmaddw.xyzw $vf4,$vf8,$vf4w\n\tsqc2 $vf1,0(%2)\n\tsqc2 $vf2,16(%2)\n\tsqc2 $vf3,32(%2)\n\tsqc2 $vf4,48(%2)" :  : "m"(*(s128 *)(a)), "r"(b), "r"(d) : "memory")
-/* A copy of a matrix: each row is a memory operand of its own, both when it is read and when it is written. func_002815A8 */
+/* A copy of a matrix: each row is a memory operand of its own, both when it is read and when it is written. effect_set_matrix */
 static inline void mat_copy(void *to, void *from) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((s128 *) to)[3]) : : "memory");
@@ -169,9 +169,9 @@ static inline f32 random_unit(void) {
 }
 /* A random direction, and one with y = 0. In the first the -1.5 is loaded inside the block of assembly: in all 58 places where the
    game draws x, y and z this lui stands between the same two instructions and goes to $2, and no loop has it taken out, which
-   the compiler does with a constant of its own. func_001D6780, func_00111FC0
+   the compiler does with a constant of its own. func_001D6780, monkey_cyborg_shoot_update
    The seed is stored through a memory operand: with its address in a register instead, the address counts as used more often
-   and gets another register in loops. func_002CB370, func_001848A8 */
+   and gets another register in loops. vehicle_submarine_damaged, func_001848A8 */
 static inline s128 vec_random(void) {
     s128 r;
 
@@ -208,7 +208,7 @@ static inline s128 vec_random_xz(void) {
    Plain C (an unsigned 64-bit product shifted right by 32) was tried first: it was the best form in only 3 of 136 functions,
    while these two statements give the game code exactly.
    matching device: the shift is an instruction of the block too, although C could write it. With r <<= 9 the order of the
-   instructions differs in func_00285880; the other 157 functions match both ways. That the original did so is a guess. */
+   instructions differs in gadget_show_hits; the other 157 functions match both ways. That the original did so is a guess. */
 static inline s32 random_below(s32 n) {
     s32 r;
 
@@ -256,7 +256,7 @@ static inline s128 vec_random_box(void) {
     return r;
 }
 
-/* The first three rows of a matrix times x, y and z of a vector. One statement for each multiplication: func_00314600, func_003371F8 */
+/* The first three rows of a matrix times x, y and z of a vector. One statement for each multiplication: func_00314600, travel_trig_update */
 static inline void mat_scale(void *to, void *from, s128 a) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
@@ -267,7 +267,7 @@ static inline void mat_scale(void *to, void *from, s128 a) {
 }
 
 /* A matrix that scales by s in all three directions. In all 37 functions that have it the seven instructions stand together, in this
-   order and from one register, so the original has them as one block of assembly. func_0028AE08 */
+   order and from one register, so the original has them as one block of assembly. shot_tank_gun_draw */
 static inline void mat_set_scale(void *to, f32 s) {
     __asm__ volatile("sqc2 $vf0,%0\n\tsq $0,%1\n\tsq $0,%2\n\tsq $0,%3\n\tswc1 %7,%4\n\tswc1 %7,%5\n\tswc1 %7,%6" : "=m"(((s128 *) to)[3]), "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((f32 *) to)[0]), "=m"(((f32 *) to)[5]), "=m"(((f32 *) to)[10]) : "f"(s));
 }
@@ -279,7 +279,7 @@ static inline void mat_store_rotation(void *to) {
 
 /* The inverse of a rotation with a translation: the rows become columns, and the translation is turned back. The fifteen instructions
    in the middle stand in 7 functions, always in this order and always in the registers $2 to $9, while the
-   address is in another one, so the original has them as one block of assembly with fixed registers. func_0019FD68 */
+   address is in another one, so the original has them as one block of assembly with fixed registers. view_set_matrix */
 static inline void mat_inverse(void *to, void *from) {
     __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
     __asm__ volatile("qmfc2 $2,$vf1\n\tqmfc2 $3,$vf2\n\tqmfc2 $4,$vf3\n\tqmfc2 $5,$vf0\n\t"
@@ -294,7 +294,7 @@ static inline void mat_inverse(void *to, void *from) {
 
 /* The transposed matrix: rows become columns. The sixteen instructions in the middle stand in 6 functions, always in this order and always
    from the registers $2 to $7, so the original has them as one block of assembly; the order of the outputs gives the registers.
-   func_002999E0 */
+   player_message13 */
 static inline void mat_transpose(void *to, void *from) {
     s128 a, b, c, d, low, high;
 

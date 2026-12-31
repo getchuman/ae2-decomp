@@ -5,10 +5,10 @@ typedef struct {
     s32 mode;
 } State;
 void func_00158CE8(void *);
-s128 func_001383B8(void *);
-s128 func_00138B18(void *, s128);
+s128 boss_place(void *);
+s128 name_table_value(void *, s128);
 s32 func_001D2D68(s128, s128, s128 *, s128 *);
-void func_00138408(void *, s128);
+void boss_set_place(void *, s128);
 extern s128 D_004F0DD0[];
 
 void func_00156C98(State *self) {
@@ -19,12 +19,12 @@ void func_00156C98(State *self) {
         s128 from, to;
 
         func_00158CE8(actor);
-        from = vec_with_y(func_001383B8(actor), 10.0f);
-        to = vec_with_y(func_00138B18(actor, D_004F0DD0[0]), 10.0f);
+        from = vec_with_y(boss_place(actor), 10.0f);
+        to = vec_with_y(name_table_value(actor, D_004F0DD0[0]), 10.0f);
         if (func_001D2D68(from, to, &point, &normal) == 2) {
             s128 shift = vec_with_y(vec_sub(from, to), 0.0f);
 
-            func_00138408(actor, vec_add(func_001383B8(actor), shift));
+            boss_set_place(actor, vec_add(boss_place(actor), shift));
         }
     }
 }

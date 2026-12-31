@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0019B9B0(s32);
-void func_0019BB68(s32);
+void mode_request(s32);
+void map_request(s32);
 extern M2C_UNK D_0054A8D0[];
 
 void func_001BF510(void) {
@@ -15,8 +15,8 @@ void func_001BF510(void) {
     if (temp_v1 != 0x28) {
         goto block_3;
     }
-    func_0019BB68(0x71);
-    func_0019B9B0(3);
+    map_request(0x71);
+    mode_request(3);
     return;
 block_3:
     return;

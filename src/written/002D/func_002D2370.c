@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 s32 func_002D2BB0(s32, f32, f32);
 void func_00301360(s32, s32);
 f32 func_00301588(s32);
@@ -33,7 +33,7 @@ s32 func_002D2370(s32 arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x9BC) != 0) {
         goto block_2;
     }
-    temp_v0 = func_0020BE98(M2C_FIELD((void *)D_00520390, s128 *, 0), M2C_FIELD((void *)D_005203A0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    temp_v0 = dvt_send_read_value(M2C_FIELD((void *)D_00520390, s128 *, 0), M2C_FIELD((void *)D_005203A0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
     func_003332F0(low_float(temp_v0), low_float(prot3w(temp_v0)), 3, 0x100);
 block_2:
     func_00303198(arg0, 1);

@@ -5,12 +5,13 @@
 #include "sprite.h"
 #include "float_minmax.h"
 #include "globals/D_0053C078.h"
+#include "game.h"
 
-s32 func_002C34B0(void);
-s32 func_002C34A0(void);
-s32 func_002861A8(s32);
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+s32 player_ammo_kind(void);
+s32 player_gadget(void);
+s32 ammo_count(s32);
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 void func_0019A758(char *, s32, f32, f32, f32, f32, f32, s128, s32);
 s32 sprintf(char *, const char *, ...);
 extern s32 D_003DCFD0[];
@@ -25,11 +26,11 @@ static inline void set_uv(Sprite *sprite, s16 u, s16 v, s16 width, s16 height) {
     sprite->unk86 = height << 4;
 }
 
-/* Three lines with a number each. The one func_002C34B0 names is brighter; unk38 moves all of them sideways and unk28.. counts how long
+/* Three lines with a number each. The one player_ammo_kind names is brighter; unk38 moves all of them sideways and unk28.. counts how long
  * each is shown. */
 void func_00199260(void) {
     char text[16];
-    s32 selected = func_002C34B0();
+    s32 selected = player_ammo_kind();
     s32 active;
     s32 i;
     f32 left;
@@ -39,13 +40,13 @@ void func_00199260(void) {
         return;
     }
     active = D_0053C078.unk38 < 0.0001f;
-    if (!(D_003B20A0.unk64 & 0x8000)) {
+    if (!(D_003B20A0.pause & 0x8000)) {
         if (D_0053C078.unk34 != 0) {
             D_0053C078.unk38 *= 0.6f;
         } else if (D_0053C078.shown == 0) {
             D_0053C078.unk38 = float_min(D_0053C078.unk38 + 0.1f, 1.0f);
         }
-        if (D_003B20A0.unk64 == 0 && D_0053C078.unk34 > 0) {
+        if (D_003B20A0.pause == 0 && D_0053C078.unk34 > 0) {
             D_0053C078.unk34--;
         }
     }
@@ -56,7 +57,7 @@ void func_00199260(void) {
         f32 y = i * 0.075892851f + 0.385f;
         s32 blend = 0x44;
         s32 *kind = &D_003DCFD0[i];
-        s32 count = func_002861A8(*kind);
+        s32 count = ammo_count(*kind);
         s32 time = *times;
         f32 grey;
         Sprite *sprite;
@@ -66,7 +67,7 @@ void func_00199260(void) {
 
         if (i == selected) {
             bright = 0x80;
-            if (func_002C34A0() == 5 && (time & 0x7F) == 0) {
+            if (player_gadget() == 5 && (time & 0x7F) == 0) {
                 blend = 0x48;
             }
         }
@@ -78,10 +79,10 @@ void func_00199260(void) {
             x = left - rest * 0.0015f;
         }
         grey = bright;
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 8;
-        sprite->unkC = func_0034BE98((s32)D_004F9CC8);
+        sprite->unkC = texture_find_text((s32)D_004F9CC8);
         set_uv(sprite, 0, i * 33, 80, 33);
         sprite->unk70 = blend;
         set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, grey));
@@ -93,7 +94,7 @@ void func_00199260(void) {
             sprintf(text, D_00534670, int_clamp(count, 0, 99));
         }
         shade = vec_set(128.0f, 128.0f, 128.0f, grey);
-        aspect = D_003B20A0.unkC4;
+        aspect = D_003B20A0.width_ratio;
         func_0019A758(text, 2, x + (i == 0 ? aspect * 0.109999992f : aspect * 0.095f), y + 0.042f, 0.027f, 0.05f, D_00534678[0], shade, 9);
         if (active) {
             (*times)++;

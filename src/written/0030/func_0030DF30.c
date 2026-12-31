@@ -8,7 +8,7 @@
 #include "vu0.h"
 #include "mat_translate_value.h"
 
-void func_001C93B8(void *, s128);
+void mat_from_angles(void *, s128);
 int func_001D2D68(s128, s128, void *, void *);
 void func_0030E438(int, void *, s128, s128, s128);
 void func_0030EC98(void *, int);
@@ -50,7 +50,7 @@ void func_0030DF30(int id, void *obj) {
             for (i = 0; i < 4; i++) {
                 corners[i] = vec_mul(EXTENT, D_004D8530[i]);
                 mat_translate_value(M, F(s128, 0));
-                func_001C93B8(R, F(s128, 0x10));
+                mat_from_angles(R, F(s128, 0x10));
                 mat_mul(M, M, R);
                 CORNERS[i] = mat_apply(M, corners[i]);
             }
@@ -71,7 +71,7 @@ void func_0030DF30(int id, void *obj) {
             corners[i] = vec_mul(EXTENT, D_004D8530[i]);
             other = F(s128, 0);
             mat_translation(M, &other);
-            func_001C93B8(R, F(s128, 0x10));
+            mat_from_angles(R, F(s128, 0x10));
             mat_mul(M, M, R);
             CORNERS[i] = mat_apply(M, corners[i]);
         }
@@ -88,7 +88,7 @@ void func_0030DF30(int id, void *obj) {
     func_0030E438(id, obj, end, vec_normalize(delta), F(s128, 0x10));
 }
 
-int func_002C3218(void);
+int player_state(void);
 void func_0030D640(s32, s32);
 int func_0030EE38(void *);
 int func_0030EE58(void *);
@@ -115,7 +115,7 @@ void func_0030D670(int id, void *obj) {
         position = F(s128, 0);
         corners[i] = vec_mul(EXTENT, D_004D8530[i]);
         mat_translate_value(M, position);
-        func_001C93B8(R, F(s128, 0x10));
+        mat_from_angles(R, F(s128, 0x10));
         mat_mul(M, M, R);
         CORNERS[i] = mat_apply(M, corners[i]);
         i++;
@@ -138,7 +138,7 @@ void func_0030D670(int id, void *obj) {
         }
         break;
     case 2:
-        if (func_002C3218() != 0x24) {
+        if (player_state() != 0x24) {
             func_0030EC98(obj, 0);
             if (!F(int, 0xBC) && random_below(4) == 0) {
                 for (i = 0; i < 4; i++) {
@@ -185,7 +185,7 @@ void func_0030D670(int id, void *obj) {
         break;
     case 4:
         func_0030EC98(obj, 1);
-        if (func_002C3218() == 0x24) F(int, 0x2B8) |= 0x100;
+        if (player_state() == 0x24) F(int, 0x2B8) |= 0x100;
         if (func_0030EE58(obj)) STATE = 8;
         break;
     case 5:

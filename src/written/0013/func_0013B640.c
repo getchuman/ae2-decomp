@@ -12,16 +12,16 @@ typedef struct {
     s32 pad6C, target, active;
 } Track;
 
-s32 func_0026F938(void);
-s32 func_00270608(s32, f32, s32);
-s128 func_0026FB20(s32);
-s128 func_0026FB60(s32);
-s128 func_0017C3B0(s128, s128);
-f32 func_0017C4C0(s128, s128);
-f32 func_0017C520(s128);
+s32 camera_current(void);
+s32 camera_switch(s32, f32, s32);
+s128 camera_eye(s32);
+s128 camera_look(s32);
+s128 direction_between_flat(s128, s128);
+f32 distance_flat(s128, s128);
+f32 direction_to_yaw(s128);
 
 void func_0013B640(Track *t, s32 reset) {
-    s32 target = func_0026F938();
+    s32 target = camera_current();
     s128 a, b, v;
     f32 angle, dy;
 
@@ -29,22 +29,22 @@ void func_0013B640(Track *t, s32 reset) {
         return;
     }
     t->target = target;
-    func_00270608(t->id, 0.0f, 0);
+    camera_switch(t->id, 0.0f, 0);
     if (reset) {
         t->active = 0;
         return;
     }
-    a = func_0026FB20(t->target);
-    b = func_0026FB60(t->target);
-    v = func_0017C3B0(b, a);
-    angle = func_0017C4C0(a, b);
+    a = camera_eye(t->target);
+    b = camera_look(t->target);
+    v = direction_between_flat(b, a);
+    angle = distance_flat(a, b);
     dy = low_float(prot3w(a)) - low_float(prot3w(b));
     t->old = t->pos;
     t->last_x = t->x;
     t->last_y = t->y;
     t->last_z = t->z;
     t->pos = b;
-    t->x = func_0017C520(v);
+    t->x = direction_to_yaw(v);
     t->y = angle;
     t->z = dy;
     t->active = 1;

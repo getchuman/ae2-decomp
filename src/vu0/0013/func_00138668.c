@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 
 s128 func_00138668(s32 arg0, s128 arg1) {
     u8 sp[0x40];
@@ -23,7 +23,7 @@ s128 func_00138668(s32 arg0, s128 arg1) {
             var_f12 = -1.5707963f;
         }
     } else {
-        var_f12 = func_001A2D50(temp_f21 / temp_a0);
+        var_f12 = float_atan(temp_f21 / temp_a0);
         if (temp_a0 < 0.0f) {
             if (temp_f21 < 0.0f) {
                 var_f12 += -3.1415926f;

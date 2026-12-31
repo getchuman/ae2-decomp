@@ -7,7 +7,7 @@
 
 /* The names in this file are guesses. */
 
-f32 func_001A2D50(f32); /* the arc tangent */
+f32 float_atan(f32); /* the arc tangent */
 
 /* The angle of (z, x), in -pi..pi. func_00161930 */
 static inline f32 angle_zx(f32 z, f32 x) {
@@ -20,7 +20,7 @@ static inline f32 angle_zx(f32 z, f32 x) {
             angle = 1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / z);
+        angle = float_atan(x / z);
         if (z < 0.0f) {
             if (x < 0.0f) {
                 angle += -3.1415926f;

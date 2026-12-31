@@ -3,37 +3,37 @@
 #include "handle.h"
 #include "mmi.h"
 
-s32 func_00249FA0(s32, s32, s32, s32);
+s32 win_memory_checked(s32, s32, s32, s32);
 HandleWide WinAllocLocalMem(s32, s32);
 s32 WinGetLocalMem(s32);
-s32 func_0024B140(s32, s32, s128, s32, s32);
+s32 win_message_id(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
 extern s32 D_003F05A0[];
 extern s32 D_005172C8[];
 extern s32 D_00517750[];
-void func_00227730(s32, s32);
-void func_00227EB0(s32);
-void func_00227BC8(s32);
-void func_00227A08(s32);
+void point_create(s32, s32);
+void point_update(s32);
+void point_message7(s32);
+void point_destroy(s32);
 
 void WinProcPoint(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
 
-    switch (func_0024B140((s32) &a, (s32) D_003F05A0, arg1, arg2, 7)) {
+    switch (win_message_id((s32) &a, (s32) D_003F05A0, arg1, arg2, 7)) {
     case 2: {
         HandleWide h;
         h = WinAllocLocalMem((s32) &a, 0x3770);
-        func_00227730(func_00249FA0((s32) &h, (s32) D_005172C8, 0x1006, (s32) D_00517750), (s32) &a);
+        point_create(win_memory_checked((s32) &h, (s32) D_005172C8, 0x1006, (s32) D_00517750), (s32) &a);
         break;
     }
     case 0: {
         s32 n;
         n = WinGetLocalMem((s32) &a);
         M2C_FIELD(n, s32 *, 0x10)++;
-        func_00227EB0(n);
+        point_update(n);
         break;
     }
     case 6:
-        func_00227BC8(WinGetLocalMem((s32) &a));
+        point_message7(WinGetLocalMem((s32) &a));
         break;
     case 4:
         M2C_FIELD(WinGetLocalMem((s32) &a), s128 *, 0x40) = arg3;
@@ -55,7 +55,7 @@ void WinProcPoint(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
         break;
     }
     case 1:
-        func_00227A08(WinGetLocalMem((s32) &a));
+        point_destroy(WinGetLocalMem((s32) &a));
         WinProcDef((s32) &a, arg1, arg2, arg3);
         return;
     }

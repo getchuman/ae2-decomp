@@ -46,7 +46,7 @@ typedef struct {
 
 void func_0018CE20(Curve *);
 f32 func_0018CF68(Curve *, f32);
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 
 extern Mover D_004DB200[];
 
@@ -168,12 +168,12 @@ s32 func_00327200(u32 index) {
             break;
         case 2:
         case 4:
-            mover->position.f[0] = mover->range.f[0] * func_001A2C40(mover->step.f[0] * mover->time - 1.5707963f);
-            mover->position.f[1] = mover->range.f[1] * func_001A2C40(mover->step.f[1] * mover->time - 1.5707963f);
+            mover->position.f[0] = mover->range.f[0] * float_cos(mover->step.f[0] * mover->time - 1.5707963f);
+            mover->position.f[1] = mover->range.f[1] * float_cos(mover->step.f[1] * mover->time - 1.5707963f);
             break;
         case 3:
-            mover->position.f[0] = mover->range.f[0] * func_001A2C40(mover->step.f[0] * mover->time);
-            mover->position.f[1] = mover->range.f[1] * func_001A2C40(mover->step.f[1] * mover->time);
+            mover->position.f[0] = mover->range.f[0] * float_cos(mover->step.f[0] * mover->time);
+            mover->position.f[1] = mover->range.f[1] * float_cos(mover->step.f[1] * mover->time);
             break;
         }
         break;

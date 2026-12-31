@@ -4,7 +4,7 @@
 
 #include "vu0.h"
 void func_001C9AF0(s32, s128, s128);
-s32 func_00342F70(s32);
+s32 motion_length(s32);
 
 extern u8 *D_00534598;
 extern s32 D_0053459C;
@@ -39,7 +39,7 @@ void func_0018F0F0(void) {
             entry = (void *)(D_00534598 + offset);
             if (M2C_FIELD(entry, s32 *, 0) != 0) {
                 frame = M2C_FIELD(entry, f32 *, 4) + M2C_FIELD(entry, f32 *, 8);
-                lastFrame = (f32) (func_00342F70(M2C_FIELD(entry, s32 *, 0xA0)) - 1);
+                lastFrame = (f32) (motion_length(M2C_FIELD(entry, s32 *, 0xA0)) - 1);
                 if (lastFrame <= frame) {
                     mode = M2C_FIELD(entry, s32 *, 0xC);
                     frame = 0.0f;

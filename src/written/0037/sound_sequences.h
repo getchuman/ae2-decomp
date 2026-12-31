@@ -3,7 +3,7 @@
 
 #include "sound_tracks.h"
 
-Track *func_00378A30(int);
+Track *snd_track(int);
 
 typedef struct {
     u8 reserved[0x0c];
@@ -26,8 +26,8 @@ typedef struct {
     int reserved;
     int loaded;
 } Bank;
-Bank *func_00378A68(int);
+Bank *snd_bank(int);
 
-SoundState *func_00378A58(void);
+SoundState *snd_state(void);
 
 #endif

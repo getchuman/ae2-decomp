@@ -4,9 +4,10 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "objects/saru_usi.h"
 
 s32 func_001D3608(s128, s128, f32, s32, s64 *, s32);
-s32 func_00281290(s128, s128);
+s32 effect_make(s128, s128);
 extern s128 D_00528470[];
 void func_00361E48(s32, s32);
 
@@ -20,7 +21,7 @@ static inline s128 vec_raise(s128 v, f32 y) {
     return r;
 }
 
-s32 func_003625F0(s32);
+s32 saru_usi_wall_ahead(s32);
 
 static inline s128 axis_y(void) {
     s128 r;
@@ -31,10 +32,10 @@ static inline s128 axis_y(void) {
 }
 
 s32 func_001DA978(s32);
-s32 func_002C3208(void);
+s32 player_first(void);
 static inline s32 id_low(s64 id) { return (s32) id; }
 
-s32 func_00362678(void *arg0, f32 fparg0) {
+s32 func_00362678(SaruUsi *self, f32 fparg0) {
     s128 adjusted;
     s128 offset;
     f32 height;
@@ -47,49 +48,49 @@ s32 func_00362678(void *arg0, f32 fparg0) {
     VecUnion center;
     VecUnion distance;
 
-    origin = M2C_MEMBER(arg0, s128 *, 0x7260);
-    position = M2C_MEMBER(arg0, s128 *, 0x140);
+    origin = self->unk7260.v;
+    position = self->unk140.v;
     center.v = origin;
     separation = vec_distance(origin, position);
     distance.v = separation;
     radius = center.f[3] + margin;
     if (radius < distance.f[0]) {
         offset = vec_sub(position, center.v);
-        height = M2C_MEMBER(arg0, f32 *, 0x144);
+        height = self->unk140.f[1];
         adjusted = vec_add(center.v, vec_scale(offset, radius / distance.f[0]));
 
-        M2C_MEMBER(arg0, VecUnion *, 0x140).v = ((vec_with_y((adjusted), height)));
+        self->unk140.v = ((vec_with_y((adjusted), height)));
         return 1;
     }
     return 0;
 }
 
-void func_00363F70(s32 arg0) {
+void saru_usi_message6(SaruUsi *self) {
     s64 list[4];
     s128 at;
     s32 n, i;
 
-    switch (M2C_FIELD(arg0, s32 *, 0x7150)) {
+    switch (self->unk7150) {
     case 12:
     case 17:
     case 18:
     {
-        if (func_003625F0(arg0) == 2 || func_00362678((void *) arg0, 0.0f)) {
-            func_00361E48(arg0, 0x13);
-            func_00281290(D_00528470[0], M2C_FIELD(arg0, s128 *, 0x140));
+        if (saru_usi_wall_ahead((s32) self) == 2 || func_00362678((s32) self, 0.0f)) {
+            func_00361E48((s32) self, 0x13);
+            effect_make(D_00528470[0], self->unk140.v);
         }
         break;
     }
     }
-    at = vec_add(M2C_FIELD(arg0, s128 *, 0x140), 0);
-    n = func_001D3608(at, vec_raise(M2C_FIELD(arg0, s128 *, 0x140), 10.0f), 8.0f, 1, list, 4);
+    at = vec_add(self->unk140.v, 0);
+    n = func_001D3608(at, vec_raise(self->unk140.v, 10.0f), 8.0f, 1, list, 4);
     for (i = 0; i < n; i++) {
-        if (id_low(list[i]) == func_001DA978(M2C_FIELD(arg0, s32 *, 0x7214))) {
+        if (id_low(list[i]) == func_001DA978(self->unk7214)) {
             continue;
         }
-        if (id_low(list[i]) == func_002C3208()) {
+        if (id_low(list[i]) == player_first()) {
             continue;
         }
-        send_message_8(id_low(list[i]), (s32) (list[i] >> 32), func_001DA978(M2C_FIELD(arg0, s32 *, 0x7214)), 1, 0, at, axis_y());
+        send_message_8(id_low(list[i]), (s32) (list[i] >> 32), func_001DA978(self->unk7214), 1, 0, at, axis_y());
     }
 }

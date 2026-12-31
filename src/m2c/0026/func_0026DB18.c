@@ -1,19 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
-
-extern s32 D_003B2104[];
+#include "game.h"
 
 void func_0026DB18(s32 arg0, s32 arg1) {
     s32 back;
 
-    if (D_003B2104[0] & 0x8001) {
+    if (D_003B20A0.pause & 0x8001) {
         return;
     }
     if (M2C_FIELD(arg0, f32 *, 0x1A4) == 0.0f) {
         return;
     }
     back = M2C_FIELD(arg0, f32 *, 0x1A4) < 0.0f;
-    if (D_003B2104[0] != 0 && !(D_003B2104[0] & arg1)) {
+    if (D_003B20A0.pause != 0 && !(D_003B20A0.pause & arg1)) {
         return;
     }
     M2C_FIELD(arg0, f32 *, 0x198) += M2C_FIELD(arg0, f32 *, 0x1A4) * M2C_FIELD(arg0, f32 *, 0x1A8);

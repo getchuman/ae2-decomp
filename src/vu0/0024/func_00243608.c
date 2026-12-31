@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "sprite.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -53,15 +54,15 @@ typedef struct {
 } Order;
 
 void func_0019A758(char *, s32, f32, f32, f32, f32, f32, s128, s32);
-f32 func_001A2C40(f32); /* the cosine */
+f32 float_cos(f32); /* the cosine */
 Sprite *func_00224820(s128, s128, s32, s32, f32, s128, u16);
 void func_002434E8(s32, Sprite *, s128);
 void func_0026AA20(Handle *, s128);
-void func_0026B3B8(Handle *, s128);
-Tool *func_00286078(s32);
-s32 func_002B4C78(void);
-Player *func_002C3258(s32);
-s32 func_002C66B0(void);
+void sprite_window_set_place(Handle *, s128);
+Tool *gadget_entry(s32);
+s32 player_new_gadget_slot(void);
+Player *player_get(s32);
+s32 player_vehicle_kind(void);
 s32 sprintf(char *, const char *, ...);
 extern f32 D_0048C940[], D_0048C950[], D_0048C970[], D_0048C990[];
 extern Order D_00519EF0;
@@ -74,12 +75,11 @@ static inline s32 is_more(f32 a, f32 b) {
 
 /* The time for the movement of the pictures; 0 while the game stands still. */
 static inline u32 clock(void) {
-    if (D_003B20A0.unk64 & 0x8000) {
+    if (D_003B20A0.pause & 0x8000) {
         return 0;
     }
-    return D_003B20A0.unk44;
+    return D_003B20A0.frame;
 }
-
 
 /* The ring with the four tools beside the picture of the player, and the row of all tools while one is chosen. */
 void func_00243608(Ring *self) {
@@ -90,12 +90,12 @@ void func_00243608(Ring *self) {
     s32 i;
 
     size = self->unk1CC * self->unk1D8 * (self->unk1D4 * self->unk1D0);
-    player = func_002C3258(0);
+    player = player_get(0);
     time = clock();
-    if (func_002C66B0() != -1 && !(D_003B20A0.unk64 & 3)) {
+    if (player_vehicle_kind() != -1 && !(D_003B20A0.pause & 3)) {
         return;
     }
-    if (D_003B20A0.unk44 - self->start < 3) {
+    if (D_003B20A0.frame - self->start < 3) {
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -117,7 +117,7 @@ void func_00243608(Ring *self) {
             } else {
                 f32 loss = 0.55f;
 
-                if (func_002B4C78() == 3 && i == 1) {
+                if (player_new_gadget_slot() == 3 && i == 1) {
                     loss = 0.9f;
                 }
                 bright = 1.0f - loss * amount;
@@ -125,11 +125,11 @@ void func_00243608(Ring *self) {
             }
         }
         angle = i * 1.5707963f;
-        places[i].f[0] = self->place.f[0] + self->size * D_0048C940[0] * func_001A2C40(angle - 1.5707963f);
-        places[i].f[1] = self->place.f[1] - self->size * D_0048C940[1] * func_001A2C40(angle);
+        places[i].f[0] = self->place.f[0] + self->size * D_0048C940[0] * float_cos(angle - 1.5707963f);
+        places[i].f[1] = self->place.f[1] - self->size * D_0048C940[1] * float_cos(angle);
         if (player->slot == i) {
             here = 1;
-            color = color_set(128.0f, 128.0f, 128.0f, func_001A2C40(self->unk14 * 0.010f) * 30.0f * bright + 128.0f);
+            color = color_set(128.0f, 128.0f, 128.0f, float_cos(self->unk14 * 0.010f) * 30.0f * bright + 128.0f);
             self->shown = i;
         } else {
             color = color_set(128.0f, 128.0f, 128.0f, bright * 128.0f);
@@ -161,12 +161,12 @@ void func_00243608(Ring *self) {
                 window = self->windows[0];
                 break;
             }
-            func_0026B3B8(&window, at);
+            sprite_window_set_place(&window, at);
             func_0026AA20(&window, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             if (player->choosing == 0 || player->chosen != i) {
                 s32 layer = i + 300;
-                f32 across = func_001A2C40((f32) ((s32) (time + i * 45) * 2 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f);
-                f32 down = func_001A2C40((f32) ((s32) (time + i * 45) * 4 % 360) * 3.1415926f * 0.0055555553f);
+                f32 across = float_cos((f32) ((s32) (time + i * 45) * 2 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f);
+                f32 down = float_cos((f32) ((s32) (time + i * 45) * 4 % 360) * 3.1415926f * 0.0055555553f);
                 s32 tool, kind;
 
                 scale = vec_scale(scale, here == 1 ? player->turned * 0.6f + 1.2f : 1.2f);
@@ -200,7 +200,7 @@ void func_00243608(Ring *self) {
         f32 moved = player->moved;
 
         for (i = 0; i < 13; i++) {
-            states[i] = func_00286078(i)->state;
+            states[i] = gadget_entry(i)->state;
         }
         for (i = ~is_more(moved, 0.0010f); i < 3; i++) {
             VecUnion at;
@@ -211,7 +211,7 @@ void func_00243608(Ring *self) {
             s128 color;
             Sprite *icon;
 
-            at.f[0] = places[chosen].f[0] + (D_0048C990[i + 2] * rest + D_0048C990[i + 3] * moved) * 0.25f * D_003B20A0.unkC4;
+            at.f[0] = places[chosen].f[0] + (D_0048C990[i + 2] * rest + D_0048C990[i + 3] * moved) * 0.25f * D_003B20A0.width_ratio;
             wide = D_0048C970[i + 2] * rest + D_0048C970[i + 3] * moved;
             bright = D_0048C950[i + 2] * rest + D_0048C970[i + 3] * moved;
             wide *= size;
@@ -273,10 +273,10 @@ void func_00243608(Ring *self) {
         s128 color;
 
         if (player->choosing == 0) {
-            grown = func_001A2C40((f32) ((s32) time * 4 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f) * 0.15f + 1.3f;
+            grown = float_cos((f32) ((s32) time * 4 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f) * 0.15f + 1.3f;
             color = color_set(128.0f, 128.0f, 128.0f, grown * 100.0f);
         } else {
-            grown = func_001A2C40((f32) ((s32) time * 8 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f) * 0.10f + 1.3f;
+            grown = float_cos((f32) ((s32) time * 8 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f) * 0.10f + 1.3f;
             color = color_set(255.0f - turned * 150.0f, turned * 50.0f + 180.0f, 50.0f, grown * 120.0f);
         }
         if (turned > 0.4f) {

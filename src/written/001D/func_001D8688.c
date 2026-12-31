@@ -13,7 +13,7 @@ typedef struct {
 } Piece;
 
 void func_001B2B10(s128);
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s32);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, s32);
 
 /* The matrix of a quaternion. A macro, as the one below: the game takes the address of the array only for the first row, and stores and
    loads the others by their places in the frame. */
@@ -47,7 +47,7 @@ s128 func_001D8688(Piece *self) {
     if (--self->frames < 0) {
         return 0;
     }
-    hit = func_001D3CE0(self->position, vec_add(self->position, self->speed), &point, &normal, 7, 0);
+    hit = map_hit_line(self->position, vec_add(self->position, self->speed), &point, &normal, 7, 0);
     if (hit == 2) {
         dot.v = vec_dot(normal, self->speed);
         self->speed = vec_add(self->speed, vec_scale(normal, dot.f[0] * -2.0f));

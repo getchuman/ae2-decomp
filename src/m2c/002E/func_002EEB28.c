@@ -4,14 +4,14 @@
 void func_00198808(void);
 void func_00199098(s32, s32, s32);
 s32 func_00199250(void);
-s128 func_001B79C0(s32);
-void func_001B82B8(s32);
-s32 func_001B8390(s32, s32, s32);
-s32 func_001B83F8(s32);
-void func_001B8488(s32);
-void func_001C9D38(s32, s32, s128);
+s128 sound_play(s32);
+void channel_close(s32);
+s32 channel_play(s32, s32, s32);
+s32 channel_start(s32);
+void channel_stop(s32);
+void fade_start(s32, s32, s128);
 s32 func_001C9F90(void);
-void func_00281090(void);
+void effects_kill(void);
 void func_002EF010(s32);
 void func_002EF068(void);
 void func_002EF278(s32, s32);
@@ -46,7 +46,7 @@ void func_002EEB28(void) {
             M2C_FIELD(temp_s1, s32 *, 0x114) = temp_v0_2;
             if (temp_v0_2 >= 7) {
                 M2C_FIELD(temp_s1, u32 *, 0x100) = (u32) temp_v0;
-                func_001C9D38(1, 0x14, 0);
+                fade_start(1, 0x14, 0);
                 return;
             }
         }
@@ -70,20 +70,20 @@ void func_002EEB28(void) {
             M2C_FIELD(temp_s1, u32 *, 0x100) = 4U;
         } else if (func_002EF7E0((s32) temp_s1) != 0) {
             func_002EF738();
-            func_00281090();
-            func_001C9D38(0, 0x14, 0);
+            effects_kill();
+            fade_start(0, 0x14, 0);
             M2C_FIELD(temp_s1, u32 *, 0x100) = 7U;
         }
         break;
     case 4:
         func_002EF278((s32) temp_s1, 0);
         func_002EF068();
-        func_00281090();
-        func_001C9D38(2, 0x78, 0);
-        func_001B8488(1);
-        func_001B82B8(1);
-        func_001B8390(1, 2, 1);
-        func_001B83F8(1);
+        effects_kill();
+        fade_start(2, 0x78, 0);
+        channel_stop(1);
+        channel_close(1);
+        channel_play(1, 2, 1);
+        channel_start(1);
         M2C_FIELD(temp_s1, s32 *, 0x118) = 0;
         func_00199098(1, -1, 0x1F4);
         M2C_FIELD(temp_s1, u32 *, 0x100) = 5U;
@@ -92,8 +92,8 @@ void func_002EEB28(void) {
         func_002EF278((s32) temp_s1, 0);
         func_002EF068();
         if (func_001C9F90() == 2) {
-            func_001C9D38(3, 0x78, 0);
-            func_001B79C0(0x2849);
+            fade_start(3, 0x78, 0);
+            sound_play(0x2849);
             M2C_FIELD(temp_s1, u32 *, 0x100) = 6U;
         }
         break;
@@ -109,7 +109,7 @@ void func_002EEB28(void) {
                 M2C_FIELD(temp_s1, s32 *, 0x118) = (s32) (temp_v1_2 + 1);
             } else {
             block_29:
-                func_001C9D38(0, 0x14, 0);
+                fade_start(0, 0x14, 0);
                 M2C_FIELD(temp_s1, u32 *, 0x100) = 8U;
             }
         }

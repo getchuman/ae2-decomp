@@ -31,9 +31,9 @@ typedef struct {
     Settings *settings; /* 0x7210 */
 } Object;
 
-void func_001DAC18(s32);
+void object_delete(s32);
 s32 func_001F8B50(s128, s128, s128, s128, s32, s32, s64);
-s32 func_002C3208(void);
+s32 player_first(void);
 void func_003594B8(s128 *, s128, s128);
 
 extern s128 D_00526BF0;
@@ -65,7 +65,7 @@ void func_00354A38(Object *self, State *state) {
                     s32 part = i % 3;
 
                     func_003594B8(state->unkCF0, with_z((s128) 0, -0.4f), with_z((s128) 0, 0.1f));
-                    func_001DAC18(func_001F8B50(D_00526BF0, state->parts[0].position.v, state->parts[part].unk0, D_00526C00, 0x16, func_002C3208(), self->unk58));
+                    object_delete(func_001F8B50(D_00526BF0, state->parts[0].position.v, state->parts[part].unk0, D_00526C00, 0x16, player_first(), self->unk58));
                 }
             }
         }

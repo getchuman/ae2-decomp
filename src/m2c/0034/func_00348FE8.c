@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 M2C_UNK func_00348C88();
-extern s32 D_003B2110[];
 extern s32 D_0053672C;
 
 void func_00348FE8(void *arg0) {
@@ -14,7 +14,7 @@ void func_00348FE8(void *arg0) {
     void *temp_v1;
 
     temp_v1 = D_0053672C + (M2C_FIELD(arg0, s32 *, 0x44) * 0xC00);
-    if (D_003B2110[0] == 0) {
+    if (D_003B20A0.unk70 == 0) {
         temp_a1 = M2C_FIELD(temp_v1, s32 *, 0x2C);
         if (temp_a1 != 0) {
             temp_v1_2 = M2C_FIELD(temp_v1, s32 *, 0x28);

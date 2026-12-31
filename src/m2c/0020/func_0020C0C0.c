@@ -10,7 +10,7 @@ s32 func_0020C0C0(s32 arg0, s32 arg1, s32 arg2) {
 void func_0020C118(void);
 extern M2C_UNK D_003E0660[];
 
-void func_0020C170(s32 arg0, s32 arg1, s32 arg2) {
+void dance_stg_pass(s32 arg0, s32 arg1, s32 arg2) {
     s32 p, i;
     /* Retain the table base before applying the offset. */
     s32 base;

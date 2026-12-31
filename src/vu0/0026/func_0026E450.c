@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "globals/D_003DD270.h"
+#include "game.h"
 
 /* One of two marks that hang in the world and are drawn over it. The names are guesses. */
 typedef struct {
@@ -28,8 +29,8 @@ typedef struct {
 } Picture;
 
 Picture *func_00224510(s32);
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s128 *);
+Sprite *sprite_new(s32);
+s32 texture_find_text(s128 *);
 void func_001B9B30(s128, f32, f32);
 extern s128 D_003DD3C0[];
 extern Mark D_005D65B0[2];
@@ -75,12 +76,12 @@ void func_0026E450(void) {
             }
             size = float_min(230.93998f / (at.f[3] * D_003DD270.unk8), 2.0f);
             unused.v = vec_set(size, size, 0.0f, 0.0f);
-            if (mark->kind >= 0 || (D_003B20A0.unk44 & 31) >= 10) {
+            if (mark->kind >= 0 || (D_003B20A0.frame & 31) >= 10) {
                 Picture *picture = func_00224510(number);
 
-                sprite = func_0018A3F8(0);
+                sprite = sprite_new(0);
                 set_kind(sprite, 5);
-                sprite->unkC = func_0034BE98(picture->unk0);
+                sprite->unkC = texture_find_text(picture->unk0);
                 {
                     s32 u0 = picture->unk4 << 4, v0 = picture->unk6 << 4, u1 = picture->unk8 << 4, v1 = picture->unkA << 4;
 
@@ -95,9 +96,9 @@ void func_0026E450(void) {
                 sprite->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
             }
             size *= mark->scale;
-            sprite = func_0018A3F8(0);
+            sprite = sprite_new(0);
             set_kind(sprite, 5);
-            sprite->unkC = func_0034BE98(D_0051D840);
+            sprite->unkC = texture_find_text(D_0051D840);
             sprite->unk80 = 0;
             sprite->unk82 = 0;
             sprite->unk84 = 0x400;
@@ -107,9 +108,9 @@ void func_0026E450(void) {
             set_colors(sprite, vec_set(106.0f, 210.0f, 112.0f, alpha * 120.0f));
             sprite->unk30 = vec_set(size * 0.35f, size * 0.35f * 1.3f, 0.0f, 0.0f);
             sprite->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-            sprite = func_0018A3F8(0);
+            sprite = sprite_new(0);
             set_kind(sprite, 6);
-            sprite->unkC = func_0034BE98(D_0051D850);
+            sprite->unkC = texture_find_text(D_0051D850);
             sprite->unk80 = 0;
             sprite->unk82 = 0;
             sprite->unk84 = 0x200;
@@ -118,9 +119,9 @@ void func_0026E450(void) {
             set_look(sprite, 0x49, 106.0f, 210.0f, 112.0f, alpha * 50.0f);
             sprite->unk30 = vec_set(size * 0.4f, size * 0.4f * 1.3f, 0.0f, 0.0f);
             sprite->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-            sprite = func_0018A3F8(0);
+            sprite = sprite_new(0);
             set_kind(sprite, 9);
-            sprite->unkC = func_0034BE98(D_0051D860);
+            sprite->unkC = texture_find_text(D_0051D860);
             sprite->unk80 = 0;
             sprite->unk82 = 0;
             sprite->unk84 = 0x400;

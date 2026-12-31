@@ -5,7 +5,7 @@
 void *func_00224510(s32);
 void func_002506F8(void);
 void func_0026A3F8(s32, s32);
-s128 func_0026A560(s32, s128);
+s128 sprite_window_set_color(s32, s128);
 void func_0026A5B0(s32, s128, s32);
 void func_0026AA20(s32, s128);
 void func_0026B918(s32, s32);
@@ -24,7 +24,7 @@ void func_00250728(s32 arg0, s32 arg1) {
     case 1:
         temp_s2 = arg0 + 0x20;
         func_0026B918(temp_s2, func_00224510(0x48));
-        func_0026A560(temp_s2, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+        sprite_window_set_color(temp_s2, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         for (var_s0 = 0; var_s0 < 4; var_s0++) {
             temp_a2 = var_s0;
             func_0026A5B0(temp_s2, vec_set(1.0f, 1.0f, 1.0f, 1.0f), temp_a2);
@@ -36,7 +36,7 @@ void func_00250728(s32 arg0, s32 arg1) {
     case 2:
         color = vec_set(128.0f, 128.0f, 128.0f, 128.0f);
         temp_s0 = arg0 + 0x20;
-        func_0026A560(temp_s0, color);
+        sprite_window_set_color(temp_s0, color);
         func_0026A3F8(temp_s0, 0);
         break;
     case 3:

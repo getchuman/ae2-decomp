@@ -23,7 +23,7 @@ int sceSifCallRpc(CdRpcClient *, u32, u32, void *, int, void *, int, void *, voi
 void sceSifWriteBackDCache(void *, int);
 void scePrintf(const char *, ...);
 void cdvd_exit(void);
-void func_0036D710(void);
+void cmd_sem_init(void);
 void func_0036D8D8(void);
 
 #define UNCACHED(p) (*(int *)((u32)(p) | 0x20000000))
@@ -102,7 +102,7 @@ int sceCdInit(int mode)
     case 0:
     case 1:
     default:
-        func_0036D710();
+        cmd_sem_init();
         func_0036D8D8();
         break;
     }

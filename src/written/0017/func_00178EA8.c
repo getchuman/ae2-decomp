@@ -3,26 +3,27 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "boss/boss_spector.h"
 
-s128 func_001383B8(s32);
-f32 func_00138500(s32, s128);
-f32 func_00138518(s32);
+s128 boss_place(s32);
+f32 boss_distance_to(s32, s128);
+f32 boss_player_distance(s32);
 void func_00139938(s32, s128, s128, f32, s32);
 s32 func_00139998(s32);
-s128 func_0017C3B0(s128, s128);
-f32 func_0017C5F8(s128, s128);
-s128 func_0017C778(void);
-s128 func_0017CAC8(s128, f32);
-s128 func_0017D058(s128);
+s128 direction_between_flat(s128, s128);
+f32 angle_between_flat(s128, s128);
+s128 player_place(void);
+s128 vec_turn_y(s128, f32);
+s128 ground_below(s128);
 s32 func_0017FF10(s128, s32);
-s32 func_002C3208(void);
+s32 player_first(void);
 
 
 static inline f32 to_radians(f32 a) {
     return a * 3.1415926f * 0.0055555553f;
 }
 
-void func_00178EA8(s32 state) {
+void func_00178EA8(BossSpector *state) {
     f32 side;
     f32 angle;
     s128 target;
@@ -36,42 +37,42 @@ void func_00178EA8(s32 state) {
     f32 distance;
 
     attempt = 0;
-    actor = M2C_FIELD(state, s32 *, 0);
-    if (func_00138518(actor) <= 20.0f || !M2C_FIELD(state, s32 *, 0x564)) {
-        camera = func_002C3208();
-        target = func_0017C778();
-        side = func_0017C5F8(M2C_FIELD(camera, s128 *, 0x20), func_0017C3B0(target, func_001383B8(actor)));
+    actor = state->unk0;
+    if (boss_player_distance(actor) <= 20.0f || !state->unk564) {
+        camera = player_first();
+        target = player_place();
+        side = angle_between_flat(M2C_FIELD(camera, s128 *, 0x20), direction_between_flat(target, boss_place(actor)));
         if (side > 0.0f) {
-            M2C_FIELD(state, s32 *, 0x564) = 1;
+            state->unk564 = 1;
         } else if (side < 0.0f) {
-            M2C_FIELD(state, s32 *, 0x564) = -1;
+            state->unk564 = -1;
         } else {
             sign = random_below(2) ? 1 : -1;
-            M2C_FIELD(state, s32 *, 0x564) = sign;
+            state->unk564 = sign;
         }
     }
-    distance = M2C_FIELD(state, f32 *, 0xD8);
-    heading = func_0017C3B0(M2C_FIELD(state, s128 *, 0x550), func_001383B8(actor));
+    distance = state->escLen;
+    heading = direction_between_flat(state->unk550.v, boss_place(actor));
     offset = vec_scale(heading, distance);
-    candidate = func_0017D058(vec_add(func_001383B8(actor), offset));
+    candidate = ground_below(vec_add(boss_place(actor), offset));
     angle = (random_unit() * 60.0f) + 30.0f;
 
     while (!func_0017FF10(candidate, 2) && attempt < 99) {
-        if (M2C_FIELD(state, s32 *, 0x564) <= 0) {
-            heading = func_0017CAC8(heading, to_radians(angle));
+        if (state->unk564 <= 0) {
+            heading = vec_turn_y(heading, to_radians(angle));
         } else {
-            heading = func_0017CAC8(heading, to_radians(-angle));
+            heading = vec_turn_y(heading, to_radians(-angle));
         }
         angle += 8.0f;
         offset = vec_scale(heading, distance);
-        candidate = vec_add(func_001383B8(actor), offset);
+        candidate = vec_add(boss_place(actor), offset);
         attempt += 1;
     }
-    if (!func_00139998(actor) && func_00138500(actor, candidate) >= 5.0f) {
-        func_00139938(actor, candidate, heading, M2C_FIELD(state, f32 *, 0xCC), 1);
-        M2C_FIELD(state, s128 *, 0x550) = func_001383B8(actor);
+    if (!func_00139998(actor) && boss_distance_to(actor, candidate) >= 5.0f) {
+        func_00139938(actor, candidate, heading, state->escSpeed, 1);
+        state->unk550.v = boss_place(actor);
     }
-    if (func_00138518(actor) < 40.0f) {
-        M2C_FIELD(state, s128 *, 0x550) = func_0017C778();
+    if (boss_player_distance(actor) < 40.0f) {
+        state->unk550.v = player_place();
     }
 }

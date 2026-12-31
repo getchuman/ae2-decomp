@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 
 void func_00192068(s32);
-s32 func_001C87E8(s32);
+s32 packet_open_direct(s32);
 void *func_001CCBB8(void *, f32);
 void *func_001CCB48(void *, s32);
-void func_001C8658(s32, s32);
+void packet_close(s32, s32);
 #include "gs_packet.h"
 extern s32 D_003ED470[];
 
@@ -13,7 +13,7 @@ void func_001CCEE0(void) {
     f32 f = (f32) D_003ED470[14] / (f32) (D_003ED470[12] - 4);
     GsEntry *p, *q;
     if (D_003ED470[11] == 6) func_00192068(2);
-    p = (GsEntry *) func_001C87E8(0x13);
+    p = (GsEntry *) packet_open_direct(0x13);
     q = p + 1;
     q->l[0] = 0;
     q->l[1] = 0x47;
@@ -35,5 +35,5 @@ void func_001CCEE0(void) {
     }
     p->l[0] = (q - p - 1) | 0x1000000000008000LL;
     p->l[1] = 0xE;
-    func_001C8658((s32) q, 1);
+    packet_close((s32) q, 1);
 }

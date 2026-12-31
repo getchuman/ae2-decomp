@@ -4,7 +4,7 @@
 #include "handle.h"
 #include "vu0.h"
 
-void func_00221A20(s32, s32);
+void memory_clear(s32, s32);
 void func_0020D950(s32);
 void func_00222240(s32, void *);
 void func_0020D330(f32, f32);
@@ -17,7 +17,7 @@ extern f32 D_00535250;
 
 void func_0020DA18(s32 arg0) {
     s32 g = (s32) D_003EE4F0;
-    func_00221A20(g, 0x1F0);
+    memory_clear(g, 0x1F0);
     M2C_FIELD(g, f32 *, 0) = 0.0f;
     /* Match the order of the initial stores before vector setup. */
     M2C_FIELD(g, volatile f32 *, 4) = 0.0f;

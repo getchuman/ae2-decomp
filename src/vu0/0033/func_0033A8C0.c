@@ -5,7 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 
-s128 func_001DA888(s32);
+s128 object_position(s32);
 s32 func_001DA978(s32);
 
 void func_0033A8C0(s32 arg0, s32 arg1, s32 arg2, s128 arg3) {
@@ -50,5 +50,5 @@ void func_0033A8C0(s32 arg0, s32 arg1, s32 arg2, s128 arg3) {
         way = vec_with_y(way, 0.9f);
         way = vec_scale(vec_normalize(way), 2.9999998f);
     }
-    send_message_8(arg2, 0, func_001DA978(arg0), what, kind, func_001DA888(arg0), way);
+    send_message_8(arg2, 0, func_001DA978(arg0), what, kind, object_position(arg0), way);
 }

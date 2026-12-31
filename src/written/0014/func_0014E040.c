@@ -14,10 +14,10 @@ typedef struct {
     f32 time;
 } Effect;
 
-s128 func_0017C778(void);
+s128 player_place(void);
 void func_0017F760(s128, s128, s128, s128, s128);
-void func_002C3A20(s32);
-void func_002C3D58(void);
+void player_freeze(s32);
+void player_stop_damage(void);
 
 extern VecUnion D_004EF720[];
 
@@ -31,7 +31,7 @@ static inline s128 vec_add_in_two(s128 a, s128 b) {
 }
 
 /* Moves the effect on by its speed and draws it, as long as it is active. When its time is over it is drawn once more at the
-   place that func_0017C778 gives, and the answer is 1. */
+   place that player_place gives, and the answer is 1. */
 s32 func_0014E040(Effect *self) {
     s32 done = 0;
 
@@ -43,9 +43,9 @@ s32 func_0014E040(Effect *self) {
     func_0017F760(self->place, vec_with_z_in_high(0, -1.0f), vec_with_y_in_high(0, 1.0f), vec_with_y_in_high(0, 1.0f), D_004EF720[0].v);
     if (self->time <= 0.0f) {
         self->active = 0;
-        func_0017F760(func_0017C778(), vec_with_z_in_high(0, -1.0f), vec_with_y_in_high(0, 1.0f), vec_with_y_in_high(0, 1.0f), 0);
-        func_002C3A20(0);
-        func_002C3D58();
+        func_0017F760(player_place(), vec_with_z_in_high(0, -1.0f), vec_with_y_in_high(0, 1.0f), vec_with_y_in_high(0, 1.0f), 0);
+        player_freeze(0);
+        player_stop_damage();
         done = 1;
     }
     return done;

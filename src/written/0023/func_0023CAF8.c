@@ -43,10 +43,10 @@ typedef struct {
     s32 unkB78[16];
 } Menu;
 
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 s128 func_0023CAA0(s128);
 void func_0026B408(Handle *, s128);
-s32 func_00393F20(void *, s32, void *, ...);
+s32 snprintf(void *, s32, void *, ...);
 extern u8 D_00519808[];
 extern s128 D_005198A0;
 extern s128 D_005198B0;
@@ -61,14 +61,14 @@ extern s128 D_00519930;
 extern s128 D_00519940;
 
 /* The offset of an entry in a table of positions; the second name ends in a number. */
-#define entry_y(list, index) ({ s128 name = 0; s128 size; func_00393F20(&name, sizeof(name), D_00519808, index); size = func_0020BE98(list, name, vec_unit_w()); (s32) ((f32) base + low_float(pcpyud_a0(size))); })
+#define entry_y(list, index) ({ s128 name = 0; s128 size; snprintf(&name, sizeof(name), D_00519808, index); size = dvt_send_read_value(list, name, vec_unit_w()); (s32) ((f32) base + low_float(pcpyud_a0(size))); })
 /* Matching device for the last use of the format string. Naming $a2 here keeps its move before the buffer address. */
-#define entry_last(list, index) ({ s128 name = 0; s128 size; register u8 *fmt __asm__("$6") = D_00519808; func_00393F20(&name, sizeof(name), fmt, index); size = func_0020BE98(list, name, vec_unit_w()); (s32) ((f32) base + low_float(pcpyud_a0(size))); })
+#define entry_last(list, index) ({ s128 name = 0; s128 size; register u8 *fmt __asm__("$6") = D_00519808; snprintf(&name, sizeof(name), fmt, index); size = dvt_send_read_value(list, name, vec_unit_w()); (s32) ((f32) base + low_float(pcpyud_a0(size))); })
 
 #define move_to(handle, x, y) func_0026B408(handle, func_0023CAA0(vec_words(x, y, 0, 0)))
 
 void func_0023CAF8(Menu *self) {
-    s32 base = (s32) low_float(func_0020BE98(D_005198A0, D_005198B0, vec_unit_w()));
+    s32 base = (s32) low_float(dvt_send_read_value(D_005198A0, D_005198B0, vec_unit_w()));
     s32 i;
     s32 j;
     s32 y;
@@ -115,8 +115,8 @@ void func_0023CAF8(Menu *self) {
 
 Handle func_0022CC88(s128, s128, s128);
 Handle func_0023C8D0(Menu *, s128, s32);
-void func_0024A138(Handle *);
-Handle func_0024A150(void);
+void window_clear(Handle *);
+Handle window_none(void);
 void func_0026A5B0(Handle *, s128, s32);
 void func_0026A688(Handle *, s128);
 void func_0026A918(Handle *, s32, s128);
@@ -133,7 +133,7 @@ void func_0023D1F0(Menu *self) {
     self->unkB5C = 0;
     self->unk30 = 0;
     for (i = 0; i < 0x80u; i++) {
-        func_0024A138(&self->unk40[i]);
+        window_clear(&self->unk40[i]);
     }
     self->unk20 = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
     self->unkB40 = func_0022CC88(D_00519950, D_00519960, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
@@ -160,7 +160,7 @@ void func_0023D1F0(Menu *self) {
     self->unk8B0 = func_0023C8D0(self, vec_words(0, 0xC4, 0xC0, 0x1C), 0);
     self->unk8C0 = func_0023C8D0(self, vec_words(0, 0xE0, 0xC0, 0x1C), 0);
     self->unk8D0 = func_0023C8D0(self, vec_words(0, 0xFC, 0xC0, 0x1C), 0);
-    self->unk8E0[0] = self->unk910[0] = func_0024A150();
+    self->unk8E0[0] = self->unk910[0] = window_none();
     for (i = 1; i < 3; i++) {
         self->unk8E0[i] = func_0023C8D0(self, vec_words(0, 0, 0x60, 0x1C), 1);
         func_0026A688(&self->unk8E0[i], vec_set(0.2f, 0.2f, 0.2f, 0.2f));

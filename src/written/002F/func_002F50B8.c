@@ -6,9 +6,9 @@
 void func_002F9C08(s32, s32);
 void func_002F9EA0(s32, s32, void *);
 void func_003350C0(void *);
-s32 func_00342F38(s128);
-s32 func_003480D0(s128);
-void func_00348A68(void *);
+s32 motion_find(s128);
+s32 model_find(s128);
+void model_queue_add(void *);
 extern M2C_UNK D_004D6930[];
 extern M2C_UNK D_00521DC0[];
 extern void *D_00535A80;
@@ -56,12 +56,12 @@ void func_002F50B8(void *arg0) {
             }
             sp.count = count;
             mat_copy((void *) &sp, entry - 0x40);
-            sp.effect = func_003480D0(M2C_FIELD((void *)D_00521DC0, s128 *, 0));
-            resource = func_00342F38(M2C_FIELD((void *)D_004D6930 + M2C_FIELD(entry, s32 *, 8) * 0x10, s128 *, 0));
+            sp.effect = model_find(M2C_FIELD((void *)D_00521DC0, s128 *, 0));
+            resource = motion_find(M2C_FIELD((void *)D_004D6930 + M2C_FIELD(entry, s32 *, 8) * 0x10, s128 *, 0));
             sp.size = M2C_FIELD(entry, f32 *, 0);
             sp.flags = 0xB07;
             sp.resource = resource;
-            func_00348A68(&sp);
+            model_queue_add(&sp);
             func_003350C0(arg0 + 0x1A80 + i * 0x50);
             if (M2C_FIELD(D_00535A80, s32 *, 0xA0) == 1 || M2C_FIELD(D_00535A80, s32 *, 0xA0) == 3) {
                 func_002F9C08(1, i);

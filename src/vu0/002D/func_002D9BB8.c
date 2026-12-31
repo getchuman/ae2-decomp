@@ -3,11 +3,11 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_001DA888(s32);
+s128 object_position(s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline s128 func_001DA888_inline(s32 a0) { return func_001DA888(a0); }
-s32 func_00342F70(u32);
-static inline s32 func_00342F70_inline(s32 a0) { return func_00342F70(a0); }
+static inline s128 object_position_inline(s32 a0) { return object_position(a0); }
+s32 motion_length(u32);
+static inline s32 motion_length_inline(s32 a0) { return motion_length(a0); }
 
 void func_002D9BB8(s32 arg0, s32 arg1) {
     f32 value4;
@@ -30,7 +30,7 @@ void func_002D9BB8(s32 arg0, s32 arg1) {
         } else {
             M2C_FIELD(arg1, f32 *, 0x7A8) = 0.0f;
             M2C_FIELD(arg1, s32 *, 0x2CC) = (s32) ((M2C_FIELD(arg1, s32 *, 0x2CC)) | 0x40000);
-            temp_f0 = (f32) func_00342F70_inline((M2C_FIELD(arg1, s32 *, 0x7D8))) - 1.0f;
+            temp_f0 = (f32) motion_length_inline((M2C_FIELD(arg1, s32 *, 0x7D8))) - 1.0f;
             M2C_FIELD(arg1, f32 *, 0x7AC) = temp_f0;
         }
         if (!(!(M2C_FIELD(arg1, s32 *, 0x2BC) & 0x40))) {
@@ -62,7 +62,7 @@ block_8:
         goto block_12;
     }
 block_10:
-    value1 = func_001DA888_inline(arg0);
+    value1 = object_position_inline(arg0);
     sp0_x = vec_x(vec_length(vec_sub(M2C_FIELD(arg1, s128 *, 0), value1)));
     value4 = M2C_FIELD(arg1, f32 *, 0x7AC);
     var_f2 = value4;

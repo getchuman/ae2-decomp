@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "globals/D_0053C078.h"
+#include "game.h"
 
 void func_001A4128(s32, s32);
-extern s32 D_003B2118[];
 
 void func_00199AF8(s32 arg0) {
     u8 sp[0x110];
-    if (D_003B2118[0] == 1) {
+    if (D_003B20A0.stage == 1) {
         goto block_11;
     }
-    if (D_003B2118[0] == 0x1E) {
+    if (D_003B20A0.stage == 0x1E) {
         goto block_11;
     }
     if (arg0 != 0) {
@@ -18,7 +18,7 @@ void func_00199AF8(s32 arg0) {
     }
     goto block_9;
 block_4:
-    func_001A4128((s32) sp, D_003B2118[0]);
+    func_001A4128((s32) sp, D_003B20A0.stage);
     if (M2C_FIELD(sp, s32 *, 0x104) == 0) {
         goto block_11;
     }

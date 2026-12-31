@@ -5,19 +5,19 @@
 #include "pair64.h"
 
 s32 func_0018C860(s32, s32, s128);
-s32 func_001B83F8(s32);
-s32 func_001B8670(s32);
+s32 channel_start(s32);
+s32 channel_state(s32);
 void func_0020F0F8(s32, s32);
 s32 func_00210F50(void *, s128, s32, s128);
-void func_00213C60(s32, s32);
+void dance_set_state(s32, s32);
 s128 func_00235410(s128, s128);
 void func_00235860(s32, s32, s32, s32, s32);
-Pair64 func_00238348(s128, s128, s128);
-void func_00238590(s32);
+Pair64 mes_make(s128, s128, s128);
+void window_close(s32);
 s32 func_002385D0(s32);
-void func_00238A90(s32, s128);
-void func_0024A138(s32);
-void func_0024BD50(s32, s32);
+void mes_read_dvt(s32, s128);
+void window_clear(s32);
+void WinSetPreProc(s32, s32);
 
 extern s128 D_003EE250[];
 extern s128 D_003EE260[];
@@ -65,21 +65,21 @@ void func_00211B20(void *arg0) {
         break;
     case 0x6D:
         if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
-            handle = func_00238348(M2C_FIELD((void *)D_00513AA0, s128 *, 0), M2C_FIELD((void *)D_003EE250, s128 *, 0), M2C_FIELD((void *)D_003EE260, s128 *, 0));
+            handle = mes_make(M2C_FIELD((void *)D_00513AA0, s128 *, 0), M2C_FIELD((void *)D_003EE250, s128 *, 0), M2C_FIELD((void *)D_003EE260, s128 *, 0));
             M2C_FIELD(arg0, Pair64 *, 0x30) = handle;
-            func_0024BD50((s32) (arg0 + 0x30), (s32) func_00210F50);
+            WinSetPreProc((s32) (arg0 + 0x30), (s32) func_00210F50);
             func_0020F0F8((s32) arg0, 0x6F);
-            func_00238A90((s32) (arg0 + 0x30), M2C_FIELD((void *)D_00513AB0, s128 *, 0));
+            mes_read_dvt((s32) (arg0 + 0x30), M2C_FIELD((void *)D_00513AB0, s128 *, 0));
         }
         break;
     case 0x6F:
-        if (func_001B8670(1) == 1) {
-            func_001B83F8(1);
+        if (channel_state(1) == 1) {
+            channel_start(1);
         }
         slot = arg0 + 0x30;
         if (func_002385D0((s32) slot) != 0) {
-            func_00238590((s32) slot);
-            func_0024A138((s32) slot);
+            window_close((s32) slot);
+            window_clear((s32) slot);
             func_00235410(vec_words(1, 0, 0, 0), (s128) 0);
             func_0020F0F8((s32) arg0, 0x74);
         }
@@ -91,7 +91,7 @@ void func_00211B20(void *arg0) {
             zero = (s128) 0;
             M2C_FIELD(arg0, s32 *, 0xF4) = result.w[2];
             func_0018C860(0x18, 0, zero);
-            func_00213C60((s32) arg0, 0x2725);
+            dance_set_state((s32) arg0, 0x2725);
             return;
         }
         break;

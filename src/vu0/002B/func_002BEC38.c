@@ -2,9 +2,10 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
-s32 func_00343410(s32, s128);
-void func_00343638(s32, s128, s32);
+s32 motion_bone_matrix(s32, s128);
+void motion_bone_turn(s32, s128, s32);
 extern M2C_UNK D_0051F9A0[];
 extern s8 D_005359FC;
 extern M2C_UNK D_005DFC40[];
@@ -19,7 +20,7 @@ void func_002BEC38(s32 arg0, s32 arg1) {
     s32 temp_a3;
 
     temp_s0 = M2C_MEMBER((void *)D_0051F9A0, VecUnion *, 0).v;
-    temp_a3 = func_00343410(M2C_MEMBER(arg1, s32 *, 0x40), temp_s0);
+    temp_a3 = motion_bone_matrix(M2C_MEMBER(arg1, s32 *, 0x40), temp_s0);
     temp_a1 = vec_add(M2C_MEMBER(arg0, VecUnion *, 0xB90).v, pcpyld_0b(pextlw_a0(-3.9999998f)));
     if (D_005359FC != 0) {
         M2C_MEMBER((void *)D_005DFC40, VecUnion *, 0).v = temp_a1;
@@ -27,7 +28,7 @@ void func_002BEC38(s32 arg0, s32 arg1) {
         D_005359FC = 0;
         M2C_MEMBER((void *)D_005DFC50, VecUnion *, 0).v = temp_a0;
     }
-    if ((M2C_MEMBER(&D_003B20A0, s32 *, 0x64) == 0) || (M2C_MEMBER(&D_003B20A0, s32 *, 0x64) & 8)) {
+    if ((D_003B20A0.pause == 0) || (D_003B20A0.pause & 8)) {
         temp_a2 = vec_sub(temp_a1, M2C_MEMBER((void *)D_005DFC40, VecUnion *, 0).v);
         M2C_MEMBER((void *)D_005DFC40, VecUnion *, 0).v = vec_add_xyz(M2C_MEMBER((void *)D_005DFC40, VecUnion *, 0).v, M2C_MEMBER((void *)D_005DFC50, VecUnion *, 0).v);
         M2C_MEMBER((void *)D_005DFC50, VecUnion *, 0).v = vec_scale(M2C_MEMBER((void *)D_005DFC50, VecUnion *, 0).v, 0.8f);
@@ -40,5 +41,5 @@ void func_002BEC38(s32 arg0, s32 arg1) {
     }
     mat_copy(0x70003250, temp_a3);
     M2C_MEMBER((void *)0x70003000, VecUnion *, 0x280).v = (s128) M2C_MEMBER((void *)D_005DFC40, VecUnion *, 0).v;
-    func_00343638(M2C_MEMBER(arg1, s32 *, 0x40), temp_s0, 0x70003250);
+    motion_bone_turn(M2C_MEMBER(arg1, s32 *, 0x40), temp_s0, 0x70003250);
 }

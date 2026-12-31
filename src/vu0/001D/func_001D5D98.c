@@ -5,6 +5,7 @@
 #include "settings.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "setting_entries.h"
 
 typedef struct {
     s128 matrix[4];
@@ -21,22 +22,16 @@ typedef struct {
     u8 unk60[0xF0];
 } T001D5D98;
 
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
-T001D5D98 *func_001A3868(s32, const char *, s32);
+T001D5D98 *heap_alloc(s32, const char *, s32);
 s32 func_001DA648(void);
-s32 func_00200150(s128);
-s32 func_002001F0(s32, s32);
-s32 func_00342F38(s128);
-s32 func_00342F70(s32);
-s32 func_003480D0(s128);
+s32 path_find(s128);
+s32 move_path_new(s32, s32);
+s32 motion_find(s128);
+s32 motion_length(s32);
+s32 model_find(s128);
 
 extern ScriptValue D_00504C70;
 extern ScriptValue D_00504C80;
-extern ScriptValue D_00504C90;
-extern ScriptValue D_00504CA0;
-extern ScriptValue D_00504CB0;
 extern ScriptValue D_00504CC0;
 extern char D_00504CD0[];
 extern ScriptValue D_00504CE0;
@@ -55,27 +50,27 @@ void func_001D5D98(void) {
     T001D5D98 *item;
     Part *part;
 
-    func_0019F300(func_001DA648(), D_00504C70.q, D_00504C80.q);
-    while (func_0019F340() == 0) {
-        names[count] = func_0019F128(D_00504C90.q);
-        places[count] = func_0019F128(D_00504CA0.q);
-        kinds[count] = setting_or(D_00504CB0.q, D_00504CC0.q);
+    settings_select(func_001DA648(), D_00504C70.q, D_00504C80.q);
+    while (settings_next() == 0) {
+        names[count] = setting_value(NAME("name"));
+        places[count] = setting_value(NAME("pos"));
+        kinds[count] = setting_or(NAME("model"), D_00504CC0.q);
         count++;
     }
-    func_0019F408();
+    settings_deselect();
     if (count == 0) {
         D_00536514 = 0;
         return;
     }
-    D_00536510 = func_001A3868(count * sizeof(T001D5D98), D_00504CD0, D_0053479C);
+    D_00536510 = heap_alloc(count * sizeof(T001D5D98), D_00504CD0, D_0053479C);
     D_00536514 = count;
-    model = func_00342F38(D_00504CE0.q);
-    D_00536518 = func_00342F70(model) - 1;
+    model = motion_find(D_00504CE0.q);
+    D_00536518 = motion_length(model) - 1;
     for (i = 0; i < count; i++) {
         item = &D_00536510[i];
         part = &item->part;
         part->unk4C = 7;
-        part->unk44 = func_003480D0(kinds[i]);
+        part->unk44 = model_find(kinds[i]);
         part->unk40 = model;
         part->unk48 = random_below(D_00536518);
         matrix_push();
@@ -83,6 +78,6 @@ void func_001D5D98(void) {
         matrix_translate(places[i]);
         mat_copy(part->matrix, matrix_top());
         matrix_pop();
-        item->unk0 = func_002001F0(func_00200150(names[i]), 2);
+        item->unk0 = move_path_new(path_find(names[i]), 2);
     }
 }

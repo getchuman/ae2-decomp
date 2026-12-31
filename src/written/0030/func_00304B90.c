@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_001B79C0(int);
+s128 sound_play(int);
 
 int func_00304B90(int arg0, void *obj) {
     VecUnion matrix[4];
@@ -17,6 +17,6 @@ int func_00304B90(int arg0, void *obj) {
     if (--M2C_MEMBER(obj, int *, 0x3D4) < 0)
         M2C_MEMBER(obj, int *, 0x2E4) &= ~2;
     if (!(M2C_MEMBER(obj, int *, 0x3D4) & 7))
-        func_001B79C0(0x2063);
+        sound_play(0x2063);
     return 1;
 }

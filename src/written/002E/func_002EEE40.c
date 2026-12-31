@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 #include "float_minmax.h"
 
-void func_001A3BC0(s32, s32);
-void func_001B7B80(void);
-void func_001B82B8(s32);
-void func_001B8488(s32);
-s128 func_00238590(s32);
-s32 func_00249F10(s32);
+void heap_free(s32, s32);
+void sounds_stop(void);
+void channel_close(s32);
+void channel_stop(s32);
+s128 window_close(s32);
+s32 window_exists(s32);
 void func_002EE940(void);
 void func_002F8B60(void);
 void func_002F9218(s32);
@@ -34,8 +34,8 @@ void func_002EEE40(void) {
     temp_s2 = M2C_FIELD(D_00535A80, s32 *, 0x94);
     var_s0 = temp_s2 + 0x90;
     do {
-        if (func_00249F10(var_s0) != 0) {
-            func_00238590(var_s0);
+        if (window_exists(var_s0) != 0) {
+            window_close(var_s0);
         }
         var_s0 += 0x10;
         var_s1 -= 1;
@@ -98,9 +98,9 @@ void func_002EEE40(void) {
     func_002F93C0();
     temp_a0_2 = M2C_FIELD(D_00535A80, s32 *, 0x94);
     if (temp_a0_2 != 0) {
-        func_001A3BC0(temp_a0_2, D_00534618);
+        heap_free(temp_a0_2, D_00534618);
     }
-    func_001B7B80();
-    func_001B8488(1);
-    func_001B82B8(1);
+    sounds_stop();
+    channel_stop(1);
+    channel_close(1);
 }

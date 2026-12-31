@@ -67,28 +67,28 @@ typedef struct {
 } Screen;
 
 u32 func_002F6C78(Screen *, s32, s32);
-void func_001C9D38(s32, s32, s128);
+void fade_start(s32, s32, s128);
 void func_00334C50(Handle *, s128);
 s32 func_00334EC8(Handle *);
 void func_002F4C70(Screen *);
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 void func_002F52B0(Screen *);
 s32 func_002F54E8(Screen *, s32);
 void func_001D3080(void);
 void func_002EE800(void);
 void func_001D30E0(void);
-void func_00345E80(s32);
+void stage_draw(s32);
 void func_002F4F68(Screen *);
 void func_002F50B8(Screen *);
 s32 func_00333520(s32, s32);
 void func_002F5638(Screen *);
-void func_001B7AF0(s32);
+void sound_stop(s32);
 void func_00337BE0(s128, s32);
 void func_002F2740(Screen *);
 void func_00194018(s128, f32, f32);
 void func_00194930(s128, f32);
 void func_00194AB0(s128);
-void func_0024A138(Handle *);
+void window_clear(Handle *);
 void func_002EFD40(Screen *);
 s32 func_002F07B0(Screen *);
 s32 func_002F2AC0(Screen *, s32);
@@ -96,7 +96,7 @@ void func_002F26E8(void);
 void func_002F5CE0(StageEntry *, s32, s32);
 void func_001945A0(s128);
 s32 func_001C9FC0(void);
-void func_001C9F70(void);
+void fade_stop(void);
 void func_002F9218(s32);
 extern s128 D_004D6650[][2];
 extern s128 D_004D6710[];
@@ -115,7 +115,7 @@ void func_002EFF58(void) {
                 return;
             }
         }
-        func_001C9D38(1, 8, 0);
+        fade_start(1, 8, 0);
         self->state = 2;
         break;
     case 2:
@@ -143,7 +143,7 @@ void func_002EFF58(void) {
         break;
     case 4:
         if (self->sound < 0) {
-            self->sound = func_001B79C0(0x2829);
+            self->sound = sound_play(0x2829);
         }
         func_002F52B0(self);
         self->state = 5;
@@ -152,7 +152,7 @@ void func_002EFF58(void) {
         func_001D3080();
         func_002EE800();
         func_001D30E0();
-        func_00345E80(1);
+        stage_draw(1);
         func_002F4F68(self);
         func_002F50B8(self);
         if (func_00333520(0, 0x6008) || func_00333520(1, 0x6008)) {
@@ -165,7 +165,7 @@ void func_002EFF58(void) {
         s32 i, k;
 
         if (self->sound >= 0) {
-            func_001B7AF0(self->sound);
+            sound_stop(self->sound);
             self->sound = -1;
         }
         func_00337BE0(D_00521BE0, 1);
@@ -185,7 +185,7 @@ void func_002EFF58(void) {
                 side->unk780 = 3.1415926f;
             }
             for (k = 0; k < 8; k++) {
-                func_0024A138(&side->texts[k]);
+                window_clear(&side->texts[k]);
             }
             side->unk97C = 0;
         }
@@ -194,7 +194,7 @@ void func_002EFF58(void) {
     case 8:
         func_002EFD40(self);
         if (func_002F07B0(self)) {
-            func_001C9D38(0, 8, vec_with_word_x(0, 1));
+            fade_start(0, 8, vec_with_word_x(0, 1));
             self->state = 9;
         }
         func_002F54E8(self, 1);
@@ -262,7 +262,7 @@ void func_002EFF58(void) {
         func_002F26E8();
         break;
     case 13:
-        func_001C9F70();
+        fade_stop();
         func_002F9218(6);
         {
             /* matching device: the count is never used, but the loops that are left in the game show that something was calculated here. */

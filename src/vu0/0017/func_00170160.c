@@ -4,17 +4,18 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_002812C0(s128, s128, s128, f32);
-void func_00137AE0(s32, s32);
+#include "boss/boss_goriack.h"
+s32 effect_make_turned(s128, s128, s128, f32);
+void boss_sound_play(s32, s32);
 void func_00137CF8(s32, s128, s32, s32);
-s32 func_00137DE8(s32);
-s128 func_001383B8(s32);
-f32 func_00138518(s32);
-s128 func_00138B18(s32, s128);
+s32 boss_motion(s32);
+s128 boss_place(s32);
+f32 boss_player_distance(s32);
+s128 name_table_value(s32, s128);
 void func_0013D2C0(s32);
 void func_0013D2C8(s32);
-void func_0013D548(s32, s128);
-s128 func_0013E678(s32);
+void boss_effect_stop(s32, s128);
+s128 bs_place(s32);
 s128 func_0013E6B0(s32);
 void func_0013E710(s32, s128);
 void func_0013E718(s32, s128);
@@ -25,12 +26,12 @@ void func_0013ECF8(s32, f32, f32, f32, f32);
 void func_0013EDA0(s32);
 void func_0013EF50(s32, s128);
 void func_0013EFD8(s32);
-s128 func_0017C3B0(s128, s128);
-f32 func_0017C480(s128, s128);
-s128 func_0017C778(void);
+s128 direction_between_flat(s128, s128);
+f32 distance_between(s128, s128);
+s128 player_place(void);
 s128 func_0017CCA8(s128, s128, f32);
-void func_0017EA30(s128);
-s128 func_001B79C0(s32);
+void player_push(s128);
+s128 sound_play(s32);
 void func_0013EB08(s32, s128, f32, f32, f32, s32, s32, s32);
 extern s128 D_004F5440[];
 extern s128 D_004F5450[];
@@ -51,55 +52,55 @@ static inline s128 ahead2(s128 v, f32 z) {
     return v;
 }
 
-s32 func_00170160(s32 arg0) {
-    s32 self = arg0 + 0xD40;
-    s32 who = M2C_FIELD(arg0, s32 *, 0);
+s32 func_00170160(BossGoriack *arg0) {
+    s32 self = (s32) arg0 + 0xD40;
+    s32 who = arg0->unk0;
     s32 off;
     s128 at, way;
 
-    switch (M2C_FIELD(arg0, u32 *, 0x147C)) {
+    switch (M2C_FIELD((s32) arg0, u32 *, 0x147C)) {
     case 0:
     case 3:
         break;
     case 1:
-        if (func_00138518(who) >= 50.0f) {
-            at = func_0017C778();
-            at = vec_add(at, vec_scale(func_0017C3B0(func_0017C778(), func_001383B8(who)), 20.0f));
+        if (boss_player_distance(who) >= 50.0f) {
+            at = player_place();
+            at = vec_add(at, vec_scale(direction_between_flat(player_place(), boss_place(who)), 20.0f));
         } else {
-            at = func_0017C778();
-            at = vec_add(at, vec_scale(func_0017C3B0(func_001383B8(who), func_0017C778()), 20.0f));
+            at = player_place();
+            at = vec_add(at, vec_scale(direction_between_flat(boss_place(who), player_place()), 20.0f));
         }
         func_0013D2C0(who);
         func_0013EFD8(self);
         func_0013E710(self, (s128) 0);
         func_0013EB08(self, at, 4.0f, -0.1f, 0.0f, 0, 0, 1);
         func_0013ECF8(self, 2.8f, -0.2f, 0.0f, 0.0f);
-        func_00137CF8(who, M2C_FIELD(arg0, s128 *, 0x410), 1, 0xA);
+        func_00137CF8(who, arg0->unk410, 1, 0xA);
         func_0013E840(self, vec_with_z((s128) 0, 1.0f));
-        func_0013E718(self, func_0017C3B0(func_0013E678(self), func_0017C778()));
+        func_0013E718(self, direction_between_flat(bs_place(self), player_place()));
         off = random_below(2) != 0 ? 0x4F0 : 0x4F4;
-        func_00137AE0(who, M2C_FIELD(arg0 + off, s32 *, 0));
-        func_001B79C0(M2C_FIELD(arg0, s32 *, 0x59C));
-        M2C_FIELD(arg0, s32 *, 0x1478) = 1;
-        M2C_FIELD(arg0, s32 *, 0x147C)++;
+        boss_sound_play(who, M2C_FIELD((s32) arg0 + off, s32 *, 0));
+        sound_play(arg0->unk59C);
+        arg0->unk1478 = 1;
+        arg0->unk147C++;
         break;
     case 2:
         func_0013E848(self, func_0017CCA8(func_0013E6B0(self), vec_with_y((s128) 0, -1.0f), 0.05f));
-        if (low_float(prot3w(func_0013E678(self))) < 0.0f) {
+        if (low_float(prot3w(bs_place(self))) < 0.0f) {
             func_0013EDA0(self);
         }
         if (func_0013EBB8(self) == 0) {
             func_0013E848(self, up4((s128) 0, -1.0f));
-            M2C_FIELD(arg0, s32 *, 0x147C)++;
+            arg0->unk147C++;
         }
-        if (func_00137DE8(who) == 0) {
-            func_00137CF8(who, M2C_FIELD(arg0, s128 *, 0x420), -1, 0xA);
+        if (boss_motion(who) == 0) {
+            func_00137CF8(who, arg0->unk420, -1, 0xA);
         }
         break;
     case 4:
-        func_0013EB08(self, func_00138B18(who, D_004F5440[0]), 4.0f, 0.4f, 0.0f, 0, 0, 1);
+        func_0013EB08(self, name_table_value(who, D_004F5440[0]), 4.0f, 0.4f, 0.0f, 0, 0, 1);
         func_0013E718(self, vec_with_z((s128) 0, 1.0f));
-        M2C_FIELD(arg0, s32 *, 0x147C)++;
+        arg0->unk147C++;
         break;
     case 5:
         func_0013E848(self, func_0017CCA8(func_0013E6B0(self), ahead2((s128) 0, 1.0f), 0.1f));
@@ -108,17 +109,17 @@ s32 func_00170160(s32 arg0) {
             func_0013E848(self, vec_with_z((s128) 0, 1.0f));
             func_0013EF50(self, D_004F5450[0]);
             func_0013E710(self, (s128) 0);
-            func_0013D548(who, D_004F5460[0]);
-            func_002812C0(D_004F5470[0], func_0013E678(self), vec_with_x((s128) 0, 1.0f), 1.0f);
-            func_001B79C0(M2C_FIELD(arg0, s32 *, 0x5A0));
-            M2C_FIELD(arg0, s32 *, 0x1478) = 0;
-            M2C_FIELD(arg0, s32 *, 0x147C) = 0;
+            boss_effect_stop(who, D_004F5460[0]);
+            effect_make_turned(D_004F5470[0], bs_place(self), vec_with_x((s128) 0, 1.0f), 1.0f);
+            sound_play(arg0->unk5A0);
+            arg0->unk1478 = 0;
+            arg0->unk147C = 0;
         }
-        at = func_0013E678(self);
-        if (func_0017C480(at, func_0017C778()) < 10.0f) {
-            func_0017EA30(vec_scale(vec_with_z((s128) 0, 1.0f), 10.0f));
+        at = bs_place(self);
+        if (distance_between(at, player_place()) < 10.0f) {
+            player_push(vec_scale(vec_with_z((s128) 0, 1.0f), 10.0f));
         }
         break;
     }
-    return M2C_FIELD(arg0, s32 *, 0x147C);
+    return arg0->unk147C;
 }

@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -68,27 +69,27 @@ typedef struct {
 } Stage; /* size 0x30 */
 
 void func_001A4128(Monkeys *, s32);
-f32 func_00223368(void);
+f32 random_fraction(void);
 u32 func_00224490(s32, s32);
 void *func_00224510(u32);
 void func_002414A8(Menu *, u32, s128);
 void func_00241D70(Menu *, s32);
-Handle func_0024A150(void);
-void func_0026A560(Handle, s128);
+Handle window_none(void);
+void sprite_window_set_color(Handle, s128);
 void func_0026A5B0(Handle, s128, s32);
 void func_0026A688(Handle, s128);
 void func_0026A8B0(Handle, s128);
 void func_0026AA20(Handle, s128);
 void func_0026ABF8(Handle, s128);
-Handle func_0026AC68(void *, u16, u16, u16, u16);
-Handle func_0026B108(void *);
+Handle sprite_window_make(void *, u16, u16, u16, u16);
+Handle sprite_window_make_picture(void *);
 Handle func_0026B148(void *, s128);
 Handle func_0026B1A0(Handle);
-void func_0026B3B8(Handle, s128);
+void sprite_window_set_place(Handle, s128);
 void func_0026B490(Handle);
 void func_0026B508(Handle);
 void func_0026B578(Handle, s128);
-void func_0026B630(Handle, f32);
+void sprite_window_set_depth(Handle, f32);
 void func_0026B918(Handle, s32);
 extern Stage D_003AF9F8[];
 extern s128 D_0048C6E0[];
@@ -114,7 +115,7 @@ void func_00241E00(Menu *self) {
     self->unk20 = 0;
     self->unk784 = 0;
     self->unk780 = 1.3f;
-    func_001A4128(&list, D_003B20A0.unk78);
+    func_001A4128(&list, D_003B20A0.stage);
     self->unk78 = 7.0f;
     self->unk74 = 7.0f;
     self->unk7C = self->unk80 = 0.0f;
@@ -122,80 +123,80 @@ void func_00241E00(Menu *self) {
     func_00241D70(self, 1);
     self->unk1C = -1;
     func_002414A8(self, 0, vec_words(0, 0, 0, 0));
-    name = D_003AF9F8[D_003B20A0.unk78].name;
+    name = D_003AF9F8[D_003B20A0.stage].name;
     if (name == 0) {
-        self->unk750 = func_0026AC68(D_00519D40, 0, 0, 0x20, 0x20);
+        self->unk750 = sprite_window_make(D_00519D40, 0, 0, 0x20, 0x20);
         func_0026A5B0(self->unk750, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 0);
     } else {
-        self->unk750 = func_0026AC68(name, 0, 0, 0x100, 0x20);
+        self->unk750 = sprite_window_make(name, 0, 0, 0x100, 0x20);
     }
-    func_0026B3B8(self->unk750, vec_set(0.3730469f, 0.12272727f, 0.0f, 0.0f));
-    func_0026A560(self->unk750, color_set(128.0f, 128.0f, 128.0f, 0.0f));
-    func_0026B630(self->unk750, 3000.0f);
+    sprite_window_set_place(self->unk750, vec_set(0.3730469f, 0.12272727f, 0.0f, 0.0f));
+    sprite_window_set_color(self->unk750, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    sprite_window_set_depth(self->unk750, 3000.0f);
     func_0026ABF8(self->unk750, unit_w());
     func_0026B508(self->unk750);
-    self->unkA0 = func_0026AC68(D_00519D40, 0x30, 0x30, 0x30, 0x30);
-    self->choices[0] = func_0026AC68(D_00519D50, 0, 0x40, 0x100, 0x20);
+    self->unkA0 = sprite_window_make(D_00519D40, 0x30, 0x30, 0x30, 0x30);
+    self->choices[0] = sprite_window_make(D_00519D50, 0, 0x40, 0x100, 0x20);
     func_0026B508(self->choices[0]);
-    self->choices[1] = func_0026AC68(D_00519D50, 0, 0x20, 0x100, 0x20);
+    self->choices[1] = sprite_window_make(D_00519D50, 0, 0x20, 0x100, 0x20);
     func_0026B508(self->choices[1]);
-    self->choices[2] = func_0026AC68(D_00519D50, 0, 0x60, 0x100, 0x20);
+    self->choices[2] = sprite_window_make(D_00519D50, 0, 0x60, 0x100, 0x20);
     func_0026B508(self->choices[2]);
-    self->choices[3] = func_0026AC68(D_00519D50, 0, 0, 0x100, 0x20);
+    self->choices[3] = sprite_window_make(D_00519D50, 0, 0, 0x100, 0x20);
     func_0026B508(self->choices[3]);
-    self->unk100 = func_0026B108(func_00224510(0x51));
-    func_0026B3B8(self->unk100, vec_set(-0.825f, 0.315f, 0.0f, 0.0f));
-    func_0026A560(self->unk100, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    self->unk100 = sprite_window_make_picture(func_00224510(0x51));
+    sprite_window_set_place(self->unk100, vec_set(-0.825f, 0.315f, 0.0f, 0.0f));
+    sprite_window_set_color(self->unk100, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B490(self->unk100);
     func_0026B508(self->unk100);
-    self->unk110 = func_0026B108(func_00224510(0x52));
-    func_0026B3B8(self->unk110, vec_set(1.4f, 0.564999f, 0.0f, 0.0f));
-    func_0026A560(self->unk110, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    self->unk110 = sprite_window_make_picture(func_00224510(0x52));
+    sprite_window_set_place(self->unk110, vec_set(1.4f, 0.564999f, 0.0f, 0.0f));
+    sprite_window_set_color(self->unk110, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B490(self->unk110);
     func_0026B508(self->unk110);
-    self->unk120 = func_0026AC68(D_00519D60, 0, 0, 0x80, 0x20);
-    func_0026B3B8(self->unk120, vec_set(0.5f, 0.455f, 0.0f, 0.0f));
-    func_0026A560(self->unk120, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    self->unk120 = sprite_window_make(D_00519D60, 0, 0, 0x80, 0x20);
+    sprite_window_set_place(self->unk120, vec_set(0.5f, 0.455f, 0.0f, 0.0f));
+    sprite_window_set_color(self->unk120, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B508(self->unk120);
     step = row_step();
-    self->unk130 = func_0026AC68(D_00519D60, 0, 0x20, 0x80, 0x20);
-    func_0026B3B8(self->unk130, vec_set(0.5f, step + 0.455f, 0.0f, 0.0f));
-    func_0026A560(self->unk130, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    self->unk130 = sprite_window_make(D_00519D60, 0, 0x20, 0x80, 0x20);
+    sprite_window_set_place(self->unk130, vec_set(0.5f, step + 0.455f, 0.0f, 0.0f));
+    sprite_window_set_color(self->unk130, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B508(self->unk130);
-    self->unk140 = func_0026AC68(D_00519D60, 0, 0x40, 0x80, 0x20);
-    func_0026B3B8(self->unk140, vec_set(0.5f, step * 2.0f + 0.455f, 0.0f, 0.0f));
-    func_0026A560(self->unk140, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    self->unk140 = sprite_window_make(D_00519D60, 0, 0x40, 0x80, 0x20);
+    sprite_window_set_place(self->unk140, vec_set(0.5f, step * 2.0f + 0.455f, 0.0f, 0.0f));
+    sprite_window_set_color(self->unk140, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B508(self->unk140);
-    if (D_003B20A0.unk78 == 1) {
+    if (D_003B20A0.stage == 1) {
         self->unk150 = func_0026B148(D_00519D70, vec_words(0, 0, 0x100, 0x40));
     } else {
         self->unk150 = func_0026B148(D_00519D80, vec_words(0, 0, 0x100, 0x40));
     }
-    func_0026B3B8(self->unk150, vec_set(0.5f, 0.225f, 0.0f, 0.0f));
-    func_0026A560(self->unk150, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    sprite_window_set_place(self->unk150, vec_set(0.5f, 0.225f, 0.0f, 0.0f));
+    sprite_window_set_color(self->unk150, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B508(self->unk150);
     {
         s32 i;
 
         for (i = 0; i < 10; i++) {
-            self->digits[i] = func_0026AC68(D_00519D90, i % 5 * 0x60, i / 5 * 0x60, 0x60, 0x60);
+            self->digits[i] = sprite_window_make(D_00519D90, i % 5 * 0x60, i / 5 * 0x60, 0x60, 0x60);
             func_0026B508(self->digits[i]);
         }
     }
     self->unk200 = func_0026B148(D_00519DA0, vec_words(0x1B8, 0, 0x1EF, 0x30));
-    self->unk210 = self->unk220 = func_0024A150();
+    self->unk210 = self->unk220 = window_none();
     if (self->unk988 == 0) {
-        self->unk230 = func_0026B108(func_00224510(0x55));
+        self->unk230 = sprite_window_make_picture(func_00224510(0x55));
     } else {
-        self->unk230 = func_0026B108(func_00224510(0x54));
+        self->unk230 = sprite_window_make_picture(func_00224510(0x54));
     }
     func_0026A5B0(self->unk230, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 0);
     func_0026B578(self->unk230, vec_set(1.0f, 1.0f, 0.0f, 0.0f));
-    func_0026B630(self->unk230, 3030.0f);
-    func_0026B3B8(self->unk230, vec_set(-0.355f, 0.94f, 0.0f, 0.0f));
+    sprite_window_set_depth(self->unk230, 3030.0f);
+    sprite_window_set_place(self->unk230, vec_set(-0.355f, 0.94f, 0.0f, 0.0f));
     self->unk240 = func_0026B148(D_00519DB0, vec_words(0, 0, 0x30, 0x30));
-    func_0026B3B8(self->unk240, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
-    func_0026B630(self->unk240, 2.0f);
+    sprite_window_set_place(self->unk240, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+    sprite_window_set_depth(self->unk240, 2.0f);
     func_0026B490(self->unk240);
     self->unk250 = func_0026B148(D_00519DC0, vec_words(0x38, 0x1C, 0x54, 0x38));
     self->total = list.total;
@@ -203,19 +204,19 @@ void func_00241E00(Menu *self) {
     if (self->total < 0) {
         self->total = 0;
     }
-    self->tens = func_0026AC68(D_00519D90, number % 5 * 0x60, number / 5 * 0x60, 0x60, 0x60);
-    func_0026B3B8(self->tens, vec_set(0.27f, 0.56499994f, 0.0f, 0.0f));
+    self->tens = sprite_window_make(D_00519D90, number % 5 * 0x60, number / 5 * 0x60, 0x60, 0x60);
+    sprite_window_set_place(self->tens, vec_set(0.27f, 0.56499994f, 0.0f, 0.0f));
     func_0026B578(self->tens, D_0048C6E0[0]);
-    func_0026A560(self->tens, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+    sprite_window_set_color(self->tens, color_set(128.0f, 128.0f, 128.0f, 0.0f));
     func_0026B508(self->tens);
     {
         s32 number = self->total / 10;
-        Handle picture = func_0026AC68(D_00519D90, number % 5 * 0x60, number / 5 * 0x60, 0x60, 0x60);
+        Handle picture = sprite_window_make(D_00519D90, number % 5 * 0x60, number / 5 * 0x60, 0x60, 0x60);
 
         self->ones = picture;
-        func_0026B3B8(self->ones, vec_set(D_005355AC + 0.27f, 0.56499994f, 0.0f, 0.0f));
+        sprite_window_set_place(self->ones, vec_set(D_005355AC + 0.27f, 0.56499994f, 0.0f, 0.0f));
         func_0026B578(self->ones, D_0048C6E0[0]);
-        func_0026A560(self->ones, color_set(128.0f, 128.0f, 128.0f, 0.0f));
+        sprite_window_set_color(self->ones, color_set(128.0f, 128.0f, 128.0f, 0.0f));
         func_0026B508(self->ones);
     }
     {
@@ -223,31 +224,31 @@ void func_00241E00(Menu *self) {
         Handle mark0, mark1, mark2, mark4, mark3, mark6, mark5, mark8, mark7, mark9, mark10;
         s32 i;
 
-        mark0 = func_0026AC68(D_00519B80, 0x60, 0x0, 0x60, 0x60);
+        mark0 = sprite_window_make(D_00519B80, 0x60, 0x0, 0x60, 0x60);
         self->marks[0] = mark0;
-        mark1 = func_0026AC68(D_00519B80, 0x0, 0x0, 0x60, 0x60);
+        mark1 = sprite_window_make(D_00519B80, 0x0, 0x0, 0x60, 0x60);
         self->marks[1] = mark1;
-        mark2 = func_0026AC68(D_00519B80, 0xC0, 0x0, 0x60, 0x60);
+        mark2 = sprite_window_make(D_00519B80, 0xC0, 0x0, 0x60, 0x60);
         self->marks[2] = mark2;
-        mark4 = func_0026AC68(D_00519B80, 0x180, 0x0, 0x60, 0x60);
+        mark4 = sprite_window_make(D_00519B80, 0x180, 0x0, 0x60, 0x60);
         self->marks[4] = mark4;
-        mark3 = func_0026AC68(D_00519B80, 0x120, 0x0, 0x60, 0x60);
+        mark3 = sprite_window_make(D_00519B80, 0x120, 0x0, 0x60, 0x60);
         self->marks[3] = mark3;
-        mark6 = func_0026AC68(D_00519B80, 0x60, 0x60, 0x60, 0x60);
+        mark6 = sprite_window_make(D_00519B80, 0x60, 0x60, 0x60, 0x60);
         self->marks[6] = mark6;
-        mark5 = func_0026AC68(D_00519B80, 0x0, 0x60, 0x60, 0x60);
+        mark5 = sprite_window_make(D_00519B80, 0x0, 0x60, 0x60, 0x60);
         self->marks[5] = mark5;
-        mark8 = func_0026AC68(D_00519B80, 0x120, 0x60, 0x60, 0x60);
+        mark8 = sprite_window_make(D_00519B80, 0x120, 0x60, 0x60, 0x60);
         self->marks[8] = mark8;
-        mark7 = func_0026AC68(D_00519B80, 0xC0, 0x60, 0x60, 0x60);
+        mark7 = sprite_window_make(D_00519B80, 0xC0, 0x60, 0x60, 0x60);
         self->marks[7] = mark7;
-        mark9 = func_0026AC68(D_00519B80, 0x180, 0x60, 0x60, 0x60);
+        mark9 = sprite_window_make(D_00519B80, 0x180, 0x60, 0x60, 0x60);
         self->marks[9] = mark9;
-        mark10 = func_0026AC68(D_00519B90, 0, 0, 0x60, 0x60);
+        mark10 = sprite_window_make(D_00519B90, 0, 0, 0x60, 0x60);
         self->marks[10] = mark10;
         for (i = 0; i < 11; i++) {
             func_0026B508(self->marks[i]);
-            func_0026B630(self->marks[i], 3.0f);
+            sprite_window_set_depth(self->marks[i], 3.0f);
         }
     }
     self->count = list.count;
@@ -310,23 +311,23 @@ void func_00241E00(Menu *self) {
                 picture = 0x36;
                 break;
             }
-            row = func_0026B108(func_00224510(picture));
+            row = sprite_window_make_picture(func_00224510(picture));
             self->rows[i] = row;
             func_0026B578(self->rows[i], vec_set(0.9f, 0.9f, 0.0f, 0.0f));
             func_0026AA20(self->rows[i], color_set(128.0f, 128.0f, 128.0f, 0.0f));
-            func_0026B3B8(self->rows[i], vec_set(-0.5f, 0.5f, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[i], vec_set(-0.5f, 0.5f, 0.0f, 0.0f));
             func_0026B508(self->rows[i]);
             func_0026A8B0(self->rows[i], vec_set(0.0f, 0.008f, 0.0f, 0.0f));
-            func_0026B630(self->rows[i], number * 2.0f + 10.0f);
-            self->swings[i].phase = func_00223368() * 6.2831851f;
-            self->swings[i].speed = func_00223368() * 0.062831842f + 0.031415921f;
+            sprite_window_set_depth(self->rows[i], number * 2.0f + 10.0f);
+            self->swings[i].phase = random_fraction() * 6.2831851f;
+            self->swings[i].speed = random_fraction() * 0.062831842f + 0.031415921f;
             self->swings[i].x = self->swings[i].y = 0.0f;
             if (list.monkeys[i].caught) {
                 Handle copy = func_0026B1A0(self->rows[i]);
 
                 self->pictures[i] = copy;
                 func_0026B918(self->pictures[i], func_00224510(0x53));
-                func_0026B630(self->pictures[i], 6.0f);
+                sprite_window_set_depth(self->pictures[i], 6.0f);
             }
         }
     }
@@ -334,13 +335,13 @@ void func_00241E00(Menu *self) {
         s32 i;
 
         for (i = 0; i < 2; i++) {
-            Handle cursor = func_0024A150();
+            Handle cursor = window_none();
 
-            self->cursors[i] = cursor = func_0026B108(func_00224490(0xE, i));
+            self->cursors[i] = cursor = sprite_window_make_picture(func_00224490(0xE, i));
             func_0026B508(cursor);
-            func_0026B3B8(cursor, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-            func_0026A560(cursor, color_set(128.0f, 128.0f, 128.0f, 128.0f));
-            func_0026B630(cursor, 2.0f);
+            sprite_window_set_place(cursor, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+            sprite_window_set_color(cursor, color_set(128.0f, 128.0f, 128.0f, 128.0f));
+            sprite_window_set_depth(cursor, 2.0f);
             func_0026A688(cursor, vec_set(0.10f, 0.2f, 0.10f, 0.10f));
             func_0026A5B0(self->cursors[i], vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
         }

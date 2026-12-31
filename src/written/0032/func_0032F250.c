@@ -3,9 +3,9 @@
 #include "mmi.h"
 #include "float_minmax.h"
 
-f32 func_001A2D50(f32);
-s32 func_001B79C0(s32);
-void func_0026CAD8(void *, s128);
+f32 float_atan(f32);
+s32 sound_play(s32);
+void timer_window_set_color(void *, s128);
 s32 func_0032F168(s32);
 s32 func_0032F328(s32);
 void func_00330A10(void *);
@@ -70,7 +70,7 @@ s128 func_0032F758(void) {
                 if (z < 0.0f)
                     angle = -1.5707963f;
             } else {
-                angle = func_001A2D50(z / x);
+                angle = float_atan(z / x);
                 if (x < 0.0f) {
                     if (z < 0.0f)
                         angle += -3.1415926f;
@@ -107,7 +107,7 @@ s128 func_0032F758(void) {
                 S.offset = delta;
                 S.selected = (S.count + S.selected - delta) % S.count;
                 flags |= 1;
-                func_001B79C0(22);
+                sound_play(22);
                 S.timer = 0.0f;
                 G->cursor = 0;
             }
@@ -125,7 +125,7 @@ s128 func_0032F758(void) {
         if (func_0032F358(S.selected) <= 0) {
             result = func_0032F250(S.selected);
         } else {
-            func_001B79C0(24);
+            sound_play(24);
             result = -1;
         }
         S.alternate = 0;
@@ -136,7 +136,7 @@ s128 func_0032F758(void) {
         } else {
             result = -1;
             S.alternate = 0;
-            func_001B79C0(24);
+            sound_play(24);
         }
     } else if (PAD.pressed & 0x9000) {
         S.alternate = 0;
@@ -146,6 +146,6 @@ s128 func_0032F758(void) {
     if (S.flags & 1)
         func_00330A10(G);
     else
-        func_0026CAD8(D_005E0E50, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+        timer_window_set_color(D_005E0E50, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
     return vec_words(flags, result, S.selected, D_004DDA10[S.selected][0]);
 }

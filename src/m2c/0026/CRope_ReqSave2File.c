@@ -1,13 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A2128();
-M2C_UNK func_00249F10();
-s32 func_00249FA0();
-M2C_UNK func_00394048();
-s32 func_003A0AF8();
-M2C_UNK func_003A0D80();
-M2C_UNK func_003A13A8();
+s32 disc_path();
+M2C_UNK window_exists();
+s32 win_memory_checked();
+M2C_UNK sprintf();
+s32 sceOpen();
+M2C_UNK sceClose();
+M2C_UNK sceWrite();
 extern M2C_UNK D_0051AE40[];
 extern M2C_UNK D_0051B9F0[];
 extern M2C_UNK D_0051C478[];
@@ -21,11 +21,11 @@ void CRope_ReqSave2File(s32 arg0) {
     s32 temp_v0;
 
     temp_s0 = arg0 + 0xA0;
-    func_00249F10(temp_s0);
-    temp_s1 = func_00249FA0(temp_s0, (void *)D_0051B9F0, 0x2B78, (void *)D_0051C478);
-    func_00394048(sp, (void *)D_0051C490);
-    func_00394048((sp + 0x80), (void *)D_005356C8, (void *)D_0051AE40, sp);
-    temp_v0 = func_003A0AF8(func_001A2128((sp + 0x80)), 0x202);
-    func_003A13A8(temp_v0, temp_s1, 0x476B0);
-    func_003A0D80(temp_v0);
+    window_exists(temp_s0);
+    temp_s1 = win_memory_checked(temp_s0, (void *)D_0051B9F0, 0x2B78, (void *)D_0051C478);
+    sprintf(sp, (void *)D_0051C490);
+    sprintf((sp + 0x80), (void *)D_005356C8, (void *)D_0051AE40, sp);
+    temp_v0 = sceOpen(disc_path((sp + 0x80)), 0x202);
+    sceWrite(temp_v0, temp_s1, 0x476B0);
+    sceClose(temp_v0);
 }

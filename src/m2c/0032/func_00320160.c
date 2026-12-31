@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-#include "globals/D_003B20A0.h"
+#include "game.h"
 
 s32 func_0031EE88(void);
 
@@ -17,10 +17,10 @@ static inline void send_all(s32 message) {
 }
 
 void func_00320160(void) {
-    if (D_003B20A0.flags == 0 && func_0031EE88() == 0) {
+    if (D_003B20A0.pause == 0 && func_0031EE88() == 0) {
         send_all(3);
     }
-    if (D_003B20A0.flags == 0 && func_0031EE88() == 0) {
+    if (D_003B20A0.pause == 0 && func_0031EE88() == 0) {
         send_all(7);
     }
     send_all(4);

@@ -1,7 +1,7 @@
 #include "sound_sequences.h"
 
 /* matching device: the track lookup only computes the address of the selected entry. */
-Track *func_00378A30(int) __attribute__((pure));
+Track *snd_track(int) __attribute__((pure));
 int func_0037D438(int arg, int program, int note)
 {
     int bank = arg & 0x7f;
@@ -10,12 +10,12 @@ int func_0037D438(int arg, int program, int note)
     int i;
     if ((u32)(bank - 1) >= 127 || program < 0 || program > 127 || note < 0 || note > 127)
         goto end;
-    t = func_00378A30(0);
+    t = snd_track(0);
     for (i = 0; i < 48; ++i, ++t) {
         t->flags |= 0x2000;
         if (!(t->flags & 15)) {
-            SoundState *state = func_00378A58();
-            Bank *b = func_00378A68(bank);
+            SoundState *state = snd_state();
+            Bank *b = snd_bank(bank);
             BankHeader *h = b->header;
             u16 *table = h->table;
             unsigned start;

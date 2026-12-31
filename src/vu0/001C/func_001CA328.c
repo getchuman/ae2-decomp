@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
 extern VecUnion D_003B2164[];
 extern s64 D_003ED490[];
@@ -10,7 +11,7 @@ extern s64 D_003ED490[];
 void func_001CA328(f32 fparg0) {
     Sprite *temp_v0;
 
-    temp_v0 = func_0018A3F8(0);
+    temp_v0 = sprite_new(0);
     temp_v0->unk4 = 1;
     temp_v0->unk8 = 0x200;
     temp_v0->unkC = -1;

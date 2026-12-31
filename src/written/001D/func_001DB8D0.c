@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-void func_001B2708(s32, s128);
+void table_remove(s32, s128);
 
 typedef struct Node {
     struct Node *next;
@@ -15,7 +15,7 @@ extern s32 D_00536558;
 void func_001DB8D0(Node *item) {
     Node *prev;
 
-    func_001B2708(D_00536558, item->key);
+    table_remove(D_00536558, item->key);
     if (D_00536554 == item) {
         D_00536554 = item->next;
     } else {

@@ -27,10 +27,10 @@ typedef struct {
     s32 unk10, unk14, unk18, unk1C;
 } Pad;
 
-s128 func_0020BE98(s128, s128, s128);
-void *func_00223810(s32);
-s32 func_00249F10(Handle);
-void func_00228838(Handle, s128);
+s128 dvt_send_read_value(s128, s128, s128);
+void *pad_data(s32);
+s32 window_exists(Handle);
+void point_send_set_pos(Handle, s128);
 s32 func_002284D0(Handle);
 void func_00222BC8(s32, u16);
 s16 func_00228510(Handle);
@@ -50,7 +50,7 @@ extern s128 D_0051C870[];
 extern s32 D_00535754;
 extern f32 D_00535758;
 
-void func_00228B40(Handle);
+void point_kill(Handle);
 
 void func_00263EE8(Row *self) {
     self->shift = -40.0f;
@@ -62,8 +62,8 @@ void func_00263EF8(Row *self) {
 
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 0x100; j++) {
-            if (func_00249F10(self->signs[i][j]) == 1) {
-                func_00228B40(self->signs[i][j]);
+            if (window_exists(self->signs[i][j]) == 1) {
+                point_kill(self->signs[i][j]);
             }
         }
     }
@@ -78,20 +78,20 @@ void func_00263F80(Row *self) {
 
     way.v = vec_normalize(vec_sub(self->to.v, self->from.v));
     if (self->state == 336) {
-        self->speed.v = func_0020BE98(D_0051C7C0[0], D_0051C7D0[0], unit_w());
+        self->speed.v = dvt_send_read_value(D_0051C7C0[0], D_0051C7D0[0], unit_w());
         if (D_00535754 != 0) {
             self->shift += self->speed.f[0];
-            if (((Pad *) func_00223810(0))->unk10 >= 2 || ((Pad *) func_00223810(0))->unk14 >= 2 || ((Pad *) func_00223810(0))->unk1C >= 2 || ((Pad *) func_00223810(0))->unk18 >= 2) {
+            if (((Pad *) pad_data(0))->unk10 >= 2 || ((Pad *) pad_data(0))->unk14 >= 2 || ((Pad *) pad_data(0))->unk1C >= 2 || ((Pad *) pad_data(0))->unk18 >= 2) {
                 self->shift += self->speed.f[0] * 20.0f;
             }
         }
     }
     pos.v = vec_add(self->from.v, vec_scale(way.v, self->shift));
-    a.v = func_0020BE98(D_0051C7E0[0], D_0051C7F0[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
-    b.v = func_0020BE98(D_0051C800[0], D_0051C810[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
-    c.v = func_0020BE98(D_0051C820[0], D_0051C830[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
-    d.v = func_0020BE98(D_0051C840[0], D_0051C850[0], unit_w());
-    lead.v = func_0020BE98(D_0051C860[0], D_0051C870[0], unit_w());
+    a.v = dvt_send_read_value(D_0051C7E0[0], D_0051C7F0[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
+    b.v = dvt_send_read_value(D_0051C800[0], D_0051C810[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
+    c.v = dvt_send_read_value(D_0051C820[0], D_0051C830[0], vec_set(1.0f, 1.0f, 1.0f, 1.0f));
+    d.v = dvt_send_read_value(D_0051C840[0], D_0051C850[0], unit_w());
+    lead.v = dvt_send_read_value(D_0051C860[0], D_0051C870[0], unit_w());
     widths[0] = a.f[0];
     widths[1] = a.f[1];
     widths[2] = a.f[2];
@@ -105,19 +105,19 @@ void func_00263F80(Row *self) {
         f32 width = 1.0f;
         s32 single;
 
-        func_00249F10(self->signs[1][i]);
+        window_exists(self->signs[1][i]);
         single = 0;
-        if (func_00249F10(self->signs[0][i])) {
+        if (window_exists(self->signs[0][i])) {
             single = 1;
         }
         if (single) {
-            func_00228838(self->signs[0][i], d.v);
+            point_send_set_pos(self->signs[0][i], d.v);
         }
         if (!(pos.f[0] < self->to.f[0] - 100.0f) && !(pos.f[0] > self->from.f[0] + 100.0f)) {
             shown = 1;
         }
         for (j = 0; j < 3; j++) {
-            if (func_00249F10(self->signs[j][i])) {
+            if (window_exists(self->signs[j][i])) {
                 func_00222BC8(func_002284D0(self->signs[j][i]), shown);
             }
         }
@@ -125,7 +125,7 @@ void func_00263F80(Row *self) {
             s32 kind = func_00228510(self->signs[0][i]);
 
             width = widths[(u32) kind < 8 ? kind : 7];
-        } else if (func_00249F10(self->signs[2][i])) {
+        } else if (window_exists(self->signs[2][i])) {
             s32 kind = func_00228510(self->signs[2][i]);
 
             switch (kind) {
@@ -156,12 +156,12 @@ void func_00263F80(Row *self) {
         if (i == self->count - 1) {
             pos.f[0] += low_float(prot3w(lead.v));
         }
-        func_00228838(self->signs[1][i], pos.v);
+        point_send_set_pos(self->signs[1][i], pos.v);
         pos.v = vec_sub(pos.v, vec_scale(way.v, self->spacing * width));
     }
     for (k = 0; k < self->count; k++) {
         for (j = 0; j < 2; j++) {
-            if (func_00249F10(self->signs[j][k])) {
+            if (window_exists(self->signs[j][k])) {
                 if (j == 0) {
                     func_00228670(self->signs[j][k], D_00535758);
                 } else {

@@ -36,15 +36,15 @@ typedef struct {
     s32 pad[3];
 } List;
 
-Sprite *func_0018A3F8(s32);
-s32 func_00192708(void);
-s32 func_001A3868(s32, char *, s32);
+Sprite *sprite_new(s32);
+s32 pack_heap(void);
+s32 heap_alloc(s32, char *, s32);
 void func_001A4128(List *, s32);
 s32 func_001A4198(s32);
-s128 func_001A41B0(s32);
+s128 name_from_text(s32);
 s32 func_001C6808(s32);
 Picture *func_00224510(s32);
-s32 func_0034BE40(s128);
+s32 texture_find(s128);
 extern char D_004FB240[];
 extern Scene D_0053EE00[];
 extern Icon *D_0053643C;
@@ -63,14 +63,14 @@ void func_001B2FC8(s32 arg0) {
     s32 i;
     s32 order;
 
-    icon = D_0053643C = (Icon *) func_001A3868(0xA00, D_004FB240, func_00192708());
+    icon = D_0053643C = (Icon *) heap_alloc(0xA00, D_004FB240, pack_heap());
     func_001A4128(&list, D_0053EE00[0].id);
     i = 0;
     if (list.count > 0) {
         order = 32;
         do {
             if (list.entries[i].unk4 != 0) {
-                Sprite *sprite = func_0018A3F8(0);
+                Sprite *sprite = sprite_new(0);
                 Picture *picture;
                 s32 row, column;
 
@@ -99,7 +99,7 @@ void func_001B2FC8(s32 arg0) {
                     icon->x = x + 1.0f;
                 }
                 picture = func_00224510(func_001A4198(list.entries[i].unk0));
-                sprite->unkC = func_0034BE40(func_001A41B0(picture->unk0));
+                sprite->unkC = texture_find(name_from_text(picture->unk0));
                 sprite->unk4 = -1;
                 ((VecUnion *) &sprite->unk10)->v = vec_set(icon->x, icon->y, 0.0f, 0.0f);
                 if (func_001C6808(D_0053EE00[0].id)) {

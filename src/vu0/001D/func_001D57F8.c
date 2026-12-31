@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 
-s128 func_00351848(s32, s32, s128);
+s128 light_set_value(s32, s32, s128);
 extern s32 D_00536508;
 extern s32 D_0053650C;
 
@@ -57,7 +57,7 @@ void func_001D57F8(void) {
                             }
                         }
                         if (var_f1 >= 0.0f) {
-                            func_00351848(M2C_FIELD(temp_a3, s32 *, 0x18), 1, vec_scale(M2C_FIELD(temp_s0, s128 *, 0x10), var_f1));
+                            light_set_value(M2C_FIELD(temp_a3, s32 *, 0x18), 1, vec_scale(M2C_FIELD(temp_s0, s128 *, 0x10), var_f1));
                         }
                     }
                     var_s2 += 1;

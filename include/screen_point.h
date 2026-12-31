@@ -66,7 +66,7 @@ static inline s32 screen_point_project(s128 *fixed) {
     return clip;
 }
 
-/* The pixel in x and y, or (0, 0) for a position outside the view. func_00227EB0, func_002526A8 */
+/* The pixel in x and y, or (0, 0) for a position outside the view. point_update, func_002526A8 */
 static inline s128 screen_point(s128 p) {
     VecInts fixed, out;
     s32 clip;

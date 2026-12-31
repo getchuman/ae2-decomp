@@ -48,8 +48,8 @@ typedef struct {
     Spot spots[32];
 } World;
 
-Pressed *func_00223810(s32);
-void func_00223480(char *, ...);
+Pressed *pad_data(s32);
+void debug_printf(char *, ...);
 s128 func_0024F548(s128);
 void func_00259580(List *, void *, s32, f32, f32);
 void func_002595A8(List *, f32, f32);
@@ -75,17 +75,17 @@ void func_00259F58(Menu *self) {
         VecInts point;
         VecInts at;
 
-        if (func_00223810(0)->left == 1 || func_00223810(0)->left > 10) {
+        if (pad_data(0)->left == 1 || pad_data(0)->left > 10) {
             self->index -= self->index > 0;
-        } else if (func_00223810(0)->right == 1 || func_00223810(0)->right > 10) {
+        } else if (pad_data(0)->right == 1 || pad_data(0)->right > 10) {
             self->index += self->index < 31;
         }
         at.v = D_0048E300.spots[self->index].at;
         point.v = screen_point_any(func_0024F548(at.v));
         if (self->timer >= 6) {
-            if (func_00223810(0)->unk1C == 1) {
+            if (pad_data(0)->unk1C == 1) {
                 func_00259760(self, 0);
-            } else if (func_00223810(0)->unk14 == 1) {
+            } else if (pad_data(0)->unk14 == 1) {
                 self->mode = 105;
                 func_00259580(&self->actions, D_0048D608, 5, 200.0f, 100.0f);
             }
@@ -117,7 +117,7 @@ void func_00259F58(Menu *self) {
             self->mode = 103;
             break;
         }
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->mode = 103;
         }
         break;
@@ -136,10 +136,10 @@ void func_00259F58(Menu *self) {
         s32 left, right, up, down;
         VecInts move;
 
-        left = func_00223810(0)->left;
-        right = func_00223810(0)->right;
-        up = func_00223810(0)->up;
-        down = func_00223810(0)->down;
+        left = pad_data(0)->left;
+        right = pad_data(0)->right;
+        up = pad_data(0)->up;
+        down = pad_data(0)->down;
         move.v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         if (left == 1 || left > 10) {
             move.v = vec_add(move.v, vec_set(-step, 0.0f, 0.0f, 0.0f));
@@ -154,7 +154,7 @@ void func_00259F58(Menu *self) {
             move.v = vec_add(move.v, vec_set(0.0f, -step, 0.0f, 0.0f));
         }
         D_0048E300.spots[self->index].at = vec_add(*place, move.v);
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->mode = 105;
         }
     }
@@ -187,18 +187,18 @@ void func_00259F58(Menu *self) {
     case 121: {
         Spot *spot = &D_004C9470[self->index];
 
-        if (func_00223810(0)->left > 0) {
+        if (pad_data(0)->left > 0) {
             spot->radius -= 1.0f;
             if (spot->radius < 1.0f) {
                 spot->radius = 1.0f;
             }
-        } else if (func_00223810(0)->right > 0) {
+        } else if (pad_data(0)->right > 0) {
             spot->radius += 1.0f;
             if (spot->radius > 50.0f) {
                 spot->radius = 50.0f;
             }
         }
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->mode = 105;
         }
         break;
@@ -207,25 +207,25 @@ void func_00259F58(Menu *self) {
         Spot *spot = &D_004C9470[self->index];
         f32 step;
 
-        if (func_00223810(0)->left > 0) {
+        if (pad_data(0)->left > 0) {
             spot->camera.f[0] -= 1.0f;
-        } else if (func_00223810(0)->right > 0) {
+        } else if (pad_data(0)->right > 0) {
             spot->camera.f[0] += 1.0f;
         }
-        if (func_00223810(0)->up > 0) {
+        if (pad_data(0)->up > 0) {
             spot->camera.f[1] += 1.0f;
-        } else if (func_00223810(0)->down > 0) {
+        } else if (pad_data(0)->down > 0) {
             spot->camera.f[1] -= 1.0f;
         }
         step = 0.0f;
-        if (func_00223810(0)->unk44 > 0) {
+        if (pad_data(0)->unk44 > 0) {
             step = 1.0f;
-        } else if (func_00223810(0)->unk40 > 0) {
+        } else if (pad_data(0)->unk40 > 0) {
             step = -1.0f;
         }
         spot->camera.f[2] += step;
-        func_00223480(D_0051B860, spot->camera.f[2]);
-        if (func_00223810(0)->unk1C == 1) {
+        debug_printf(D_0051B860, spot->camera.f[2]);
+        if (pad_data(0)->unk1C == 1) {
             self->mode = 105;
         }
         break;

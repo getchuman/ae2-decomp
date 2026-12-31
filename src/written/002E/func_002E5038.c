@@ -4,9 +4,9 @@
 #include "mmi.h"
 #include "vu0.h"
 
-f32 func_001A2C40(f32);
-s128 func_001B79C0(s32);
-s32 func_00281290(s128, s128);
+f32 float_cos(f32);
+s128 sound_play(s32);
+s32 effect_make(s128, s128);
 void func_002EA278(s32, s32);
 void func_002EA358(s32);
 void func_002EA360(s32, s32);
@@ -47,8 +47,8 @@ s32 func_002E5038(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(owner, s32 *, 0x88) = (s32) (M2C_FIELD(owner, s32 *, 0x88) & ~4);
         sp[0] = M2C_FIELD(D_004D9EC8[0], VecUnion *, 0x1A0).v;
         angle = func_0031B9D8(0, M2C_FIELD(arg0, s32 *, 0x44));
-        x = -func_001A2C40(angle - 1.5707963f);
-        sp[1] = vec_set(x * 5.0f, D_00535A38, func_001A2C40(angle) * 5.0f, 1.0f);
+        x = -float_cos(angle - 1.5707963f);
+        sp[1] = vec_set(x * 5.0f, D_00535A38, float_cos(angle) * 5.0f, 1.0f);
         sp[0] = vec_add(sp[0], sp[1]);
         func_0031C9D8();
         func_00318A08(0);
@@ -56,8 +56,8 @@ s32 func_002E5038(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(M2C_FIELD(D_004D9EC8, AnyField *, 0).p, f32 *, 0x1A4) = (f32) (M2C_FIELD(M2C_FIELD(D_004D9EC8, AnyField *, 0).p, f32 *, 0x1A4) + 50.0f);
         M2C_FIELD(M2C_FIELD(D_004D9EC8, AnyField *, 0).p, VecUnion *, 0x1B0).v = (s128) M2C_FIELD(M2C_FIELD(D_004D9EC8, AnyField *, 0).p, VecUnion *, 0x1A0).v;
         M2C_FIELD(D_004D9EC8[0], f32 *, 0x98) = 1.0f;
-        func_00281290(D_005216D0, M2C_FIELD(D_004D9EC8[0], VecUnion *, 0x1B0).v);
-        func_001B79C0(0x1142);
+        effect_make(D_005216D0, M2C_FIELD(D_004D9EC8[0], VecUnion *, 0x1B0).v);
+        sound_play(0x1142);
         M2C_FIELD(arg0, s32 *, 0x7C) = 0x4B0;
         func_003183D0((s32)D_004D9EC8[M2C_FIELD(arg0, s32 *, 0x44)], 2, 0x3C);
         data = M2C_FIELD(arg0, void **, 0);
@@ -73,7 +73,7 @@ s32 func_002E5038(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         M2C_FIELD(arg2, s32 *, 8) &= ~2;
         M2C_FIELD(arg2, s32 *, 8) &= ~1;
-        func_001B79C0(0x2828);
+        sound_play(0x2828);
         M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) & ~0x100);
         M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) & 0xFFF7FFFF);
         func_00318410((s32)D_004D9EC8[M2C_FIELD(arg0, s32 *, 0x44)]);

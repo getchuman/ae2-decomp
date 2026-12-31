@@ -6,7 +6,7 @@
 #include "float_minmax.h"
 #include "globals/D_003B3A80.h"
 typedef struct { s128 name; s32 p[4]; } Entry;
-void func_001A3BC0(s32, s32);
+void heap_free(s32, s32);
 void func_00334FB0(T003B3A80 *, s128);
 void func_00335058(T003B3A80 *);
 extern s64 D_003B3A60[];
@@ -23,6 +23,6 @@ void func_00182808(void) {
     }
     func_00335058(&D_003B3A80);
     if (D_003B3A80.unk9C != 0) {
-        func_001A3BC0(D_003B3A80.unk9C, D_0053479C);
+        heap_free(D_003B3A80.unk9C, D_0053479C);
     }
 }

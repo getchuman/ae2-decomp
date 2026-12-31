@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 void func_001C3598(s32, f32);
-s32 func_003450B8(s128, s32) __attribute__((pure));
-void func_00345B60(s32);
+s32 arr_find(s128, s32) __attribute__((pure));
+void arr_delete(s32);
 extern M2C_UNK D_00501EE0[];
 extern M2C_UNK D_00501EF0[];
 extern M2C_UNK D_00501F00[];
@@ -37,6 +37,6 @@ void func_001C3BF8(s32 arg0, s32 arg1) {
     }
     tmp372 = M2C_FIELD(tmp351, s128 *, 0);
     M2C_FIELD(arg0_, s128 *, 0) = tmp372;
-    func_00345B60(func_003450B8(tmp372, 0));
+    arr_delete(arr_find(tmp372, 0));
     func_001C3598(arg0_, 0.0f);
 }

@@ -4,7 +4,7 @@
 #include "float_minmax.h"
 #include "vu0.h"
 
-s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
+s32 map_hit_line(s128, s128, s32, s32, s32, s32);
 
 s128 func_0028F9B0(void *arg0) {
     s128 hit;
@@ -18,7 +18,7 @@ s128 func_0028F9B0(void *arg0) {
 
     temp_a0 = vec_sub(M2C_FIELD(arg0, s128 *, 0x20), pcpyld_0b(pextlw_a0(0.5f)));
     position = vec_add(temp_a0, vec_scale(M2C_FIELD(arg0, s128 *, 0x40), 1.0f));
-    temp_v0 = func_001D3CE0(temp_a0, position, (s32) &hit, (s32) &normal, 7, 0);
+    temp_v0 = map_hit_line(temp_a0, position, (s32) &hit, (s32) &normal, 7, 0);
     if (temp_v0 != 0) {
         goto block_8;
     }

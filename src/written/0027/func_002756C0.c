@@ -7,9 +7,9 @@
 
 extern f32 D_003E01F0[];
 extern s128 D_003DD380[];
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, u64);
 
-s32 func_002C3258(s32);
+s32 player_get(s32);
 void func_002756C0(s32 arg0) {
     VecUnion v, dot, away;
     s128 hit, normal;
@@ -17,7 +17,7 @@ void func_002756C0(s32 arg0) {
     s32 who, kind, n, ok;
     s128 at, to;
 
-    who = func_002C3258(0);
+    who = player_get(0);
     if (M2C_FIELD(arg0, s32 *, 0x60) == 2 || M2C_FIELD(arg0, f32 *, 0x1E8) != 0.0f || M2C_FIELD(arg0, s8 *, 0x80) == 0 || (M2C_FIELD(arg0, s32 *, 0x240) > 0 && M2C_FIELD(arg0, s32 *, 0x204) == 0)) {
         return;
     }
@@ -47,10 +47,10 @@ void func_002756C0(s32 arg0) {
     }
     at = vec_add_xyz(M2C_FIELD(arg0, s128 *, 0x90), vec_only_y(up));
     to = vec_add_xyz(vec_add(at, vec_only_y(down)), v.v);
-    kind = func_001D3CE0(to, M2C_FIELD(arg0, s128 *, 0x150), &hit, &normal, 5, 0);
+    kind = map_hit_line(to, M2C_FIELD(arg0, s128 *, 0x150), &hit, &normal, 5, 0);
     if (kind != 0 && (far == 0.0f || (far > 0.0f && M2C_FIELD(arg0, s32 *, 0x130) >= 0x1F))) {
         ok = 1;
-        if (kind == 1 && func_001D3CE0(at, to, &hit, &normal, 5, 0) == 2) {
+        if (kind == 1 && map_hit_line(at, to, &hit, &normal, 5, 0) == 2) {
             dot.v = vec_dot(normal, vec_axis_y());
             if (dot.f[0] > 0.34202f) {
                 ok = 0;

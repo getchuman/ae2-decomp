@@ -2,7 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 
-s32 func_00249F10(s32);
+s32 window_exists(s32);
 typedef struct { s32 a; s128 b; f32 c; s32 pc[3]; Handle h; s128 pad; } Req;
 typedef struct { u8 p[8]; s32 n; s32 q; Req r[1]; } ReqList;
 extern ReqList D_005D1420;
@@ -14,7 +14,7 @@ void func_0025D390(s32 arg0, s128 arg1, Handle a, f32 arg3) {
     ReqList2 *l = (ReqList2 *) &D_005D1420;
     Req2 *r;
     func_0025D308();
-    func_00249F10((s32) &a);
+    window_exists((s32) &a);
     r = &l->r[l->n];
     r->a = arg0;
     r->b.v = arg1;

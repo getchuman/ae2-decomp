@@ -3,14 +3,14 @@
 #include "mmi.h"
 #include "vu0.h"
 void func_00199098(s32, s32, s32);
-s128 func_001A41B0(s32);
-s32 func_00238348(s32, s128, s128, s128);
-s128 func_00238590(s32);
+s128 name_from_text(s32);
+s32 mes_make(s32, s128, s128, s128);
+s128 window_close(s32);
 s32 func_002385D0(s32);
 void func_00238A28(s32);
-void func_00238A90(s32, s128);
-s32 func_00249F10(s32);
-void func_0024A138(s32);
+void mes_read_dvt(s32, s128);
+s32 window_exists(s32);
+void window_clear(s32);
 s128 func_00308488(s32);
 s32 func_003084A0(s32);
 void func_00308690(s32);
@@ -48,10 +48,10 @@ s32 func_00308DA0(s32 arg0) {
         break;
     case 4:
         if (func_002385D0((s32)D_005E0D80) == 1) {
-            if (func_00249F10((s32)D_005E0D80) != 0) {
-                func_00238590((s32)D_005E0D80);
+            if (window_exists((s32)D_005E0D80) != 0) {
+                window_close((s32)D_005E0D80);
             }
-            func_0024A138((s32)D_005E0D80);
+            window_clear((s32)D_005E0D80);
             M2C_FIELD(arg0, u32 *, 0xA9C) = 5U;
         }
 
@@ -65,12 +65,12 @@ s32 func_00308DA0(s32 arg0) {
             }
         }
         object = (s32)D_005E0D90;
-        msg = func_001A41B0(buffer);
+        msg = name_from_text(buffer);
         pos = vec_set(0.05f, 0.65f, 0.0f, 0.0f);
         size = vec_set(0.9f, 0.3f, 0.0f, 0.0f);
-        func_00238348(object, msg, pos, size);
+        mes_make(object, msg, pos, size);
         func_00238A28(object);
-        func_00238A90(object, M2C_FIELD((void *)D_005236D0, s128 *, 0));
+        mes_read_dvt(object, M2C_FIELD((void *)D_005236D0, s128 *, 0));
         location = vec_set(-73.37f, 15.6f, -31.23f, 0.0f);
         handle = func_0030B110(arg0, location, func_003084A0(M2C_FIELD(arg0, s32 *, 0xAB0)));
         M2C_FIELD(arg0, s32 *, 0xA98) = handle;
@@ -82,8 +82,8 @@ s32 func_00308DA0(s32 arg0) {
             M2C_FIELD(arg0, u32 *, 0xA9C) = 6;
         break;
     case 6:
-        if (func_00249F10((s32)D_005E0D90))
-            func_00238590((s32)D_005E0D90);
+        if (window_exists((s32)D_005E0D90))
+            window_close((s32)D_005E0D90);
         result = -1;
         func_0033C288(1, 1, 1);
         func_00199098(1, 0, 0);

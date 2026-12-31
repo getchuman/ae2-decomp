@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s32 func_00342F38(s128);
-s32 func_00342F70(s32);
+s32 motion_find(s128);
+s32 motion_length(s32);
 
 void func_0026DA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2, s32 arg4) {
     s32 temp_v1;
@@ -22,10 +22,10 @@ void func_0026DA30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg
         M2C_FIELD(arg0, s32 *, 0x1B0) = arg4;
         M2C_FIELD(arg0, s32 *, 0x1B8) = (s32) M2C_FIELD(arg0, s32 *, 0x1B4);
         if (arg1 != 0) {
-            M2C_FIELD(arg0, s32 *, 0x1B4) = func_00342F38(M2C_FIELD(((arg2 * 0x10) + arg1), VecUnion *, 0).v);
+            M2C_FIELD(arg0, s32 *, 0x1B4) = motion_find(M2C_FIELD(((arg2 * 0x10) + arg1), VecUnion *, 0).v);
         }
         if (fparg1 < 0.0f) {
-            M2C_FIELD(arg0, f32 *, 0x1A0) = (f32) ((f32) func_00342F70(M2C_FIELD(arg0, s32 *, 0x1B4)) - 1.0f);
+            M2C_FIELD(arg0, f32 *, 0x1A0) = (f32) ((f32) motion_length(M2C_FIELD(arg0, s32 *, 0x1B4)) - 1.0f);
         } else {
             M2C_FIELD(arg0, f32 *, 0x1A0) = fparg1;
         }

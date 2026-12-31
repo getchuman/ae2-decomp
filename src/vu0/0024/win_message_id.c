@@ -1,0 +1,15 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "handle.h"
+
+s32 win_message_id(Handle c, s32 arg1, s128 arg2, s32 arg3, s32 arg4) {
+    s32 i;
+
+    for (i = 0; i < arg4; i++, arg1 += 0x20) {
+        if (vec_equal(M2C_FIELD(arg1, s128 *, 0), arg2) != 0 && M2C_FIELD(arg1, s32 *, 0x10) == arg3) {
+            return M2C_FIELD(arg1, s32 *, 0x14);
+        }
+    }
+    return -1;
+}

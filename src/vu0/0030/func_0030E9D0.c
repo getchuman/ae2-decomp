@@ -4,15 +4,15 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_001D3428(s128, f32, s32, s64 *, s32);
+s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 
-s128 func_001DA888(s32);
+s128 object_position(s32);
 s32 func_001DA978(s32);
 
 void func_0030E9D0(s32 arg0, s32 arg1) {
     s64 list[32];
-    s32 n = func_001D3428(M2C_FIELD(arg1, s128 *, 0), M2C_FIELD(arg1, f32 *, 0x3C8), 0x10, list, 32);
-    s128 way = vec_sub(M2C_FIELD(arg1, s128 *, 0), func_001DA888(arg0));
+    s32 n = map_find_hulls(M2C_FIELD(arg1, s128 *, 0), M2C_FIELD(arg1, f32 *, 0x3C8), 0x10, list, 32);
+    s128 way = vec_sub(M2C_FIELD(arg1, s128 *, 0), object_position(arg0));
     s32 i;
 
     for (i = 0; i < n; i++) {

@@ -4,29 +4,29 @@
 #include "mmi.h"
 #include "any_field.h"
 #include "handle.h"
-s32 func_00249FA0(s32, s32, s32, s32);
+s32 win_memory_checked(s32, s32, s32, s32);
 HandleWide WinAllocLocalMem(s32, s32);
 s32 WinGetLocalMem(s32);
-s32 func_0024B140(s32, s32, s128, s32, s32);
+s32 win_message_id(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
 void WinPostMsg(s32, s128, s32, s128);
-void func_00223480(s32, ...);
+void debug_printf(s32, ...);
 extern s32 D_003EF5C0[];
 extern s32 D_00516668[];
 extern s32 D_00516678[];
 extern s128 D_00516690[];
 extern s32 D_005166A0[];
-void func_002215A0(s32);
+void mem_card_save_update(s32);
 void func_002212E0(s32, s32);
 
 void WinProcMemCardSave(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
-    switch (func_0024B140((s32) (&a), (s32) D_003EF5C0, arg1, arg2, 5)) {
+    switch (win_message_id((s32) (&a), (s32) D_003EF5C0, arg1, arg2, 5)) {
         case 2:
         {
             HandleWide h;
             s32 n;
             h = WinAllocLocalMem((s32) (&a), 0x4040);
-            n = func_00249FA0((s32) (&h), (s32) D_00516668, 0x167, (s32) D_00516678);
+            n = win_memory_checked((s32) (&h), (s32) D_00516668, 0x167, (s32) D_00516678);
             M2C_FIELD(n, AnyField *, 4).w = 0;
             M2C_FIELD(n, AnyField *, 0xC).w = 0;
             WinPostMsg((s32) (&a), D_00516690[0], 6, 0);
@@ -49,8 +49,8 @@ void WinProcMemCardSave(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
             n = WinGetLocalMem((s32) (&a));
             M2C_FIELD(n, s32 *, 4)++;
             M2C_FIELD(n, f32 *, 0xC) += 1.0f;
-            func_002215A0(n);
-            func_00223480((s32) D_005166A0);
+            mem_card_save_update(n);
+            debug_printf((s32) D_005166A0);
             WinProcDef((s32) (&a), arg1, arg2, arg3);
             return;
         }

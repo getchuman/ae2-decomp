@@ -11,12 +11,12 @@ void func_001B2B10(s128);
 s128 func_001B28A8(s128, s128);
 extern s32 D_0051CFA0[];
 extern s32 D_0051CFB0[];
-s32 func_001B7A08(s32, s32, s32);
-s32 func_00223220(void);
-s32 func_00223290(void);
-s64 func_0038F000(s32, s32);
-void func_00223480(s32, ...);
-void func_0024B578(s32, s128, s32, s128, s32);
+s32 sound_play_levels(s32, s32, s32);
+s32 random_int(void);
+s32 random_int_positive(void);
+s64 __umoddi3(s32, s32);
+void debug_printf(s32, ...);
+void delay_make(s32, s128, s32, s128, s32);
 
 static inline s32 over(f32 a, f32 b) {
     return a > b;
@@ -82,7 +82,7 @@ void func_002669F0(s32 arg0, s32 arg1) {
         p = arg1 + 0x1F0;
         func_00266820(arg0, 0x1114);
         for (i = 0; i < 8; i++) {
-            func_0024B578(p, M2C_FIELD(D_0051CFA0, s128 *, 0), 6, (s128) 0, 0x50);
+            delay_make(p, M2C_FIELD(D_0051CFA0, s128 *, 0), 6, (s128) 0, 0x50);
             p += 0x10;
         }
         break;
@@ -99,15 +99,15 @@ void func_002669F0(s32 arg0, s32 arg1) {
         break;
     }
     if (M2C_FIELD(arg0, s32 *, 0) != 0x1111) {
-        func_00223480(D_0051CFB0, M2C_FIELD(arg0, s32 *, 0x64));
+        debug_printf(D_0051CFB0, M2C_FIELD(arg0, s32 *, 0x64));
         M2C_FIELD(arg0, s32 *, 0x64) = M2C_FIELD(arg0, s32 *, 0x64) - (M2C_FIELD(arg0, s32 *, 0x64) > 0);
         if (M2C_FIELD(arg0, s32 *, 0x64) == 0) {
-            if (func_00223220() & 1) {
-                func_001B7A08(0x1141, 0x7D0, 0x7D0);
+            if (random_int() & 1) {
+                sound_play_levels(0x1141, 0x7D0, 0x7D0);
             } else {
-                func_001B7A08(0x1143, 0x7D0, 0x7D0);
+                sound_play_levels(0x1143, 0x7D0, 0x7D0);
             }
-            M2C_FIELD(arg0, s32 *, 0x64) = func_0038F000(func_00223290(), 0x3C) + 0x14;
+            M2C_FIELD(arg0, s32 *, 0x64) = __umoddi3(random_int_positive(), 0x3C) + 0x14;
         }
     }
 }

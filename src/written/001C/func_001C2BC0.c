@@ -4,10 +4,10 @@
 #include "vu0.h"
 #include "float_minmax.h"
 s128 func_001C1AC8(s32, s32);
-s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
-s128 func_00207D60(s32);
-void func_00207D68(s32, s128);
-void func_00207D88(s32, s128);
+s32 map_hit_line(s128, s128, s32, s32, s32, s32);
+s128 body_place(s32);
+void body_set_place(s32, s128);
+void body_set_direction(s32, s128);
 
 /* The place on the ground below or above a point, in the field of 510 by 510 around the origin. The names are guesses. */
 static inline s128 ground_place(s32 arg0) {
@@ -26,7 +26,7 @@ static inline s128 ground_place(s32 arg0) {
     x -= 255.0f;
     z -= 255.0f;
     hit.v = vec_set(x, y, z, 1.0f);
-    func_001D3CE0(vec_with_y_in_high(hit.v, 40.0f), vec_with_y_in_high(hit.v, -40.0f), (s32) &hit, normal, 7, 0);
+    map_hit_line(vec_with_y_in_high(hit.v, 40.0f), vec_with_y_in_high(hit.v, -40.0f), (s32) &hit, normal, 7, 0);
     at = vec_with_y_in_high(at, low_float(prot3w(hit.v)));
     return at;
 }
@@ -36,8 +36,8 @@ s32 func_001C2BC0(s32 arg0, s128 arg1) {
 
     M2C_FIELD(arg0, s128 *, 0x60) = vec_add(arg1, func_001C1AC8(arg0, M2C_FIELD(arg0, s32 *, 0x5C)));
     next = ground_place(arg0);
-    way = vec_sub(next, func_00207D60(M2C_FIELD(arg0, s32 *, 0x40)));
-    func_00207D68(M2C_FIELD(arg0, s32 *, 0x40), next);
-    func_00207D88(M2C_FIELD(arg0, s32 *, 0x40), way);
+    way = vec_sub(next, body_place(M2C_FIELD(arg0, s32 *, 0x40)));
+    body_set_place(M2C_FIELD(arg0, s32 *, 0x40), next);
+    body_set_direction(M2C_FIELD(arg0, s32 *, 0x40), way);
     return 0;
 }

@@ -5,7 +5,7 @@
 #include "screen_point.h"
 
 s32 func_00221A40(void);
-s32 func_00343410(s32, s128);
+s32 motion_bone_matrix(s32, s128);
 extern M2C_UNK D_0048E300[];
 extern VecInts D_0048D450[];
 typedef struct { u8 pad0[0x37FF0]; struct { VecInts at, before; u8 pad[0x21E0]; } player[2]; } Arg1;
@@ -22,7 +22,7 @@ s128 func_002526A8(void *arg0, Arg1 *arg1) {
     g = D_0048E300;
     if (M2C_FIELD(g, s32 *, 0x36314) != r) second = M2C_FIELD(g, s32 *, 0x38514) == r;
     for (i = 0; i < 7; i++) {
-        at[i].v = mat_apply((void *) func_00343410(M2C_FIELD(arg0, s32 *, 0x40), D_0048D450[i].v), vec_set(0.0f, 0.0f, 0.0f, 1.0f));
+        at[i].v = mat_apply((void *) motion_bone_matrix(M2C_FIELD(arg0, s32 *, 0x40), D_0048D450[i].v), vec_set(0.0f, 0.0f, 0.0f, 1.0f));
         point.v = screen_point(at[i].v);
     }
     {

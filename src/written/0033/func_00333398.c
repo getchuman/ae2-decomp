@@ -7,7 +7,7 @@ typedef struct {
     s32 at[2];
 } Pair;
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 s32 func_002243B0(s128, s128, s32, s32);
 
 extern f32 D_00535EA0;
@@ -16,7 +16,7 @@ extern Pair D_00535EA8[];
 void func_00333398(s32 flags) {
     f32 x = 0.0f;
     Pair ids = D_00535EA8[0];
-    f32 wobble = func_001A2C40(D_00535EA0 * 1.5707963f - 1.5707963f) * -0.02f;
+    f32 wobble = float_cos(D_00535EA0 * 1.5707963f - 1.5707963f) * -0.02f;
     s32 i;
 
     D_00535EA0 += 0.03f;

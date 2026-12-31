@@ -5,8 +5,8 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "any_field.h"
-f32 func_001A2C40(f32);
-s128 func_001B79C0(s32);
+f32 float_cos(f32);
+s128 sound_play(s32);
 void func_002EA278(s32, s32);
 f32 func_00318890(s32, s32) __attribute__((pure)) __attribute__((pure)) __attribute__((pure)) __attribute__((pure));
 #define Fq(p, off) M2C_FIELD(p, VecUnion *, off)
@@ -18,7 +18,7 @@ s32 func_002E6FA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     switch (M2C_FIELD(arg3, s32 *, 0x34)) {
     case 0:
-        func_001B79C0(0xB1);
+        sound_play(0xB1);
         M2C_FIELD(arg0, s32 *, 0x34) &= 0xFFEBFFFF;
         M2C_FIELD(arg0, s32 *, 0x38) &= 0x1FFFFFFF;
         M2C_FIELD(arg2, s32 *, 0x10) |= 0x80000;
@@ -29,7 +29,7 @@ s32 func_002E6FA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             M2C_FIELD(arg2, s32 *, 8) |= 0x800000;
             way = M2C_FIELD(arg0, f32 *, 0x14) + 0.78539813f;
         }
-        Fq(arg1, 0x220).v = Fq(arg1, 0x1E0).v = vec_set(-func_001A2C40(way - 1.5707963f), 0.0f, func_001A2C40(way), 1.0f);
+        Fq(arg1, 0x220).v = Fq(arg1, 0x1E0).v = vec_set(-float_cos(way - 1.5707963f), 0.0f, float_cos(way), 1.0f);
         Fq(arg1, 0x60).v = vec_normalize(vec_sub(Fq(arg1, 0xA0).v, Fq(arg1, 0x80).v));
         M2C_FIELD(arg0, s32 *, 0x68) = 0x2710;
         M2C_FIELD(arg0, s32 *, 0x38) |= 0x40;

@@ -3,7 +3,8 @@
 #include "mmi.h"
 
 #include "vu0.h"
-f32 func_00138500(s32, s128);
+#include "boss/boss_blue.h"
+f32 boss_distance_to(s32, s128);
 s32 func_001429B0(s32);
 s32 func_001429D0(s128);
 s32 func_00142AB0(s32);
@@ -15,10 +16,10 @@ extern s32 D_003B24B0[][8];
 extern s32 D_003B25B0[][2];
 extern s32 D_003B25F0[][2];
 
-s32 func_00142BB0(s32 arg0, s128 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 actor = M2C_FIELD(arg0, s32 *, 0);
-    s32 current = func_00142AB0(arg0);
-    s32 index = func_001429B0(arg0);
+s32 func_00142BB0(BossBlue *self, s128 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    s32 actor = self->unk0;
+    s32 current = func_00142AB0((s32) self);
+    s32 index = func_001429B0((s32) self);
     s32 column = func_001429D0(arg1);
     s32 override;
     s32 result;
@@ -32,7 +33,7 @@ s32 func_00142BB0(s32 arg0, s128 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     } else {
         side = D_003B24B0[current][column];
     }
-    override = M2C_FIELD(arg0, s32 *, 0x3D4);
+    override = self->unk3D4;
     if (override != -1 && side != 3) {
         side = override;
     }
@@ -41,8 +42,8 @@ s32 func_00142BB0(s32 arg0, s128 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
             return -1;
         }
     } else {
-        f32 first = func_00138500(actor, func_00142B30(D_003B25B0[index][0]));
-        f32 second = func_00138500(actor, func_00142B30(D_003B25B0[index][1]));
+        f32 first = boss_distance_to(actor, func_00142B30(D_003B25B0[index][0]));
+        f32 second = boss_distance_to(actor, func_00142B30(D_003B25B0[index][1]));
 
         side = 0;
         if (!(first < second)) {
@@ -52,7 +53,7 @@ s32 func_00142BB0(s32 arg0, s128 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
             }
         }
     }
-    if ((index & 1) == 0 && func_001435E0(arg0, D_003B25F0[index][side]) != 0) {
+    if ((index & 1) == 0 && func_001435E0((s32) self, D_003B25F0[index][side]) != 0) {
         side ^= 1;
         if (arg3 != NULL) {
             *arg3 = 1;

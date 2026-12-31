@@ -9,7 +9,7 @@
  * matching device: the compiler may move an access past another one of a different type, but not past an access through
  * a union. Where the game keeps the order of the source, the original field was most likely part of a union (or a
  * struct copied as a whole) whose shape is not known yet. Replace it with the real type once that is known.
- * func_002C7C48
+ * vehicle_tank_exit
  */
 typedef union {
     s128 v;

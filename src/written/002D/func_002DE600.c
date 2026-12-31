@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 
 void func_002DE600(void *arg0, void *arg1, f32 fparg0, f32 fparg1) {
     VecUnion point, offset;
@@ -13,9 +13,9 @@ void func_002DE600(void *arg0, void *arg1, f32 fparg0, f32 fparg1) {
     s128 delta;
     half_pi = 1.5707963f;
     distance = M2C_FIELD(arg0, f32 *, 0xAC) + M2C_FIELD(arg1, f32 *, 0xAC);
-    M2C_FIELD(arg0, f32 *, 0x180) = func_001A2C40(M2C_FIELD(arg1, f32 *, 0x8C) + half_pi);
+    M2C_FIELD(arg0, f32 *, 0x180) = float_cos(M2C_FIELD(arg1, f32 *, 0x8C) + half_pi);
     M2C_FIELD(arg0, f32 *, 0x184) = (f32) 0.01f;
-    M2C_FIELD(arg0, f32 *, 0x188) = func_001A2C40((M2C_FIELD(arg1, f32 *, 0x8C) + half_pi) - half_pi);
+    M2C_FIELD(arg0, f32 *, 0x188) = float_cos((M2C_FIELD(arg1, f32 *, 0x8C) + half_pi) - half_pi);
     offset.v = vec_scale(M2C_FIELD(arg0, VecUnion *, 0x180).v, distance);
     point.v = vec_add(M2C_FIELD(arg1, VecUnion *, 0x1A0).v, offset.v);
     point.f[1] = point.f[1] + M2C_FIELD(arg0, f32 *, 0xAC) + 0.00001f;

@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "handle.h"
 #include "script_stack.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -29,13 +30,13 @@ typedef struct {
     f32 f[4];
 } __attribute__((aligned(8))) Color;
 
-void func_0024A138(HandleWide *);
-s32 func_00249F10(HandleWide *);
+void window_clear(HandleWide *);
+s32 window_exists(HandleWide *);
 void func_0026A918(HandleWide *, s32, s128);
-void func_0026A560(HandleWide *, s128);
+void sprite_window_set_color(HandleWide *, s128);
 void func_0026AA20(HandleWide *, s128);
 void func_0026B578(HandleWide *, s128);
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 s128 func_0026B370(HandleWide *);
 void func_0026A710(HandleWide *);
 void func_00332628(f32, s32, f32, s32, s128, s128);
@@ -55,7 +56,7 @@ void func_0023BC30(Dial *self) {
     s32 i;
     s128 size, grey, at;
 
-    func_0024A138(&chosen);
+    window_clear(&chosen);
     switch (self->kinds[self->place]) {
     case 1:
         chosen = self->entries[0];
@@ -88,10 +89,10 @@ void func_0023BC30(Dial *self) {
         chosen = self->entries[9];
         break;
     }
-    if (func_00249F10(&chosen) == 1) {
+    if (window_exists(&chosen) == 1) {
         if (self->unkB58 == 1) {
             func_0026A918(&chosen, 4, vec_set(1.1f, 1.1f, 0.0f, 0.0f));
-            func_0026A560(&chosen, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+            sprite_window_set_color(&chosen, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
         }
         func_0026AA20(&chosen, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         func_0026B578(&chosen, vec_set(1.2f, 1.2f, 0.0f, 0.0f));
@@ -105,8 +106,8 @@ void func_0023BC30(Dial *self) {
         s32 darks = 0;
 
         for (i = 0; i < 12; i++) {
-            func_0024A138(&lit[i]);
-            func_0024A138(&dark[i]);
+            window_clear(&lit[i]);
+            window_clear(&dark[i]);
         }
         if (self->on[0] == 1) {
             lit[lights++] = self->frames[0];
@@ -137,11 +138,11 @@ void func_0023BC30(Dial *self) {
             dark[darks++] = self->pages[1];
         }
         grey = vec_set(50.0f, 50.0f, 50.0f, 128.0f);
-        size = func_0020BE98(D_00519760, D_00519770, vec_set(1.0f, 1.0f, 0.0f, 1.0f));
-        at = vec_add(func_0026B370(&self->buttons[0]), func_0020BE98(D_00519780, D_00519790, unit_w()));
+        size = dvt_send_read_value(D_00519760, D_00519770, vec_set(1.0f, 1.0f, 0.0f, 1.0f));
+        at = vec_add(func_0026B370(&self->buttons[0]), dvt_send_read_value(D_00519780, D_00519790, unit_w()));
         if (self->place == 7) {
             lit[lights++] = self->buttons[0];
-            if (!(D_003B20A0.unk44 & 31)) {
+            if (!(D_003B20A0.frame & 31)) {
                 func_0026A710(&self->buttons[0]);
             }
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
@@ -149,10 +150,10 @@ void func_0023BC30(Dial *self) {
             dark[darks++] = self->buttons[0];
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, grey);
         }
-        at = vec_add(func_0026B370(&self->buttons[1]), func_0020BE98(D_005197A0, D_005197B0, unit_w()));
+        at = vec_add(func_0026B370(&self->buttons[1]), dvt_send_read_value(D_005197A0, D_005197B0, unit_w()));
         if (self->place == 8) {
             lit[lights++] = self->buttons[1];
-            if (!(D_003B20A0.unk44 & 31)) {
+            if (!(D_003B20A0.frame & 31)) {
                 func_0026A710(&self->buttons[1]);
             }
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
@@ -160,10 +161,10 @@ void func_0023BC30(Dial *self) {
             dark[darks++] = self->buttons[1];
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, grey);
         }
-        at = vec_add(func_0026B370(&self->buttons[2]), func_0020BE98(D_005197C0, D_005197D0, unit_w()));
+        at = vec_add(func_0026B370(&self->buttons[2]), dvt_send_read_value(D_005197C0, D_005197D0, unit_w()));
         if (self->place == 9) {
             lit[lights++] = self->buttons[2];
-            if (!(D_003B20A0.unk44 & 31)) {
+            if (!(D_003B20A0.frame & 31)) {
                 func_0026A710(&self->buttons[2]);
             }
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
@@ -172,12 +173,12 @@ void func_0023BC30(Dial *self) {
             func_00332628(low_float(at), 0x40, low_float(prot3w(at)), 0x1E, size, grey);
         }
         for (i = 0; i < 12; i++) {
-            if (func_00249F10(&lit[i]) == 1) {
+            if (window_exists(&lit[i]) == 1) {
                 HandleWide one = lit[i];
 
                 func_0026AA20(&one, *(s128 *) &bright);
             }
-            if (func_00249F10(&dark[i]) == 1) {
+            if (window_exists(&dark[i]) == 1) {
                 HandleWide one = dark[i];
 
                 func_0026AA20(&one, *(s128 *) &dim);

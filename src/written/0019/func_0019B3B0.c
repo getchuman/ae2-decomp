@@ -1,16 +1,16 @@
 #include "common.h"
 #include "globals/D_0053C078.h"
+#include "game.h"
 
 void func_0019AAE0(s32, s32, f32, f32, f32, f32);
 
-extern f32 D_003B2164[];
 typedef struct { f32 f0; f32 f4; u8 p0[0x8]; } T003DD000;
 extern T003DD000 D_003DD000;
 typedef struct { f32 f0; f32 f4; u8 p0[0x8]; } T003DD010;
 extern T003DD010 D_003DD010;
 
 void func_0019B3B0(void) {
-    f32 x = (D_003DD000.f0 + D_003DD010.f0) * D_003B2164[0];
+    f32 x = (D_003DD000.f0 + D_003DD010.f0) * D_003B20A0.width_ratio;
     f32 y = D_003DD000.f4 + D_003DD010.f4;
     f32 scale = 128.0f;
     f32 rise = 0.25f;

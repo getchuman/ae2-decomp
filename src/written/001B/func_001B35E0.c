@@ -6,7 +6,7 @@ extern s32 D_0053EE00[];
 extern s128 D_004FB250;
 f32 func_001B35B0(s32);
 s32 func_001B3580(s32);
-void func_001928C0(s128);
+void pack_prefetch(s128);
 
 void func_001B35E0(void) {
     D_0053EE00[0] = 0;
@@ -23,5 +23,5 @@ void func_001B35E0(void) {
         func_001B3580(D_003B20A0[0x78 / 4]);
     }
     D_0053EE00[0x60 / 4] = 0;
-    func_001928C0(D_004FB250);
+    pack_prefetch(D_004FB250);
 }

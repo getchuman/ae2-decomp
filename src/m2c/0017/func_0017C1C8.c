@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0013E6E8(s32, s128);
+void bs_set_place(s32, s128);
 s128 func_0017A328(s128, f32, f32, f32);
 extern M2C_UNK D_004F6E40[];
 
@@ -23,7 +23,7 @@ void func_0017C1C8(s32 arg0, f32 fparg0) {
     do {
         var_f20 += temp_f23;
         temp_f13 = M2C_FIELD(arg0, f32 *, 0x2408);
-        func_0013E6E8(var_s0, func_0017A328(M2C_FIELD((void *)D_004F6E40, s128 *, 0), var_f20 * temp_f22 * temp_f21, temp_f13, temp_f13));
+        bs_set_place(var_s0, func_0017A328(M2C_FIELD((void *)D_004F6E40, s128 *, 0), var_f20 * temp_f22 * temp_f21, temp_f13, temp_f13));
         var_s0 += 0x730;
     } while (var_s0 < temp_s2);
     return;

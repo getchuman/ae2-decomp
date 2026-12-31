@@ -7,7 +7,7 @@ void func_0035A068(Shape *shape, s128 *matrix, f32 time) {
     u32 next, last;
     Part *parts;
 
-    func_001C8DF8(0x110004);
+    vu1_program_use(0x110004);
     func_00359E90(matrix);
     parts = shape->parts;
     time -= frame;
@@ -23,7 +23,7 @@ void func_0035A068(Shape *shape, s128 *matrix, f32 time) {
 
         if (!is_outside(&part->min)) {
             if (part->id >= 0) {
-                func_0034D3E0(part->id);
+                texture_use(part->id);
             }
             tag.w[0] = 0;
             tag.w[1] = 0x30064000;
@@ -44,7 +44,7 @@ void func_0035A068(Shape *shape, s128 *matrix, f32 time) {
                     marked = 1;
                 }
             }
-            p = func_001C8570() - 1;
+            p = packet_open() - 1;
             for (j = 0; j < part->count; j++) {
                 Strip *strip = &strips[j];
                 u32 count = strip->count;
@@ -115,7 +115,7 @@ void func_0035A068(Shape *shape, s128 *matrix, f32 time) {
                     p += 2;
                 }
             }
-            func_001C8658(p, 3);
+            packet_close(p, 3);
         }
     }
 }

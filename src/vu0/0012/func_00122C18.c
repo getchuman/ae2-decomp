@@ -37,22 +37,22 @@ typedef struct {
 
 extern s128 D_004E72C0;
 
-void func_00101EF0(s32, s128, s128, s32, s32);
-void func_001027E0(s32, s128, s32);
-void func_00103640(s32, s128, s128, s32, s32, s32, f32);
-void func_00103EA8(s32, s32, s32, s128, s32);
-void func_00104D00(s32);
-void func_00106878(s32);
-void func_00106F68(s32);
-void func_001073B8(s32);
-void func_00107CF8(s32);
-void func_00107F70(s32);
-void func_00108358(s32);
-void func_00108728(s32);
-void func_001090B8(s32);
-void func_00122020(s32, s32, s32, s128, s32);
+void monkey_walk(s32, s128, s128, s32, s32);
+void monkey_swim(s32, s128, s32);
+void monkey_jump(s32, s128, s128, s32, s32, s32, f32);
+void monkey_parry(s32, s32, s32, s128, s32);
+void monkey_slip(s32);
+void monkey_combo(s32);
+void monkey_melee(s32);
+void monkey_shoot(s32);
+void monkey_mgun(s32);
+void monkey_rocket(s32);
+void monkey_grenade(s32);
+void monkey_stone(s32);
+void monkey_guard(s32);
+void monkey_traverse(s32, s32, s32, s128, s32);
 s32 func_00122068(s32, s128);
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 s32 func_001DFE18(s32);
 f32 func_001DFE58(s32, u32);
 void func_001E0D18(s32, s32);
@@ -65,56 +65,56 @@ s128 func_001E3378(s32, s128, s32 *);
 s32 func_001E3A60(s32, s32);
 s32 func_001E3B70(s32, s32, s32);
 void func_001E4528(s32);
-s32 func_001FE5C0(s32) __attribute__((pure));
-s32 func_001FE5E8(s32) __attribute__((pure));
-s32 func_001FE5F8(s32) __attribute__((pure));
-s32 func_001FE628(s32);
-s32 func_001FE630(s32) __attribute__((pure));
+s32 monkey_get_profile(s32) __attribute__((pure));
+s32 monkey_get_config(s32) __attribute__((pure));
+s32 monkey_flags(s32) __attribute__((pure));
+s32 monkey_boxes(s32);
+s32 monkey_box(s32) __attribute__((pure));
 s32 func_001FE638(s32);
 void func_001FE640(s32, s32, s32);
-s32 func_001FE660(s32);
-s32 func_001FE668(s32);
-s32 func_001FE670(s32);
-s32 func_001FE678(s32) __attribute__((pure));
-s32 func_001FE688(s32);
-s32 func_001FE930(s32);
-s32 func_001FEE50(s32) __attribute__((pure));
+s32 monkey_sensor(s32);
+s32 monkey_count(s32);
+s32 monkey_vital(s32);
+s32 monkey_model(s32) __attribute__((pure));
+s32 monkey_lamp(s32);
+s32 monkey_task(s32);
+s32 monkey_task_owner(s32) __attribute__((pure));
 s32 func_001FEE58(s32);
-s32 func_001FEE60(s32);
-void func_001FEE68(s32, s32);
-s32 func_001FEEA8(s32);
-s32 func_001FEFB8(s32, s32);
-s32 func_001FF0C8(s32, s32);
-s32 func_002020C8(s32, s128, f32);
-s32 func_00202290(s32, s128);
-s128 func_00207D60(s32) __attribute__((pure));
-s128 func_00207D78(s32) __attribute__((pure));
+s32 monkey_task_step(s32);
+void monkey_task_set_step(s32, s32);
+s32 monkey_task_has_child(s32);
+s32 monkey_task_run(s32, s32);
+s32 monkey_task_callback11C(s32, s32);
+s32 box_touches_ball(s32, s128, f32);
+s32 region_find(s32, s128);
+s128 body_place(s32) __attribute__((pure));
+s128 body_direction(s32) __attribute__((pure));
 
 static inline void start_way(s32 self, s128 way) {
-    Shape *shape = (Shape *) func_001FE5E8(func_001FEE50(self));
+    Shape *shape = (Shape *) monkey_get_config(monkey_task_owner(self));
 
-    func_00103640(self, way, shape->name, shape->first, shape->last, 8, shape->speed);
+    monkey_jump(self, way, shape->name, shape->first, shape->last, 8, shape->speed);
 }
 
 static inline void start_stop(s32 self, Param *param) {
     if (vec_equal(param->kind, D_004E72C0)) {
-        func_00106878(self);
+        monkey_combo(self);
     } else {
-        func_00106F68(self);
+        monkey_melee(self);
     }
 }
 
 /* Notes the box in which the character stands: the given one if it is there, else the one it is found in. */
 static inline void enter_box(s32 owner, s32 box) {
     if (box != 0) {
-        s128 at = func_00207D60(func_001FE678(owner));
+        s128 at = body_place(monkey_model(owner));
 
-        if (func_002020C8(box, at, 3.0f)) {
+        if (box_touches_ball(box, at, 3.0f)) {
             func_001FE640(owner, box, 0);
         } else {
-            box = func_001FE630(owner);
-            if (box != 0 && !func_002020C8(box, at, 3.0f)) {
-                box = func_00202290(func_001FE628(owner), at);
+            box = monkey_box(owner);
+            if (box != 0 && !box_touches_ball(box, at, 3.0f)) {
+                box = region_find(monkey_boxes(owner), at);
                 if (box != 0) {
                     func_001FE640(owner, box, 0);
                 }
@@ -125,38 +125,38 @@ static inline void enter_box(s32 owner, s32 box) {
 
 static inline s32 is_in(s32 owner, s32 box) {
     if (box != 0) {
-        return func_002020C8(box, func_00207D60(func_001FE678(owner)), 3.0f);
+        return box_touches_ball(box, body_place(monkey_model(owner)), 3.0f);
     }
     return 0;
 }
 
 s32 func_00122C18(s32 self, s32 events) {
-    s32 owner = func_001FEE50(self);
-    s32 sound = func_001FE688(owner);
-    s32 choice = func_001FE668(owner);
-    s32 aim = func_001FE670(owner);
+    s32 owner = monkey_task_owner(self);
+    s32 sound = monkey_lamp(owner);
+    s32 choice = monkey_count(owner);
+    s32 aim = monkey_vital(owner);
     Work *work = (Work *) func_001FEE58(self);
-    s32 step = func_001FEE60(self);
-    Param *param = (Param *) func_001FE5C0(owner);
-    s32 mover = func_001FE678(owner);
-    s32 model = func_001FE660(owner);
+    s32 step = monkey_task_step(self);
+    Param *param = (Param *) monkey_get_profile(owner);
+    s32 mover = monkey_model(owner);
+    s32 model = monkey_sensor(owner);
 
-    if (work->unk44 == 0 && (events & 3) && func_001FEEA8(self) == 0) {
+    if (work->unk44 == 0 && (events & 3) && monkey_task_has_child(self) == 0) {
         return 2;
     }
     if (step == 0) {
         s32 action;
 
-        if (func_001FEEA8(self) == 0) {
+        if (monkey_task_has_child(self) == 0) {
             s32 path = 0;
-            s32 box = func_001FE630(owner);
+            s32 box = monkey_box(owner);
             s32 next = func_001FE638(owner);
-            s128 at = func_00207D60(mover);
+            s128 at = body_place(mover);
             s128 goal = (s128) 0;
 
             if (box != 0) {
                 path = func_001E26B8(box, at, param->name, 0);
-                func_001FF0C8(func_001FE930(owner), path);
+                monkey_task_callback11C(monkey_task(owner), path);
                 next = func_001E2768(path, &goal);
                 if (work->kind != 10) {
                     if (func_00122068(owner, goal)) {
@@ -165,13 +165,13 @@ s32 func_00122C18(s32 self, s32 events) {
                 }
             }
             if (next != 0) {
-                func_00122020(self, box, next, goal, 1);
+                monkey_traverse(self, box, next, goal, 1);
             } else if (events & 0x20) {
                 goal = func_001E27C0(path, box, 6);
-                func_001027E0(self, goal, box);
+                monkey_swim(self, goal, box);
             } else {
                 goal = func_001E27C0(path, box, 6);
-                func_00101EF0(self, goal, (s128) 0, box, 1);
+                monkey_walk(self, goal, (s128) 0, box, 1);
             }
             if (path != 0) {
                 func_001E2728(path);
@@ -191,26 +191,26 @@ s32 func_00122C18(s32 self, s32 events) {
             if (action == 8) {
                 action = -1;
             } else if (action == 9) {
-                if ((func_001FE5F8(owner) & 4) == 0) {
+                if ((monkey_flags(owner) & 4) == 0) {
                     action = -1;
                 }
             } else if (action == 1) {
-                work->way = func_001E3378(owner, func_00207D78(mover), &work->box);
+                work->way = func_001E3378(owner, body_direction(mover), &work->box);
                 if (vec_is_zero(work->way)) {
                     action = -1;
                 }
             }
         }
         if (work->unk44 != 0) {
-            func_001FEFB8(self, events | 3);
+            monkey_task_run(self, events | 3);
         } else if (action != -1) {
-            func_001FEFB8(self, events | 1);
+            monkey_task_run(self, events | 1);
         } else {
-            func_001FEFB8(self, events);
+            monkey_task_run(self, events);
         }
-        if (func_001FEEA8(self) == 0) {
+        if (monkey_task_has_child(self) == 0) {
             if (work->unk44 != 0) {
-                func_001FEE68(self, step + 1);
+                monkey_task_set_step(self, step + 1);
                 return func_00122C18(self, events);
             }
             if (is_in(owner, work->end)) {
@@ -218,7 +218,7 @@ s32 func_00122C18(s32 self, s32 events) {
             }
             if (action != -1) {
                 work->action = action;
-                func_001FEE68(self, step + 1);
+                monkey_task_set_step(self, step + 1);
                 return func_00122C18(self, events);
             }
             return func_00122C18(self, events);
@@ -226,37 +226,37 @@ s32 func_00122C18(s32 self, s32 events) {
     } else if (step == 1) {
         s32 result;
 
-        if (func_001FEEA8(self) == 0) {
+        if (monkey_task_has_child(self) == 0) {
             if (work->unk44 != 0) {
-                func_00103EA8(self, work->unk44, work->unk48, work->back, work->back_box);
+                monkey_parry(self, work->unk44, work->unk48, work->back, work->back_box);
             } else if (work->action == 1) {
                 start_way(self, work->way);
             } else if (work->action == 9) {
-                func_00104D00(self);
+                monkey_slip(self);
             } else if (work->action == 2) {
                 start_stop(self, param);
             } else if (work->action == 3) {
-                func_001073B8(self);
+                monkey_shoot(self);
             } else if (work->action == 4) {
-                func_00107CF8(self);
+                monkey_mgun(self);
             } else if (work->action == 5) {
-                func_00107F70(self);
+                monkey_rocket(self);
             } else if (work->action == 6) {
-                func_00108358(self);
+                monkey_grenade(self);
             } else if (work->action == 7) {
-                func_00108728(self);
+                monkey_stone(self);
             } else if (work->action == 0) {
-                func_001090B8(self);
+                monkey_guard(self);
             }
         }
-        result = func_001FEFB8(self, events);
-        if (func_001FEEA8(self) == 0) {
+        result = monkey_task_run(self, events);
+        if (monkey_task_has_child(self) == 0) {
             if (work->unk44 != 0) {
                 work->unk44 = 0;
                 func_001E4528(aim);
             } else {
                 if (work->action == 0 && result == 2 && (events & 3) == 0) {
-                    func_001FEE68(self, step + 1);
+                    monkey_task_set_step(self, step + 1);
                     return func_00122C18(self, events);
                 }
                 func_001DFE58(choice, work->action);
@@ -265,28 +265,28 @@ s32 func_00122C18(s32 self, s32 events) {
                     enter_box(owner, work->box);
                 }
             }
-            func_001FEE68(self, 0);
+            monkey_task_set_step(self, 0);
             return func_00122C18(self, events);
         }
     } else if (step == 2) {
-        if (func_001FEEA8(self) == 0) {
-            s128 back = func_001E3378(owner, vec_negate(func_00207D78(mover)), &work->back_box);
+        if (monkey_task_has_child(self) == 0) {
+            s128 back = func_001E3378(owner, vec_negate(body_direction(mover)), &work->back_box);
 
             work->back = back;
             if (vec_is_nonzero(back)) {
                 start_way(self, back);
-                func_001B79C0(0x47);
+                sound_play(0x47);
             } else {
                 start_stop(self, param);
                 work->back_box = 0;
             }
         }
-        func_001FEFB8(self, events);
-        if (func_001FEEA8(self) == 0) {
+        monkey_task_run(self, events);
+        if (monkey_task_has_child(self) == 0) {
             enter_box(owner, work->back_box);
             func_001DFE58(choice, work->action);
             func_001E4528(aim);
-            func_001FEE68(self, 0);
+            monkey_task_set_step(self, 0);
             return func_00122C18(self, events);
         }
     } else {

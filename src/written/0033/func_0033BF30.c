@@ -2,11 +2,11 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-void func_00345208(s32, s32, f32, s32);
-static inline void func_00345208_inline(s32 a0, s32 a1, s32 a2, f32 a3) { func_00345208(a0, a1, a3, a2); }
-void func_00345398(s32, f32);
-f32 func_003453C0(s32);
-f32 func_003453E8(s32);
+void arr_start_motion(s32, s32, f32, s32);
+static inline void arr_start_motion_inline(s32 a0, s32 a1, s32 a2, f32 a3) { arr_start_motion(a0, a1, a3, a2); }
+void arr_set_motion_time(s32, f32);
+f32 arr_motion_time(s32);
+f32 arr_motion_length(s32);
 s32 func_00345470(s32);
 
 void func_0033BF30(s32 arg0, s32 arg1) {
@@ -25,7 +25,7 @@ void func_0033BF30(s32 arg0, s32 arg1) {
             return;
         }
     }
-    temp_f20 = func_003453C0(M2C_FIELD(arg1, s32 *, 0x260));
+    temp_f20 = arr_motion_time(M2C_FIELD(arg1, s32 *, 0x260));
     temp_a1 = M2C_FIELD(arg1, s32 *, 0x2CC);
     if (temp_a1 & 0x80) {
         if ((M2C_FIELD(arg1, s32 *, 0x2C0) & 0x01000000) && M2C_FIELD(arg1, s32 *, 0x2EC) == 1) {
@@ -72,18 +72,18 @@ void func_0033BF30(s32 arg0, s32 arg1) {
         if (!(func_00345470(M2C_FIELD(arg1, s32 *, 0x260)) & temp_s0_2)) {
             goto block_37;
         }
-        func_00345208_inline(M2C_FIELD(arg1, s32 *, 0x260), M2C_FIELD(arg1, s32 *, 0x2EC), mode, 0.0f);
+        arr_start_motion_inline(M2C_FIELD(arg1, s32 *, 0x260), M2C_FIELD(arg1, s32 *, 0x2EC), mode, 0.0f);
         return;
     }
     if (M2C_FIELD(arg1, s32 *, 0x3B4) & 0x10) {
         M2C_FIELD(arg1, s32 *, 0x2EC) = 1;
     }
-    func_00345208_inline(M2C_FIELD(arg1, s32 *, 0x260), M2C_FIELD(arg1, s32 *, 0x2EC), mode, 1.0f);
+    arr_start_motion_inline(M2C_FIELD(arg1, s32 *, 0x260), M2C_FIELD(arg1, s32 *, 0x2EC), mode, 1.0f);
     if (restore != 0) {
-        func_00345398(M2C_FIELD(arg1, s32 *, 0x260), temp_f20);
+        arr_set_motion_time(M2C_FIELD(arg1, s32 *, 0x260), temp_f20);
     }
     if (M2C_FIELD(arg1, s32 *, 0x3B4) & 0x20) {
-        func_00345398(M2C_FIELD(arg1, s32 *, 0x260), func_003453E8(M2C_FIELD(arg1, s32 *, 0x260)));
+        arr_set_motion_time(M2C_FIELD(arg1, s32 *, 0x260), arr_motion_length(M2C_FIELD(arg1, s32 *, 0x260)));
         block_37: ;
     }
     return;

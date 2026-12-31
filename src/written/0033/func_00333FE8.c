@@ -39,7 +39,7 @@ f32 func_00333FE8(s32 arg0) {
                 }
             }
             if (direction != 0.0f) {
-                func_001B79C0(0x16);
+                sound_play(0x16);
             }
         }
     }

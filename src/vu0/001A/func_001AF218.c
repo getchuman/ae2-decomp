@@ -36,14 +36,14 @@ typedef struct {
 #define SCRATCH ((ScratchPad *) 0x70000000)
 
 void *memcpy(void *, const void *, u32);
-f32 func_001A2C40(f32); /* the cosine */
-s32 func_001A3868(s32, s32, s32);
-void func_001A3BC0(void *, void *);
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
-s32 func_0034BE40(s128);
-s64 func_0034BEB8(s32);
-void func_0034D3E0(s32);
+f32 float_cos(f32); /* the cosine */
+s32 heap_alloc(s32, s32, s32);
+void heap_free(void *, void *);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
+s32 texture_find(s128);
+s64 texture_tex0(s32);
+void texture_use(s32);
 extern f32 D_003DD3C0[4][4];
 extern s128 D_004FAEA0[];
 extern s32 D_0053479C;
@@ -65,8 +65,8 @@ void func_001AF238(void) {
 }
 
 /* Makes room for the effects. */
-void func_001AF250(void) {
-    Effect *effects = (Effect *) func_001A3868(16 * sizeof(Effect), (s32) D_00534860, D_0053479C);
+void popups_init(void) {
+    Effect *effects = (Effect *) heap_alloc(16 * sizeof(Effect), (s32) D_00534860, D_0053479C);
 
     D_00536408 = 0;
     D_00536400 = effects;
@@ -74,8 +74,8 @@ void func_001AF250(void) {
 }
 
 /* Frees them. */
-void func_001AF288(void) {
-    func_001A3BC0(D_00536400, (void *) D_0053479C);
+void popups_free(void) {
+    heap_free(D_00536400, (void *) D_0053479C);
 }
 
 /* A new effect; if there are 16, it replaces the first one. */
@@ -95,7 +95,7 @@ void func_001AF2A8(s128 at, s32 kind) {
 }
 
 /* One step: an effect whose time is over goes. */
-void func_001AF340(void) {
+void popups_update(void) {
     s32 i = 0;
 
     while (i < D_00536408) {
@@ -169,7 +169,7 @@ static inline f32 project(Mark *mark, Effect *effect) {
     if (age < 0.25f) {
         part = age * 4.0f;
 
-        part += func_001A2C40(part * 3.1415926f - 1.5707963f) * 0.5f;
+        part += float_cos(part * 3.1415926f - 1.5707963f) * 0.5f;
         width *= part;
         height *= part;
     } else if (age > 0.9f) {
@@ -177,7 +177,7 @@ static inline f32 project(Mark *mark, Effect *effect) {
 
         part *= part;
         width *= part * 3.0f + 1.0f;
-        height *= 1.0f - func_001A2C40(part * 1.5707963f - 1.5707963f);
+        height *= 1.0f - float_cos(part * 1.5707963f - 1.5707963f);
     }
     x = low_float(at);
     y = low_float(prot3w(at));
@@ -214,7 +214,7 @@ static inline void skip(u8 **pointer, s32 size) {
 }
 
 /* Draws the effects, those far away first. */
-void func_001AF3B0(void) {
+void popups_draw(void) {
     VecUnion width, height;
     s128 row, column;
     u8 *marks = (u8 *) SCRATCH;
@@ -267,11 +267,11 @@ void func_001AF3B0(void) {
             other->index = index;
         }
     }
-    image = func_0034BE40(D_004FAEA0[0]);
-    func_0034D3E0(image);
-    D_00536418 = func_0034BEB8(image);
+    image = texture_find(D_004FAEA0[0]);
+    texture_use(image);
+    D_00536418 = texture_tex0(image);
     D_00536420 = D_00536418 | 0x1800000000;
-    start = (GsEntry *) func_001C87E8(0x13);
+    start = (GsEntry *) packet_open_direct(0x13);
     packet = start + 1;
     packet = put_value(packet, 0, 0x47);
     packet = put_value(packet, 0x156, 0);
@@ -319,5 +319,5 @@ void func_001AF3B0(void) {
     }
     start->l[1] = 0xE;
     start->l[0] = (packet - start - 1) | 0x1000000000008000;
-    func_001C8658((s32) packet, 1);
+    packet_close((s32) packet, 1);
 }

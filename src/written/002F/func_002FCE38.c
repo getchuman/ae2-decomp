@@ -21,7 +21,7 @@ s32 func_0032F268(void);
 f32 func_00333B88(s32);
 s32 func_0032F458(s32, s32);
 void func_0032F278(s32);
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 void func_002FBC50(Menu *, Page *);
 void func_002FBE98(Page *);
 s32 func_002FBEF0(Menu *, Page *);
@@ -56,8 +56,8 @@ s32 func_002FCE38(Menu *self, s32 active) {
                 func_0032F278(next);
                 changed = 1;
                 self->page->unk4 = 0;
-                func_001B79C0(0x11);
-                func_001B79C0(0x194);
+                sound_play(0x11);
+                sound_play(0x194);
             }
         } else if (side > 0.0f) {
             next = func_0032F458(self->unk724, 1);
@@ -66,8 +66,8 @@ s32 func_002FCE38(Menu *self, s32 active) {
                 func_0032F278(next);
                 changed = 1;
                 self->page->unk4 = 0;
-                func_001B79C0(0x11);
-                func_001B79C0(0x194);
+                sound_play(0x11);
+                sound_play(0x194);
             }
         }
         if (changed) {
@@ -124,16 +124,16 @@ s32 func_002FCE38(Menu *self, s32 active) {
             }
         }
         if (index != cursor->index) {
-            func_001B79C0(0x16);
+            sound_play(0x16);
         }
         cursor->index = index;
         if (func_00333660(0x9000)) {
             result = 0xE;
         } else if (D_003E01C4[0] & 0x6000) {
             if (func_002FB200(self->page->unk0, func_002FCB18(self, cursor->index)) <= 0) {
-                func_001B79C0(0x18);
+                sound_play(0x18);
             } else {
-                func_001B79C0(2);
+                sound_play(2);
                 result = 6;
                 self->page->unk4 = func_002FCB18(self, cursor->index);
                 self->page->unk8 = 0;

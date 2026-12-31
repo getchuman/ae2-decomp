@@ -46,14 +46,14 @@ typedef struct {
     s128 marks[11];
 } Packet;
 
-void func_00281EC8(s32, s128 *);
+void plamp_draw(s32, s128 *);
 s128 func_00334C68(void *);
 s32 func_00335098(void *);
 void func_003350C0(void *);
-s32 func_00342F38(s128);
-Matrix *func_00343410(s32, s128);
-s32 func_003480D0(s128);
-s32 func_00348A68(Packet *);
+s32 motion_find(s128);
+Matrix *motion_bone_matrix(s32, s128);
+s32 model_find(s128);
+s32 model_queue_add(Packet *);
 extern s128 D_005226C0[];
 
 #define SCRATCHPAD ((Scratchpad *) 0x70003000)
@@ -88,17 +88,17 @@ void func_002FC890(Self *self) {
     }
     packet.count = count;
     mat_copy(&packet, look->place);
-    packet.model = func_003480D0(func_00334C68(self->work->model));
-    packet.texture = func_00342F38(look->texture);
+    packet.model = model_find(func_00334C68(self->work->model));
+    packet.texture = motion_find(look->texture);
     packet.size = look->size;
     packet.flags = 0xB07;
-    func_00348A68(&packet);
+    model_queue_add(&packet);
     if (look->on != 0) {
         func_003350C0(look->place);
     }
-    SCRATCHPAD->place.all = *func_00343410(packet.texture, D_005226C0[0]);
+    SCRATCHPAD->place.all = *motion_bone_matrix(packet.texture, D_005226C0[0]);
     end = mat_apply(PLACE, vec_set(4.16f, 0.0f, 0.0f, 1.0f));
     mat_identity(PLACE);
     SCRATCHPAD->place.rows[3] = end;
-    func_00281EC8(look->effect, PLACE);
+    plamp_draw(look->effect, PLACE);
 }

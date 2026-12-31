@@ -6,10 +6,11 @@
 #include "messages.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "boss/boss_red.h"
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
-f32 func_001A2D50(f32);
-void func_001C9178(void *, f32);
-void func_001C9108(void *, f32);
+f32 float_atan(f32);
+void mat_turn_y(void *, f32);
+void mat_turn_x(void *, f32);
 static inline s128 script_float(f32 value) {
     s128 r;
 
@@ -38,7 +39,7 @@ static inline f32 angle_zx(f32 z, f32 x) {
             angle = 1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / z);
+        angle = float_atan(x / z);
         if (z < 0.0f) {
             if (x < 0.0f) {
                 angle += -3.1415926f;
@@ -54,20 +55,20 @@ static inline void mat_at(void *m, s128 v) {
     mat_translation(m, &v);
 }
 
-f32 func_0017C520(s128);
-s128 func_001383B8(s32);
-s128 func_00138468(s32) __attribute__((pure));
-s128 func_00138B18(s32, s128);
-s128 func_0017C378(s128, s128);
-s128 func_0017CAC8(s128, f32);
+f32 direction_to_yaw(s128);
+s128 boss_place(s32);
+s128 boss_direction(s32) __attribute__((pure));
+s128 name_table_value(s32, s128);
+s128 direction_between(s128, s128);
+s128 vec_turn_y(s128, f32);
 s32 func_001DA978(s32);
 
-void func_00161930(s32 arg0, s32 arg1) {
-    s32 owner = M2C_FIELD(arg0, s32 *, 0);
+void func_00161930(BossRed *self, s32 arg1) {
+    s32 owner = self->unk0;
     VecUnion m[4], turn[4];
-    s128 at = func_00138B18(owner, D_004F2D40[0]);
-    f32 yaw = func_0017C520(vec_scale(func_00138468(owner), -1.0f));
-    s128 way = func_0017CAC8(func_0017C378(func_001383B8(owner), at), 3.1415921f - yaw);
+    s128 at = name_table_value(owner, D_004F2D40[0]);
+    f32 yaw = direction_to_yaw(vec_scale(boss_direction(owner), -1.0f));
+    s128 way = vec_turn_y(direction_between(boss_place(owner), at), 3.1415921f - yaw);
     f32 pitch;
 
     if (arg1 != 0) {
@@ -76,9 +77,9 @@ void func_00161930(s32 arg0, s32 arg1) {
         pitch = 0.0f;
     }
     mat_at(m, at);
-    func_001C9178(turn, yaw);
+    mat_turn_y(turn, yaw);
     mat_mul(m, m, turn);
-    func_001C9108(turn, pitch);
+    mat_turn_x(turn, pitch);
     mat_mul(m, m, turn);
-    send_message_12(func_001DA978(((s32 *) (arg0 + 0x740))[M2C_FIELD(arg0, s32 *, 0x78C)]), m, (s128) 0, 0.0f);
+    send_message_12(func_001DA978(((s32 *) ((s32) self + 0x740))[self->unk78C]), m, (s128) 0, 0.0f);
 }

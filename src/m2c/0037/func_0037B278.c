@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_00378A08(s32);
-void *func_00378A58();
-void *func_00378AC8();
+void *snd_voice(s32);
+void *snd_state();
+void *snd_context();
 M2C_UNK func_0037AA28();
 
 void func_0037B278(void *arg0) {
@@ -15,9 +15,9 @@ void func_0037B278(void *arg0) {
     void *temp_s3;
     void *temp_s4;
     void *var_s0;
-    var_s0 = func_00378A08(0);
-    temp_s4 = func_00378A58();
-    temp_s3 = func_00378AC8();
+    var_s0 = snd_voice(0);
+    temp_s4 = snd_state();
+    temp_s3 = snd_context();
     if (M2C_FIELD(arg0, s32 *, 0) & 8) {
         for (var_s2 = 0; var_s2 < 48; var_s2++) {
             if ((M2C_FIELD(var_s0, u8 *, 0x51) == 2) && (M2C_FIELD(var_s0, u8 *, 0x54) == M2C_FIELD(arg0, u16 *, 0x18))) {

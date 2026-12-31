@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s32 func_001DA650(s128);
+s32 object_find(s128);
 s32 func_001DA8C8(s32);
 void func_0033B4D0(s32, s32);
 void func_0033B4E8(s32, s32);
@@ -16,7 +16,7 @@ void func_0033B558(s32 arg0, s32 arg1) {
     if (vec_is_zero(M2C_FIELD(arg1, s128 *, 0x270))) {
         return;
     }
-    p = func_0033B780(func_001DA650(M2C_FIELD(arg1, s128 *, 0x270)));
+    p = func_0033B780(object_find(M2C_FIELD(arg1, s128 *, 0x270)));
     if (p == 0) {
         return;
     }

@@ -3,14 +3,14 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_002C3208(void);
+s32 player_first(void);
 
 void func_0035F768(s32 arg0) {
     s128 temp_a0;
     s128 temp_a2;
     s128 temp_v0;
 
-    temp_v0 = vec_sub(M2C_FIELD(func_002C3208(), s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x140));
+    temp_v0 = vec_sub(M2C_FIELD(player_first(), s128 *, 0x10), M2C_FIELD(arg0, s128 *, 0x140));
     temp_a2 = vec_normalize(vec_with_y(temp_v0, 0.0f));
     if (0.9f < vec_x(vec_length(temp_a2))) {
         temp_a0 = M2C_FIELD(arg0, s128 *, 0x150);

@@ -2,7 +2,7 @@
 
 int func_0037ABC8(int program, int channel)
 {
-    Context *c = func_00378AC8();
+    Context *c = snd_context();
     int pan;
     int base;
     u8 *entry;

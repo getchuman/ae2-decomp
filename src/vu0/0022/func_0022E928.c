@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "pair64.h"
 
-s128 *func_00343410(s32, s128);
+s128 *motion_bone_matrix(s32, s128);
 extern s128 D_00518490[];
 
 typedef union {
@@ -33,6 +33,6 @@ void func_0022E928(s32 self, s32 arg) {
 
     M2C_FIELD(model, Pair64 *, 0xD0) = M2C_FIELD(model, Pair64 *, 0xC0);
     pos.v = vec_set(0.0f, 0.0f, 0.0f, 1.0f);
-    moved.v = mat_apply(func_00343410(M2C_FIELD(self, s32 *, 0x40), D_00518490[0]), pos.v);
+    moved.v = mat_apply(motion_bone_matrix(M2C_FIELD(self, s32 *, 0x40), D_00518490[0]), pos.v);
     set_point(&M2C_FIELD(model, Point *, 0xC0), moved);
 }

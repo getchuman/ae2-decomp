@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 extern M2C_UNK D_003E01C0[];
 extern u32 D_00536718;
 
@@ -39,7 +39,7 @@ f32 func_00333AE0(s32 arg0) {
                     var_f20 = -1.0f;
                 }
                 if (var_f20 != 0.0f) {
-                    func_001B79C0(0x16);
+                    sound_play(0x16);
                 }
                 return var_f20;
             }

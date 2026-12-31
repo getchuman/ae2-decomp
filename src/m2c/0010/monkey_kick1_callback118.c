@@ -1,0 +1,25 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "vu0.h"
+#include "messages.h"
+#include "float_minmax.h"
+s32 func_00105310(s128, s128, s32, s32);
+void monkey_task_callback118(s32);
+s128 body_direction(s32);
+
+s32 monkey_get_profile(s32) __attribute__((pure));
+s32 monkey_model(s32) __attribute__((pure));
+s32 monkey_id(s32) __attribute__((pure));
+s32 monkey_task_owner(s32) __attribute__((pure));
+s32 func_001FEE58(s32) __attribute__((pure));
+void monkey_kick1_callback118(s32 arg0) {
+    s32 owner = monkey_task_owner(arg0);
+    s32 work = func_001FEE58(arg0);
+    s32 c = monkey_get_profile(owner);
+    s32 a = monkey_model(owner);
+    s32 e = monkey_id(owner);
+
+    M2C_FIELD(work, s32 *, 0x18) |= func_00105310(M2C_FIELD(work, s128 *, 0), body_direction(a), e, c);
+    monkey_task_callback118(arg0);
+}

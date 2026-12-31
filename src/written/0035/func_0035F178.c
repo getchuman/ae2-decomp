@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -54,19 +55,18 @@ typedef struct {
 
 void func_00184750(Robot *);
 void func_001847A0(Robot *);
-s32 func_00185FD0(Robot *, s32);
+s32 saru_play_sound(Robot *, s32);
 void func_00191DE0(s128, s128, s32, s32);
-void func_001B6C00(s32, s128, s128);
-s32 func_001C8260(s128, s32);
+void script_set_global(s32, s128, s128);
+s32 vibration_play(s128, s32);
 s32 func_001D2D68(s128, s128, s128 *, s128 *);
-s32 func_00281290(s128, s128);
+s32 effect_make(s128, s128);
 void func_0035ED40(s32);
 void func_0035ED48(s32);
 void func_0035ED60(Robot *);
 void func_0035F128(Robot *, s32);
 void func_00361638(Robot *);
 
-extern s32 D_003B215C[];
 extern s128 D_00527DC0[];
 extern s128 D_00527EA0[];
 extern s128 D_00527EB0[];
@@ -97,20 +97,20 @@ void func_0035F178(Robot *self, s32 state) {
         work->unkAC = 0;
         work->unkA0 = 0;
         work->unkB4 = 1;
-        if (self->state == 1) func_00281290(D_00527EA0[0], self->position);
+        if (self->state == 1) effect_make(D_00527EA0[0], self->position);
         break;
     case 1:
         play(&self->bodies[0], 1, 1);
         self->waitKind = 1;
         self->after = 2;
-        func_00185FD0(self, 0x2461);
+        saru_play_sound(self, 0x2461);
         break;
     case 3:
         play(&self->bodies[0], 3, 1);
         self->waitKind = 1;
         self->after = 4;
         play(&self->bodies[1], 2, 2);
-        func_00185FD0(self, 0x2462);
+        saru_play_sound(self, 0x2462);
         break;
     case 4:
         play(&self->bodies[0], 4, 1);
@@ -189,18 +189,18 @@ void func_0035F178(Robot *self, s32 state) {
         work->unkAC = 0;
         work->unkA0 = 0;
         play(&self->bodies[1], 3, 2);
-        func_00185FD0(self, 0x2469);
+        saru_play_sound(self, 0x2469);
         func_0035F128(self, 0);
         break;
     }
     case 255:
         func_00184750(self);
         func_001847A0(self);
-        func_00281290(D_00527EB0[0], self->position);
+        effect_make(D_00527EB0[0], self->position);
         func_00361638(self);
         func_0035ED60(self);
-        func_001B6C00(D_003B215C[0], work->unk10, D_00527EC0[0]);
-        func_001C8260(D_00527ED0[0], 0);
+        script_set_global(D_003B20A0.stage_values, work->unk10, D_00527EC0[0]);
+        vibration_play(D_00527ED0[0], 0);
         func_00191DE0(D_00527DC0[0], vec_add_to_y(self->position, 5.0f), 4, 0);
         break;
     }

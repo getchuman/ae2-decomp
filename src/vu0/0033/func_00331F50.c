@@ -3,10 +3,11 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "script_stack.h"
+#include "game.h"
 
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE40(s128);
-s32 func_0034BE98(s32);
+Sprite *sprite_new(s32);
+s32 texture_find(s128);
+s32 texture_find_text(s32);
 extern s32 D_00525920[];
 
 /* The names are guesses. */
@@ -39,13 +40,13 @@ static inline void set_uv(Sprite *sprite, s16 u, s16 v, s16 width, s16 height) {
 }
 
 void func_00331F50(s128 name, s128 position, s32 frame, s32 unusedLayer, f32 opacity, f32 angle) {
-    Sprite *sprite = func_0018A3F8(0);
+    Sprite *sprite = sprite_new(0);
     s128 size;
 
     sprite->unk4 = 1;
     sprite->unk8 = 0x15;
-    sprite->unkC = func_0034BE98((s32) D_00525920);
-    sprite->unkC = func_0034BE40(name);
+    sprite->unkC = texture_find_text((s32) D_00525920);
+    sprite->unkC = texture_find(name);
     set_uv(sprite, (frame * 96) << 4, 0, 0x600, 0x400);
     size = pcpyud_a0(position);
     ((VecUnion *)&sprite->unk30)->v = vec_set(low_float(size), low_float(prot3w(size)), 0.0f, 0.0f);
@@ -59,7 +60,7 @@ void func_00331F50(s128 name, s128 position, s32 frame, s32 unusedLayer, f32 opa
 void func_003320C8(Self *self, s32 frame, f32 x, f32 y) {
     switch (self->state) {
     case 2:
-        func_00331F50(D_00525930, vec_set(x, y, (self->unk1A8 + 0.1875f) / D_003B20A0.unkC4, 0.14285714f), frame, 0x15, self->opacity * 0.5f, 0.0f);
+        func_00331F50(D_00525930, vec_set(x, y, (self->unk1A8 + 0.1875f) / D_003B20A0.width_ratio, 0.14285714f), frame, 0x15, self->opacity * 0.5f, 0.0f);
         break;
     case 3:
     case 4: {
@@ -70,24 +71,24 @@ void func_003320C8(Self *self, s32 frame, f32 x, f32 y) {
 
         func_003318D0(self->progress * 64.0f, 64, 64, bright, 0);
         for (i = 0; i < 64; i++) {
-            Sprite *sprite = func_0018A3F8(0);
+            Sprite *sprite = sprite_new(0);
 
             set_layer(sprite, 0x17);
-            sprite->unkC = func_0034BE40(D_004DE0A0);
+            sprite->unkC = texture_find(D_004DE0A0);
             set_uv(sprite, (frame * 96 + (s32) u) << 4, 0, 0x10, 0x400);
             ((VecUnion *)&sprite->unk10)->v = vec_set(x + left, y, 0.0f, 0.0f);
-            ((VecUnion *)&sprite->unk30)->v = vec_set(0.0029296875f / D_003B20A0.unkC4, 0.14285714f, 0.0f, 0.0f);
+            ((VecUnion *)&sprite->unk30)->v = vec_set(0.0029296875f / D_003B20A0.width_ratio, 0.14285714f, 0.0f, 0.0f);
             set_colors(sprite, color_set(128.0f, 120.0f, 95.0f, bright[i] * 128.0f));
             ((VecUnion *)&sprite->unk50)->v = vec_set(0.0f, 0.5f, 0.0f, 0.0f);
             u += 1.5f;
             left += 0.0029296875f;
         }
-        func_00331F50(D_00525940, vec_set(x, y, 0.1875f / D_003B20A0.unkC4, 0.14285714f), frame, 0x15, self->opacity, 0.0f);
+        func_00331F50(D_00525940, vec_set(x, y, 0.1875f / D_003B20A0.width_ratio, 0.14285714f), frame, 0x15, self->opacity, 0.0f);
         func_00330EC0(self->unk1F0, 0x19);
         break;
     }
     case 5:
-        func_00331F50(D_00525950, vec_set(x, y, 0.1875f / D_003B20A0.unkC4, 0.14285714f), frame, 0x15, self->opacity, 0.0f);
+        func_00331F50(D_00525950, vec_set(x, y, 0.1875f / D_003B20A0.width_ratio, 0.14285714f), frame, 0x15, self->opacity, 0.0f);
         func_00330EC0(self->unk1F0, 0x19);
         break;
     }

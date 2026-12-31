@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
-s128 func_0026FCD8(s32, s128);
-s128 func_0026FD40(s32, s128);
-void func_00270608(s32, f32, s32);
-f32 func_001A2C40(f32);
-extern u32 D_003B20E4[];
+s128 camera_set_eye(s32, s128);
+s128 camera_set_look(s32, s128);
+void camera_switch(s32, f32, s32);
+f32 float_cos(f32);
 extern s128 D_0048DE20[], D_0048DE30[];
 
 typedef union {
@@ -26,12 +26,12 @@ void func_00262870(Lamp *self) {
 
     self->pos = D_0048DE20[0];
     self->color.v = D_0048DE30[0];
-    time = D_003B20E4[0];
+    time = D_003B20A0.frame;
     size = 190.0f;
-    self->color.f[1] = func_001A2C40(time * 0.0031415923f) * size + size;
+    self->color.f[1] = float_cos(time * 0.0031415923f) * size + size;
     if (self->kind == 0x9999 || self->kind == 0x999D || self->kind == 0x999E || self->kind == 0x999F || self->kind == 0x99A0 || self->kind == 0x99A1) {
-        func_00270608(self->light, 0.0f, 0);
-        func_0026FCD8(self->light, self->pos);
-        func_0026FD40(self->light, self->color.v);
+        camera_switch(self->light, 0.0f, 0);
+        camera_set_eye(self->light, self->pos);
+        camera_set_look(self->light, self->color.v);
     }
 }

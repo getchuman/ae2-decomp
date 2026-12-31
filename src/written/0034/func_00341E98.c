@@ -56,9 +56,9 @@ typedef struct {
 
 #define SCRATCH ((Scratch *) 0x70003000)
 
-void func_001C9178(s128 *, f32);
-void func_001C93B8(s128 *, s128);
-s128 func_001C9500(s128);
+void mat_turn_y(s128 *, f32);
+void mat_from_angles(s128 *, s128);
+s128 direction_from_angles(s128);
 Target *func_003422F8(Camera *, s32);
 
 extern f32 D_00535EE4[];
@@ -76,7 +76,7 @@ void func_00341E98(s32 unused, s128 position, s128 rotation, Camera *camera, s32
     if (target != NULL) {
         radius = camera->radius * (1.0f - progress * camera->narrowing);
         if (circular == 0) {
-            s128 side = vec_normalize(vec_cross(func_001C9500(rotation), pcpyud_a0(vec_unit_w())));
+            s128 side = vec_normalize(vec_cross(direction_from_angles(rotation), pcpyud_a0(vec_unit_w())));
             s128 point = vec_add(position, vec_scale(side, -radius));
 
             step = 2.0f * radius * 0.016666666f;
@@ -103,8 +103,8 @@ void func_00341E98(s32 unused, s128 position, s128 rotation, Camera *camera, s32
                 s128 point;
 
                 mat_translation(SCRATCH->matrix, &origin);
-                func_001C93B8(SCRATCH->rotation, rotation);
-                func_001C9178(SCRATCH->turn, x);
+                mat_from_angles(SCRATCH->rotation, rotation);
+                mat_turn_y(SCRATCH->turn, x);
                 mat_mul(SCRATCH->rotation, SCRATCH->rotation, SCRATCH->turn);
                 mat_mul(SCRATCH->matrix, SCRATCH->matrix, SCRATCH->rotation);
                 point = SCRATCH->matrix[3] = mat_apply(SCRATCH->matrix, vec_set(0.0f, 0.0f, radius, 1.0f));

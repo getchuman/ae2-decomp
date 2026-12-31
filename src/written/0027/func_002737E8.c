@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
-#include "globals/D_004D08F0.h"
+#include "camera.h"
+#include "game.h"
 
 void func_0019B358(s32);
-s32 func_001B79C0(s32);
-s32 func_0026F938(void);
+s32 sound_play(s32);
+s32 camera_current(void);
 void func_00271000(s32, s32, f32);
 s32 func_00271098(void);
-s32 func_002C3258(s32);
+s32 player_get(s32);
 
-extern s32 D_003B2104[];
 extern M2C_UNK D_003E01C0[];
 
 void func_002737E8(s32 arg0) {
@@ -28,15 +28,15 @@ void func_002737E8(s32 arg0) {
     s32 temp_a0;
     s32 frames;
 
-    temp_a0 = func_002C3258(0);
-    if (D_003B2104[0] != 0) {
+    temp_a0 = player_get(0);
+    if (D_003B20A0.pause != 0) {
         frames = M2C_MEMBER(arg0, s32 *, 0x240);
     } else if (M2C_MEMBER(temp_a0, s8 *, 0x372) == 0) {
         if (M2C_MEMBER((void *)D_003E01C0, s32 *, 4) & 0x400) {
-            if (func_0026F938() == D_004D08F0.unk8) {
+            if (camera_current() == D_004D08F0.main) {
                 goto block_14;
             }
-            if (func_0026F938() != D_004D08F0.unkC) {
+            if (camera_current() != D_004D08F0.free) {
                 func_0019B358(0);
             } else {
             block_14:
@@ -47,7 +47,7 @@ void func_002737E8(s32 arg0) {
                 } else {
                     func_00271000(1, 0x46, 0.034906582f);
                 }
-                func_001B79C0(4);
+                sound_play(4);
             }
         }
         {

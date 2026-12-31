@@ -1,10 +1,10 @@
 #include "vu0.h"
 
 void func_0018BF20(s32, s32);
-s32 func_001B79C0(s32);
-s32 func_00342F38(s128);
-s32 func_003480D0(s128);
-void func_00348910(s32, s128, s128);
+s32 sound_play(s32);
+s32 motion_find(s128);
+s32 model_find(s128);
+void model_override_texture(s32, s128, s128);
 
 extern s128 D_003B6010[];
 extern s128 D_004F7E90;
@@ -49,8 +49,8 @@ void func_0018B508(s128 arg0) {
     if ((u32) (obj->f360 - 2) < 2U) {
         return;
     }
-    obj->f40 = func_00342F38(D_004F7E90);
-    obj->f44 = func_003480D0(D_004F7EA0);
+    obj->f40 = motion_find(D_004F7E90);
+    obj->f44 = model_find(D_004F7EA0);
     obj->f170 = vec_axis_y();
     up = vec_axis_y();
     position = vec_with_w(arg0, 1.0f);
@@ -79,9 +79,9 @@ void func_0018B508(s128 arg0) {
         flag += 24;
         name = *key;
         key += 4;
-        func_00348910(state->f44, name, name);
+        model_override_texture(state->f44, name, name);
     }
     D_005382C0.f360 = 2U;
     D_005382C0.f370 = 0;
-    func_001B79C0(5);
+    sound_play(5);
 }

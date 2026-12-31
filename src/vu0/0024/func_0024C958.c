@@ -4,11 +4,11 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "pair64.h"
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 void WinChkValid();
 s32 WinGetPriority(s32);
-s128 func_0024C608(s32);
-s32 func_0034BE98(s32);
+s128 window_rect(s32);
+s32 texture_find_text(s32);
 
 s32 func_0024C958(Pair64 *arg0, s32 arg1) {
     Pair64 c_0;
@@ -17,11 +17,11 @@ s32 func_0024C958(Pair64 *arg0, s32 arg1) {
 
     c_0 = M2C_FIELD(arg0, Pair64 *, 0);
     WinChkValid((s32) &c_0);
-    sp10.v = func_0024C608((s32) &c_0);
-    temp_v0 = func_0018A3F8(0);
+    sp10.v = window_rect((s32) &c_0);
+    temp_v0 = sprite_new(0);
     temp_v0->unk4 = 1;
     temp_v0->unk8 = (s32) (WinGetPriority((s32) &c_0) + 3);
-    temp_v0->unkC = func_0034BE98(arg1);
+    temp_v0->unkC = texture_find_text(arg1);
     temp_v0->unk80 = 0x300;
     temp_v0->unk82 = 0x300;
     temp_v0->unk84 = 0x300;

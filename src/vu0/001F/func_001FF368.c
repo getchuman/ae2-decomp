@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "settings.h"
+#include "setting_entries.h"
 
 typedef struct Part {
     s128 unk0;
@@ -21,20 +22,7 @@ typedef struct Owner {
     struct Owner *next;
 } Owner;
 
-s32 func_0019F030(s32);
-void func_0019F088(s32);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
 
-extern ScriptValue D_005126A0;
-extern ScriptValue D_005126B0;
-extern ScriptValue D_005126C0;
-extern ScriptValue D_005126D0;
-extern ScriptValue D_005126E0;
-extern ScriptValue D_005126F0;
-extern ScriptValue D_00512700;
-extern ScriptValue D_00512710;
 extern Part *D_005365CC;   /* the unused parts */
 extern Owner *D_005365D4;  /* the unused owners */
 extern Owner *D_005365D8;  /* the owners in use */
@@ -68,24 +56,24 @@ static inline void owner_new(s128 name, s128 value, Part *parts, s32 arg) {
 }
 
 void func_001FF368(s32 arg0, s32 arg1) {
-    s32 list = func_0019F030(arg0);
+    s32 list = settings_open(arg0);
 
-    func_0019F300(list, 0, 0);
-    while (func_0019F340() == 0) {
-        s128 name = func_0019F128(D_005126A0.q);
-        s32 count = low_word(func_0019F128(D_005126B0.q));
-        s128 value = setting_or_zero(D_005126C0.q);
+    settings_select(list, 0, 0);
+    while (settings_next() == 0) {
+        s128 name = setting_value(NAME("name"));
+        s32 count = low_word(setting_value(NAME("vnum")));
+        s128 value = setting_or_zero(NAME("preview"));
         Part *last = NULL;
         s32 i;
 
         for (i = 0; i < count; i++) {
             last = part_new(last);
-            func_0019F340();
-            last->unk0 = func_0019F128(D_005126D0.q);
-            last->unk10 = func_0019F128(D_005126E0.q);
-            last->unk48 = low_word(func_0019F128(D_005126F0.q));
-            last->unk40 = low_float(func_0019F128(D_00512700.q));
-            last->unk44 = low_float(func_0019F128(D_00512710.q));
+            settings_next();
+            last->unk0 = setting_value(NAME("pos"));
+            last->unk10 = setting_value(NAME("rot"));
+            last->unk48 = low_word(setting_value(NAME("frm")));
+            last->unk40 = low_float(setting_value(NAME("tens")));
+            last->unk44 = low_float(setting_value(NAME("bias")));
         }
         while (last->prev != NULL) {
             last->prev->next = last;
@@ -93,6 +81,6 @@ void func_001FF368(s32 arg0, s32 arg1) {
         }
         owner_new(name, value, last, arg1);
     }
-    func_0019F408();
-    func_0019F088(list);
+    settings_deselect();
+    settings_close(list);
 }

@@ -17,7 +17,7 @@ typedef struct {
 } Holder;
 
 s128 func_001DA710(void *);
-s32 func_002C3208(void);
+s32 player_first(void);
 extern f32 D_00535130[];
 extern Holder D_00536570;
 
@@ -26,7 +26,7 @@ void *func_001E1440(s32 *arg0) {
     s32 n;
     s32 i = 0;
     s32 best = -1;
-    s128 place = *(s128 *) (func_002C3208() + 0x10);
+    s128 place = *(s128 *) (player_first() + 0x10);
     List *list = D_00536570.list;
     Entry *entry = list->entries;
     f32 nearest = D_00535130[0];

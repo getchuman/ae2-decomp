@@ -35,7 +35,7 @@ typedef struct {
 void func_00194508(s128, f32, f32);
 void func_00194860(s128, s32, s32);
 void func_001948F8(s128, u32, s32);
-f32 func_001A2C40(f32); /* the cosine */
+f32 float_cos(f32); /* the cosine */
 s32 func_002F34C8(Menu *, s32, s32, s32);
 s32 func_002F3518(Menu *, s32, s32, s32);
 void func_002F3620(f32, f32, s128, f32, f32, f32, s32);
@@ -105,7 +105,7 @@ void func_002F3A20(Menu *self, s32 number) {
             light = 64.0f;
             light2 = 64.0f;
         } else {
-            light = float_abs(func_001A2C40(side->phase * 3.0f - 1.5707963f) * 128.0f) + 127.0f;
+            light = float_abs(float_cos(side->phase * 3.0f - 1.5707963f) * 128.0f) + 127.0f;
             light2 = 128.0f;
         }
         func_002F3620(low_float(place), low_float(prot3w(place)), D_00535A80->sides[number].entries[cursor].unkD0, light, 1.0f, light2, 5);
@@ -123,7 +123,7 @@ void func_002F3A20(Menu *self, s32 number) {
                 light = 64.0f;
                 light2 = 64.0f;
             } else {
-                light = float_abs(func_001A2C40(side->phase * 3.0f - 1.5707963f) * 128.0f) + 127.0f;
+                light = float_abs(float_cos(side->phase * 3.0f - 1.5707963f) * 128.0f) + 127.0f;
                 light2 = 128.0f;
             }
             func_002F3620(low_float(place), low_float(prot3w(place)), D_00535A80->sides[number].entries[cursor2].unkD0, light, 1.0f, light2, 10);
@@ -149,7 +149,7 @@ void func_002F3A20(Menu *self, s32 number) {
                 light = 64.0f;
                 light2 = 64.0f;
             } else {
-                light = float_abs(func_001A2C40(side->phase * 3.0f - 1.5707963f) * 128.0f) + 127.0f;
+                light = float_abs(float_cos(side->phase * 3.0f - 1.5707963f) * 128.0f) + 127.0f;
                 light2 = 128.0f;
             }
             entry = func_002F5688(self, func_002F34C8(self, number, row, column));

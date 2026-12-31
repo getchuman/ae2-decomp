@@ -2,7 +2,7 @@
 
 int func_0037A3B0(int slot)
 {
-    SoundState *state = func_00378A58();
+    SoundState *state = snd_state();
     int i, index;
     Voice *v;
     u32 oldest = -1;
@@ -10,13 +10,13 @@ int func_0037A3B0(int slot)
 
     for (i = 0; i < 48; ++i, ++state->cursor) {
         index = state->cursor % 48;
-        v = func_00378A08(index);
+        v = snd_voice(index);
         if (!(v->flags & 0x100) && !v->kind)
             return index;
     }
     for (i = 0; i < 48; ++i, ++state->cursor) {
         index = state->cursor % 48;
-        v = func_00378A08(index);
+        v = snd_voice(index);
         if (!(v->flags & 0x100) && v->kind == 1 && v->age < oldest) {
             choice = index;
             oldest = v->age;
@@ -27,8 +27,8 @@ int func_0037A3B0(int slot)
 
 int func_0037AA28(int index, Track *track)
 {
-    Voice *v = func_00378A08(index);
-    SoundState *s = func_00378A58();
+    Voice *v = snd_voice(index);
+    SoundState *s = snd_state();
     s64 gain;
     u64 pan;
     s16 left, right;
@@ -52,6 +52,6 @@ int func_0037AA28(int index, Track *track)
         left = (v->field2E << 8) | (left >> 7);
         right = (v->field2E << 8) | (right >> 7);
     }
-    func_00378FC0(1, index, left, right);
+    snd_command(1, index, left, right);
     return 0;
 }

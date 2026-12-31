@@ -11,12 +11,12 @@ typedef struct {
     Handle handle;
 } State;
 
-Handle func_0024A150(void);
+Handle window_none(void);
 extern State D_0054A8D0;
 
 void func_001C1460(void) {
     D_0054A8D0.unk48 = 100;
     D_0054A8D0.unk4C = 0;
     D_0054A8D0.unk50 = 0;
-    D_0054A8D0.handle = func_0024A150();
+    D_0054A8D0.handle = window_none();
 }

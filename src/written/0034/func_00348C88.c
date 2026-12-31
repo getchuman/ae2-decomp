@@ -9,7 +9,7 @@ typedef struct {
 } Part;
 
 extern u8 D_00503330[], D_00503670[], D_00503CB0[];
-s32 func_00343410(s32, s128);
+s32 motion_bone_matrix(s32, s128);
 void func_001D3118(void *, s128, void *, s32, s64);
 
 /* A matrix that only scales */
@@ -47,7 +47,7 @@ void func_00348C88(s32 id, Part *part, s32 a, s32 b)
         __asm__ volatile("sqc2 $vf1,0(%0)\n\tsqc2 $vf2,16(%0)\n\tsqc2 $vf3,32(%0)\n\tsqc2 $vf4,48(%0)" : : "r"(copy) : "memory");
     }
     {
-        s128 *bone = (s128 *)func_00343410(id, part->bone);
+        s128 *bone = (s128 *)motion_bone_matrix(id, part->bone);
         compose(matrix, bone, matrix);
     }
     switch (part->type) {

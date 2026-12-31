@@ -30,18 +30,18 @@ typedef struct {
     VecUnion unk7830[2];
 } __attribute__((aligned(64))) Runner; /* the address arithmetic of unk7810 and unk7830 shows the alignment */
 
-f32 func_001A2C40(f32);
-s128 func_001B79C0(s32);
-void func_001C9108(Matrix *, f32);
-void func_001C9178(Matrix *, f32);
-void func_001C91E8(Matrix *, f32);
-f32 func_002232C0(void);
-s64 func_00223290(void);
-f32 func_00223368(void);
+f32 float_cos(f32);
+s128 sound_play(s32);
+void mat_turn_x(Matrix *, f32);
+void mat_turn_y(Matrix *, f32);
+void mat_turn_z(Matrix *, f32);
+f32 random_fraction_signed(void);
+s64 random_int_positive(void);
+f32 random_fraction(void);
 void func_00228D80(char *);
 void func_00228D90(s128 *);
 void func_00228D98(f32);
-Matrix *func_00343410(s32, s128);
+Matrix *motion_bone_matrix(s32, s128);
 extern s128 D_00487FA0[2][3];
 extern s128 D_00488000[2];
 extern s128 D_00518660[], D_00518670[], D_00518690[], D_005186A0[], D_005186B0[], D_005186C0[], D_005186D0[];
@@ -62,20 +62,20 @@ void func_00230640(Body *body, Runner *self) {
     Matrix *joint;
     f32 angle;
 
-    joint = func_00343410(body->unk40, D_00518660[0]);
+    joint = motion_bone_matrix(body->unk40, D_00518660[0]);
     self->unk37A0 += 13.0f;
     {
-        f32 swing = func_001A2C40(self->unk37A0 * 0.015707961f - 1.5707963f) * 1.5f;
+        f32 swing = float_cos(self->unk37A0 * 0.015707961f - 1.5707963f) * 1.5f;
 
         if (swing < 0.0f) {
             swing = -swing;
         }
-        func_001C91E8(&a, swing);
+        mat_turn_z(&a, swing);
     }
     mat_mul(joint, joint, &a);
-    joint = func_00343410(body->unk40, D_00518670[0]);
+    joint = motion_bone_matrix(body->unk40, D_00518670[0]);
     self->unk37A8 += 13.0f;
-    func_001C91E8(&b, func_001A2C40(self->unk37A8 * 0.015707961f - 1.5707963f) * 0.2f);
+    mat_turn_z(&b, float_cos(self->unk37A8 * 0.015707961f - 1.5707963f) * 0.2f);
     mat_mul(joint, joint, &b);
     if (D_00535490 == 0) {
         D_00535490 = 1;
@@ -88,20 +88,20 @@ void func_00230640(Body *body, Runner *self) {
         s32 i;
 
         self->unk77E2 = 0;
-        func_001B79C0(0x1141);
-        func_001B79C0(0x1C2);
-        func_001B79C0(0x1D2);
+        sound_play(0x1141);
+        sound_play(0x1C2);
+        sound_play(0x1D2);
         self->unk77F0.f[2] = 1.539374f;
-        self->unk77F0.f[1] = func_002232C0();
+        self->unk77F0.f[1] = random_fraction_signed();
         for (i = 0; i < 2; i++) {
             f32 up, side;
 
-            up = func_00223368() * 0.1f + 0.6f;
-            if ((s32) (func_00223290() & 1)) {
+            up = random_fraction() * 0.1f + 0.6f;
+            if ((s32) (random_int_positive() & 1)) {
                 up = -up;
             }
-            side = func_00223368() * 0.1f + 0.37f;
-            if ((s32) (func_00223290() & 1)) {
+            side = random_fraction() * 0.1f + 0.37f;
+            if ((s32) (random_int_positive() & 1)) {
                 side = -side;
             }
             self->unk7810[i].v = vec_set(0.0f, up, side, 0.0f);
@@ -113,13 +113,13 @@ void func_00230640(Body *body, Runner *self) {
     self->unk7800.f[1] -= self->unk77F0.f[1] / D_00535494;
     self->unk7800.f[2] -= self->unk77F0.f[2] / D_00535494;
     mat_set_scale(&D_005C25D0, 1.0f);
-    func_001C9108(&D_005C2610, self->unk77F0.f[0]);
-    func_001C9178(&D_005C2650, self->unk77F0.f[1]);
-    func_001C91E8(&D_005C2690, self->unk77F0.f[2]);
+    mat_turn_x(&D_005C2610, self->unk77F0.f[0]);
+    mat_turn_y(&D_005C2650, self->unk77F0.f[1]);
+    mat_turn_z(&D_005C2690, self->unk77F0.f[2]);
     mat_mul(&D_005C25D0, &D_005C2610, &D_005C2690);
     mat_mul(&D_005C25D0, &D_005C2650, &D_005C25D0);
     {
-        Matrix *back = func_00343410(body->unk40, D_00518690[0]);
+        Matrix *back = motion_bone_matrix(body->unk40, D_00518690[0]);
 
         mat_mul(back, back, &D_005C25D0);
     }
@@ -134,17 +134,17 @@ void func_00230640(Body *body, Runner *self) {
             self->unk7830[i].f[1] -= self->unk7810[i].f[1] / D_0053549C;
             self->unk7830[i].f[2] -= self->unk7810[i].f[2] / D_005354A0;
             mat_set_scale(&whole, 1.0f);
-            func_001C9108(&x, self->unk7810[i].f[0]);
-            func_001C9178(&y, self->unk7810[i].f[1]);
-            func_001C91E8(&z, self->unk7810[i].f[2]);
+            mat_turn_x(&x, self->unk7810[i].f[0]);
+            mat_turn_y(&y, self->unk7810[i].f[1]);
+            mat_turn_z(&z, self->unk7810[i].f[2]);
             mat_mul(&whole, &x, &z);
             mat_mul(&whole, &y, &whole);
             switch (i) {
             case 0:
-                ear = func_00343410(body->unk40, D_005186A0[0]);
+                ear = motion_bone_matrix(body->unk40, D_005186A0[0]);
                 break;
             case 1:
-                ear = func_00343410(body->unk40, D_005186B0[0]);
+                ear = motion_bone_matrix(body->unk40, D_005186B0[0]);
                 break;
             default:
                 ear = NULL;
@@ -153,13 +153,13 @@ void func_00230640(Body *body, Runner *self) {
             mat_mul(ear, ear, &whole);
         }
     }
-    joint = func_00343410(body->unk40, D_005186C0[0]);
+    joint = motion_bone_matrix(body->unk40, D_005186C0[0]);
     self->unk37B0 += 13.0f;
-    func_001C91E8(&whole, func_001A2C40(self->unk37B0 * 0.015707961f - 1.5707963f) * 0.1f);
+    mat_turn_z(&whole, float_cos(self->unk37B0 * 0.015707961f - 1.5707963f) * 0.1f);
     mat_mul(joint, joint, &whole);
-    joint = func_00343410(body->unk40, D_005186D0[0]);
+    joint = motion_bone_matrix(body->unk40, D_005186D0[0]);
     self->unk37B4 += 13.0f;
-    func_001C91E8(&z, func_001A2C40(self->unk37B4 * 0.015707961f - 1.5707963f) * 0.04f);
+    mat_turn_z(&z, float_cos(self->unk37B4 * 0.015707961f - 1.5707963f) * 0.04f);
     mat_mul(joint, joint, &z);
     {
         f32 most = 0.3f;
@@ -170,14 +170,14 @@ void func_00230640(Body *body, Runner *self) {
             s32 k;
 
             for (k = 0; k < 3; k++) {
-                joint = func_00343410(body->unk40, D_00487FA0[i][k]);
-                angle = most * func_001A2C40(self->unk37B8 * 0.015707961f - 1.5707963f);
-                func_001C91E8(&y, angle);
+                joint = motion_bone_matrix(body->unk40, D_00487FA0[i][k]);
+                angle = most * float_cos(self->unk37B8 * 0.015707961f - 1.5707963f);
+                mat_turn_z(&y, angle);
                 mat_mul(joint, joint, &y);
             }
             angle *= 3.0f;
-            joint = func_00343410(body->unk40, D_00488000[i]);
-            func_001C9178(&x, angle);
+            joint = motion_bone_matrix(body->unk40, D_00488000[i]);
+            mat_turn_y(&x, angle);
             mat_mul(joint, joint, &x);
         }
     }

@@ -4,9 +4,9 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-f32 func_001A2D50(f32);
-s128 func_001DA888(s32);
-s128 func_001DA898(s32);
+f32 float_atan(f32);
+s128 object_position(s32);
+s128 object_direction(s32);
 void func_0017D4A8(s32, s32, s32, s32);
 #include "matrix_stack.h"
 #ifndef pcpyud_
@@ -23,7 +23,7 @@ static inline f32 heading(s128 way) {
             angle = -1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / z);
+        angle = float_atan(x / z);
         if (z < 0.0f) {
             if (x < 0.0f) {
                 angle += -3.1415926f;
@@ -39,8 +39,8 @@ void func_0017D890(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     f32 x, z, angle;
     s128 at, way, size;
 
-    at = func_001DA888(arg0);
-    way = func_001DA898(arg0);
+    at = object_position(arg0);
+    way = object_direction(arg0);
     size = vec_set(arg3, arg3, arg3, 0.0f);
     angle = heading(way);
     matrix_push();

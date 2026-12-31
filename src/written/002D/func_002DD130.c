@@ -40,7 +40,7 @@ s32 func_002DE030(Runner *, Runner *, s128 *, s128 *);
 void func_002DE768(Runner *, s128, f32);
 s8 func_002DF550(Runner *);
 f32 func_00318890(Player *, s32);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 
 extern Runner *D_004D9EC8[]; /* the ball, then the ten players */
 extern s32 D_004D62C8[];
@@ -86,9 +86,9 @@ void func_002DD130(Runner *runner) {
             won = 1;
             from = 0;
             if (runner->player.flags & 1) {
-                angle = func_00336210(other->player.angle - runner->player.angle);
+                angle = angle_wrap_turn(other->player.angle - runner->player.angle);
             } else {
-                angle = func_00336210(runner->player.angle - other->player.angle);
+                angle = angle_wrap_turn(runner->player.angle - other->player.angle);
             }
             if (angle > 0.39269909f && angle <= 2.7488933f) {
                 from = 1;

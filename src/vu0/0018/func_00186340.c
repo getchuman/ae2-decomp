@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "any_field.h"
 s128 func_0026F558(s128, s128, s128, s32, s128);
-s128 func_0026FAD0(void);
-s128 func_0026FAF8(void);
+s128 view_eye(void);
+s128 view_look(void);
 
 extern M2C_UNK D_004F7BB0[];
 
@@ -13,8 +13,8 @@ void func_00186340(s32 arg0, s32 arg1, s32 arg2) {
     s128 temp_s0;
     s128 temp_v0;
 
-    temp_s0 = func_0026FAD0();
-    temp_v0 = func_0026FAF8();
+    temp_s0 = view_eye();
+    temp_v0 = view_look();
     M2C_FIELD(arg1, s32 *, 0x50) = arg2;
     M2C_FIELD(arg1, s32 *, 0x48) = -1;
     temp_a4 = (s128) 0;

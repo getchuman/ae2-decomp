@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001B2550(s32);
+void table_clear(s32);
 extern s32 D_0053654C;
 extern s32 D_00536550;
 extern s32 D_00536554;
@@ -19,5 +19,5 @@ void func_001DB170(void) {
         M2C_FIELD(temp_v0_2, s32 *, 0) = (s32) (temp_v0_2 + 0x70);
     }
     ((struct { s32 f; u8 z[108]; } *) D_0053654C)[var_a1].f = 0;
-    func_001B2550(D_00536558);
+    table_clear(D_00536558);
 }

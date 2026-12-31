@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "stage_entry.h"
+#include "game.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -69,18 +70,18 @@ typedef struct {
 s32 func_002F1208(Screen *, s32);
 s32 func_002F1880(Screen *, s32);
 s32 func_002F1F70(Screen *, s32);
-Handle func_00238348(s128, s128, s128);
-void func_00238A90(Handle, s128);
+Handle mes_make(s128, s128, s128);
+void mes_read_dvt(Handle, s128);
 void func_00238B08(Handle, s32);
-s128 func_00238590(Handle);
-Handle func_00248AC0(s128);
-void func_00248F48(Handle);
-void func_00249030(Handle, s128);
-void func_00249108(Handle, s32);
-void func_00249158(Handle, s128);
+s128 window_close(Handle);
+Handle query_make(s128);
+void query_send_set_quick_close(Handle);
+void query_send_set_rect(Handle, s128);
+void query_send_set_pad(Handle, s32);
+void query_send_set_margin(Handle, s128);
 s32 func_002491A0(Handle);
 void func_002499A8(Handle, s128);
-s32 func_00249F10(Handle);
+s32 window_exists(Handle);
 int sprintf(char *, const char *, ...);
 void func_0019A758(char *, s32, f32, f32, f32, f32, f32, s128, s32);
 void func_00335D40(s32, s128, s128, f32);
@@ -90,7 +91,6 @@ void func_00335BF0(s32, s128);
 void func_003332F0(f32, f32, s32, s32);
 s32 func_00333520(s32, s32);
 void func_001945A0(s128);
-extern s32 D_003B2104[];
 extern s128 D_004D6830[];
 extern char D_00521C70[];
 extern char D_00521C80[];
@@ -122,7 +122,7 @@ s32 func_002F07B0(Screen *self) {
     s32 i;
     s32 done;
 
-    if (D_003B2104[0] != 0) {
+    if (D_003B20A0.pause != 0) {
         return 0;
     }
     if (self->paused != 0) {
@@ -151,11 +151,11 @@ s32 func_002F07B0(Screen *self) {
         }
         case 1:
             if (self->unk1B0 != 0) {
-                side->texts[left.of[i]] = func_00238348(D_004D6830[left.of[i]], vec_set(i * 0.533f + 0.05f, 0.35f, 0.0f, 0.0f), vec_set(0.4f, 0.1f, 0.0f, 0.0f));
+                side->texts[left.of[i]] = mes_make(D_004D6830[left.of[i]], vec_set(i * 0.533f + 0.05f, 0.35f, 0.0f, 0.0f), vec_set(0.4f, 0.1f, 0.0f, 0.0f));
                 if (i == 0) {
-                    func_00238A90(side->texts[left.of[i]], D_00521C90);
+                    mes_read_dvt(side->texts[left.of[i]], D_00521C90);
                 } else {
-                    func_00238A90(side->texts[left.of[i]], D_00521CA0);
+                    mes_read_dvt(side->texts[left.of[i]], D_00521CA0);
                 }
                 side->unkC24 = 0.0f;
                 if (side->seconds == 0) {
@@ -163,12 +163,12 @@ s32 func_002F07B0(Screen *self) {
                     break;
                 }
             }
-            side->texts[choice.of[i]] = func_00248AC0(D_004D6830[choice.of[i]]);
-            func_00249030(side->texts[choice.of[i]], vec_set(i * 0.533f + 0.05f, 0.5f, 0.4f, 0.4f));
-            func_00249158(side->texts[choice.of[i]], vec_set(0.02f, 0.1f, 0.0f, 0.0f));
-            func_00249108(side->texts[choice.of[i]], i);
-            func_00248F48(side->texts[choice.of[i]]);
-            func_002499A8(side->texts[choice.of[i]], func_001A41B0(names[i]));
+            side->texts[choice.of[i]] = query_make(D_004D6830[choice.of[i]]);
+            query_send_set_rect(side->texts[choice.of[i]], vec_set(i * 0.533f + 0.05f, 0.5f, 0.4f, 0.4f));
+            query_send_set_margin(side->texts[choice.of[i]], vec_set(0.02f, 0.1f, 0.0f, 0.0f));
+            query_send_set_pad(side->texts[choice.of[i]], i);
+            query_send_set_quick_close(side->texts[choice.of[i]]);
+            func_002499A8(side->texts[choice.of[i]], name_from_text(names[i]));
             side->step = 2;
         case 2:
             if (self->unk1B0 != 0) {
@@ -183,8 +183,8 @@ s32 func_002F07B0(Screen *self) {
                 break;
             case 1:
                 if (self->unk1B0 != 0) {
-                    if (func_00249F10(side->texts[left.of[i]])) {
-                        func_00238590(side->texts[left.of[i]]);
+                    if (window_exists(side->texts[left.of[i]])) {
+                        window_close(side->texts[left.of[i]]);
                         side->seconds = int_max_wide(side->seconds - 1, 0);
                     }
                 }
@@ -192,8 +192,8 @@ s32 func_002F07B0(Screen *self) {
                 break;
             case 2:
                 if (self->unk1B0 != 0) {
-                    if (func_00249F10(side->texts[left.of[i]])) {
-                        func_00238590(side->texts[left.of[i]]);
+                    if (window_exists(side->texts[left.of[i]])) {
+                        window_close(side->texts[left.of[i]]);
                     }
                 }
                 if (side->kind == 4) {
@@ -205,8 +205,8 @@ s32 func_002F07B0(Screen *self) {
             }
             break;
         case 3:
-            if (func_00249F10(side->texts[left.of[i]])) {
-                func_00238590(side->texts[left.of[i]]);
+            if (window_exists(side->texts[left.of[i]])) {
+                window_close(side->texts[left.of[i]]);
             }
             side->step = 4;
         case 4:
@@ -228,12 +228,12 @@ s32 func_002F07B0(Screen *self) {
             break;
         case 7:
             side->unk97C = 1;
-            side->texts[leave.of[i]] = func_00248AC0(D_004D6830[leave.of[i]]);
-            func_00249030(side->texts[leave.of[i]], vec_set(i * 0.533f + 0.05f, 0.5f, 0.4f, 0.4f));
-            func_00249158(side->texts[leave.of[i]], vec_set(0.02f, 0.1f, 0.0f, 0.0f));
-            func_00249108(side->texts[leave.of[i]], i);
-            func_00248F48(side->texts[leave.of[i]]);
-            func_002499A8(side->texts[leave.of[i]], func_001A41B0(names[i]));
+            side->texts[leave.of[i]] = query_make(D_004D6830[leave.of[i]]);
+            query_send_set_rect(side->texts[leave.of[i]], vec_set(i * 0.533f + 0.05f, 0.5f, 0.4f, 0.4f));
+            query_send_set_margin(side->texts[leave.of[i]], vec_set(0.02f, 0.1f, 0.0f, 0.0f));
+            query_send_set_pad(side->texts[leave.of[i]], i);
+            query_send_set_quick_close(side->texts[leave.of[i]]);
+            func_002499A8(side->texts[leave.of[i]], name_from_text(names[i]));
             side->step = 8;
         case 8:
             func_00335E08(side->moves[1]);
@@ -252,19 +252,19 @@ s32 func_002F07B0(Screen *self) {
             }
             break;
         case 5:
-            side->texts[swap.of[i]] = func_00238348(D_004D6830[swap.of[i]], vec_set(i * 0.533f + 0.05f, 0.5f, 0.0f, 0.0f), vec_set(0.4f, 0.4f, 0.0f, 0.0f));
+            side->texts[swap.of[i]] = mes_make(D_004D6830[swap.of[i]], vec_set(i * 0.533f + 0.05f, 0.5f, 0.0f, 0.0f), vec_set(0.4f, 0.4f, 0.0f, 0.0f));
             func_00238B08(side->texts[swap.of[i]], 600);
             if (i == 0) {
-                func_00238A90(side->texts[swap.of[i]], D_00521CB0);
+                mes_read_dvt(side->texts[swap.of[i]], D_00521CB0);
             } else {
-                func_00238A90(side->texts[swap.of[i]], D_00521CC0);
+                mes_read_dvt(side->texts[swap.of[i]], D_00521CC0);
             }
             side->step = 6;
         case 6:
             func_003332F0(i * 0.5f + 0.25f, 0.9f, 2, 60);
             if (func_00333520(i, 0x9000)) {
-                if (func_00249F10(side->texts[swap.of[i]])) {
-                    func_00238590(side->texts[swap.of[i]]);
+                if (window_exists(side->texts[swap.of[i]])) {
+                    window_close(side->texts[swap.of[i]]);
                 }
                 side->step = 0;
             }

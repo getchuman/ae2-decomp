@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0018A4D0(s32);
+void sprite_delete(s32);
 void func_00239838(s32);
-void func_0026B328(s32);
+void window_kill(s32);
 
 void func_00239600(s32 arg0) {
     s32 *var_s1;
@@ -18,11 +18,11 @@ void func_00239600(s32 arg0) {
     var_s1 = arg0 + 0x44D8;
     for (var_s3 = 0; var_s3 < 1000; var_s3++) {
         var_s0 += 0x10;
-        func_0026B328(var_a0);
+        window_kill(var_a0);
         temp_v0 = *var_s1;
         var_s1 = (s32 *)((s8 *)var_s1 + 4);
         if (0 != temp_v0) {
-            func_0018A4D0(temp_v0);
+            sprite_delete(temp_v0);
         }
         var_a0 = var_s0;
     }

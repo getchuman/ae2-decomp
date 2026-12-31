@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "script_stack.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -15,7 +16,7 @@ typedef struct {
     s32 frames;        /* 0x134 */
     s32 row;           /* 0x138 */
     s32 column;        /* 0x13C */
-    /* Matching device: a union. With a plain f32 GCC knows that a store to it cannot reach D_003B20A0.unk64 and reads that one earlier. */
+    /* Matching device: a union. With a plain f32 GCC knows that a store to it cannot reach D_003B20A0.pause and reads that one earlier. */
     union { f32 f; s32 w; } size; /* 0x140 */
     u8 pad144[4];
     s32 unk148;
@@ -48,8 +49,8 @@ void func_001948F8(s128, s32, s32);
 void func_00194930(s128, f32);
 void func_00194948(s128, s32);
 void func_00194AB0(s128);
-f32 func_001A2C40(f32); /* the cosine */
-void func_001B79C0(s32);
+f32 float_cos(f32); /* the cosine */
+void sound_play(s32);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 s32 func_00317E98(void);
 void func_00318A08(s32);
@@ -144,9 +145,9 @@ void func_00322150(f32 x, f32 y) {
         row = D_004DAFC0.row;
         column = D_004DAFC0.column;
         picture = D_00535C38->faces[row][column][(s32) (D_004DAFC0.angle * 0.95492983f)];
-        if (D_003B20A0.unk64 == 0 && func_0031EE88() == 0) {
+        if (D_003B20A0.pause == 0 && func_0031EE88() == 0) {
             if (D_00535C38->prize != picture) {
-                func_001B79C0(0x2834);
+                sound_play(0x2834);
             }
             D_004DAFC0.angle = float_mod(D_004DAFC0.angle + D_004DAFC0.speed, 6.2831851f);
         }
@@ -181,11 +182,11 @@ void func_00322150(f32 x, f32 y) {
         } else {
             piece = vec_words(0, 0, 0x40, 0x40);
         }
-        left = func_001A2C40(D_004DAFC0.angle + angle - 1.5707963f) * 48.0f + 18.0f;
-        top = func_001A2C40(D_004DAFC0.angle + angle) * -24.0f + 10.0f;
+        left = float_cos(D_004DAFC0.angle + angle - 1.5707963f) * 48.0f + 18.0f;
+        top = float_cos(D_004DAFC0.angle + angle) * -24.0f + 10.0f;
         func_00326738(pictures.of[picture], vec_set(x + left * 0.001953125f, y + top * 0.0022321428f, 0.0625f, 0.035714284f), piece, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0xD);
         angle -= 1.0471974f;
     }
     func_00224820(vec_set(0.5f, 0.66f, 0.0f, 1.0f), vec_set(1.0f, 1.0f, 0.0f, 1.0f), 0x25, 0xD, -1.5707963f,
-                  vec_set(128.0f, 128.0f, 128.0f, float_abs(func_001A2C40((f32) (D_003B20A0.unk44 * 4 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f)) * 128.0f), 0);
+                  vec_set(128.0f, 128.0f, 128.0f, float_abs(float_cos((f32) (D_003B20A0.frame * 4 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f)) * 128.0f), 0);
 }

@@ -1,0 +1,20 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "vu0.h"
+#include "messages.h"
+#include "float_minmax.h"
+#include "globals/D_0054DB90.h"
+
+s32 vibration_names(s128 *arg0, s32 arg1) {
+    s32 n = 0;
+    s32 i;
+
+    for (i = 0; i < 0x40 && n < arg1; i++) {
+        if (D_0054DB90[i].unk10 != 0) {
+            n++;
+            *arg0++ = D_0054DB90[i].name;
+        }
+    }
+    return n;
+}

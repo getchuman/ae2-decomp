@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_00138B18();
+s128 name_table_value();
 extern M2C_UNK D_004ED610[];
 
 s8 func_0013D7A0(s32 arg0) {
@@ -18,7 +18,7 @@ s8 func_0013D7A0(s32 arg0) {
         if ((M2C_FIELD(var_s0, s32 *, 0x10)) != 0) {
             value2 = M2C_FIELD((void *)D_004ED610, s128 *, 0);
             if (0 == vec_equal((M2C_FIELD(var_s0, s128 *, 0x20)), value2)) {
-                value1 = func_00138B18(arg0, (M2C_FIELD(var_s0, s128 *, 0x20)));
+                value1 = name_table_value(arg0, (M2C_FIELD(var_s0, s128 *, 0x20)));
                 M2C_FIELD(var_s0, s128 *, 0x30) = value1;
             }
             temp_f1 = M2C_FIELD(var_s0, f32 *, 0x54);

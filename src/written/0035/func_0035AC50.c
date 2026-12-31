@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "messages.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct Effect Effect;
@@ -81,34 +82,33 @@ typedef struct {
 
 s128 func_00184640(s128, s128, f32);
 s32 func_00184BF0(Motion *);
-Mark *func_00184D20(void *, s128);
+Mark *saru_part_find(void *, s128);
 void func_00184750(Robot *);
 void func_001847A0(Robot *);
 void func_00185518(Robot *, s32);
 void func_00191DE0(s128, s128, s32, s32);
-void func_001B6C00(s32, s128, s128);
-s32 func_001C8260(s128, s32);
+void script_set_global(s32, s128, s128);
+s32 vibration_play(s128, s32);
 void func_00359570(void *, s32);
 void func_0035AB98(Robot *);
 void func_0035ABD8(Robot *);
-extern s32 D_003B215C[];
 extern s128 D_005277B0[], D_00527970[], D_00527980[], D_00527990[], D_005279A0[], D_005279B0[], D_005279C0[], D_005279D0[];
 extern s128 D_005279E0[], D_005279F0[], D_00527A00[], D_00527A10[], D_00527A20[], D_00527A30[];
 void func_00185E70(void *, void *, void *);
-s32 func_00185FD0(Robot *, s32);
+s32 saru_play_sound(Robot *, s32);
 void func_001861A8(void *, void *, void *);
-f32 func_001A2C40(f32); /* the cosine */
-s32 func_001B79C0(s32);
-void func_001C9178(Turn *, f32);
-void func_00272058(f32, f32, f32, s32);
-void func_00280FA0(Effect *);
-Effect *func_00281290(s128, s128);
-Effect *func_002812C0(s128, s128, s128, f32);
-Effect *func_00281330(s128, Mark *, f32);
-Effect *func_002815A8(Effect *, Mark *, f32);
-Effect *func_00281620(Effect *, s128);
-Player *func_002C3208(void);
-s32 func_002C66B0(void);
+f32 float_cos(f32); /* the cosine */
+s32 sound_play(s32);
+void mat_turn_y(Turn *, f32);
+void camera_shake(f32, f32, f32, s32);
+void effect_end(Effect *);
+Effect *effect_make(s128, s128);
+Effect *effect_make_turned(s128, s128, s128, f32);
+Effect *effect_make_on(s128, Mark *, f32);
+Effect *effect_set_matrix(Effect *, Mark *, f32);
+Effect *effect_move(Effect *, s128);
+Player *player_first(void);
+s32 player_vehicle_kind(void);
 s32 func_00359680(void *);
 void func_0035AC28(Robot *, Motion *);
 s128 func_00184D78(s32, s128, s128, s128 *, s32 *);
@@ -231,36 +231,36 @@ void func_0035AC50(Robot *self, s32 state) {
 
         func_00184750(self);
         func_001847A0(self);
-        mark = func_00184D20(&self->body, D_00527970[0]);
+        mark = saru_part_find(&self->body, D_00527970[0]);
         if (mark) {
-            func_002812C0(D_00527980[0], mark->position, 0, 2.0f);
+            effect_make_turned(D_00527980[0], mark->position, 0, 2.0f);
         }
-        mark = func_00184D20(&self->body, D_00527990[0]);
+        mark = saru_part_find(&self->body, D_00527990[0]);
         if (mark) {
-            func_002812C0(D_005279A0[0], mark->position, 0, 2.0f);
+            effect_make_turned(D_005279A0[0], mark->position, 0, 2.0f);
         }
-        mark = func_00184D20(&self->body, D_005279B0[0]);
+        mark = saru_part_find(&self->body, D_005279B0[0]);
         if (mark) {
-            func_002812C0(D_005279C0[0], mark->position, 0, 2.0f);
+            effect_make_turned(D_005279C0[0], mark->position, 0, 2.0f);
         }
-        mark = func_00184D20(&self->body, D_005279D0[0]);
+        mark = saru_part_find(&self->body, D_005279D0[0]);
         if (mark) {
-            func_002812C0(D_005279E0[0], mark->position, 0, 2.0f);
+            effect_make_turned(D_005279E0[0], mark->position, 0, 2.0f);
         }
-        mark = func_00184D20(&self->body, D_005279F0[0]);
+        mark = saru_part_find(&self->body, D_005279F0[0]);
         if (mark) {
-            func_002812C0(D_00527A00[0], mark->position, 0, 2.0f);
+            effect_make_turned(D_00527A00[0], mark->position, 0, 2.0f);
         }
-        func_002812C0(D_00527A10[0], self->position.v, 0, 2.0f);
+        effect_make_turned(D_00527A10[0], self->position.v, 0, 2.0f);
         func_0035ABD8(self);
-        func_001B6C00(D_003B215C[0], work->unk20, D_00527A20[0]);
-        func_001B79C0(0x183);
+        script_set_global(D_003B20A0.stage_values, work->unk20, D_00527A20[0]);
+        sound_play(0x183);
         func_0035AB98(self);
         self->speed.v = 0;
-        func_001C8260(D_00527A30[0], 0);
-        func_001B79C0(0x281);
-        func_001B79C0(0x183);
-        func_00272058(3.1f, 6.83f, 2.0f, 70);
+        vibration_play(D_00527A30[0], 0);
+        sound_play(0x281);
+        sound_play(0x183);
+        camera_shake(3.1f, 6.83f, 2.0f, 70);
         func_00191DE0(D_005277B0[0], vec_add_to_y(self->position.v, 5.0f), 4, 0);
         break;
     }
@@ -312,33 +312,33 @@ static inline s128 vec_toward(s128 from, s128 to, f32 step) {
 /* Moves an effect; makes it first if there is none. */
 static inline void show_at(Effect **effect, s128 name, s128 position) {
     if (*effect) {
-        func_00281620(*effect, position);
+        effect_move(*effect, position);
     } else {
-        *effect = func_00281290(name, position);
+        *effect = effect_make(name, position);
     }
 }
 
 /* The same for one that also turns with a mark. */
 static inline void show_with(Effect **effect, s128 name, Mark *mark) {
     if (*effect) {
-        func_002815A8(*effect, mark, 1.0f);
-        func_00281620(*effect, mark->position);
+        effect_set_matrix(*effect, mark, 1.0f);
+        effect_move(*effect, mark->position);
     } else {
-        *effect = func_00281330(name, mark, 1.0f);
+        *effect = effect_make_on(name, mark, 1.0f);
     }
 }
 
 static inline void stop(Effect **effect) {
     if (*effect) {
-        func_00280FA0(*effect);
+        effect_end(*effect);
         *effect = 0;
     }
 }
 
 /* What the robot, a boss, does in each picture. */
-void func_0035B6C8(Robot *self, Motion *motion) {
+void saru_robo_run_state(Robot *self, Motion *motion) {
     Work *work = &self->work;
-    s128 player = func_002C3208()->position;
+    s128 player = player_first()->position;
     f32 distance = vec_x(vec_distance(player, self->position.v));
 
     func_0035AC28(self, motion);
@@ -354,7 +354,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
             func_0035AC50(self, 2);
             break;
         }
-        if (func_002C66B0() != 3) {
+        if (player_vehicle_kind() != 3) {
             if (distance < 10.0f) {
                 func_0035AC50(self, 9);
             } else if (!(distance < 50.0f)) {
@@ -391,7 +391,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         self->push = vec_limit(vec_add(self->push, way), 0.1f);
         self->speed.v = vec_limit(vec_add(self->speed.v, self->push), 0.5f);
         func_0035B440(self);
-        if (func_002C66B0() != 3) {
+        if (player_vehicle_kind() != 3) {
             if (distance < 80.0f && ahead > 0.9f) {
                 func_0035AC50(self, 13);
             } else if (distance < 100.0f && ahead > 0.9f) {
@@ -415,7 +415,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
             Turn turn;
 
             way = way_to(self->position.v, work->home);
-            func_001C9178(&turn, 1.570796f);
+            mat_turn_y(&turn, 1.570796f);
             way = mat_apply(&turn, way);
             way = way_to(vec_add(work->home, vec_scale(way, away)), self->position.v);
         }
@@ -423,14 +423,14 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         way = vec_scale(self->direction.v, 0.1f);
         self->push = vec_limit(vec_add(self->push, way), 0.1f);
         self->speed.v = vec_limit(vec_add(self->speed.v, self->push), 1.5f);
-        work->rise = func_001A2C40(3.14192f * work->flight * 0.033333332f - 1.5707963f) * 0.5f;
+        work->rise = float_cos(3.14192f * work->flight * 0.033333332f - 1.5707963f) * 0.5f;
         func_0035B440(self);
         if (self->state == 10 && (s32) motion->frame == 25) {
-            Mark *mark = func_00184D20(&self->body, D_00527AA0[0]);
+            Mark *mark = saru_part_find(&self->body, D_00527AA0[0]);
 
             if (mark) {
                 func_0035B610(self, mark);
-                func_00185FD0(self, 0x30);
+                saru_play_sound(self, 0x30);
             }
         }
         if (distance > 150.0f || work->flight++ > 300) {
@@ -497,12 +497,12 @@ void func_0035B6C8(Robot *self, Motion *motion) {
     }
     case 6:
         if ((s32) motion->frame >= 47 && (s32) motion->frame <= 329 && self->frames % 5 == 0) {
-            Mark *mark = func_00184D20(&self->body, D_00527AB0[0]);
+            Mark *mark = saru_part_find(&self->body, D_00527AB0[0]);
 
             if (mark) {
                 func_0035B510(self, mark);
             }
-            mark = func_00184D20(&self->body, D_00527AC0[0]);
+            mark = saru_part_find(&self->body, D_00527AC0[0]);
             if (mark) {
                 func_0035B510(self, mark);
             }
@@ -517,7 +517,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         case 231:
         case 303:
         case 378: {
-            Mark *mark = func_00184D20(&self->body, D_00527AD0[0]);
+            Mark *mark = saru_part_find(&self->body, D_00527AD0[0]);
 
             if (mark) {
                 func_0035B5D0(self, mark);
@@ -528,7 +528,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         case 246:
         case 318:
         case 393: {
-            Mark *mark = func_00184D20(&self->body, D_00527AE0[0]);
+            Mark *mark = saru_part_find(&self->body, D_00527AE0[0]);
 
             if (mark) {
                 func_0035B550(self, mark);
@@ -546,17 +546,17 @@ void func_0035B6C8(Robot *self, Motion *motion) {
             self->speed.v = vec_scale(self->speed.v, 0.9f);
         }
         if (frame == 38) {
-            func_002812C0(D_00527AF0[0], vec_with_y(self->position.v, work->ground), 0, 1.0f);
+            effect_make_turned(D_00527AF0[0], vec_with_y(self->position.v, work->ground), 0, 1.0f);
         }
         if (frame == 56) {
             Mark *mark;
 
-            func_00272058(1.5f, 12.7f, 1.4f, 30);
-            func_001B79C0(0x1C6);
-            func_001B79C0(0x1C2);
-            mark = func_00184D20(&self->body, D_00527B00[0]);
+            camera_shake(1.5f, 12.7f, 1.4f, 30);
+            sound_play(0x1C6);
+            sound_play(0x1C2);
+            mark = saru_part_find(&self->body, D_00527B00[0]);
             if (mark) {
-                func_002812C0(D_00527B10[0], vec_with_y(mark->position, work->ground), 0, 1.0f);
+                effect_make_turned(D_00527B10[0], vec_with_y(mark->position, work->ground), 0, 1.0f);
             }
         }
         func_0035B440(self);
@@ -573,20 +573,20 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         break;
     }
     if (self->state >= 9 && self->state <= 11) {
-        Mark *mark = func_00184D20(motion, D_00527B20[0]);
+        Mark *mark = saru_part_find(motion, D_00527B20[0]);
 
         if (mark) {
             show_with(&self->jets[0], D_00527B30[0], mark);
         }
-        mark = func_00184D20(motion, D_00527B40[0]);
+        mark = saru_part_find(motion, D_00527B40[0]);
         if (mark) {
             show_with(&self->jets[1], D_00527B50[0], mark);
         }
-        mark = func_00184D20(motion, D_00527B60[0]);
+        mark = saru_part_find(motion, D_00527B60[0]);
         if (mark) {
             show_with(&self->jets[2], D_00527B70[0], mark);
         }
-        mark = func_00184D20(motion, D_00527B80[0]);
+        mark = saru_part_find(motion, D_00527B80[0]);
         if (mark) {
             show_with(&self->jets[3], D_00527B90[0], mark);
         }
@@ -607,7 +607,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         stop(&self->dust);
     }
     if (self->energy < 250) {
-        Mark *mark = func_00184D20(&self->body, D_00527BB0[0]);
+        Mark *mark = saru_part_find(&self->body, D_00527BB0[0]);
 
         if (mark) {
             show_at(&self->smoke[0], D_00527BC0[0], mark->position);
@@ -616,7 +616,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         stop(&self->smoke[0]);
     }
     if (self->energy < 500) {
-        Mark *mark = func_00184D20(&self->body, D_00527BD0[0]);
+        Mark *mark = saru_part_find(&self->body, D_00527BD0[0]);
 
         if (mark) {
             show_at(&self->smoke[1], D_00527BE0[0], mark->position);
@@ -625,7 +625,7 @@ void func_0035B6C8(Robot *self, Motion *motion) {
         stop(&self->smoke[1]);
     }
     if (self->energy < 1000) {
-        Mark *mark = func_00184D20(&self->body, D_00527BF0[0]);
+        Mark *mark = saru_part_find(&self->body, D_00527BF0[0]);
 
         if (mark) {
             show_at(&self->smoke[2], D_00527C00[0], mark->position);

@@ -1,8 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "boss/boss_bigyel.h"
 
-void func_00345D00(s32);
+void arr_unhide(s32);
 
-void func_001690D0(s32 arg0) {
-    func_00345D00(M2C_FIELD(arg0, s32 *, 0xC1C));
+void func_001690D0(BossBigyel *self) {
+    arr_unhide(self->unkC1C);
 }

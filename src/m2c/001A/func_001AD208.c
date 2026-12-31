@@ -1,12 +1,12 @@
 #include "common.h"
 #include "globals/D_003E0660.h"
+#include "game.h"
 
 s32 func_001BB198(s32);
 s32 func_001BB1D8(s32);
 s32 func_001BB1F8(s32);
 s32 func_001BB2A8(s32);
 s32 func_001BB3B8(s32);
-extern s8 D_003B216C[];
 
 s32 func_001AD208(s32 arg0) {
     s32 temp_s1;
@@ -19,7 +19,7 @@ s32 func_001AD208(s32 arg0) {
     temp_s2 = func_001BB2A8(arg0);
     temp_s4 = func_001BB1F8(arg0);
     temp_s1 = D_003E0660.unk4;
-    if (D_003B216C[0] == 0) {
+    if (D_003B20A0.unkCC == 0) {
         goto block_3;
     }
     return func_001BB3B8(arg0);

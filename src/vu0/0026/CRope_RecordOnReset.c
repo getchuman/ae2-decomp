@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-void func_00221A20(s32, s32);
-s32 func_00249F10(s32);
-s32 func_00249FA0(s32, s32, s32, s32);
+void memory_clear(s32, s32);
+s32 window_exists(s32);
+s32 win_memory_checked(s32, s32, s32, s32);
 void CRope_ReqLoadFromFile(s32);
 extern M2C_UNK D_0051B9F0[];
 extern M2C_UNK D_0051C3C0[];
@@ -16,9 +16,9 @@ void CRope_RecordOnReset(s32 arg0) {
     void *var_v1;
 
     temp_s0 = arg0 + 0xA0;
-    func_00249F10(temp_s0);
-    temp_v0 = func_00249FA0(temp_s0, (s32) (void *)D_0051B9F0, 0x2AE8, (s32) (void *)D_0051C3C0);
-    func_00221A20(temp_v0, 0x476B0);
+    window_exists(temp_s0);
+    temp_v0 = win_memory_checked(temp_s0, (s32) (void *)D_0051B9F0, 0x2AE8, (s32) (void *)D_0051C3C0);
+    memory_clear(temp_v0, 0x476B0);
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
     var_v1 = temp_v0 + 0x10;
     M2C_FIELD(temp_v0, s32 *, 0) = 0x34629287;

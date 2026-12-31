@@ -9,10 +9,10 @@
    madda.s and mula.s keep their sum in the accumulator (ACC) of the FPU: mula.s ACC = a * b, madda.s ACC = ACC + a * b,
    madd.s d = ACC + a * b. */
 
-/* f32 func_001A2C40(f32 angle): the cosine.
+/* f32 float_cos(f32 angle): the cosine.
    The angle is taken without its sign, brought into 0..2 pi and then into 0..pi/2; $f3 is the sign of that quarter.
    With s = -x * x: cos x = 1 + s/2! + s^2/4! + s^3/6! + s^4/8! + s^5/10! */
-LEAF(func_001A2C40)
+LEAF(float_cos)
     mov.s   $f4, $f12
     abs.s   $f4, $f4
     li.s    $f10, 6.28318548            /* 2 pi */
@@ -71,12 +71,12 @@ LEAF(func_001A2C40)
     add.s   $f5, $f5, $f3
     jr      ra
      mov.s  $f0, $f5
-END(func_001A2C40)
+END(float_cos)
 
-/* f32 func_001A2D50(f32 x): the arctangent.
+/* f32 float_atan(f32 x): the arctangent.
    With s = -x * x: atan x = x + x * (s/3 + s^2/5 + s^3/7 + s^4/9), which is used directly up to 0.1. Otherwise
    atan |x| = pi/4 + 2 * atan u with y = (|x| - 1) / (|x| + 1), u = y / (1 + sqrt(1 + y * y)). $f9 is the sign. */
-LEAF(func_001A2D50)
+LEAF(float_atan)
     mov.s   $f2, $f12
     abs.s   $f8, $f2
     li.s    $f0, 0.100000001
@@ -137,4 +137,4 @@ LEAF(func_001A2D50)
     mul.s   $f2, $f0, $f9
 3:  jr      ra
      mov.s  $f0, $f2
-END(func_001A2D50)
+END(float_atan)

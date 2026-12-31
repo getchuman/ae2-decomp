@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "script_stack.h"
 #include "globals/D_003E0660.h"
+#include "game.h"
 
 /* The names are guesses, those of the values after the names under which they are asked for. */
 typedef struct {
@@ -16,7 +17,7 @@ typedef struct {
     Button buttons[2];
 } Bar;
 
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 s128 func_0020BF90(s128, s128, s128);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 void func_00332620(s32, s128);
@@ -74,13 +75,13 @@ void func_00332628(f32 x, s32 flags, f32 y, s32 layer, s128 scale, s128 color) {
     D_004DE0C0[1].buttons[0].y = low_float(prot3w(triangle)) * low_float(prot3w(scale));
     D_004DE0C0[1].buttons[1].x = low_float(square) * low_float(scale);
     D_004DE0C0[1].buttons[1].y = low_float(prot3w(square)) * low_float(prot3w(scale));
-    left = x + 0.087f / D_003B20A0.unkC4 + 0.030000002f;
+    left = x + 0.087f / D_003B20A0.width_ratio + 0.030000002f;
     top = y + 0.014f;
     if (D_003E0660.unk44) {
-        left += low_float(func_0020BE98(D_00525C20, D_00525C30, vec_unit_w()));
+        left += low_float(dvt_send_read_value(D_00525C20, D_00525C30, vec_unit_w()));
     }
     if (D_003E0660.unk44) {
-        top += low_float(prot3w(func_0020BE98(D_00525C40, D_00525C50, vec_unit_w())));
+        top += low_float(prot3w(dvt_send_read_value(D_00525C40, D_00525C50, vec_unit_w())));
     }
     shown[0] = -1;
     shown[1] = -1;
@@ -99,31 +100,31 @@ void func_00332628(f32 x, s32 flags, f32 y, s32 layer, s128 scale, s128 color) {
     if (shown[0] >= 0) {
         func_00332620(func_00224820(vec_set(left, top, 0.0f, 1.0f), vec_mul(vec_set(1.0f, 1.0f, 0.0f, 1.0f), scale), D_004DE0C0[0].kind, layer, 0.0f, color, 0), color);
         for (i = 0; i < 2; i++) {
-            func_00332620(func_00224820(vec_set(left + D_004DE0C0[0].buttons[i].x + 0.067f / D_003B20A0.unkC4 + -0.067f, top + D_004DE0C0[0].buttons[i].y, 0.0f, 1.0f),
+            func_00332620(func_00224820(vec_set(left + D_004DE0C0[0].buttons[i].x + 0.067f / D_003B20A0.width_ratio + -0.067f, top + D_004DE0C0[0].buttons[i].y, 0.0f, 1.0f),
                                         vec_mul(vec_set(1.0f, 1.0f, 0.0f, 1.0f), scale), D_004DE0C0[0].buttons[i].kind, layer + 1 + i, 0.0f, color, 0), color);
         }
         {
-            s128 place = vec_add(vec_set(left + D_004DE0C0[0].x + -0.053f / D_003B20A0.unkC4 + 0.053f, top + D_004DE0C0[0].y, 0.0f, 1.0f),
+            s128 place = vec_add(vec_set(left + D_004DE0C0[0].x + -0.053f / D_003B20A0.width_ratio + 0.053f, top + D_004DE0C0[0].y, 0.0f, 1.0f),
                                  (picture[0] == 0x5A ? offsetDecide : picture[0] == 0x66 ? offsetStart : picture[0] == 0x61 ? offsetEnter : offset));
             s128 size = vec_mul(vec_mul(vec_set(1.0f, 1.0f, 0.0f, 1.0f), scale), (picture[0] == 0x5A ? zoomDecide : picture[0] == 0x66 ? zoomStart : picture[0] == 0x61 ? zoomEnter : zoom));
 
             func_00332620(func_00224820(place, size, picture[0], layer + 3, 0.0f, color, 0), color);
         }
     }
-    left = x - 0.104f + 0.251f / D_003B20A0.unkC4 + -0.251f;
+    left = x - 0.104f + 0.251f / D_003B20A0.width_ratio + -0.251f;
     top = y - 0.012f;
     if (shown[1] >= 0) {
         f32 shift;
 
         if (shown[1] > 0) {
             shift = -0.032f;
-            left = x + 0.1f / D_003B20A0.unkC4 + 0.009000004f;
+            left = x + 0.1f / D_003B20A0.width_ratio + 0.009000004f;
         } else {
             shift = 0.0f;
         }
         func_00332620(func_00224820(vec_set(left, top, 0.0f, 1.0f), vec_mul(vec_set(1.0f, 1.0f, 0.0f, 1.0f), scale), D_004DE0C0[1].kind, layer, 0.0f, color, 0), color);
         for (i = 0; i < 2; i++) {
-            func_00332620(func_00224820(vec_set(left + D_004DE0C0[1].buttons[i].x + -0.058f / D_003B20A0.unkC4 + 0.058f, top + D_004DE0C0[1].buttons[i].y, 0.0f, 1.0f),
+            func_00332620(func_00224820(vec_set(left + D_004DE0C0[1].buttons[i].x + -0.058f / D_003B20A0.width_ratio + 0.058f, top + D_004DE0C0[1].buttons[i].y, 0.0f, 1.0f),
                                         vec_mul(vec_set(1.0f, 1.0f, 0.0f, 1.0f), scale), D_004DE0C0[1].buttons[i].kind, layer + 1 + i, 0.0f, color, 0), color);
         }
         {

@@ -7,7 +7,7 @@
 
 /*
  * A stack of 4x4 matrices in the scratchpad: the number of the top one at 0x70003080, the matrices from 0x70003090.
- * 95 functions use it; func_001F6AF0 shows push, identity, translate, scale and pop. The names are guesses from what the code does; that these
+ * 95 functions use it; bullet_update shows push, identity, translate, scale and pop. The names are guesses from what the code does; that these
  * were inline functions follows from the same blocks in all of them.
  */
 typedef union {

@@ -9,7 +9,7 @@ void func_002F9590(void);
 void func_00313C58(void);
 void func_0031A900(void);
 void func_00320160(void);
-void func_00345E80(s32);
+void stage_draw(s32);
 extern M2C_UNK D_003E01C0[];
 extern s32 D_00535A80;
 
@@ -101,6 +101,6 @@ void func_002F8F00(void) {
     func_0031A900();
     func_00313C58();
     func_001D30E0();
-    func_00345E80(1);
+    stage_draw(1);
     func_00320160();
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00345B60(s32);
+void arr_delete(s32);
 
 void func_001C3B78(s32 arg0) {
     s32 temp_a0;
@@ -20,7 +20,7 @@ void func_001C3B78(s32 arg0) {
             temp_a0 = M2C_FIELD(var_s0, s32 *, 0);
             var_s0 += 4;
             var_s1 -= 1;
-            func_00345B60(temp_a0);
+            arr_delete(temp_a0);
         } while (var_s1 >= 0);
         var_s2 += 1;
     } while (var_s2 < 9);

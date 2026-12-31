@@ -4,7 +4,7 @@
 #include "float_minmax.h"
 #include "vu0.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 s32 func_002F9B38(s32);
 
 extern M2C_UNK D_003E01C0[];
@@ -60,7 +60,7 @@ void func_002E86E8(s32 arg0, s32 arg1) {
             if (M2C_FIELD(((var_s1 * 0x90) + (void *)D_003E01C0), s32 *, 0) & 0x300) {
                 angle = heading + turn;
                 M2C_FIELD(temp_a1, f32 *, 0x98) += M2C_FIELD(temp_a1, f32 *, 0x94) * 0.01f;
-                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), VecUnion *, 0xC0).v = vec_scale(vec_set(-func_001A2C40(angle - 1.5707963f), 0.0f, func_001A2C40(angle), 1.0f), M2C_FIELD(M2C_FIELD(var_s2, void **, 0x80), f32 *, 0x98));
+                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), VecUnion *, 0xC0).v = vec_scale(vec_set(-float_cos(angle - 1.5707963f), 0.0f, float_cos(angle), 1.0f), M2C_FIELD(M2C_FIELD(var_s2, void **, 0x80), f32 *, 0x98));
             }
         }
     } else {

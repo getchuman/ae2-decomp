@@ -34,7 +34,7 @@ static inline f32 distance_of(s128 a, s128 b) {
 static inline s128 move_point(s128 start, s128 target) {
     s128 origin = start;
     s128 hit;
-    s32 result = func_001D3CE0(origin, target, (s32) &hit, 0, 7, 0);
+    s32 result = map_hit_line(origin, target, (s32) &hit, 0, 7, 0);
 
     if (result == 2) {
         return hit;
@@ -48,7 +48,7 @@ static inline s128 move_point(s128 start, s128 target) {
 /* A point that hardly moves: it only falls if there is no flat ground below it. */
 s32 func_001CF9E0(Rope *self, s32 i) {
     s128 normal;
-    s32 result = func_001D3CE0(self->place[i], vec_add(self->place[i], vec_only_y(-1.0f)), 0, (s32) &normal, 7, 0);
+    s32 result = map_hit_line(self->place[i], vec_add(self->place[i], vec_only_y(-1.0f)), 0, (s32) &normal, 7, 0);
 
     if (result == 1) {
         return 0;
@@ -68,7 +68,7 @@ s32 func_001CFAD8(Rope *self, s32 i) {
         return func_001CF9E0(self, i);
     }
     self->place[i] = vec_add(self->place[i], self->speed[i]);
-    result = func_001D3CE0(self->from[i], self->place[i], (s32) &hit, (s32) &normal, 7, 0);
+    result = map_hit_line(self->from[i], self->place[i], (s32) &hit, (s32) &normal, 7, 0);
     if (result == 1) {
         return -1;
     }

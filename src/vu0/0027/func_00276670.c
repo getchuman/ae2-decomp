@@ -57,11 +57,11 @@ typedef struct {
 extern s128 D_0051D980[];
 extern f32 D_00535940;
 
-void func_001C9178(void *, f32);
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
-s32 func_002812C0(s128, s128, s128, f32);
-void func_002BBC18(Player *, s128);
-Player *func_002C3258(s32);
+void mat_turn_y(void *, f32);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, s64);
+s32 effect_make_turned(s128, s128, s128, f32);
+void player_hoop_bump(Player *, s128);
+Player *player_get(s32);
 
 /* Moves something against the walls: rays at several heights and angles. Tells whether all rays hit something. */
 s32 func_00276670(Mover *self) {
@@ -84,14 +84,14 @@ s32 func_00276670(Mover *self) {
             for (i = 0; i < self->rays; i++) {
                 s128 way;
 
-                func_001C9178((void *) 0x70003210, self->angles[i]);
+                mat_turn_y((void *) 0x70003210, self->angles[i]);
                 way = mat_apply((void *) 0x70003210, vec_scale(self->direction, self->distances[i]));
-                kind = func_001D3CE0(from, vec_add_xyz(from, way), &hit.v, &normal.v, self->unk98, self->id);
+                kind = map_hit_line(from, vec_add_xyz(from, way), &hit.v, &normal.v, self->unk98, self->id);
                 switch (kind) {
                 case 0:
                     break;
                 case 1:
-                    kind = func_001D3CE0(vec_sub_xyz(from, way), vec_add_xyz(from, way), &hit.v, &normal.v, self->unk98, self->id);
+                    kind = map_hit_line(vec_sub_xyz(from, way), vec_add_xyz(from, way), &hit.v, &normal.v, self->unk98, self->id);
                     if (kind == 1) {
                         count++;
                     }
@@ -150,13 +150,13 @@ s32 func_00276670(Mover *self) {
         self->unkC->f[2] = 0.0f;
     }
     if (self->unkC0) {
-        Player *player = func_002C3258(0);
+        Player *player = player_get(0);
 
         if (blocked && state == 0x1C && D_00535940 > 0.0f && player->unkD2C >= 2) {
             s128 way = vec_set(speed.f[0] * -2.5f, 0.0f, speed.f[2] * -2.5f, 0.0f);
 
-            func_002812C0(D_0051D980[0], vec_with_y(at.v, at.f[1] + 10.0f), vec_scale(player->facing.v, -1.0f), 1.0f);
-            func_002BBC18(player, way);
+            effect_make_turned(D_0051D980[0], vec_with_y(at.v, at.f[1] + 10.0f), vec_scale(player->facing.v, -1.0f), 1.0f);
+            player_hoop_bump(player, way);
         }
         if (blocked) {
             player->unkAE0 = 0;
@@ -171,7 +171,7 @@ s32 func_00276670(Mover *self) {
                         for (j = 0; j < 2; j++) {
                             s128 to = vec_add_xyz(at.v, vec_with_y(vec_scale(self->direction, reach), 7.0099993f));
 
-                            if (func_001D3CE0(to, vec_with_y(to, at.f[1] + 3.9999998f), &hit.v, &normal.v, self->unk98, self->id) != 2) {
+                            if (map_hit_line(to, vec_with_y(to, at.f[1] + 3.9999998f), &hit.v, &normal.v, self->unk98, self->id) != 2) {
                                 clear = 0;
                                 break;
                             }

@@ -1,0 +1,30 @@
+#include "common.h"
+#include "float_minmax.h"
+
+char *save_read_line(char *, char *, char *, s32 *);
+char *text_skip_lines(char *, s32);
+char *save_read_flags(char *, void *, s32);
+void memset(void *, s32, s32);
+s32 strcmp(const char *, const char *);
+extern const char D_00534190[];
+extern const char D_00534200[];
+
+void save_read_flags_64(u8 *arg0, char *text) {
+    char key[0x40];
+    char type[0x10];
+    s32 length;
+
+    memset(arg0, 0, 4);
+    while ((text = save_read_line(text, key, type, &length)) != NULL) {
+        if (strcmp(key, D_00534190) == 0) {
+            if (strcmp(type, D_00534200) == 0) {
+                text = save_read_flags(text, arg0, int_min(length, 0x40));
+                text = text_skip_lines(text, length - 0x40);
+            } else {
+                text = text_skip_lines(text, length);
+            }
+        } else {
+            text = text_skip_lines(text, length);
+        }
+    }
+}

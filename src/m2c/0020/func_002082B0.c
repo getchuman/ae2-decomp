@@ -76,10 +76,10 @@ void func_00208A60(s32 item) {
 
 void func_001B9B30(s128, f32, f32);
 
-s32 func_00342D70(s32);
-s32 func_00342F38(s128);
-s32 func_00348628(s32, s32, s128);
-s32 func_00348A68(s32);
+s32 motion_pose(s32);
+s32 motion_find(s128);
+s32 model_point_matrix(s32, s32, s128);
+s32 model_queue_add(s32);
 void func_00349080(s32, s32);
 
 void func_00208B60(s32 item, s128 key, f32 time) {
@@ -104,7 +104,7 @@ void func_00208B60(s32 item, s128 key, f32 time) {
     flags = M2C_FIELD(packet, s32 *, 0x4C) & 0x4B00;
     M2C_FIELD(packet, s32 *, 0x4C) = flags;
     if (vec_is_nonzero(key)) {
-        model = func_00342F38(key);
+        model = motion_find(key);
         M2C_FIELD(packet, f32 *, 0x48) = time;
         M2C_FIELD(packet, s32 *, 0x40) = model;
     } else {
@@ -120,7 +120,7 @@ void func_00208B60(s32 item, s128 key, f32 time) {
     }
     if (M2C_FIELD(item, s32 *, 0x328)) {
         M2C_FIELD(packet, s32 *, 0x4C) |= 1;
-        func_00342D70((s32)packet);
+        motion_pose((s32)packet);
         M2C_FIELD(packet, s32 *, 0x4C) = (M2C_FIELD(packet, s32 *, 0x4C) & 0xB00) | 6;
         for (i = 0; i < M2C_FIELD(item, s32 *, 0x328); i++) {
             callback = (void *)(item + i * 8 + 0x308);
@@ -129,7 +129,7 @@ void func_00208B60(s32 item, s128 key, f32 time) {
     } else {
         M2C_FIELD(packet, s32 *, 0x4C) |= 7;
     }
-    func_00348A68((s32)packet);
+    model_queue_add((s32)packet);
     if (vec_is_nonzero(M2C_FIELD(item, s128 *, 0x170))) {
         func_00349080((s32)packet, item + 0x170);
     }
@@ -139,7 +139,7 @@ void func_00208B60(s32 item, s128 key, f32 time) {
         if (vec_is_zero(anchor)) {
             point = mat_apply(packet, vec_unit_w());
         } else {
-            func_00348628((s32)sp, (s32)packet, anchor);
+            model_point_matrix((s32)sp, (s32)packet, anchor);
             point = mat_apply(sp, vec_unit_w());
         }
         point = vec_add(point, vec_scale(vec_axis_y(), 0.5f));
@@ -150,7 +150,7 @@ void func_00208B60(s32 item, s128 key, f32 time) {
         if (vec_is_zero(nodeKey)) {
             mat_copy(node, packet);
         } else {
-            func_00348628((s32)node, (s32)packet, nodeKey);
+            model_point_matrix((s32)node, (s32)packet, nodeKey);
         }
     }
     if (vec_is_zero(key)) {
