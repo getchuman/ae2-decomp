@@ -39,7 +39,7 @@ void func_00222C00(s32 arg0) {
         return;
     }
     M2C_FIELD(item, s32 *, 0x280) += 1;
-    M2C_FIELD(item, f32 *, 0x48) += M2C_FIELD(item, f32 *, 0x2D0);
+    M2C_FIELD(item, f32 *, 0x48) += PER_FRAME(M2C_FIELD(item, f32 *, 0x2D0));
     if ((f32) (motion_length(M2C_FIELD(item, s32 *, 0x40)) - 1) < M2C_FIELD(item, f32 *, 0x48)) {
         M2C_FIELD(item, f32 *, 0x48) = 0.0f;
         M2C_FIELD(item, s16 *, 0x2F4) = 1;

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "script_stack.h"
 #include "boss/boss_goriack.h"
+#include "version.h"
 void boss_sound_play(s32, s32);
 void func_00137CF8(s32, s128, s32, s32);
 void func_00138F90(s32);
@@ -82,7 +83,7 @@ void boss_goriack_intro(s32 arg0, BossGoriack *self) {
         send(func_001DA978(object), 0x36, vec_with_word_x(0, 1));
         func_00137CF8(actor, self->unk90, -1, 0xA);
         self->unk14B0 = 1;
-        timer = 0x3C;
+        timer = FRAMES(0x3C);
         self->unkC = timer;
         self->unk8++;
         break;
@@ -96,7 +97,7 @@ void boss_goriack_intro(s32 arg0, BossGoriack *self) {
         self->unkC = delay;
         if (delay <= 0) {
             boss_sound_play(actor, self->unk4B4);
-            timer = 0x78;
+            timer = FRAMES(0x78);
             self->unkC = timer;
             self->unk8++;
         }

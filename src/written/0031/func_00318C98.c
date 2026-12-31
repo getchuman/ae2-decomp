@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 int func_00317D80(void *);
 void func_002F9D50(void *);
 void func_00359570(void *, int);
@@ -22,7 +23,7 @@ void func_00318C98(u8 *obj) {
     if (func_00317D80(obj)) {
         func_002F9D50(obj);
         if (M2C_FIELD(obj, int *, 0xFC)) {
-            if (M2C_FIELD(obj, int *, 0xFC) == 0x4AF)
+            if (M2C_FIELD(obj, int *, 0xFC) == FRAMES(0x4AF))
                 func_00359570(obj + 0x3C0, 8);
         } else if (S.previous != S.current && S.previous && M2C_FIELD(obj, int *, 0xC4) == S.current) {
             func_00359570(obj + 0x3C0, 9);

@@ -68,18 +68,18 @@ s32 biggun_step(s32 arg0, s32 arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x4C) == 0) {
         M2C_FIELD(arg1, f32 *, 0x48) = M2C_FIELD(arg1, f32 *, 0x44);
         M2C_FIELD(arg1, s32 *, 0x40) = sound_play(0x285);
-    } else if (M2C_FIELD(arg1, s32 *, 0x4C) < 0x50) {
-        M2C_FIELD(arg1, f32 *, 0x44) = M2C_FIELD(arg1, f32 *, 0x48) - (1.0f - float_cos((f32) M2C_FIELD(arg1, s32 *, 0x4C) * 0.039269902f)) * 0.39269907f;
-    } else if (M2C_FIELD(arg1, s32 *, 0x4C) == 0x50) {
+    } else if (M2C_FIELD(arg1, s32 *, 0x4C) < FRAMES_DOWN(0x50)) {
+        M2C_FIELD(arg1, f32 *, 0x44) = M2C_FIELD(arg1, f32 *, 0x48) - (1.0f - float_cos((f32) M2C_FIELD(arg1, s32 *, 0x4C) * EUROPE(0.039269902f, 0.047599882f))) * 0.39269907f;
+    } else if (M2C_FIELD(arg1, s32 *, 0x4C) == FRAMES_DOWN(0x50)) {
         M2C_FIELD(arg1, f32 *, 0x44) = M2C_FIELD(arg1, f32 *, 0x48) - 0.78539813f;
-    } else if (M2C_FIELD(arg1, s32 *, 0x4C) < 0xB4) {
-    } else if (M2C_FIELD(arg1, s32 *, 0x4C) < 0x118) {
+    } else if (M2C_FIELD(arg1, s32 *, 0x4C) < FRAMES(0xB4)) {
+    } else if (M2C_FIELD(arg1, s32 *, 0x4C) < FRAMES_DOWN(0x118)) {
         func_001D1C50(arg1, (s32) &ray[0], (s32) &ray[1]);
         mid = vec_add(ray[0], vec_scale(ray[1], 200.0f));
         end = vec_add(ray[0], vec_scale(ray[1], 300.0f));
-        if (M2C_FIELD(arg1, s32 *, 0x4C) == 0xB4) {
+        if (M2C_FIELD(arg1, s32 *, 0x4C) == FRAMES(0xB4)) {
             M2C_FIELD(arg1, s32 *, 0x38) = beam(D_005032C0, ray[0], ray[1]);
-            M2C_FIELD(arg1, s32 *, 0x3C) = beam(D_005032D0, mid, BY_VERSION(ray[1], ((VecUnion *) &ray[1])->v));
+            M2C_FIELD(arg1, s32 *, 0x3C) = beam(D_005032D0, mid, US_ONLY(ray[1], ((VecUnion *) &ray[1])->v));
             sound_stop(M2C_FIELD(arg1, s32 *, 0x40));
             sound_play(0x2197);
             M2C_FIELD(arg1, s32 *, 0x40) = sound_play(0x2464);
@@ -92,14 +92,14 @@ s32 biggun_step(s32 arg0, s32 arg1) {
         id = func_00192388(M2C_FIELD(arg1, s32 *, 0x38));
         func_00281910(id, D_005032E0, end, 0, 1);
         func_00281910(id, D_005032F0, end, 0, 1);
-    } else if (M2C_FIELD(arg1, s32 *, 0x4C) == 0x118) {
+    } else if (M2C_FIELD(arg1, s32 *, 0x4C) == FRAMES_DOWN(0x118)) {
         M2C_FIELD(arg1, s128 *, 0x10) = 0;
         M2C_FIELD(arg1, s128 *, 0x20) = 0;
         effect_cont_free(M2C_FIELD(arg1, s32 *, 0x38), 0);
         effect_cont_free(M2C_FIELD(arg1, s32 *, 0x3C), 0);
         sound_stop(M2C_FIELD(arg1, s32 *, 0x40));
     }
-    if (++M2C_FIELD(arg1, s32 *, 0x4C) == 0x1C6) {
+    if (++M2C_FIELD(arg1, s32 *, 0x4C) == FRAMES_DOWN(0x1C6)) {
         M2C_FIELD(arg1, s32 *, 0x4C) = 0;
     }
     return 0;

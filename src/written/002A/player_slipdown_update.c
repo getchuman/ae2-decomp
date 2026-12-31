@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 
 f32 float_cos(f32);
 s32 effect_make_turned(s128, s128, s128, f32);
@@ -44,8 +45,8 @@ void player_slipdown_update(Player *self) {
     player_reset_camera();
     temp_v1 = self->motion;
     if (temp_v1 == 0xCD) {
-        player_add_gravity((s32) self, -0.15f);
-        if (self->frame < 4.0f) {
+        player_add_gravity((s32) self, -PER_FRAME(0.15f));
+        if (self->frame < PER_FRAME(4.0f)) {
             self->speed.w[1] = 0;
         }
         self->speed.f[0] = self->jump_speed.f[0];

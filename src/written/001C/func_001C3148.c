@@ -39,8 +39,8 @@ s128 func_001C3148(s32 arg0, s128 arg1) {
         body_set_motion(M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, s128 *, 0x30));
         M2C_FIELD(arg0, s128 *, 0xB0) = vec_sub(at, M2C_FIELD(arg0, s128 *, 0x60));
     }
-    if (M2C_FIELD(arg0, s32 *, 0x5C) < 0x5A) {
-        f32 k = (1.0f - float_cos(BY_VERSION((f32) M2C_FIELD(arg0, s32 *, 0x5C) * 0x1.921fb4p+1f * 0x1.6c16c0p-7f, (f32) M2C_FIELD(arg0, s32 *, 0x5C) * 0x1.1df468p-5f))) * 0.5f;
+    if (M2C_FIELD(arg0, s32 *, 0x5C) < FRAMES(0x5A)) {
+        f32 k = (1.0f - float_cos(BY_VERSION((f32) M2C_FIELD(arg0, s32 *, 0x5C) * 0x1.921fb4p+1f * EUROPE(0x1.6c16c0p-7f, 1.0f / FRAMES(90)), (f32) M2C_FIELD(arg0, s32 *, 0x5C) * 0x1.1df468p-5f))) * 0.5f;
 
         M2C_FIELD(arg0, s128 *, 0x60) = vec_sub(at, vec_scale(M2C_FIELD(arg0, s128 *, 0xB0), 1.0f - k));
         ground_place(arg0);

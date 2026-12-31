@@ -65,7 +65,7 @@ Handle sprite_window_make(s32 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5) {
     M2C_FIELD(p, s32 *, 8) = 0x32;
     M2C_FIELD(o, s32 *, 0) = p;
     M2C_FIELD(p, s16 *, 0xC) = k;
-    { VecUnion *q = &M2C_FIELD(p, VecUnion *, 0x30); q->v = vec_set(v.f[2] * 0.001953125f, v.f[3] * 0x1.249248p-9f, 0.0f, 0.0f); }
+    { VecUnion *q = &M2C_FIELD(p, VecUnion *, 0x30); q->v = vec_set(v.f[2] * 0.001953125f, v.f[3] * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f); }
     set_colors(M2C_FIELD(o, Sprite **, 0), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
     { VecUnion *q = &M2C_FIELD(M2C_FIELD(o, s32 *, 0), VecUnion *, 0x50); q->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f); }
     M2C_FIELD(M2C_FIELD(o, s32 *, 0), s32 *, 0x78) = 0x3001;

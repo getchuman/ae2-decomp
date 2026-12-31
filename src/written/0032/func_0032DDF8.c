@@ -5,6 +5,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -148,7 +149,7 @@ s32 func_0032DDF8(s32 object, Actor *actor, State *state) {
         func_0032EA88(state, 2);
         if (!(actor->unk2E4 & 1)) {
             if (actor->unk2CC & 1) {
-                if (state->timer < 60) {
+                if (state->timer < FRAMES(60)) {
                     if (!(state->timer & 8)) {
                         if (state->sound < 0) {
                             state->sound = sound_play_levels(0x15, 0x1000, 0x1000);
@@ -158,7 +159,7 @@ s32 func_0032DDF8(s32 object, Actor *actor, State *state) {
                         state->sound = -1;
                     }
                 } else {
-                    state->timer %= 90;
+                    state->timer %= FRAMES(90);
                 }
                 state->timer++;
                 if (func_002C3760() && D_003B20A0.pause == 0) {
@@ -167,7 +168,7 @@ s32 func_0032DDF8(s32 object, Actor *actor, State *state) {
                     sound_stop(state->sound);
                     state->sound = -1;
                 }
-                if (state->waiting > 120 && vec_is_zero(D_004DD850)) {
+                if (state->waiting > FRAMES(120) && vec_is_zero(D_004DD850)) {
                     D_004DD850 = *func_001DA978(object);
                     func_0032D830(0);
                     actor->step = 2;

@@ -114,7 +114,7 @@ void func_002123E0(Scene *self) {
         }
         if (self->time == 20) {
             fade_start(8, 40, 1);
-        } else if (self->time >= 21 && func_001C9FC0() && self->time > 180) {
+        } else if (self->time >= 21 && func_001C9FC0() && self->time > FRAMES(180)) {
             fade_stop();
             if (self->unkEC == 0) {
                 func_00235410(vec_words(0, 0, 0, 0), 0);
@@ -167,7 +167,7 @@ void func_002123E0(Scene *self) {
         if (window_exists(&self->second)) {
             sprite_window_set_place(&self->second, dvt_send_read_value(D_00513C10[0], D_00513C20[0], unit_w()));
         }
-        if (self->time == 120 && window_exists(&self->second)) {
+        if (self->time == FRAMES(120) && window_exists(&self->second)) {
             func_0026B5F8(&self->second, vec_set(2.0f, 12.0f, 0.0f, 0.0f));
             func_0026AA20(&self->second, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
         }
@@ -214,7 +214,7 @@ void func_002123E0(Scene *self) {
         dance_set_state(self, 0x2732);
         break;
     case 121:
-        if (self->time == 30) {
+        if (self->time == FRAMES(30)) {
             dance_set_state(self, 0x2722);
         }
         break;

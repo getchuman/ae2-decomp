@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "boss/boss_red.h"
+#include "version.h"
 
 void func_001378D8(s32);
 void boss_sound_play(s32, s32);
@@ -21,7 +22,7 @@ void boss_red_shrink(s32 arg0, BossRed *self) {
         self->unk8++;
         break;
     case 1:
-        self->unk7D4 -= 0.02f;
+        self->unk7D4 -= PER_FRAME(0.02f);
         func_001384F8(p, vec_set(self->unk7D4, self->unk7D4, self->unk7D4, 0.0f));
         boss_turn(p, 15.0f);
         if (self->unk7D4 <= 0.4f) {

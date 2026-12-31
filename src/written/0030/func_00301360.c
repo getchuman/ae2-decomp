@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 s32 func_002FE190(s32);
 s32 texture_find_text(s32);
@@ -47,12 +48,12 @@ void func_00301360(s32 arg0, s32 arg1) {
             sprite->unk4 = 1;
             set_colors(sprite, color_set(100.0f, 100.0f, 100.0f, 128.0f));
             sprite->unkC = (s16) texture;
-            sprite->unk84 = 0x800;
             sprite->unk80 = 0;
             sprite->unk82 = 0;
+            sprite->unk84 = 0x800;
             sprite->unk86 = 0x400;
             ((VecUnion *) &sprite->unk10)->v = vec_set(x, y, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set((width + 0.01f) / D_003B20A0.width_ratio, step, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set((width + 0.01f) / D_003B20A0.width_ratio, SCREEN_Y(step), 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
             x += width;
         }

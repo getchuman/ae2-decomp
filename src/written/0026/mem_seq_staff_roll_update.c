@@ -72,7 +72,7 @@ void mem_seq_staff_roll_update(void *arg0) {
     screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f));
     switch (M2C_FIELD(arg0, s32 *, 4)) {
     case 0x64:
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
         if (M2C_FIELD(arg0, s32 *, 8) == 1) {
             load_group_set(0x10000000);
             pack_load_2(M2C_FIELD((void *)D_0051CC40, s128 *, 0));
@@ -129,21 +129,21 @@ void mem_seq_staff_roll_update(void *arg0) {
 
         timer = M2C_FIELD(arg0, s32 *, 8);
         __asm__ volatile("" : : "r"(timer));
-        limit = 0x78;
+        limit = FRAMES(0x78);
         goto check_time;
     case 0x83:
         debug_printf((s32) (void *)D_0051CC60);
 
         timer = M2C_FIELD(arg0, s32 *, 8);
 
-        limit = 0x78;
+        limit = FRAMES(0x78);
         goto check_time;
     case 0x8D:
         debug_printf((s32) (void *)D_0051CC70);
 
         timer = M2C_FIELD(arg0, s32 *, 8);
 
-        limit = 0x3C;
+        limit = FRAMES(0x3C);
 check_time:
         if (timer == limit) {
             __asm__ volatile("" : : "r"(keep));
@@ -156,7 +156,7 @@ check_time:
 
         timer = M2C_FIELD(arg0, s32 *, 8);
 
-        limit = 0x3C;
+        limit = FRAMES(0x3C);
         if (timer == limit) {
             __asm__ volatile("" : : "r"(keep));
             obj = (s32) arg0;
@@ -166,7 +166,7 @@ check_time:
         break;
     case 0x98:
         if (D_00535764 != 0) {
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
             M2C_FIELD(arg0, s8 *, 0x40) = 0;
 #endif
             func_00265B40((s32) arg0, 0x99);
@@ -175,7 +175,7 @@ check_time:
         func_00265B40((s32) arg0, 0xA1);
         break;
     case 0x99:
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
         M2C_FIELD(arg0, Pair64 *, 0x30) = sprite_window_make((s32) (void *)D_0051CC80, 0, 0, 0x200, 0x200);
 #else
         if (M2C_FIELD(arg0, s8 *, 0x40) == 1) {
@@ -215,7 +215,7 @@ check_time:
         sprite_window_set_color(arg0 + 0x30, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         scale = dvt_send_read_value(M2C_FIELD((void *)D_0051CD00, s128 *, 0), M2C_FIELD((void *)D_0051CD10, s128 *, 0), vec_unit_w());
         sprite_window_set_place((s32) (arg0 + 0x30), scale);
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
         if (low_float(pcpyud_a0(dvt_send_read_value(M2C_FIELD((void *)D_0051CD20, s128 *, 0), M2C_FIELD((void *)D_0051CD30, s128 *, 0), vec_unit_w()))) < time) {
 #else
         if (M2C_FIELD(arg0, s8 *, 0x40) == 1 && sp20.f[3] - (sp20.f[0] + sp20.f[1]) <= time) {
@@ -244,9 +244,9 @@ check_time:
         break;
     }
     case 0x9D:
-        if (M2C_FIELD(arg0, s32 *, 8) >= 0x3D) {
+        if (M2C_FIELD(arg0, s32 *, 8) >= FRAMES(0x3D)) {
             window_kill((s32) (arg0 + 0x30));
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
             func_00265B40((s32) arg0, 0xA1);
 #else
             if (M2C_FIELD(arg0, s8 *, 0x40) == 1) {
@@ -275,14 +275,14 @@ check_time:
         }
         break;
     case 0xA6:
-        if (M2C_FIELD(arg0, s32 *, 8) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 8) == FRAMES(0x3C)) {
             M2C_FIELD(arg0, s32 *, 0x20) = 0x1F;
             func_00266518();
             func_00265B40((s32) arg0, BY_VERSION(0xCC, 0xC2));
         }
         break;
     case 0xAB:
-        if (M2C_FIELD(arg0, s32 *, 8) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 8) == FRAMES(0x3C)) {
             M2C_FIELD(arg0, s32 *, 0x20) = 1;
             func_00266518();
             func_00265B40((s32) arg0, BY_VERSION(0xCC, 0xC2));

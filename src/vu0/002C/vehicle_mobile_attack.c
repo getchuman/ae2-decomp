@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "version.h"
 s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
     s32 answer = 0;
@@ -43,7 +44,7 @@ void vehicle_mobile_attack(s32 arg0) {
     }
     if (--M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x54), s32 *, 0x74) <= 0) {
         player_attack_next_number();
-        M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x54), s32 *, 0x74) = 10;
+        M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x54), s32 *, 0x74) = FRAMES(10);
     }
     speed.v = vec_length(M2C_FIELD(arg0, s128 *, 0x250));
     if (speed.f[0] < 0.49999998f) {

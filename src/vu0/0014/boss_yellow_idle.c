@@ -129,7 +129,7 @@ void boss_yellow_idle(s64 arg0, s32 arg1) {
                 func_00148F20(arg1);
                 if (0 == boss_motion(who))
             {
-                func_00148370(who, M2C_FIELD((0x10 * tmp22) + arg1, s128 *, 0xC0), -1, BY_VERSION(8, 0x14), M2C_FIELD((4 * tmp22) + arg1, f32 *, 0x280));
+                func_00148370(who, M2C_FIELD((0x10 * tmp22) + arg1, s128 *, 0xC0), -1, EUROPE(BY_VERSION(8, 0x14), 20), M2C_FIELD((4 * tmp22) + arg1, f32 *, 0x280));
             }
                 if (0 >= (M2C_FIELD(arg1, s32 *, 0xC)--))
             {

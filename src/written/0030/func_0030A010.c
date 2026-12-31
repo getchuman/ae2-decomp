@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 void func_00199098(s32, s32, s32);
 s128 name_from_text(s32);
@@ -160,7 +161,7 @@ checkInput:
             sprite->unkC = -1;
             set_colors(sprite, vec_set(0.0f, 0.0f, 0.0f, 128.0f));
             sprite->unk10 = vec_set(x + 0.5f, (y + M2C_FIELD(arg0, f32 *, 0xEA0) + 0.5f) - M2C_FIELD(arg0, f32 *, 0xEA4), 0.0f, 0.0f);
-            sprite->unk30 = vec_set((width * 0.6125f) + 0.015625f, (height * 0.7f) + 0.017857142f, 0.0f, 0.0f);
+            sprite->unk30 = vec_set((width * EUROPE(0.6125f, 0.7f)) + 0.015625f, (height * 0.7f) + EUROPE(0.017857142f, 0.015625f), 0.0f, 0.0f);
             sprite->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
             sprite = sprite_new(0);
             sprite->unk4 = 1;
@@ -168,7 +169,7 @@ checkInput:
             sprite->unkC = texture_find(M2C_FIELD(arg0, s128 *, 0xE80));
             set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
             sprite->unk10 = vec_set(x + 0.5f, (y + M2C_FIELD(arg0, f32 *, 0xEA0) + 0.5f) - M2C_FIELD(arg0, f32 *, 0xEA4), 0.0f, 0.0f);
-            sprite->unk30 = vec_set(width * 0.6125f, height * 0.7f, 0.0f, 0.0f);
+            sprite->unk30 = vec_set(width * EUROPE(0.6125f, 0.7f), height * 0.7f, 0.0f, 0.0f);
             sprite->unk80 = 8;
             sprite->unk82 = 8;
             sprite->unk84 = 0x2000;

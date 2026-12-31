@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "boss/boss_red.h"
 #include "game.h"
+#include "version.h"
 s32 effect_make(s128, s128);
 void boss_sound_play(s32, s32);
 void boss_set_motion(s32, s128, s32);
@@ -99,7 +100,7 @@ void boss_red_ko(s32 arg0, BossRed *arg1) {
         }
         break;
     case 5:
-        if (D_003B20A0.frame % 240 == 0 && random_below(0x64) < 0x1E) {
+        if (D_003B20A0.frame % FRAMES(240) == 0 && random_below(0x64) < 0x1E) {
             off = random_below(2) != 0 ? 0x61C : 0x620;
 
             boss_sound_play(self, *(s32 *) ((s32) arg1 + off));

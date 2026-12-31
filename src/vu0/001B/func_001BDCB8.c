@@ -21,7 +21,7 @@ void func_001BDCB8(f32 fparg0, f32 fparg1) {
     temp_v0->unk86 = BY_VERSION(0x200, 0x190);
     temp_v0->unk82 = 0;
 #ifndef VERSION_SCPS_15025
-    temp_v0->unk30 = vec_set(0.375f, 0.053571426f, 0.0f, 0.0f);
+    temp_v0->unk30 = vec_set(0.375f, (24.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
 #endif
     set_colors(temp_v0, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     temp_v0->unk10 = vec_set(fparg0, fparg1, 0.0f, 0.0f);

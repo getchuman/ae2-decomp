@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -83,7 +84,7 @@ void shot_pachinko_step(Shot *shot) {
     } else if (shot->state == 3) {
         speed.v = 0;
         speed.f[1] = random_unit() * -0.2f + -0.1f;
-        speed.f[2] = speed.f[0] = float_cos((f32) shot->time * 6.2831851f * 0.033333335f - 1.5707963f) * 0.05f;
+        speed.f[2] = speed.f[0] = float_cos((f32) shot->time * 6.2831851f * (1.0f / FRAMES(30)) - 1.5707963f) * 0.05f;
         if (random_unit() < 0.1f) {
             effect_make(D_0051E4E0[0], pos.v);
         }

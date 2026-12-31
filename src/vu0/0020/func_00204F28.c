@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "gs_packet.h"
+#include "version.h"
 extern s32 D_00536608;
 
 void *func_00204B18(void *, f32, f32, f32);
@@ -65,7 +66,7 @@ GsEntry *func_00204F28(GsEntry *p) {
             ox += size * 1.5f;
         }
         y += sy;
-        if (y > sy + sy + 224.0f) break;
+        if (y > sy + sy + SCREEN_HEIGHT / 2) break;
     }
     return p;
 }

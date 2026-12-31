@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "version.h"
 
 s16 sound_play(s32);
 s32 effect_make_turned(s128, s128, s128, f32);
@@ -25,7 +26,7 @@ void shot_watergun_hit(s32 arg0, s128 arg1, s128 arg2, s32 arg3) {
     }
     if (M2C_FIELD(temp_s4, s32 *, 0x1070) < 0) {
         M2C_FIELD(temp_s4, s32 *, 0x1070) = (s32) sound_play(0x893);
-        M2C_FIELD(temp_s4, s32 *, 0xDD0) = 0x14;
+        M2C_FIELD(temp_s4, s32 *, 0xDD0) = FRAMES(0x14);
     }
     shot_end(arg0);
 }

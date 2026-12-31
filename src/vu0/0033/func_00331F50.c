@@ -61,7 +61,7 @@ void func_00331F50(s128 name, s128 position, s32 frame, s32 unusedLayer, f32 opa
 void func_003320C8(Self *self, s32 frame, f32 x, f32 y) {
     switch (self->state) {
     case 2:
-        func_00331F50(D_00525930, vec_set(x, y, (self->unk1A8 + 0.1875f) / D_003B20A0.width_ratio, 0.14285714f), frame, 0x15, self->opacity * 0.5f, 0.0f);
+        func_00331F50(D_00525930, vec_set(x, y, (self->unk1A8 + 0.1875f) / D_003B20A0.width_ratio, (64.0f / SCREEN_HEIGHT)), frame, 0x15, self->opacity * 0.5f, 0.0f);
         break;
     case 3:
     case 4: {
@@ -78,18 +78,18 @@ void func_003320C8(Self *self, s32 frame, f32 x, f32 y) {
             sprite->unkC = texture_find(D_004DE0A0);
             set_uv(sprite, (frame * 96 + (s32) u) << 4, 0, 0x10, 0x400);
             ((VecUnion *)&sprite->unk10)->v = vec_set(x + left, y, 0.0f, 0.0f);
-            ((VecUnion *)&sprite->unk30)->v = vec_set(0.0029296875f / D_003B20A0.width_ratio, 0.14285714f, 0.0f, 0.0f);
+            ((VecUnion *)&sprite->unk30)->v = vec_set(0.0029296875f / D_003B20A0.width_ratio, (64.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
             set_colors(sprite, color_set(128.0f, 120.0f, 95.0f, bright[i] * 128.0f));
             ((VecUnion *)&sprite->unk50)->v = vec_set(0.0f, 0.5f, 0.0f, 0.0f);
             u += 1.5f;
             left += 0.0029296875f;
         }
-        func_00331F50(D_00525940, vec_set(x, y, 0.1875f / D_003B20A0.width_ratio, 0.14285714f), frame, 0x15, self->opacity, 0.0f);
+        func_00331F50(D_00525940, vec_set(x, y, 0.1875f / D_003B20A0.width_ratio, (64.0f / SCREEN_HEIGHT)), frame, 0x15, self->opacity, 0.0f);
         func_00330EC0(self->unk1F0, 0x19);
         break;
     }
     case 5:
-        func_00331F50(D_00525950, vec_set(x, y, 0.1875f / D_003B20A0.width_ratio, 0.14285714f), frame, 0x15, self->opacity, 0.0f);
+        func_00331F50(D_00525950, vec_set(x, y, 0.1875f / D_003B20A0.width_ratio, (64.0f / SCREEN_HEIGHT)), frame, 0x15, self->opacity, 0.0f);
         func_00330EC0(self->unk1F0, 0x19);
         break;
     }

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "script_stack.h"
 #include "vu0.h"
+#include "version.h"
 
 void func_00199098(s32, s32, s32);
 void func_00199648(s32, s32);
@@ -63,7 +64,7 @@ void item_take(s32 arg0, s32 arg1) {
     var_f20 = 1.0f;
     temp_s4 = low_word(script_arg(2));
     if ((temp_a3 != 0) && ((vec_equal(M2C_FIELD(arg0, s128 *, 0), M2C_FIELD((void *)D_0051E8C0, s128 *, 0)) == 0) || (func_00291208(arg0, arg1) == 0))) {
-        if (M2C_FIELD(arg1, s8 *, 0xC) == 0 || M2C_FIELD(arg1, s32 *, 0x60) >= 0x14) {
+        if (M2C_FIELD(arg1, s8 *, 0xC) == 0 || M2C_FIELD(arg1, s32 *, 0x60) >= FRAMES(0x14)) {
             if (((u32)(temp_s4 - 0x11) < 2U) || (temp_s4 == 2) || (temp_s4 == 7) || (temp_s4 == 9)) {
                 temp_v1 = M2C_FIELD(arg1, s8 *, 0xA);
                 switch (temp_v1) {
@@ -144,7 +145,7 @@ void item_take(s32 arg0, s32 arg1) {
                     chip_combo_count(arg0, arg1);
                 }
                 if ((u32) ((u8) M2C_FIELD(arg1, s8 *, 0xA) - 6) < 4U) {
-                    func_00199648(0xF0, 0);
+                    func_00199648(FRAMES(0xF0), 0);
                     func_00199758(((M2C_FIELD(arg1, s8 *, 0xA) - 6) & 1) + 1);
                 }
                 if (var_s0 >= 0) {

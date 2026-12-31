@@ -21,6 +21,7 @@ static inline Sprite *sprite(s32 kind, s32 layer) {
 }
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
 #include "vu0.h"
+#include "version.h"
 s32 func_0032F1D8(s32);
 extern Label D_004DDBC8[];
 Sprite *sprite_new(s32);
@@ -44,7 +45,7 @@ void func_003306D8(s128 arg0, s32 arg1, s32 arg2, s32 arg3) {
     p->unk86 = 0x400;
     p->unk10 = vec_set(low_float(arg0), low_float(prot3w(arg0)), 0.0f, 0.0f);
     size = pcpyud_a0(arg0);
-    p->unk30 = vec_set(low_float(size) * 0.3125f, low_float(prot3w(size)) * 0.14285714f, 0.0f, 0.0f);
+    p->unk30 = vec_set(low_float(size) * 0.3125f, low_float(prot3w(size)) * (64.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
     p->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     p->unk88 = 0.0f;
     p->unk8C = 0.0f;

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "game.h"
+#include "version.h"
 
 void func_0018EA20(void *);
 s32 func_0018EBE0(void);
@@ -17,7 +18,7 @@ s32 script_exit_rdemo(void) {
         player_freeze(0);
         func_0019A748(1);
     }
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
     if ((func_0018EBE0() == 0xD) || (func_0018EBE0() == 0xE) || (func_0018EBE0() == 0x11)) {
         camera_switch(-2, 0.0f, 0);
     }

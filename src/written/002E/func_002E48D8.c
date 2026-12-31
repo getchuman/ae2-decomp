@@ -1,4 +1,5 @@
 #include "common.h"
+#include "futsaru_records.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -53,12 +54,12 @@ typedef struct {
 } State;
 typedef struct {
     s32 kind;
-    u8 unk4[0x1578C];
+    u8 unk4[AFTER_RECORD(0x1578C)];
 } Side;
 typedef struct {
     u8 unk0[0xC0];
     s32 unkC0;
-    u8 unkC4[0x151BC];
+    u8 unkC4[AFTER_RECORD(0x151BC)];
     Side sides[2];
 } Match;
 

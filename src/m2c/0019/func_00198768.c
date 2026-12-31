@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game.h"
+#include "version.h"
 
 void func_00199098(s32, s32, s32);
 void func_00199648(s32, s32);
@@ -26,10 +27,10 @@ void func_00198768(void) {
 block_4:
     func_00199790(1);
     func_00199AF8(1);
-    func_00199098(1, 0x12C, 0);
+    func_00199098(1, FRAMES(0x12C), 0);
     if (gadget_is_available(5) == 1) {
-        value2 = ((5 ^ player_gadget()) == 0) ? -1 : 0x12C;
+        value2 = ((5 ^ player_gadget()) == 0) ? -1 : FRAMES(0x12C);
         func_00199648(value2, 1);
     }
-    func_00198750_inline(0x12C);
+    func_00198750_inline(FRAMES(0x12C));
 }

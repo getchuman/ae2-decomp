@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_spector.h"
+#include "version.h"
 void boss_sound_play(s32, s32);
 void func_00137B50(s32, s32, s128, f32);
 void boss_sound_stop(s32);
@@ -159,10 +160,10 @@ void boss_spector_move(s32 arg0, BossSpector *self) {
         func_00139A40(who, 25.999999f, -0.1f);
         if (low_float(pcpyud_a0(boss_place(who))) < 0.0f) {
             to = vec_with_z((s128) 0, 70.0f);
-            n = 0x32;
+            n = FRAMES(0x32);
         } else {
             to = vec_add(boss_place(who), vec_with_z((s128) 0, 30.0f));
-            n = 0x28;
+            n = FRAMES(0x28);
         }
         func_001398D0(who, to, n, 1);
         func_00138FA8(who, 0);

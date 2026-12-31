@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_red.h"
+#include "version.h"
 
 s32 effect_make(s128, s128);
 void boss_lamp_on(s32);
@@ -112,7 +113,7 @@ void boss_red_guard(s32 arg0, BossRed *self) {
     case 3:
         boss_set_motion(who, self->unk550, 1);
         sound_play(self->unk6A8);
-        self->unkC = self->guardBackLen / self->guardBackSpd;
+        self->unkC = self->guardBackLen / PER_FRAME(self->guardBackSpd);
         self->unk8++;
         break;
     case 4:
@@ -159,7 +160,7 @@ void func_0015D268(s32 arg0, BossRed *self) {
             boss_turn_to_player(who);
             boss_set_motion(who, self->unk230, 1);
             effect_make(D_004F2520[0], name_table_value(who, D_004F2530[0]));
-            self->unkC = self->gassBackLen / self->gassBackSpd;
+            self->unkC = PER_FRAME(self->gassBackLen / self->gassBackSpd);
             self->unk8++;
         }
         break;

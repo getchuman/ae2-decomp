@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "gs_packet.h"
 #include "game.h"
+#include "version.h"
 
 /* The names in this file are guesses. */
 typedef struct {
@@ -42,10 +43,8 @@ static inline s16 to_fixed(f32 pixels) {
     return (u32) ((pixels + 2048.0f) * 16.0f);
 }
 
-/* The place in the picture for the next corner; returns the entry after it.
-   matching device: the last argument is empty and does nothing. It leaves a mark in the compiler that takes a place in the first scheduling
-   and writes no code; without it, the last corner gets other registers. */
-static inline GsEntry *put_texture(GsEntry *entry, s128 at, Nothing nothing) {
+/* The place in the picture for the next corner; returns the entry after it. */
+static inline GsEntry *put_texture(GsEntry *entry, s128 at) {
     s64 place = low_long(at);
 
     entry->q = pcpyld(2, place);
@@ -54,11 +53,25 @@ static inline GsEntry *put_texture(GsEntry *entry, s128 at, Nothing nothing) {
 
 /* One corner; returns the entry after it. */
 static inline GsEntry *put_corner(GsEntry *entry, f32 x, f32 y, s64 reg) {
-    entry->h[0] = to_fixed(x);
-    entry->h[1] = to_fixed(y);
+    s32 px = to_fixed(x);
+    s32 py = to_fixed(y);
+
+    entry->h[0] = px;
+    entry->h[1] = py;
     entry->w[1] = -1;
     entry->l[1] = reg;
     return entry + 1;
+}
+
+/* The same two for the last corner.
+   matching device: the last arguments are empty and do nothing. Each leaves a mark in the compiler that takes a place in the first scheduling
+   and writes no code; without them, the last corner gets other registers. */
+static inline GsEntry *put_last_texture(GsEntry *entry, s128 at, Nothing a, Nothing b) {
+    return put_texture(entry, at);
+}
+
+static inline GsEntry *put_last_corner(GsEntry *entry, f32 x, f32 y, s64 reg, Nothing a, Nothing b) {
+    return put_corner(entry, x, y, reg);
 }
 
 /* Draws the stage's picture over the middle 512 x 448 pixels of the screen, turned by the top matrix. */
@@ -93,17 +106,17 @@ void func_001CAC20(void) {
     entry = &packet[5];
 
     at = vec_set(-1.2f, -1.0f, 0.0f, 1.0f);
-    entry = put_texture(entry, texture_at(at), (Nothing) {});
-    entry = put_corner(entry, -256.0f, -224.0f, 0xD);
+    entry = put_texture(entry, texture_at(at));
+    entry = put_corner(entry, -256.0f, -(SCREEN_HEIGHT / 2), 0xD);
     at = vec_set(1.2f, -1.0f, 0.0f, 1.0f);
-    entry = put_texture(entry, texture_at(at), (Nothing) {});
-    entry = put_corner(entry, 256.0f, -224.0f, 0xD);
+    entry = put_texture(entry, texture_at(at));
+    entry = put_corner(entry, 256.0f, -(SCREEN_HEIGHT / 2), 0xD);
     at = vec_set(-1.2f, 1.0f, 0.0f, 1.0f);
-    entry = put_texture(entry, texture_at(at), (Nothing) {});
-    entry = put_corner(entry, -256.0f, 224.0f, 5);
+    entry = put_texture(entry, texture_at(at));
+    entry = put_corner(entry, -256.0f, (SCREEN_HEIGHT / 2), 5);
     at = vec_set(1.2f, 1.0f, 0.0f, 1.0f);
-    entry = put_texture(entry, texture_at(at), (Nothing) {});
-    entry = put_corner(entry, 256.0f, 224.0f, 5);
+    entry = put_last_texture(entry, texture_at(at), (Nothing) {}, (Nothing) {});
+    entry = put_last_corner(entry, 256.0f, (SCREEN_HEIGHT / 2), 5, (Nothing) {}, (Nothing) {});
 
     packet->l[0] = (entry - packet - 1) | 0x1000000000008000LL;
     packet->l[1] = 0xE;

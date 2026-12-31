@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "version.h"
 
 extern s128 D_00501ED0;
 void func_001C2D68(s32);
@@ -52,12 +53,12 @@ s32 func_001C2E70(s32 arg0) {
         body_set_motion(M2C_FIELD(arg0, s32 *, 0x40), D_00501ED0);
         body_set_direction(M2C_FIELD(arg0, s32 *, 0x40), vec_axis_z());
     }
-    if (M2C_FIELD(arg0, s32 *, 0x5C) < 26) {
-        M2C_FIELD(arg0, s128 *, 0x60) = vec_add(M2C_FIELD(arg0, s128 *, 0x60), ppacw_a0(ppacw_0b(0x1.e66666p-1f)));
+    if (M2C_FIELD(arg0, s32 *, 0x5C) < FRAMES(26)) {
+        M2C_FIELD(arg0, s128 *, 0x60) = vec_add(M2C_FIELD(arg0, s128 *, 0x60), ppacw_a0(ppacw_0b(PER_FRAME(0x1.e66666p-1f))));
         update_position(arg0);
         func_001C2D68(arg0);
         return 0;
-    } else if (M2C_FIELD(arg0, s32 *, 0x5C) < 74) {
+    } else if (M2C_FIELD(arg0, s32 *, 0x5C) < FRAMES(74)) {
         update_position(arg0);
         return 0;
     }

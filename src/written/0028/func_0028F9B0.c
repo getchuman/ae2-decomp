@@ -18,7 +18,7 @@ s128 func_0028F9B0(void *arg0) {
     s8 var_v0;
 
     temp_a0 = vec_sub(M2C_FIELD(arg0, s128 *, 0x20), pcpyld_0b(pextlw_a0(0.5f)));
-    position = vec_add(temp_a0, BY_VERSION(vec_scale(M2C_FIELD(arg0, s128 *, 0x40), 1.0f), M2C_FIELD(arg0, s128 *, 0x40)));
+    position = vec_add(temp_a0, BY_VERSION(vec_scale(M2C_FIELD(arg0, s128 *, 0x40), PER_FRAME(1.0f)), M2C_FIELD(arg0, s128 *, 0x40)));
     temp_v0 = map_hit_line(temp_a0, position, (s32) &hit, (s32) &normal, 7, 0);
     if (temp_v0 != 0) {
         goto block_8;
@@ -31,7 +31,7 @@ block_3:
     M2C_FIELD(arg0, f32 *, 0x44) = (f32) -0.3f;
     goto finish;
 block_6:
-    M2C_FIELD(arg0, f32 *, 0x44) = float_max(M2C_FIELD(arg0, f32 *, 0x44) - 0.1f, -3.0f);
+    M2C_FIELD(arg0, f32 *, 0x44) = float_max(M2C_FIELD(arg0, f32 *, 0x44) - PER_FRAME(0.1f), -3.0f);
     goto finish;
 block_8:
     if (temp_v0 == 1) {

@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "globals/D_00553730.h"
 #include "objects/mech_den.h"
+#include "version.h"
 
 s128 func_00202818(s32, s128, s128, s32, s32);
 s128 body_place(s32);
@@ -18,7 +19,7 @@ static inline s128 next_position(s32 self, s128 position) {
     s128 move;
 
     if (timer != 0) {
-        move = vec_scale(M2C_FIELD(self, s128 *, 0x10), 2.0f * (f32) timer * 0.041666665f);
+        move = vec_scale(M2C_FIELD(self, s128 *, 0x10), 2.0f * (f32) timer * (1.0f / FRAMES(24)));
     } else if (M2C_FIELD(self, s32 *, 0x28) != 0) {
         move = 0;
     } else {
@@ -30,7 +31,7 @@ static inline s128 next_position(s32 self, s128 position) {
         if (distance.f[0] < 10.0f) {
             speed = 0.0f;
         } else {
-            speed = D_00553730.speed * M2C_FIELD(self, f32 *, 0x34);
+            speed = PER_FRAME(D_00553730.speed * M2C_FIELD(self, f32 *, 0x34));
             if (distance.f[0] < 20.0f) {
                 speed *= (distance.f[0] - 10.0f) * 0.1f;
             }
@@ -53,7 +54,7 @@ void mech_den_move(s32 arg0, MechDen *self) {
     f32 angle = func_00207D80(model);
     s128 target = next_position((s32) self, position);
     target = collide(self->unk4, position, target, (s128 *) ((s32) self + 4));
-    angle += (self->unk38 * 6.2831851f) / (f32) D_00553730.period;
+    angle += (PER_FRAME(self->unk38 * 6.2831851f)) / (f32) D_00553730.period;
     body_set_place(self->unk40, target);
     func_00207E68(self->unk40, angle);
 }

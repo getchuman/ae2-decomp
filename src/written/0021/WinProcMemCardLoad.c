@@ -28,7 +28,7 @@ void WinProcMemCardLoad(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
         s32 n;
 
         h = WinAllocLocalMem(a, 0x4450);
-        n = win_memory_checked((s32)&h, (s32) D_00514478, BY_VERSION(0x480, 0x386), (s32) D_00514488);
+        n = win_memory_checked((s32)&h, (s32) D_00514478, EUROPE(BY_VERSION(0x480, 0x386), 0x465), (s32) D_00514488);
         M2C_FIELD(n, AnyField *, 4).w = 0;
         M2C_FIELD(n, AnyField *, 0xC).w = 0;
         WinPostMsg(&a, D_005144A0[0], 6, 0);

@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -133,7 +134,7 @@ void shot_message6(Shot *shot) {
                 send_message_8((s32) shot, 0, owner, 1, 1, 0, 0);
             } else if (shot->kind != 4) {
                 shot->state = 3;
-                shot->unk2E4 = 60;
+                shot->unk2E4 = FRAMES(60);
                 shot->speed.v = 0;
             } else {
                 shot_end(shot);

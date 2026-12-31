@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/bs_specring.h"
+#include "version.h"
 void func_00139C28(s32, s32);
 void func_0013AA58(s32, s128, f32, f32, s32);
 void bs_common_step(s32);
@@ -33,7 +34,7 @@ s128 bs_specring_step(s32 arg0) {
         break;
     case 1: {
         s128 to = vec_with_y(player_place(), self->height);
-        step = vec_scale(direction_between(bs_place((s32) self), to), self->speed);
+        step = vec_scale(direction_between(bs_place((s32) self), to), PER_FRAME(self->speed));
 
         func_0013E748((s32) self, step);
         if (distance_flat(to, bs_place((s32) self)) < 5.0f) {
@@ -42,7 +43,7 @@ s128 bs_specring_step(s32 arg0) {
         break;
     }
     case 2: {
-        step = vec_only_y(self->fallSpd);
+        step = vec_only_y(PER_FRAME(self->fallSpd));
         func_00139C28((s32) self + 0x2A0, 0);
         func_0013E748((s32) self, step);
         if (low_float(prot3w(bs_place((s32) self))) <= 5.0f) {
@@ -60,7 +61,7 @@ s128 bs_specring_step(s32 arg0) {
         }
         break;
     case 4:
-        self->unk75C -= self->shrinkSpd;
+        self->unk75C -= PER_FRAME(self->shrinkSpd);
         if (self->unk75C <= 1.0f) {
             self->unk734++;
         }

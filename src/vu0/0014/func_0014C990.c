@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "boss/boss_pink.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void boss_set_motion(s32, s128, s32);
@@ -61,7 +62,7 @@ void func_0014C990(BossPink *self) {
         boss_turn_to_player(temp_s2);
         if (func_00137DF0(temp_s2) != 0) {
             func_00137DC8(temp_s2, 0x1E);
-            self->unkC = 0x32;
+            self->unkC = FRAMES(0x32);
             M2C_FIELD((s32) self, u32 *, 8) = M2C_FIELD((s32) self, u32 *, 8) + 1;
             if (random_below(2) != 0) {
                 pick_ = 0x3CC;

@@ -6,6 +6,7 @@
 #include "script_stack.h"
 #include "matrix_stack.h"
 #include "objects/grenade.h"
+#include "version.h"
 
 s32 grenade_settings_find(s32, s128);
 s32 effect_cont_new(s128, s128, s128, f32, s128);
@@ -69,21 +70,31 @@ void grenade_create(s32 arg0, Grenade *self) {
     self->unk10 = owner;
     self->unk18 = kind;
     flags = name_flags(M2C_FIELD(item, s128 *, 0x50), M2C_FIELD(item, f32 *, 0x44) * 10.0f);
+#ifdef VERSION_SCES_50885
+    self->unk1C = flags;
+    self->unk20 = FRAMES_DOWN(M2C_FIELD(item, s32 *, 0x40));
+    self->unk24 = 0;
+    height = M2C_FIELD(item, f32 *, 0x34);
+    time = M2C_FIELD(item, f32 *, 0x38);
+    self->unk30.v = at;
+#else
     height = M2C_FIELD(item, f32 *, 0x34);
     time = M2C_FIELD(item, f32 *, 0x38);
     self->unk30.v = at;
     self->unk1C = flags;
     self->unk20 = M2C_FIELD(item, s32 *, 0x40);
     self->unk24 = 0;
+#endif
     rise = (height + height) / time;
     fall = (height * (-2.0f)) / (time * time);
     self->unk40.v = vec_sub(target, at);
-    self->unk40.v = vec_scale(self->unk40.v, 0.5f / time);
-    self->unk40.v = vec_with_y_in_high(self->unk40.v, rise);
-    self->unk50.v = vec_only_y(fall);
+    self->unk40.v = vec_scale(self->unk40.v, PER_FRAME(0.5f) / time);
+    self->unk40.v = vec_with_y_in_high(self->unk40.v, PER_FRAME(rise));
+    self->unk50.v = vec_only_y(PER_FRAME(fall));
     axis = vec_cross(self->unk40.v, vec_axis_y());
     turn = 0.05f;
     turn += 0.15f * random_unit();
+    turn = PER_FRAME(turn);
     self->unk60.v = vec_unit_w();
     self->unk70.v = quat_axis_angle(vec_normalize(axis), turn);
     M2C_FIELD(shape, s32 *, 0x44) = model_find(M2C_FIELD(item, s128 *, 0x10));

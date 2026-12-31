@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 settings_open(void *);
 void settings_select(s32, s128, s128);
@@ -31,24 +32,24 @@ void func_00313340(void *arg0) {
     s32 handle = settings_open(arg0);
     settings_select(handle, D_005242A0[0], D_005242B0[0]);
     settings_next();
-    x = VALUE(D_005242C0);
+    x = PER_FRAME(VALUE(D_005242C0));
     PARAM(0x98) = x;
-    x = VALUE(D_005242D0);
+    x = PER_FRAME(VALUE(D_005242D0));
     PARAM(0xA0) = x;
-    x = VALUE(D_005242E0);
+    x = PER_FRAME(VALUE(D_005242E0));
     PARAM(0xA8) = x;
     x = VALUE(D_005242F0);
     PARAM(0xB0) = PARAM(0xAC) = x;
-    x = VALUE(D_00524300);
+    x = PER_FRAME(VALUE(D_00524300));
     OBJECT(0x40) = x;
-    x = VALUE(D_00524310);
+    x = PER_FRAME(VALUE(D_00524310));
     OBJECT(0x44) = x;
-    x = VALUE(D_00524320);
+    x = PER_FRAME(VALUE(D_00524320));
     OBJECT(0x48) = x;
-    x = VALUE(D_00524330);
+    x = PER_FRAME(VALUE(D_00524330));
     OBJECT(0x4C) = x;
     x = VALUE(D_00524340);
-    OBJECT(0x50) = x;
+    OBJECT(0x50) = x * (1.0f / PER_FRAME(1.0f));
     M2C_MEMBER(D_00535BF8, s32 *, 0x88) = 0;
     M2C_MEMBER(D_00535BF8, s32 *, 0xC0) = 0;
     settings_deselect();

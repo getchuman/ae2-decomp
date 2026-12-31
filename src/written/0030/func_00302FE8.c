@@ -27,7 +27,7 @@ void func_00302FE8(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
     sprite->unkC = texture_find_text(D_004D7450[ID].texture);
     set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
     ((VecUnion *) &sprite->unk10)->v = vec_set(fparg0, fparg1, 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(BY_VERSION(width * 0.001953125f, width * 0.001953125f + 0.002f) / D_003B20A0.width_ratio, BY_VERSION(width * 0.0022321428f, width * 0.0022321428f + 0.002f), 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(BY_VERSION(width * 0.001953125f, width * 0.001953125f + 0.002f) / D_003B20A0.width_ratio, BY_VERSION(width * EUROPE(0.0022321428f, 0.001953125f), width * 0.0022321428f + 0.002f), 0.0f, 0.0f);
     sprite->unk80 = BY_VERSION(0, 8);
     sprite->unk82 = BY_VERSION(0, 8);
     size = ((s32)width * 0x10) & 0xffff;

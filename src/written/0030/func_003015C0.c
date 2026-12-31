@@ -5,6 +5,7 @@
 #include "sprite.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     s32 id[4];
@@ -118,7 +119,7 @@ void func_003015C0(void *self, s128 position, s32 upright, s32 flags, s32 layer,
         } else {
             ((VecUnion *) &sprite->unk10)->v = vec_set(x_of(position) + x_of(place) + x_of(shadow) + 0.03f, y_of(position) + offset + swing + y_of(place) + y_of(shadow) + 0.03f, 0.0f, 0.0f);
         }
-        ((VecUnion *) &sprite->unk30)->v = vec_set(x_of(pcpyud_a0(position)) * 0.125f * x_of(size), y_of(pcpyud_a0(position)) * 0.14285714f * y_of(size), 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(x_of(pcpyud_a0(position)) * 0.125f * x_of(size), y_of(pcpyud_a0(position)) * EUROPE(0.14285714f, 0.125f) * y_of(size), 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite->unk88 = turn + angle;
         sprite->unk8C = 0.0f;
@@ -137,7 +138,7 @@ void func_003015C0(void *self, s128 position, s32 upright, s32 flags, s32 layer,
         } else {
             ((VecUnion *) &sprite->unk10)->v = vec_set(x_of(position) + x_of(place), y_of(position) + offset + swing + y_of(place), 0.0f, 0.0f);
         }
-        ((VecUnion *) &sprite->unk30)->v = vec_set(x_of(pcpyud_a0(position)) * 0.125f * x_of(size), y_of(pcpyud_a0(position)) * 0.14285714f * x_of(size), 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(x_of(pcpyud_a0(position)) * 0.125f * x_of(size), y_of(pcpyud_a0(position)) * EUROPE(0.14285714f, 0.125f) * x_of(size), 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite->unk88 = turn + angle;
         sprite->unk8C = 0.0f;

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "player.h"
+#include "version.h"
 
 s32 sound_play(s32);
 void camera_shake(f32, f32, f32, s32);
@@ -24,8 +25,8 @@ void player_add_gravity(Player *self, f32 fparg0) {
 
     temp_f0 = self->jump_speed.f[1] + fparg0;
     self->jump_speed.f[1] = temp_f0;
-    if (temp_f0 < -5.9999996f) {
-        self->jump_speed.f[1] = (f32) -5.9999996f;
+    if (temp_f0 < -PER_FRAME(5.9999996f)) {
+        self->jump_speed.f[1] = (f32) -PER_FRAME(5.9999996f);
     }
     self->speed.f[1] = (f32) self->jump_speed.f[1];
 }

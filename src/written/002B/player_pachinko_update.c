@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef union {
@@ -157,7 +158,7 @@ void player_pachinko_update(Player *p) {
         if (aimed == 0 && amount == p->amount) {
             p->heading = vec_normalize(vec_mul(D_004D5320[0], vec_set(-1.0f, 1.0f, -1.0f, 1.0f)));
         }
-        if (++p->unkD98 >= 13) {
+        if (++p->unkD98 >= FRAMES(13)) {
             if (p->action == 0xA6 || (!held && p->action == 0xAA)) {
                 player_start_motion(p, 0xA7, 1.0f, 0);
             } else if (p->action == 0xA9 || (held && p->action == 0xA7)) {

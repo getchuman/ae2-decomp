@@ -53,7 +53,7 @@ void func_002F8348(s32 arg0, f32 fparg0, f32 fparg1) {
     var_s0->unk84 = (s16) (var_s4 * 0x10);
     var_s0->unk86 = (s16) (var_s5 * 0x10);
     ((VecUnion *) &var_s0->unk10)->v = vec_set(fparg0, fparg1, 0.0f, 0.0f);
-    var_s0->unk30 = vec_set(BY_VERSION((f32) var_s4 * 0.001953125f, (f32) var_s4 * 0.001953125f / D_003B20A0.width_ratio), (f32) var_s5 * 0.0022321428f, 0.0f, 0.0f);
+    var_s0->unk30 = vec_set(BY_VERSION((f32) var_s4 * 0.001953125f, (f32) var_s4 * 0.001953125f / D_003B20A0.width_ratio), (f32) var_s5 * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
     temp_a0_2 = vec_set(BY_VERSION(0.5f, 0.0f), 0.5f, 0.0f, 0.0f);
     var_s0->unk88 = 0.0f;
     var_s0->unk8C = 0.0f;

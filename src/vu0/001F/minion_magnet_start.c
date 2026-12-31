@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -94,15 +95,15 @@ s32 minion_magnet(void *obj) {
         if (vec_is_zero(func_001E7538(obj))) {
             return minion_next_step(obj);
         }
-        if ((f32) state->frame == 90.0f) {
+        if ((f32) state->frame == (f32) FRAMES(90)) {
             minion_magnet_tear_off(obj);
             return minion_next_step(obj);
         }
-        minion_magnet_pull(obj, state, state->frame * 0.011111111f);
+        minion_magnet_pull(obj, state, state->frame * (1.0f / FRAMES(90)));
         state->frame++;
     } else {
         if (state->frame > 0) {
-            minion_magnet_swing_back(obj, state, state->frame * 0.011111111f);
+            minion_magnet_swing_back(obj, state, state->frame * (1.0f / FRAMES(90)));
             state->frame -= 2;
         } else {
             return minion_enter_state(obj, minion_states(obj)[3]);

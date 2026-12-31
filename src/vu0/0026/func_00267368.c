@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 f32 float_cos(f32);
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
@@ -41,7 +42,7 @@ void func_00267368(s32 arg0, s32 arg1) {
             }
             M2C_FIELD(arg0, s32 *, 0x98)++;
         }
-        if (M2C_FIELD(arg1, s32 *, 0) == 0x50) {
+        if (M2C_FIELD(arg1, s32 *, 0) == FRAMES_DOWN(0x50)) {
             if (M2C_FIELD(arg0, u16 *, 0x9C) == 1) {
                 sound_play(0x18A2);
             }

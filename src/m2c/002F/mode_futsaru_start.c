@@ -1,5 +1,5 @@
 #include "common.h"
-#include "version.h"
+#include "futsaru_records.h"
 #include "m2c_macros.h"
 #include "game.h"
 #include "globals/D_003DD270.h"
@@ -112,9 +112,9 @@ void mode_futsaru_start(void) {
     func_001C9D20();
     func_001DA580();
     prefetch_clear();
-    temp_v0 = heap_alloc(0x2B0B0, (s32) (void *) BY_VERSION(D_00522120, D_JP_004FD630), D_0053479C);
+    temp_v0 = heap_alloc(AFTER_RECORDS(0x2B0B0), (s32) (void *) BY_VERSION(D_00522120, D_JP_004FD630), D_0053479C);
     D_00535A80 = temp_v0;
     M2C_FIELD(temp_v0, s32 *, 0x8C) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0x7C) = M2C_FIELD(temp_v0, s32 *, 0x2B0A0) = M2C_FIELD(temp_v0, s32 *, 0x94) = M2C_FIELD(temp_v0, s32 *, 0x90) = 0;
+    M2C_FIELD(temp_v0, s32 *, 0x7C) = M2C_FIELD(temp_v0, s32 *, AFTER_RECORDS(0x2B0A0)) = M2C_FIELD(temp_v0, s32 *, 0x94) = M2C_FIELD(temp_v0, s32 *, 0x90) = 0;
     func_002F9218(0);
 }

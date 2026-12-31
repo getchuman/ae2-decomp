@@ -25,7 +25,7 @@ void func_00261900(s32 arg0) {
 #ifndef VERSION_SCPS_15025
         func_00261650(arg0);
 #endif
-        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x84, 0x74)) < 0xAB) {
+        if (M2C_FIELD(arg0, s32 *, BY_VERSION(0x84, 0x74)) < EUROPE(0xAB, 0x8D)) {
             return;
         }
         func_00261A78(arg0, 0x67);
@@ -41,7 +41,7 @@ void func_00261900(s32 arg0) {
         func_00261A78(arg0, 0x69);
         return;
     case 0x69:
-        if (temp_v1 < 0xB5) {
+        if (temp_v1 < FRAMES(0xB5)) {
             return;
         }
         temp_s1 = arg0 + BY_VERSION(0x70, 0x60);

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 void mat_face(void *, s128);
 
@@ -12,7 +13,7 @@ void player_warp_matrix(s32 self, void *dest) {
     f32 t;
     f32 height;
 
-    t = (f32) M2C_MEMBER(self, s32 *, 0x10C8) * 0.05f;
+    t = (f32) M2C_MEMBER(self, s32 *, 0x10C8) * (1.0f / FRAMES(20));
     height = (t * 3.5f) + 0.9f;
     width = ((1.0f - t) * 0.6f) + 0.1f;
     mat_identity((void *)0x70003290);

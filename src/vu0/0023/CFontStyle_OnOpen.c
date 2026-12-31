@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -29,8 +30,8 @@ void CFontStyle_OnOpen(FontStyle *self) {
         vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         self->unk30 = 0;
         self->memory = func_00249DA0(0x40, D_00535558);
-        win_memory_checked(&self->memory, D_00535528, 0xCE6, D_00519430);
-        func_0023AEA8(win_memory_checked(&self->memory, D_00535528, 0xCE9, D_00519430), &self->window);
+        win_memory_checked(&self->memory, D_00535528, EUROPE(0xCE6, 0xCE5), D_00519430);
+        func_0023AEA8(win_memory_checked(&self->memory, D_00535528, EUROPE(0xCE9, 0xCE8), D_00519430), &self->window);
         win_post(&self->window, D_00519450[0].v, 0);
     }
 }

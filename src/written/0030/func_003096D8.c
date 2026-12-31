@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 void func_00199098(s32, s32, s32);
 s128 name_from_text(s32);
@@ -125,7 +126,7 @@ s32 func_003096D8(s32 arg0) {
         sprite->unkC = -1;
         set_colors(sprite, color_set(0.0f, 35.0f, 81.0f, 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + 0.5f, y + 0.5f, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk30)->v = vec_set(((width * 0.6125f) + 0.015625f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), ((height * 0.7f) + 0.017857142f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(((width * EUROPE(0.6125f, 0.7f)) + 0.015625f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), ((height * 0.7f) + EUROPE(0.017857142f, 0.015625f)) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite->unk88 = (f32) (M2C_FIELD(arg0, f32 *, 0xEA0) * 12.566369f);
         sprite->unk8C = 0.0f;
@@ -135,7 +136,7 @@ s32 func_003096D8(s32 arg0) {
         sprite->unkC = texture_find(M2C_FIELD(arg0, s128 *, 0xE80));
         set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + 0.5f, y + 0.5f, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.6125f * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), height * 0.7f * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(width * EUROPE(0.6125f, 0.7f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), height * 0.7f * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
         sprite->unk80 = 8;
         sprite->unk82 = 8;
         sprite->unk84 = 0x2000;

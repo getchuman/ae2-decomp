@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "boss/boss_red.h"
 #include "game.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void func_00137B50(s32, s32, s128, f32);
@@ -215,7 +216,7 @@ block_8:
     case 7:
         boss_sound_stop(temp_s1);
         func_00139518(temp_s1, self->unk734);
-        temp_f0 = self->unk734 - self->lariatBrk;
+        temp_f0 = self->unk734 - PER_FRAME(self->lariatBrk);
         self->unk734 = temp_f0;
         if (temp_f0 <= 0.0f) {
             M2C_FIELD((s32) self, u32 *, 8) = (u32) (M2C_FIELD((s32) self, u32 *, 8) + 1);

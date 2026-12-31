@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 int func_00317D80(void *);
 int func_00318088(void *);
@@ -51,7 +52,7 @@ void func_0031AE70(int side) {
             S.active = 1;
     }
     if (S.active)
-        S.timer = 30;
+        S.timer = FRAMES(30);
     mode = M2C_FIELD(D_00535A80, int *, 0xA0);
     if ((mode != 0 && mode != 1 && !side) ||
         (mode != 0 && mode != 2 && side)) {

@@ -4,6 +4,7 @@
 #include "messages.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -154,7 +155,7 @@ s32 monkey_flamer_flame_update(s32 self, s32 events) {
         now = func_00207D80(mover);
         to_goal = vec_sub(goal, body_place(mover));
         angle = angle_zx(low_float(pcpyud_a0(to_goal)), low_float(to_goal));
-        func_00207E68(mover, angle_approach(now, angle, (float_cos(work->count * 0.17f - 1.5707963f) * 0.4f + 0.6f) * 0.075f));
+        func_00207E68(mover, angle_approach(now, angle, (float_cos(PER_FRAME(work->count * 0.17f) - 1.5707963f) * 0.4f + 0.6f) * PER_FRAME(0.075f)));
         if (fabsf(angle_wrap(now - angle)) < 0.3f) {
             body_set_motion(mover, D_004E6C10);
         } else {

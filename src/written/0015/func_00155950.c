@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "version.h"
 
 /* Matching device: union accesses preserve field update order. */
 typedef union { s32 w; f32 f; } StateWord;
@@ -107,7 +108,7 @@ void func_00155950(u32 arg0, s32 arg1) {
                 M2C_FIELD(arg1, s32 *, 0x464) = 0;
             }
         } else {
-            way = vec_scale(way, 20.0f);
+            way = vec_scale(way, PER_FRAME(20.0f));
             M2C_FIELD(arg1, f32 *, 0x45C) = M2C_FIELD(arg1, f32 *, 0x48);
         }
         at = vec_add(at, way);
@@ -133,7 +134,7 @@ void func_00155950(u32 arg0, s32 arg1) {
 
     case 3:
         func_00139518(who, M2C_FIELD(arg1, f32 *, 0x45C));
-        M2C_FIELD(arg1, f32 *, 0x45C) += M2C_FIELD(arg1, f32 *, 0x4C);
+        M2C_FIELD(arg1, f32 *, 0x45C) += PER_FRAME(M2C_FIELD(arg1, f32 *, 0x4C));
         if (M2C_FIELD(arg1, f32 *, 0x45C) <= 0.0f) {
             M2C_FIELD(arg1, StateWord *, 0x45C).f = 0.0f;
             boss_effect_stop(who, D_004F0B50[0]);

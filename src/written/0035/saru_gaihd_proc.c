@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 s32 func_001842F0(s128);
 s32 func_00184838(s32, s32);
 void func_001848A8(s32, s128);
@@ -66,7 +67,7 @@ s128 saru_gaihd_proc(s32 arg0, s32 arg1) {
                 if (M2C_MEMBER(actor, s32 *, 0x7154) > 0) {
                     func_00359570(actor + 0xF40, 2);
                     func_00358280(actor, 0x16);
-                    M2C_MEMBER(state, s32 *, 0x64) = M2C_MEMBER(settings, s32 *, 0x48);
+                    M2C_MEMBER(state, s32 *, 0x64) = FRAMES_DOWN(M2C_MEMBER(settings, s32 *, 0x48));
                 } else {
                     func_00358280(actor, 0xFF);
                 }

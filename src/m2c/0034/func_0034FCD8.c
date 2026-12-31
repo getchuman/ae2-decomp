@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 packet_call(s32);
 void packet_close(s32, s32);
@@ -47,7 +48,7 @@ void func_0034FCD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(temp_v0, s64 *, 0x0) = 0x30000;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 0x47;
     temp_v0 += 0x10;
-    M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x264020E00LL;
+    M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) (0x264020000LL | SCREEN_HEIGHT * 8);
     M2C_FIELD(temp_v0, s64 *, 0x8) = 6;
     temp_v0 += 0x10;
     M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x1000000000008007LL;
@@ -65,7 +66,7 @@ void func_0034FCD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(temp_v0, s64 *, 0x0) = 0;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 5;
     temp_v0 += 0x10;
-    M2C_FIELD(temp_v0, s64 *, 0x0) = 0x1C082008;
+    M2C_FIELD(temp_v0, s64 *, 0x0) = SCREEN_HEIGHT << 20 | 0x82008;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 3;
     temp_v0 += 0x10;
     M2C_FIELD(temp_v0, u64 *, 0x0) = (u32) ((arg3 << 0x14) | (arg2 * 0x10));

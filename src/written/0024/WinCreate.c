@@ -88,7 +88,7 @@ Handle WinCreate(s32 arg0, s128 arg1, s128 arg2) {
     M2C_FIELD(p, s32 *, 0x138) = 1;
     M2C_FIELD(p, f32 *, 0x120) = 1.0f;
 #else
-    M2C_FIELD(p, f32 *, 0x134) = 0.5f;
+    M2C_FIELD(p, f32 *, 0x134) = EUROPE(0.5f, 0.0f);
     M2C_FIELD(p, s8 *, 0x13F) = 2;
     M2C_FIELD(p, f32 *, 0x130) = 1.0f;
     M2C_FIELD(p, VecUnion *, 0x100).v = vec_set(0.0f, 0.0f, 0.0f, 128.0f);

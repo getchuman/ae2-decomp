@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "globals/D_004DAFC0.h"
+#include "version.h"
 
 void func_00326100(void);
 void func_00326738(s32, s128, s128, s128, s32);
@@ -16,7 +17,7 @@ int func_00325CA8(int sprite, int x, int y, int w, int h, int duration, float ra
         D_004DAFC0.timer = 0;
         break;
     case 1:
-        scale = vec_set(D_004DAFC0.offset + 0.25f, 0.2f, w * 0.001953125f, h * 0.0022321428f);
+        scale = vec_set(D_004DAFC0.offset + 0.25f, 0.2f, w * 0.001953125f, h * EUROPE(0.0022321428f, 0.001953125f));
         func_00326738(sprite, scale, coords, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0x400);
         D_004DAFC0.offset *= rate;
         if (D_004DAFC0.offset <= 0.005f) {
@@ -25,7 +26,7 @@ int func_00325CA8(int sprite, int x, int y, int w, int h, int duration, float ra
         }
         break;
     case 2:
-        scale = vec_set(D_004DAFC0.offset + 0.25f, 0.2f, w * 0.001953125f, h * 0.0022321428f);
+        scale = vec_set(D_004DAFC0.offset + 0.25f, 0.2f, w * 0.001953125f, h * EUROPE(0.0022321428f, 0.001953125f));
         func_00326738(sprite, scale, coords, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0x400);
         D_004DAFC0.timer++;
         D_004DAFC0.offset *= rate;

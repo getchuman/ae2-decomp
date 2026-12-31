@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 extern M2C_UNK D_0053C078[];
 
@@ -18,11 +19,11 @@ void func_00199BA0(void) {
         goto block_13;
     }
     M2C_FIELD(base_D_0053C078, s32 *, 0x48) = 2;
-    M2C_FIELD(base_D_0053C078, s32 *, 0x54) = 0x123;
-    if (M2C_FIELD(base_D_0053C078, s32 *, 4) >= 0x123) {
+    M2C_FIELD(base_D_0053C078, s32 *, 0x54) = FRAMES(0x123);
+    if (M2C_FIELD(base_D_0053C078, s32 *, 4) >= FRAMES(0x123)) {
         goto block_13;
     }
-    M2C_FIELD(base_D_0053C078, s32 *, 4) = 0x123;
+    M2C_FIELD(base_D_0053C078, s32 *, 4) = FRAMES(0x123);
     return;
 block_4:
     if (M2C_FIELD(base_D_0053C078, s32 *, 0x48) != 2) {

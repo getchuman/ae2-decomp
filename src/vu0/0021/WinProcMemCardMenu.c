@@ -87,7 +87,7 @@ static inline void close(Handle *handle) {
 s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_003EE8D0, message, kind, BY_VERSION(10, 9))) {
     case 2: {
-        State *state = win_memory_checked(WinAllocLocalMem(window, BY_VERSION(0x550, 0x540)), D_00514478, BY_VERSION(0x168B, 0x1405), D_00515768);
+        State *state = win_memory_checked(WinAllocLocalMem(window, BY_VERSION(0x550, 0x540)), D_00514478, EUROPE(BY_VERSION(0x168B, 0x1405), 0x163C), D_00515768);
 
         state->unkC = 0;
         state->unk18 = 0;

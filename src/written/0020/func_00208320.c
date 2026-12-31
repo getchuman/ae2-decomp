@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 table_find(s32, s128);
 s32 motion_length(s32);
@@ -24,9 +25,9 @@ s32 func_00208320(s32 arg0, s32 arg1, s128 arg2) {
     M2C_FIELD(temp_s0, f32 *, 0x14) = (f32) (motion_length(arg1) - 1);
     temp_v1 = M2C_FIELD(temp_s0, s32 *, 0);
     if (temp_v1 != 0) {
-        var_f1 = M2C_FIELD(temp_v1, f32 *, 0);
+        var_f1 = PER_FRAME(M2C_FIELD(temp_v1, f32 *, 0));
     } else {
-        var_f1 = 1.0f;
+        var_f1 = PER_FRAME(1.0f);
     }
     M2C_FIELD(temp_s0, f32 *, 8) = var_f1;
     return (s32) (M2C_FIELD(temp_s0, f32 *, 0x14) / var_f1);

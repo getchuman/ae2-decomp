@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_yellow.h"
+#include "version.h"
 s32 effect_make(s128, s128);
 s32 effect_make_turned(s128, s128, s128, f32);
 void boss_lamp_on(s32);
@@ -105,13 +106,13 @@ void func_001471D0(BossYellow *self) {
         if (func_0013A8C0(who, func_001383C0(who), self->atkSphere) != 0) {
             func_0013B070(who, direction_between(boss_place(who), player_place()));
         }
-        self->unk3D0 += self->atkDropAcc;
-        if (func_001385D0(who, self->unk3D0) != 0) {
+        self->unk3D0 += PER_FRAME(self->atkDropAcc);
+        if (func_001385D0(who, PER_FRAME(self->unk3D0)) != 0) {
             effect_make(D_004EEAD0[0], boss_place(who));
             sound_play(self->unk368);
             func_00148460(who);
             func_00137DC8(who, 0x2A);
-            self->unkC = 0x3C;
+            self->unkC = FRAMES(0x3C);
             M2C_FIELD((s32) self, s32 *, 8)++;
         }
         break;

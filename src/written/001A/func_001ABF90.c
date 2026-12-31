@@ -1,4 +1,5 @@
 #include "sprite.h"
+#include "version.h"
 #include "sprite_xy.h"
 
 typedef struct {
@@ -48,7 +49,7 @@ void func_001ABF90(s32 index) {
     high = sprite_xy(0.0f, 0.0f);
     sprite->unk4 = -1;
     ((VecUnion *) &sprite->unk10)->v = below(high, item->x, item->y);
-    ((VecUnion *) &sprite->unk30)->v = below(high, item->width * (1.0f / 512.0f), item->height * 0.0022321428f);
+    ((VecUnion *) &sprite->unk30)->v = below(high, item->width * (1.0f / 512.0f), item->height * (1.0f / SCREEN_HEIGHT));
     set_uv(sprite, item->u, item->v, item->u2, item->v2);
     ((VecUnion *) &sprite->unk50)->v = below(high, 0.5f, 0.5f);
     sprite->unk8 = item->layer;

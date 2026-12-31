@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 void pcm_set_volume_scaled(s32, f32);
 void pcm_play(s128);
@@ -58,7 +59,7 @@ void func_00264568(s32 arg0) {
             }
             M2C_FIELD(scene, u16 *, 0x20) = 1U;
         }
-        if ((M2C_FIELD(scene, s32 *, 0) >= 0xB5) && (M2C_FIELD(scene, s32 *, 0x3590) == 0)) {
+        if ((M2C_FIELD(scene, s32 *, 0) >= FRAMES(0xB5)) && (M2C_FIELD(scene, s32 *, 0x3590) == 0)) {
             flag = M2C_FIELD(pad_data(0), s32 *, 0x60);
             if (flag == 1) {
                 M2C_FIELD(scene, s32 *, 0x3590) = flag;

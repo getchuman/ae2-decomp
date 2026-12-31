@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/bs_zako.h"
+#include "version.h"
 s32 effect_make(s128, s128);
 s32 func_0013DF20(s32, s128, s32);
 s128 bs_place(s32);
@@ -43,7 +44,7 @@ void bs_zako_killed(s32 arg0, BsZako *self) {
         func_0013ED10((s32) self, 0.0f);
         self->unk8B0 = random_unit() * 10.0f + 5.0f;
         self->unk8C0.v = vec_scale(func_0013E6A8((s32) self), -1.0f);
-        self->unk738 = 0x28;
+        self->unk738 = FRAMES(0x28);
         self->unk734++;
         break;
     case 1:

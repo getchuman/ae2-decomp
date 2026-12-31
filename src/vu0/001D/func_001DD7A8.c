@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "vec_random_xz.h"
+#include "version.h"
 extern s128 D_00510E30;
 s32 effect_cont_new(s128, s128, s128, f32, s128);
 static inline f32 VEC_X(s128 v) {
@@ -31,6 +32,6 @@ s32 func_001DD7A8(s32 arg0, s32 arg1) {
     M2C_FIELD(arg1, s128 *, 0x20) = vec_random_xz();
     M2C_FIELD(arg1, s32 *, 0x44) = 0;
     M2C_FIELD(arg1, f32 *, 0x3C) = length * 0.2f;
-    M2C_FIELD(arg1, s32 *, 0x40) = length * 0.8333334f;
+    M2C_FIELD(arg1, s32 *, 0x40) = length * EUROPE(0.8333334f, 0.6944445f);
     return 0;
 }

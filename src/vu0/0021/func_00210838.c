@@ -7,6 +7,7 @@
 #include "vu0.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 extern s128 D_00513970[];
 extern s128 D_00513980[];
 extern s128 D_00513990[];
@@ -33,7 +34,7 @@ void func_00210838(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(arg0, 0x67);
         }
         break;

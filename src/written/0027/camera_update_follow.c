@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "vu0.h"
 #include "camera.h"
+#include "version.h"
 
 s32 mode_current(void);
 f32 float_cos(f32);
@@ -92,9 +93,9 @@ void camera_update_follow(s32 arg0) {
             M2C_MEMBER(arg0, f32 *, 0x154) = (f32) ((M2C_MEMBER((void *)D_005D6650, f32 *, 4) * 0.04f) + (M2C_MEMBER(arg0, f32 *, 0x154) * 0.96f));
             goto block_37;
         }
-        weight164 = 0.015f;
-        weight154 = 0x1.999998p-5f;
-        weight = 0.65f;
+        weight164 = PER_FRAME(0.015f);
+        weight154 = PER_FRAME(0x1.999998p-5f);
+        weight = PER_FRAME(0.65f);
         override = 0;
         if ((u32) (mode - 7) >= 2U) {
             if (mode != 0xE) {

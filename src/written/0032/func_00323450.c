@@ -1,4 +1,5 @@
 #include "common.h"
+#include "futsaru_records.h"
 
 void func_001940C0(s128, f32, f32);
 void func_00194018(s128, f32, f32);
@@ -21,7 +22,7 @@ extern int D_004D9EC8[];
 extern struct {u8 pad[0x100]; int steps[2];} D_004DAFC0;
 typedef struct { s128 handle; u8 gap[16]; } Icon;
 typedef struct { Icon icons[2]; u8 pad[0xF0]; } Card; /* size 0x130 */
-typedef struct { u8 pad[0x15160]; Card cards[5]; u8 rest[0x15790 - 0x15160 - 5 * sizeof(Card)]; } Player; /* size 0x15790 */
+typedef struct { u8 pad[AFTER_RECORD(0x15160)]; Card cards[5]; u8 rest[AFTER_RECORD(0x15790) - AFTER_RECORD(0x15160) - 5 * sizeof(Card)]; } Player; /* size AFTER_RECORD(0x15790) */
 
 extern Player *D_00535A80;
 

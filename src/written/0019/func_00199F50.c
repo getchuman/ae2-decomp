@@ -7,6 +7,7 @@
 #include "globals/D_003E0660.h"
 #include "globals/D_0053C078.h"
 #include "game.h"
+#include "version.h"
 
 f32 float_cos(f32);
 Sprite *sprite_new(s32);
@@ -80,15 +81,15 @@ void func_00199F50(void) {
         }
         sprite->unk86 += 8;
         ((VecUnion *) &sprite->unk10)->v = vec_set(left, y, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk30)->v = size_scaled(length, 0.032857139f);
+        ((VecUnion *) &sprite->unk30)->v = size_scaled(length, EUROPE(0.032857139f, 0x1.d70a3ep-6f));
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
     }
     part = D_0053C078.unk64;
     right = x + (part * 0.21875f + 0.015625f) * 1.25f * D_003B20A0.width_ratio;
-    low = y - 0.017857142f;
+    low = y - (8.0f / SCREEN_HEIGHT);
     beat = float_min(D_0053C078.time * 0.2f, 1.0f) * 0.7f + 0.3f;
     wide = beat * 0.0625f;
-    high = beat * 0.07142857f;
+    high = beat * (32.0f / SCREEN_HEIGHT);
     kind = 0;
     if (part <= 0.6f) {
         kind = 2;
@@ -128,7 +129,7 @@ void func_00199F50(void) {
         red = glow + 128.0f;
     }
     set_colors(sprite, vec_set(red, 128.0f, 128.0f, 96.0f));
-    ((VecUnion *) &sprite->unk10)->v = vec_set(right, low - 0.0022321428f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk10)->v = vec_set(right, low - (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk30)->v = vec_set(wide * 1.4f * D_003B20A0.width_ratio, high * 1.7f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.7f, 0.0f, 0.0f);
     sprite = sprite_new(0);

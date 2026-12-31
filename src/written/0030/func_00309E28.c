@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "version.h"
 s128 name_from_text(u8 *);
 void func_00238468(s32 *, s128);
 void window_close(s32 *);
@@ -53,7 +54,7 @@ s32 func_00309E28(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, s32 *, 0x2E4) = 3;
         }
 #ifndef VERSION_SCPS_15025
-        D_00536700 = 0x1E;
+        D_00536700 = FRAMES(0x1E);
 #endif
         return 1;
     case 3:

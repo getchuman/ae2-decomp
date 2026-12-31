@@ -57,7 +57,7 @@ void func_0023F920(Panel *self, s32 page) {
         func_0026B918(self->text[0], func_00224490(name, 0));
         func_0026AA20(self->text[0], vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         sprite_window_set_place(self->text[0], D_0048C740[0].v);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
         set_offset(D_0048C750, page);
         func_0026B578(self->text[1], vec_set(1.2f, 1.2f, 0, 0));
 #endif

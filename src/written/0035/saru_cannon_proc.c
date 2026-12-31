@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "objects/saru_cannon.h"
 #include "game.h"
+#include "version.h"
 
 s32 func_00184810(s32, s32);
 s32 func_00184838(s32, s32);
@@ -72,7 +73,7 @@ s128 saru_cannon_proc(s32 id, s32 message) {
                 } else {
                     func_00359510((s32) actor + 0xEC0, vec_with_z((s128) 0, 1.0f), -0.1f, 0.03f);
                     func_00359570((s32) actor + 0xF40, 1);
-                    FIELD(state, 0x30) = FIELD(settings, 0x5C);
+                    FIELD(state, 0x30) = FRAMES_DOWN(FIELD(settings, 0x5C));
                 }
                 return vec_with_word_x((s128) 0, 2);
             }
@@ -92,7 +93,7 @@ s128 saru_cannon_proc(s32 id, s32 message) {
                 }
             } else {
                 func_00359570((s32) actor + 0x2B20, 1);
-                FIELD(state, 0x34) = FIELD(settings, 0x5C);
+                FIELD(state, 0x34) = FRAMES_DOWN(FIELD(settings, 0x5C));
             }
             return vec_with_word_x((s128) 0, 2);
         }
@@ -109,7 +110,7 @@ s128 saru_cannon_proc(s32 id, s32 message) {
                 }
             } else {
                 func_00359570((s32) actor + 0x3910, 1);
-                FIELD(state, 0x38) = FIELD(settings, 0x5C);
+                FIELD(state, 0x38) = FRAMES_DOWN(FIELD(settings, 0x5C));
             }
             return vec_with_word_x((s128) 0, 2);
         }

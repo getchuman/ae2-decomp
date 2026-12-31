@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s128 boss_place(s32);
 s32 func_00139518(s32, f32);
@@ -43,7 +44,7 @@ void func_001589D0(s32 arg0) {
         M2C_FIELD(var_s1, s128 *, 0x430) = var_s3;
     }
     func_00139518(var_s5, M2C_FIELD(var_s1, f32 *, 0x424));
-    M2C_FIELD(var_s1, f32 *, 0x424) += M2C_FIELD(var_s1, f32 *, 0x3C);
+    M2C_FIELD(var_s1, f32 *, 0x424) += PER_FRAME(M2C_FIELD(var_s1, f32 *, 0x3C));
     if (M2C_FIELD(var_s1, f32 *, 0x424) <= M2C_FIELD(var_s1, f32 *, 0x38)) {
         M2C_FIELD(var_s1, f32 *, 0x424) = M2C_FIELD(var_s1, f32 *, 0x38);
     }

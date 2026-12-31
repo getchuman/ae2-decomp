@@ -11,6 +11,7 @@ s32 effect_make_turned(s128, s128, s128, f32);
 #include "any_field.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 #define Fq(p, off) M2C_FIELD(p, VecUnion *, off)
 f32 float_cos(f32);
 void pad_turn_clear(s32, s32);
@@ -70,7 +71,7 @@ void shot_boomerang_step(s32 arg0) {
     }
     M2C_FIELD(arg0, f32 *, 0x308) = float_mod(M2C_FIELD(arg0, f32 *, 0x308) + turn, 6.2831851f);
     if (rate >= 0.5f && M2C_FIELD(arg0, s32 *, 0x2FC) > 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x2FC) == 0x78) {
+        if (M2C_FIELD(arg0, s32 *, 0x2FC) == FRAMES(0x78)) {
             pad_turn_clear(0, 1);
             D_00536650 = 0.0f;
             if (M2C_FIELD(who, s32 *, 0xDB0) == 0) {
@@ -95,7 +96,7 @@ void shot_boomerang_step(s32 arg0) {
             D_00536650 = float_clamp(D_00536650 * spin, 10.0f, 80.0f);
             if (spin > 0.9f && M2C_FIELD(arg0, s32 *, 0x2E4) != 0) {
                 M2C_FIELD(arg0, s32 *, 0x2E4)--;
-                if (M2C_FIELD(arg0, AnyField *, 0x2FC).w < 0x76) {
+                if (M2C_FIELD(arg0, AnyField *, 0x2FC).w < FRAMES_DOWN(0x76)) {
                     M2C_FIELD(arg0, AnyField *, 0x2FC).w++;
                 }
             }

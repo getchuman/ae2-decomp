@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 s32 win_memory_checked(s32, s32, s32, s32);
 HandleWide WinAllocLocalMem(s32, s32);
@@ -26,7 +27,7 @@ void WinProcFontStyle(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
     switch (win_message_id((s32) &a, (s32) D_0048C260, arg1, arg2, 6)) {
     case 2:
         h = WinAllocLocalMem((s32) &a, 0x1100);
-        n = win_memory_checked((s32) &h, (s32) D_00535528, 0xD21, (s32) D_00519480);
+        n = win_memory_checked((s32) &h, (s32) D_00535528, EUROPE(0xD21, 0xD20), (s32) D_00519480);
         memory_clear(n, 0x1100);
         M2C_FIELD(n, HandleWide *, 0) = a;
         font_style_create(n);

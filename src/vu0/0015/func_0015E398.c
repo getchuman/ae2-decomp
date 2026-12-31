@@ -2,6 +2,7 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -252,7 +253,7 @@ void func_0015E398(s32 self, Work *work) {
         }
         break;
     case 10:
-        if (func_00137E70(who) < 100) {
+        if (func_00137E70(who) < FRAMES(100)) {
             work->turn = vec_turn_x(work->turn, 0.39269901f);
         } else {
             work->turn = vec_with_y((s128) 0, -1.0f);
@@ -271,7 +272,7 @@ void func_0015E398(s32 self, Work *work) {
             func_00192E70(0);
             work->step++;
         } else {
-            work->height += work->unk80;
+            work->height += PER_FRAME(work->unk80);
         }
         break;
     case 11:

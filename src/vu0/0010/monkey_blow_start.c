@@ -97,10 +97,10 @@ s32 monkey_blow_start(s32 self) {
     work->unk30 = (s128) 0;
     flags = order.flags;
     work->flags = flags;
-    if (BY_VERSION((flags & 8) || is_late(), flags & 8)) {
-        work->wait = int_max(param->unk120 - func_001E44A8(), 0);
+    if (US_ONLY((flags & 8) || is_late(), flags & 8)) {
+        work->wait = FRAMES_DOWN(int_max(param->unk120 - func_001E44A8(), 0));
     } else {
-        work->wait = param->unk120;
+        work->wait = FRAMES_DOWN(param->unk120);
     }
     box = monkey_box(owner);
     if (box != 0 && !box_touches_ball(box, work->place, 0.0f)) {

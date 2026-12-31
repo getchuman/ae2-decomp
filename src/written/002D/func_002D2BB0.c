@@ -72,7 +72,7 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         sprite->unkC = -1;
         set_colors(sprite, vec_set(0.0f, 0.0f, 0.0f, 36.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(low_float(shadow) + x + gauge->unk40 + 0.53f - gauge->unk44 + left, low_float(prot3w(shadow)) + y + top + 0.53f, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk30)->v = vec_set(scale * 0.62812501f * wide, scale * 0.71785718f * high, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(scale * EUROPE(0.62812501f, 0.715625f) * wide, scale * EUROPE(0.71785718f, 0.715625f) * high, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite = sprite_new(0);
         sprite->unk4 = 1;
@@ -80,12 +80,12 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         sprite->unkC = -1;
         set_colors(sprite, vec_set(0.0f, 35.0f, 81.0f, 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + gauge->unk40 + 0.5f - gauge->unk44 + left - self->unk9C0 * left, y + top + 0.5f - self->unk9C0 * top, 0.0f, 0.0f);
-        frame_width = wide * 0.61250001f;
+        frame_width = wide * EUROPE(0.61250001f, 0.7f);
         frame_height = high * 0.7f;
         frame_width += (1.0f - frame_width + 0.015625f) * self->unk9C0;
-        frame_height += (1.0f - frame_height + 0.017857143f) * self->unk9C0;
+        frame_height += (1.0f - frame_height + EUROPE(0.017857143f, 0.015625f)) * self->unk9C0;
         frame_width += 0.015625f;
-        frame_height += 0.017857143f;
+        frame_height += EUROPE(0.017857143f, 0.015625f);
         ((VecUnion *) &sprite->unk30)->v = vec_set(scale * frame_width, scale * frame_height, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         sprite = sprite_new(0);
@@ -94,10 +94,10 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         sprite->unkC = texture_find(self->picture);
         set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + gauge->unk40 + 0.5f - gauge->unk44 + left - self->unk9C0 * left, y + top + 0.5f - self->unk9C0 * top, 0.0f, 0.0f);
-        picture_width = wide * 0.61250001f;
+        picture_width = wide * EUROPE(0.61250001f, 0.7f);
         picture_height = high * 0.7f;
         picture_width += (0.96875f - picture_width) * self->unk9C0;
-        picture_height += (0.96428573f - picture_height) * self->unk9C0;
+        picture_height += (EUROPE(0.96428573f, 0.96875f) - picture_height) * self->unk9C0;
         ((VecUnion *) &sprite->unk30)->v = vec_set(scale * picture_width, scale * picture_height, 0.0f, 0.0f);
         set_uv(sprite, 8, 8, 0x2000, 0x1C00);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);

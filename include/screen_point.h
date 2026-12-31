@@ -3,6 +3,7 @@
 
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /*
  * From a position in the world to a pixel of the screen, computed on VU0 in macro mode. The block is the same in every
@@ -78,7 +79,7 @@ static inline s128 screen_point(s128 p) {
     clip = screen_point_project(&fixed.v);
     if (!(clip & 0x3F)) {
         out.w[0] = (fixed.w[0] >> 4) + 0x100;
-        out.w[1] = ((fixed.w[1] >> 4) + 0xE0) / 2;
+        out.w[1] = ((fixed.w[1] >> 4) + SCREEN_HEIGHT / 2) / 2;
     }
     vu0_restore();
     return out.v;
@@ -94,7 +95,7 @@ static inline s128 screen_point_any(s128 p) {
     SCREEN_POINT_LOAD(p);
     screen_point_project(&fixed.v);
     out.w[0] = (fixed.w[0] >> 4) + 0x100;
-    out.w[1] = ((fixed.w[1] >> 4) + 0xE0) / 2;
+    out.w[1] = ((fixed.w[1] >> 4) + SCREEN_HEIGHT / 2) / 2;
     vu0_restore();
     return out.v;
 }

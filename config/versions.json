@@ -4,7 +4,7 @@
   "cflags": "-O2 -G8 -fno-math-errno",
   "versions": {
     "SLUS_206.85": {"label": "NTSC-U", "tag": "US", "sha1": "aede190625b1d96c725b28ca45cd3883ec266b23"},
-    "SCES_508.85": {"label": "PAL (English)", "tag": "EN", "sha1": null},
+    "SCES_508.85": {"label": "PAL (English)", "tag": "EN", "sha1": "80e6d6f3ee9c253866c7110dd1225d364f35e036"},
     "SCES_511.02": {"label": "PAL (French)", "tag": "FR", "sha1": null},
     "SCES_511.03": {"label": "PAL (Italian)", "tag": "IT", "sha1": null},
     "SCES_511.04": {"label": "PAL (German)", "tag": "DE", "sha1": null},

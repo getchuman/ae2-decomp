@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "player.h"
+#include "version.h"
 extern u8 D_005DFAE0[];
 void player_stop_sounds(void);
 static inline s128 axis_y(void) {
@@ -41,7 +42,7 @@ void player_check_deadly_floor(Player *self) {
             player_set_state((s32) self, 0x2D);
         }
         self->unk37B = 1;
-        self->unk10C4 = 180;
+        self->unk10C4 = FRAMES(180);
         player_fall((s32) self, 1, 1.0f, self->jump_speed.f[1]);
         player_start_motion((s32) self, 0xC9, 1.0f, 4);
         player_stop_sounds();

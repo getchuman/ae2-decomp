@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "boss/boss_white.h"
+#include "version.h"
 
 void func_001378D8(s32);
 void func_00137D28(s32, s128, s32, f32);
@@ -19,7 +20,7 @@ void boss_white_shrink(s32 arg0, BossWhite *self) {
         self->unk8++;
         break;
     case 1:
-        self->unk3F8 -= 0.02f;
+        self->unk3F8 -= PER_FRAME(0.02f);
         func_001384F8(p, vec_set(self->unk3F8, self->unk3F8, self->unk3F8, 0.0f));
         boss_turn(p, 15.0f);
         if (self->unk3F8 <= 0.8f) {

@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "script_stack.h"
 #include "model_scale.h"
+#include "version.h"
 
 s128 sound_play(s32);
 s128 object_position(s32);
@@ -37,13 +38,13 @@ void gshell_create(s32 arg0, s32 arg1) {
     set_model_scale((s32) M2C_FIELD(arg1, void **, 0), 5.0f);
 
     delta = vec_sub(M2C_FIELD(M2C_FIELD(arg1, void **, 8), s128 *, 0x10), at);
-    frames = 0.25f * vec_x(vec_length(vec_drop_y(delta)));
+    frames = (1.0f / PER_FRAME(4.0f)) * vec_x(vec_length(vec_drop_y(delta)));
     M2C_FIELD(arg1, s32 *, 0x30) = frames;
-    speedY = low_float(prot3w(delta)) / frames + frames * 0.035f;
+    speedY = low_float(prot3w(delta)) / frames + frames * PER_FRAME(0.035f);
     M2C_FIELD(arg1, s128 *, 0x10) = vec_normalize_xz(delta);
-    M2C_FIELD(arg1, s128 *, 0x10) = vec_scale(M2C_FIELD(arg1, s128 *, 0x10), 4.0f);
+    M2C_FIELD(arg1, s128 *, 0x10) = vec_scale(M2C_FIELD(arg1, s128 *, 0x10), PER_FRAME(4.0f));
     M2C_FIELD(arg1, s128 *, 0x10) = vec_with_y_in_high(M2C_FIELD(arg1, s128 *, 0x10), speedY);
-    M2C_FIELD(arg1, s128 *, 0x20) = vec_only_y(-0.07f);
+    M2C_FIELD(arg1, s128 *, 0x20) = vec_only_y(PER_FRAME(-0.07f));
     M2C_FIELD(arg1, s32 *, 4) = effect_cont_new(D_00510C60, at, vec_negate(vec_normalize(M2C_FIELD(arg1, s128 *, 0x10))), 2.0f, 0);
     sound_play(0x64);
     sound_play(0x183);

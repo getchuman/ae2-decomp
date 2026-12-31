@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "sprite.h"
 #include "sprite_xy.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -75,7 +76,7 @@ void func_001B2FC8(s32 arg0) {
                 s32 row, column;
 
                 icon->sprite = sprite;
-                icon->wait = n * 10 + 90;
+                icon->wait = n * 10 + FRAMES(90);
                 icon->state = 1;
                 icon->unk30 = 0;
                 icon->angle = random_unit() * 6.2831836f;
@@ -103,9 +104,9 @@ void func_001B2FC8(s32 arg0) {
                 sprite->unk4 = -1;
                 ((VecUnion *) &sprite->unk10)->v = vec_set(icon->x, icon->y, 0.0f, 0.0f);
                 if (func_001C6808(D_0053EE00[0].id)) {
-                    ((VecUnion *) &sprite->unk30)->v = vec_set(picture->w * 0.001953125f, picture->h * 0.0022321428f, 0.0f, 0.0f);
+                    ((VecUnion *) &sprite->unk30)->v = vec_set(picture->w * 0.001953125f, picture->h * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
                 } else {
-                    ((VecUnion *) &sprite->unk30)->v = vec_set(picture->w * 0.001953125f, picture->h * 0.0022321428f, 0.0f, 0.0f);
+                    ((VecUnion *) &sprite->unk30)->v = vec_set(picture->w * 0.001953125f, picture->h * (1.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
                 }
                 set_part(sprite, picture->u, picture->v, picture->w, picture->h);
                 {

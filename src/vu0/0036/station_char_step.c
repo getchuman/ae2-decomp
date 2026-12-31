@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "handle.h"
 #include "pair64.h"
+#include "version.h"
 s32 demo_pack_is_ready(s32);
 s32 voice_free(void);
 s128 window_close(s32);
@@ -31,7 +32,7 @@ void station_char_step(s32 arg0) {
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    var_f20 = M2C_FIELD(arg0, f32 *, 4) + 1.0f;
+    var_f20 = M2C_FIELD(arg0, f32 *, 4) + PER_FRAME(1.0f);
     temp_f0 = (f32) (M2C_FIELD(arg0, s32 *, 8) - 1);
     if (temp_f0 <= var_f20) {
         temp_s0 = M2C_FIELD(arg0, s128 *, 0x30);

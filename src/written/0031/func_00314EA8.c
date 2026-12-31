@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "futsaru_records.h"
 
 void heap_free(void *, int);
 void func_00318F00(void);
@@ -26,7 +27,7 @@ void func_00314EA8(void) {
     for (i = 0; i < 10; i++) {
         int row = i / 5;
         int col = i % 5;
-        int offset = col * 0x130 + row * 0x15790 + 0x153B0;
+        int offset = col * 0x130 + row * AFTER_RECORD(0x15790) + AFTER_RECORD(0x153B0);
         void *obj = p->obj;
         p++;
 

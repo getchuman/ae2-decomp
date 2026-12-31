@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -120,7 +121,7 @@ void boss_white_ko(s32 arg0, BossWhite *self) {
         M2C_MEMBER((s32) self, u32 *, 8) = (u32) (M2C_MEMBER((s32) self, u32 *, 8) + 1);
         return;
     case 7:
-        if ((((u32) D_003B20A0.frame % 240U) == 0) && (random_below(0x64) < 0x1E)) {
+        if ((((u32) D_003B20A0.frame % FRAMES(240)) == 0) && (random_below(0x64) < 0x1E)) {
             if (random_below(2) != 0) {
                 pick_ = 0x36C;
             } else {

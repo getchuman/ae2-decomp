@@ -140,7 +140,7 @@ void func_0023DC70(Menu *self) {
         D_00535574 = 1;
     }
     if (self->unkBD4 == 1 && moved == 0 && D_00535574 != 0 && self->unkBD0 == 0) {
-        self->unkBD0 = 100;
+        self->unkBD0 = FRAMES(100);
     }
     self->unkBD4 = moved;
     self->unkBD0 -= self->unkBD0 > 0;

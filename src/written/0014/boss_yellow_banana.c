@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "boss/boss_yellow.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void func_00137B50(s32, s32, s128, f32);
@@ -84,7 +85,7 @@ void boss_yellow_banana(s32 arg0, BossYellow *self) {
         if (boss_motion_passed(who, 0x28) != 0) {
             func_00148428(who);
         }
-        if (func_00137DD0(who) >= 0x28) {
+        if (func_00137DD0(who) >= FRAMES(0x28)) {
             if (func_00139998(who) == 0) {
                 if (func_00139AC8(who) != 0) {
                     pos = boomerang_smell_position();

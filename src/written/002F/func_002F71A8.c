@@ -5,7 +5,7 @@
 #include "script_stack.h"
 #include "float_minmax.h"
 #include "game.h"
-#include "version.h"
+#include "futsaru_records.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct {
     u8 pad90[8];
     s32 choice;
     s32 unk9C;
-    u8 padA0[0x2AA64];
+    u8 padA0[AFTER_RECORDS(0x2AA64)];
     Slot slots[5];
 } Title;
 
@@ -128,7 +128,7 @@ void func_002F71A8(void) {
     case 2: {
         f32 way;
 
-        if (++menu->time >= 3600) {
+        if (++menu->time >= FRAMES(3600)) {
             menu->mode = 2;
             D_00535A80->unk9C = 1;
             menu->state = 3;

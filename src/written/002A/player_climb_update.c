@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "script_stack.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -130,7 +131,7 @@ void player_climb_update(Player *p) {
                 sound_play(0xD1);
             }
             if (p->along <= zero) {
-                if (++p->unk9E4 >= 11) {
+                if (++p->unk9E4 >= FRAMES(10) + 1) {
                     sound_play(0xB0);
                     player_climb_set(2, 0, 0.0f, 0.0f, 0.0f, 0.0f);
                     return;

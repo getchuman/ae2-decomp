@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "any_field.h"
+#include "version.h"
 f32 float_cos(f32);
 s128 sound_play(s32);
 void func_002EA278(s32, s32);
@@ -66,7 +67,7 @@ s32 func_002E6FA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (M2C_FIELD(arg2, s32 *, 0x1C) == 0 && M2C_FIELD(arg2, f32 *, 0x24) == M2C_FIELD(arg2, f32 *, 0x2C)) {
             M2C_FIELD(arg0, s32 *, 0x34) &= ~0x400;
             M2C_FIELD(arg2, s32 *, 0x10) &= 0xFFF7FFFF;
-            M2C_FIELD(arg0, s32 *, 0x68) = 0x3C;
+            M2C_FIELD(arg0, s32 *, 0x68) = FRAMES(0x3C);
             M2C_FIELD(arg0, s32 *, 0x34) &= ~0xC;
             M2C_FIELD(arg0, s32 *, 0x38) &= ~0x40;
             func_002EA278(arg0, arg3);

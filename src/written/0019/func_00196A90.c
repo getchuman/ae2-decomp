@@ -156,7 +156,7 @@ void func_00196A90(Window *self) {
         s32 down = func_00194798(name);
         s32 texture = texture_find_text(D_004F9B68);
 
-        func_00194B30(vec_set(self->x, self->y - 0.022321428f, (across * 24 + 24.0f) * 0.001953125f, (down * 13 + 20.0f) * 2.0f * 0.0022321428f),
+        func_00194B30(vec_set(self->x, self->y - (10.0f / SCREEN_HEIGHT), (across * 24 + 24.0f) * 0.001953125f, (down * 13 + 20.0f) * 2.0f * (1.0f / SCREEN_HEIGHT)),
                       vec_set(80.0f, 80.0f, 80.0f, self->alpha * 64.0f), vec_set(255.0f, 255.0f, 255.0f, self->alpha * 128.0f), texture, self->layer);
     }
     for (i = 0; i < count; i++, letter++) {
@@ -187,7 +187,7 @@ void func_00196A90(Window *self) {
         }
         func_001954D8(letter, self);
         if (state->step) {
-            letter->y -= state->step * 0.0022321428f;
+            letter->y -= state->step * (1.0f / SCREEN_HEIGHT);
         }
         if (letter->kind >> 4 == 1 && (((Clock *) &D_003B20A0)->frame & 0xF) >= 0xEU) {
             continue;
@@ -204,9 +204,9 @@ void func_00196A90(Window *self) {
             shadow.kind = self->shadowKind;
             shadow.color = self->shadowColor;
             if (letter->code.b[0] == 1) {
-                draw_around(self, letter, &shadow, 0.0015625f, 0.0026785711f);
+                draw_around(self, letter, &shadow, 0.0015625f, EUROPE(0.0026785711f, 0.0023437499f));
             } else {
-                draw_around(self, letter, &shadow, 0.0029296875f, 0.0044642855f);
+                draw_around(self, letter, &shadow, 0.0029296875f, (2.0f / SCREEN_HEIGHT));
             }
         }
         if (D_003E0660.plain || letter->code.b[0] != 1) {
@@ -235,10 +235,10 @@ void func_00197150(Window *self, Letter *letter, s32 depth) {
     VecUnion plain, shade;
     Text *text = &D_003DCEE0[self->index];
     s32 blink = letter->kind & 0xF;
-    s32 color = letter->color;
     s32 width = text->lines[letter->code.b[0]].width;
     s32 across = letter->code.b[2] * width;
     s32 height = text->lines[letter->code.b[0]].height;
+    s32 color = letter->color;
     s32 down = letter->code.b[3] * height;
     s32 u = across * 16 + 8;
     s32 v = down * 16 + 8;
@@ -254,7 +254,7 @@ void func_00197150(Window *self, Letter *letter, s32 depth) {
     x = left + letter->x * letter->scale * D_003B20A0.width_ratio + (letter->unk40[0] + letter->unk40[2]);
     y = top + letter->y * letter->scale + (letter->unk40[1] + letter->unk40[3]);
     wide = width * 0.001953125f * letter->scale;
-    high = height / 2 * 2.0f * 0.0022321428f * letter->scale;
+    high = height / 2 * 2.0f * (1.0f / SCREEN_HEIGHT) * letter->scale;
     x += wide * 0.5f;
     y += high * 0.5f;
     if (letter->unkC4 == 1) {
@@ -292,7 +292,7 @@ void func_00197150(Window *self, Letter *letter, s32 depth) {
     if (letter->unkC4 == 1) {
         if (letter->code.b[0] == 1) {
             x -= width * 0.001953125f * 0.5f;
-            y -= height * 0.0022321428f * 0.5f;
+            y -= height * (1.0f / SCREEN_HEIGHT) * 0.5f;
         }
         ((VecUnion *) &sprite->unk30)->v = vec_set(wide, high, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);

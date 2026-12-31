@@ -67,7 +67,7 @@ s32 func_00325008(s32 duration, s32 arg1, f32 speed) {
     }
     for (i = 0; i < 5; i++) {
         if ((D_004DAFC0.flags >> i) & 1) {
-            func_00326738(pictures.number[i], vec_set(BY_VERSION(left_of(i) + D_004DAFC0.place[i], i * 64 + D_004DAFC0.place[i] + 0x60) * 0.001953125f, 0.2f, 0.1953125f, 0.11160714f),
+            func_00326738(pictures.number[i], vec_set(BY_VERSION(left_of(i) + D_004DAFC0.place[i], i * 64 + D_004DAFC0.place[i] + 0x60) * 0.001953125f, 0.2f, 0.1953125f, EUROPE(0.11160714f, 0.09765625f)),
                           vec_words(0, 0, 0x40, 0x40), vec_set(128.0f, 128.0f, 128.0f, 128.0f), i + 0x400);
             D_004DAFC0.place[i] -= (s32)(speed * 512.0f);
             if (D_004DAFC0.place[i] < 0) {
@@ -81,7 +81,7 @@ s32 func_00325008(s32 duration, s32 arg1, f32 speed) {
         if ((D_004DAFC0.flags >> (i + 5)) & 1) {
             s32 off = (s32)((48.0f - D_004DAFC0.drop[i]) * float_cos(D_004DAFC0.unk4 - 1.5707963f));
 
-            func_00326738(pictures.number[i], vec_set(left_of(i) * 0.001953125f, 0.2f, (100 - off) * 0.001953125f, 0.11160714f),
+            func_00326738(pictures.number[i], vec_set(left_of(i) * 0.001953125f, 0.2f, (100 - off) * 0.001953125f, EUROPE(0.11160714f, 0.09765625f)),
                           vec_words(0, 0, 0x40, 0x40), vec_set(128.0f, 128.0f, 128.0f, 128.0f), i + 0x400);
             D_004DAFC0.drop[i] += 1.0f;
             if (D_004DAFC0.drop[i] > 48.0f) {
@@ -89,7 +89,7 @@ s32 func_00325008(s32 duration, s32 arg1, f32 speed) {
             }
         }
         if (D_004DAFC0.flags & 0x400) {
-            func_00326738(pictures.number[i], vec_set(BY_VERSION(left_of(i) + D_004DAFC0.place[i], i * 64 + D_004DAFC0.place[i] + 0x60) * 0.001953125f, 0.2f, 0.1953125f, 0.11160714f),
+            func_00326738(pictures.number[i], vec_set(BY_VERSION(left_of(i) + D_004DAFC0.place[i], i * 64 + D_004DAFC0.place[i] + 0x60) * 0.001953125f, 0.2f, 0.1953125f, EUROPE(0.11160714f, 0.09765625f)),
                           vec_words(0, 0, 0x40, 0x40), vec_set(128.0f, 128.0f, 128.0f, 128.0f), i + 0x400);
             D_004DAFC0.place[i] -= (s32)(speed * 512.0f);
             if (D_004DAFC0.place[BY_VERSION(last, 4)] + 0x1A0 < 0) {

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "boss/boss_spector.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void boss_set_motion(s32, s128, s32);
@@ -85,7 +86,7 @@ void boss_spector_ko(s32 arg0, BossSpector *self) {
         self->unkC = temp_a0_3;
         func_00192E70(temp_a0_3);
         if (boss_motion(temp_s0) == 0) {
-            var_v1 = 0x3C;
+            var_v1 = FRAMES(0x3C);
             self->unkC = var_v1;
             self->unk8 = (u32) (self->unk8 + 1);
             return;

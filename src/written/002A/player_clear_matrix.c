@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "version.h"
 
 void mat_face(void *, s128);
 
@@ -15,11 +16,11 @@ void player_clear_matrix(s32 self, void *dest) {
     f32 frame;
 
     frame = (f32) M2C_MEMBER(self, s32 *, 0x10C4);
-    if (frame < 300.0f) {
+    if (frame < (f32) FRAMES(300)) {
         mat_identity(D_005DFA80);
         return;
     }
-    t = 1.0f - float_clamp((330.0f - frame) * 0.033333332f, 0.0f, 1.0f);
+    t = 1.0f - float_clamp(((f32) FRAMES(330) - frame) * (1.0f / FRAMES(30)), 0.0f, 1.0f);
     height = (t * 3.5f) + 0.9f;
     width = (1.0f - t) * 0.6f;
     mat_identity((void *)0x70003290);

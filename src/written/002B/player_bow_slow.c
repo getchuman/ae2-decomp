@@ -6,6 +6,7 @@
 #include "globals/D_003E01C0.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct { f32 f0; u8 p0[0x4]; f32 f8; u8 p1[0x4]; } T004D5310;
 
@@ -188,7 +189,7 @@ block_8:
                 }
                 if (float_abs(var_f21) != 0.0f) {
                     temp_f20_3 = float_clamp((1.0f - float_abs(var_f22)) * 57.295784f, 0.0f, 1.0f);
-                    temp_f12 = float_clamp(temp_f20_3 * 0.43633223f, 0.13962633f, 0.43633223f);
+                    temp_f12 = float_clamp(temp_f20_3 * 0.43633223f, 0.13962633f, 0.43633223f) * EUROPE(1.0f, 1.1f);
                     if (self->unkC44 != 0) {
                         temp_f12 *= -temp_f20_3;
                     } else {

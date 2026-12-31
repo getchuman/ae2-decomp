@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "float_minmax.h"
 #include "mmi.h"
+#include "version.h"
 
 void func_003309D0(s32);
 void func_00335BF0(s32, s128);
@@ -33,7 +34,7 @@ void func_00330A10(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x1A0) = float_min(M2C_FIELD(arg0, f32 *, 0x1A0) + 0.005f, 0.2f);
     temp_s1 = arg0 + 0x19C;
     temp_v0_2 = M2C_FIELD(temp_s1, s32 *, 0)++;
-    if (temp_v0_2 >= 0x3D) {
+    if (temp_v0_2 >= FRAMES(0x3D)) {
         M2C_FIELD(temp_s1, s32 *, 0) = 0;
         M2C_FIELD(arg0, f32 *, 0x198) = 1.0f;
         M2C_FIELD(arg0, f32 *, 0x1A0) = 0.0f;

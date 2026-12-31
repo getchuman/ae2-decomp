@@ -33,7 +33,7 @@ void func_00323B60(s32 arg0) {
     } else {
         func_00323C98(M2C_FIELD(arg0, f32 *, 0xF4), M2C_FIELD(arg0, f32 *, 0x100), M2C_FIELD(arg0, s128 *, 0xE0), 0x80808080);
     }
-    if (++M2C_FIELD(arg0, s32 *, 0x104) >= 0x5B) {
+    if (++M2C_FIELD(arg0, s32 *, 0x104) >= FRAMES(0x5B)) {
         M2C_FIELD(arg0, s32 *, 0x104) = 0;
     }
 }

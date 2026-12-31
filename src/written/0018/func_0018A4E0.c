@@ -1,4 +1,5 @@
 #include "gs_packet.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[8];
@@ -29,11 +30,11 @@ void func_0018A4E0(Effect *effect) {
     u16 depth = effect->depth;
 
     packet = frame_memory_begin();
-    packet->h[0] = 0x76;
+    packet->h[0] = SCREEN_HEIGHT / 4 + 6;
     packet->b[3] = 0x60;
     packet->b[11] = 0x13;
     packet->b[15] = 0x50;
-    packet->h[6] = 0x76;
+    packet->h[6] = SCREEN_HEIGHT / 4 + 6;
     packet[1].l[0] = 0x1000000000000004ULL;
     packet[1].l[1] = 14;
     packet[2].l[0] = effect->blend;
@@ -44,11 +45,11 @@ void func_0018A4E0(Effect *effect) {
     packet[4].l[1] = 1;
     packet[5].l[0] = 0x42;
     packet[5].l[1] = 0;
-    packet[6].l[0] = 0x2400000000008070ULL;
+    packet[6].l[0] = 0x2400000000008000ULL | SCREEN_HEIGHT / 4;
     packet[6].l[1] = 0x5D;
     p = packet + 7;
-    y = 0x72000000;
-    for (i = 0; i < 112; i++) {
+    y = SCREEN_TOP << 16;
+    for (i = 0; i < SCREEN_HEIGHT / 4; i++) {
         p->l[0] = (s32)(y | 0x7000);
         p->l[1] = (s32)(y | 0x9000);
         y += 0x400000;

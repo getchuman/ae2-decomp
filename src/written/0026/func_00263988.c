@@ -110,7 +110,7 @@ Handle func_00263988(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         v_40.v = temp_v0_4;
         if (arg4 == 0) {
             do {
-                var_s0 = BY_VERSION(random_below(4) + 2, (s32) ((u64) random_int_positive() % 4 + 2));
+                var_s0 = US_ONLY(random_below(4) + 2, (s32) ((u64) random_int_positive() % 4 + 2));
             } while (var_s0 == D_00535750);
             D_00535750 = var_s0;
         } else {

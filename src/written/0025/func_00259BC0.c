@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 disc_path(s32);
 void memory_clear(s32, s32);
@@ -93,7 +94,7 @@ void func_00259BC0(s32 arg0) {
         func_00259750(arg0, 0x6B);
         break;
     case 0x6B:
-        if (frame >= 0x79) {
+        if (frame >= FRAMES(0x79)) {
             func_00259760(arg0, 0);
         }
         break;

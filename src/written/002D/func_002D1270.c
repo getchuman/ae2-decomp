@@ -1,6 +1,7 @@
 #include "common.h"
 #include "handle.h"
 #include "mmi.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -170,7 +171,7 @@ s32 func_002D1270(Menu *self) {
 
 #ifndef VERSION_SCPS_15025
         if (self->unk9C4 == 0) {
-            if (++gauge->wait == 30) {
+            if (++gauge->wait == FRAMES(30)) {
                 gauge->text = func_00238468(self->picture);
                 mes_read_dvt(&gauge->text, D_00520260[0].v);
                 WinSetPriority(&gauge->text, 0xE6);
@@ -200,7 +201,7 @@ s32 func_002D1270(Menu *self) {
                 self->unk9C4 = 0;
 #ifndef VERSION_SCPS_15025
                 close_window(&gauge->text);
-                gauge->wait = 29;
+                gauge->wait = FRAMES(29);
 #endif
             }
             break;

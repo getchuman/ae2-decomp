@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -156,7 +157,7 @@ void func_0015DCD8(s32 arg0, BossRed *self) {
         func_00139518(who, self->unk734);
         self->unk734 -= self->lariatBrk;
         func_00161610((s32) self);
-        if (!((s32) D_003B20A0.frame & 7)) {
+        if (!((u32) D_003B20A0.frame % FRAMES(8))) {
             effect_make(D_004F2720[0], boss_place(who));
         }
         if (func_001618D8((s32) self) == 0 && func_0013A7F0(who, name_table_value(who, D_004F2730[0]), self->lariatColl) != 0) {

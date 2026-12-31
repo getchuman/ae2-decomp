@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "game.h"
 #include "pair64.h"
+#include "version.h"
 
 void func_0018EDB8(s32);
 s32 func_0018F518(s128);
@@ -95,7 +96,7 @@ void mode_result_start(void) {
     } else {
         set_place(&D_003E0570, 0, 0x500);
     }
-    D_0053EE00.f1C = D_003E0570.f2C = D_0053EE00.fC * 10 + 0x5B;
+    D_0053EE00.f1C = D_003E0570.f2C = D_0053EE00.fC * FRAMES(10) + FRAMES(0x5B);
     fade_stop();
     func_00279DF0();
     func_0018EDB8(1);

@@ -47,7 +47,7 @@ void func_001BE8F8(s32 arg0, Row *rows, s32 arg2, f32 fparg0, f32 fparg1) {
     Sprite *sprite;
 
     highlight = 0;
-    temp_f23 = D_0054A8D0.unk18 * 200.0f * 0x1.249248p-9f;
+    temp_f23 = EUROPE(D_0054A8D0.unk18 * 200.0f * 0x1.249248p-9f, D_0054A8D0.unk18 * (1.0f / SCREEN_HEIGHT) * 0x1.c92490p+7f);
     if (D_0054A8D0.unk4 == 7) {
         if (D_0054A8D0.unk8 == 2) {
             highlight = D_0054A8D0.unk24 != 0;
@@ -75,7 +75,7 @@ void func_001BE8F8(s32 arg0, Row *rows, s32 arg2, f32 fparg0, f32 fparg1) {
         set_blend(sprite, 0x44);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.0f, 0.0f, 0.0f);
         set_uv(sprite, texture->x, texture->y, texture->w, texture->h);
-        ((VecUnion *) &sprite->unk30)->v = vec_set((s16) texture->w * 0.001953125f * scale, (s16) texture->h * 0x1.249248p-9f * scale, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set((s16) texture->w * 0.001953125f * scale, (s16) texture->h * (1.0f / SCREEN_HEIGHT) * scale, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk10)->v = vec_set(BY_VERSION(fparg0, 0.5f), fparg1 + (rows[i].y - fparg1) * scale + temp_f23, 0.0f, 0.0f);
     }
     if (highlight != 0) {

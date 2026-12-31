@@ -3,6 +3,7 @@
 #include "setting_entries.h"
 #include "boss/boss_pink.h"
 #include "script_stack.h"
+#include "version.h"
 
 void boss_common_create(s32, s32, s128, s128);
 void func_00137820(s32);
@@ -61,23 +62,23 @@ s128 boss_pink_create(s32 arg0, s128 arg1) {
     self->pushBrk = low_float((setting_value(NAME("pushBrk"))));
     self->beamSpd = low_float((setting_value(NAME("beamSpd"))));
     self->beamSize = low_float((setting_value(NAME("beamSize"))));
-    self->beamFreeze = low_word(setting_value(NAME("beamFreeze")));
+    self->beamFreeze = FRAMES(low_word(setting_value(NAME("beamFreeze"))));
     self->biribiriSphere = low_float((setting_value(NAME("biribiriSphere"))));
     self->breathTime = low_word(setting_value(NAME("breathTime")));
     self->bakuPlatRate = low_word(setting_value(NAME("bakuPlatRate")));
     self->psychicSpawn = setting_value(NAME("psychicSpawn"));
     self->psychicSpd = low_float((setting_value(NAME("psychicSpd"))));
-    self->psychicTime0 = low_word(setting_value(NAME("psychicTime0")));
-    self->psychicTime1 = low_word(setting_value(NAME("psychicTime1")));
-    self->psychicTime2 = low_word(setting_value(NAME("psychicTime2")));
+    self->psychicTime0 = FRAMES(low_word(setting_value(NAME("psychicTime0"))));
+    self->psychicTime1 = FRAMES(low_word(setting_value(NAME("psychicTime1"))));
+    self->psychicTime2 = FRAMES(low_word(setting_value(NAME("psychicTime2"))));
     self->bakuNum = low_word(setting_value(NAME("bakuNum")));
-    self->escTime = low_word(setting_value(NAME("escTime")));
+    self->escTime = FRAMES(low_word(setting_value(NAME("escTime"))));
     self->escLen = low_float((setting_value(NAME("escLen"))));
     self->escSpd = low_float((setting_value(NAME("escSpd"))));
     self->escBrk = low_float((setting_value(NAME("escBrk"))));
     self->escSphere = low_float((setting_value(NAME("escSphere"))));
     self->flashDist = low_float((setting_value(NAME("flashDist"))));
-    self->flashInterval = low_word(setting_value(NAME("flashInterval")));
+    self->flashInterval = FRAMES(low_word(setting_value(NAME("flashInterval"))));
     self->flashRate0 = low_word(setting_value(NAME("flashRate0")));
     self->flashRate1 = low_word(setting_value(NAME("flashRate1")));
     self->flashRate2 = low_word(setting_value(NAME("flashRate2")));

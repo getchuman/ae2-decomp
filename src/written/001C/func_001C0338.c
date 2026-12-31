@@ -24,10 +24,10 @@ void func_001C0338(void) {
     s32 frame;
     Sprite *sprite;
 
-    if (D_0054A8E0[0] < BY_VERSION(0x46, 0xF0)) {
+    if (D_0054A8E0[0] < FRAMES(BY_VERSION(0x46, 0xF0))) {
         goto block_20;
     }
-    if (D_0054A8E0[0] == BY_VERSION(0x46, 0xF0)) {
+    if (D_0054A8E0[0] == FRAMES(BY_VERSION(0x46, 0xF0))) {
         D_00536488 = 0;
         D_0053647C = 1.0f;
         D_00536484 = 0;
@@ -60,7 +60,7 @@ void func_001C0338(void) {
     scaleY = rem * 0.3f;
     scaleX = width * (1.0f - fade) + fade;
     scaleX = (scaleX * 128.0f * 0.001953125f) + 1.0f;
-    scaleY = (scaleY * 112.0f * 0.0022321428f) + 1.0f;
+    scaleY = (scaleY * 112.0f * (1.0f / SCREEN_HEIGHT)) + 1.0f;
     sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 1;
@@ -72,7 +72,7 @@ void func_001C0338(void) {
     sprite->unk84 = 0x800;
     sprite->unk86 = 0x800;
     sprite->unk10 = vec_set(scaleX, scaleY, 0.0f, 0.0f);
-    sprite->unk30 = vec_set(0.25f, 0.28571427f, 0.0f, 0.0f);
+    sprite->unk30 = vec_set(0.25f, (128.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
 block_20:
     return;
 }

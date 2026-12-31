@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -169,7 +170,7 @@ void pipocchi_hint(Object *self) {
                 self->unk2CC = 45.0f;
                 self->frame = 45.0f;
                 self->state = 3;
-                self->timer = random_below(50) + 120;
+                self->timer = FRAMES(random_below(50) + 120);
                 self->effect = (s32) func_0026DF68(head, self->target, -1, (s32) player->unk454);
                 self->unk330 = self->unk32C;
                 func_0026EB68(self->effect, 1);
@@ -196,7 +197,7 @@ void pipocchi_hint(Object *self) {
                     sound_play(0x23);
                 } else {
                     self->state = 5;
-                    self->timer = 80;
+                    self->timer = FRAMES(80);
                     self->good = 0;
                     func_0026EAF8(self->effect, -2);
                     self->unk32C = 0;
@@ -219,7 +220,7 @@ void pipocchi_hint(Object *self) {
         if (self->speed.f[1] < -0.2f) {
             pipocchi_set_motion(self, 17, 1.0f);
             self->state = 5;
-            self->timer = 200;
+            self->timer = FRAMES(200);
             self->speed.v = 0;
             pipocchi_set_motion(self, 17, 1.0f);
             self->sounded = 0;
@@ -233,7 +234,7 @@ void pipocchi_hint(Object *self) {
         self->speed.f[0] *= 0.9f;
         self->speed.f[2] *= 0.9f;
         self->speed.f[1] = cosine((f32) (D_003B20A0.frame * 4 % 360) * 3.1415926f * 0.0055555553f) * 0.12999999f;
-        if (--self->timer < 140) {
+        if (--self->timer < FRAMES(140)) {
             s128 home = vec_normalize(vec_with_y(vec_sub(self->goal, self->position), 0.0f));
 
             way.v = vec_add(vec_scale(way.v, 0.25f), vec_scale(home, 0.75f));

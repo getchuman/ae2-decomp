@@ -37,6 +37,7 @@ extern s128 D_004F3C10[];
 #include "script_stack.h"
 #include "boss/boss_bigyel.h"
 #include "game.h"
+#include "version.h"
 static inline s128 up_from(s128 v, f32 y) {
     s128 hi, t;
 
@@ -115,7 +116,7 @@ void func_00166C40(s32 arg0, BossBigyel *self) {
         }
         break;
     case 5:
-        if (D_003B20A0.frame % 30 == 0) {
+        if (D_003B20A0.frame % FRAMES(30) == 0) {
             sound_play(self->unk3C8);
         }
         func_0013B090(who, D_004F3C00[0]);

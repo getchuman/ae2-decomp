@@ -3,6 +3,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -115,7 +116,7 @@ extern Side *D_00535BFC;
 extern Game *D_00535C38;
 
 /* A rectangle on the screen, in dots. */
-#define SCREEN(x, y, w, h) vec_set((x) * (1 / 512.0f), (y) * (1 / 448.0f), (w) * (1 / 512.0f), (h) * (1 / 448.0f))
+#define SCREEN(x, y, w, h) vec_set((x) * (1 / 512.0f), (y) * (1 / (f32) SCREEN_HEIGHT), (w) * (1 / 512.0f), (h) * (1 / (f32) SCREEN_HEIGHT))
 #define WHITE vec_set(128.0f, 128.0f, 128.0f, 128.0f)
 #define S D_004DAFC0
 
@@ -160,8 +161,8 @@ void func_00320440(s128 *name) {
             func_00326738(0x14, SCREEN(118, 8, 128, 24), vec_words(0, 0, 128, 32), WHITE, 18);
             break;
         }
-        func_00326738(0x5F, SCREEN(12, 188, 200, 24), vec_words(0, 0, 128, 64), WHITE, 10);
-        func_00326738(0x5E, SCREEN(300, 188, 200, 24), vec_words(0, 0, 128, 64), WHITE, 10);
+        func_00326738(0x5F, SCREEN(12, 188 * (SCREEN_HEIGHT / 448.0f), 200, 24), vec_words(0, 0, 128, 64), WHITE, 10);
+        func_00326738(0x5E, SCREEN(300, 188 * (SCREEN_HEIGHT / 448.0f), 200, 24), vec_words(0, 0, 128, 64), WHITE, 10);
         func_00326738(0x4E, SCREEN(12, 8, 84, 36), vec_words(0, 0, 64, 64), WHITE, 10);
         func_00326738(0x4F, SCREEN(416, 8, 84, 36), vec_words(0, 0, 64, 64), WHITE, 10);
         if (D_00535A80->goals[0] < 10) {
@@ -191,7 +192,7 @@ void func_00320440(s128 *name) {
             /* fallthrough */
         case 2:
             if (S.warning > -1.0f) {
-                func_00326738(0x7D, vec_set(S.warning, 0.2f, 1.0f, 64 / 448.0f), vec_words(0, 0, 512, 127),
+                func_00326738(0x7D, vec_set(S.warning, 0.2f, 1.0f, 64 / (f32) SCREEN_HEIGHT), vec_words(0, 0, 512, 127),
                               vec_set(128.0f, 128.0f, 128.0f, 64.0f), 0x402);
                 S.warning -= 0.01f;
             }
@@ -220,13 +221,13 @@ void func_00320440(s128 *name) {
         grow = S.beat * 0.02f;
         swing = float_cos(S.swing - 1.5707963f) * 0.03f;
         light = float_cos(S.swing - 1.5707963f) * 127.0f;
-        func_00324AC8(D_00535C38->minutes, 1, 1, vec_set(240 / 512.0f, 8 / 448.0f, grow + 24 / 512.0f, grow + 24 / 448.0f), WHITE);
-        func_00326738(0x50, vec_set(266 / 512.0f, 8 / 448.0f, grow + 24 / 512.0f, grow + 24 / 448.0f), vec_words(0, 0, 32, 32), WHITE, 15);
+        func_00324AC8(D_00535C38->minutes, 1, 1, vec_set(240 / 512.0f, 8 / (f32) SCREEN_HEIGHT, grow + 24 / 512.0f, grow + 24 / (f32) SCREEN_HEIGHT), WHITE);
+        func_00326738(0x50, vec_set(266 / 512.0f, 8 / (f32) SCREEN_HEIGHT, grow + 24 / 512.0f, grow + 24 / (f32) SCREEN_HEIGHT), vec_words(0, 0, 32, 32), WHITE, 15);
         size = grow + swing;
-        func_00324AC8(D_00535C38->seconds, 1, 2, vec_set(290 / 512.0f, 8 / 448.0f, size + 24 / 512.0f, size + 24 / 448.0f),
+        func_00324AC8(D_00535C38->seconds, 1, 2, vec_set(290 / 512.0f, 8 / (f32) SCREEN_HEIGHT, size + 24 / 512.0f, size + 24 / (f32) SCREEN_HEIGHT),
                       vec_set(light + 128.0f, light + 128.0f, light + 128.0f, 128.0f));
-        func_00326738(4, SCREEN(224, S.lift * -20.0f + 184.0f, 64, 32), vec_words(0, 0, 64, 64), WHITE, 10);
-        func_00322150(224 / 512.0f, (S.lift * -20.0f + 184.0f) * (1 / 448.0f));
+        func_00326738(4, SCREEN(224, S.lift * -20.0f + EUROPE(184.0f, 210.0f), 64, 32), vec_words(0, 0, 64, 64), WHITE, 10);
+        func_00322150(224 / 512.0f, (S.lift * -20.0f + EUROPE(184.0f, 210.0f)) * (1 / (f32) SCREEN_HEIGHT));
         {
             Point six[6] = { { 0, 0 }, { 64, 0 }, { 0, 64 }, { 64, 64 }, { 0, 64 }, { 64, 0 } };
             Point eight[8] = { { 0, 0 }, { 64, 0 }, { 128, 0 }, { 192, 0 }, { 0, 64 }, { 64, 64 }, { 128, 64 }, { 192, 64 } };
@@ -234,7 +235,7 @@ void func_00320440(s128 *name) {
             Point three[3] = { { 0, 0 }, { 64, 0 }, { 0, 64 } };
             Point back[8] = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 64, 0 }, { 128, 0 }, { 192, 0 }, { 128, 0 }, { 64, 0 } };
             Point twelve[12] = { { 0, 0 }, { 64, 0 }, { 128, 0 }, { 192, 0 }, { 0, 0 }, { 64, 0 }, { 0, 64 }, { 64, 64 }, { 128, 64 }, { 192, 64 }, { 128, 0 }, { 192, 0 } };
-            s128 at = SCREEN(224, S.lift * -20.0f + 184.0f, 64, 32);
+            s128 at = SCREEN(224, S.lift * -20.0f + EUROPE(184.0f, 210.0f), 64, 32);
             s128 part;
             s32 sprite;
             s32 n;
@@ -327,7 +328,7 @@ void func_00320440(s128 *name) {
         switch (D_00535A80->state) {
         case 0:
             if (func_00317E98() && (D_003B20A0.frame & 0x38)) {
-                func_003268B8(0x16, vec_set(0.5f, 0.3f, 255 / 512.0f, 16 / 448.0f), vec_words(0, (D_00535C38->side ^ 1) * 32, 255, 32), WHITE, 13);
+                func_003268B8(0x16, vec_set(0.5f, 0.3f, 255 / 512.0f, 16 / (f32) SCREEN_HEIGHT), vec_words(0, (D_00535C38->side ^ 1) * 32, 255, 32), WHITE, 13);
             }
             break;
         case 1:

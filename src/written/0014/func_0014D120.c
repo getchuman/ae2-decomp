@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "boss/boss_pink.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void func_00137B50(s32, s32, s128, f32);
@@ -46,7 +47,7 @@ void func_0014D120(BossPink *self) {
         if (boss_motion(who) == 0) {
             boss_set_motion(who, self->unk310, -1);
         }
-        if (self->unkC == 0x28) {
+        if (self->unkC == FRAMES(0x28)) {
             if (self->unk4CC < 7) {
                 func_00137D50(who, self->unk300, 1, 0xA, 1.6f);
             }
@@ -57,7 +58,7 @@ void func_0014D120(BossPink *self) {
             count = M2C_FIELD(entry, s32 *, 0);
             self->unk4CC = (s32) (index + 1);
             self->unk4D0 = count;
-            self->unkC = (s32) (M2C_FIELD(entry, s32 *, 4) + (M2C_FIELD(entry, s32 *, 0) * 0x10));
+            self->unkC = FRAMES((s32) (M2C_FIELD(entry, s32 *, 4) + (M2C_FIELD(entry, s32 *, 0) * 0x10)));
             if (count == 0) {
                 boss_sound_stop(who);
                 M2C_FIELD((s32) self, u32 *, 8)++;

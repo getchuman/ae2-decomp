@@ -7,6 +7,7 @@
 #include "globals/D_003DD270.h"
 #include "camera.h"
 #include "game.h"
+#include "version.h"
 
 void func_00192E70(s32);
 s32 func_00192E78(void);
@@ -71,7 +72,7 @@ check_hits:
     screen_effect_set_depth(1, 0xFF, 0);
     D_003DD270.unk18 = 6.7108864e7f;
     D_003DD270.unk1C = 256.0f;
-    D_004D08F0.unkF4 = 0x53;
+    D_004D08F0.unkF4 = FRAMES(0x53);
 update_colors:
     if (D_003B20A0.unk60 != 0) {
         goto mark_active;

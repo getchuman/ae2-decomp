@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "version.h"
 s128 dvt_send_read_value(s128, s128, s128);
 s32 func_002D1908(s32, f32, f32);
 void func_00301360(s32, s32);
@@ -37,7 +38,7 @@ s32 func_002D1108(s32 arg0) {
                 if (M2C_FIELD(gauge, s32 *, 0x14) != 0) {
                     what = M2C_FIELD(gauge, s32 *, 0x14) == 3 ? 0x10 : 0x11;
                 }
-                func_003015C0(arg0, vec_set(x + 0.0703125f, 0.075892851f, 1.0f, 1.0f), 0, what, 0xC9, 0.8320313f);
+                func_003015C0(arg0, vec_set(x + 0.0703125f, (34.0f / SCREEN_HEIGHT), 1.0f, 1.0f), 0, what, 0xC9, 0.8320313f);
             }
         }
     }

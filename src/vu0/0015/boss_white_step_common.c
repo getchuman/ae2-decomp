@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_white.h"
+#include "version.h"
 s128 boss_place(s32);
 void boss_set_place(s32, s128);
 void boss_turn_to_player(s32);
@@ -38,7 +39,7 @@ void boss_white_step_common(s32 arg0, BossWhite *self) {
         phase = (f32) self->unk414 * 0.05f;
         half = (self->flowH1 - self->flowH0) * 0.5f;
 
-        boss_set_place(model, vec_with_y(at, sinf(phase) * half + half + self->flowH0));
+        boss_set_place(model, vec_with_y(at, sinf(PER_FRAME(phase)) * half + half + self->flowH0));
     }
     if (self->unk418 != 0) {
         f32 turn;
@@ -48,9 +49,10 @@ void boss_white_step_common(s32 arg0, BossWhite *self) {
         dir = direction_between_flat(player_place(), at);
         phase = (f32) self->unk414 * 0.02f;
         half = (self->flowR1 - self->flowR0) * 0.5f;
-        dir = vec_scale(dir, sinf(phase) * half + half + self->flowR0);
+        dir = vec_scale(dir, sinf(PER_FRAME(phase)) * half + half + self->flowR0);
         turn = 3.1415926f / (360.0f / self->flowAng);
-        dir = vec_turn_y(dir, turn * sinf((f32) self->unk414 * 0.01f));
+        phase = (f32) self->unk414 * 0.01f;
+        dir = vec_turn_y(dir, turn * sinf(PER_FRAME(phase)));
         at = vec_add(at, dir);
         func_001398A8(model, at, 1.0f, 0);
         boss_turn_to_player(model);

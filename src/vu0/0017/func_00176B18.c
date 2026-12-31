@@ -27,6 +27,7 @@ extern M2C_UNK D_003B3810[];
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_spector.h"
+#include "version.h"
 
 s32 effect_make(s128, s128);
 s32 effect_make_turned(s128, s128, s128, f32);
@@ -179,7 +180,7 @@ void func_00177278(s32 arg0, BossSpector *self, s32 arg2) {
             func_00138FA0(who);
             func_0017A2C0((s32) self);
             sound_play(self->unk4C8);
-            self->unkC = 0x3C;
+            self->unkC = FRAMES(0x3C);
             M2C_FIELD((s32) self, s32 *, 8)++;
         }
         break;

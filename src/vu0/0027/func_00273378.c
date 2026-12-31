@@ -6,6 +6,7 @@
 #include "globals/D_003E01C0.h"
 #include "camera.h"
 #include "game.h"
+#include "version.h"
 void func_002710C8(s32, s32, s128);
 s32 func_002711F0(void);
 s32 player_state(void);
@@ -41,7 +42,7 @@ void func_00273378(s32 arg0) {
     temp_v0 = player_get(0);
     temp_f20 = (2.0f * M2C_MEMBER(temp_v0, f32 *, 0x430)) - 1.0f;
     temp_f21 = (2.0f * M2C_MEMBER(temp_v0, f32 *, 0x434)) - 1.0f;
-    M2C_MEMBER(arg0, f32 *, 0x1E8) = (f32) (D_004D090C[0] * 0.26179934f * temp_f20);
+    M2C_MEMBER(arg0, f32 *, 0x1E8) = EUROPE(D_004D090C[0] * 0.26179934f * temp_f20, PER_FRAME(D_004D090C[0]) * (temp_f20 * 0.26179934f));
     temp_v0_2 = vec_sub(M2C_MEMBER(arg0, s128 *, 0x90), M2C_MEMBER(arg0, s128 *, 0x150));
     M2C_MEMBER(arg0, f32 *, 0x1EC) = (f32) (D_004D08F0.stick_y * float_clamp((vec_x(vec_length(vec_with_y(temp_v0_2, 0.0f))) - 10.0f) * 0.033333332f * 1.9999999f, 0.05f, 1.4999999f) * temp_f21);
     if (M2C_MEMBER(arg0, s32 *, 0x60) != 0) {

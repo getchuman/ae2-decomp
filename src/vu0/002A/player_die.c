@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 
 s128 sound_play(s32);
 s32 map_hit_line(s128, s128, s32, s32, s32, u64);
@@ -42,7 +43,7 @@ block_4:
     }
     player_lose_health(0xA, 0);
 block_7:
-    self->unk10C4 = 0xD2;
+    self->unk10C4 = FRAMES(0xD2);
     self->unk37B = 2;
     self->speed.v = (s128) 0;
     self->unkA08 = (f32) -0.4f;
@@ -64,7 +65,7 @@ block_14:
     self->unk530 = 1.0f;
     player_set_state((s32) self, 0x2D);
     player_set_motion((s32) self, 0xD2, 1, 2, 0.8f);
-    self->unk10C4 = 0xF0;
+    self->unk10C4 = FRAMES(0xF0);
     self->unk37B = 0;
     self->unk10C1 = self->unk10C0 = 1;
 block_15:

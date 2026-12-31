@@ -3,6 +3,7 @@
 #include "packed_copy.h"
 #include "vu0.h"
 #include "boss/boss_red.h"
+#include "version.h"
 extern float fabsf(float);
 void func_00137CF8(s32, s128, s32, s32);
 s32 boss_motion(s32);
@@ -41,7 +42,7 @@ void boss_red_walk(s32 arg0, BossRed *self) {
     }
     temp_a1 = (s128) 0;
     if (self->unk8 == 0) {
-        self->unkC = 0xB4;
+        self->unkC = FRAMES(0xB4);
         self->unk8 = 1;
     }
     temp_f20 = boss_angle_to(actor, temp_a1);

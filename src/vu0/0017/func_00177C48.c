@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "boss/boss_spector.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void func_00137CF8(s32, s128, s32, s32);
@@ -76,7 +77,7 @@ void func_00177C48(s32 arg0, BossSpector *self) {
             func_001791A0((s32) self, 0);
         }
         if (boss_motion(temp_s1) == 0) {
-            self->unkC = 0x78;
+            self->unkC = FRAMES(0x78);
             self->unk8 = (u32) (self->unk8 + 1);
             return;
         }

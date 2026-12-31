@@ -21,7 +21,7 @@ void CRope_ReqLoadFromFile(s32 arg0) {
 
     temp_s0 = arg0 + 0xA0;
     window_exists(temp_s0);
-    temp_s1 = win_memory_checked(temp_s0, D_0051B9F0, BY_VERSION(0x2B91, 0x2AD7), D_0051C4A0);
+    temp_s1 = win_memory_checked(temp_s0, D_0051B9F0, EUROPE(BY_VERSION(0x2B91, 0x2AD7), 0x2B8F), D_0051C4A0);
     temp_s0_2 = pack_file_data(D_0051C4C0[0], D_0051C4D0[0]);
     memcpy(temp_s1, temp_s0_2, pack_file_size(D_0051C4E0[0], D_0051C4F0[0]));
 }

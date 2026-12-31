@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -76,7 +77,7 @@ void boss_blue_banana(s32 arg0, BossBlue *self) {
     case 3:
         func_00138FA8(who, 0);
         func_001395D8(who, -4.0f, boomerang_smell_position());
-        if ((D_003B20A0.frame & 7) == 0) {
+        if ((u32) D_003B20A0.frame % FRAMES(8) == 0) {
             effect_make_turned(D_004EDF00[0], name_table_value(who, D_004EDF10[0]), vec_with_y((s128) 0, 1.0f), 1.6f);
         }
         if (boomerang_smell() <= 0.0f) {

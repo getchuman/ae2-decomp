@@ -3,6 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
+#include "version.h"
 
 void *minion_config(s32);
 void func_001E72E0(s32);
@@ -53,7 +54,7 @@ s32 minion_alert(s32 arg0) {
         return func_001E76C0(arg0);
     }
     player = player_first();
-    func_00208008(model, vec_normalize_xz(vec_sub(M2C_FIELD(player, s128 *, 0x10), body_place(model))), 0.2f);
+    func_00208008(model, vec_normalize_xz(vec_sub(M2C_FIELD(player, s128 *, 0x10), body_place(model))), PER_FRAME(0.2f));
     func_001E72E0(arg0);
     return 0;
 }

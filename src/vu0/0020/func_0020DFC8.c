@@ -34,7 +34,7 @@ typedef struct {
     u8 open[1024];             /* 0x22AC */
     u8 pad26AC[4];
     VecUnion shake;            /* 0x26B0 */
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
     u8 pad26C0[0x10];
 #else
     VecUnion unk26C0;
@@ -136,7 +136,7 @@ void func_0020DFC8(Dance *self) {
             kind = BY_VERSION(0x82, 0x81);
             if (self->unk40 == from) {
                 self->shake.v = dvt_send_read_value(D_00513640[0], D_00513650[0], unit_w());
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
                 self->unk26C0.v = dvt_send_read_value(D_00513660[0], D_00513670[0], unit_w());
                 D_00535278 = D_003B20A0.frame;
 #endif
@@ -146,7 +146,7 @@ void func_0020DFC8(Dance *self) {
     self->shake.f[0] -= self->shake.f[0] / D_00554D20[0].f[0];
     self->shake.f[1] -= self->shake.f[1] / D_00554D20[0].f[1];
     self->shake.v = vec_negate(self->shake.v);
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
     if (self->unk2288 != 1) {
 #else
     if (self->unk2288 == 1) {
@@ -159,7 +159,7 @@ void func_0020DFC8(Dance *self) {
         func_00224820(vec_add(vec_set(D_003EDBB0[0].f[0] + 0.5f, D_003EDBB0[0].f[1] + 0.80000002f, 0.0f, 0.0f), self->shake.v),
                       vec_mul(D_003EDBC0[0].v, vec_set(-1.0f, 1.0f, 0.0f, 0.0f)), kind, 10, 0.0f,
                       vec_set(128.0f, 128.0f, 128.0f, 128.0f), 1);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
         {
             s32 image = texture_find_text((s32) D_00513680);
             s32 frame = (u32) D_003B20A0.frame / 10 % 3;

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "boss/boss_bigyel.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 void func_00137D28(s32, s128, s32, f32);
@@ -39,7 +40,7 @@ void func_00166588(s32 arg0, BossBigyel *self) {
         case 0:
             func_00168298((s32) self);
             self->unkBA4 = 0;
-            self->unkC = 0x3C;
+            self->unkC = FRAMES(0x3C);
             self->unk8 = (s32) (self->unk8 + 1);
             return;
         case 1:

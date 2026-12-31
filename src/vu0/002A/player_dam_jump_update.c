@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 
 s128 sound_play(s32);
 s32 effect_make_turned(s128, s128, s128, f32);
@@ -18,7 +19,7 @@ extern M2C_UNK D_0051F2A0[];
 void player_dam_jump_update(Player *self) {
     player_reset_camera();
     if (self->motion == 0xC8) {
-        self->unk380 = 0x3C;
+        self->unk380 = FRAMES(0x3C);
         if (self->ended != 0) {
             player_start_motion((s32) self, 0xC9, 1.0f, 3);
             sound_play(0x1813);

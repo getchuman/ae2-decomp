@@ -9,6 +9,7 @@ s32 sound_play_levels(s32, s32, s32);
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
+#include "version.h"
 
 s32 window_exists(Handle *);
 void timer_window_set_time(s32, f32);
@@ -36,7 +37,7 @@ void func_00251008(s32 arg0) {
             timer_window_set_time(arg0 + 0x3AD40, f);
         }
         if (M2C_FIELD(D_0053564C, s32 *, 4) != 0x999C && D_0048E300.f3D198 != n) {
-            if (M2C_FIELD(arg0, u16 *, 0x3A800) == 0 && M2C_FIELD(arg0, s32 *, 0x3A754) == func_00250FE8(arg0) - 0x258) {
+            if (M2C_FIELD(arg0, u16 *, 0x3A800) == 0 && M2C_FIELD(arg0, s32 *, 0x3A754) == func_00250FE8(arg0) - FRAMES(0x258)) {
                 func_0024D418();
                 M2C_FIELD(arg0, u16 *, 0x3A800) = n;
             }

@@ -100,7 +100,7 @@ void func_001BF678(void) {
         return;
     case 0x67:
         temp_v1_2 = mc_command_send_sync((void *)&D_0054A8D0.dialog);
-        if ((D_0054A8D0.frame >= 0x3D) && (temp_v1_2 != NULL)) {
+        if ((D_0054A8D0.frame >= FRAMES(0x3D)) && (temp_v1_2 != NULL)) {
             if (M2C_FIELD(temp_v1_2, s32 *, 0) == 0) {
                 func_001BF5E0(0x6B);
             } else {
@@ -137,7 +137,7 @@ close:
         return;
     case 0x6C:
         temp_v1_4 = mc_command_send_sync((void *)&D_0054A8D0.dialog);
-        if ((D_0054A8D0.frame >= 0x3D) && (temp_v1_4 != NULL)) {
+        if ((D_0054A8D0.frame >= FRAMES(0x3D)) && (temp_v1_4 != NULL)) {
             if (M2C_FIELD(temp_v1_4, s32 *, 0) == 1) {
                 func_001BF5E0(0x6D);
             } else {
@@ -158,7 +158,7 @@ close:
         return;
     case 0x6E:
         temp_v1_5 = mc_command_send_sync((void *)&D_0054A8D0.dialog);
-        if ((D_0054A8D0.frame >= 0x3D) && (temp_v1_5 != NULL)) {
+        if ((D_0054A8D0.frame >= FRAMES(0x3D)) && (temp_v1_5 != NULL)) {
             /* Both choices advance to the same state in retail. */
             if (M2C_FIELD(temp_v1_5, s32 *, 0) == 1) {
                 func_001BF5E0(0x6F);
@@ -204,7 +204,7 @@ close:
         return;
     case 0x7A:
         temp_v1_6 = func_001BF640((void *)&D_0054A8D0.dialog);
-        if ((D_0054A8D0.frame >= 0x3D) && (temp_v1_6 != NULL)) {
+        if ((D_0054A8D0.frame >= FRAMES(0x3D)) && (temp_v1_6 != NULL)) {
             if (M2C_FIELD(temp_v1_6, s32 *, 0) == 0) {
                 if (M2C_FIELD(temp_v1_6, s32 *, 4) == 1) {
                     window_close((void *)&D_0054A8D0.dialog + 0x10);
@@ -317,7 +317,7 @@ void func_001C14B0(void) {
         break;
     case 0x67:
         temp_v1 = mc_command_send_sync((void *)&D_0054A8D0.dialog);
-        if ((D_0054A8D0.frame >= 0x3D) && (temp_v1 != 0)) {
+        if ((D_0054A8D0.frame >= FRAMES(0x3D)) && (temp_v1 != 0)) {
             if (M2C_FIELD(temp_v1, s32 *, 0) == 0) {
                 func_001BF5E0(0x68);
             } else {
@@ -340,7 +340,7 @@ void func_001C14B0(void) {
         break;
     case 0x69:
         temp_v1_2 = mc_command_send_sync((void *)&D_0054A8D0.dialog);
-        if (D_0054A8D0.frame >= 0x3D) {
+        if (D_0054A8D0.frame >= FRAMES(0x3D)) {
             if (temp_v1_2 != 0) {
                 if (M2C_FIELD(temp_v1_2, s32 *, 0) == 0) {
                     func_001BF5E0(0x6B);
@@ -362,7 +362,7 @@ void func_001C14B0(void) {
         break;
     case 0x6D:
         temp_s1 = mc_command_send_sync((void *)&D_0054A8D0.dialog);
-        if (D_0054A8D0.frame >= 0x3D) {
+        if (D_0054A8D0.frame >= FRAMES(0x3D)) {
             temp_s0_2 = (void *)&D_0054A8D0.dialog + 0x10;
             if (window_exists(temp_s0_2) != 0) {
                 window_close(temp_s0_2);
@@ -388,7 +388,7 @@ void func_001C14B0(void) {
             c_40 = mes_make(D_00501360, D_00501010, D_00501020);
             M2C_FIELD(temp_s0_4, Pair64 *, 0x70) = c_40;
             mes_read_dvt((s32) (temp_s0_4 + 0x70), D_00501370);
-        } else if (temp_v1_3 == 0x3C) {
+        } else if (temp_v1_3 == FRAMES(0x3C)) {
             temp_s0_5 = temp_s0_4 + 0x70;
             if (window_exists(temp_s0_5) != 0) {
                 window_close(temp_s0_5);
@@ -418,7 +418,7 @@ void func_001C14B0(void) {
         break;
     case 0x98:
     case 0xA2:
-        if (D_0054A8D0.frame == 0xB4 || func_002385D0(&D_0054A8D0.box) != 0) {
+        if (D_0054A8D0.frame == FRAMES(0xB4) || func_002385D0(&D_0054A8D0.box) != 0) {
             if (window_exists(&D_0054A8D0.box) != 0) {
                 window_close(&D_0054A8D0.box);
             }

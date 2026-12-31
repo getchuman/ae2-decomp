@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "objects/saru_cannon.h"
 #include "game.h"
+#include "version.h"
 
 s32 effect_make_turned(s128, s128, s128, f32);
 void func_00184750(s32);
@@ -75,7 +76,7 @@ void func_00354048(SaruCannon *arg0, s32 arg1) {
         break;
     case 6:
         func_00353C50((s32) arg0, (s32) arg0 + 0x3990, 6);
-        wait_for((s32) arg0, 2, M2C_FIELD(info, s32 *, 0x50), 2);
+        wait_for((s32) arg0, 2, FRAMES_DOWN(M2C_FIELD(info, s32 *, 0x50)), 2);
         break;
     case 5:
         state = arg0->unk7150;
@@ -83,7 +84,7 @@ void func_00354048(SaruCannon *arg0, s32 arg1) {
             arg0->unk7150 = arg1;
             func_00353BB0((s32) arg0, (s32) arg0 + 0x1DB0, 5);
             func_00353BB0((s32) arg0, (s32) arg0 + 0x2BA0, 5);
-            wait_for((s32) arg0, state, (M2C_FIELD(info, s32 *, 0x20) - 1) * M2C_FIELD(info, s32 *, 0x24) + M2C_FIELD(info, s32 *, 0x28), state);
+            wait_for((s32) arg0, state, (M2C_FIELD(info, s32 *, 0x20) - 1) * FRAMES_DOWN(M2C_FIELD(info, s32 *, 0x24)) + FRAMES_DOWN(M2C_FIELD(info, s32 *, 0x28)), state);
         }
         break;
     case 7:
@@ -157,7 +158,7 @@ void func_003543A0(s32 arg0, s32 arg1) {
             if (temp_v0x != M2C_FIELD(temp_s1, s32 *, 0x2C)) {
                 goto block_32;
             }
-            M2C_FIELD(temp_s0, s32 *, 0x48) = (s32) M2C_FIELD(temp_s1, s32 *, 0x30);
+            M2C_FIELD(temp_s0, s32 *, 0x48) = FRAMES_DOWN(M2C_FIELD(temp_s1, s32 *, 0x30));
             goto block_32;
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x48) > 0) {
@@ -192,7 +193,7 @@ block_9:
             if (temp_v0 != M2C_FIELD(temp_s1, s32 *, 0x2C)) {
                 goto block_32;
             }
-            M2C_FIELD(temp_s0, s32 *, 0x48) = (s32) M2C_FIELD(temp_s1, s32 *, 0x30);
+            M2C_FIELD(temp_s0, s32 *, 0x48) = FRAMES_DOWN(M2C_FIELD(temp_s1, s32 *, 0x30));
             goto block_32;
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x48) > 0) {

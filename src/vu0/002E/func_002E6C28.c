@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "any_field.h"
+#include "version.h"
 f32 float_cos(f32);
 s128 sound_play(s32);
 void func_002EA278(s32, s32);
@@ -61,7 +62,7 @@ s32 func_002E6C28(void *arg0, void *arg1, void *arg2, void *arg3) {
             if (((var_f1 <= 0.0f) && (temp_f3 != 0.0f)) || (M2C_FIELD(arg0, s32 *, 0x38) & 0x400)) {
             M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) & (~0x800));
             M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) & 0xFFF7FFFF);
-            M2C_FIELD(arg0, s32 *, 0x68) = 0x3C;
+            M2C_FIELD(arg0, s32 *, 0x68) = FRAMES(0x3C);
             M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) & (~0x40));
             M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) & (~0xC));
             func_002EA278((s32) arg0, (s32) arg3);

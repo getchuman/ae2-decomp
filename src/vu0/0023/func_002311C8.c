@@ -180,7 +180,7 @@ void func_002311C8(Body *body, Runner *self) {
         }
         self->unk7858 = int_clamp(self->unk7858, 0, 255);
         self->unk785C = int_clamp(self->unk785C, 0, 255);
-        if (D_003E06A2[0] != 0 && self->player < D_0046D810[0] && !(self->unk7860 == 0x9823 && D_0046D810[0] == 2) && (u32) (((Clock *) &D_003B20A0)->unk44 - ((Clock *) &D_003B20A0)->unkDC) > 300) {
+        if (D_003E06A2[0] != 0 && self->player < D_0046D810[0] && !(self->unk7860 == 0x9823 && D_0046D810[0] == 2) && (u32) (((Clock *) &D_003B20A0)->unk44 - ((Clock *) &D_003B20A0)->unkDC) > FRAMES(300)) {
             pad_set_vibration(self->player, 0, self->unk7858);
             pad_set_vibration(self->player, 1, self->unk785C);
         }

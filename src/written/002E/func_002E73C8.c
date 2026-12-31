@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 f32 float_cos(f32);
 void func_002EA278(s32, s32);
@@ -58,7 +59,7 @@ wait:
     }
     M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) & ~0x200);
     M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) & 0xFFF7FFFF);
-    M2C_FIELD(arg0, s32 *, 0x68) = 0x14;
+    M2C_FIELD(arg0, s32 *, 0x68) = FRAMES(0x14);
     M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) & ~0xC);
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) & ~0x40);
     func_002EA278(arg0, arg3);

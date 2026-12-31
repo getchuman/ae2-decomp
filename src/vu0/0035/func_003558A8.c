@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "objects/saru_gai.h"
 #include "game.h"
+#include "version.h"
 
 void func_00184750(s32);
 s32 saru_part_find(s32, s128);
@@ -142,10 +143,10 @@ void func_00355A20(SaruGai *actor, s32 requested) {
         saru_play_sound((s32) actor, 0x24B1);
         if (actor->unk7150 == requested) {
             func_003558A8((s32) actor, 3, 1, 1, 0.0f);
-            func_003559A0((s32) actor, M2C_FIELD(params, f32 *, 0x14));
+            func_003559A0((s32) actor, PER_FRAME(M2C_FIELD(params, f32 *, 0x14)));
         } else {
             func_003558A8((s32) actor, 2, 1, 0xA, 0.0f);
-            func_003559A0((s32) actor, M2C_FIELD(params, f32 *, 0x14));
+            func_003559A0((s32) actor, PER_FRAME(M2C_FIELD(params, f32 *, 0x14)));
         }
         break;
     case 13:
@@ -157,7 +158,7 @@ void func_00355A20(SaruGai *actor, s32 requested) {
         break;
     case 6:
         func_003558A8((s32) actor, 4, 1, 0xA, 0.0f);
-        func_003559A0((s32) actor, M2C_FIELD(params, f32 *, 0x14));
+        func_003559A0((s32) actor, PER_FRAME(M2C_FIELD(params, f32 *, 0x14)));
         play_next((s32) actor, 3, 1, 0);
         break;
     case 9:
@@ -314,7 +315,7 @@ s128 saru_gai_proc(s32 id, s32 message) {
                 } else {
                     if (FIELD((s32) actor, 0x7150) == 0xE) func_00355A20((s32) actor, 0xF);
                     else func_00355A20((s32) actor, 7);
-                    FIELD(state, 0x60) = FIELD(settings, 0x48);
+                    FIELD(state, 0x60) = FRAMES_DOWN(FIELD(settings, 0x48));
                 }
                 func_00359570((s32) actor + 0xF40, 2);
                 return vec_with_word_x((s128) 0, 2);
@@ -332,7 +333,7 @@ s128 saru_gai_proc(s32 id, s32 message) {
                     saru_play_sound((s32) actor, 0x24A2);
                     func_00355A20((s32) actor, 0x11);
                     if (FIELD(state, 0x78) <= 0) func_00357688((s32) actor);
-                    else FIELD(state, 0x7C) = FIELD(settings, 0x48);
+                    else FIELD(state, 0x7C) = FRAMES_DOWN(FIELD(settings, 0x48));
                     return vec_with_word_x((s128) 0, 2);
                 }
                 return vec_with_word_x((s128) 0, 0);

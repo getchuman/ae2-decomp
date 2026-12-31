@@ -40,7 +40,7 @@ void func_002636D8(s32 arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, BY_VERSION(0x42C, 0x41C));
     switch (temp_v1) {
     case 0x64:
-        channel_set_volume(1, 0, 0x3C);
+        channel_set_volume(1, 0, FRAMES(0x3C));
         if ((window_exists(arg0 + 0x20) == 0) && (window_exists(arg0 + 0x30) == 0) && (window_exists(arg0 + 0x10) == 0)) {
             func_00263650(arg0, 0x65);
             return;

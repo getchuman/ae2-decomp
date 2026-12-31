@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 void boss_set_model(s32, s128);
 void boss_set_motion(s32, s128, s32);
@@ -42,13 +43,13 @@ void bossrobo_break(s32 arg0, s32 arg1) {
         func_0013B5F0(temp_s2, M2C_FIELD(arg1, f32 *, 0x14));
         func_0013B5E8(temp_s2, M2C_FIELD(arg1, f32 *, 0x10));
         func_002C3A38(1);
-        var_v1 = 0x78;
+        var_v1 = FRAMES(0x78);
         M2C_FIELD(arg1, s32 *, 0xC) = var_v1;
         M2C_FIELD(arg1, u32 *, 8) = (u32) (M2C_FIELD(arg1, u32 *, 8) + 1);
     default:
         return;
     case 1:
-        if (((u32) D_003B20A0.frame % (u32) (random_below(0xF) + 1)) == 0) {
+        if (((u32) D_003B20A0.frame % (u32) FRAMES(random_below(0xF) + 1)) == 0) {
             effect_make_turned(M2C_FIELD((void *)D_004F0970, s128 *, 0), vec_add(vec_set((random_unit() * 20.0f) - 10.0f, (random_unit() * 20.0f) - 10.0f, (random_unit() * 20.0f) - 10.0f, 0.0f), name_table_value(temp_s2, M2C_FIELD((void *)D_004F0960, s128 *, 0))), vec_with_y((s128) 0, 1.0f), random_unit() + 0.4f);
             sound_play(M2C_FIELD(arg1, s32 *, 0x424));
         }
@@ -66,7 +67,7 @@ void bossrobo_break(s32 arg0, s32 arg1) {
         return;
     case 3:
         if (boss_motion(temp_s2) == 0) {
-            var_v1 = 0x3C;
+            var_v1 = FRAMES(0x3C);
             M2C_FIELD(arg1, s32 *, 0xC) = var_v1;
             M2C_FIELD(arg1, u32 *, 8) = (u32) (M2C_FIELD(arg1, u32 *, 8) + 1);
             return;
@@ -89,7 +90,7 @@ void bossrobo_break(s32 arg0, s32 arg1) {
         func_00138FA0(temp_s2);
         boss_set_size(temp_s2, 0.0f);
         func_0013D5E8(temp_s2);
-        var_v1 = 0x1E;
+        var_v1 = FRAMES(0x1E);
         M2C_FIELD(arg1, s32 *, 0xC) = var_v1;
         M2C_FIELD(arg1, u32 *, 8) = (u32) (M2C_FIELD(arg1, u32 *, 8) + 1);
         return;

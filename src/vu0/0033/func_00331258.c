@@ -5,6 +5,7 @@
 #include "sprite.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -107,7 +108,7 @@ void func_00331258(Row *self) {
         size = wave * 0.01f + 0.03f;
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + right + shift, y + down + wave * 0.01f, 0.0f, 0.0f);
         size *= self->scale[i];
-        ((VecUnion *) &sprite->unk30)->v = vec_set(size + 0.046875f, size + 0.053571426f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(size + 0.046875f, size + (24.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     }
     right = selected * 0.05f * self->spread;
@@ -138,7 +139,7 @@ void func_00331258(Row *self) {
         set_colors(sprite, vec_with_w(color, low_float(trail) * 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + right + shift, y + down + wave * 0.01f, 0.0f, 0.0f);
         size = low_float(prot3w(trail));
-        ((VecUnion *) &sprite->unk30)->v = vec_set(size + 0.046875f, size + 0.053571426f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(size + 0.046875f, size + (24.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     }
     func_00331A48(self);

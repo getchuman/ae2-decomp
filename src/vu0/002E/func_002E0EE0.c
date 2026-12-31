@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "futsaru_records.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -110,7 +111,7 @@ typedef struct {
     s32 unkE4[0x13];
 } Kind;
 typedef struct {
-    u8 pads[0x15180];
+    u8 pads[AFTER_RECORD(0x15180)];
     s32 at;
     s32 unk15184[7];
     Kind kinds[5];
@@ -257,7 +258,7 @@ void func_002E0EE0(Runner *runner) {
                 continue;
             }
             if (runner->player.number != D_00535C38->sides[runner->player.side].unk8 && runner->player.kind != 5
-                    && runner->action.unk48 % 60 < runner->player.stats->unk40) {
+                    && runner->action.unk48 % FRAMES(60) < runner->player.stats->unk40) {
                 continue;
             }
             if (D_00535A28->rules[i].use.unkC == 0) {
@@ -298,7 +299,7 @@ void func_002E0EE0(Runner *runner) {
             }
             set_action(func_0032C1A0(&runner->player, &runner->body, &runner->action), runner);
         } else if (runner->player.number == D_00535C38->sides[runner->player.side].unk8 || runner->player.kind == 5
-                || runner->action.unk48 % 60 >= runner->player.stats->unk40) {
+                || runner->action.unk48 % FRAMES(60) >= runner->player.stats->unk40) {
             runner->action.unk44 = 0;
         }
     }

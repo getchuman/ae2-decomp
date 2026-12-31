@@ -5,6 +5,7 @@
 #include "float_minmax.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "version.h"
 f32 float_cos(f32);
 void func_001B2B10(s128);
 s32 sound_play_at(s32, s128, f32);
@@ -107,8 +108,8 @@ s32 minion_damage(s32 arg0) {
         }
         fall->axis = vec_random();
         fall->turn = flags != 0 ? 0.5f : 1.3f;
-        lift = -0.15707961f;
-        lift += random_unit() * 0.31415921449661255f;
+        lift = PER_FRAME(-0.15707961f);
+        lift += random_unit() * PER_FRAME(0.31415921449661255f);
         fall->frame = 0;
         fall->blocked = 0;
         fall->lift = lift;
@@ -133,15 +134,15 @@ s32 minion_damage(s32 arg0) {
         f32 left, angle;
         s32 blocked = 0;
 
-        if (fall->frame == 25) {
+        if (fall->frame == FRAMES_DOWN(25)) {
         done:
             return minion_next_step(arg0);
         }
-        left = 1.0f - (f32) fall->frame * 0.04f;
+        left = 1.0f - (f32) fall->frame * (1.0f / FRAMES_DOWN(25));
         blocked = fall->blocked != 0 || func_001E95A8(arg0, fall->way) != 0;
         fall->blocked = blocked;
         if (blocked == 0) {
-            func_001E9010(arg0, vec_scale(fall->way, left * 3.0f * left));
+            func_001E9010(arg0, vec_scale(fall->way, left * PER_FRAME(3.0f) * left));
         }
         matrix_push();
         matrix_identity();

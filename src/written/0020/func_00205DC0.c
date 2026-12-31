@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "globals/D_00554C20.h"
+#include "version.h"
 s32 func_00192458(s32, s128, f32);
 s32 func_001DA6F8(s32);
 s128 func_001DA980(s32, s32, s128);
@@ -57,7 +58,7 @@ s32 func_00205DC0(s32 self, s32 step) {
             M2C_FIELD(chase, s128 *, 0) = vec_add(M2C_FIELD(player, s128 *, 0x10), ahead);
         }
         M2C_FIELD(chase, s32 *, 0x10)++;
-        if (M2C_FIELD(chase, s32 *, 0x10) > 0xB4) {
+        if (M2C_FIELD(chase, s32 *, 0x10) > FRAMES(0xB4)) {
             return (s32) func_00206008;
         }
     } else {

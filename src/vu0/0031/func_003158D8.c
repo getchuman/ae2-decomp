@@ -5,6 +5,7 @@
 #include "script_stack.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -207,7 +208,7 @@ void func_003158D8(Actor *self, Draw *draw) {
     }
     if (D_003B20A0.pause == 0 && !func_0031EE88() && D_00535A80->unkC0 != 10 && D_00535A80->unkC0 != 5 && D_00535A80->unkC0 != 9 &&
         D_00535A80->unkC0 != 8 && D_00535A80->unkC0 != 6) {
-        self->time += self->speed;
+        self->time += PER_FRAME(self->speed);
         if (self->time >= self->length) {
             if (D_004D86E0[self->motion].loops != 0) {
                 self->time -= self->length;

@@ -8,6 +8,7 @@
 #include "vu0.h"
 #include "any_field.h"
 #include "boss/boss_blue.h"
+#include "version.h"
 
 s32 func_001BCD90(void);
 s32 channel_start(s32);
@@ -95,7 +96,7 @@ void boss_blue_intro(s32 arg0, BossBlue *self) {
             func_00137CF8(o, M2C_FIELD((s32) self, AnyField *, 0x1F0).v, 1, 10);
             cinema_bars_hide();
             M2C_FIELD((s32) self, AnyField *, 8).w++;
-            M2C_FIELD((s32) self, AnyField *, 0xC).w = 0x50;
+            M2C_FIELD((s32) self, AnyField *, 0xC).w = FRAMES(0x50);
         }
         break;
     case 4:

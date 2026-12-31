@@ -2,6 +2,7 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -146,7 +147,7 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
     Runner *by;
 
     if (body->pos.f[1] > 30.999999f) {
-        if (player->ball->unkE0++ > 900) {
+        if (player->ball->unkE0++ > FRAMES(900)) {
             sound_play(0x2835);
             func_0031C968(2);
         }

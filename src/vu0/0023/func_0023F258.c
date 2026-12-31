@@ -112,10 +112,10 @@ void func_0023F4B0(s32 arg0) {
         break;
     case 0x69:
         D_003B20A0.pause = 1;
-        channel_set_volume(1, 0, 0x78);
+        channel_set_volume(1, 0, FRAMES(0x78));
         sound_play(2);
         sound_play(0x39);
-        fade_start(9, 0x78, vec_words(1, 2, 0, 0));
+        fade_start(9, FRAMES(0x78), vec_words(1, 2, 0, 0));
         if (D_003B20A0.unkCC != 0) {
             func_001BCFF0();
         }

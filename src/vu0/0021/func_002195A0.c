@@ -27,7 +27,7 @@ s32 func_002195A0(s32 arg0, s32 arg1, s128 arg2) {
     s32 var_s1;
 
     var_s0 = arg2;
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
     if (M2C_FIELD(arg0, s8 *, 0x54C) == 1) {
         if (vec_equal(var_s0, D_00514AF0) != 0) {
             var_s0 = D_00514B00;

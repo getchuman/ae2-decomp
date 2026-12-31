@@ -23,7 +23,7 @@ void func_001BD6C0(s32 i, f32 x, f32 y) {
     sprite->unk84 = D_003EC220[i].right << 4;
     sprite->unk86 = D_003EC220[i].bottom << 4;
     set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
-    sprite->unk30 = vec_set(BY_VERSION(0.78125f, 0.5f), BY_VERSION(0.17857142f, 0x1.249248p-3f), 0.0f, 0.0f);
+    sprite->unk30 = vec_set(BY_VERSION(0.78125f, 0.5f), BY_VERSION((80.0f / SCREEN_HEIGHT), 0x1.249248p-3f), 0.0f, 0.0f);
     sprite->unk50 = vec_set(0.5f, 0.0f, 0.0f, 0.0f);
     sprite->unk10 = vec_set(x, y, 0.0f, 0.0f);
 }

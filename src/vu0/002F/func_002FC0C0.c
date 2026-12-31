@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -41,14 +42,14 @@ void func_002FC0C0(Window *self, s128 rect, s32 depth, f32 alpha) {
     VecUnion box;
     Sprite *sprite;
 
-    box.v = vec_add(rect, vec_set(0.0f, 0.0f, 0.015625f, 0.017857142f));
+    box.v = vec_add(rect, vec_set(0.0f, 0.0f, 0.015625f, EUROPE(0.017857142f, 0.015625f)));
     sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = depth - 2;
     sprite->unkC = -1;
     set_colors(sprite, vec_set(0.0f, 0.0f, 0.0f, 36.0f));
     ((VecUnion *) &sprite->unk10)->v = vec_set(low_float(move) + box.f[0] + 0.03f, low_float(prot3w(move)) + box.f[1] + 0.03f, 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(box.f[2] / D_003B20A0.width_ratio, box.f[3], 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(box.f[2] / D_003B20A0.width_ratio, SCREEN_Y(box.f[3]), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk40)->v = vec_set(low_float(scale), low_float(scale), 0.0f, 0.0f);
 
@@ -59,7 +60,7 @@ void func_002FC0C0(Window *self, s128 rect, s32 depth, f32 alpha) {
     sprite->unkC = -1;
     set_colors(sprite, vec_set(0.0f, 35.0f, 81.0f, alpha));
     ((VecUnion *) &sprite->unk10)->v = vec_set(box.f[0], box.f[1], 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(box.f[2] / D_003B20A0.width_ratio, box.f[3], 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(box.f[2] / D_003B20A0.width_ratio, SCREEN_Y(box.f[3]), 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk40)->v = vec_set(low_float(scale), low_float(scale), 0.0f, 0.0f);
 
@@ -71,10 +72,10 @@ void func_002FC0C0(Window *self, s128 rect, s32 depth, f32 alpha) {
     set_colors(sprite, vec_set(0.0f, 0.0f, 0.0f, self->page->fade * 128.0f));
 #ifdef VERSION_SCPS_15025
     ((VecUnion *) &sprite->unk10)->v = vec_set(low_float(rect), low_float(prot3w(rect)), 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(low_float(pcpyud_a0(rect)) / D_003B20A0.width_ratio, low_float(prot3w(pcpyud_a0(rect))), 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(low_float(pcpyud_a0(rect)) / D_003B20A0.width_ratio, SCREEN_Y(low_float(prot3w(pcpyud_a0(rect)))), 0.0f, 0.0f);
 #else
     ((VecUnion *) &sprite->unk10)->v = vec_set(mix(low_float(rect), 0.5f, self->grown), mix(low_float(prot3w(rect)), 0.5f, self->grown), 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(mix(low_float(pcpyud_a0(rect)), 1.0f, self->grown) / D_003B20A0.width_ratio, mix(low_float(prot3w(pcpyud_a0(rect))), 1.0f, self->grown), 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(mix(low_float(pcpyud_a0(rect)), 1.0f, self->grown) / D_003B20A0.width_ratio, SCREEN_Y(mix(low_float(prot3w(pcpyud_a0(rect))), 1.0f, self->grown)), 0.0f, 0.0f);
 #endif
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk40)->v = vec_set(low_float(scale), low_float(scale), 0.0f, 0.0f);
@@ -91,7 +92,7 @@ void func_002FC0C0(Window *self, s128 rect, s32 depth, f32 alpha) {
         picture->unk84 = 0x1000;
         picture->unk86 = 0x1000;
         ((VecUnion *) &picture->unk10)->v = vec_set(mix(low_float(rect), 0.5f, self->grown), mix(low_float(prot3w(rect)), 0.5f, self->grown), 0.0f, 0.0f);
-        ((VecUnion *) &picture->unk30)->v = vec_set(mix(low_float(pcpyud_a0(rect)), 1.0f, self->grown) / D_003B20A0.width_ratio, mix(low_float(prot3w(pcpyud_a0(rect))), 1.0f, self->grown), 0.0f, 0.0f);
+        ((VecUnion *) &picture->unk30)->v = vec_set(mix(low_float(pcpyud_a0(rect)), 1.0f, self->grown) / D_003B20A0.width_ratio, SCREEN_Y(mix(low_float(prot3w(pcpyud_a0(rect))), 1.0f, self->grown)), 0.0f, 0.0f);
         ((VecUnion *) &picture->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         ((VecUnion *) &picture->unk40)->v = vec_set(low_float(scale), low_float(scale), 0.0f, 0.0f);
     }

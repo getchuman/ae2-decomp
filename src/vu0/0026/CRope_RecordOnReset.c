@@ -18,7 +18,7 @@ void CRope_RecordOnReset(s32 arg0) {
 
     temp_s0 = arg0 + 0xA0;
     window_exists(temp_s0);
-    temp_v0 = win_memory_checked(temp_s0, (s32) (void *)D_0051B9F0, BY_VERSION(0x2AE8, 0x2A2F), (s32) (void *)D_0051C3C0);
+    temp_v0 = win_memory_checked(temp_s0, (s32) (void *)D_0051B9F0, EUROPE(BY_VERSION(0x2AE8, 0x2A2F), 0x2AE6), (s32) (void *)D_0051C3C0);
     memory_clear(temp_v0, 0x476B0);
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
     var_v1 = temp_v0 + 0x10;

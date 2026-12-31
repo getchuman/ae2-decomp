@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "game.h"
+#include "version.h"
 
 void func_0026DB18(s32 arg0, s32 arg1) {
     s32 back;
@@ -15,7 +16,7 @@ void func_0026DB18(s32 arg0, s32 arg1) {
     if (D_003B20A0.pause != 0 && !(D_003B20A0.pause & arg1)) {
         return;
     }
-    M2C_FIELD(arg0, f32 *, 0x198) += M2C_FIELD(arg0, f32 *, 0x1A4) * M2C_FIELD(arg0, f32 *, 0x1A8);
+    M2C_FIELD(arg0, f32 *, 0x198) += PER_FRAME(M2C_FIELD(arg0, f32 *, 0x1A4) * M2C_FIELD(arg0, f32 *, 0x1A8));
     if (!back) {
         if (M2C_FIELD(arg0, f32 *, 0x1A0) <= M2C_FIELD(arg0, f32 *, 0x198)) {
             M2C_FIELD(arg0, s8 *, 0x191) = 0;

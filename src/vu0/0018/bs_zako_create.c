@@ -5,6 +5,7 @@
 #include "script_stack.h"
 #include "settings.h"
 #include "game.h"
+#include "version.h"
 void boss_prizes_read(s32, s128);
 void bs_common_create(s32, s32, s128, s128, s32);
 void func_0013E708(s32, s128);
@@ -87,10 +88,10 @@ s128 bs_zako_create(s32 arg0, s128 arg1) {
     M2C_FIELD(temp_s2, f32 *, 0x830) = low_float((setting_value(D_004F7140)));
     M2C_FIELD(temp_s2, f32 *, 0x834) = low_float((setting_value(D_004F7150)));
     M2C_FIELD(temp_s2, f32 *, 0x838) = low_float((setting_value(D_004F7160)));
-    M2C_FIELD(temp_s2, s32 *, 0x83C) = low_word(setting_value(D_004F7170));
-    M2C_FIELD(temp_s2, s32 *, 0x840) = low_word(setting_value(D_004F7180));
+    M2C_FIELD(temp_s2, s32 *, 0x83C) = FRAMES(low_word(setting_value(D_004F7170)));
+    M2C_FIELD(temp_s2, s32 *, 0x840) = FRAMES(low_word(setting_value(D_004F7180)));
     M2C_FIELD(temp_s2, s32 *, 0x844) = low_word(setting_value(D_004F7190));
-    M2C_FIELD(temp_s2, s32 *, 0x848) = low_word(setting_value(D_004F71A0));
+    M2C_FIELD(temp_s2, s32 *, 0x848) = FRAMES(low_word(setting_value(D_004F71A0)));
     M2C_FIELD(temp_s2, s128 *, 0x850) = setting_value(D_004F71B0);
     M2C_FIELD(temp_s2, s128 *, 0x860) = setting_value(D_004F71C0);
     M2C_FIELD(temp_s2, s128 *, 0x870) = setting_value(D_004F71D0);

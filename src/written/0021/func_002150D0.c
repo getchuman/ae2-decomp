@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
@@ -22,6 +23,27 @@ static inline void advance(s32 arg0) {
     M2C_FIELD(item, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x50);
 }
 
+/* Plays the sound of a level from 0 to 4. */
+static inline void sound_play_level(s32 level) {
+    switch (level) {
+    case 0:
+        sound_play(0x31F5);
+        break;
+    case 1:
+        sound_play(0x31F6);
+        break;
+    case 2:
+        sound_play(0x31F7);
+        break;
+    case 3:
+        sound_play(0x31F8);
+        break;
+    case 4:
+        sound_play(0x31F9);
+        break;
+    }
+}
+
 void func_002150D0(s32 arg0) {
     s32 temp_s0;
     s32 temp_v0;
@@ -36,23 +58,23 @@ void func_002150D0(s32 arg0) {
         M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
         M2C_FIELD(temp_s0, s32 *, 0x40) = temp_v0;
         temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x24);
-        switch (temp_v1_2) {
-        case 0:
-            sound_play(0x31F5);
-            break;
-        case 1:
-            sound_play(0x31F6);
-            break;
-        case 2:
-            sound_play(0x31F7);
-            break;
-        case 3:
-            sound_play(0x31F8);
-            break;
-        case 4:
-            sound_play(0x31F9);
-            break;
+#ifdef VERSION_SCES_50885
+        /* matching device: that a loop stood here which never runs twice, and which field its test read, is an inference. An unsigned byte
+           is never below 0, and the compiler sees that only late; without the loop, the address of the jump table is not loaded by itself. */
+        if ((u32) temp_v1_2 < 5) {
+            do {
+                s32 state;
+
+                sound_play_level(temp_v1_2);
+                state = M2C_FIELD(arg0, u8 *, 0x28);
+                if (state >= 0) {
+                    break;
+                }
+            } while ((u32) temp_v1_2 < 5);
         }
+#else
+        sound_play_level(temp_v1_2);
+#endif
         func_002153B8(arg0, 0x67);
         return;
     case 0x67:

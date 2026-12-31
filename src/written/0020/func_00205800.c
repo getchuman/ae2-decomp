@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "ground_origin.h"
+#include "version.h"
 
 struct BoxNode;
 
@@ -53,13 +54,13 @@ void func_00205800(Actor *self, s128 to) {
     f32 ahead, speed, far;
 
     if (self->state == (s32) func_00205DC0) {
-        ahead = D_00554C20.stand[0];
-        speed = D_00554C20.stand[1];
-        far = D_00554C20.stand[2];
+        ahead = PER_FRAME(D_00554C20.stand[0]);
+        speed = PER_FRAME(D_00554C20.stand[1]);
+        far = PER_FRAME(D_00554C20.stand[2]);
     } else {
-        ahead = D_00554C20.move[0];
-        speed = D_00554C20.move[1];
-        far = D_00554C20.move[2];
+        ahead = PER_FRAME(D_00554C20.move[0]);
+        speed = PER_FRAME(D_00554C20.move[1]);
+        far = PER_FRAME(D_00554C20.move[2]);
     }
     point = vec_add(pos, vec_scale(dir, ahead));
     point = trace(self->box, pos, point, &self->box, NULL);

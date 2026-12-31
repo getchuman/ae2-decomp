@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
+#include "futsaru_records.h"
 
 extern void *D_004D9EC8[];
 extern void *D_00535A80;
@@ -14,7 +15,7 @@ void func_00318518(void) {
             f32 x;
             int offset;
             M2C_MEMBER(p, s32 *, 0x58) = 0;
-            offset = ((index % 5) * 0x130 + (index / 5) * 0x15790 + 0x153B0);
+            offset = ((index % 5) * 0x130 + (index / 5) * AFTER_RECORD(0x15790) + AFTER_RECORD(0x153B0));
 
             x = M2C_MEMBER(p, f32 *, 0x54) * M2C_MEMBER(D_00535A80 + offset, f32 *, 0);
             M2C_MEMBER(p, f32 *, 0x50) = x;

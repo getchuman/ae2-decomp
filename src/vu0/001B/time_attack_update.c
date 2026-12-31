@@ -2,6 +2,7 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 void func_0026CA10(s32, s128);
 void timer_window_set_time(s32, f32);
@@ -50,7 +51,7 @@ block_7:
     if (player_state() == 0x30) {
         goto block_12;
     }
-    temp_f0 = D_0054A700.f30 + 0.016666666f;
+    temp_f0 = D_0054A700.f30 + (1.0f / FRAMES(60));
     D_0054A700.f30 = temp_f0;
     D_0054A700.f30 = float_min(temp_f0, 6000.0f);
 block_12:

@@ -3,6 +3,7 @@
 #include "matrix_stack.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -116,8 +117,8 @@ void vehicle_mobile_step(Car *self) {
         self->speed.f[0] *= 0.85f;
         self->speed.f[2] *= 0.85f;
     } else if (D_00535940 > 0.0f && self->part->broken == 0) {
-        f32 limit = D_00535940 * 3.6999996f;
-        f32 power = D_00535940 * 0.499999973f;
+        f32 limit = D_00535940 * PER_FRAME(3.6999996f);
+        f32 power = PER_FRAME(D_00535940 * 0.499999973f);
         s128 way;
         s128 ahead;
         s128 aim;
@@ -126,7 +127,7 @@ void vehicle_mobile_step(Car *self) {
         f32 drift;
 
         if (D_00535944 == 0.0f) {
-            vehicle_turn_to((s32) self, vec_normalize(D_004D5310[0].v), 0.05235987f);
+            vehicle_turn_to((s32) self, vec_normalize(D_004D5310[0].v), PER_FRAME(0.05235987f));
             self->speed.f[0] = self->speed.f[0] * 0.9f + self->direction.f[0] * power;
             self->speed.f[2] = self->speed.f[2] * 0.9f + self->direction.f[2] * power;
         } else {
@@ -211,7 +212,7 @@ void vehicle_mobile_step(Car *self) {
                 effect_follow((void *) smoke, (s32) &self->part->corners[right], 0, 0, 0);
             }
         }
-        self->turn = self->turn * 0.8f + (side * 0.12217303f + drift * 0.12217303f) * vec_x(vec_length(vec_with_y(self->speed.v, 0.0f))) * 0.054054052f;
+        self->turn = self->turn * 0.8f + (side * 0.12217303f + drift * 0.12217303f) * vec_x(vec_length(vec_with_y(self->speed.v, 0.0f))) * EUROPE(0.054054052f, 0.04504505f);
     } else {
         if (self->part->broken == 0) {
             self->speed.f[0] *= 0.92f;
@@ -226,7 +227,7 @@ void vehicle_mobile_step(Car *self) {
         }
         self->turn *= 0.9f;
     }
-    bounce = vec_x(vec_length(vec_with_y(vec_sub(self->position.v, self->part->position.v), 0.0f))) * 0.2702703f;
+    bounce = vec_x(vec_length(vec_with_y(vec_sub(self->position.v, self->part->position.v), 0.0f))) * EUROPE(0.2702703f, 0.22522527f);
     self->part->position.v = self->position.v;
     mat_face((VecUnion *) &WORK->turn, self->direction.v);
     WORK->turn.row[3] = self->position.v;
@@ -279,7 +280,7 @@ void vehicle_mobile_step(Car *self) {
         }
         self->corners[i].v = vec_add_xyz(self->corners[i].v, self->springs[i].v);
     }
-    if (self->part->knocks[0] >= 2 && self->part->knocks[2] >= 2) {
+    if (self->part->knocks[0] >= FRAMES_DOWN(2) && self->part->knocks[2] >= FRAMES_DOWN(2)) {
         f32 up;
 
         for (i = 0; i < 4; i++) {

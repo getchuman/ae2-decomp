@@ -15,7 +15,7 @@ Compared with [ae3-decomp](https://github.com/Open-Ape/ae3-decomp) at revision
 | `tools/fix_stack_locals.py` | gives drafts a stack buffer of the right size | nothing |
 | `include/common.h` | basic types | comment only |
 
-`version_map.py` and `version_symbols.py` are in use for the Japanese version ([versions.md](versions.md)).
+`version_map.py` and `version_symbols.py` are in use for the Japanese and the European version ([versions.md](versions.md)).
 
 New here: `tools/game.py` reads `config/versions.json`, `tools/describe_elf.py` reads a new executable,
 `tools/draft_all.sh` and the tools it runs draft and compare many functions at once,

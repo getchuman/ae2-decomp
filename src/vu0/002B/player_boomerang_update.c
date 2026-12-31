@@ -136,7 +136,7 @@ void player_boomerang_update(Player *self) {
     if (D_003E01C0.held & 4) {
         if (locked && self->motion != 0x9F && self->motion != 0xA3 && D_00535944 <= self->unk444) {
             self->unkDAC++;
-            if (self->unkDAC >= 6) {
+            if (self->unkDAC >= FRAMES(6)) {
                 player_boomerang_catch(self);
                 shots_end(5);
             }
@@ -200,10 +200,10 @@ void player_boomerang_update(Player *self) {
     hand = mat_apply((void *) 0x70003250, from);
     if (self->motion == 0x9F || self->motion == 0xA3) {
         s32 low = self->motion == 0xA3;
-        f32 frame = 16.0f;
+        f32 frame = PER_FRAME(16.0f);
 
         if (low == 1) {
-            frame = 10.0f;
+            frame = PER_FRAME(10.0f);
         }
         self->speed.f[0] *= 0.94f;
         self->speed.f[2] *= 0.94f;

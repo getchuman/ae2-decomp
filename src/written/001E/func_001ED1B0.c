@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "float_minmax.h"
+#include "version.h"
 f32 float_atan(f32) __attribute__((pure));
 s32 minion_config(s32) __attribute__((pure));
 s32 minion_model(s32) __attribute__((pure));
@@ -55,9 +56,9 @@ void func_001ED1B0(s32 arg0) {
     }
     temp_f1 = angle - yaw;
     temp_f0 = angle_wrap(temp_f1);
-    func_001E8F70(var_s2, temp_f0, M2C_FIELD(var_s3, f32 *, 0x168), M2C_FIELD(var_s3, f32 *, 0x12C));
+    func_001E8F70(var_s2, temp_f0, PER_FRAME(M2C_FIELD(var_s3, f32 *, 0x168)), PER_FRAME(M2C_FIELD(var_s3, f32 *, 0x12C)));
     dist.v = vec_length(horizontal);
-    func_001E8E30(var_s2, dist.f[0] - M2C_FIELD(var_s3, f32 *, 0x130), M2C_FIELD(var_s3, f32 *, 0x16C), M2C_FIELD(var_s3, f32 *, 0x120));
+    func_001E8E30(var_s2, dist.f[0] - M2C_FIELD(var_s3, f32 *, 0x130), PER_FRAME(M2C_FIELD(var_s3, f32 *, 0x16C)), PER_FRAME(M2C_FIELD(var_s3, f32 *, 0x120)));
     func_001E7508(var_s2, 0.0f);
     func_001E9510(var_s2);
     func_001E9228(var_s2, 1);

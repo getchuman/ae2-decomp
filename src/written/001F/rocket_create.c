@@ -2,6 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "version.h"
 s32 rocket_settings_find(s32, s128);
 s32 effect_cont_new(s128, s128, s128, f32, s128);
 s128 func_001B28A8(s128, s128);
@@ -39,7 +40,7 @@ void rocket_create(s32 arg0, s32 arg1) {
     timer = M2C_FIELD(data, s32 *, 0x38);
     high = M2C_FIELD(data, s32 *, 0x3C);
     M2C_FIELD(arg1, s32 *, 0x18) = target;
-    M2C_FIELD(arg1, s32 *, 0x1C) = timer + random_below(high - timer);
+    M2C_FIELD(arg1, s32 *, 0x1C) = FRAMES_DOWN(timer + random_below(high - timer));
     M2C_FIELD(arg1, s32 *, 0x20) = param;
     flags = (s32)(M2C_FIELD(data, f32 *, 0x40) * 10.0f);
     name = M2C_FIELD(data, s128 *, 0x50);
@@ -63,7 +64,7 @@ void rocket_create(s32 arg0, s32 arg1) {
     dir = vec_normalize(vec_add(object_direction(arg0), spread));
     M2C_FIELD(arg1, s128 *, 0x50) = dir;
     M2C_FIELD(arg1, s128 *, 0x70) = func_001B28A8(vec_axis_z(), dir);
-    M2C_FIELD(arg1, f32 *, 0x60) = random_between(M2C_FIELD(data, f32 *, 0x68), M2C_FIELD(data, f32 *, 0x6C));
+    M2C_FIELD(arg1, f32 *, 0x60) = PER_FRAME(random_between(M2C_FIELD(data, f32 *, 0x68), M2C_FIELD(data, f32 *, 0x6C)));
     matrix = (void *)(arg1 + 0x80);
     func_001B2B10(M2C_FIELD(arg1, s128 *, 0x70));
     mat_store_rotation(matrix);

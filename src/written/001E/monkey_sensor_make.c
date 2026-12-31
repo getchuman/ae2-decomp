@@ -39,10 +39,10 @@ static inline void cone_set(Cone *cone, f32 angle, f32 length) {
     cone->unk10 = 0;
 }
 
-/* matching device: the Japanese version has no code for this mode. That the test was there and always false is an inference: without a
+/* matching device: the two older versions have no code for this mode. That the test was there and always false is an inference: without a
    condition that the compiler removes itself, the first instructions after the call of heap_alloc stand in another order. */
 static inline s32 is_wide(void) {
-    return BY_VERSION(D_003E0664[0] >= 3, 0);
+    return US_ONLY(D_003E0664[0] >= 3, 0);
 }
 
 s32 monkey_sensor_make(s32 arg0, s32 arg1, s32 arg2) {

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "globals/D_0053C078.h"
 #include "game.h"
+#include "version.h"
 
 void func_001A4128(s32, s32);
 
@@ -26,10 +27,10 @@ block_4:
     D_0053C078.unk48 = 1;
     D_0053C078.icon = M2C_FIELD(sp, s32 *, 0x108);
     D_0053C078.slide = 1.0f;
-    if (D_0053C078.unk4 >= 0x123) {
+    if (D_0053C078.unk4 >= FRAMES(0x123)) {
         goto block_11;
     }
-    D_0053C078.unk4 = 0x123;
+    D_0053C078.unk4 = FRAMES(0x123);
     return;
 block_9:
     D_0053C078.unk48 = 0;

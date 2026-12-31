@@ -3,12 +3,13 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "objects/btrap.h"
+#include "version.h"
 
 void func_001B9B30(s128, f32, f32);
 s32 model_queue_add(s32);
 
 void btrap_draw(s32 arg0, Btrap *self) {
-    if (self->unk14 >= 0x1F || (self->unk14 & 2)) {
+    if (self->unk14 >= FRAMES(0x1F) || (self->unk14 & 2)) {
     matrix_push();
     matrix_identity();
     matrix_translate(self->unk20.v);

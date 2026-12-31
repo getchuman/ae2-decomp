@@ -3,6 +3,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 s32 bullet_settings_find(s32, s128) __attribute__((pure));
 s32 effect_cont_new(s128, s128, s128, f32, s128);
 s32 func_00192458(s32, s128, f32);
@@ -116,13 +117,13 @@ void bullet_create(s32 arg0, s32 arg1) {
     M2C_FIELD(arg1, s32 *, 0x24) = name_flags(kind, (s32) (v802_ * 10.0f));
     v636_ = M2C_FIELD(M2C_FIELD(arg1, s32 *, 0), s32 *, 0x38);
     v436_ = v636_;
-    v920_ = v436_;
+    v920_ = FRAMES_DOWN(v436_);
     M2C_FIELD(arg1, s32 *, 0x28) = v920_;
     M2C_FIELD(arg1, s128 *, 0x30) = temp_s3;
     M2C_FIELD(arg1, s128 *, 0x40) = temp_s3;
     M2C_FIELD(arg1, s128 *, 0x50) = temp_s4;
     v502_ = M2C_FIELD(item, f32 *, 0x5C);
-    M2C_FIELD(arg1, s128 *, 0x60) = vec_scale(temp_s4, (v502_));
+    M2C_FIELD(arg1, s128 *, 0x60) = vec_scale(temp_s4, PER_FRAME(v502_));
     v940_ = M2C_FIELD(item, s128 *, 0x10);
     text = v940_;
     M2C_FIELD(arg1, s32 *, 0x70) = 0;

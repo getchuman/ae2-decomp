@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "gs_packet.h"
 #include "game.h"
@@ -15,24 +16,37 @@ extern DrawEntry *D_005344E0;
 extern s32 D_00536338;
 
 void func_0018A628(s32 self) {
-    s32 frame = (s32) D_003B20A0.frame;
-    u16 count = M2C_FIELD(self, u16 *, 8);
-    GsEntry *start = (GsEntry *)frame_memory_begin();
+    u32 offset = D_003B20A0.frame / 2 * 2 % (SCREEN_HEIGHT + 64);
+    GsEntry *start;
     GsEntry *p;
-    s16 y;
     s32 i;
     u32 addr;
     DrawEntry *entry;
+    u16 count;
+    s16 y;
 
-    y = ((frame >> 1) & 0xFF) * 2;
+#ifdef VERSION_SCES_50885
+    /* matching device: both sides are the same and leave no code, but y gets a
+       block of its own, so the subtraction below stays an instruction. That the
+       original had a branch here is an inference. */
+    if (self) {
+        y = offset;
+    } else {
+        y = offset;
+    }
+#else
+    y = offset;
+#endif
+    count = M2C_FIELD(self, u16 *, 8);
+    start = (GsEntry *)frame_memory_begin();
     y -= 0x40;
     start[0].h[0] = 0x25;
     start[0].b[3] = 0x60;
     start[0].b[11] = 0x13;
     start[0].b[15] = 0x50;
+    start[0].h[6] = 0x25;
     start[1].l[0] = 0x1000000000000003LL;
     start[1].l[1] = 0xE;
-    start[0].h[6] = 0x25;
     start[2].l[0] = 0x48;
     start[3].l[0] = 0x31001;
     start[2].l[1] = 0x42;
@@ -44,9 +58,9 @@ void func_0018A628(s32 self) {
     p = &start[6];
     for (i = 0; i < 16; i++) {
         p[0].l[0] = D_004F7DF0[i];
-        p[0].l[1] = (s32)(0x7000 | ((y + i * 4 + 0x720) << 20));
+        p[0].l[1] = (s32)(0x7000 | ((y + i * 4 + (2048 - SCREEN_HEIGHT / 2)) << 20));
         p[1].l[0] = D_004F7DF0[i];
-        p[1].l[1] = (s32)(0x9000 | ((y + i * 4 + 0x720) << 20));
+        p[1].l[1] = (s32)(0x9000 | ((y + i * 4 + (2048 - SCREEN_HEIGHT / 2)) << 20));
         p += 2;
     }
     frame_memory_end((s32)p);

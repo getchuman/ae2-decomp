@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 s32 disc_stream_open(s32, s32, s32, s32);
 s32 movie_kind(s32);
@@ -38,8 +39,8 @@ void movie_open(s32 stream) {
 
     D_0053480C = movie_selected() >= 9 ? 20 : 60;
 #ifndef VERSION_SCPS_15025
-    if (movie_selected() == 15) {
-        D_0053480C = 3600;
+    if (movie_selected() == EUROPE(15, 14)) {
+        D_0053480C = EUROPE(3600, 100);
     }
 #endif
     FlushCache(0);

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "script_stack.h"
+#include "version.h"
 
 extern s128 D_0051E8A0[], D_0051E8B0[];
 s128 func_001DA878(s32);
@@ -16,12 +17,12 @@ void item_remove(s32, s32);
 s32 func_00291208(s32 arg0, s32 arg1) {
     s32 who;
 
-    if (M2C_FIELD(arg1, s32 *, 0x60) < 20) {
+    if (M2C_FIELD(arg1, s32 *, 0x60) < FRAMES(20)) {
         return 1;
     }
     who = low_word(script_arg(1));
     if (who == player_first()) {
-        return M2C_FIELD(arg1, s32 *, 0x60) < 40;
+        return M2C_FIELD(arg1, s32 *, 0x60) < FRAMES(40);
     }
     if (M2C_FIELD(who, s32 *, 0x38) != (s32) func_001DABA8) {
         return 0;

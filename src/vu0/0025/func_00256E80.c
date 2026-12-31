@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -66,7 +67,7 @@ void func_00256E80(void) {
     speed = D_0048D59C[0];
     func_00192E70(speed);
     for (i = 0; i < D_0048E300.count; i++) {
-        if (timer == 170) {
+        if (timer == FRAMES(170)) {
             if (D_0048E300.count == 1) {
                 D_005D1280[i] = vec_add(dvt_send_read_value(D_0051B500[0], D_005D1350.unkB0, unit_w()), dvt_send_read_value(D_0051B510[0], D_0051B520[0], unit_w()));
             } else if (i == 0) {
@@ -81,12 +82,12 @@ void func_00256E80(void) {
             vec_normalize(vec_sub(from, to));
             D_005D12A0[0] = 0;
         }
-        if (timer == 110) {
+        if (timer == FRAMES(110)) {
             effect_make_turned(first, D_005D1280[i], D_005D12A0[0], 1.0f);
             sound_play(9);
             sound_play(0x10);
             D_0048E300.unk3D1E0 = D_0048E300.unk3D1F0 = vec_set(0.0f, 0.0f, 0.0f, 1.0f);
-        } else if (timer == 90) {
+        } else if (timer == FRAMES(90)) {
             sound_play(0x12);
             if (random_unit() < 0.5f) {
                 sound_play(0x42);
@@ -94,20 +95,20 @@ void func_00256E80(void) {
                 sound_play(0x43);
             }
         }
-        if (timer == 170) {
+        if (timer == FRAMES(170)) {
             func_00222BC8(D_0048E300.sides[i].unk14, 1);
         } else if (timer == 1) {
             func_00221D88(D_0048E300.sides[i].unk14, 1);
         }
-        if (timer == 66 || timer == 46 || timer == 26) {
+        if (timer == FRAMES(66) || timer == FRAMES_DOWN(46) || timer == FRAMES(26)) {
             effect_make_turned(second, D_005D1280[i], D_005D12A0[0], 1.0f);
             effect_make_turned(D_0051B570[0], D_005D1280[i], D_005D12A0[0], 2.0f);
-        } else if (timer == 20) {
+        } else if (timer == FRAMES(20)) {
             sound_play(0x39);
         }
     }
     D_0048E300.timer -= D_0048E300.timer > 0;
-    if (timer == 21) {
+    if (timer == FRAMES(21)) {
         D_0048E300.unk3D1E0 = vec_set(0.8f, 0.8f, 0.8f, 1.0f);
         D_0048E300.unk3D1F0 = vec_set(0.3f, 0.3f, 0.3f, 1.0f);
     }

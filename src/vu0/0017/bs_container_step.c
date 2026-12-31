@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s128 name_table_value(s32, s128);
 void bs_common_step(s32);
@@ -76,8 +77,8 @@ s128 bs_container_step(s32 arg0) {
             break;
         case 4:
             func_0013ECF8((s32) temp_v0, 0.0f, -0.098f, 5.9999996f, 0.0f);
-            M2C_FIELD(temp_v0, f32 *, 0x760) = (f32) 0.04f;
-            M2C_FIELD(temp_v0, f32 *, 0x764) = (f32) 0.04f;
+            M2C_FIELD(temp_v0, f32 *, 0x760) = (f32) PER_FRAME(0.04f);
+            M2C_FIELD(temp_v0, f32 *, 0x764) = (f32) PER_FRAME(0.04f);
             M2C_FIELD(temp_v0, u32 *, 0x734) = (u32) (M2C_FIELD(temp_v0, u32 *, 0x734) + 1);
             break;
         case 5:

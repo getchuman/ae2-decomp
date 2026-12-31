@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s128 sound_play(s32);
 s32 sound_play_at(s32, s128, f32);
@@ -21,7 +22,7 @@ void shot_pachinko_hit(s32 arg0, s128 arg1, s128 arg2, s32 arg3) {
     switch (mode) {
     case 0:
         M2C_FIELD(arg0, s8 *, 0x218) = 2;
-        M2C_FIELD(arg0, s32 *, 0x2E4) = 0x50;
+        M2C_FIELD(arg0, s32 *, 0x2E4) = FRAMES(0x50);
         M2C_FIELD(arg0, f32 *, 0x3F0) = (f32) (M2C_FIELD(arg0, f32 *, 0x3F0) * -0.1f);
         M2C_FIELD(arg0, f32 *, 0x3F4) = (f32) (M2C_FIELD(arg0, f32 *, 0x3F4) + 0.99999995f);
         M2C_FIELD(arg0, f32 *, 0x3F8) = (f32) (M2C_FIELD(arg0, f32 *, 0x3F8) * -0.1f);

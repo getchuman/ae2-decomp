@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -254,7 +255,7 @@ void player_check_jump(Player *self) {
                     player_slide_dust(self, 0.3f, 0.3f, 0.6f);
                 }
             } else {
-                gravity += 0.059999992f;
+                gravity += PER_FRAME(0.059999992f);
                 if (float_abs(self->jump_speed.f[1]) < 0.4f) {
                     gravity *= 0.24f;
                 }
@@ -265,15 +266,15 @@ void player_check_jump(Player *self) {
             }
         } else {
             if (self->jump == 2 || self->jump == 7) {
-                gravity += 0.08999999f;
+                gravity += PER_FRAME(0.08999999f);
                 if (float_abs(self->jump_speed.f[1]) < 0.4f) {
                     gravity *= 0.23f;
                 }
             }
             self->jump_speed.f[1] -= gravity;
         }
-        if (self->jump_speed.f[1] < -5.9999996f) {
-            self->jump_speed.f[1] = -5.9999996f;
+        if (self->jump_speed.f[1] < -PER_FRAME(5.9999996f)) {
+            self->jump_speed.f[1] = -PER_FRAME(5.9999996f);
         }
         self->speed.v = self->jump_speed.v;
         break;

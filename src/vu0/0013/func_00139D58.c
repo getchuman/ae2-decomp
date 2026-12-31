@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -25,6 +26,10 @@ void func_00139D58(void *arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fpar
         M2C_FIELD(arg0, f32 *, 0x30) = fparg0;
         M2C_FIELD(arg0, f32 *, 0x34) = fparg1;
     }
+#ifdef VERSION_SCES_50885
+    M2C_FIELD(arg0, f32 *, 0x30) = PER_FRAME(M2C_FIELD(arg0, f32 *, 0x30));
+    M2C_FIELD(arg0, f32 *, 0x34) = PER_FRAME(M2C_FIELD(arg0, f32 *, 0x34));
+#endif
     M2C_FIELD(arg0, s32 *, 0x38) = arg2;
     M2C_FIELD(arg0, s32 *, 0x3C) = arg3;
     M2C_FIELD(arg0, s32 *, 0x44) = 1;

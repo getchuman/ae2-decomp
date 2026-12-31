@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "player.h"
+#include "version.h"
 
 void func_0019A6E0(s32, f32);
 s32 map_hit_line(s128, s128, s32, s32, s32, u64);
@@ -52,7 +53,7 @@ void player_check_water(Player *self) {
                             if (self->state == 0x2D) {
                                 player_set_motion((s32) self, 0xD3, 1, 5, 1.0f);
                                 self->unk37B = 2;
-                                self->unk10C4 = 0xF0;
+                                self->unk10C4 = FRAMES(0xF0);
                                 player_swim_start((s32) self);
                             } else {
                                 player_set_state((s32) self, 0x11);

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -39,6 +40,6 @@ void func_00137F38(State *self, Target *target, s128 name, s32 kind) {
     self->unk24 = 0;
     self->unk28 = 0;
     self->unk8 = length;
-    self->unk2C = 1.0f;
+    self->unk2C = PER_FRAME(1.0f);
     target->unk40 = self->unk0;
 }

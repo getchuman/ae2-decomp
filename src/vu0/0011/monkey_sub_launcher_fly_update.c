@@ -140,7 +140,7 @@ s32 monkey_sub_launcher_fly_update(s32 self, s32 events) {
         }
     } else if (step == 1) {
         work->count++;
-        if (work->count < 0x3C) {
+        if (work->count < FRAMES(0x3C)) {
             s128 at = vec_lerp(body_place(mover), work->goal, 0.075f);
 
             body_set_place(mover, find_ground(at, 35.0f));

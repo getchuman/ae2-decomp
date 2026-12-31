@@ -52,7 +52,7 @@ void mode_boot_update(void) {
         if (D_0053630C <= 0) {
             temp_v0 = D_00536314 + 1;
             D_00536314 = temp_v0;
-            if (temp_v0 >= BY_VERSION(6, 4)) {
+            if (temp_v0 >= EUROPE(BY_VERSION(6, 4), 3)) {
                 boot_to_movie();
                 return;
             }
@@ -78,14 +78,14 @@ void mode_boot_update(void) {
             texture = -1;
         }
         sprite->unkC = (s16) texture;
-        sprite->unk70 = 0x44;
+        sprite->unk70 = EUROPE(0x44, 0xA);
         set_colors(sprite, M2C_MEMBER(entry, s128 *, 0x10));
-        sprite->unk84 = 0x2000;
-        sprite->unk86 = 0x1C00;
         sprite->unk80 = 0;
         sprite->unk82 = 0;
+        sprite->unk84 = 0x2000;
+        sprite->unk86 = (SCREEN_HEIGHT * 16);
         sprite->unk10 = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
-        sprite->unk30 = vec_set(1.0f, 1.0f, 0.0f, 0.0f);
+        sprite->unk30 = vec_set(1.0f, (448.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         sprite->unk50 = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         break;
     }

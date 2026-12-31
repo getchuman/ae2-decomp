@@ -1,5 +1,6 @@
 #include "vu0.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s32 minion_config(s32) __attribute__((pure));
 s32 minion_state_step(s32);
@@ -28,7 +29,7 @@ s32 func_001F3178(s32 actor) {
     } else if (state == 1) {
         s128 target = func_001DA710(func_001E7290(actor));
         s128 delta = vec_sub(target, body_place(motion));
-        if (vec_x(vec_length(vec_drop_y(delta))) < 1.0f && func_001F1C68(actor)) {
+        if (vec_x(vec_length(vec_drop_y(delta))) < PER_FRAME(1.0f) && func_001F1C68(actor)) {
             return func_001E76C0(actor);
         }
         func_001F1CC0(actor, target, target, 0.0f);

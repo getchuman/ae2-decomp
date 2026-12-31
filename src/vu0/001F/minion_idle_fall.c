@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 s32 map_hit_line();
 s32 func_001E7218() __attribute__((pure));
@@ -40,7 +41,7 @@ s32 minion_idle_fall(s32 arg0) {
     temp_s4 = body_place(temp_v0);
     temp_a0 = temp_s4;
     temp_s2 = vec_add(temp_a0, M2C_FIELD(temp_s0, s128 *, 0));
-    M2C_FIELD(temp_s0, s128 *, 0) = vec_sub(M2C_FIELD(temp_s0, s128 *, 0), pcpyld_0b(pextlw_a0(D_0053457C)));
+    M2C_FIELD(temp_s0, s128 *, 0) = vec_sub(M2C_FIELD(temp_s0, s128 *, 0), pcpyld_0b(pextlw_a0(PER_FRAME(D_0053457C))));
     temp_v0_2 = map_hit_line(temp_a0, temp_s2, &sp10, &sp20, 7, 0);
     if (temp_v0_2 != 0) {
         if (temp_v0_2 == 1) {

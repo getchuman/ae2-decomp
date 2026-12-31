@@ -18,7 +18,7 @@ void func_001BD828(HandleWide arg0, s32 arg1, s32 arg2) {
     f32 temp_f0;
     f32 var_f20;
     Sprite *temp_v0;
-    func_00224820(vec_set(BY_VERSION(0.45703125f, 0.1953125f), 0.28571427f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), arg2 + 0x26, 0xA, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0);
+    func_00224820(vec_set(BY_VERSION(0.45703125f, 0.1953125f), (128.0f / SCREEN_HEIGHT), 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), arg2 + 0x26, 0xA, 0.0f, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 0);
     var_f20 = func_001BD498(arg1, arg2);
     if (arg2 == 0) {
         temp_f0 = func_001BD340(arg1);
@@ -38,6 +38,6 @@ void func_001BD828(HandleWide arg0, s32 arg1, s32 arg2) {
     temp_v0->unk86 = 0x200;
     set_colors(temp_v0, color_set(128.0f, 128.0f, 128.0f, 128.0f));
     temp_v0->unk50 = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
-    temp_v0->unk30 = vec_set(0.25f, 0.07142857f, 0.0f, 0.0f);
-    temp_v0->unk10 = vec_set(BY_VERSION(0.09765625f, 0.6015625f), 0.24999999f, 0.0f, 0.0f);
+    temp_v0->unk30 = vec_set(0.25f, (32.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
+    temp_v0->unk10 = vec_set(BY_VERSION(0.09765625f, 0.6015625f), EUROPE(0.24999999f, 0.21875f), 0.0f, 0.0f);
 }

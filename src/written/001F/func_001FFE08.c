@@ -1,3 +1,4 @@
+#include "version.h"
 #include "vu0.h"
 #include "float_minmax.h"
 
@@ -13,6 +14,9 @@ typedef struct {
 extern s128 func_001AE870(Curve *);
 
 extern s32 func_001FFA10(void *, f32);
+extern s32 func_001FFB48(void *, f32);
+/* Europe has only one of these two functions, which are the same but for one test. */
+#define path_step EUROPE(func_001FFA10, func_001FFB48)
 
 s32 func_001FFE08(u8 *path, f32 distance) {
     Curve *curve;
@@ -31,12 +35,12 @@ s32 func_001FFE08(u8 *path, f32 distance) {
         }
         zero = 0.0f;
         if (distance < zero) {
-            func_001FFA10(path, -0.125f);
+            path_step(path, -0.125f);
             distance += length;
         } else {
-            func_001FFA10(path, step);
+            path_step(path, step);
             distance -= length;
         }
     }
-    return func_001FFA10(path, distance / speed);
+    return path_step(path, distance / speed);
 }

@@ -16,7 +16,7 @@ typedef struct {
 } Effect; /* size 0x40 */
 
 typedef struct {
-    u8 pad0[BY_VERSION(0x2700, 0x26F0)];
+    u8 pad0[US_ONLY(0x2700, 0x26F0)];
     Effect effects[2];
 } Dance;
 

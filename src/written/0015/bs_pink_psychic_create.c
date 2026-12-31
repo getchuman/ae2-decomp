@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "game.h"
 #include "setting_entries.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -59,7 +60,7 @@ s128 bs_pink_psychic_create(s32 arg0, s128 unused) {
 
     func_0017CA68((s32) &work->scene, 0);
     size = 10.0f;
-    work->ticks = 300;
+    work->ticks = FRAMES(300);
     script = (void*) D_003B20A0.script;
     work->kind = low_word(script_arg_of(script, 0));
     work->side = low_word(script_arg_of(script, 1));

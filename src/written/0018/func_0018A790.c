@@ -1,6 +1,7 @@
 #include "vu0.h"
 #include "gs_packet.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[8];
@@ -60,14 +61,14 @@ void func_0018A790(Effect *effect) {
     packet[6].l[1] = 0x531D31;
     p = packet + 7;
     for (i = 0; i < count; i++) {
-        y = (s32)(random_unit() * 448.0f);
+        y = (s32)(random_unit() * (f32) SCREEN_HEIGHT);
         dx = (s32)(random_unit() * scale);
         p[0].l[0] = 0x80808080ULL;
         p[0].l[1] = ((y + 1) << 20) | (dx << 4);
-        p[1].l[0] = (s32)(0x7000 | ((y + 0x720U) << 20));
+        p[1].l[0] = (s32)(0x7000 | ((y + (2048U - SCREEN_HEIGHT / 2)) << 20));
         p[1].l[1] = 0x80808080ULL;
         p[2].l[0] = ((y + 1) << 20) | ((512 - dx) << 4);
-        p[2].l[1] = (s32)(0x9000 | ((y + 0x720U) << 20));
+        p[2].l[1] = (s32)(0x9000 | ((y + (2048U - SCREEN_HEIGHT / 2)) << 20));
         p += 3;
     }
     frame_memory_end(p);

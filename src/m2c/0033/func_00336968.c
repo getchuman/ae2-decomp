@@ -4,11 +4,12 @@
 s32 packet_open_direct(s32);
 void packet_close(s32, s32);
 #include "gs_packet.h"
+#include "version.h"
 
 typedef struct { u8 r, g, b, a; } __attribute__((aligned(16))) Color4;
 typedef struct { s32 x, y, w, h; } Rect4;
 #define RGB_BITS(c) ((u64) (c)->r | ((u64) (c)->g << 8) | ((u64) (c)->b << 16))
-#define XY(x, y) ((u64) (((x) << 4) + 0x7000) | ((u64) (((y) << 4) + 0x7200) << 16) | 0xFFFFFFFE00000000LL)
+#define XY(x, y) ((u64) (((x) << 4) + 0x7000) | ((u64) (((y) << 4) + SCREEN_TOP) << 16) | 0xFFFFFFFE00000000LL)
 void func_00336968(Rect4 *r, Color4 *arg1, Color4 *arg2, Color4 *arg3) {
     GsEntry *p = (GsEntry *) packet_open_direct(0x13);
     s32 x, y, w, h;

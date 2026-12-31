@@ -4,6 +4,7 @@
 #include "boss/bs_pink_hart.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 s32 object_work(s32, s32);
 s128 object_position(s32);
@@ -66,8 +67,8 @@ s128 bs_pink_hart_create(s32 arg, s128 unused) {
         break;
     case 2:
         self->unk324 *= self->showerSpeed;
-        self->unk35C /= self->showerSpeed;
-        self->unk360 *= self->showerSpeed;
+        self->unk35C /= PER_FRAME(self->showerSpeed);
+        self->unk360 *= PER_FRAME(self->showerSpeed);
         self->unk364 = -self->unk360 * self->unk35C * 0.5f;
         break;
     case 4:
@@ -76,7 +77,7 @@ s128 bs_pink_hart_create(s32 arg, s128 unused) {
     case 3:
         break;
     }
-    self->unk330 = vec_scale(self->unk2F0, self->unk324);
+    self->unk330 = vec_scale(self->unk2F0, PER_FRAME(self->unk324));
     func_0017D390(arg, (s32) self + 0x10, D_004EF960.value, D_004EF970.value);
     object_delete(arg);
     return 0;

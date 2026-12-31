@@ -1,5 +1,6 @@
 #include "vu0.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 s128 func_00207D70(s32);
 
@@ -9,7 +10,7 @@ void func_001FE938(s32 actor) {
     s32 config = M2C_FIELD(actor, s32 *, 0x148);
 
     if (M2C_FIELD(config, f32 *, 0x114) * 0.9f < horizontal) {
-        if (M2C_FIELD(actor, s32 *, 0x160)++ >= 11) {
+        if (M2C_FIELD(actor, s32 *, 0x160)++ >= FRAMES(11)) {
             M2C_FIELD(actor, s32 *, 0x1BC) |= 4;
         }
     } else {

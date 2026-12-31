@@ -125,7 +125,7 @@ s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
         s32 i, k;
 
         WinSetGroupName(&window, D_0051A090[0].v);
-        state = win_memory_checked(WinAllocLocalMem(window, 0x240), D_00519E20, BY_VERSION(0x1062, 0x1013), D_0051A0A0);
+        state = win_memory_checked(WinAllocLocalMem(window, 0x240), D_00519E20, EUROPE(BY_VERSION(0x1062, 0x1013), 0x104D), D_0051A0A0);
         memory_clear(state, 0x240);
         state->unk0.v = D_0051A0C0[0].v;
         state->seconds = 0.0f;

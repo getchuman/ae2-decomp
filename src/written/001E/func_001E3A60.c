@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 void func_001DE838(s32, s32);
 s32 func_001DE840(s32);
@@ -23,10 +24,10 @@ s32 func_001E3A60(s32 obj, s32 ticks) {
         if (func_001DE840(b)) {
             func_001E32E0(a, 1);
             func_001E32C8(a, 8);
-            ticks = D_00534528;
+            ticks = FRAMES_DOWN(D_00534528);
         }
     } else if (ticks > 0) {
-        if (ticks == D_00534528) {
+        if (ticks == FRAMES_DOWN(D_00534528)) {
             if (func_001E32C0(a) & 0x10) {
                 func_001FECA0(obj, D_00511720[0]);
             } else {

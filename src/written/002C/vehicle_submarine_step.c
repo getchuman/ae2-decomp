@@ -2,6 +2,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "float_minmax.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -215,7 +216,7 @@ void vehicle_submarine_step(Boat *self) {
         self->turn_speed *= 0.9f;
         self->turn *= 0.98f;
     }
-    if (self->unk558 >= 17) {
+    if (self->unk558 >= FRAMES(17)) {
         self->pitch *= 0.97f;
     }
     if (self->under != 0 && way < 0.0f) {

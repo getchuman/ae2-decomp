@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "player.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -29,7 +30,7 @@ void player_blink(Player *self) {
                 s32 n = ++self->unk58C;
 
                 if (D_004D4190[n].value < 0) {
-                    s32 wait = random_below(120) + 180;
+                    s32 wait = random_below(FRAMES(120)) + FRAMES(180);
 
                     self->unk58C = 0;
                     self->unk588 = wait;

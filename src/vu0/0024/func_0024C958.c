@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "pair64.h"
+#include "version.h"
 Sprite *sprite_new(s32);
 void WinChkValid();
 s32 WinGetPriority(s32);
@@ -27,7 +28,7 @@ s32 func_0024C958(Pair64 *arg0, s32 arg1) {
     temp_v0->unk84 = 0x300;
     temp_v0->unk86 = 0x300;
     temp_v0->unk10 = vec_set(sp10.f[0], sp10.f[1], 0.0f, 0.0f);
-    temp_v0->unk30 = vec_set(0.09375f, 0.12244896f, 0.0f, 0.0f);
+    temp_v0->unk30 = vec_set(0.09375f, EUROPE(0.12244896f, 0.09375f), 0.0f, 0.0f);
     set_colors(temp_v0, color_set(128.0f, 128.0f, 128.0f, 128.0f));
     temp_v0->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     temp_v0->unk78 = 0x3001;

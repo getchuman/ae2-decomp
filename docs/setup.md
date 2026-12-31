@@ -3,7 +3,7 @@
 Everything runs on Linux, or on Windows in WSL (Ubuntu). `SLUS_206.85` stands for the boot executable of your version.
 Steps 2 and 3 are done for the American version: copy the executable into `baserom/`, run
 `python3 tools/check_baserom.py` and go on with step 4. They are described here for the other versions. Step 5 says which
-compilers to install. [versions.md](versions.md) describes the Japanese version.
+compilers to install. [versions.md](versions.md) describes the Japanese and the European version.
 
 ## 1. Packages
 

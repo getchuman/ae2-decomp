@@ -122,7 +122,7 @@ s32 func_00219DE8(State *);
 Handle func_00219048(s128);
 Handle func_00219148(void);
 Handle func_00219220(void);
-Handle func_00219470(void);
+Handle EUROPE(func_00219470, func_00219340)(void);
 s32 func_002195A0(State *, const char *, s128);
 void func_002197F8(State *, s128, s32);
 void func_00219850(State *);
@@ -478,7 +478,7 @@ void CMemCardMenu_Regular(State *self) {
             break;
 #else
         case 0x8D:
-            self->list = func_00219470();
+            self->list = EUROPE(func_00219470, func_00219340)();
             self->state = 0x8E;
             break;
 #endif
@@ -513,7 +513,7 @@ void CMemCardMenu_Regular(State *self) {
                 }
                 if (result == 0) {
                     self->state = 0x91;
-#ifdef VERSION_SCPS_15025
+#if defined(VERSION_SCPS_15025) || defined(VERSION_SCES_50885)
                     mem_card_menu_set_state(self, 0x196);
 #endif
                 } else {
@@ -522,7 +522,7 @@ void CMemCardMenu_Regular(State *self) {
             }
             break;
         }
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
         case 0x91:
             self->text = func_00238468(D_00514DB0[0].v);
             func_00216988(self->text);
@@ -530,7 +530,7 @@ void CMemCardMenu_Regular(State *self) {
             self->wait = 0;
             break;
         case 0x92:
-            if (++self->wait == 0x78) {
+            if (++self->wait == FRAMES(0x78)) {
                 window_close(self->text);
                 mem_card_menu_set_state(self, 0x196);
             }
@@ -630,7 +630,7 @@ void CMemCardMenu_Regular(State *self) {
         }
         case 0x69:
             mem_card_menu_set_state(self, 0x19A);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
             func_00219970(self, 1);
 #endif
             break;
@@ -1002,7 +1002,7 @@ void CMemCardMenu_Regular(State *self) {
                 if (answer->failed != 0) {
                     self->state = STATE_FAILED;
                 } else {
-                    save_read(win_memory_checked(answer->data, D_00514478, BY_VERSION(0x10F9, 0xE63), D_00514F30), &D_003E2030[self->index], 1);
+                    save_read(win_memory_checked(answer->data, D_00514478, EUROPE(BY_VERSION(0x10F9, 0xE63), 0x10AE), D_00514F30), &D_003E2030[self->index], 1);
                     self->index++;
                     if (self->index < 4) {
                         self->state = 0x74;
@@ -1053,7 +1053,7 @@ void CMemCardMenu_Regular(State *self) {
             self->count++;
             func_002195A0(self, D_00514F48, D_00514F60[0].v);
             D_003B20A0.unkD8 = self->slot;
-            if (self->count > 0x3C) {
+            if (self->count > FRAMES(0x3C)) {
                 func_00220148();
                 self->result = 3;
                 mem_card_menu_send_close();
@@ -1069,7 +1069,7 @@ void CMemCardMenu_Regular(State *self) {
         case 0x83:
             self->count++;
             func_002195A0(self, D_00514F70, D_00514F90[0].v);
-            if (self->count > 0xB4) {
+            if (self->count > FRAMES(0xB4)) {
                 mem_card_menu_set_state(self, 0x195);
             }
             break;
@@ -1182,7 +1182,7 @@ void CMemCardMenu_Regular(State *self) {
             s32 result;
             s32 file = 0;
 
-            if (self->time < 60) {
+            if (self->time < FRAMES(60)) {
                 return;
             }
             memcpy(D_005556C0, D_00514220, 13);
@@ -1352,7 +1352,7 @@ void CMemCardMenu_Regular(State *self) {
         case 0x6F: {
             s32 result = 0;
 
-            if (self->time < 120) {
+            if (self->time < FRAMES(120)) {
                 return;
             }
             sprintf(name5, D_005352C8, D_005556C0, D_00514588);
@@ -1398,7 +1398,7 @@ void CMemCardMenu_Regular(State *self) {
                 window_close(self->text);
             }
             mem_card_menu_set_state(self, 0x19A);
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
             func_00219970(self, 0);
 #endif
             break;
@@ -1465,7 +1465,7 @@ void CMemCardMenu_Regular(State *self) {
             break;
         }
         case 0x66:
-            if (self->unk10 > 60) {
+            if (self->unk10 > FRAMES(60)) {
                 func_00219DB0(self, func_0026B370(self->buttons[self->slot]));
             }
             common_sprite_send_fade_in_pointer(self->hand);

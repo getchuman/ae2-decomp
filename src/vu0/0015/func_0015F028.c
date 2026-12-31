@@ -4,6 +4,7 @@
 #include "packed_halves.h"
 #include "packed_interleave.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -287,7 +288,7 @@ void func_0015F028(s32 self, Work *work) {
         }
         break;
     case 11:
-        work->height += work->unkB4;
+        work->height += PER_FRAME(work->unkB4);
         if (func_001385D0(who, work->height)) {
             func_00139980(who);
             boss_put_on_ground(who);
@@ -311,16 +312,16 @@ void func_0015F028(s32 self, Work *work) {
         work->step++;
         break;
     case 13:
-        if (work->count++ > 120) {
+        if (work->count++ > FRAMES(120)) {
             work->step++;
         }
-        if (work->count > 60 && boss_motion(partner->who) == 0) {
+        if (work->count > FRAMES(60) && boss_motion(partner->who) == 0) {
             func_00137CF8(partner->who, partner->unk120, -1, 10);
         }
-        if (work->count < 45) {
+        if (work->count < FRAMES(45)) {
             func_0013A940(who, name_table_value(partner->who, D_004F2A50), name_table_value(partner->who, D_004F2A60), 7.9999996f);
         }
-        if (work->count == 80) {
+        if (work->count == FRAMES(80)) {
             func_00139450(partner->who, 0, 0x11);
         }
         break;

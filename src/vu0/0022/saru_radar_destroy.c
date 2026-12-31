@@ -5,6 +5,7 @@
 #include "script_stack.h"
 #include "globals/D_003DD270.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -90,7 +91,7 @@ void saru_radar_destroy(Menu *self) {
     }
     if (self->mode == 0) {
         D_003DD270.unk10 = self->size.f[0] * 256.0f;
-        D_003DD270.unk14 = self->size.f[1] * 224.0f;
+        D_003DD270.unk14 = self->size.f[1] * (SCREEN_HEIGHT / 2);
         projection_update(0);
         saru_radar_draw_frame(self);
     }

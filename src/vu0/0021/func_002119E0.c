@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 s128 sound_play(s32);
 void fade_start(s32, s32, s128);
@@ -15,7 +16,7 @@ extern s16 D_005353B0;
 void func_002119E0(s32 arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0032EC38();
             func_0020F0F8(arg0, 0x67);
             return;
@@ -29,7 +30,7 @@ void func_002119E0(s32 arg0) {
         switch (r) {
         case 1:
             sound_play(0x39);
-            fade_start(7, 0x1E, vec_with_word_x(0, 0));
+            fade_start(7, FRAMES(0x1E), vec_with_word_x(0, 0));
             func_0020F0F8(arg0, 0x69);
             D_005353B0 = 0xA;
             M2C_FIELD(arg0, s16 *, 0x210) = 0;

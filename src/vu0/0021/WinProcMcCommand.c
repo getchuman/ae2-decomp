@@ -122,7 +122,7 @@ void mem_card_load_send_close(void) {
 s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
     switch (win_message_id(&window, D_003EE780, message, kind, 5)) {
     case 2: {
-        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, BY_VERSION(0x51A, 0x420), D_00514540);
+        State *self = win_memory_checked(WinAllocLocalMem(window, sizeof(State)), D_00514478, EUROPE(BY_VERSION(0x51A, 0x420), 0x4FF), D_00514540);
 
         self->step = 100;
         self->is_busy = 1;
@@ -240,7 +240,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
             switch (self->step) {
             case 100:
                 self->system = func_00249DA0(0x800, D_005352D8);
-                memory_clear(win_memory_checked(self->system, D_00514478, 0x5B9, D_00514540), 0x800);
+                memory_clear(win_memory_checked(self->system, D_00514478, EUROPE(0x5B9, 0x59E), D_00514540), 0x800);
                 msg.w[0] = 0x1F7;
                 msg.w[1] = (s32) self->name;
                 msg.w[2] = 3;
@@ -263,7 +263,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 break;
             }
             case 105:
-                if (func_003778D0(self->opened, win_memory_checked(self->system, D_00514478, 0x5DD, D_00514540), 0x800) == 0) {
+                if (func_003778D0(self->opened, win_memory_checked(self->system, D_00514478, EUROPE(0x5DD, 0x5C2), D_00514540), 0x800) == 0) {
                     self->step = 107;
                 } else {
                     self->step = STEP_FAILED;
@@ -297,7 +297,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 }
                 break;
             case 109: {
-                System *system = win_memory_checked(self->system, D_00514478, 0x607, D_00514540);
+                System *system = win_memory_checked(self->system, D_00514478, EUROPE(0x607, 0x5EC), D_00514540);
 
                 D_003E43D0.flags[0] |= system->flags[0];
                 D_003E43D0.flags[1] |= system->flags[1];
@@ -513,7 +513,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                         System *system, *to;
 
                         self->step = 191;
-                        system = win_memory_checked(answer->data, D_00514478, BY_VERSION(0x740, 0x579), D_00514540);
+                        system = win_memory_checked(answer->data, D_00514478, BY_VERSION(EUROPE(0x740, 0x725), 0x579), D_00514540);
                         to = NULL;
                         if (self->command == 508) {
                             to = &D_003E43D0;
@@ -559,7 +559,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 if (answer != NULL) {
                     if (answer->failed == 0) {
                         self->step = 191;
-                        *(System *) D_003E1830 = *(System *) win_memory_checked(answer->data, D_00514478, BY_VERSION(0x787, 0x5BE), D_00514540);
+                        *(System *) D_003E1830 = *(System *) win_memory_checked(answer->data, D_00514478, BY_VERSION(EUROPE(0x787, 0x76C), 0x5BE), D_00514540);
                     } else {
                         self->step = STEP_FAILED;
                     }
@@ -606,7 +606,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
                 s32 failed;
 
                 self->save = func_00249DA0(0x503C, D_005352E0);
-                failed = func_003778D0(self->opened, win_memory_checked(self->save, D_00514478, BY_VERSION(0x7CE, 0x603), D_00514540), 0x503C);
+                failed = func_003778D0(self->opened, win_memory_checked(self->save, D_00514478, BY_VERSION(EUROPE(0x7CE, 0x7B3), 0x603), D_00514540), 0x503C);
                 if (failed == 0) {
                     self->step = 107;
                 } else if (failed != -200 && failed != -100) {
@@ -918,7 +918,7 @@ s32 WinProcMcCommand(Handle window, s128 message, s32 kind, s128 value) {
 
                 if (answer != NULL) {
                     if (answer->failed == 0) {
-                        void *data = win_memory_checked(answer->data, D_00514478, BY_VERSION(0x97C, 0x7AD), D_00514540);
+                        void *data = win_memory_checked(answer->data, D_00514478, BY_VERSION(EUROPE(0x97C, 0x961), 0x7AD), D_00514540);
 
                         if (self->slot == 0) {
                             save_read(data, &D_003E2030[0], 1);

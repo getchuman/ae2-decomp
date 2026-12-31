@@ -41,6 +41,6 @@ void func_0033E4F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fpa
     sprite->unk84 = 0x1008;
     sprite->unk86 = 0x208;
     sprite->unk10 = vec_set(fparg0, fparg1, 0.0f, 0.0f);
-    sprite->unk30 = vec_set(fparg2 * 0.5f, fparg2 * 0.07142857f, 0.0f, 0.0f);
+    sprite->unk30 = vec_set(fparg2 * 0.5f, fparg2 * (32.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
     sprite->unk50 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
 }

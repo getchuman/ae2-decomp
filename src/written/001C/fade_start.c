@@ -1,5 +1,6 @@
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     f32 x, y, u, v;
@@ -65,7 +66,7 @@ void fade_start(s32 type, s32 duration, s128 option) {
             f32 x = float_cos(angle - 1.5707963f);
             f32 y = float_cos(angle);
 
-            x *= 0.875f;
+            x *= SCREEN_HEIGHT / 512.0f;
             p->x = x;
             p->y = y;
             p->u = x + 0.5f;

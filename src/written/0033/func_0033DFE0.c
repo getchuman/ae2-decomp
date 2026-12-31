@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "float_minmax.h"
+#include "version.h"
 f32 float_cos(f32);
 s32 object_find(s128);
 s32 func_001DA6F8(s32);
@@ -46,7 +47,7 @@ s32 func_0033DFE0(s32 arg0, s32 task, s32 work) {
     case 1:
         M2C_MEMBER(task, u32 *, 0x360) = 2;
         M2C_MEMBER(work, f32 *, 0x3E0) = 0.0f;
-        M2C_MEMBER(work, s32 *, 0x3CC) = 0xB4;
+        M2C_MEMBER(work, s32 *, 0x3CC) = FRAMES(0xB4);
         M2C_MEMBER(work, s32 *, 0x3C8) = 1;
         break;
     case 2:

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     s8 active;
@@ -25,7 +26,7 @@ Slot *func_0018BCB8(s32 i, s32 value) {
     Slot *slot = &D_005382C0.slots[i];
 
     slot->active = 1;
-    slot->unk10 = 0x23;
+    slot->unk10 = FRAMES(0x23);
     slot->value = value >= 0 ? value * 2 : -1;
     slot->unk8 = 0;
     slot->unkC = 0;

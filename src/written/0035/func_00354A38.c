@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -57,7 +58,7 @@ void func_00354A38(Object *self, State *state) {
     if (state->mode == 5) {
         s32 frame = state->frame;
         s32 count = settings->count;
-        s32 interval = settings->interval;
+        s32 interval = FRAMES_DOWN(settings->interval);
 
         if (frame < count * interval) {
             for (i = 0; i < count; i++) {

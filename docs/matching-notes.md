@@ -856,3 +856,19 @@ the variable. It joins equal code only afterwards. So the same machine code can 
   `select_entries`
 - **Fields in their natural order.** Drafts that need a strange order of stores often only miss the union. With it, 17 lists of default
   values match in the order of their fields. `minion_settings_load`
+
+### What a second and third version show
+
+A form that fits one version by chance usually fails in another one. So a form that fits all of them without a word for the version is
+better evidence than one that needs `#ifdef`.
+
+- **A test that is never true.** An unsigned byte in an `s32` is never below 0, but the compiler sees that only late. Until then the test
+  splits the code: an address is loaded by itself, or a constant is loaded again. Nothing of it is left in the game's code, so that
+  such a test stood there is an inference. `gadget_is_open_at`, `func_002150D0`, `func_00326C80`
+- **An `if` and `else` with the same content** also leave nothing behind. They add uses to a register, which decides who gets which one, or
+  keep a subtraction from being folded into a later constant. `monkey_mgun_update`, `func_0018A628`
+- **The order of whole-number and float arguments** cannot be seen in the registers, because each kind has its own. The order in which the
+  caller loads them can show it. In `func_00326E68` the layer comes last; with it in front, `func_00326C80` needed forced registers.
+- **A number can be a variable in memory** instead of a constant in the code. The load then moves differently. `paralyzer_create`
+- **A value calculated before a loop** gives the registers of the loop in another order than the same value calculated inside.
+  `aim_draw`, `func_0019AAE0`

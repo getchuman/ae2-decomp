@@ -1,10 +1,12 @@
 #include "common.h"
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 void func_00182DE8(s32);
 s32 func_00182E98(void *);
-void mode_befnorma_camera_make(void);
+s128 func_001AD390(s128, s128, s128, s128);
+s32 camera_switch(s32, f32, s32);
 void func_0018EDB8(s32);
 s32 func_0018F518(s128);
 void func_0018F590(s32, s128);
@@ -35,6 +37,9 @@ s32 light_add(s32, s128, s128);
 
 extern void *D_003B5DD0[];
 extern s8 D_003E06B8[];
+extern s128 D_004F79A0;
+extern s128 D_004F79B0;
+extern s128 D_004F79D0;
 extern s128 D_004F79F0;
 extern s128 D_004F7A00;
 extern s128 D_004F7A10;
@@ -55,6 +60,19 @@ typedef struct {
     s32 f78, f7C, f80, f84, f88, f8C, f90, f94, f98;
 } Event;
 extern Event D_005368D0;
+
+extern s32 D_00536930[];
+
+/* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
+static inline s32 camera_switch_inline(s32 a0, s32 a1, f32 a2) { return camera_switch(a0, a2, a1); }
+
+/* Makes the camera of this mode. */
+void mode_befnorma_camera_make(void) {
+    s32 camera = low_word(func_001AD390(D_004F79D0, D_004F79A0, D_004F79B0, vec_words(5, 0, 0, 0)));
+
+    D_00536930[0] = camera;
+    camera_switch_inline(camera, 0, 0.0f);
+}
 
 void mode_befnorma_start(void) {
     s32 index;
@@ -83,7 +101,7 @@ void mode_befnorma_start(void) {
     func_00182E98(D_003B5DD0[index]);
     mode_befnorma_camera_make();
     D_005368D0.f68 = 0;
-    D_005368D0.f64 = 0x32;
+    D_005368D0.f64 = FRAMES(0x32);
     D_005368D0.f6C = 0;
     D_005368D0.f70 = 0;
     D_005368D0.f74 = 1.0f;
@@ -95,7 +113,7 @@ void mode_befnorma_start(void) {
     D_005368D0.f80 = primary;
     func_0018F590(primary, D_004F7A00);
     demo_chr_set_motion_speed(D_005368D0.f80, 0.0f);
-    func_0018F720(D_005368D0.f80, D_004F7A10, 1.0f);
+    func_0018F720(D_005368D0.f80, D_004F7A10, PER_FRAME(1.0f));
     demo_chr_set_trs(D_005368D0.f80, vec_set(40.0f, 0.0f, -90.0f, 1.0f));
     demo_chr_set_scl(D_005368D0.f80, vec_set(1.0f, 1.0f, 1.0f, 1.0f));
     demo_chr_set_vec(D_005368D0.f80, vec_set(-0.4f, 0.0f, 0.6f, 0.0f));
@@ -103,7 +121,7 @@ void mode_befnorma_start(void) {
         secondary = func_0018F518(D_004F7A20);
         D_005368D0.f7C = secondary;
         func_0018F590(secondary, D_004F7A30);
-        demo_chr_set_motion_speed(D_005368D0.f7C, 1.0f);
+        demo_chr_set_motion_speed(D_005368D0.f7C, PER_FRAME(1.0f));
         func_0018F720(D_005368D0.f7C, D_004F7A40, 1.0f);
         demo_chr_set_trs(D_005368D0.f7C, vec_set(56.0f, 0.0f, -78.26f, 1.0f));
         demo_chr_set_scl(D_005368D0.f7C, vec_set(1.0f, 1.0f, 1.0f, 1.0f));

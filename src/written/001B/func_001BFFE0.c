@@ -37,11 +37,11 @@ void func_001BFFE0(void) {
     }
     start = func_001C9F90();
     if (!start) {
-        fade_start(0, BY_VERSION(100, 30), vec_words(1, start, start, start));
+        fade_start(0, EUROPE(BY_VERSION(100, 30), 25), vec_words(1, start, start, start));
         background_color_set(0, 0, 0, 0);
     }
     if (func_001C9F90() == 1) {
-        f32 t = float_clamp(D_0054A8D0.frame * BY_VERSION(0.010101011f, 0.03448276f), 0.0f, 1.0f);
+        f32 t = float_clamp(D_0054A8D0.frame * EUROPE(BY_VERSION(0.010101011f, 0.03448276f), 1.0f / 24.0f), 0.0f, 1.0f);
         pcm_set_volume_scaled(D_003E06B0[0], 1.0f - t);
         if (D_0054A8D0.unk24) {
             /* Preserve the timing of the fade read. */

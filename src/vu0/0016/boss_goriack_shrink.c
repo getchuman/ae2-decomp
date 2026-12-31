@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "boss/boss_goriack.h"
+#include "version.h"
 
 void boss_override_texture(s32, s128, s128);
 void func_001378D8(s32);
@@ -23,7 +24,7 @@ void boss_goriack_shrink(s32 arg0, BossGoriack *self) {
         M2C_FIELD((s32) self, s32 *, 8)++;
         break;
     case 1:
-        self->unk5BC -= 0.02f;
+        self->unk5BC -= PER_FRAME(0.02f);
         func_001384F8(p, vec_set(self->unk5BC, self->unk5BC, self->unk5BC, 0.0f));
         boss_turn(p, 15.0f);
         if (self->unk5BC <= 0.8f) {

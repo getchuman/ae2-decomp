@@ -6,6 +6,7 @@
 #include "matrix_stack.h"
 #include "messages.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -157,7 +158,7 @@ void player_getyou_step_net(Player *self) {
                         player_getyou_name_start(self, target->name);
                     }
                 }
-                if (self->unkA60 < 0x1E && self->unkA6C - 1.0f <= self->frame) {
+                if (self->unkA60 < 0x1E && self->unkA6C - EUROPE(1.0f, 1.5f) <= self->frame) {
                     self->unkA64 = 0x46;
                     self->frame = self->unkA6C;
                     self->hit_place.v = self->unkBB0.v;

@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "messages.h"
 #include "game.h"
+#include "version.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -219,7 +220,7 @@ void shot_rccar_step(Board *self) {
             }
         }
         {
-            f32 limit = D_004D1A50[level].speed;
+            f32 limit = PER_FRAME(D_004D1A50[level].speed);
             s128 flat = vec_with_y(speed.v, 0.0f);
             s32 period;
 

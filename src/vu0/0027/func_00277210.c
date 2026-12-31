@@ -16,6 +16,7 @@ s32 player_attack_next_number(void);
 extern s64 D_003E01C0[];
 extern f32 D_003E01F0[];
 #include "mmi.h"
+#include "version.h"
 static inline s32 is_slow0(s32 self) {
     f32 speed = vec_x(vec_length(vec_with_y(M2C_FIELD(self, s128 *, 0x8F0), 0.0f)));
     s32 slow = 0;
@@ -36,8 +37,8 @@ void func_00277210(s32 arg0) {
     box[0] = a;
     box[1] = b;
     if (state == 0) {
-        if (M2C_FIELD(self, s32 *, 0xFE4) < 0x38) {
-            M2C_FIELD(self, s32 *, 0xFE4) = 0x38;
+        if (M2C_FIELD(self, s32 *, 0xFE4) < FRAMES(0x38)) {
+            M2C_FIELD(self, s32 *, 0xFE4) = FRAMES(0x38);
         }
         if (M2C_FIELD(arg0, s32 *, 0xBC) == 0) {
             if (M2C_FIELD(self, s32 *, 0x510) != 0x9C) {

@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "player.h"
+#include "version.h"
 
 s128 sound_play(s32);
 void player_set_takeoff(s32, s32);
@@ -38,7 +39,7 @@ void player_somersault_update(Player *self) {
         sound_play(0x810);
     }
     if (self->air == 8) {
-        self->jump_speed.f[1] += -0x1.999998p-4f;
+        self->jump_speed.f[1] += -EUROPE(0x1.999998p-4f, 0x1.0a3d6ep-3f);
     }
     self->speed.v = self->jump_speed.v;
     if (self->ended != 0) {

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "version.h"
 
 void *pad_data(s32);
 void func_00259750(s32, s32);
@@ -38,7 +39,7 @@ void func_00259A40(s32 arg0) {
         func_00259750(arg0, 0x6B);
         break;
     case 0x6B:
-        if (temp_a2 >= 0x79) {
+        if (temp_a2 >= FRAMES(0x79)) {
             func_00259760(arg0, 6);
             return;
         }

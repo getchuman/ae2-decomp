@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "vec_random_xz.h"
 #include "matrix_axis.h"
+#include "version.h"
 void func_00191DB8(s128, s32);
 s32 effect_cont_new(s128, s128, s128, f32, s128);
 void effect_cont_free(s32, s32);
@@ -100,8 +101,8 @@ s32 minion_dead_tank(s32 obj) {
         return minion_next_step(obj);
     }
     frame = w->frame;
-    if (frame < 40) {
-        t = frame * 0.025f;
+    if (frame < FRAMES_DOWN(40)) {
+        t = frame * (1.0f / FRAMES_DOWN(40));
         if (t < 0.5f) {
             f32 v = (0.5f - t) * 2.0f;
             s128 offset, center;
@@ -132,7 +133,7 @@ s32 minion_dead_tank(s32 obj) {
             matrix_pop();
         }
         func_00208668(body);
-        if (w->frame == 20) {
+        if (w->frame == FRAMES_DOWN(20)) {
             pos = body_place(body);
             effect_make(D_00511C00, pos);
             sound_play_at(0x283, pos, 1.0f);
@@ -140,7 +141,7 @@ s32 minion_dead_tank(s32 obj) {
         w->frame++;
     } else {
         if (func_001E74E8(obj) > 0) return func_001E76C0(obj);
-        if (frame < 44) {
+        if (frame < FRAMES(44)) {
             matrix_push();
             matrix_identity();
             matrix_move(vec_scale(vec_random_xz(), 0.33f));

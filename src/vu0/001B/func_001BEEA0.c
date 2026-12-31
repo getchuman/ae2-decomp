@@ -20,7 +20,7 @@ void func_001BEEA0(void) {
     Sprite *sprite;
     s32 a;
 
-    if (fade->time >= BY_VERSION(0x50, 0xE6)) {
+    if (fade->time >= FRAMES(BY_VERSION(0x50, 0xE6))) {
         a = float_cos((f32) ((fade->time * 7 + 0xA0) % 0x168) * 3.1415926f * 0.0055555553f - 1.5707963f) * 54.0f + 74.0f;
         a = a * fade->alpha;
         sprite = sprite_new(0);
@@ -33,8 +33,8 @@ void func_001BEEA0(void) {
         sprite->unk82 = 0;
         sprite->unk84 = 0x1010;
         sprite->unk86 = 0x210;
-        sprite->unk30 = vec_set(0.5f, 0.07142857f, 0.0f, 0.0f);
-        sprite->unk10 = vec_set(0.5f, BY_VERSION(0.66964281f, 0.6428571f), 0.0f, 0.0f);
+        sprite->unk30 = vec_set(0.5f, (32.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
+        sprite->unk10 = vec_set(0.5f, US_ONLY(0.66964281f, 0.6428571f), 0.0f, 0.0f);
     }
 }
 

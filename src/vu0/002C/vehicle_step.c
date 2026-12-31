@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -160,7 +161,7 @@ void vehicle_step(Vehicle *p) {
     }
     if (p->unk564 > 0) {
         p->unk564--;
-        p->unk580 = 8;
+        p->unk580 = FRAMES(8);
     }
     if (p->hit != 0) {
         p->unk568 += 7;
@@ -169,7 +170,7 @@ void vehicle_step(Vehicle *p) {
             effect_make_turned(D_0051FCD0, p->place, (s128) 0, 0.7f);
             sound_play(0x894);
         }
-        if (p->unk568 >= 0x32) {
+        if (p->unk568 >= FRAMES(0x32)) {
             vehicle_repair(p, 2);
             p->unk568 = 0;
             p->unk56C = 0;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/bs_specring.h"
@@ -36,7 +37,7 @@ s128 bs_specring_create(s32 arg0, s128 arg1) {
     self->height = low_float((setting_value(NAME("height"))));
     self->fallSpd = low_float((setting_value(NAME("fallSpd"))));
     self->shrinkSpd = low_float((setting_value(NAME("shrinkSpd"))));
-    self->shrinkWait = low_word(setting_value(NAME("shrinkWait")));
+    self->shrinkWait = FRAMES(low_word(setting_value(NAME("shrinkWait"))));
     boss_settings_close(temp_s0);
     self->unk75C = (f32) self->rad;
     self->unk760 = (f32) 2.8f;

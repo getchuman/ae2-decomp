@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -43,7 +44,7 @@ void boss_pink_step_common(s32 arg0, BossPink *self) {
 
     }
 
-    if ((func_0013E1A0((s32) self + 0x47C) != 0) && (((u32) D_003B20A0.frame % 5U) == 0)) {
+    if ((func_0013E1A0((s32) self + 0x47C) != 0) && (((u32) D_003B20A0.frame % FRAMES(5)) == 0)) {
         effect_make(M2C_FIELD((void *)D_004EF400, s128 *, 0), vec_add(player_place(), vec_set(0.0f, 13.9999991f, 0.0f, 1.0f)));
     }
     if (self->unk4C4 != 0) {

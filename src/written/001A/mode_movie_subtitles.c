@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 
 typedef struct {
     s128 name;
@@ -26,10 +27,10 @@ void mode_movie_subtitles(s32 frame) {
     if (D_00534830 && D_003E06A1[0]) {
         count = D_00534830->count;
         for (i = 0; i < count; i++) {
-            if (D_00534830->events[i].start == frame) {
+            if (FRAMES(D_00534830->events[i].start) == frame) {
                 func_00194220(D_00534830->events[i].name, 0.5f, 0.7374999523162842f);
                 func_00194AB0(D_00534830->events[i].name);
-            } else if (D_00534830->events[i].stop == frame) {
+            } else if (FRAMES(D_00534830->events[i].stop) == frame) {
                 func_001945A0(D_00534830->events[i].name);
             }
         }

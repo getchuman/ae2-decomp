@@ -98,7 +98,7 @@ void func_003376D0(s32 arg0, Goal *self) {
         break;
     case 5:
         kind = 0;
-        self->unk3E8 = 180;
+        self->unk3E8 = FRAMES(180);
         switch (self->unk3E4) {
         case 3:
             if (D_003E0660.unk10 == 0 && D_00535B60 < 2) {

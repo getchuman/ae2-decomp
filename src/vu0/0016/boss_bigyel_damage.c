@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "boss/boss_bigyel.h"
+#include "version.h"
 
 void boss_sound_play(s32, s32);
 s16 boss_sound_stop(s32);
@@ -41,7 +42,7 @@ void boss_bigyel_damage(s64 arg0, BossBigyel *self) {
             var_v0 = 3;
             self->unk8 = var_v0;
         }
-        self->unkC = 0x3C;
+        self->unkC = FRAMES(0x3C);
         return;
     case 1:
         temp_v0 = self->unkC - 1;

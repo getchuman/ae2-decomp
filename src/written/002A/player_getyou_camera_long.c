@@ -3,6 +3,7 @@
 #include "float_minmax.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 void func_00192E70(s32);
 void func_0019D620(s32);
@@ -105,7 +106,7 @@ void player_getyou_camera_long(Player *p) {
         D_00536688 = random_unit() * 31.999999f + 10.0f;
         D_005DFB40.v = D_005DFB30.v = camera_eye(-1);
         D_00536690 = random_unit();
-        D_0053668C = random_unit() * 0.3f + 0.6f;
+        D_0053668C = PER_FRAME(random_unit() * 0.3f + 0.6f);
         if (last) {
             D_0053668C = 0.9f;
         }

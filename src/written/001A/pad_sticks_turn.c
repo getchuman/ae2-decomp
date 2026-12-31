@@ -1,4 +1,5 @@
 #include "float_minmax.h"
+#include "version.h"
 
 typedef struct {
     f32 x, y;
@@ -128,7 +129,7 @@ void pad_sticks_turn(s32 index) {
             s->distance += move;
             s->turns++;
             if ((s->distance < 0 ? -s->distance : s->distance) >= 3) {
-                s->speed = 60.0f / s->frames;
+                s->speed = EUROPE(60.0f, 0x1.968886p+5f) / s->frames;
                 s->frames = 1;
                 s->cycles++;
                 s->distance = 0;

@@ -69,6 +69,7 @@ void func_001F1CC0(s32 arg0, s128 arg1, s128 arg2, f32 fparg0) {
     }
     if (var_v0 != 0) {
         temp_f12 = M2C_FIELD(temp_s5, f32 *, 0x120);
+        temp_f12 = PER_FRAME(temp_f12);
         func_001E8E18(arg0, temp_f12, temp_f12);
     } else {
 #ifdef VERSION_SCPS_15025
@@ -77,13 +78,13 @@ void func_001F1CC0(s32 arg0, s128 arg1, s128 arg2, f32 fparg0) {
         apart.v = vec_distance(temp_s3, arg2);
         func_001E8E30(arg0, apart.f[0] - fparg0, M2C_FIELD(temp_s5, f32 *, 0x124), M2C_FIELD(temp_s5, f32 *, 0x120));
 #else
-        func_001E8E30(arg0, vec_x(vec_distance(temp_s3, arg2)) - fparg0, M2C_FIELD(temp_s5, f32 *, 0x124), M2C_FIELD(temp_s5, f32 *, 0x120));
+        func_001E8E30(arg0, vec_x(vec_distance(temp_s3, arg2)) - fparg0, PER_FRAME(M2C_FIELD(temp_s5, f32 *, 0x124)), PER_FRAME(M2C_FIELD(temp_s5, f32 *, 0x120)));
 #endif
     }
-    func_001E8F70(arg0, var_f20, M2C_FIELD(temp_s5, f32 *, 0x128), M2C_FIELD(temp_s5, f32 *, 0x12C));
+    func_001E8F70(arg0, var_f20, PER_FRAME(M2C_FIELD(temp_s5, f32 *, 0x128)), PER_FRAME(M2C_FIELD(temp_s5, f32 *, 0x12C)));
     if (minion_flags(arg0) & 4) {
         func_001E7508(arg0, 0.0f);
         return;
     }
-    func_001E8ED0(arg0, low_float(prot3w(temp_s0)), M2C_FIELD(temp_s5, f32 *, 0x124) * 0.5f, M2C_FIELD(temp_s5, f32 *, 0x120) * 0.5f);
+    func_001E8ED0(arg0, low_float(prot3w(temp_s0)), PER_FRAME(M2C_FIELD(temp_s5, f32 *, 0x124) * 0.5f), PER_FRAME(M2C_FIELD(temp_s5, f32 *, 0x120) * 0.5f));
 }

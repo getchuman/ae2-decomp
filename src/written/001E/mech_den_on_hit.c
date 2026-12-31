@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "vu0.h"
+#include "version.h"
 
 s32 player_attack_number(void);
 s128 body_place(s32);
@@ -44,9 +45,9 @@ s32 mech_den_on_hit(s32 unused, Target *p)
     } else {
         p->direction = vec_normalize_xz(direction);
     }
-    p->cooldown = 24;
+    p->cooldown = FRAMES(24);
     if (kind == 8) {
-        p->timer = 240;
+        p->timer = FRAMES(240);
     } else {
         func_00359570((s32)p->state, 2);
         p->timer = 0;

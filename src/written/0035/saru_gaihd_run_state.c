@@ -3,6 +3,7 @@
 #include "script_stack.h"
 #include "vu0.h"
 #include "game.h"
+#include "version.h"
 
 /* Matching device: an enum is a type of its own, so its fields do not overlap the counters of the script stack. */
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
@@ -120,9 +121,9 @@ void saru_gaihd_run_state(Object *self, Model *model) {
             func_00185FF8(self, 0, 0x24A6);
             way = vec_normalize(vec_with_y(vec_sub(player, self->position), 0.0f));
             if (vec_x(vec_dot(way, self->direction)) > 0.0f) {
-                self->direction = func_00184640(way, self->direction, settings->turn);
+                self->direction = func_00184640(way, self->direction, PER_FRAME(settings->turn));
             }
-            self->velocity = vec_scale(vec_normalize(self->direction), settings->speed);
+            self->velocity = vec_scale(vec_normalize(self->direction), PER_FRAME(settings->speed));
             wanted = vec_add(self->position, self->velocity);
             next = func_00184D78(self->unk721C, self->position, wanted, &stop, &self->unk721C);
             if (same_xyz(next, wanted)) {

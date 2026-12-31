@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "boss/boss_bigyel.h"
+#include "version.h"
 
 s128 func_0013C678(s32, s128);
 s128 func_0013C698(s32, s128);
@@ -27,7 +28,7 @@ void func_00168C68(BossBigyel *self) {
         temp_s2 = func_00168928(temp_v0);
         temp_a1 = temp_s2;
         self->unkBDC = (f32) (self->unkBDC + -0.2f);
-        temp_s0 = vec_add(func_0013C678(temp_s3, temp_a1), vec_set(0.0f, self->unkBDC, 1.4f, 0.0f));
+        temp_s0 = vec_add(func_0013C678(temp_s3, temp_a1), vec_set(0.0f, PER_FRAME(self->unkBDC), 1.4f, 0.0f));
         func_0013C6D8(temp_s3, temp_s2, temp_s0);
         if (map_blocks_line(temp_s0, vec_add(temp_s0, pcpyld_0b(pextlw_a0(-10.0f)))) != 0) {
             self->unkBDC = 2.0f;

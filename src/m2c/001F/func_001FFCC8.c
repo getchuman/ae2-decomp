@@ -9,6 +9,7 @@ s32 func_001FFCC8(s32 arg0, f32 fparg0) {
     s32 var_s1;
     void *temp_s0;
     void *temp_v1;
+    void *before;
     void *temp_v1_2;
     void *temp_v1_3;
     void *temp_v1_4;
@@ -40,9 +41,20 @@ block_7:
     func_001FF7A0(arg0);
     goto block_19;
 block_8:
+#ifdef VERSION_SCES_50885
+    before = M2C_FIELD(temp_v1, void **, 0x50);
+    if (M2C_FIELD(before, s32 *, 0x50) != 0) {
+        if (!((f32) M2C_FIELD(before, s32 *, 0x48) < temp_f3)) {
+            goto block_19;
+        }
+    } else if (!((f32) M2C_FIELD(before, s32 *, 0x48) - 0.0078f < temp_f3)) {
+        goto block_19;
+    }
+#else
     if (!((f32) M2C_FIELD(M2C_FIELD(temp_v1, void **, 0x50), s32 *, 0x48) < temp_f3)) {
         goto block_19;
     }
+#endif
     do {
         temp_v1_3 = M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x170), void **, 0x50);
         if (M2C_FIELD(temp_v1_3, s32 *, 0x50) != 0) {

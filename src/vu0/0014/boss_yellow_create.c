@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "setting_entries.h"
 #include "boss/boss_yellow.h"
+#include "version.h"
 
 void boss_common_create(s32, s32, s128, s128);
 void func_00137820(s32);
@@ -34,16 +35,15 @@ s128 boss_yellow_create(s32 arg0, s128 arg1) {
     s32 sp0;
     BossYellow *self;
     s32 temp_s1;
-    s32 temp_s1_2;
     s32 temp_v0;
 
     sp0 = arg0;
     self = (BossYellow *) object_work(arg0, 0x5E0);
     temp_s1 = boss_settings_open(NAME("yellow_param"));
-    self->atkTimer0 = low_word(setting_value(NAME("atkTimer0")));
-    self->atkTimer1 = low_word(setting_value(NAME("atkTimer1")));
-    self->atkTimer2 = low_word(setting_value(NAME("atkTimer2")));
-    self->atkTimer3 = low_word(setting_value(NAME("atkTimer3")));
+    self->atkTimer0 = FRAMES(low_word(setting_value(NAME("atkTimer0"))));
+    self->atkTimer1 = FRAMES(low_word(setting_value(NAME("atkTimer1"))));
+    self->atkTimer2 = FRAMES(low_word(setting_value(NAME("atkTimer2"))));
+    self->atkTimer3 = FRAMES(low_word(setting_value(NAME("atkTimer3"))));
     self->atkDmgCnt0 = low_word(setting_value(NAME("atkDmgCnt0")));
     self->atkDmgCnt1 = low_word(setting_value(NAME("atkDmgCnt1")));
     self->atkDmgCnt2 = low_word(setting_value(NAME("atkDmgCnt2")));
@@ -54,11 +54,11 @@ s128 boss_yellow_create(s32 arg0, s128 arg1) {
     self->camTeppouRad = low_float((setting_value(NAME("camTeppouRad"))));
     self->camTeppouHi = low_float((setting_value(NAME("camTeppouHi"))));
     self->searchDist = low_float((setting_value(NAME("searchDist"))));
-    self->idleTime = low_word(setting_value(NAME("idleTime")));
+    self->idleTime = FRAMES(low_word(setting_value(NAME("idleTime"))));
     self->walkSpd = low_float((setting_value(NAME("walkSpd"))));
     self->walkDist = low_float((setting_value(NAME("walkDist"))));
     self->dashSpd = low_float((setting_value(NAME("dashSpd"))));
-    self->dashTime = low_word(setting_value(NAME("dashTime")));
+    self->dashTime = FRAMES(low_word(setting_value(NAME("dashTime"))));
     self->pushDist = low_float((setting_value(NAME("pushDist"))));
     self->pushPow = low_float((setting_value(NAME("pushPow"))));
     self->pushBrk = low_float((setting_value(NAME("pushBrk"))));
@@ -68,15 +68,15 @@ s128 boss_yellow_create(s32 arg0, s128 arg1) {
     self->atkDropAcc = low_float((setting_value(NAME("atkDropAcc"))));
     self->atkDashSpd = low_float((setting_value(NAME("atkDashSpd"))));
     self->atkDashUp = low_float((setting_value(NAME("atkDashUp"))));
-    self->atkFuraTime = low_word(setting_value(NAME("atkFuraTime")));
+    self->atkFuraTime = FRAMES(low_word(setting_value(NAME("atkFuraTime"))));
     self->cntJumpHi = low_float((setting_value(NAME("cntJumpHi"))));
     self->cntJumpSpd = low_float((setting_value(NAME("cntJumpSpd"))));
     self->wavRad = low_float((setting_value(NAME("wavRad"))));
     self->wavWidth = low_float((setting_value(NAME("wavWidth"))));
     self->wavSpd = low_float((setting_value(NAME("wavSpd"))));
-    self->quakeTime = low_word(setting_value(NAME("quakeTime")));
-    self->junkTimeMin = low_word(setting_value(NAME("junkTimeMin")));
-    self->junkTimeMax = low_word(setting_value(NAME("junkTimeMax")));
+    self->quakeTime = FRAMES(low_word(setting_value(NAME("quakeTime"))));
+    self->junkTimeMin = FRAMES(low_word(setting_value(NAME("junkTimeMin"))));
+    self->junkTimeMax = FRAMES(low_word(setting_value(NAME("junkTimeMax"))));
     self->junkSpd = low_float((setting_value(NAME("junkSpd"))));
     self->junkGrav = low_float((setting_value(NAME("junkGrav"))));
     self->junkSize = low_float((setting_value(NAME("junkSize"))));
@@ -153,7 +153,7 @@ s128 boss_yellow_create(s32 arg0, s128 arg1) {
     self->unk388 = 0x27A7;
     self->unk38C = 0x2661;
     self->unk390 = 0x2662;
-    temp_s1_2 = boss_motion_speeds_open(NAME("motion_speed"));
+    temp_s1 = boss_motion_speeds_open(NAME("motion_speed"));
     self->speed_bs_yel_taiki1 = low_float(setting_value(NAME("bs_yel_taiki1")));
     self->speed_bs_yel_taiki3 = low_float((setting_value(NAME("bs_yel_taiki3"))));
     self->speed_bs_yel_taiki4 = low_float((setting_value(NAME("bs_yel_taiki4"))));
@@ -182,7 +182,7 @@ s128 boss_yellow_create(s32 arg0, s128 arg1) {
     self->speed_bs_yel_taiki1_2E4 = low_float((setting_value(NAME("bs_yel_taiki1"))));
     self->speed_bs_yel_taiki1_2E8 = low_float((setting_value(NAME("bs_yel_taiki1"))));
     self->speed_bs_yel_banana1 = low_float((setting_value(NAME("bs_yel_banana1"))));
-    boss_settings_close(temp_s1_2);
+    boss_settings_close(temp_s1);
     temp_v0 = heap_alloc(0x21D0, (s32) (void *)D_004EE890, D_0053479C);
     self->unk0 = temp_v0;
     boss_common_create(temp_v0, sp0, D_004EE8A0.value, D_004EE8B0.value);

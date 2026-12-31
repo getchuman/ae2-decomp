@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "boss/boss_blue.h"
+#include "version.h"
 
 s32 func_0013DF20(s32, s128, s32);
 s32 func_001429D0(s128);
@@ -17,7 +18,7 @@ void func_00144280(BossBlue *self) {
             n -= 8;
         }
         func_0013DF20((s32) self + 0x588, func_00142B98(n & ~1), 1);
-        self->unk4BC = 0x1F4;
+        self->unk4BC = FRAMES(0x1F4);
     }
     if (self->unk4BC > 0) {
         self->unk4BC--;

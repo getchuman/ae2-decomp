@@ -4,6 +4,7 @@
 
 #include "vu0.h"
 #include "boss/bs_pink_hart.h"
+#include "version.h"
 void boss_sound_play(s32, s32);
 s128 boss_place(s32);
 s32 func_0013A8C0(s32, s128, f32);
@@ -94,7 +95,7 @@ s128 bs_pink_hart_step(s32 arg0) {
             bs_pink_hart_accelerate((void *) self);
             break;
         }
-        if (((s32) self->unk320 % 180) == 0) {
+        if (((s32) self->unk320 % FRAMES(180)) == 0) {
             sound_play_at(self->unk2A0, self->unk310, 1.0f);
         }
         if (vec_x(vec_distance((s128) 0, self->unk2E0)) > 400.0f) {

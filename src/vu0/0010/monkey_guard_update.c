@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "version.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -119,7 +120,7 @@ s32 monkey_guard_update(s32 self, s32 events) {
             monkey_task_set_step(self, 4);
             return monkey_guard_update(self, events);
         }
-        if (throw->time == throw->part - 6 && vec_is_nonzero(throw->speed)) {
+        if (throw->time == throw->part - FRAMES(6) && vec_is_nonzero(throw->speed)) {
             func_00207C48(mover, throw->speed);
         }
         throw->time--;

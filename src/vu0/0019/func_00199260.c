@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "globals/D_0053C078.h"
 #include "game.h"
+#include "version.h"
 
 s32 player_ammo_kind(void);
 s32 player_gadget(void);
@@ -54,7 +55,7 @@ void func_00199260(void) {
     times = &D_0053C078.unk28;
     for (i = 0; i < 3; i++) {
         f32 x = left;
-        f32 y = i * 0.075892851f + 0.385f;
+        f32 y = i * (34.0f / SCREEN_HEIGHT) + 0.385f;
         s32 blend = 0x44;
         s32 *kind = &D_003DCFD0[i];
         s32 count = ammo_count(*kind);
@@ -87,7 +88,7 @@ void func_00199260(void) {
         sprite->unk70 = blend;
         set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, grey));
         ((VecUnion *)&sprite->unk10)->v = vec_set(x, y, 0.0f, 0.0f);
-        ((VecUnion *)&sprite->unk30)->v = vec_set(0.15625f, 0.07366071f, 0.0f, 0.0f);
+        ((VecUnion *)&sprite->unk30)->v = vec_set(0.15625f, (33.0f / SCREEN_HEIGHT), 0.0f, 0.0f);
         if (i == 0) {
             sprintf(text, D_00534668);
         } else {

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "version.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
@@ -63,10 +64,10 @@ void func_0016FEC8(s32 arg) {
             g = &D_003B20A0;
 
             tick = g->frame;
-            if (((u32) tick % 60U) == 0) {
+            if (((u32) tick % FRAMES(60)) == 0) {
                 effect_make_turned(M2C_FIELD((void *)D_004F5430, s128 *, 0), bs_place(part), vec_with_z((s128) 0, one), one);
             }
-            if ((g->frame % 30U) == 0) {
+            if ((g->frame % FRAMES(30)) == 0) {
                 sound_play(M2C_FIELD(state, s32 *, 0x598));
             }
         }

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "game.h"
+#include "futsaru_records.h"
 
 void func_002E1750(void);
 void func_00320248(void);
@@ -28,7 +29,7 @@ typedef struct {
     s32 fBC, fC0, fC4, fC8;
     u8 m[0x10];
     s32 mode;
-    u8 r[0x2AF30];
+    u8 r[AFTER_RECORDS(0x2AF30)];
     u8 list[0x90];
     s32 dirty;
 } Work;

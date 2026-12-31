@@ -5,6 +5,7 @@
 #include "script_stack.h"
 #include "matrix_stack.h"
 #include "float_minmax.h"
+#include "version.h"
 
 Sprite *sprite_new(s32);
 f32 float_cos(f32);
@@ -35,14 +36,18 @@ static inline s128 color_with_alpha(s128 v, f32 w) {
     return pcpyld(high, v);
 }
 
-/* set_part for a frame of an animation. matching device: y is calculated before the first store. */
-static inline void set_frame(Sprite *sprite, s32 x, s32 y, s32 width, s32 height) {
-    s32 top = y << 4;
-
+/* set_part with y already in sixteenths of a pixel. */
+static inline void set_row(Sprite *sprite, u16 x, s32 row, u16 width, u16 height) {
     sprite->unk80 = x << 4;
-    sprite->unk82 = top;
+    sprite->unk82 = row;
     sprite->unk84 = width << 4;
     sprite->unk86 = height << 4;
+}
+
+/* A number field of a sprite, set as set_vector sets a vector. matching device: written as plain stores, the European version keeps one more
+   number in a register. */
+static inline void set_float(f32 *to, f32 v) {
+    *to = v;
 }
 
 /* matching device: the same as VEC, but as a function, which costs the compiler other temporary registers. */
@@ -173,7 +178,7 @@ void aim_draw(s32 kind, s128 place, s32 number, s32 blinks, s32 locked) {
             set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, wave * 40.0f + 64.0f));
             set_part(sprite, 48, 0, 48, 48);
             VEC(sprite->unk10) = vec_set(x, y, 0.0f, 0.0f);
-            VEC(sprite->unk30) = vec_set(big * 0.07f, big * 0.079999984f, 0.0f, 0.0f);
+            VEC(sprite->unk30) = vec_set(big * 0.07f, big * EUROPE(0.079999984f, 0.07f), 0.0f, 0.0f);
             VEC(sprite->unk50) = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         }
     } else {
@@ -212,17 +217,19 @@ void aim_draw(s32 kind, s128 place, s32 number, s32 blinks, s32 locked) {
             }
             if (kind != 3) {
                 s32 frame = time + 1;
+                s32 row;
 
                 width = 0.02f;
                 height = 0.07f;
                 angle = 1.7453289e-05f;
+                row = frame << 4;
                 for (i = 0; i < 4; i++) {
                     for (k = -1; k < 2; k++) {
                         f32 left, top;
 
                         left = x;
                         if (i & 1) {
-                            left += k * D_003B20A0.width_ratio * (height * 0.875f);
+                            left += EUROPE(k * D_003B20A0.width_ratio * (height * 0.875f), k * height * D_003B20A0.width_ratio);
                         }
                         top = y;
                         if (!(i & 1)) {
@@ -232,13 +239,13 @@ void aim_draw(s32 kind, s128 place, s32 number, s32 blinks, s32 locked) {
                         sprite->unk8 = layer;
                         sprite->unk4 = 1;
                         sprite->unkC = picture;
-                        set_frame(sprite, 48, frame, 16, 28);
+                        set_row(sprite, 48, row, 16, 28);
                         set_vector(&sprite->unk10, vec_set(left, top, 0.0f, 0.0f));
                         set_colors(sprite, color1);
                         set_vector(&sprite->unk30, vec_set(width, height, 0.0f, 0.0f));
                         VEC(sprite->unk50) = vec_set(8.0f, 0.5f, 0.0f, 0.0f);
-                        sprite->unk88 = angle;
-                        sprite->unk8C = 0.0f;
+                        set_float(&sprite->unk88, angle);
+                        set_float(&sprite->unk8C, 0.0f);
                     }
                     angle += 1.57079602f;
                 }

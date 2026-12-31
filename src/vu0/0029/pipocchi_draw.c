@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "game.h"
+#include "version.h"
 void func_001B9B30(s128, f32, f32);
 void func_0026E450(void);
 void func_0026EBF8(s32);
@@ -51,7 +52,7 @@ void pipocchi_draw(s32 arg0) {
             return;
         }
     }
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
     if (!(D_003B20A0.pause & 0x8001))
 #endif
     {

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "point.h"
+#include "version.h"
 
 typedef struct {
     s32 unk0;
@@ -52,7 +53,7 @@ void func_0022DE98(Orbit *self) {
     Point way;
     Point turn;
 
-    if (++self->unk84 > 60 && func_0022DDB8(self) != 0) {
+    if (++self->unk84 > FRAMES(60) && func_0022DDB8(self) != 0) {
         return;
     }
     if (self->unk74 != self->unk70 || self->unk84 == 1) {

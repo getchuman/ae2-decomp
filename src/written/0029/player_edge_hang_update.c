@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "player.h"
+#include "version.h"
 
 s128 sound_play(s32);
 void player_set_motion(s32, s32, s32, s32, f32);
@@ -24,7 +25,7 @@ void player_edge_hang_update(Player *self) {
             along = 1.0f;
         }
         self->unk9DC++;
-        if (self->unk9D9 != 0 || active || (M2C_MEMBER((void *)D_003E01C0, s8 *, 0x34) != 0 && along < 0.0f && self->unk9DC >= 0x10)) {
+        if (self->unk9D9 != 0 || active || (M2C_MEMBER((void *)D_003E01C0, s8 *, 0x34) != 0 && along < 0.0f && self->unk9DC >= FRAMES(0x10))) {
             player_set_motion((s32) self, 0xC, 1, 0, 0.5f);
             self->state = 6;
             self->air = 12;

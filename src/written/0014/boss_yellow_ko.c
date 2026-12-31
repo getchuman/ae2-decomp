@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "boss/boss_yellow.h"
+#include "version.h"
 
 void func_001378D8(s32);
 void boss_sound_play(s32, s32);
@@ -95,7 +96,7 @@ void boss_yellow_ko(s32 arg0, BossYellow *self) {
         if (func_00139AC8(actor) != 0) {
             func_001490C0((s32) self, 0x1E);
             func_00148460(actor);
-            M2C_FIELD(timer, s32 *, 0) = 0xB4;
+            M2C_FIELD(timer, s32 *, 0) = FRAMES(0xB4);
             M2C_FIELD((s32) self, s32 *, 8)++;
             break;
         }

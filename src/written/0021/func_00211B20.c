@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "pair64.h"
+#include "version.h"
 
 s32 func_0018C860(s32, s32, s128);
 s32 channel_start(s32);
@@ -47,7 +48,7 @@ void func_00211B20(void *arg0) {
         func_0020F0F8((s32) arg0, 0x67);
         break;
     case 0x67:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8((s32) arg0, 0x69);
         }
         break;
@@ -64,7 +65,7 @@ void func_00211B20(void *arg0) {
         }
         break;
     case 0x6D:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             handle = mes_make(M2C_FIELD((void *)D_00513AA0, s128 *, 0), M2C_FIELD((void *)D_003EE250, s128 *, 0), M2C_FIELD((void *)D_003EE260, s128 *, 0));
             M2C_FIELD(arg0, Pair64 *, 0x30) = handle;
             WinSetPreProc((s32) (arg0 + 0x30), (s32) func_00210F50);

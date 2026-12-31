@@ -1,5 +1,6 @@
 #include "common.h"
 #include "globals/D_0053C050.h"
+#include "version.h"
 
 void func_00192EB0(f32);
 s32 cinema_bars_step(void);
@@ -36,8 +37,8 @@ static inline void quad_set(Quad *quad, u32 color, s16 left, s16 top, s16 right,
     quad->uv[3][0] = 0;
     quad->uv[3][1] = 0;
     quad->xy[0][0] = left;
-    quad->xy[1][0] = right;
     quad->xy[0][1] = top;
+    quad->xy[1][0] = right;
     quad->xy[1][1] = top;
     quad->xy[2][0] = left;
     quad->xy[2][1] = bottom;
@@ -53,7 +54,7 @@ void cinema_bars_draw(void) {
     sprite_list_set_blend(0x42, 0x44, 0x13);
     quad_set(&quad, color, 0, 0, 0x2000, 0x200);
     sprite_list_add_quad(&quad, 0x14);
-    quad_set(&quad, color, 0, 0x1C00, 0x2000, 0x1A00);
+    quad_set(&quad, color, 0, (SCREEN_HEIGHT * 16), 0x2000, EUROPE(0x1A00, 0x1E00));
     sprite_list_add_quad(&quad, 0x14);
 }
 

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "float_minmax.h"
+#include "futsaru_records.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -48,7 +49,7 @@ static inline s32 count_goal(s32 col, s32 row, s32 points, s32 most) {
     sound_play(0x1045);
     sound_play(0x1046);
     base = D_00535A80;
-    offset = col * 0x130 + row * 0x15790 + 0x153B0;
+    offset = col * 0x130 + row * AFTER_RECORD(0x15790) + AFTER_RECORD(0x153B0);
     member = member_at(base, offset);
     member->goals += points;
     if (member->goals >= 100) {
@@ -65,7 +66,7 @@ static inline void count_own_goal(s32 col, s32 row, s32 points, s32 most) {
     sound_play(0x1050);
     sound_play(0x2843);
     base = D_00535A80;
-    offset = col * 0x130 + row * 0x15790 + 0x153B0;
+    offset = col * 0x130 + row * AFTER_RECORD(0x15790) + AFTER_RECORD(0x153B0);
     member = member_at(base, offset);
     member->own_goals += points;
     if (member->own_goals >= 100) {

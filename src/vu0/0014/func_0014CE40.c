@@ -5,6 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 #include "boss/boss_pink.h"
+#include "version.h"
 void boss_sound_play(s32, s32);
 void func_00137CF8(s32, s128, s32, s32);
 void func_00137D80(s32);
@@ -53,10 +54,10 @@ void func_0014CE40(BossPink *self) {
         break;
     case 3:
         later = self->unkC;
-        if (later == 0 || later == 0x3C || later == 0x78 || later == 0xB4) {
+        if (later == 0 || later == FRAMES(0x3C) || later == FRAMES(0x78) || later == FRAMES(0xB4)) {
             func_0014DB20((s32) self, 2, random_below(2));
         }
-        if (tick((s32 *) ((s32) self + 0xC)) > 0xC8) {
+        if (tick((s32 *) ((s32) self + 0xC)) > FRAMES(0xC8)) {
             self->unkC = self->psychicTime2;
             self->unk8++;
         }

@@ -13,6 +13,10 @@ extern u16 D_00535560;
 extern Handle D_005194C0[];
 extern Handle D_005194D0[];
 extern Handle D_005C26F0[];
+#ifdef VERSION_SCES_50885
+void win_post(s32, s128, s128);
+extern s128 D_EN_0051A400;
+#endif
 
 void font_style_init(void) {
     if (D_00535560 == 0) {
@@ -30,6 +34,13 @@ void font_style_init(void) {
         WinSetRegularDrawKick((s32) &t, 0, 0);
         WinSetGroupName((s32) &t, D_005194E0);
     } else {
+#ifdef VERSION_SCES_50885
+        Handle *p = D_005C26F0;
+
+        window_exists((s32) p);
+        win_post((s32) p, D_EN_0051A400, 0);
+#else
         window_exists((s32) D_005C26F0);
+#endif
     }
 }

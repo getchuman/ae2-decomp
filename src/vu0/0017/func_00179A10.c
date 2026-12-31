@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "boss/boss_spector.h"
+#include "version.h"
 
 s128 bs_place(s32);
 void func_0013E710(s32, s128);
@@ -41,7 +42,7 @@ void func_00179A10(BossSpector *self) {
         } else {
             func_0013E920(temp_s2);
         }
-        if ((self->unkD18 % 10) == 0) {
+        if ((self->unkD18 % FRAMES(10)) == 0) {
             temp_s0 = vec_set((random_unit() * 10.0f) - 5.0f, (random_unit() * 20.0f) - 5.0f, (random_unit() * 10.0f) - 5.0f, 1.0f);
             effect_make(M2C_FIELD((void *)D_004F69B0, s128 *, 0), vec_add(bs_place(temp_s2), temp_s0));
             sound_play(0x8A4);

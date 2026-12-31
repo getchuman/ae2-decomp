@@ -62,7 +62,7 @@ void func_00260790(Menu *m) {
     s32 j;
     /* Matching device: keep s0 live across the flag tests so only the exit path restores it. */
     register s32 scratch __asm__("$16");
-#ifndef VERSION_SCPS_15025
+#if !defined(VERSION_SCPS_15025) && !defined(VERSION_SCES_50885)
     func_00224F48(3);
 #endif
     switch (m->state) {
@@ -72,7 +72,7 @@ void func_00260790(Menu *m) {
         if (m->frame == 1) {
             m->initial = D_003E0F44[0];
         }
-        if (m->frame < 31) break;
+        if (m->frame < FRAMES(31)) break;
         m->selected[0] = -1;
         m->selected[1] = -1;
         first = D_005D6090;

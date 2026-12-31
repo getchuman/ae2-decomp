@@ -55,7 +55,7 @@ void func_0020F858(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(arg0, 0x67);
         }
         break;
@@ -115,7 +115,7 @@ void func_0020FB70(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(arg0, 0x67);
         }
         break;
@@ -166,7 +166,7 @@ void func_0020FE20(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(arg0, 0x67);
         }
         break;
@@ -217,7 +217,7 @@ void func_002100E0(s32 arg0) {
 
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(arg0, 0x67);
         }
         break;
@@ -276,7 +276,7 @@ void func_00213938(s32 arg0) {
     M2C_FIELD(arg0, u32 *, 0x14)++;
     switch (M2C_FIELD(arg0, s32 *, 0xC)) {
     case 0x64:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x14) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES_DOWN(0x14)) {
             channel_stop(1);
             channel_close(1);
             func_0020F0F8(arg0, 0x65);
@@ -361,7 +361,7 @@ void func_00211E68(s32 item) {
         M2C_FIELD(item, s32 *, 0xC) = 0x67;
         break;
     case 0x67:
-        if (M2C_FIELD(item, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(item, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(item, 0x69);
         }
         break;
@@ -419,7 +419,7 @@ void func_00210390(void *arg0) {
         break;
     case 0x67:
         M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8((s32) arg0, 0x69);
         }
         break;
@@ -434,7 +434,7 @@ void func_00210390(void *arg0) {
         break;
     case 0x6B:
         M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8((s32) arg0, 0x6D);
         }
         break;
@@ -450,7 +450,7 @@ void func_00210390(void *arg0) {
         }
         break;
     case 0x74:
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             handle = mes_make(M2C_FIELD((void *)D_005138E0, s128 *, 0), M2C_FIELD((void *)D_003EE0B0, s128 *, 0), M2C_FIELD((void *)D_003EE0C0, s128 *, 0));
             M2C_FIELD(arg0, Pair64 *, 0x30) = handle;
             mes_read_dvt((s32) (arg0 + 0x30), M2C_FIELD((void *)D_005138F0, s128 *, 0));
@@ -480,7 +480,7 @@ void func_00210390(void *arg0) {
         break;
     case 0x78:
         M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
-        if (M2C_FIELD(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_FIELD(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             dance_set_state((s32) arg0, 0x2725);
         }
         break;
@@ -519,7 +519,7 @@ void func_00212000(s32 arg0) {
         func_0020F0F8(arg0, 0x67);
         return;
     case 0x67:
-        if (M2C_MEMBER(arg0, s32 *, 0x10) == 0x3C) {
+        if (M2C_MEMBER(arg0, s32 *, 0x10) == FRAMES(0x3C)) {
             func_0020F0F8(arg0, 0x69);
         }
         break;
@@ -549,13 +549,13 @@ void func_00212000(s32 arg0) {
         func_0020F0F8(arg0, 0x6D);
         break;
     case 0x6D:
-        if (M2C_MEMBER(arg0, s32 *, 0x10) == 0x384) {
+        if (M2C_MEMBER(arg0, s32 *, 0x10) == FRAMES(0x384)) {
             activeSlot = arg0 + 0x30;
             if (window_exists(activeSlot) != 0) {
                 window_close(activeSlot);
             }
         }
-        if (M2C_MEMBER(arg0, s32 *, 0x10) >= 0x79) {
+        if (M2C_MEMBER(arg0, s32 *, 0x10) >= FRAMES(0x79)) {
             if (M2C_MEMBER(pad_data(0), s32 *, 0x60) == 1) {
                 func_00235410(vec_words(1, 0, 0, 0), (s128) 0);
                 func_0020F0F8(arg0, 0x6F);

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "version.h"
 
 int func_00318128(int, int);
 
@@ -96,7 +97,7 @@ void func_0031AB30(int side) {
         }
         S.pending = 1;
         G->sides[side].direction = 0;
-        S.timer = 120;
+        S.timer = FRAMES(120);
     }
     if (!(KEYS & 0xF000)) {
         held[0] = 0;

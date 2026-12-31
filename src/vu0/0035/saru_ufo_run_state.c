@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "game.h"
+#include "version.h"
 
 /* The names are guesses. */
 typedef struct Effect Effect;
@@ -269,7 +270,7 @@ void saru_ufo_run_state(Robot *self, Motion *motion) {
             work->pause--;
         }
         self->speed.v = vec_add(self->speed.v, self->push.v);
-        self->speed.v = vec_ease(self->speed.v, settings->speed);
+        self->speed.v = vec_ease(self->speed.v, PER_FRAME(settings->speed));
         func_001C8ED8((f32) D_003B20A0.frame * 0.1f);
         self->speed.f[0] += low_float(pcpyud_a0(circle())) * 0.04f;
         self->speed.f[1] += (low_float(prot3w(circle())) + 1.0f) * 0.02f;
@@ -324,10 +325,10 @@ void saru_ufo_run_state(Robot *self, Motion *motion) {
         player = player_first()->position;
         way = vec_sub(player, self->position.v);
         way = vec_normalize(vec_with_y(way, 0.0f));
-        if (here->chase > 60) {
+        if (here->chase > FRAMES(60)) {
             self->push.v = vec_limit(vec_add(self->push.v, way), 0.5f);
             self->speed.v = vec_add(self->speed.v, self->push.v);
-            self->speed.v = vec_limit(self->speed.v, settings->chaseSpeed);
+            self->speed.v = vec_limit(self->speed.v, PER_FRAME(settings->chaseSpeed));
         } else {
             self->speed.v = 0;
             self->push.v = 0;
@@ -352,7 +353,7 @@ void saru_ufo_run_state(Robot *self, Motion *motion) {
             here->pause = settings->pause;
             func_0035ED48(who);
             func_0035F178(self, 2);
-        } else if (here->chase > 60) {
+        } else if (here->chase > FRAMES(60)) {
             way = vec_normalize(vec_sub(player, self->position.v));
             if (vec_x(vec_dot(way, vec_with_y((s128) 0, -1.0f))) > 0.8f
                 && self->frames > 30) {

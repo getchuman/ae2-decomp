@@ -2,6 +2,8 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "float_minmax.h"
+#include "version.h"
 
 void func_001AD330(void *, s128, u32, s32);
 void func_0026D988(s32);
@@ -27,15 +29,15 @@ s128 shot_make(s128 arg0, s128 arg1, s128 arg2, s32 arg3, s128 arg4) {
     }
     func_001AD330((void *)temp_v0, M2C_FIELD((void *)D_0051E4C0, s128 *, 0), temp_v0, (s32) shot_message);
     one = 1;
+    M2C_FIELD(temp_v0, s32 *, 0x3C) = one;
     M2C_FIELD(temp_v0, volatile s8 *, 0x218) = one;
     M2C_FIELD(temp_v0, s32 *, 0x210) = arg3;
-    temp_a1 = (s32) (low_float(arg4));
+    temp_a1 = EUROPE((s32) low_float(arg4), int_max((s32) (low_float(arg4) * 0.8333334f), 0));
     temp_f1 = low_float((prot3w(arg4)));
     M2C_FIELD(temp_v0, s32 *, 0x314) = -1;
-    M2C_FIELD(temp_v0, f32 *, 0x2E8) = temp_f1;
-    M2C_FIELD(temp_v0, volatile s32 *, 0x3C) = one;
     M2C_FIELD(temp_v0, s32 *, 0x2E4) = temp_a1;
     M2C_FIELD(temp_v0, s32 *, 0x2E0) = temp_a1;
+    M2C_FIELD(temp_v0, f32 *, 0x2E8) = temp_f1;
     M2C_FIELD(temp_v0, f32 *, 0x2F0) = 1.0f;
     M2C_FIELD(temp_v0, s32 *, 0x2F4) = 0;
     M2C_FIELD(temp_v0, s32 *, 0x2F8) = 0;

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "gs_packet.h"
+#include "version.h"
 extern u8 D_005E7FB0[];
 void texture_load(s32);
 s32 packet_open_direct(s32);
@@ -45,13 +46,13 @@ void texture_draw_screen(s32 arg0) {
     p->f[1] = 1.0f;
     p->l[1] = 1;
     p++;
-    p->l[0] = 0x72007000;
+    p->l[0] = SCREEN_TOP << 16 | 0x7000;
     p->l[1] = 5;
     p++;
     p->l[0] = ((s64) y << 20) | ((s64) x << 4);
     p->l[1] = 3;
     p++;
-    p->l[0] = (((s64) y + 0x720) << 20) | (((s64) x + 0x700) << 4) | -0x100000000LL;
+    p->l[0] = (((s64) y + (2048 - SCREEN_HEIGHT / 2)) << 20) | (((s64) x + 0x700) << 4) | -0x100000000LL;
     p->l[1] = 5;
     p++;
     packet_close((s32) p, 1);

@@ -95,8 +95,8 @@ s32 monkey_alert_update(s32 self, s32 events) {
         return 2;
     }
     if (step == 0) {
-        if (monkey_task_has_child(self) == 0 && turn->unk4 != 0 && BY_VERSION(!is_late(), 1)) {
-            monkey_anim(self, body->unk30, param->unk15C, 0);
+        if (monkey_task_has_child(self) == 0 && turn->unk4 != 0 && US_ONLY(!is_late(), 1)) {
+            monkey_anim(self, body->unk30, FRAMES_DOWN(param->unk15C), 0);
             func_001FECA0(owner, D_004E7340[0]);
             sound_play_at(0x1145, body_place(mover), 1.0f);
         }

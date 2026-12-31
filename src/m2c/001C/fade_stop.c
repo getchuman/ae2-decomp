@@ -10,6 +10,7 @@ void fade_stop(void) {
 
 #include "mmi.h"
 #include "game.h"
+#include "version.h"
 
 typedef struct {
     u8 pad[0x10];
@@ -84,7 +85,7 @@ s32 fade_update(void) {
         }
         D_003DD270[4] = 256.0f;
         scale *= 0.01f;
-        D_003DD270[5] = scale * 224.0f;
+        D_003DD270[5] = scale * (SCREEN_HEIGHT / 2);
         projection_update(0);
         func_00192E70(110);
         break;
