@@ -23,8 +23,8 @@ static inline void vec_zero(Vec *v) {
     v->w = v->z = v->y = v->x = 0.0f;
 }
 
-void func_00221A20(s32, s32);
-void *func_00223810(s32);
+void memory_clear(s32, s32);
+void *pad_data(s32);
 s32 func_00223828(s32);
 extern M2C_UNK D_003EE4F0[];
 extern s32 D_004C4580[];
@@ -33,7 +33,7 @@ extern s32 D_004CB498[];
 void *func_0024F758(void) {
     State *s = (State *) D_005D1180;
 
-    func_00221A20((s32) s, 0x100);
+    memory_clear((s32) s, 0x100);
     s->w0[0] = s->w0[1] = s->w0[2] = s->w0[3] = s->w0[4] = s->w0[5] = s->w0[6] = s->w0[7] = 0;
     s->w50[0] = s->w50[1] = 0;
     s->w40[0] = s->w40[1] = 0;
@@ -64,7 +64,7 @@ s32 func_0024F878(s32 arg0) {
 block_5:
     if (M2C_FIELD((void *)g_, s32 *, 0x130) == 0xE2A82) {
         if (D_004CB498[0] != 0) {
-            return func_00223810(arg0);
+            return pad_data(arg0);
         }
         return func_00223828(arg0);
     }

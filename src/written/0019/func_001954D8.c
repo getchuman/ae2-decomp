@@ -10,9 +10,9 @@ typedef struct {
 } State;
 
 extern s128 D_004F9880[];
-s32 func_0024A170(s128);
-s32 func_0024B240(void *, s128, s32, s128);
-s128 func_0024C608(s128 *);
+s32 window_is_none(s128);
+s32 WinPostMsg(void *, s128, s32, s128);
+s128 window_rect(s128 *);
 
 void func_001954D8(State *s, s32 value) {
     union {
@@ -22,12 +22,12 @@ void func_001954D8(State *s, s32 value) {
 
     s->time += 1.0f;
     s->frame++;
-    if (!func_0024A170(s->task)) {
+    if (!window_is_none(s->task)) {
         args.word[0] = (s32)s;
         args.word[1] = value;
         args.word[3] = 0;
         args.word[2] = 0;
-        func_0024B240(&s->task, D_004F9880[0], 6, args.vec);
-        s->result = func_0024C608(&s->task);
+        WinPostMsg(&s->task, D_004F9880[0], 6, args.vec);
+        s->result = window_rect(&s->task);
     }
 }

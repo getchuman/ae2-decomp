@@ -11,9 +11,9 @@ void func_002057D0(s32);
 void func_00205800(s32, s128);
 s32 func_00205BC0(s32, s32);
 s32 func_00206008(s32, s32);
-s128 func_00207D60(s32);
-s32 func_00208480(s32, s128);
-s32 func_002C3208(void);
+s128 body_place(s32);
+s32 body_set_motion(s32, s128);
+s32 player_first(void);
 
 static inline s32 sees(s32 self) {
     if (M2C_FIELD(self, s32 *, 0x10) == 0) {
@@ -25,13 +25,13 @@ static inline s32 sees(s32 self) {
 /* One step of the chase after the player; returns the next state, or 0 to stay. */
 s32 func_00205DC0(s32 self, s32 step) {
     void *chase = M2C_FIELD(self, void **, 0x78);
-    s32 player = func_002C3208();
+    s32 player = player_first();
     s32 model = M2C_FIELD(self, s32 *, 0x14);
-    s128 place = func_00207D60(model);
+    s128 place = body_place(model);
 
     M2C_FIELD(self, s32 *, 0x74) += step;
     if (M2C_FIELD(self, s32 *, 0x74) == 0) {
-        func_00208480(model, D_00554C20.unk40);
+        body_set_motion(model, D_00554C20.unk40);
         if (M2C_FIELD(self, s32 *, 0x20) == 0) {
             M2C_FIELD(self, s32 *, 0x20) = func_00192458(0x2553, place, 1.0f);
         }

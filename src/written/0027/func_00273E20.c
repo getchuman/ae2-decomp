@@ -3,13 +3,13 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
-#include "globals/D_004D08F0.h"
+#include "camera.h"
 
-f32 func_001A2D50(f32);
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
+f32 float_atan(f32);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, u64);
 void func_002710C8(s32, s32, s128);
-s32 func_002C3208(void);
-s32 func_002C3258(s32);
+s32 player_first(void);
+s32 player_get(s32);
 
 extern f32 D_003E0230[];
 extern M2C_UNK D_004D0A70[];
@@ -45,7 +45,7 @@ void func_00273E20(s32 arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
 
-    temp_s2 = func_002C3258(0);
+    temp_s2 = player_get(0);
     temp_s1 = M2C_MEMBER(arg0, s32 *, 0x70);
     if (M2C_MEMBER(arg0, s32 *, 0x60) != 2) {
         goto block_4;
@@ -53,7 +53,7 @@ void func_00273E20(s32 arg0) {
     if (M2C_MEMBER(arg0, s32 *, 0x5C) >= 4) {
         goto block_4;
     }
-    if (func_001D3CE0(M2C_MEMBER(arg0, s128 *, 0x150), M2C_MEMBER(arg0, s128 *, 0x160), (s128 *)&hit, (s128 *)&normal, 5, 0) == 0) {
+    if (map_hit_line(M2C_MEMBER(arg0, s128 *, 0x150), M2C_MEMBER(arg0, s128 *, 0x160), (s128 *)&hit, (s128 *)&normal, 5, 0) == 0) {
         goto block_4;
     }
     temp_f0 = *(f32 *) ((void *)D_004D0A70 + (int_min(M2C_MEMBER(arg0, s32 *, 0x5C), 3) * 4));
@@ -86,7 +86,7 @@ block_8:
     var_f1 = -1.5707963f;
     goto block_17;
 block_11:
-    var_f1 = func_001A2D50(temp_f21 / temp_f20);
+    var_f1 = float_atan(temp_f21 / temp_f20);
     if (!(temp_f20 < 0.0f)) {
         goto block_16;
     }
@@ -198,7 +198,7 @@ block_51:
     }
     var_f20 = (float_abs(M2C_MEMBER(arg0, f32 *, 0x68)) * 0.025f) + 0.975f;
 
-    if (M2C_MEMBER(arg0, s32 *, 0x64) != func_002C3208()) {
+    if (M2C_MEMBER(arg0, s32 *, 0x64) != player_first()) {
         goto block_63;
     }
     temp_f0_3 = M2C_MEMBER(arg0, f32 *, 0x68);

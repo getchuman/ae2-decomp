@@ -12,8 +12,8 @@ static inline void tell1(s32 who, s32 message, s128 value) {
 }
 typedef struct { u8 unk0[0x11D8]; void *who[24]; s32 on[24]; u8 pad[0x60]; s32 wait[24]; } T;
 
-s128 func_001DA888(s32);
-s32 func_001B7A88(s32, s128, f32);
+s128 object_position(s32);
+s32 sound_play_at(s32, s128, f32);
 s32 func_001DA978(s32);
 
 void func_001737F8(s32 arg0) {
@@ -24,7 +24,7 @@ void func_001737F8(s32 arg0) {
             tell1(func_001DA978((s32) ((T *) arg0)->who[i]), 0x36, (s128) 0);
             ((T *) arg0)->on[i] = 0;
             ((T *) arg0)->wait[i] = 30;
-            func_001B7A88(M2C_FIELD(arg0, s32 *, 0xA04), func_001DA888((s32) ((T *) arg0)->who[i]), 1.0f);
+            sound_play_at(M2C_FIELD(arg0, s32 *, 0xA04), object_position((s32) ((T *) arg0)->who[i]), 1.0f);
         }
     }
 }

@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_0017CAC8(s128, f32);
-s128 func_0017CB18(s128, f32);
+s128 vec_turn_y(s128, f32);
+s128 vec_turn_z(s128, f32);
 
 s128 func_0016A658(s32 arg0, s32 idx) {
     s128 t0;
@@ -15,8 +15,8 @@ s128 func_0016A658(s32 arg0, s32 idx) {
     s128 dir = vec_with_z((s128) 0, 1.0f);
     s128 point;
 
-    dir = func_0017CAC8(dir, a * 3.1415926f * 0.0055555553f);
-    dir = func_0017CB18(dir, b * 3.1415926f * 0.0055555553f);
+    dir = vec_turn_y(dir, a * 3.1415926f * 0.0055555553f);
+    dir = vec_turn_z(dir, b * 3.1415926f * 0.0055555553f);
     t0 = vec_scale(dir, radius);
     point = vec_add(M2C_FIELD(arg0, s128 *, 0), t0);
     M2C_FIELD(index * 0x10 + arg0, s128 *, 0x50) = point;

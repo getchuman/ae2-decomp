@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_001B79C0(s32);
-void func_003380C8(s32, s32, s128);
+s128 sound_play(s32);
+void object_set_param(s32, s32, s128);
 void func_0033C288(s32, s32, s32);
 extern M2C_UNK D_003E0B4E[];
 
@@ -18,9 +18,9 @@ void func_00337620(s32 arg0, s32 arg1) {
                 if (temp_a0 == 3) {
                     func_0033C288(0, 1, 1);
                 }
-                func_001B79C0(0x15);
+                sound_play(0x15);
             }
-            func_003380C8(arg0, 1, vec_with_word_x((s128) 0, 0));
+            object_set_param(arg0, 1, vec_with_word_x((s128) 0, 0));
         }
     }
 }

@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "gs_packet.h"
 s32 func_0019FA48(void);
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
 
 void func_00193238(s64 arg0) {
     s32 temp_s0;
@@ -27,7 +27,7 @@ void func_00193238(s64 arg0) {
     void *temp_v0_9;
 
     temp_s0 = func_0019FA48();
-    temp_v0 = (GsEntry *) func_001C87E8(0x11);
+    temp_v0 = (GsEntry *) packet_open_direct(0x11);
     temp_v0->l[0] = (s64) 0x1000000000008011LL;
     temp_v0->l[1] = 0xE;
     temp_v0++;
@@ -82,5 +82,5 @@ void func_00193238(s64 arg0) {
     temp_v0++;
     temp_v0->l[0] = (s32) 0x8E009000;
     temp_v0->l[1] = 5;
-    func_001C8658((s32) (temp_v0 + 0x1), 1);
+    packet_close((s32) (temp_v0 + 0x1), 1);
 }

@@ -2,15 +2,15 @@
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 #include "m2c_macros.h"
 s32 func_0019B6A0(void);
-s32 func_001B79C0(s32);
-s32 func_001B7A08(s32, s32, s32);
+s32 sound_play(s32);
+s32 sound_play_levels(s32, s32, s32);
 s32 func_001DA600(s32);
-s32 func_001DA650(s128);
+s32 object_find(s128);
 s32 func_001DA6F8(s32);
-void func_001DAC18(s32);
-void func_001DAC60(s32);
-void func_00200470(s32, f32);
-s32 func_00281290(s128, s128);
+void object_delete(s32);
+void object_remove(s32);
+void move_path_set_param(s32, f32);
+s32 effect_make(s128, s128);
 s32 func_00304CD8(s32, s32, s32);
 void func_003051B8(void);
 s32 func_003051C8(void);
@@ -56,12 +56,12 @@ void func_00304868(s32 arg0, s32 arg1) {
                 }
             } else if (func_00304CD8(arg1, -1, 1) != 0) {
                 D_00535B60 = 2;
-                func_001B7A08(0x280, 0x1000, 0x1000);
-                func_001B79C0(0x2060);
-                func_00281290(M2C_FIELD((void *)D_00522F70, s128 *, 0), M2C_FIELD(arg1, s128 *, 0));
+                sound_play_levels(0x280, 0x1000, 0x1000);
+                sound_play(0x2060);
+                effect_make(M2C_FIELD((void *)D_00522F70, s128 *, 0), M2C_FIELD(arg1, s128 *, 0));
                 D_003E08E8[0] = 0;
                 if (M2C_FIELD(arg1, E32 *, 0x458) == 0) {
-                    temp_v0_2 = func_001DA650(M2C_FIELD((void *)D_00522F80, s128 *, 0));
+                    temp_v0_2 = object_find(M2C_FIELD((void *)D_00522F80, s128 *, 0));
                     func_001DA600(temp_v0_2);
                     M2C_FIELD(arg1, E32 *, 0x458) = func_001DA6F8(temp_v0_2);
                     return;
@@ -72,17 +72,17 @@ void func_00304868(s32 arg0, s32 arg1) {
             temp_a0 = M2C_FIELD(arg1, E32 *, 0x458);
             M2C_FIELD(arg1, s32 *, 0x428) = 4;
             if (temp_a0 != 0) {
-                func_001DAC60(temp_a0);
-                func_001DAC18(M2C_FIELD(arg1, E32 *, 0x458));
+                object_remove(temp_a0);
+                object_delete(M2C_FIELD(arg1, E32 *, 0x458));
                 M2C_FIELD(arg1, E32 *, 0x458) = 0;
             }
             D_00535B60 = 4;
             return;
         case 9:
-            func_001B79C0(0x2061);
+            sound_play(0x2061);
             func_003051B8();
             M2C_FIELD(arg1, f32 *, 0xC4) = -1.0f;
-            func_00200470(M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, f32 *, 0xD4));
+            move_path_set_param(M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, f32 *, 0xD4));
             M2C_FIELD(arg1, s32 *, 0x3D0) = 4;
             return;
         case 12:
@@ -116,7 +116,7 @@ void func_00304868(s32 arg0, s32 arg1) {
     case 4:
         if ((M2C_FIELD(arg1, s32 *, 0x3D4) < 0) && (D_00535B60 == 5)) {
             D_00535B60 = 6;
-            func_001B79C0(0x2064);
+            sound_play(0x2064);
             M2C_FIELD(arg1, s32 *, 0x2CC) = (s32) (M2C_FIELD(arg1, s32 *, 0x2CC) | 1);
         }
         if (func_003051E8() != 0) {

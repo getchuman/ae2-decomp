@@ -15,7 +15,7 @@ extern void *func_00209468(s128, s128, s128, s128);
 extern s128 func_001C28D8(void *, s32, s32);
 extern void func_00207D48(void *, s32);
 extern void *func_00208750(void *, s128);
-extern void func_001E0C80(void *);
+extern void monkey_lamp_make(void *);
 extern void func_001E0D48(void *, s32);
 extern void func_001C2930(Actor *);
 
@@ -26,7 +26,7 @@ void func_001C29D8(Actor *a, s32 b, s32 c) {
     func_00207D48(a->model, 2);
     a->left = func_00208750(a->model, D_00501EB0[0]);
     a->right = func_00208750(a->model, D_00501EC0[0].v);
-    func_001E0C80(a->state);
+    monkey_lamp_make(a->state);
     func_001E0D48(a->state, 3);
     func_001C2930(a);
 }

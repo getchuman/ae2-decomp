@@ -4,8 +4,8 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
+#include "game.h"
 
-extern s32 D_003B20E4[];
 extern f32 D_0053569C;
 void func_001B2B10(s128);
 s128 func_001B28A8(s128, s128);
@@ -18,9 +18,9 @@ typedef struct {
     s128 vel;
 } Cam;
 
-f32 func_001A2C40(f32);
-s128 func_0026FCD8(s32, s128);
-s128 func_0026FD40(s32, s128);
+f32 float_cos(f32);
+s128 camera_set_eye(s32, s128);
+s128 camera_set_look(s32, s128);
 
 void func_002569C8(Cam *cam) {
     VecUnion u;
@@ -28,10 +28,10 @@ void func_002569C8(Cam *cam) {
     f32 t;
 
     ((AnyField *)&cam->pos)->v = vec_add(cam->pos, cam->vel);
-    func_0026FD40(cam->handle, cam->at);
-    t = (f32) D_003B20E4[0] * 1.2822826f;
-    func_001B2B10(func_001B28A8(vec_set(0.0f, 0.0f, 1.0f, 0.0f), vec_set(func_001A2C40(t), func_001A2C40(t - 1.5707963f), 0.0f, 0.0f)));
+    camera_set_look(cam->handle, cam->at);
+    t = (f32) (s32) D_003B20A0.frame * 1.2822826f;
+    func_001B2B10(func_001B28A8(vec_set(0.0f, 0.0f, 1.0f, 0.0f), vec_set(float_cos(t), float_cos(t - 1.5707963f), 0.0f, 0.0f)));
     mat_store_rotation(m);
     u.v = vec_scale(mat_apply(m, vec_with_length(vec_sub(cam->at, cam->pos), 1.0f)), D_0053569C);
-    func_0026FCD8(cam->handle, vec_add(cam->pos, u.v));
+    camera_set_eye(cam->handle, vec_add(cam->pos, u.v));
 }

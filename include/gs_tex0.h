@@ -4,7 +4,7 @@
 #include "common.h"
 
 /* The register TEX0 of the graphics chip: the place and format of a texture and of its palette. Copied as a whole and changed in the copy
-   (func_0034CB60, func_0034E428). */
+   (texture_upload_all, texture_add_plain). */
 typedef struct {
     u64 base : 14;
     u64 width : 6;

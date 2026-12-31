@@ -42,22 +42,22 @@ Handle WinAllocLocalMem(Handle, s32);
 State *WinGetLocalMem(Handle);
 s32 WinPostMsg(Handle *, s128, s32, s128);
 s32 WinProcDef(Handle *, s128, s32, s128);
-void func_00219790(State *);
-void func_002199C8(State *, s32);
+void mem_card_menu_update(State *);
+void mem_card_menu_set_state(State *, s32);
 void func_00220148(void);
 void *func_00224510(u32);
 Handle func_0022CC88(s128, s128, s128);
-void func_0022CDD8(Handle);
-void func_00238590(Handle *);
-s32 func_00249F10(Handle *);
-State *func_00249FA0(Handle, void *, s32, void *);
-void func_0024A138(Handle *);
-Handle func_0024A150(void);
-s32 func_0024B140(Handle *, void *, s128, s32, s32);
-void func_0026A560(Handle, s128);
-Handle func_0026B108(void *);
-void func_0026B2F8(Handle);
-void func_0026B3B8(Handle, s128);
+void common_sprite_kill(Handle);
+void window_close(Handle *);
+s32 window_exists(Handle *);
+State *win_memory_checked(Handle, void *, s32, void *);
+void window_clear(Handle *);
+Handle window_none(void);
+s32 win_message_id(Handle *, void *, s128, s32, s32);
+void sprite_window_set_color(Handle, s128);
+Handle sprite_window_make_picture(void *);
+void sprite_window_kill(Handle);
+void sprite_window_set_place(Handle, s128);
 void func_0026B490(Handle);
 void func_0026B508(Handle);
 extern u8 D_003EE8D0[], D_00514478[], D_00515768[];
@@ -65,8 +65,8 @@ extern VecUnion D_00515780[];
 extern s128 D_00515790[], D_005157A0[];
 
 static inline void close(Handle *handle) {
-    if (func_00249F10(handle) == 1) {
-        func_0026B2F8(*handle);
+    if (window_exists(handle) == 1) {
+        sprite_window_kill(*handle);
     }
 }
 
@@ -75,24 +75,24 @@ static inline void close(Handle *handle) {
  * and 0 runs one step.
  */
 s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
-    switch (func_0024B140(&window, D_003EE8D0, message, kind, 10)) {
+    switch (win_message_id(&window, D_003EE8D0, message, kind, 10)) {
     case 2: {
-        State *state = func_00249FA0(WinAllocLocalMem(window, 0x550), D_00514478, 0x168B, D_00515768);
+        State *state = win_memory_checked(WinAllocLocalMem(window, 0x550), D_00514478, 0x168B, D_00515768);
 
         state->unkC = 0;
         state->unk18 = 0;
         state->unk14 = 0;
         WinPostMsg(&window, D_00515780[0].v, 6, (s128) 0);
-        func_0024A138(&state->unk20);
+        window_clear(&state->unk20);
         state->unk38 = -1;
         state->unk34 = 100.0f;
         state->result = 0;
-        func_0024A138(&state->unk490);
-        func_0024A138(&state->unk4A0);
-        func_0024A138(&state->icons[0]);
-        func_0024A138(&state->icons[1]);
-        func_0024A138(&state->icons[2]);
-        state->unk4C0 = state->unk500 = state->unk4D0 = func_0024A150();
+        window_clear(&state->unk490);
+        window_clear(&state->unk4A0);
+        window_clear(&state->icons[0]);
+        window_clear(&state->icons[1]);
+        window_clear(&state->icons[2]);
+        state->unk4C0 = state->unk500 = state->unk4D0 = window_none();
         state->unk510.v = (s128) 0;
         break;
     }
@@ -107,29 +107,29 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
         state->result = 1;
         state->color = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         state->unk8 = 0x19E;
-        func_002199C8(state, 0x199);
+        mem_card_menu_set_state(state, 0x199);
         state->unk490 = func_0022CC88(D_00515790[0], D_005157A0[0], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
-        func_00249F10(&state->unk500);
-        state->unk500 = func_0024A150();
+        window_exists(&state->unk500);
+        state->unk500 = window_none();
         state->unk510.v = (s128) 0;
         state->unk520 = 0;
         state->unk548 = 0;
         for (i = 0; i < 3; i++) {
             switch (i) {
             case 0:
-                state->icons[i] = func_0026B108(func_00224510(0x6D));
+                state->icons[i] = sprite_window_make_picture(func_00224510(0x6D));
                 break;
             case 1:
-                state->icons[i] = func_0026B108(func_00224510(0x6E));
+                state->icons[i] = sprite_window_make_picture(func_00224510(0x6E));
                 break;
             case 2:
-                state->icons[i] = func_0026B108(func_00224510(0x6F));
+                state->icons[i] = sprite_window_make_picture(func_00224510(0x6F));
                 break;
             }
             func_0026B490(state->icons[i]);
             func_0026B508(state->icons[i]);
-            func_0026A560(state->icons[i], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
-            func_0026B3B8(state->icons[i], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+            sprite_window_set_color(state->icons[i], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+            sprite_window_set_place(state->icons[i], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
         }
         state->unk4E8 = 0;
         state->unk4EA = 0;
@@ -147,15 +147,15 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
             return WinProcDef(&window, message, kind, value);
         }
         func_00220148();
-        if (func_00249F10(&state->unk4C0)) {
-            func_00238590(&state->unk4C0);
+        if (window_exists(&state->unk4C0)) {
+            window_close(&state->unk4C0);
         }
-        if (func_00249F10(&state->unk500)) {
-            func_00238590(&state->unk500);
+        if (window_exists(&state->unk500)) {
+            window_close(&state->unk500);
             state->unk510.v = (s128) 0;
         }
         state->step = 0x12D;
-        func_0022CDD8(state->unk490);
+        common_sprite_kill(state->unk490);
         for (i = 0; i < 4; i++) {
             close(&state->buttons[i]);
         }
@@ -193,7 +193,7 @@ s32 WinProcMemCardMenu(Handle window, s128 message, s32 kind, s128 value) {
 
         if (state->step == 0x12C) {
             CMemCardMenu_Regular(state);
-            func_00219790(state);
+            mem_card_menu_update(state);
         }
         return WinProcDef(&window, message, kind, value);
     }

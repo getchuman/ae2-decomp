@@ -5,11 +5,11 @@
 
 void func_0024F0A0(s32, s32, s32);
 void func_0024F8F0(s32, s32);
-s64 func_00392EC4(s32, s32, s32);
+s64 memset(s32, s32, s32);
 
 void func_0024EE68(s32 arg0, s32 arg1, s32 arg2, s128 arg3, s32 arg4) {
 
-    func_00392EC4(arg0, 0, 0xB0);
+    memset(arg0, 0, 0xB0);
     M2C_FIELD(arg0, s16 *, 4) = 0;
     switch (arg1) {
     case 0:

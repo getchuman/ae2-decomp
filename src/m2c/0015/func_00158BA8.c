@@ -3,7 +3,7 @@
 
 void func_0013C3A8(s32, s128);
 void func_0013D5E8(s32);
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 extern s128 D_004F1560[];
 
 void func_00158BA8(s32 arg0) {
@@ -19,7 +19,7 @@ void func_00158BA8(s32 arg0) {
     }
     func_0013D5E8(temp_s0);
     func_0013C3A8(temp_s0, D_004F1560[0]);
-    func_001B79C0(0x2709);
+    sound_play(0x2709);
     M2C_FIELD(temp_s0, s32 *, 0x74) = 1;
     M2C_FIELD(temp_s0, s32 *, 0x94) = 1;
     M2C_FIELD(arg0, s32 *, 0x444) = 0;

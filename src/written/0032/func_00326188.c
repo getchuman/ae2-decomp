@@ -3,11 +3,11 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_001C8658(void *, int);
-void *func_001C87E8(int);
-u64 func_0034BEB8(int);
-int func_0034D208(int);
-void func_0034D6E8(int);
+void packet_close(void *, int);
+void *packet_open_direct(int);
+u64 texture_tex0(int);
+int texture_load(int);
+void texture_send_direct(int);
 extern struct {VecUnion scale, offset;} D_003DD250;
 extern struct {VecUnion uv[4];} D_004DD8A0;
 /* The entry count is inferred. Texture IDs through 107 occur in this menu. */
@@ -22,10 +22,10 @@ void func_00326188(int id, s128 rectangle, s128 color) {
     s128 origin, high;
     VecUnion size;
     VecUnion *vertices;
-    func_0034D208(TEX);
-    func_0034D6E8(TEX);
-    texture = func_0034BEB8(TEX);
-    packet = func_001C87E8(19);
+    texture_load(TEX);
+    texture_send_direct(TEX);
+    texture = texture_tex0(TEX);
+    packet = packet_open_direct(19);
     origin = vec_set(low_float(rectangle), 2.0f * low_float(prot3w(rectangle)), 0.0f, 0.0f);
     high = pcpyud_a0(rectangle);
     size.v = vec_set(low_float(high), 2.0f * low_float(prot3w(high)), 0.0f, 0.0f);
@@ -54,5 +54,5 @@ void func_00326188(int id, s128 rectangle, s128 color) {
     vertices[6].v = FIXED(vec_add(origin, vec_set(0.0f, size.f[1], 0.0f, 0.0f)));
     vertices[7].v = D_004DD8A0.uv[3].v;
     vertices[8].v = FIXED(vec_add(origin, vec_set(size.f[0], size.f[1], 0.0f, 0.0f)));
-    func_001C8658(vertices + 9, 1);
+    packet_close(vertices + 9, 1);
 }

@@ -9,18 +9,18 @@ void func_0018F720(s32, s128, f32);
 void func_00194220(s128, f32, f32);
 void func_00194AB0(s128);
 f32 func_00194AE0(s128, s32);
-s128 func_001A41B0(const char *);
-s32 func_001C6EF0(s32);
-Pair64 func_00238348(s128, s128, s128);
+s128 name_from_text(const char *);
+s32 voice_play_number(s32);
+Pair64 mes_make(s128, s128, s128);
 void func_002389C0(s32, s32);
-Pair64 func_00248AC0(s128);
-void func_00249030(s32, s128);
+Pair64 query_make(s128);
+void query_send_set_rect(s32, s128);
 void *func_00249260(void *, void *);
 void func_002499A8(s32, s128);
-void func_0024B318(void *, s128, s128);
-void func_0024C1D0(s32, s128);
-void func_0024C240(s32, s128);
-void func_0024C828(s32, s128);
+void win_post(void *, s128, s128);
+void WinSetPos(s32, s128);
+void WinSetSize(s32, s128);
+void WinSetMargin(s32, s128);
 
 extern s128 D_004F7920;
 extern s128 D_004F7930;
@@ -64,33 +64,33 @@ s32 func_00182E98(Event *arg0) {
     if ((u32) (mode - 1) < 9U) {
         switch (mode) {
         case 1:
-            textBox = func_00238348(func_001A41B0(arg0->name), vec_set(arg0->x, arg0->y, 0.0f, 0.0f), vec_set(arg0->width, arg0->height, 0.0f, 0.0f));
+            textBox = mes_make(name_from_text(arg0->name), vec_set(arg0->x, arg0->y, 0.0f, 0.0f), vec_set(arg0->width, arg0->height, 0.0f, 0.0f));
             D_005368D0.pair = textBox;
             break;
         case 3:
-            choice = func_00248AC0(func_001A41B0(arg0->name));
+            choice = query_make(name_from_text(arg0->name));
             D_005368D0.pair = choice;
-            func_00249030((s32) &D_005368D0.pair, vec_set(0.1f, 0.58f, 0.8f, 0.35f));
-            func_0024B318(&D_005368D0.pair, D_004F7920, vec_set(0.55f, 0.0f, 0.0f, 0.0f));
+            query_send_set_rect((s32) &D_005368D0.pair, vec_set(0.1f, 0.58f, 0.8f, 0.35f));
+            win_post(&D_005368D0.pair, D_004F7920, vec_set(0.55f, 0.0f, 0.0f, 0.0f));
             func_00249260(&menu, &D_005368D0.pair);
             func_002389C0((s32) &menu, 0);
-            func_0024C1D0((s32) &menu, vec_set(0.1f, 0.59f, 0.0f, 0.0f));
-            func_0024C240((s32) &menu, vec_set(0.799839f, 0.378935f, 0.0f, 0.0f));
-            func_0024C828((s32) &menu, vec_set(0.07f, 0.065f, 0.0f, 0.0f));
+            WinSetPos((s32) &menu, vec_set(0.1f, 0.59f, 0.0f, 0.0f));
+            WinSetSize((s32) &menu, vec_set(0.799839f, 0.378935f, 0.0f, 0.0f));
+            WinSetMargin((s32) &menu, vec_set(0.07f, 0.065f, 0.0f, 0.0f));
             func_002499A8((s32) &D_005368D0.pair, D_004F7930);
             break;
         case 4:
             func_00182DE8(arg0->side);
             break;
         case 2:
-            name = func_001A41B0(arg0->name);
+            name = name_from_text(arg0->name);
             func_00194220(name, 0.5f, 0.7f);
             func_00194AE0(name, 1);
             func_00194AB0(name);
             D_005368D0.elapsed = 0;
             sound = arg0->soundId;
             if (sound > 0) {
-                func_001C6EF0(sound);
+                voice_play_number(sound);
             }
             break;
         case 5:
@@ -100,7 +100,7 @@ s32 func_00182E98(Event *arg0) {
                 actor = D_005368D0.left;
             }
             if (actor >= 0) {
-                func_0018F5F0(actor, func_001A41B0(arg0->name), 0xA);
+                func_0018F5F0(actor, name_from_text(arg0->name), 0xA);
             }
             break;
         case 6:
@@ -110,7 +110,7 @@ s32 func_00182E98(Event *arg0) {
                 actor = D_005368D0.left;
             }
             if (actor >= 0) {
-                func_0018F720(actor, func_001A41B0(arg0->name), 1.0f);
+                func_0018F720(actor, name_from_text(arg0->name), 1.0f);
             }
             break;
         case 8:
@@ -134,12 +134,12 @@ out:
 extern s32 D_003E01C4[];
 extern u8 D_00536910[];
 void func_001945A0(s128);
-s32 func_001C72A8(void);
-void func_00238590(void *);
+s32 voice_free(void);
+void window_close(void *);
 s32 func_002385D0(void *);
 s32 func_002491A0(void *);
 
-s32 func_00183200(void) {
+s32 mode_befnorma_event_update(void) {
     Event *ev = D_005368D0.event;
 
     if (ev->skippable && D_005368D0.skip) {
@@ -150,13 +150,13 @@ s32 func_00183200(void) {
         D_005368D0.skip = 1;
         if (ev->skippable) {
             D_005368D0.elapsed += 0xFFFF;
-            func_001C72A8();
+            voice_free();
         }
     }
     switch (ev->mode) {
     case 1:
         if (func_002385D0(D_00536910) == 1) {
-            func_00238590(D_00536910);
+            window_close(D_00536910);
             return func_00182E98(ev + 1);
         }
         break;
@@ -165,10 +165,10 @@ s32 func_00183200(void) {
         case 0:
             break;
         case 1:
-            func_00238590(D_00536910);
+            window_close(D_00536910);
             return -2;
         case 2:
-            func_00238590(D_00536910);
+            window_close(D_00536910);
             return -3;
         }
         break;
@@ -180,7 +180,7 @@ s32 func_00183200(void) {
         return func_00182E98(ev + 1);
     case 2:
         if (D_005368D0.elapsed++ > ev->duration) {
-            func_001945A0(func_001A41B0(ev->name));
+            func_001945A0(name_from_text(ev->name));
             return func_00182E98(ev + 1);
         }
         break;

@@ -8,7 +8,7 @@ typedef struct {
 
 void func_00326100(void);
 void func_00326738(s32, s128, s128, s128, s32);
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 extern const Pictures D_00525120[];
 
 static inline s32 left_of(s32 i) {
@@ -76,7 +76,7 @@ s32 func_00325008(s32 duration, s32 arg1, f32 speed) {
             }
         }
         if ((D_004DAFC0.flags >> (i + 5)) & 1) {
-            s32 off = (s32)((48.0f - D_004DAFC0.drop[i]) * func_001A2C40(D_004DAFC0.unk4 - 1.5707963f));
+            s32 off = (s32)((48.0f - D_004DAFC0.drop[i]) * float_cos(D_004DAFC0.unk4 - 1.5707963f));
 
             func_00326738(pictures.number[i], vec_set(left_of(i) * 0.001953125f, 0.2f, (100 - off) * 0.001953125f, 0.11160714f),
                           vec_words(0, 0, 0x40, 0x40), vec_set(128.0f, 128.0f, 128.0f, 128.0f), i + 0x400);

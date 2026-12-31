@@ -5,9 +5,9 @@
 
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
-f32 func_001A2C40(f32);
-s32 func_0034BE98(s32);
+Sprite *sprite_new(s32);
+f32 float_cos(f32);
+s32 texture_find_text(s32);
 
 extern M2C_UNK D_00501170[];
 extern f32 D_0053647C;
@@ -35,7 +35,7 @@ void func_001C0338(void) {
         frame = D_00536484 + 1;
         if (frame < 120) {
             D_00536484 = frame;
-            D_00536480 = (1.0f - func_001A2C40((f32)frame * 0.026179936f)) * 0.5f;
+            D_00536480 = (1.0f - float_cos((f32)frame * 0.026179936f)) * 0.5f;
         } else {
             D_00536484 = 0;
             D_00536488 = 1;
@@ -60,10 +60,10 @@ void func_001C0338(void) {
     scaleX = width * (1.0f - fade) + fade;
     scaleX = (scaleX * 128.0f * 0.001953125f) + 1.0f;
     scaleY = (scaleY * 112.0f * 0.0022321428f) + 1.0f;
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 1;
-    sprite->unkC = func_0034BE98((s32) (void *)D_00501170);
+    sprite->unkC = texture_find_text((s32) (void *)D_00501170);
     set_colors(sprite, vec_splat(128.0f));
     sprite->unk50 = vec_set(1.0f, 0.875f, 0.0f, 0.0f);
     sprite->unk80 = 0;

@@ -13,13 +13,13 @@ static inline s32 send1(s32 who, s32 message, s128 value) {
     script_end();
     return answer;
 }
-s32 func_001DA650(s32);
+s32 object_find(s32);
 
 s32 func_001DA978(s32);
 s32 func_0033B780(s32);
 
 void func_00337CF0(s32 arg0, s32 arg1) {
-    s32 body = func_0033B780(func_001DA650(arg0));
+    s32 body = func_0033B780(object_find(arg0));
 
     if (body != 0) {
         send1(func_001DA978(body), 0x36, vec_with_word_x((s128) 0, arg1));

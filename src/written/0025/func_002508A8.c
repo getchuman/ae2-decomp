@@ -5,7 +5,7 @@
 
 void func_002506F8(void);
 void func_00250728(s32, s32);
-void func_0026A560(void *, s128);
+void sprite_window_set_color(void *, s128);
 void func_0026A5B0(Handle *, s128, s32);
 
 extern s32 D_004C4580[];
@@ -51,7 +51,7 @@ block_6:
 block_8:
     color = vec_set(255.0f, 255.0f, 255.0f, 255.0f);
 block_9:
-    func_0026A560((void *)(arg0 + 0x20), color);
+    sprite_window_set_color((void *)(arg0 + 0x20), color);
     if (!(M2C_FIELD(arg0, f32 *, 0x30) < 0.2f)) {
         goto block_11;
     }

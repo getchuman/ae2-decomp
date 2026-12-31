@@ -2,7 +2,7 @@
 #define CLIP_POINT_H
 #include "common.h"
 
-/* The point that the VU0 program of func_00347EA0 leaves in $vf13. */
+/* The point that the VU0 program of model_is_outside leaves in $vf13. */
 static inline s128 clip_point(void) {
     s128 r;
 

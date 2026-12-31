@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00280FA0(s32);
+void effect_end(s32);
 
 void func_001B1EF0(s32 arg0) {
     s32 temp_v0;
@@ -9,7 +9,7 @@ void func_001B1EF0(s32 arg0) {
     if (M2C_FIELD(arg0, s32 *, 0) == 8) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x6C);
         if (temp_v0 != 0) {
-            func_00280FA0(temp_v0);
+            effect_end(temp_v0);
             M2C_FIELD(arg0, s32 *, 0x6C) = 0;
         }
     }

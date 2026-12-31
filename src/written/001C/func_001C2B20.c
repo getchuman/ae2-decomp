@@ -8,7 +8,7 @@ typedef struct {
     s32 ticks;
 } State;
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 
 void func_001C2B20(State *s) {
     if (!s->ticks) {
@@ -16,7 +16,7 @@ void func_001C2B20(State *s) {
     } else {
         f32 x = float_abs((f32) s->ticks) * 0.022222221f;
 
-        x = (1.0f - func_001A2C40(x * 6.2831851f)) * 2.25f;
+        x = (1.0f - float_cos(x * 6.2831851f)) * 2.25f;
         if (s->ticks > 0) {
             s->ticks--;
         } else {

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00192D80(s128, s128);
-s32 func_00192E08(s128, s128);
-s32 func_001A28D8(s32);
-void func_001A3BC0(s32, s32);
+s32 pack_file_data(s128, s128);
+s32 pack_file_path(s128, s128);
+s32 file_load(s32);
+void heap_free(s32, s32);
 extern M2C_UNK D_00511740[];
 extern M2C_UNK D_00511750[];
 extern M2C_UNK D_00511760[];
@@ -22,14 +22,14 @@ void func_001E4418(s32 arg0) {
 
     if (arg0 != 0) {
         if (D_00536590 != 0) {
-            func_001A3BC0(D_00536590, D_0053479C);
+            heap_free(D_00536590, D_0053479C);
         }
-        temp_v0 = func_001A28D8(func_00192E08(M2C_FIELD((void *)D_00511740, s128 *, 0), M2C_FIELD((void *)D_00511750, s128 *, 0)));
+        temp_v0 = file_load(pack_file_path(M2C_FIELD((void *)D_00511740, s128 *, 0), M2C_FIELD((void *)D_00511750, s128 *, 0)));
         D_00536590 = temp_v0;
         var_v1 = temp_v0;
         D_00536584 = var_v1;
     } else {
-        var_v1 = func_00192D80(M2C_FIELD((void *)D_00511760, s128 *, 0), M2C_FIELD((void *)D_00511770, s128 *, 0));
+        var_v1 = pack_file_data(M2C_FIELD((void *)D_00511760, s128 *, 0), M2C_FIELD((void *)D_00511770, s128 *, 0));
         D_00536584 = var_v1;
     }
     var_v1 += 0x10;

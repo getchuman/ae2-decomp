@@ -12,16 +12,16 @@ typedef struct {
     s32 unk3D198;
 } Owner;
 
-Handle func_0024A150(void);
-Handle func_0026D4B0(void);
+Handle window_none(void);
+Handle cnt_down_make(void);
 void func_0026D550(Handle *, s128);
 
 void func_00254B10(Owner *self) {
     self->unk3AC20 = 0x7E091;
     if (self->unk3D198 == 0) {
-        self->picture = func_0026D4B0();
+        self->picture = cnt_down_make();
         func_0026D550(&self->picture, vec_set(0.5f, 0.17f, 0.0f, 0.0f));
     } else {
-        self->picture = func_0024A150();
+        self->picture = window_none();
     }
 }

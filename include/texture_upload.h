@@ -46,9 +46,9 @@ typedef struct {
     u8 pad86[0xA];
 } UploadTexture; /* size 0x90 */
 
-s32 func_0034C550(s32);
-void func_0034C900(s32, s32, s32, s32);
-void func_0034C960(s32, s32, s32, s32, s32);
+s32 gs_memory_find(s32);
+void gs_memory_give(s32, s32, s32, s32);
+void picture_upload(s32, s32, s32, s32, s32);
 
 extern UploadTexture D_005E7FB0[];
 extern s32 D_005FE7E8[];

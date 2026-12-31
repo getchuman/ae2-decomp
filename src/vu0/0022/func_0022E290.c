@@ -38,8 +38,8 @@ typedef struct {
     s32 unk180;
 } Orbit;
 
-f32 func_001A2C40(f32);
-f32 func_002232C0(void);
+f32 float_cos(f32);
+f32 random_fraction_signed(void);
 void func_00222038(s32, void *, void *, Orbit *);
 void func_00222240(s32, Point *);
 void func_00222338(s32, s128);
@@ -72,18 +72,18 @@ void func_0022E290(Orbit *self) {
     point_sub(&way, &D_0046AE50, &self->centre);
     point_angles(&turn, point_vec(&way));
     angle = turn.f[1] + 1.5707963f;
-    spread = func_002232C0() * 0.78539813f;
+    spread = random_fraction_signed() * 0.78539813f;
     spread = float_abs(spread);
-    side = func_002232C0() < 0.0f ? 1 : -1;
+    side = random_fraction_signed() < 0.0f ? 1 : -1;
     if (side == -1) {
         angle += spread;
     } else {
         angle -= spread;
     }
     start = angle;
-    self->radius = func_002232C0() * 15.0f + 45.0f;
+    self->radius = random_fraction_signed() * 15.0f + 45.0f;
     self->unk90 = angle;
-    point_set(&self->off, self->radius * func_001A2C40(self->unk90), 0.0f, self->radius * func_001A2C40(self->unk90 - 1.5707963f), 0.0f);
+    point_set(&self->off, self->radius * float_cos(self->unk90), 0.0f, self->radius * float_cos(self->unk90 - 1.5707963f), 0.0f);
     point_add(&self->at, &self->centre, &self->off);
     self->unk20 = self->at;
     if (side == -1) {
@@ -92,7 +92,7 @@ void func_0022E290(Orbit *self) {
         start -= 1.5707963f;
     }
     self->angle = start;
-    point_set(&self->off, self->radius * func_001A2C40(self->angle), 0.0f, self->radius * func_001A2C40(self->angle - 1.5707963f), 0.0f);
+    point_set(&self->off, self->radius * float_cos(self->angle), 0.0f, self->radius * float_cos(self->angle - 1.5707963f), 0.0f);
     point_add(&self->at, &self->centre, &self->off);
     point_sub(&way, &D_0046AC90, &self->at);
     point_angles(&turn, point_vec(&way));
@@ -102,13 +102,13 @@ void func_0022E290(Orbit *self) {
         Point size;
 
         point_set(&size, 1.3f, 1.3f, 1.3f, 0.0f);
-        size.f[0] += func_002232C0() * 0.1f;
-        size.f[1] += func_002232C0() * 0.1f;
-        size.f[2] += func_002232C0() * 0.1f;
+        size.f[0] += random_fraction_signed() * 0.1f;
+        size.f[1] += random_fraction_signed() * 0.1f;
+        size.f[2] += random_fraction_signed() * 0.1f;
         func_00222240(self->unk4, &size);
     }
     func_002224B0(self->unk4, 0);
-    self->unk68 = func_002232C0() * 80.0f + 10.0f;
+    self->unk68 = random_fraction_signed() * 80.0f + 10.0f;
     self->unk68 = float_abs(self->unk68);
     self->unk70 = 0;
     self->unk74 = 0;

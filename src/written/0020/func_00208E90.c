@@ -5,7 +5,7 @@
 #include "matrix_translate_split.h"
 
 void func_00208B60(s32, s128, f32);
-s32 func_003495F8(s32, s32);
+s32 model_is_visible(s32, s32);
 
 void func_00208E90(s32 arg0, s32 arg1) {
     s128 offset;
@@ -20,7 +20,7 @@ void func_00208E90(s32 arg0, s32 arg1) {
     matrix_translate(offset);
     matrix_rotate_y(M2C_FIELD(part, f32 *, 0xC0));
     matrix_multiply((void *)part);
-    if (arg1 != 0 || func_003495F8(M2C_FIELD(arg0, s32 *, 0x74), (s32)matrix_top()) != 0) {
+    if (arg1 != 0 || model_is_visible(M2C_FIELD(arg0, s32 *, 0x74), (s32)matrix_top()) != 0) {
         mat_copy((void *) world, matrix_top());
         matrix_pop();
         func_00208B60(arg0, 0, 0.0f);

@@ -1,13 +1,13 @@
 #include "mmi.h"
 #include "float_minmax.h"
 
-extern s128 func_001383B8(void *);
+extern s128 boss_place(void *);
 extern s128 func_00163A28(void **, s32);
 
 s32 func_001636B8(void **a) {
     s32 i;
     f32 tolerance = 0.1f;
-    s128 pos = func_001383B8(*a);
+    s128 pos = boss_place(*a);
     f32 x = low_float(pos);
     f32 z = low_float(pcpyud_a0(pos));
     i = 0;

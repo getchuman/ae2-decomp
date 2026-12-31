@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
-extern u32 D_003B211C[];
 extern u32 D_003E0664[];
 extern M2C_UNK D_003EFA90[];
 extern M2C_UNK D_003EFAA8[];
@@ -28,7 +28,7 @@ void *func_00224510(u32 arg0) {
     if ((arg0 - 0x2C) >= 0x14U) {
         goto block_5;
     } else {
-        if (D_003B211C[0] == 0x72) {
+        if ((u32) D_003B20A0.map == 0x72) {
             return (((arg0 - 0x2C) * 0xC) + (void *)D_003EFE40);
         } else {
             base_D_003EFD50 = D_003EFD50;

@@ -12,10 +12,10 @@ typedef struct {
     Spot spots[10];
 } Spots;
 void func_001DF950(Spot *, f32);
-s32 func_00352908(s128, f32);
+s32 view_contains(s128, f32);
 
 void func_001DFEF0(Spots *self, s128 pos, s32 from) {
-    s32 near = func_00352908(pos, 0.0f);
+    s32 near = view_contains(pos, 0.0f);
     f32 distance;
     s32 i;
 

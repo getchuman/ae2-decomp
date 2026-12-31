@@ -1,20 +1,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0034C858(s32, s32);
-s32 func_001A0490(s32, s32, s32);
-s32 func_001C87E8(s32);
+s32 gs_memory_take_locked(s32, s32);
+s32 gs_pages(s32, s32, s32);
+s32 packet_open_direct(s32);
 s32 func_0019FA48(void);
 s32 func_0019FA30(void);
-void func_001C8658(s32, s32);
-void func_0034C6F0(s32);
+void packet_close(s32, s32);
+void gs_memory_unlock(s32);
 #include "gs_packet.h"
 extern u32 D_005364DC;
 extern u32 D_005364E0;
 
 void func_001CD628(void) {
-    s32 n = func_0034C858(func_001A0490(0, 0x100, 0xE0), 0x1003);
-    GsEntry *p = (GsEntry *) func_001C87E8(0x13);
+    s32 n = gs_memory_take_locked(gs_pages(0, 0x100, 0xE0), 0x1003);
+    GsEntry *p = (GsEntry *) packet_open_direct(0x13);
     s32 x = func_0019FA48();
     s32 y = func_0019FA30();
     p->l[0] = 0x1000000000000005LL;
@@ -110,6 +110,6 @@ void func_001CD628(void) {
     p->l[0] = 0xFFFFFF1C002000LL;
     p->l[1] = 5;
     p++;
-    func_001C8658((s32) p, 1);
-    func_0034C6F0(0x1003);
+    packet_close((s32) p, 1);
+    gs_memory_unlock(0x1003);
 }

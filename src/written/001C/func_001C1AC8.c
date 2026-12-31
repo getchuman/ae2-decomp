@@ -6,12 +6,12 @@ typedef struct {
     f32 frequencyZ, scaleZ, phaseZ;
 } Motion;
 
-extern f32 func_001A2C40(f32);
+extern f32 float_cos(f32);
 
 s128 func_001C1AC8(Motion *m, s32 frame) {
     f32 t = (f32)frame;
     f32 phase = 1.5707963f;
-    f32 x = func_001A2C40(m->frequencyX * t + m->phaseX - phase);
-    f32 z = func_001A2C40(m->frequencyZ * t + m->phaseZ - phase);
+    f32 x = float_cos(m->frequencyX * t + m->phaseX - phase);
+    f32 z = float_cos(m->frequencyZ * t + m->phaseZ - phase);
     return vec_add(vec_set(x * m->scaleX, 0.0f, z * m->scaleZ, 0.0f), m->origin);
 }

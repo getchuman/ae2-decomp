@@ -4,7 +4,7 @@
 s32 func_00221A48(s128, s128);
 void func_00222458(s32, void *);
 void func_00222B10(s32, s128);
-s64 func_00223290(void);
+s64 random_int_positive(void);
 
 extern s32 D_004C4580[];
 extern M2C_UNK D_0051B580[];
@@ -21,7 +21,7 @@ void func_002574A0(s32 arg0) {
         zero = 0.0f;
         M2C_FIELD(sp, f32 *, 0x8) = zero;
         M2C_FIELD(sp, f32 *, 0x4) = zero;
-        if ((s32) (func_00223290() & 1) != 0) {
+        if ((s32) (random_int_positive() & 1) != 0) {
             M2C_FIELD(sp, f32 *, 0x0) = -M2C_FIELD(sp, f32 *, 0x0);
         }
         func_00222458(M2C_FIELD(arg0, s32 *, 0x3D200), sp);

@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -70,26 +71,26 @@ s32 WinKill(Handle);
 s32 WinPostMsg(Handle *, s128, s32, s128);
 s32 WinProcDef(Handle *, s128, s32, s128);
 void WinSetGroupName(Handle *, s128);
-Entry *func_00129D30(s32, s128);
-s32 func_0019BB00(void);
-s32 func_001FE5B0(void);
-void func_00221A20(void *, s32);
-void func_00223480(const char *, ...);
-Times *func_00223810(s32);
-void func_00238590(Handle *);
+Entry *monkey_settings_find(s32, s128);
+s32 mode_current(void);
+s32 monkey_profiles(void);
+void memory_clear(void *, s32);
+void debug_printf(const char *, ...);
+Times *pad_data(s32);
+void window_close(Handle *);
 void func_00245860(State *);
 void func_00245B50(State *, s32, s128);
 void func_00245BD0(State *);
 void func_00246628(s32);
-void func_00246770(void);
-void func_002467C8(s32);
-s32 func_00249F10(Handle *);
-State *func_00249FA0(Handle, void *, s32, void *);
-Handle func_0024A150(void);
-s32 func_0024B140(Handle *, void *, s128, s32, s32);
-Handle func_0026AC68(void *, u16, u16, u16, u16);
-void func_0026B2F8(Handle);
-void func_0026B3B8(Handle, s128);
+void mecha_info_send_get_u_close(void);
+void mecha_info_send_close(s32);
+s32 window_exists(Handle *);
+State *win_memory_checked(Handle, void *, s32, void *);
+Handle window_none(void);
+s32 win_message_id(Handle *, void *, s128, s32, s32);
+Handle sprite_window_make(void *, u16, u16, u16, u16);
+void sprite_window_kill(Handle);
+void sprite_window_set_place(Handle, s128);
 void func_0026B578(Handle *, s128);
 s32 sprintf(char *, const char *, ...);
 extern s32 D_003B20E4[], D_003B2118[];
@@ -98,33 +99,33 @@ extern VecUnion D_0051A090[], D_0051A0C0[], D_0051A0E0[];
 extern const char D_0051A0F0[], D_0051A100[], D_0051A110[], D_0051A120[];
 
 static inline void close(Handle *handle) {
-    if (func_00249F10(handle)) {
-        func_0026B2F8(*handle);
+    if (window_exists(handle)) {
+        sprite_window_kill(*handle);
     }
 }
 
 static inline void kill(Handle *handle) {
-    if (func_00249F10(handle)) {
+    if (window_exists(handle)) {
         WinKill(*handle);
     }
 }
 
 static inline void hide_text(State *state) {
     state->text_time = 0;
-    func_00246770();
+    mecha_info_send_get_u_close();
 }
 
 /* The window with the information about a gadget. */
 s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
-    switch (func_0024B140(&window, D_0048CA70, message, kind, 0x10)) {
+    switch (win_message_id(&window, D_0048CA70, message, kind, 0x10)) {
     case 2: {
         State *state;
         Handle *next;
         s32 i, k;
 
         WinSetGroupName(&window, D_0051A090[0].v);
-        state = func_00249FA0(WinAllocLocalMem(window, 0x240), D_00519E20, 0x1062, D_0051A0A0);
-        func_00221A20(state, 0x240);
+        state = win_memory_checked(WinAllocLocalMem(window, 0x240), D_00519E20, 0x1062, D_0051A0A0);
+        memory_clear(state, 0x240);
         state->unk0.v = D_0051A0C0[0].v;
         state->seconds = 0.0f;
         state->unk24 = 0.74f;
@@ -135,19 +136,19 @@ s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
         state->unk30.v = state->unk40.v = vec_set(0.845f, 0.17f, 0.035f, 0.0f);
         state->unk1C0 = 0;
         state->unk230 = D_003B20E4[0];
-        state->unk60 = func_0026AC68(D_0051A0D0, 0, 0, 0x18, 0x18);
-        state->unk80 = func_0026AC68(D_0051A0D0, 0x18, 0, 0x18, 0x18);
-        state->unk70 = func_0026AC68(D_0051A0D0, 0x48, 0, 0x18, 0x18);
-        state->unk50 = func_0026AC68(D_0051A0D0, 0x30, 0, 0x18, 0x18);
-        state->unkA0 = func_0026AC68(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
-        state->unkC0 = func_0026AC68(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
-        state->unkB0 = func_0026AC68(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
-        state->unk90 = func_0026AC68(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
+        state->unk60 = sprite_window_make(D_0051A0D0, 0, 0, 0x18, 0x18);
+        state->unk80 = sprite_window_make(D_0051A0D0, 0x18, 0, 0x18, 0x18);
+        state->unk70 = sprite_window_make(D_0051A0D0, 0x48, 0, 0x18, 0x18);
+        state->unk50 = sprite_window_make(D_0051A0D0, 0x30, 0, 0x18, 0x18);
+        state->unkA0 = sprite_window_make(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
+        state->unkC0 = sprite_window_make(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
+        state->unkB0 = sprite_window_make(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
+        state->unk90 = sprite_window_make(D_00519DA0, 0x180, 0x70, 0x20, 0x20);
         for (i = 0; i < 5; i++) {
-            Handle made = func_0026AC68(D_00519F38, 0, 0, 0x40, 0x40);
+            Handle made = sprite_window_make(D_00519F38, 0, 0, 0x40, 0x40);
 
             state->marks[i] = made;
-            func_0026B3B8(state->marks[i], vec_set(-0.3f, -0.3f, 0.0f, 0.0f));
+            sprite_window_set_place(state->marks[i], vec_set(-0.3f, -0.3f, 0.0f, 0.0f));
             func_0026B578(&state->marks[i], vec_set(0.6f, 0.6f, 0.0f, 0.0f));
             state->unk130[i] = 0;
             WinPostMsg(&state->marks[i], D_0051A0E0[0].v, 6, (s128) 0);
@@ -161,7 +162,7 @@ s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
         state->unk1CC = state->unk1D0 = state->unk1D4 = state->unk1D8 = 1.0f;
         next = state->windows;
         for (k = 4; k >= 0; k--) {
-            Handle made = func_0024A150();
+            Handle made = window_none();
 
             *next++ = made;
         }
@@ -203,7 +204,7 @@ s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
             hide_text(state);
         }
         state->text_time = 300;
-        entry = func_00129D30(func_001FE5B0(), value);
+        entry = monkey_settings_find(monkey_profiles(), value);
         if (entry != 0 && entry->number >= 0) {
             VecUnion name, note, attr;
 
@@ -217,8 +218,8 @@ s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
     case 9: {
         State *state = WinGetLocalMem(window);
 
-        if (func_00249F10(&state->unk160)) {
-            func_00238590(&state->unk160);
+        if (window_exists(&state->unk160)) {
+            window_close(&state->unk160);
         }
         close(&state->unk170);
         close(&state->unk180);
@@ -235,19 +236,19 @@ s32 WinProcMechaInfo(Handle window, s128 message, s32 kind, s128 value) {
         if (state->unk1C0 > 0) {
             state->unk1C0--;
         }
-        func_00223480(D_0051A120, state->is_shown);
+        debug_printf(D_0051A120, state->is_shown);
         func_00245860(state);
         if (state->text_time > 0) {
             func_00245BD0(state);
             if (--state->text_time <= 0) {
                 hide_text(state);
             }
-            if (func_00223810(0)->unk60 > 0 || func_00223810(0)->unk64 > 0) {
+            if (pad_data(0)->unk60 > 0 || pad_data(0)->unk64 > 0) {
                 hide_text(state);
             }
         }
-        if (func_0019BB00() != 3) {
-            func_002467C8(1);
+        if (mode_current() != 3) {
+            mecha_info_send_close(1);
         }
         break;
     }

@@ -4,9 +4,9 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "vu0.h"
+#include "game.h"
 
 f32 fabsf(f32);
-extern s32 D_003B211C[];
 extern f32 D_005D6654[];
 extern f32 D_005D6664[];
 
@@ -25,7 +25,7 @@ void func_002754A8(void *state) {
     s32 mode;
     s32 timer;
 
-    stage = D_003B211C[0];
+    stage = D_003B20A0.map;
     height = M2C_FIELD(arg0, f32 *, 0x94);
     dy = height - M2C_FIELD(arg0, f32 *, 0xE4);
     mode = M2C_FIELD(arg0, s32 *, 0x70);

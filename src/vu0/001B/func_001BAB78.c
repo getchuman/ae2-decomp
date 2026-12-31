@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "settings.h"
+#include "setting_entries.h"
 
 typedef struct {
     s32 unk0;
@@ -19,17 +20,12 @@ typedef struct {
     s32 unk2C;
 } T001BAB78;
 
-s32 func_0019F340(void);
 s32 func_001BA7C8(s128);
 Counts *func_001BA9A0(s32, s32);
 
 extern ScriptValue D_00500C30;
 extern ScriptValue D_00500C40;
 extern ScriptValue D_00500C50;
-extern ScriptValue D_00500CC0;
-extern ScriptValue D_00500CD0;
-extern ScriptValue D_00500CE0;
-extern ScriptValue D_00500CF0;
 extern T001BAB78 *D_00536468;
 
 static inline s32 kind_of(s128 name) {
@@ -46,17 +42,17 @@ static inline s32 kind_of(s128 name) {
 }
 
 T001BAB78 *func_001BAB78(s32 arg0) {
-    T001BAB78 *item = &D_00536468[func_001BA7C8(func_0019F128(D_00500CC0.q))];
+    T001BAB78 *item = &D_00536468[func_001BA7C8(setting_value(NAME("name")))];
     Counts *counts;
     s128 name;
     s32 i;
 
-    item->unk0 = low_word(func_0019F128(D_00500CD0.q));
-    name = setting_or_zero(D_00500CE0.q);
+    item->unk0 = low_word(setting_value(NAME("norma")));
+    name = setting_or_zero(NAME("type"));
     item->kind = kind_of(name);
-    item->count = low_word(func_0019F128(D_00500CF0.q));
+    item->count = low_word(setting_value(NAME("area_num")));
     item->unk2C = arg0;
-    func_0019F340();
+    settings_next();
     counts = func_001BA9A0(arg0, item->kind);
     item->unk1C = counts;
     item->unk20 = counts->unk0;
@@ -66,7 +62,7 @@ T001BAB78 *func_001BAB78(s32 arg0) {
     for (i = 1; i < item->count; i++) {
         Counts *more;
 
-        func_0019F340();
+        settings_next();
         more = func_001BA9A0(arg0, item->kind);
         item->unk20 += more->unk0;
         item->unk24 += more->unk4;

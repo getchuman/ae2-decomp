@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 #include "vu0.h"
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 
 s32 func_00335970(s128 arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 fparg1) {
     f32 sp10_x;
@@ -14,7 +14,7 @@ s32 func_00335970(s128 arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0
     s32 var_a2;
     s32 var_a3;
 
-    var_f2 = func_001A2C40(fparg0);
+    var_f2 = float_cos(fparg0);
     var_a3 = -1;
     while (var_f2 >= 0.0f) {
         var_a0 = arg2;

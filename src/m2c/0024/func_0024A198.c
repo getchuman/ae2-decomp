@@ -3,10 +3,10 @@
 
 void func_0020BD00(void);
 s64 func_002233E8(void);
-void func_0023ADE0(void);
-void func_0024A138(s32);
+void font_style_init(void);
+void window_clear(s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline void func_0024A138_inline(s32 a0) { func_0024A138(a0); }
+static inline void window_clear_inline(s32 a0) { window_clear(a0); }
 void func_0024A190(void);
 extern s16 D_005355E8;
 extern M2C_UNK D_005CDF40[];
@@ -25,11 +25,11 @@ void func_0024A198(void) {
     var_a0 = var_s1;
     for (var_s0 = 0; var_s0 < 800; var_s0++) {
         var_a0 = var_s1;
-        func_0024A138_inline(var_a0);
+        window_clear_inline(var_a0);
         var_s1 += 0x10;
     }
     func_0024A190();
     func_002233E8();
     func_0020BD00();
-    func_0023ADE0();
+    font_style_init();
 }

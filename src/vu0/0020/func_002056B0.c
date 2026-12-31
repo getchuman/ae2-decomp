@@ -1,24 +1,25 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "vu0.h"
+#include "objects/nusumi.h"
 
-s32 func_001B7A88(s32, s128, f32);
-s128 func_00207D60(s32);
+s32 sound_play_at(s32, s128, f32);
+s128 body_place(s32);
 void func_00205BC0(s32, s32);
 void func_00205DC0(s32, s32);
 void func_00206008(s32, s32);
 typedef void (*Func)(s32, s32);
 
-void func_002056B0(s32 obj) {
-    Func func = M2C_FIELD(obj, Func *, 0x70);
+void func_002056B0(Nusumi *obj) {
+    Func func = M2C_FIELD((s32) obj, Func *, 0x70);
 
     if (func == func_00205BC0 || func == func_00205DC0 || func == func_00206008) {
-        if (M2C_FIELD(obj, s32 *, 0x24)-- < 0) {
-            func_001B7A88(0x2552, func_00207D60(M2C_FIELD(obj, s32 *, 0x14)), 1.0f);
-            if (M2C_FIELD(obj, Func *, 0x70) == func_00205BC0) {
-                M2C_FIELD(obj, s32 *, 0x24) = random_below(0x5A) + 0x1E;
+        if (obj->unk24-- < 0) {
+            sound_play_at(0x2552, body_place(obj->unk14), 1.0f);
+            if (M2C_FIELD((s32) obj, Func *, 0x70) == func_00205BC0) {
+                obj->unk24 = random_below(0x5A) + 0x1E;
             } else {
-                M2C_FIELD(obj, s32 *, 0x24) = random_below(0x1E) + 0xA;
+                obj->unk24 = random_below(0x1E) + 0xA;
             }
         }
     }

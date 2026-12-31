@@ -22,16 +22,16 @@ typedef struct {
     Work *work;
 } Self;
 
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 void func_0032EFB8(void *, f32, f32);
-s32 func_00249F10(void *);
-void func_00238590(void *);
-Handle func_00238348(s128, s128, s128);
+s32 window_exists(void *);
+void window_close(void *);
+Handle mes_make(s128, s128, s128);
 void func_00238A28(void *);
-void func_00238A90(void *, s128);
+void mes_read_dvt(void *, s128);
 s32 func_002385D0(void *);
 s32 WinSetPriority(void *, s32);
-s128 func_001A41B0(const char *);
+s128 name_from_text(const char *);
 int sprintf(char *, const char *, ...);
 extern s32 D_003E01C4[];
 extern s32 D_004D84E0[];
@@ -47,7 +47,7 @@ s32 func_002D43F0(Self *self) {
     s128 text;
 
     if (D_003E01C4[0] & 8) {
-        func_001B79C0(5);
+        sound_play(5);
         lines->state = 9;
     }
     switch (lines->state) {
@@ -56,35 +56,35 @@ s32 func_002D43F0(Self *self) {
         lines->state = 3;
         break;
     case 1:
-        if (func_00249F10(window)) {
-            func_00238590(window);
+        if (window_exists(window)) {
+            window_close(window);
         }
         sprintf(name, D_00520660, lines->row, lines->line);
-        *window = func_00238348(func_001A41B0(name), vec_set(0.5f, 0.35f, 0.0f, 0.0f), vec_set(0.5f, 0.3f, 0.0f, 0.0f));
+        *window = mes_make(name_from_text(name), vec_set(0.5f, 0.35f, 0.0f, 0.0f), vec_set(0.5f, 0.3f, 0.0f, 0.0f));
         func_00238A28(window);
-        func_00238A90(window, D_00520670[0]);
+        mes_read_dvt(window, D_00520670[0]);
         lines->state = 2;
         break;
     case 2:
         if (func_002385D0(window) == 1) {
-            if (func_00249F10(window)) {
-                func_00238590(window);
+            if (window_exists(window)) {
+                window_close(window);
             }
             lines->state = 3;
         }
         break;
     case 3:
         sprintf(name, D_00520660, lines->row, lines->line);
-        *window = func_00238348(func_001A41B0(name), vec_set(0.05f, 0.15f, 0.0f, 0.0f), vec_set(0.9f, 0.8f, 0.0f, 0.0f));
+        *window = mes_make(name_from_text(name), vec_set(0.05f, 0.15f, 0.0f, 0.0f), vec_set(0.9f, 0.8f, 0.0f, 0.0f));
         WinSetPriority(window, 0xE6);
         func_00238A28(window);
-        func_00238A90(window, D_00520680[0]);
+        mes_read_dvt(window, D_00520680[0]);
         lines->state = 4;
         break;
     case 4:
         if (func_002385D0(window) == 1) {
-            if (func_00249F10(window)) {
-                func_00238590(window);
+            if (window_exists(window)) {
+                window_close(window);
             }
             lines->state = 5;
         }
@@ -108,23 +108,23 @@ s32 func_002D43F0(Self *self) {
         } else {
             text = D_005206A0[0];
         }
-        *window = func_00238348(text, vec_set(0.05f, 0.15f, 0.0f, 0.0f), vec_set(0.9f, 0.8f, 0.0f, 0.0f));
+        *window = mes_make(text, vec_set(0.05f, 0.15f, 0.0f, 0.0f), vec_set(0.9f, 0.8f, 0.0f, 0.0f));
         WinSetPriority(window, 0xE6);
         func_00238A28(window);
-        func_00238A90(window, D_005206B0[0]);
+        mes_read_dvt(window, D_005206B0[0]);
         lines->state = 8;
         break;
     case 8:
         if (func_002385D0(window) == 1) {
-            if (func_00249F10(window)) {
-                func_00238590(window);
+            if (window_exists(window)) {
+                window_close(window);
             }
             lines->state = 9;
         }
         break;
     case 9:
-        if (func_00249F10(window)) {
-            func_00238590(window);
+        if (window_exists(window)) {
+            window_close(window);
         }
         return 1;
     }

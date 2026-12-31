@@ -121,7 +121,7 @@ void func_003182B0(s32, s32);
 void func_003183D0(Runner *, s32, s32);
 f32 func_00318890(Player *, s32);
 f32 func_0031B9D8(s32, s32);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 f32 func_00336338(s32);
 
 extern Pad D_003E01C0[];
@@ -173,7 +173,7 @@ s32 func_002E7C60(Player *player, Body *body, Motion *motion, Action *action) {
                 if (push != 0.0f) {
                     if (D_00535C38->sides[side].push < push) {
                         f32 turn = func_002D88B0();
-                        body->unk134 = func_00336210(turn + func_00336338(side));
+                        body->unk134 = angle_wrap_turn(turn + func_00336338(side));
                     }
                     D_00535C38->sides[side].push = push;
                 } else if (push < 0.0625f) {
@@ -240,7 +240,7 @@ s32 func_002E7C60(Player *player, Body *body, Motion *motion, Action *action) {
             D_004D9EC8[0]->player.ball->unk88 |= 1;
             target = func_003181C0(side, choice);
             D_004D9EC8[0]->player.ball->unk54 = -1;
-            body->unk134 = func_00336210(func_0031B9D8(0, target->player.number) + 3.1415926f);
+            body->unk134 = angle_wrap_turn(func_0031B9D8(0, target->player.number) + 3.1415926f);
             reach = func_002E9B00(target, player->number);
             reach *= func_00318890(player, 2);
             body->unk110 = reach;

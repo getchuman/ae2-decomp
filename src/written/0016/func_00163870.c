@@ -11,7 +11,7 @@ s32 func_001636B8(Route *);
 s32 func_00163670(Route *);
 s32 func_00163788(Route *, s128);
 s128 func_00163A28(Route *, s32);
-f32 func_00138500(void *, s128);
+f32 boss_distance_to(void *, s128);
 s32 func_001636A0(s32);
 
 s32 func_00163870(Route *route, s128 target, s32 *change, s32 *direction) {
@@ -28,8 +28,8 @@ s32 func_00163870(Route *route, s128 target, s32 *change, s32 *direction) {
         return -1;
     }
     if (dir == 2) {
-        first = func_00138500(actor, func_00163A28(route, D_003B30E0[src][0]));
-        second = func_00138500(actor, func_00163A28(route, D_003B30E0[src][1]));
+        first = boss_distance_to(actor, func_00163A28(route, D_003B30E0[src][0]));
+        second = boss_distance_to(actor, func_00163A28(route, D_003B30E0[src][1]));
         dir = first < second ? 0 : 1;
     }
     *direction = dir;

@@ -6,6 +6,7 @@
 #include "float_minmax.h"
 #include "script_stack.h"
 #include "globals/D_003E0660.h"
+#include "game.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -26,22 +27,21 @@ typedef struct {
     s32 goal;          /* 0x1E4 */
 } Menu;
 
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 void func_0019A758(char *, s32, f32, f32, f32, f32, f32, s128, s32);
-f32 func_001A2C40(f32); /* the cosine */
+f32 float_cos(f32); /* the cosine */
 s32 func_001BB1D8(s32);
 s32 func_001BB1F8(s32);
 s32 func_001BB2A8(s32);
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 s32 func_0032F110(s32);
 s32 func_0032F358(s32);
 void func_003306D8(s128, s32, s32, s32);
 void func_00331258(Menu *);
 void func_00332628(f32, s32, f32, s32, s128, s128);
-s32 func_0034BE98(char *);
+s32 texture_find_text(char *);
 int sprintf(char *, const char *, ...);
 
-extern f32 D_003B2164[];
 extern char D_00525850[], D_00525860[];
 extern s128 D_00525870, D_00525880, D_00525890, D_005258A0, D_005258B0, D_005258C0;
 extern char D_00535E90[], D_00535E98[];
@@ -100,10 +100,10 @@ void func_0032FC10(f32 x, f32 y) {
 
         angle = float_mod(angle, 6.2831851f);
         size = 0.8f;
-        left = x + func_001A2C40(angle - 1.5707963f) * 1.4f * D_00535EC0->weights[i];
-        top = y + (func_001A2C40(angle) * 0.9f + 0.5f) * D_00535EC0->weights[i];
+        left = x + float_cos(angle - 1.5707963f) * 1.4f * D_00535EC0->weights[i];
+        top = y + (float_cos(angle) * 0.9f + 0.5f) * D_00535EC0->weights[i];
         if (i == D_00535EC0->selected) {
-            size = func_001A2C40(D_00535EC0->timer - 1.5707963f) * 0.7f + 1.0f;
+            size = float_cos(D_00535EC0->timer - 1.5707963f) * 0.7f + 1.0f;
         }
         dim = func_0032F358(i) > 0 ? 0x40 : 0x80;
         func_003306D8(vec_set(left, top, size, size), i, dim, 0x14);
@@ -122,16 +122,16 @@ void func_0032FC10(f32 x, f32 y) {
         D_00535EC0->goal = goal;
     }
     if (caught >= goal && D_00535EC0->unk1DC < 0x9D8) {
-        f32 wave = func_001A2C40((f32) (D_00535EC0->unk1DC % 360) * 3.1415926f * 0.0055555553f - 1.5707963f);
+        f32 wave = float_cos((f32) (D_00535EC0->unk1DC % 360) * 3.1415926f * 0.0055555553f - 1.5707963f);
 
         bright = vec_set(wave * 30.0f + 140.0f, 118.0f - wave * 10.0f, 118.0f - wave * 20.0f,
                          (wave * 32.0f + 128.0f) * (low_float(prot3w(pcpyud_a0(color))) * 0.0078125f));
         D_00535EC0->unk1DC += 0x18;
     }
-    at = 0.17f / D_003B2164[0] + 0.535f;
+    at = 0.17f / D_003B20A0.width_ratio + 0.535f;
     line = 0.64f;
-    face = func_0034BE98(D_00525850);
-    sprite = func_0018A3F8(0);
+    face = texture_find_text(D_00525850);
+    sprite = sprite_new(0);
     set_kind(sprite, 1);
     sprite->unk8 = 0x14;
     sprite->unkC = face;
@@ -140,7 +140,7 @@ void func_0032FC10(f32 x, f32 y) {
     ((VecUnion *) &sprite->unk10)->v = vec_set(at, line, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk30)->v = vec_set(0.09375f, 0.107142851f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.6f, 0.0f, 0.0f);
-    at += D_003B20A0.unkC4 * 0.065f;
+    at += D_003B20A0.width_ratio * 0.065f;
     n = D_00535EC0->caught;
     if (n >= 10) {
         sprintf(text, D_00535E90, n / 10);
@@ -149,12 +149,12 @@ void func_0032FC10(f32 x, f32 y) {
            compiler, and x and y change their registers. */
         i = 0;
     }
-    at += D_003B20A0.unkC4 * 0.04f;
+    at += D_003B20A0.width_ratio * 0.04f;
     sprintf(text, D_00535E90, n % 10);
     func_0019A758(text, 1, at, 0.64f, scale * 0.048f, scale * 0.07f, 0.0f, bright, 0x1F);
-    at += D_003B20A0.unkC4 * 0.027f;
-    slash = func_0034BE98(D_00525860);
-    sprite = func_0018A3F8(0);
+    at += D_003B20A0.width_ratio * 0.027f;
+    slash = texture_find_text(D_00525860);
+    sprite = sprite_new(0);
     set_kind(sprite, 1);
     sprite->unk8 = 0x14;
     sprite->unkC = slash;
@@ -163,18 +163,18 @@ void func_0032FC10(f32 x, f32 y) {
     ((VecUnion *) &sprite->unk10)->v = vec_set(at, 0.647f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk30)->v = vec_set(0.0390625f, 0.062499997f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.5f, 0.0f, 0.0f);
-    at += D_003B20A0.unkC4 * 0.06f;
+    at += D_003B20A0.width_ratio * 0.06f;
     n = D_00535EC0->goal;
     if (n >= 10) {
         sprintf(text, D_00535E90, n / 10);
         func_0019A758(text, 1, at, 0.647f, scale * 0.039f, scale * 0.055f, 0.0f, bright, 0x1E);
-        at += D_003B20A0.unkC4 * 0.034f;
+        at += D_003B20A0.width_ratio * 0.034f;
     }
     sprintf(text, D_00535E90, n % 10);
     func_0019A758(text, 1, at, 0.647f, scale * 0.039f, scale * 0.055f, 0.0f, bright, 0x1F);
     shift = 0.0f;
     arrows = 3;
-    texture = func_0034BE98(D_00535E98);
+    texture = texture_find_text(D_00535E98);
     if (D_00535EC0->selected == 0) {
         arrows = 2;
     }
@@ -184,7 +184,7 @@ void func_0032FC10(f32 x, f32 y) {
     if (D_00535EC0->count == 1) {
         arrows = 0;
     }
-    swing = func_001A2C40(D_00535EC0->unk1C * 1.5707963f - 1.5707963f) * -0.02f;
+    swing = float_cos(D_00535EC0->unk1C * 1.5707963f - 1.5707963f) * -0.02f;
     D_00535EC0->unk1C += 0.03f;
     D_00535EC0->unk1C = float_mod(D_00535EC0->unk1C, 1.0f);
     for (i = 0; i < 2; i++) {
@@ -192,7 +192,7 @@ void func_0032FC10(f32 x, f32 y) {
             if (i != 0) {
                 swing = -swing;
             }
-            sprite = func_0018A3F8(0);
+            sprite = sprite_new(0);
             set_kind(sprite, 1);
             sprite->unk8 = 0x14;
             sprite->unkC = texture;
@@ -204,9 +204,9 @@ void func_0032FC10(f32 x, f32 y) {
         }
         shift += 0.6f;
     }
-    decide.v = func_0020BE98(D_00525870, D_00525880, vec_set(0.5f, 0.5f, 1.0f, 1.0f));
-    cancel.v = func_0020BE98(D_00525890, D_005258A0, vec_set(0.5f, 0.5f, 1.0f, 1.0f));
-    adjust.v = func_0020BE98(D_005258B0, D_005258C0, vec_unit_w());
+    decide.v = dvt_send_read_value(D_00525870, D_00525880, vec_set(0.5f, 0.5f, 1.0f, 1.0f));
+    cancel.v = dvt_send_read_value(D_00525890, D_005258A0, vec_set(0.5f, 0.5f, 1.0f, 1.0f));
+    adjust.v = dvt_send_read_value(D_005258B0, D_005258C0, vec_unit_w());
     adjust.v = vec_mul(adjust.v, vec_set(1.0f, 1.0f, 0.0f, 0.0f));
     decide.v = vec_add(decide.v, adjust.v);
     cancel.v = vec_add(cancel.v, adjust.v);

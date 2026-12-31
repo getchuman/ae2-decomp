@@ -5,8 +5,8 @@
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
 s32 AutoModel_IsClipIn(s32);
-s32 func_00249F10(s32);
-s32 func_00249FA0(s32, s32, s32, s32);
+s32 window_exists(s32);
+s32 win_memory_checked(s32, s32, s32, s32);
 s32 func_00352280(s128);
 void func_00366288(s32, s32, s32, s32, s32);
 s32 func_00366410(s32);
@@ -24,8 +24,8 @@ void AutoModel_DrawKick(s32 arg0) {
     void *var_a1;
 
     copy_pair(sp, arg0);
-    func_00249F10((s32) sp);
-    temp_v0 = func_00249FA0((s32) sp, (s32) (void *)D_005172C8, 0xC92, (s32) (void *)D_00517318);
+    window_exists((s32) sp);
+    temp_v0 = win_memory_checked((s32) sp, (s32) (void *)D_005172C8, 0xC92, (s32) (void *)D_00517318);
     if (M2C_FIELD(temp_v0, s32 *, 0x10) != 0x123) {
         goto block_5;
     }

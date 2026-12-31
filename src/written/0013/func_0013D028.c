@@ -7,7 +7,7 @@
 void func_00138FC0(s32, s32);
 void func_0013D278(s32, s32);
 s32 func_0013D2B0(s32);
-s32 func_002C3C28(void);
+s32 player_attack_number(void);
 
 s128 func_0013D028(s32 arg0) {
     s128 t0;
@@ -41,7 +41,7 @@ s128 func_0013D028(s32 arg0) {
         goto block_11;
     }
 block_9:
-    temp_v0_2 = func_002C3C28();
+    temp_v0_2 = player_attack_number();
     var_v0 = (s128) 0;
     if (M2C_FIELD(temp_s1, s32 *, 0x3C) == temp_v0_2) {
         return var_v0;

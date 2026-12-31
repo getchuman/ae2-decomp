@@ -1,10 +1,10 @@
 #include "common.h"
 
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 
 void func_001CD460(void) {
-    s64 *p = (s64 *) func_001C87E8(0x13);
+    s64 *p = (s64 *) packet_open_direct(0x13);
 
     p[0] = 0x1000000000008006LL;
     p[1] = 0xe;
@@ -27,5 +27,5 @@ void func_001CD460(void) {
     p[0] = 0x100000000LL;
     p[1] = 0x4f;
     p += 2;
-    func_001C8658((s32) p, 1);
+    packet_close((s32) p, 1);
 }

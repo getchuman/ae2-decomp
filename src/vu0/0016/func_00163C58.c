@@ -5,7 +5,7 @@
 void func_00139980(s32);
 s32 func_00163788(s32, s128);
 s128 func_00163C00(s32, s128);
-s128 func_0017D058(s128);
+s128 ground_below(s128);
 
 void func_00163C58(s32 arg0, s128 arg1, s32 arg2, f32 fparg0) {
     f32 var_f20;
@@ -21,7 +21,7 @@ void func_00163C58(s32 arg0, s128 arg1, s32 arg2, f32 fparg0) {
     func_00139980(M2C_FIELD(var_s2, s32 *, 0));
     M2C_FIELD(var_s2, s32 *, 0x144) = 1;
     M2C_FIELD(var_s2, s32 *, 0x148) = 0;
-    var_s1 = func_0017D058(var_s1);
+    var_s1 = ground_below(var_s1);
     if (var_s0 != 0) {
         M2C_FIELD(var_s2, s128 *, 0x160) = func_00163C00(var_s2, var_s1);
     } else {

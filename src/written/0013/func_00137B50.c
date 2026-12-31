@@ -1,8 +1,8 @@
 #include "mmi.h"
 
-extern s32 func_001B7A08(s32, s32, s32);
-extern s32 func_001B7A88(s32, s128, f32);
-extern void func_001B7AF0(s32);
+extern s32 sound_play_levels(s32, s32, s32);
+extern s32 sound_play_at(s32, s128, f32);
+extern void sound_stop(s32);
 
 typedef struct {
     u8 pad[0xA8];
@@ -16,12 +16,12 @@ typedef struct {
 void func_00137B50(Sound *s, s32 id, s128 pos, f32 volume) {
     s32 level = (s32)(volume * 40.95f);
     if (s->handle >= 0) {
-        func_001B7AF0(s->handle);
+        sound_stop(s->handle);
     }
     if (vec_is_zero(pos)) {
-        s->handle = func_001B7A08(id, level, level);
+        s->handle = sound_play_levels(id, level, level);
     } else {
-        s->handle = func_001B7A88(id, pos, volume);
+        s->handle = sound_play_at(id, pos, volume);
     }
     s->volume = volume;
     s->id = id;

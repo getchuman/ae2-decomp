@@ -1,5 +1,6 @@
 #include "stage_entry.h"
 #include "float_minmax.h"
+#include "game.h"
 
 /* What the function shows of the menu. The names are guesses. */
 typedef struct {
@@ -36,7 +37,7 @@ typedef struct {
     s8 found[1];
 } Finds;
 
-void *func_001A39B8(u32, const char *, void *);
+void *heap_alloc_end(u32, const char *, void *);
 void func_002F5EA8(Menu *);
 void func_002F6280(s32, s128, s32);
 void func_002F6790(s32, s32, s128, s32);
@@ -107,7 +108,7 @@ void func_002F56F0(Menu *self) {
             side->rows[i].shown = D_00535A80->sides[j].entries[i].unk120;
         }
     }
-    self->entries = func_001A39B8(0x20CE0, D_00521E10, D_00534618);
+    self->entries = heap_alloc_end(0x20CE0, D_00521E10, D_00534618);
     func_002F5EA8(self);
     for (j = 0; j < 88; j++) {
         for (i = 0; i < 5; i++) {
@@ -123,10 +124,10 @@ void func_002F56F0(Menu *self) {
     count = 0;
     count2 = 0;
     for (k = 0; k < 3; k++) {
-        s32 list = func_0019F030(func_00192D80(func_0019E8B0(D_003B20A0.unk7C), D_004D68B0[k]));
+        s32 list = settings_open(pack_file_data(map_pack_name(D_003B20A0.map), D_004D68B0[k]));
 
-        func_0019F300(list, D_00521E20, D_004D6950[15].q);
-        while (func_0019F340() == 0) {
+        settings_select(list, D_00521E20, D_004D6950[15].q);
+        while (settings_next() == 0) {
             s32 kind = low_word(setting_or_zero(D_004D6950[0].q));
             s32 number, order, free;
 
@@ -149,8 +150,8 @@ void func_002F56F0(Menu *self) {
                 count2++;
             }
         }
-        func_0019F408();
-        func_0019F088(list);
+        settings_deselect();
+        settings_close(list);
     }
     self->sides[0].count = count;
     self->sides[1].count = count2;

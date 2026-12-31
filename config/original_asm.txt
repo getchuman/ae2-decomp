@@ -200,5 +200,5 @@ func_0039F1F0 = sdk
 func_003A50C0 = handler
 func_003A5200 = handler
 func_003A5300 = handler
-func_001A2C40 = float
-func_001A2D50 = float
+float_cos = float
+float_atan = float

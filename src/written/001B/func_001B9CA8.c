@@ -12,7 +12,7 @@ typedef struct {
     Matrix m;
 } Object;
 
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, s64);
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
 void func_001C9C38(Matrix *, s32);
@@ -27,7 +27,7 @@ void func_001B9CA8(Object *obj, s32 flag) {
     s32 type;
     f32 v, weighted;
 
-    if (func_001D3CE0(obj->start.v, obj->end.v, &hit.v, &normal.v, 1, obj->mask) != 2) return;
+    if (map_hit_line(obj->start.v, obj->end.v, &hit.v, &normal.v, 1, obj->mask) != 2) return;
     d1.v = vec_distance(obj->start.v, hit.v);
     a = d1.f[0];
     d2.v = vec_distance(obj->end.v, hit.v);

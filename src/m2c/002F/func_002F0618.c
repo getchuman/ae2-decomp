@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 
 void func_001945A0(s128);
-void func_001A3BC0(s32, s32);
-void func_001B7B80(void);
-void func_001B82B8(s32);
-void func_001B8488(s32);
+void heap_free(s32, s32);
+void sounds_stop(void);
+void channel_close(s32);
+void channel_stop(s32);
 void func_002EE940(void);
 void func_002F5258(s32);
 void func_002F9218(s32);
@@ -38,7 +38,7 @@ void func_002F0618(void) {
     var_s4 = M2C_FIELD(D_00535A80, void **, 0x90);
     func_00337BE0(M2C_FIELD((void *)D_00521C40, s128 *, 0), 1);
     func_00337BE0(M2C_FIELD((void *)D_00521C50, s128 *, 0), 1);
-    func_001A3BC0(M2C_FIELD(var_s4, s32 *, 0x1A70), D_00534618);
+    heap_free(M2C_FIELD(var_s4, s32 *, 0x1A70), D_00534618);
     func_002F5258((s32) var_s4);
     func_002EE940();
     var_s1 = (void *)D_004D6710;
@@ -85,10 +85,10 @@ loop_4:
     func_002F96F8();
     temp_a0_3 = M2C_FIELD(D_00535A80, void **, 0x90);
     if (temp_a0_3 != NULL) {
-        func_001A3BC0((s32) temp_a0_3, D_00534618);
+        heap_free((s32) temp_a0_3, D_00534618);
     }
-    func_001B7B80();
-    func_001B8488(1);
-    func_001B82B8(1);
+    sounds_stop();
+    channel_stop(1);
+    channel_close(1);
     func_002F9218(8);
 }

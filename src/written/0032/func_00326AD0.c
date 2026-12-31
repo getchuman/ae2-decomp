@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
-f32 func_001A2C40(f32);
-s128 func_001B79C0(s32);
+f32 float_cos(f32);
+s128 sound_play(s32);
 
 extern M2C_UNK D_004DB160[];
 extern s32 D_00536704;
@@ -48,9 +48,9 @@ s32 func_00326AD0(s128 arg0, f32 fparg0) {
             break;
         case 3:
             if (index == 0) {
-                func_001B79C0(0);
+                sound_play(0);
             } else {
-                func_001B79C0(1);
+                sound_play(1);
             }
             temp_v0_2 = M2C_FIELD(entry, s32 *, 0x14);
             temp_a1 = M2C_FIELD(entry, s32 *, 0x10);
@@ -66,7 +66,7 @@ s32 func_00326AD0(s128 arg0, f32 fparg0) {
             M2C_FIELD(entry, u32 *, 0) = 4U;
             /* fallthrough */
         case 4:
-            M2C_FIELD(entry, f32 *, 0x1C) = func_001A2C40(M2C_FIELD(entry, f32 *, 0x20) - 1.5707963f) * 0.01f;
+            M2C_FIELD(entry, f32 *, 0x1C) = float_cos(M2C_FIELD(entry, f32 *, 0x20) - 1.5707963f) * 0.01f;
             temp_f1 = M2C_FIELD(entry, f32 *, 0x20) + 0.5f;
             M2C_FIELD(entry, f32 *, 0x20) = temp_f1;
             if (3.1415926f < temp_f1) {

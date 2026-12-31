@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "globals/D_003B3A80.h"
+#include "game.h"
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline u8 *element_8(void *base, s32 i) { return (u8 *) base + i * 0x8; }
 static inline u8 *element_10(void *base, s32 i) { return (u8 *) base + i * 0x10; }
 void func_00182808(void);
-void func_001C9D38(s32, s32, s128);
+void fade_start(s32, s32, s128);
 s32 func_001C9F90(void);
 void func_00334C50(s32, s128);
 s32 func_00334EC8(s32);
-extern s32 D_003B2104[];
 extern M2C_UNK D_003B3A30[];
 extern M2C_UNK D_003B3A34[];
 extern M2C_UNK D_003B3A38[];
@@ -55,16 +55,16 @@ block_7:
     }
     (*(void (**)()) (s32) element_10((void *) ((void *)D_003B3A30), D_003B3A80.unk98))();
     D_003B3A80.unk94 = temp_v0;
-    func_001C9D38(1, 8, 0);
+    fade_start(1, 8, 0);
     goto block_19;
 block_10:
-    if (D_003B2104[0] != 0) {
+    if (D_003B20A0.pause != 0) {
         goto block_20;
     }
     if ((*(s32 (**)()) (s32) element_10((void *) ((void *)D_003B3A34), D_003B3A80.unk98))() == 0) {
         goto block_19;
     }
-    func_001C9D38(0, 8, 0);
+    fade_start(0, 8, 0);
     D_003B3A80.unk94 = 2;
     goto block_19;
 block_14:

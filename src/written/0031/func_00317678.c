@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 s32 func_002DF4F8(s32);
 f32 func_0031B928(s32, s32);
 f32 func_0031B9D8(s32, s32);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 
 static inline f32 heading(f32 x, f32 z) {
     f32 angle;
@@ -13,7 +13,7 @@ static inline f32 heading(f32 x, f32 z) {
         if (!(z < 0.0f))
             angle = 1.5707963f;
     } else {
-        angle = func_001A2D50(z / x);
+        angle = float_atan(z / x);
         if (x < 0.0f) {
             if (z < 0.0f)
                 angle += -3.1415926f;
@@ -21,7 +21,7 @@ static inline f32 heading(f32 x, f32 z) {
                 angle += 3.1415926f;
         }
     }
-    return func_00336210(angle - 1.5707963f);
+    return angle_wrap_turn(angle - 1.5707963f);
 }
 
 void func_00317678(s32 arg0) {

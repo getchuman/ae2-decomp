@@ -6,7 +6,7 @@
 s32 func_001D2D68(s128, s128, s32, s32);
 s32 func_001DA600(s32);
 void func_001DA620(s32, s128, s128);
-s128 func_001DA898(s32);
+s128 object_direction(s32);
 
 void func_0033C3B8(s32 arg0, s32 arg1) {
     u8 sp[0x40];
@@ -36,7 +36,7 @@ block_6:
     }
     var_s0 = M2C_FIELD(sp, s128 *, 0x0);
 block_8:
-    func_001DA620(M2C_FIELD(arg1, s32 *, 0x250), var_s0, func_001DA898(arg0));
+    func_001DA620(M2C_FIELD(arg1, s32 *, 0x250), var_s0, object_direction(arg0));
 block_9:
     if (M2C_FIELD(arg1, s32 *, 0x254) == 0) {
         goto block_13;
@@ -47,7 +47,7 @@ block_9:
     }
     var_s0_2 = M2C_FIELD(sp, s128 *, 0x20);
 block_12:
-    func_001DA620(M2C_FIELD(arg1, s32 *, 0x254), var_s0_2, func_001DA898(arg0));
+    func_001DA620(M2C_FIELD(arg1, s32 *, 0x254), var_s0_2, object_direction(arg0));
 block_13:
     M2C_FIELD(arg1, s32 *, 0x2B4) = (s32) (M2C_FIELD(arg1, s32 *, 0x2B4) | 0x20);
 block_14:

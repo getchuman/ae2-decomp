@@ -6,7 +6,7 @@
 #include "float_minmax.h"
 typedef struct { s128 a[128], b[128], c[128]; } Points;
 typedef struct { s128 id; Points p; f32 d[128]; s32 w1A10, w1A14, w, w1A1C, w1A20, w1A24; } Rope;
-void func_00221A20(s32, s32);
+void memory_clear(s32, s32);
 void func_0024DA40(s32);
 void func_0024DBA8(s32, f32);
 void func_0024DBE0(s32, f32);
@@ -18,7 +18,7 @@ void func_0024DC90(s32 arg0, s128 arg1, s32 arg2) {
     VecUnion v, s;
     s32 i;
 
-    func_00221A20(arg0, 0x1B00);
+    memory_clear(arg0, 0x1B00);
     s.v = arg1;
     r->id = D_0051AEE0;
     r->w = arg2;

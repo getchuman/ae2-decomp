@@ -29,7 +29,7 @@ extern f32 D_00535660;
 extern f32 D_0053566C;
 extern char D_0051AEF0[];
 
-void func_00223480(char *, ...);
+void debug_printf(char *, ...);
 void func_0024DA80(Rope *);
 
 /*
@@ -92,7 +92,7 @@ void func_0024E0E8(Rope *self) {
                     COORDINATE(self, i * 4 + 1) = -14.0f;
                 }
             }
-            func_00223480(D_0051AEF0, D_0053566C);
+            debug_printf(D_0051AEF0, D_0053566C);
         }
     }
     for (i = 0; i < self->body.count; i++) {

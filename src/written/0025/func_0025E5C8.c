@@ -7,26 +7,26 @@ void WinSetMargin(s32, s128);
 void WinSetPos(s32, s128);
 void WinSetSize(s32, s128);
 s32 func_0018C860(s32, s32, s128);
-s32 func_001B79C0(s32);
-void func_001B7B80(void);
-void func_001B8488(s32);
-void func_001C9D38(s32, s32, s128);
-void func_001C9F70(void);
+s32 sound_play(s32);
+void sounds_stop(void);
+void channel_stop(s32);
+void fade_start(s32, s32, s128);
+void fade_stop(void);
 s32 func_001C9FC0(void);
 void func_0020C920(s32, s128);
 void func_0020D950(s32);
 void func_00221EA0(void);
 void func_00221EF8(void);
-void *func_00223810(s32);
+void *pad_data(s32);
 void func_00223840(s32, s32);
-s32 func_00224DB0(s128);
-Pair64 func_00238348(s128, s128, s128);
-void func_00238590(s32);
+s32 screen_fill(s128);
+Pair64 mes_make(s128, s128, s128);
+void window_close(s32);
 s32 func_002385D0(s32);
-void func_00238A90(s32, s128);
-Pair64 func_00248AC0(s128);
+void mes_read_dvt(s32, s128);
+Pair64 query_make(s128);
 void func_00248FD8(s32, s128);
-void func_00249030(s32, s128);
+void query_send_set_rect(s32, s128);
 s32 func_002491A0(s32);
 s128 func_002491F0(s32);
 Pair64 func_00249260(s32);
@@ -35,7 +35,7 @@ void func_00249840(s32, s128);
 void func_00249898(s32);
 void func_00249950(s32, s32);
 void func_002499A8(s32, s128);
-s32 func_00249F10(s32);
+s32 window_exists(s32);
 void func_0024D718(s32, s32);
 void func_00254B00(void);
 void func_00257668(void);
@@ -53,11 +53,11 @@ void func_002605C8(s32, s32);
 void func_002611D8(s32, s32);
 void func_002615D0(s32);
 void func_00261900(s32);
-void func_00262A90(s32);
+void CRope_RecordOnReset(s32);
 s32 func_00263630(s32);
 void func_00263660(s32, s32);
 s32 func_002636B8(s32);
-s32 func_00393F20(s32, s32, s32, ...);
+s32 snprintf(s32, s32, s32, ...);
 
 extern M2C_UNK D_003E0660[];
 extern s8 D_003E0F46[];
@@ -117,7 +117,7 @@ void func_0025FA20(s32 arg0) {
             {
                 s64 a_, b_;
 
-                h_ = func_00248AC0(M2C_FIELD((void *)D_0051BC30, s128 *, 0));
+                h_ = query_make(M2C_FIELD((void *)D_0051BC30, s128 *, 0));
                 a_ = h_.a;
                 b_ = h_.b;
                 M2C_FIELD(arg0, s64 *, 0x10) = a_;
@@ -129,7 +129,7 @@ void func_0025FA20(s32 arg0) {
             func_002492D0(temp_s2, M2C_FIELD((void *)D_0051BC60, s128 *, 0));
             func_002492D0(temp_s2, M2C_FIELD((void *)D_0051BC70, s128 *, 0));
             func_00249898(temp_s2);
-            func_00249030(temp_s2, vec_set(0.26f, 0.56f, 0.477f, 0.317709f));
+            query_send_set_rect(temp_s2, vec_set(0.26f, 0.56f, 0.477f, 0.317709f));
             func_00248FD8(temp_s2, vec_set(0.07f, 0.015f, 0.085f, 0.0f));
             func_00249840(temp_s2, vec_set(0.035f, 0.035f, 0.0f, 0.0f));
             g_ = func_00249260(temp_s2);
@@ -171,30 +171,30 @@ void func_0025FDB8(s32 arg0) {
     switch (temp_v0) {                              /* switch 1 */
     case 0x64:                                      /* switch 1 */
         temp_a2 = (s128) 0;
-        func_001C9D38(7, 0x1E, vec_with_word_x(temp_a2, 1));
+        fade_start(7, 0x1E, vec_with_word_x(temp_a2, 1));
         func_0025E950(arg0, 0x67);
     default:                                        /* switch 1 */
         break;
     case 0x67:                                      /* switch 1 */
         if (func_001C9FC0() != 0) {
-            func_001C9F70();
-            M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+            fade_stop();
+            M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
             func_0025E950(arg0, 0x68);
         }
         break;
     case 0x68:                                      /* switch 1 */
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         func_00263660(arg0, 0);
         func_0025E950(arg0, 0x69);
         break;
     case 0x69:                                      /* switch 1 */
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (func_002636B8(arg0) != 0) {
             func_0025E950(arg0, 0x6B);
         }
         break;
     case 0x6B:                                      /* switch 1 */
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         D_003E0F46[0] = 1;
         M2C_FIELD(arg0, s32 *, 0x420) = 2;
         if (M2C_FIELD(arg0, s32 *, 0xC) == 3) {
@@ -210,35 +210,35 @@ void func_0025FDB8(s32 arg0) {
     case 0x79:                                      /* switch 1 */
         func_00257668();
         if (func_0025E5E8() != 0) {
-            M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+            M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
             func_0025E950(arg0, 0x7A);
         }
         break;
     case 0x7A:                                      /* switch 1 */
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
         if (M2C_FIELD(arg0, s32 *, 0xC) == 0xA) {
             func_00221EA0();
         }
         if (M2C_FIELD(arg0, s32 *, 0xC) == 0x14) {
-            func_001B7B80();
+            sounds_stop();
             func_00221EF8();
             {
-            Pair64 h_ = func_00248AC0(M2C_FIELD((void *)D_0051BCE0, s128 *, 0));
+            Pair64 h_ = query_make(M2C_FIELD((void *)D_0051BCE0, s128 *, 0));
             s64 a_ = h_.a, b_ = h_.b;
             M2C_FIELD(arg0, Pair64 *, 0x10).a = a_;
             M2C_FIELD(arg0, Pair64 *, 0x10).b = b_;
             }
             func_00249950((arg0 + 0x10), 1);
-            func_00249030((arg0 + 0x10), vec_set(0.14f, 0.53f, 0.77272f, 0.402767f));
+            query_send_set_rect((arg0 + 0x10), vec_set(0.14f, 0.53f, 0.77272f, 0.402767f));
             func_002499A8((arg0 + 0x10), M2C_FIELD((void *)D_0051BCF0, s128 *, 0));
             func_0025E950(arg0, 0x7B);
         }
         break;
     case 0x7B:                                      /* switch 1 */
         temp_s0_2 = func_002491A0(arg0 + 0x10);
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (temp_s0_2 != 0) {
-            func_001B8488(0);
+            channel_stop(0);
             switch (temp_s0_2) {                    /* switch 2; irregular */
             case 1:                                 /* switch 2 */
                 func_0025E950(arg0, 0x6B);
@@ -250,22 +250,22 @@ void func_0025FDB8(s32 arg0) {
         }
         break;
     case 0x7C:                                      /* switch 1 */
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
         if (M2C_FIELD(arg0, s32 *, 0xC) == 0x14) {
             func_00263660(arg0, 0);
             func_0025E950(arg0, 0x7D);
         }
         break;
     case 0x7D:                                      /* switch 1 */
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
         if (func_002636B8(arg0) != 0) {
-            func_001C9F70();
+            fade_stop();
             func_0025E950(arg0, 0xCB);
         }
         break;
     case 0xCB:                                      /* switch 1 */
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
-        func_001B7B80();
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0x20A;
+        sounds_stop();
         func_0025E960(arg0, 0x9999);
         break;
     }
@@ -285,7 +285,7 @@ void func_00261AB0(void *arg0) {
     switch (temp_v0) {
     case 0x64:
         temp_a2 = (s128) 0;
-        func_001C9D38(7, 0x1E, vec_with_word_x(temp_a2, 1));
+        fade_start(7, 0x1E, vec_with_word_x(temp_a2, 1));
         func_0025E620(0x60);
         func_00260470((s32) arg0, 4, 6);
         M2C_FIELD(arg0, s32 *, 0x448) = 1;
@@ -306,7 +306,7 @@ void func_00261AB0(void *arg0) {
     case 0x69:
         M2C_FIELD(arg0, s32 *, 0x420) = 1;
         if (M2C_FIELD(arg0, s32 *, 0xC) == 0xF) {
-            func_00262A90((s32) arg0);
+            CRope_RecordOnReset((s32) arg0);
             func_0020D950((s32) (void *)D_003EE4F0);
             func_0025E670(M2C_FIELD(arg0, s32 *, 0x420));
             func_0020C920(0x80, (s128) 0);
@@ -320,7 +320,7 @@ void func_00261AB0(void *arg0) {
         {
 
             if (M2C_FIELD(arg0, s32 *, 0xC) == 5) {
-                func_001C9F70();
+                fade_stop();
             }
             if (M2C_FIELD(arg0, s32 *, 0xC) == 0x3C) {
 
@@ -346,7 +346,7 @@ void func_00261AB0(void *arg0) {
         break;
     case 0x74:
         func_00257668();
-        if (M2C_FIELD(func_00223810(0), s32 *, 0x60) == 1) {
+        if (M2C_FIELD(pad_data(0), s32 *, 0x60) == 1) {
             func_0025E950((s32) arg0, 0x77);
             break;
         } else {
@@ -354,21 +354,21 @@ void func_00261AB0(void *arg0) {
             func_0025E5C8();
             v_0 = (VecUnion) { (s128) 0 };
             number = M2C_FIELD(arg0, s32 *, 0x448);
-            func_00393F20((s32) &v_0, 0x10, (s32) (void *)D_0051C140, number);
-            c_10 = func_00238348(v_0.v, M2C_FIELD((void *)D_0048DE00, s128 *, 0), M2C_FIELD((void *)D_0048DE10, s128 *, 0));
+            snprintf((s32) &v_0, 0x10, (s32) (void *)D_0051C140, number);
+            c_10 = mes_make(v_0.v, M2C_FIELD((void *)D_0048DE00, s128 *, 0), M2C_FIELD((void *)D_0048DE10, s128 *, 0));
             M2C_FIELD(arg0, Pair64 *, 0x50) = c_10;
-            func_00238A90((s32) (arg0 + 0x50), M2C_FIELD((void *)D_0051C150, s128 *, 0));
+            mes_read_dvt((s32) (arg0 + 0x50), M2C_FIELD((void *)D_0051C150, s128 *, 0));
             M2C_FIELD(arg0, s32 *, 0x448) = (s32) (M2C_FIELD(arg0, s32 *, 0x448) + 1);
             func_0025E950((s32) arg0, 0x75);
             break;
         }
     case 0x75:
         func_00257668();
-        if (M2C_FIELD(func_00223810(0), s32 *, 0x60) != 1) {
+        if (M2C_FIELD(pad_data(0), s32 *, 0x60) != 1) {
 
             temp_s0 = arg0 + 0x50;
             if (func_002385D0((s32) temp_s0) != 0) {
-                func_00238590((s32) temp_s0);
+                window_close((s32) temp_s0);
                 func_0025E5D8();
                 func_0025E950((s32) arg0, 0x76);
                 M2C_FIELD(arg0, s32 *, 0x44C) = 1;
@@ -380,7 +380,7 @@ void func_00261AB0(void *arg0) {
         break;
     case 0x76:
         func_00257668();
-        if (M2C_FIELD(func_00223810(0), s32 *, 0x60) != 1) {
+        if (M2C_FIELD(pad_data(0), s32 *, 0x60) != 1) {
 
             if (func_0025E5F8() == *(s32 *) ((void *)D_0048DD8C + (M2C_FIELD(arg0, s32 *, 0x448) * 4))) {
                 func_0025E950((s32) arg0, 0x74);
@@ -404,11 +404,11 @@ void func_00261AB0(void *arg0) {
         temp_s0_2 = arg0 + 0x50;
         func_00257668();
         temp_a2_2 = (s128) 0;
-        func_001C9D38(7, 0x1E, vec_with_word_x(temp_a2_2, 1));
+        fade_start(7, 0x1E, vec_with_word_x(temp_a2_2, 1));
         func_00254B00();
         func_0018C860(0x18, 0, (s128) 0);
-        if (func_00249F10((s32) temp_s0_2) != 0) {
-            func_00238590((s32) temp_s0_2);
+        if (window_exists((s32) temp_s0_2) != 0) {
+            window_close((s32) temp_s0_2);
         }
         func_00223840(0, 0);
         func_0025E950((s32) arg0, 0x78);
@@ -420,37 +420,37 @@ void func_00261AB0(void *arg0) {
         }
         break;
     case 0x79:
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (func_001C9FC0() != 0) {
-            M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+            M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
             func_0025E950((s32) arg0, 0x7A);
         }
         break;
     case 0x7A:
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (M2C_FIELD(arg0, s32 *, 0xC) == 0xA) {
             func_00221EA0();
         }
         if (M2C_FIELD(arg0, s32 *, 0xC) == 0x14) {
-            func_001B7B80();
+            sounds_stop();
             func_00221EF8();
             func_00263660((s32) arg0, 0);
             func_0025E950((s32) arg0, 0x7B);
         }
         break;
     case 0x7B:
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (func_002636B8((s32) arg0) != 0) {
-            func_001C9F70();
+            fade_stop();
             func_0025E950((s32) arg0, 0x7C);
         }
         break;
     case 0x7C:
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         func_0025E950((s32) arg0, 0xCB);
         break;
     case 0xCB:
-        M2C_FIELD(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_FIELD(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         func_0025E690();
         func_0025E960((s32) arg0, 0x9999);
         break;
@@ -467,8 +467,8 @@ void func_002620D8(s32 arg0) {
     switch (state) {
     case 0x64:
         temp_a2 = (s128) 0;
-        func_001C9D38(7, 0x1E, vec_with_word_x(temp_a2, 1));
-        func_001B79C0(0x12);
+        fade_start(7, 0x1E, vec_with_word_x(temp_a2, 1));
+        sound_play(0x12);
         func_0025E950(arg0, 0x67);
         M2C_MEMBER((void *)D_003E0660, u8 *, 0x8E4) = (u8) M2C_MEMBER(arg0, s32 *, 0x438);
         M2C_MEMBER((void *)D_003E0660, u8 *, 0x8E5) = (u8) M2C_MEMBER(arg0, s32 *, 0x43c);
@@ -492,7 +492,7 @@ void func_002620D8(s32 arg0) {
         break;
     case 0x6B:
         M2C_MEMBER(arg0, s32 *, 0x420) = 1;
-        M2C_MEMBER(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (M2C_MEMBER(arg0, s32 *, 0xC) == 0xF) {
             func_0020D950((s32) (void *)D_003EE4F0);
             func_0025E670(M2C_MEMBER(arg0, s32 *, 0x420));
@@ -506,33 +506,33 @@ void func_002620D8(s32 arg0) {
         func_00261900(panel);
         func_00257668();
         if (M2C_MEMBER(arg0, s32 *, 0xC) == 5) {
-            func_001C9F70();
+            fade_stop();
         }
         if (func_0025E5E8() != 0) {
             if (func_0025E610() == 0x7FEB) {
                 func_0024D718((s32) M2C_MEMBER(arg0, s32 *, 0x438), (s32) M2C_MEMBER(arg0, s32 *, 0x43c));
             }
             func_002615D0(panel);
-            M2C_MEMBER(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+            M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
             func_0025E950(arg0, 0x7A);
         }
         break;
     case 0x7A:
-        M2C_MEMBER(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
+        M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 0xFFFF;
         if (M2C_MEMBER(arg0, s32 *, 0xC) == 0xA) {
-            func_001B8488(1);
+            channel_stop(1);
             func_00221EA0();
             if (func_0025E610() == 0x7FEB) {
                 func_0025E950(arg0, 0x7C);
             } else {
                 {
-                    Pair64 h_ = func_00248AC0(M2C_MEMBER((void *)D_0051C300, s128 *, 0));
+                    Pair64 h_ = query_make(M2C_MEMBER((void *)D_0051C300, s128 *, 0));
                     s64 a_ = h_.a, b_ = h_.b;
                     M2C_MEMBER(arg0, Pair64 *, 0x10).a = a_;
                     M2C_MEMBER(arg0, Pair64 *, 0x10).b = b_;
                 }
                 func_00249950((arg0 + 0x10), 1);
-                func_00249030((arg0 + 0x10), vec_set(0.14f, 0.53f, 0.77272f, 0.402767f));
+                query_send_set_rect((arg0 + 0x10), vec_set(0.14f, 0.53f, 0.77272f, 0.402767f));
                 func_002499A8((arg0 + 0x10), M2C_MEMBER((void *)D_0051C310, s128 *, 0));
                 func_0025E950(arg0, 0x7B);
             }
@@ -540,7 +540,7 @@ void func_002620D8(s32 arg0) {
         break;
     case 0x7B:
         choice = func_002491A0(arg0 + 0x10);
-        M2C_MEMBER(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (choice != 0) {
             switch (choice) {
             case 1:
@@ -553,22 +553,22 @@ void func_002620D8(s32 arg0) {
         }
         break;
     case 0x7C:
-        M2C_MEMBER(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (M2C_MEMBER(arg0, s32 *, 0xC) == 0x78) {
-            func_001B7B80();
+            sounds_stop();
             func_00221EF8();
             func_00263660(arg0, 0);
             func_0025E950(arg0, 0x7D);
         }
         break;
     case 0x7D:
-        M2C_MEMBER(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         if (func_002636B8(arg0) != 0) {
             func_0025E950(arg0, 0x7E);
         }
         break;
     case 0x7E:
-        M2C_MEMBER(func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
+        M2C_MEMBER(screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f)), s32 *, 8) = 1;
         func_0025E920(arg0);
         func_0025E960(arg0, 0x999D);
         break;

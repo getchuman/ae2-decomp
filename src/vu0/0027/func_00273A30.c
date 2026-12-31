@@ -38,12 +38,12 @@ typedef struct {
     s32 unk964;
 } Player;
 
-f32 func_001A2C40(f32);
-Player *func_002C3258(s32);
+f32 float_cos(f32);
+Player *player_get(s32);
 extern VecUnion D_005D6660;
 
 void func_00273A30(Camera *self) {
-    Player *player = func_002C3258(0);
+    Player *player = player_get(0);
     s32 mode = self->mode;
     s128 pos = self->pos.v;
     s128 dir;
@@ -99,7 +99,7 @@ void func_00273A30(Camera *self) {
     D_005D6660.f[1] += up;
     D_005D6660.f[2] += low_float(pcpyud_a0(dir)) * reach;
     rate = 0.02f;
-    if (mode >= 5 && mode <= 6 && self->tilt >= func_001A2C40(30.0f)) {
+    if (mode >= 5 && mode <= 6 && self->tilt >= float_cos(30.0f)) {
         rate = 0.017f;
     } else if (mode >= 5 && mode <= 6 && self->tilt < 0.0f) {
         rate = 0.03f;

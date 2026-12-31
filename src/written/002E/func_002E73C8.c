@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 void func_002EA278(s32, s32);
 
 s32 func_002E73C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -45,8 +45,8 @@ block_6:
             M2C_FIELD(arg2, s32 *, 8) |= 0x01000000;
         }
     }
-    temp_f20 = -func_001A2C40(angle - 1.5707963f);
-    temp_v0 = vec_set(temp_f20, 0.0f, func_001A2C40(angle), 1.0f);
+    temp_f20 = -float_cos(angle - 1.5707963f);
+    temp_v0 = vec_set(temp_f20, 0.0f, float_cos(angle), 1.0f);
     M2C_FIELD(arg1, VecUnion *, 0x220).v = M2C_FIELD(arg1, VecUnion *, 0x1E0).v = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x68) = 0x2710;
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) | 0x40);

@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A2128(s32);
-void func_00221A20(s32, s32);
-void *func_00223810(s32);
+s32 disc_path(s32);
+void memory_clear(s32, s32);
+void *pad_data(s32);
 s32 func_0024DC20(s32);
 void func_00259750(s32, s32);
 void func_00259760(s32, s32);
-s32 func_00394048(s32, s32, s32, ...);
-s32 func_003A0AF8(s32, s32, ...);
-s32 func_003A0D80(s32);
-s32 func_003A13A8(s32, s32, s32);
+s32 sprintf(s32, s32, s32, ...);
+s32 sceOpen(s32, s32, ...);
+s32 sceClose(s32);
+s32 sceWrite(s32, s32, s32);
 
 extern M2C_UNK D_0048E300[];
 extern M2C_UNK D_0048E580[];
@@ -43,23 +43,23 @@ void func_00259BC0(s32 arg0) {
     switch (phase) {
     case 0x64:
         if (frame >= 0xB) {
-            if (M2C_FIELD(func_00223810(0), s32 *, 0) == 1 || M2C_FIELD(func_00223810(0), s32 *, 0) >= 0xB) {
+            if (M2C_FIELD(pad_data(0), s32 *, 0) == 1 || M2C_FIELD(pad_data(0), s32 *, 0) >= 0xB) {
                 M2C_FIELD(arg0, s32 *, 0xB8) -= M2C_FIELD(arg0, s32 *, 0xB8) > 0;
-            } else if (M2C_FIELD(func_00223810(0), s32 *, 4) == 1 || M2C_FIELD(func_00223810(0), s32 *, 4) >= 0xB) {
+            } else if (M2C_FIELD(pad_data(0), s32 *, 4) == 1 || M2C_FIELD(pad_data(0), s32 *, 4) >= 0xB) {
                 M2C_FIELD(arg0, s32 *, 0xB8) += M2C_FIELD(arg0, s32 *, 0xB8) < 0x63;
             }
         }
         if (M2C_FIELD(arg0, s32 *, 0xC) >= 0xB) {
-            if (M2C_FIELD(func_00223810(0), s32 *, 0x14) == 1) {
+            if (M2C_FIELD(pad_data(0), s32 *, 0x14) == 1) {
                 func_00259750(arg0, 0x67);
-            } else if (M2C_FIELD(func_00223810(0), s32 *, 0x1C) == 1) {
+            } else if (M2C_FIELD(pad_data(0), s32 *, 0x1C) == 1) {
                 func_00259760(arg0, 0);
             }
         }
         break;
     case 0x67:
         buffer = arg0 + 0xC0;
-        func_00221A20(buffer, 0x2460);
+        memory_clear(buffer, 0x2460);
         M2C_FIELD(buffer, s32 *, 0) = 0x18399914;
         M2C_FIELD(buffer, s32 *, 8) = 0xA;
         M2C_FIELD(buffer, s32 *, 4) = 0;
@@ -84,12 +84,12 @@ void func_00259BC0(s32 arg0) {
         func_00259750(arg0, 0x69);
         break;
     case 0x69:
-        func_00394048((s32) sp, (s32) (void *)D_0051B7A0, M2C_FIELD(arg0, s32 *, 0xB8));
+        sprintf((s32) sp, (s32) (void *)D_0051B7A0, M2C_FIELD(arg0, s32 *, 0xB8));
         path = arg0 + 0x2520;
-        func_00394048(path, (s32) (void *)D_005356C8, (s32) (void *)D_0051AE40, sp);
-        fd = func_003A0AF8(func_001A2128(path), 0x202);
-        func_003A13A8(fd, arg0 + 0xC0, 0x2460);
-        func_003A0D80(fd);
+        sprintf(path, (s32) (void *)D_005356C8, (s32) (void *)D_0051AE40, sp);
+        fd = sceOpen(disc_path(path), 0x202);
+        sceWrite(fd, arg0 + 0xC0, 0x2460);
+        sceClose(fd);
         func_00259750(arg0, 0x6B);
         break;
     case 0x6B:

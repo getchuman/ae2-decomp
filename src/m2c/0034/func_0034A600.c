@@ -1,13 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 #include "gs_packet.h"
 
 void func_0034A600(u64 arg0, u64 arg1, u64 arg2) {
     GsEntry *p;
-    p = (GsEntry *) func_001C87E8(0x13);
+    p = (GsEntry *) packet_open_direct(0x13);
     p[0].l[0] = 0x1000000000008007LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0x31001;
@@ -24,5 +24,5 @@ void func_0034A600(u64 arg0, u64 arg1, u64 arg2) {
     p[6].l[1] = 5;
     p[7].l[0] = 0x50000;
     p[7].l[1] = 0x47;
-    func_001C8658((s32) (p + 8), 1);
+    packet_close((s32) (p + 8), 1);
 }

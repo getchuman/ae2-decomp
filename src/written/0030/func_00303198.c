@@ -1,6 +1,7 @@
 #include "common.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
 typedef struct {
     u8 unk0[0x3F0];
@@ -16,8 +17,8 @@ typedef struct {
     s128 name;       /* 0x960 */
 } Menu;
 
-Sprite *func_0018A3F8(s32);
-s128 func_0020BE98(s128, s128, s128);
+Sprite *sprite_new(s32);
+s128 dvt_send_read_value(s128, s128, s128);
 s32 func_00302020(s32, s32);
 s32 func_003020A8(s32, s32);
 s128 func_00302498(Menu *);
@@ -26,10 +27,9 @@ s32 func_00302828(Menu *);
 s32 func_00302890(Menu *);
 void func_00302FE8(Menu *, s32, f32, f32);
 void func_00303680(f32, f32, f32, f32, f32, char *, s128, s32);
-s32 func_0034BE40(s128);
-s32 func_00394048(char *, const char *, ...);
+s32 texture_find(s128);
+s32 sprintf(char *, const char *, ...);
 
-extern f32 D_003B2164[];
 extern s128 D_00522DC0[];
 extern s128 D_00522DD0[];
 extern s128 D_00522DE0[];
@@ -51,8 +51,8 @@ void func_00303198(Menu *menu, s32 layer) {
     s32 i, j;
     Sprite *sprite;
 
-    place = func_0020BE98(D_00522DC0[0], D_00522DD0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    size = func_0020BE98(D_00522DE0[0], D_00522DF0[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
+    place = dvt_send_read_value(D_00522DC0[0], D_00522DD0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    size = dvt_send_read_value(D_00522DE0[0], D_00522DF0[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
     x = low_float(place);
     y = low_float(prot3w(place));
     w = low_float(size);
@@ -79,14 +79,14 @@ void func_00303198(Menu *menu, s32 layer) {
     scroll = menu->unk76C - menu->unk770;
     top = 0.0f;
     shift = menu->selected < 9 ? 0.033203125f : 0.0f;
-    func_00394048(text, D_00535B50, menu->selected + 1);
+    sprintf(text, D_00535B50, menu->selected + 1);
     func_00303680(x + shift + scroll, y + top, w * 20.0f * 0.001953125f, h * 24.0f * 0.0022321428f, -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 101);
     column = row = 0.0f;
     j = 0;
     for (i = 0; i < count; i++) {
         if (func_00302020(menu->unk3F0, i)) {
             shift = i < 9 ? 0.033203125f : 0.0f;
-            func_00394048(text, D_00535B50, i + 1);
+            sprintf(text, D_00535B50, i + 1);
             func_00303680(cellX + shift + scroll + column, cellY + top + row, 0.0390625f, 0.053571426f, -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), layer + 2);
         }
         column += cellW;
@@ -109,13 +109,13 @@ void func_00303198(Menu *menu, s32 layer) {
             j = 0;
         }
     }
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = layer;
-    sprite->unkC = func_0034BE40(menu->name);
+    sprite->unkC = texture_find(menu->name);
     set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
     ((VecUnion *) &sprite->unk10)->v = vec_set(scroll + 0.5f, 0.5f, 0.0f, 0.0f);
-    ((VecUnion *) &sprite->unk30)->v = vec_set(1.0f / D_003B2164[0], 1.0f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(1.0f / D_003B20A0.width_ratio, 1.0f, 0.0f, 0.0f);
     sprite->unk80 = 8;
     sprite->unk82 = 8;
     sprite->unk84 = 0x2000;

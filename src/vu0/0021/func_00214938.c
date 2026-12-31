@@ -31,24 +31,24 @@ typedef struct {
 } Scene;
 
 s32 WinPostMsg(s32 *, s128, s32, s128);
-s128 func_001B79C0(s32);
-s128 func_0020BE98(s128, s128, s128);
+s128 sound_play(s32);
+s128 dvt_send_read_value(s128, s128, s128);
 void func_00214458(Handle *);
-s32 func_00222010(s32);
+s32 auto_model_get(s32);
 void func_00222880(s32, f32);
 void func_002228B8(s32, f32);
 void *func_00224510(s32);
 s32 func_002284D0(Handle *);
-void func_00228838(Handle *, s128);
+void point_send_set_pos(Handle *, s128);
 s128 func_002289A8(Handle *);
-void func_00228B40(Handle *);
-s32 func_00249F10(Handle *);
+void point_kill(Handle *);
+s32 window_exists(Handle *);
 s32 func_0024B3D0(s128, s128, s32, s128);
-Handle func_0026B108(void *);
-void func_0026B3B8(Handle *, s128);
+Handle sprite_window_make_picture(void *);
+void sprite_window_set_place(Handle *, s128);
 void func_0026B578(Handle *, s128);
 void func_0026B5F8(Handle *, s128);
-s32 func_00342F38(s128);
+s32 motion_find(s128);
 extern s128 D_003EE420[];
 extern s128 D_00514050[], D_00514060[], D_00514090[], D_005140A0[], D_005140B0[], D_005140C0[], D_005140D0[];
 extern s32 D_00554EB0[];
@@ -73,8 +73,8 @@ void func_00214948(Scene *self, s32 kind) {
 void func_00214D30(Part *part) {
     Handle *window = &part->window;
 
-    if (func_00249F10(window) == 1) {
-        func_00228B40(window);
+    if (window_exists(window) == 1) {
+        point_kill(window);
     }
 }
 
@@ -83,7 +83,7 @@ void func_00215BB8(Scene *self) {
     s32 rank = 0;
     s32 text;
 
-    func_00249F10(old);
+    window_exists(old);
     text = 0x7A;
     if (self->count >= 20) {
         rank = (self->count < 35) ? 1 : 2;
@@ -95,18 +95,18 @@ void func_00215BB8(Scene *self) {
             text = 0x79;
         }
     }
-    self->window = func_0026B108(func_00224510(text));
+    self->window = sprite_window_make_picture(func_00224510(text));
     func_00214458(old);
-    func_0026B3B8(old, vec_set(0.5f, 0.67f, 0.0f, 0.0f));
+    sprite_window_set_place(old, vec_set(0.5f, 0.67f, 0.0f, 0.0f));
     func_0026B578(old, vec_set(10.0f, 0.0f, 0.0f, 0.0f));
-    func_0026B5F8(old, func_0020BE98(D_00514050[0], D_00514060[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f)));
+    func_0026B5F8(old, dvt_send_read_value(D_00514050[0], D_00514060[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f)));
 }
 
 void func_00215F18(Scene *self) {
     Handle *camera = &self->camera;
 
-    func_00249F10(camera);
-    func_00228838(camera, D_003EE420[0]);
+    window_exists(camera);
+    point_send_set_pos(camera, D_003EE420[0]);
 }
 
 s32 func_00216050(Scene *self) {
@@ -132,12 +132,12 @@ void func_002160B0(Scene *self) {
     case 0x67:
         if (scene_frame(self) > 60) {
             s32 camera = func_002284D0(&self->camera);
-            s32 view = func_00222010(camera);
+            s32 view = auto_model_get(camera);
 
             if (func_00216050(self)) {
-                *(s32 *) (view + 0x40) = func_00342F38(D_005140B0[0]);
+                *(s32 *) (view + 0x40) = motion_find(D_005140B0[0]);
             } else {
-                *(s32 *) (view + 0x40) = func_00342F38(D_005140C0[0]);
+                *(s32 *) (view + 0x40) = motion_find(D_005140C0[0]);
             }
             func_00222880(camera, 0.0f);
             func_00214938(self, 0x69);
@@ -145,13 +145,13 @@ void func_002160B0(Scene *self) {
         break;
     case 0x69:
         if (scene_frame(self) == 20) {
-            func_001B79C0(0x31F4);
+            sound_play(0x31F4);
             if (func_00216050(self)) {
-                func_001B79C0(0x31E8);
+                sound_play(0x31E8);
             }
         }
         if (!func_00216050(self) && scene_frame(self) == 57) {
-            func_001B79C0(0x31E7);
+            sound_play(0x31E7);
         }
         if (func_00216050(self)) {
             if (scene_frame(self) == 135) {

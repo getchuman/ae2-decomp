@@ -2,24 +2,25 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 void func_002E1750(void);
 void func_00320248(void);
 void func_0031AA80(void);
 void func_00314EA8(void);
 void func_002EE940(void);
-void func_00192C58(s128);
-void func_001B5A60(s32);
-void func_001C9D38(s32, s32, s128);
-void func_001B7B80(void);
-void func_001B8488(s32);
-void func_001B82B8(s32);
+void pack_free(s128);
+void scene_free_group_2(s32);
+void fade_start(s32, s32, s128);
+void sounds_stop(void);
+void channel_stop(s32);
+void channel_close(s32);
 s128 func_002F99E8(s32, s32);
 void func_00334FB0(s32, s128);
 void func_00335058(s32);
 void func_002F93C0(void);
 void func_002F9218(s32);
-void func_00281090(void);
+void effects_kill(void);
 extern s128 D_00522220;
 typedef struct {
     s128 seed;
@@ -41,12 +42,12 @@ void func_002F9018(void) {
     func_0031AA80();
     func_00314EA8();
     func_002EE940();
-    func_00192C58(D_00522220);
-    func_001B5A60(0x100001);
-    func_001C9D38(0, 8, 0);
-    func_001B7B80();
-    func_001B8488(1);
-    func_001B82B8(1);
+    pack_free(D_00522220);
+    scene_free_group_2(0x100001);
+    fade_start(0, 8, 0);
+    sounds_stop();
+    channel_stop(1);
+    channel_close(1);
     if (D_00535A80->dirty != 0) {
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 5; j++) {
@@ -78,5 +79,5 @@ void func_002F9018(void) {
     D_00535A80->fC0 = 1;
     D_00535A80->fC4 = 1;
     D_003B20A0.random = D_00535A80->seed;
-    func_00281090();
+    effects_kill();
 }

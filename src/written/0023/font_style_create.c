@@ -1,0 +1,42 @@
+#include "common.h"
+#include "handle.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+
+void func_0023A888(s32);
+Handle window_none(void);
+s32 sprintf(s32, s32, s32, ...);
+
+extern s32 D_0053553C;
+extern s32 D_00535540;
+extern M2C_UNK D_00535550[];
+
+void font_style_create(void *arg0) {
+    Handle first, second, third;
+    s32 var_a3;
+    void *var_a1;
+    sprintf((s32) (arg0 + 0x1074), (s32) (void *)D_00535550, D_0053553C, D_00535540);
+    M2C_FIELD(arg0, s16 *, 0x10) = 0;
+    first = window_none();
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s64 *, 0x20) = first.id;
+    M2C_FIELD(arg0, s64 *, 0x28) = M2C_FIELD(&first, s64 *, 8);
+    second = window_none();
+    M2C_FIELD(arg0, s64 *, 0x40) = second.id;
+    /* Matching device to keep the last half of the handle ahead of the size. */
+    M2C_FIELD(arg0, volatile s64 *, 0x48) = M2C_FIELD(&second, s64 *, 8);
+    M2C_FIELD(arg0, volatile s32 *, 0x1050) = 0x80;
+    third = window_none();
+    M2C_FIELD(arg0, s32 *, 0x1070) = 0;
+    var_a1 = arg0 + 0x50;
+    var_a3 = 0xFF;
+    M2C_FIELD(arg0, s32 *, 0x10F4) = 0;
+    M2C_FIELD(arg0, s64 *, 0x1060) = third.id;
+    M2C_FIELD(arg0, s64 *, 0x1068) = M2C_FIELD(&third, s64 *, 8);
+    do {
+        M2C_FIELD(var_a1, s128 *, 0) = vec_set(0.0f, 32.0f, 0.0f, 0.0f);
+        var_a1 += 0x10;
+        var_a3 -= 1;
+    } while (var_a3 >= 0);
+    func_0023A888((s32) arg0);
+}

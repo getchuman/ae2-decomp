@@ -3,12 +3,12 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
-s32 func_0018A3F8(s32);
-f32 func_001A2C40(f32);
-s32 func_0034BE98(s32);
+s32 sprite_new(s32);
+f32 float_cos(f32);
+s32 texture_find_text(s32);
 
-extern f32 D_003B2164[];
 extern M2C_UNK D_00521D70[];
 
 void func_002F44B8(s32 arg0, f32 fparg0, f32 fparg1, s32 arg1, s32 arg2) {
@@ -32,7 +32,7 @@ void func_002F44B8(s32 arg0, f32 fparg0, f32 fparg1, s32 arg1, s32 arg2) {
     var_s0 = (void *) arg0 + (var_s2 * 0xC30) + 0x210;
     if (!(0.0005f < M2C_FIELD(arg0, f32 *, 0x1D4))) {
         if (var_s1 != 0) {
-            var_f22 = (func_001A2C40(M2C_FIELD(var_s0, f32 *, 0x780) - 1.5707963f) * 0.3f) + 1.0f;
+            var_f22 = (float_cos(M2C_FIELD(var_s0, f32 *, 0x780) - 1.5707963f) * 0.3f) + 1.0f;
         } else {
             var_f22 = 1.0f;
         }
@@ -45,17 +45,17 @@ void func_002F44B8(s32 arg0, f32 fparg0, f32 fparg1, s32 arg1, s32 arg2) {
                 angle = M2C_FIELD(var_s0, f32 *, 0x778);
             }
         scale_angle:
-            scale = func_001A2C40(angle - 1.5707963f) * 0.15f;
+            scale = float_cos(angle - 1.5707963f) * 0.15f;
             break;
         case 1:
         case 2:
             if (var_s1 != 0) {
-                scale = func_001A2C40(M2C_FIELD(var_s0, f32 *, 0x77C) - 1.5707963f) * 0.15f;
+                scale = float_cos(M2C_FIELD(var_s0, f32 *, 0x77C) - 1.5707963f) * 0.15f;
             } else {
                 scale = 0.0f;
             }
             if (var_s1 == 0) {
-                alpha = (func_001A2C40((2.0f * M2C_FIELD(var_s0, f32 *, 0x778)) - 1.5707963f) * 128.0f) + 64.0f;
+                alpha = (float_cos((2.0f * M2C_FIELD(var_s0, f32 *, 0x778)) - 1.5707963f) * 128.0f) + 64.0f;
             } else {
                 alpha = 128.0f;
             }
@@ -67,21 +67,21 @@ void func_002F44B8(s32 arg0, f32 fparg0, f32 fparg1, s32 arg1, s32 arg2) {
                 goto scale_angle;
             }
             angle = M2C_FIELD(var_s0, f32 *, 0x77C);
-            scale = func_001A2C40(angle - 1.5707963f) * 0.15f;
+            scale = float_cos(angle - 1.5707963f) * 0.15f;
             break;
         }
         scale += 1.0f;
-        var_s0 = (void *) func_0018A3F8(0);
+        var_s0 = (void *) sprite_new(0);
         M2C_FIELD(var_s0, s32 *, 4) = 1;
         M2C_FIELD(var_s0, s32 *, 8) = 0xA;
-        M2C_FIELD(var_s0, s16 *, 0xC) = func_0034BE98((s32) (void *)D_00521D70);
+        M2C_FIELD(var_s0, s16 *, 0xC) = texture_find_text((s32) (void *)D_00521D70);
         set_colors(var_s0, color_set(128.0f, 128.0f, 128.0f, alpha));
         M2C_FIELD(var_s0, s16 *, 0x80) = (s16) ((var_s2 << 0xA) + 8);
         M2C_FIELD(var_s0, s16 *, 0x82) = (s16) ((var_s1 << 0xA) + 8);
         M2C_FIELD(var_s0, s16 *, 0x84) = 0x400;
         M2C_FIELD(var_s0, s16 *, 0x86) = 0x400;
         M2C_FIELD(var_s0, VecUnion *, 0x10).v = vec_set(var_f24, var_f23, 0.0f, 0.0f);
-        M2C_FIELD(var_s0, VecUnion *, 0x30).v = vec_set((scale * 0.125f * var_f22) / D_003B2164[0], scale * 0.14285714f * var_f22, 0.0f, 0.0f);
+        M2C_FIELD(var_s0, VecUnion *, 0x30).v = vec_set((scale * 0.125f * var_f22) / D_003B20A0.width_ratio, scale * 0.14285714f * var_f22, 0.0f, 0.0f);
         M2C_FIELD(var_s0, VecUnion *, 0x50).v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     }
 }

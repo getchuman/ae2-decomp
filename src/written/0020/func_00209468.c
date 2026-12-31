@@ -6,11 +6,11 @@
 #include "angles.h"
 void *func_00207828(void);
 void func_00207D00(s32);
-s32 func_00208480(s32, s128);
-void func_00208588(s32, f32);
+s32 body_set_motion(s32, s128);
+void body_set_motion_time(s32, f32);
 void func_00208660(s32);
-s32 func_003480D0(s128);
-s32 func_003495C8(s32, f32);
+s32 model_find(s128);
+s32 model_set_distance(s32, f32);
 
 extern M2C_UNK D_00512CC0[];
 
@@ -41,14 +41,14 @@ s32 func_00209468(s128 arg0, s128 arg1, s128 arg2, s128 arg3) {
     pose_set((Pose *) (model + 0x210), arg1, arg2);
     M2C_FIELD(model, s32 *, 0x2E4) = 0;
     M2C_FIELD(model, f32 *, 0x2F4) = 1.0f;
-    func_00208480((s32) model, arg3);
-    func_00208588((s32) model, 0.0f);
+    body_set_motion((s32) model, arg3);
+    body_set_motion_time((s32) model, 0.0f);
     func_00208660((s32) model);
     M2C_FIELD(model, s32 *, 0x328) = 0;
     M2C_FIELD(model, s32 *, 0x7C) = 7;
-    handle = func_003480D0(arg0);
+    handle = model_find(arg0);
     M2C_FIELD(model, s32 *, 0x74) = handle;
-    func_003495C8(handle, 700.0f);
+    model_set_distance(handle, 700.0f);
     func_00207D00((s32) model);
     if (vec_equal(M2C_FIELD((void *)D_00512CC0, s128 *, 0), pand(pceqb_a0(pceqb_a0(M2C_FIELD((void *)D_00512CC0, s128 *, 0))), arg0)) != 0) {
         M2C_FIELD(model, s32 *, 0xBC) = 0;

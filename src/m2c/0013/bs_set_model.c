@@ -1,0 +1,8 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+s32 model_find(s128);
+
+void bs_set_model(s32 arg0, s128 arg1) {
+    M2C_FIELD(arg0, s32 *, 0xE4) = model_find(arg1);
+}

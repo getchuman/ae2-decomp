@@ -66,12 +66,12 @@ extern State *D_00535C38;
 extern s128 D_00520A10, D_00520A20, D_00520A30, D_00520A40, D_00520A50;
 
 s32 func_002F9B38(s32);
-void func_00272058(f32, f32, f32, s32);
+void camera_shake(f32, f32, f32, s32);
 void func_00315028(f32);
 s16 func_002DF4F8(Actor *);
 void func_00318620(Settings **, s32 *, s32);
-s32 func_00281290(s128, s128);
-void func_001C8260(s128, s32);
+s32 effect_make(s128, s128);
+void vibration_play(s128, s32);
 void func_002F9548(void);
 
 /* Starts one of three actions (0 to 2) of an object, and returns 0 when it does not take place. angle is where the hit comes from. */
@@ -81,7 +81,7 @@ s32 func_002DF718(Actor *self, f32 angle, s32 kind) {
     if (func_002F9B38(self->unk88) == 0) {
         number = self->unk88;
     }
-    func_00272058(3.9999998f, 8.0f, 0.0f, 0x10);
+    camera_shake(3.9999998f, 8.0f, 0.0f, 0x10);
     switch (kind) {
     case 0:
         func_00315028(1.0f);
@@ -119,9 +119,9 @@ s32 func_002DF718(Actor *self, f32 angle, s32 kind) {
         } else {
             func_00318620(&self->settings, &self->unk120, 4);
         }
-        func_00281290(D_00520A10, D_004D9EC8[0]->position);
+        effect_make(D_00520A10, D_004D9EC8[0]->position);
         if (number >= 0) {
-            func_001C8260(D_00520A20, number);
+            vibration_play(D_00520A20, number);
         }
         break;
     case 1:
@@ -132,7 +132,7 @@ s32 func_002DF718(Actor *self, f32 angle, s32 kind) {
         self->unk1F8 &= ~0xE;
         self->unkD8 = 0.0f;
         if (number >= 0) {
-            func_001C8260(D_00520A30, number);
+            vibration_play(D_00520A30, number);
         }
         self->unk1F8 |= 0x1000;
         func_00318620(&self->settings, &self->unk120, 3);
@@ -146,9 +146,9 @@ s32 func_002DF718(Actor *self, f32 angle, s32 kind) {
         func_002F9548();
         if (number >= 0) {
             if (self->unkC4 == D_00535C38->slots[number].unk0) {
-                func_001C8260(D_00520A40, number);
+                vibration_play(D_00520A40, number);
             } else {
-                func_001C8260(D_00520A50, number);
+                vibration_play(D_00520A50, number);
             }
         }
         break;

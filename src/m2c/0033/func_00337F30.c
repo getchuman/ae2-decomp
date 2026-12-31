@@ -4,12 +4,12 @@
 #include "vu0.h"
 #include "messages.h"
 
-s32 func_001DA650(s128);
+s32 object_find(s128);
 s32 func_001DA978(s32);
 s32 func_0033B780(s32);
 
 void func_00337F30(s32 arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4, s128 arg5, s128 arg6) {
-    s32 body = func_0033B780(func_001DA650(arg1));
+    s32 body = func_0033B780(object_find(arg1));
 
     if (body != 0) {
         s32 who = func_001DA978(body);

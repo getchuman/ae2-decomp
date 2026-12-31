@@ -17,7 +17,7 @@ typedef struct { u8 reserved[8]; int frameNumber; u8 reservedC[0x34]; Decoder *s
 int _updateRefImage(Decoder *, int);
 int func_00375450(Decoder *);
 void _sceMpegOutputFrame(Decoder *, int, int);
-int func_00374BB0(Decoder *);
+int _sceMpegNextHeader(Decoder *);
 int func_003709E8(Mpeg *);
 
 void func_00370430(Mpeg *);
@@ -69,7 +69,7 @@ int _decodeOrSkipField(Mpeg *mpeg, int index, int limit)
     if (_updateRefImage(s, 0) && decode)
         func_00375450(s);
     s->fieldPending = 1;
-    if (!func_00374BB0(s)) {
+    if (!_sceMpegNextHeader(s)) {
         func_003709E8(mpeg);
         s->flushed = 1;
         return 0;

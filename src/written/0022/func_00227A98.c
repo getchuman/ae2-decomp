@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 typedef union { f32 f[4]; s64 d[2]; } Angles;
-void *func_00223810(s32);
+void *pad_data(s32);
 void func_00227A98(void *arg0)
 {
     VecUnion v;
@@ -12,8 +12,8 @@ void func_00227A98(void *arg0)
 
     Angles a;
     Angles b;
-    a = M2C_FIELD(func_00223810(0), Angles *, 0x90);
-    b = M2C_FIELD(func_00223810(0), Angles *, 0xA0);
+    a = M2C_FIELD(pad_data(0), Angles *, 0x90);
+    b = M2C_FIELD(pad_data(0), Angles *, 0xA0);
     v.f[0] = a.f[0];
     v.f[1] = a.f[1];
     v.f[2] = a.f[2];

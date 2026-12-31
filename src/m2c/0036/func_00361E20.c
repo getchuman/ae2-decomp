@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_002702D8(s32, s32, s32, f32);
+s32 camera_set_motion(s32, s32, s32, f32);
 
 void func_00361E20(void) {
-    func_002702D8(-2, 3, 0, 0.0f);
+    camera_set_motion(-2, 3, 0, 0.0f);
 }

@@ -4,8 +4,8 @@
 #include "float_minmax.h"
 #include "gs_packet.h"
 
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 extern s64 D_003DD4E0[];
 
 void func_001936B8(f32 part) {
@@ -25,7 +25,7 @@ void func_001936B8(f32 part) {
     blend = 0xFF - (s32)(part * 63.0f);
     blend <<= 56;
     for (i = 0; i < 3; i++) {
-        GsEntry *packet = (GsEntry *)func_001C87E8(0x13);
+        GsEntry *packet = (GsEntry *)packet_open_direct(0x13);
         s32 shift = (i + 1) * step;
 
         packet[0].l[0] = 0x100000000000800ALL;
@@ -64,6 +64,6 @@ void func_001936B8(f32 part) {
         packet[8].l[1] = 5;
         packet[10].l[1] = 5;
         packet[9].l[1] = 3;
-        func_001C8658((s32)&packet[11], 1);
+        packet_close((s32)&packet[11], 1);
     }
 }

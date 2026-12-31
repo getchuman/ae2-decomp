@@ -4,7 +4,7 @@
 
 #include "float_minmax.h"
 #include "vu0.h"
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 
 void func_001DE848(s32 arg0, s128 arg1, s128 arg2, s128 arg3) {
     f32 temp_a0;
@@ -31,7 +31,7 @@ void func_001DE848(s32 arg0, s128 arg1, s128 arg2, s128 arg3) {
             var_f23 = -1.5707963f;
         }
     } else {
-        var_f23 = func_001A2D50(temp_f21 / temp_v1);
+        var_f23 = float_atan(temp_f21 / temp_v1);
         if (temp_v1 < 0.0f) {
             if (temp_f21 < 0.0f) {
                 var_f0 = -3.1415926f;
@@ -57,7 +57,7 @@ void func_001DE848(s32 arg0, s128 arg1, s128 arg2, s128 arg3) {
             var_f1 = -1.5707963f;
         }
     } else {
-        var_f1 = func_001A2D50(temp_f21_2 / temp_a0);
+        var_f1 = float_atan(temp_f21_2 / temp_a0);
         if (temp_a0 < 0.0f) {
             if (temp_f21_2 < 0.0f) {
                 var_f1 += -3.1415926f;

@@ -3,7 +3,7 @@
 
 void func_001A0AB0(s32);
 void func_001A0AB8(s32);
-void func_0023B090(void);
+void options_reset(void);
 void func_0023B270(s32);
 
 void func_0023B1D0(s32 arg0) {
@@ -20,7 +20,7 @@ void func_0023B1D0(s32 arg0) {
     M2C_FIELD(arg0, s8 *, 0xB66) = 0;
     M2C_FIELD(arg0, s32 *, 0xB68) = 0;
     M2C_FIELD(arg0, s32 *, 0xB6C) = 0;
-    func_0023B090();
+    options_reset();
     value1 = M2C_FIELD(arg0, s32 *, 0xB68);
     value3 = value1;
     func_001A0AB0(value3);

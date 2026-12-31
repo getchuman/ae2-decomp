@@ -14,7 +14,7 @@ typedef struct {
     Slot slots[3];
 } Pool;
 
-extern void func_00281290(s128, s128);
+extern void effect_make(s128, s128);
 
 void func_0013CD50(Pool *pool, s128 sound, s128 pos, f32 b, f32 a, f32 c, f32 d) {
     s32 i;
@@ -36,7 +36,7 @@ void func_0013CD50(Pool *pool, s128 sound, s128 pos, f32 b, f32 a, f32 c, f32 d)
         if (vec_is_nonzero(sound)) {
             /* Preserve the call before the shared epilogue. */
             do {
-                func_00281290(sound, pos);
+                effect_make(sound, pos);
             } while (0);
         } else {
             slot->silent = 1;

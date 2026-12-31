@@ -1,11 +1,11 @@
 #include "common.h"
 
-s32 func_001B8390(s32, s32, s32);
-s32 func_001B83F8(s32);
-void func_002547B8(void);
+s32 channel_play(s32, s32, s32);
+s32 channel_start(s32);
+void editor_music_stop(void);
 
 void func_0025E920(s32 unused) {
-    func_002547B8();
-    func_001B8390(1, 5, 1);
-    func_001B83F8(1);
+    editor_music_stop();
+    channel_play(1, 5, 1);
+    channel_start(1);
 }

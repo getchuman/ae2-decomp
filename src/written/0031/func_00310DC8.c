@@ -2,12 +2,12 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
-s32 func_001DA650(s128);
+s32 object_find(s128);
 s32 func_001DA8C8(s32);
-s32 func_00200330(s32, f32);
+s32 move_path_step(s32, f32);
 s128 func_00200518(s32);
 s128 func_002005E8(s32);
-s128 func_00338108(s32, s32);
+s128 object_param(s32, s32);
 void func_0033AEC8(s32, void *);
 s32 func_0033B780(s32);
 
@@ -60,12 +60,12 @@ void func_00310DC8(s32 arg0, Object *self, s32 stop) {
                 if (self->unk3D4 != 0.0f) {
                     speed = self->unk3D4;
                 } else {
-                    handle = func_0033B780(func_001DA650(self->unk270));
+                    handle = func_0033B780(object_find(self->unk270));
                     if (!handle) {
                         return;
                     }
                     if (func_001DA8C8(handle) & 4) {
-                        speed = low_float(func_00338108(handle, 1));
+                        speed = low_float(object_param(handle, 1));
                     } else {
                         speed = 0.0f;
                     }
@@ -106,11 +106,11 @@ void func_00310DC8(s32 arg0, Object *self, s32 stop) {
             if (self->unk3D4 != 0.0f)
                 speed = self->unk3D4;
             else {
-                handle = func_0033B780(func_001DA650(self->unk270));
+                handle = func_0033B780(object_find(self->unk270));
                 if (!handle)
                     return;
                 if (func_001DA8C8(handle) & 4)
-                    speed = low_float(func_00338108(handle, 1));
+                    speed = low_float(object_param(handle, 1));
             }
         } else
             speed = self->unk3D4;
@@ -123,7 +123,7 @@ void func_00310DC8(s32 arg0, Object *self, s32 stop) {
         return;
     }
     self->unk2C4 &= ~1;
-    result = func_00200330(self->unkBC, speed);
+    result = move_path_step(self->unkBC, speed);
     if (result == -1) {
         if (self->unkC4 < 0.0f)
             self->unk2C4 |= 0x10;

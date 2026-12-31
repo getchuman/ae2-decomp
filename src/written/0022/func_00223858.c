@@ -45,7 +45,7 @@ typedef struct {
     s32 padF8[2];
 } __attribute__((aligned(128))) Times;
 
-f32 func_001A2D50(f32); /* the arc tangent */
+f32 float_atan(f32); /* the arc tangent */
 void func_002235E8(void);
 extern Pad D_003E01C0[];
 extern u16 D_00535344;
@@ -60,7 +60,7 @@ static inline f32 angle_of(f32 x, f32 y) {
             angle = -1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / y);
+        angle = float_atan(x / y);
         if (y < 0.0f) {
             if (x < 0.0f) {
                 angle += -3.1415926f;

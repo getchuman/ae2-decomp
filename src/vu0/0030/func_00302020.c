@@ -6,10 +6,10 @@ s32 func_00301E70();
 
 #include "mmi.h"
 
-s32 func_00238348(s32, s128, s128, s128);
-s128 func_00238590(s32);
-void func_00238A90(s32, s128);
-s32 func_00249F10(s32);
+s32 mes_make(s32, s128, s128, s128);
+s128 window_close(s32);
+void mes_read_dvt(s32, s128);
+s32 window_exists(s32);
 s32 WinSetPriority(s32, s32);
 extern M2C_UNK D_00522B80[];
 extern M2C_UNK D_00522B90[];
@@ -49,7 +49,7 @@ extern PageInfo D_004D7240[];
 extern char D_00522D48[]; /* "packed/sta_pk.GZS" */
 extern s32 D_00534618;
 extern s32 D_003E01C4[];
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 s128 func_00302498(Menu *);
 s32 func_00302828(Menu *);
 s32 func_00302890(Menu *);
@@ -88,14 +88,14 @@ void func_003023B8(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = arg0 + 0x3E0;
-    if (func_00249F10(temp_s0) != 0) {
-        func_00238590(temp_s0);
+    if (window_exists(temp_s0) != 0) {
+        window_close(temp_s0);
     }
-    func_00238348((s32) sp, M2C_FIELD((void *)D_00522B80, s128 *, 0), vec_set(0.0f, 0.0f, 0.0f, 0.0f), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+    mes_make((s32) sp, M2C_FIELD((void *)D_00522B80, s128 *, 0), vec_set(0.0f, 0.0f, 0.0f, 0.0f), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
     M2C_FIELD(temp_s0, s64 *, 0) = M2C_FIELD(sp, s64 *, 0x0);
     M2C_FIELD(arg0, s64 *, 0x3E8) = M2C_FIELD(sp, s64 *, 0x8);
     WinSetPriority(temp_s0, 0x64);
-    func_00238A90(temp_s0, M2C_FIELD((void *)D_00522B90, s128 *, 0));
+    mes_read_dvt(temp_s0, M2C_FIELD((void *)D_00522B90, s128 *, 0));
 }
 
 /* One step of a menu with pages of pictures: loads the page, fades it in and moves the cursor. Returns the entry that was chosen, or -1. */
@@ -243,10 +243,10 @@ s32 func_003028E8(Menu *self) {
         }
         if (D_003E01C4[0] & 0x6008) {
             if (func_00302020(self->page, self->index) != 0) {
-                func_001B79C0(2);
+                sound_play(2);
                 return self->index;
             } else {
-                func_001B79C0(0x18);
+                sound_play(0x18);
                 return -1;
             }
         }

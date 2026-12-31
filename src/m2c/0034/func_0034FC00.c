@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 extern s32 D_005FE7E8[];
-void func_0034C1A8(void);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+void gs_memory_clear(void);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 typedef union {
     s64 l[2];
     f32 f[4];
@@ -14,8 +14,8 @@ typedef union {
 void func_0034FC00(void) {
     GsRegister *p;
 
-    func_0034C1A8();
-    p = (GsRegister *) func_001C87E8(0x13);
+    gs_memory_clear();
+    p = (GsRegister *) packet_open_direct(0x13);
     p->l[0] = 0x1000000000000000LL | 0x8005;
     p->l[1] = 0xE;
     p++;
@@ -34,5 +34,5 @@ void func_0034FC00(void) {
     p->l[0] = 0;
     p->l[1] = 0x3F;
     p++;
-    func_001C8658((s32) p, 1);
+    packet_close((s32) p, 1);
 }

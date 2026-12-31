@@ -27,20 +27,20 @@ typedef struct {
     s128 unkC60;
 } AutoModel; /* size 0xC70 */
 
-f32 func_001A2C40(f32);
-void func_00221A20(void *, s32);
-f32 func_002232C0(void);
-f32 func_00223368(void);
+f32 float_cos(f32);
+void memory_clear(void *, s32);
+f32 random_fraction_signed(void);
+f32 random_fraction(void);
 Handle func_00249DA0(s32, char *);
-void *func_00249FA0(Handle *, char *, s32, char *);
+void *win_memory_checked(Handle *, char *, s32, char *);
 extern char D_005172C8[], D_005172D8[], D_00535370[];
 
 /* Makes a model with the points of a shape. Only the kind 0x123 has points: a strip in twelve parts with uneven edges. */
 Handle AutoModel_Alloc(s32 kind, s32 parts) {
     Handle handle = func_00249DA0(0xC70, D_00535370);
-    AutoModel *model = func_00249FA0(&handle, D_005172C8, 0xC1A, D_005172D8);
+    AutoModel *model = win_memory_checked(&handle, D_005172C8, 0xC1A, D_005172D8);
 
-    func_00221A20(model, 0xC70);
+    memory_clear(model, 0xC70);
     model->self = handle;
     model->k.kind = kind;
     model->unk14 = 0;
@@ -57,19 +57,19 @@ Handle AutoModel_Alloc(s32 kind, s32 parts) {
         model->count = parts * 2 + 2;
         at.v = vec_set(left, -2.5f, depth, 1.0f);
         for (i = 0; i < model->count; i += 2) {
-            f32 angle = func_002232C0() * 6.2831851f;
-            s128 way = vec_set(func_001A2C40(angle), func_001A2C40(angle - 1.5707963f), 0.0f, 0.0f);
-            f32 wide = func_002232C0() * 2.5f * 0.33333332f;
-            f32 high = func_002232C0() * 2.5f * 0.33333332f;
+            f32 angle = random_fraction_signed() * 6.2831851f;
+            s128 way = vec_set(float_cos(angle), float_cos(angle - 1.5707963f), 0.0f, 0.0f);
+            f32 wide = random_fraction_signed() * 2.5f * 0.33333332f;
+            f32 high = random_fraction_signed() * 2.5f * 0.33333332f;
 
             model->points[i].place.v = vec_add(at.v, vec_mul(way, vec_set(wide, high, 0.0f, 0.0f)));
             at.v = vec_add(at.v, vec_set(step, 0.0f, 0.0f, 0.0f));
         }
         at.v = vec_set(left, 2.5f, depth, 0.0f);
         for (i = 1; i < model->count; i += 2) {
-            f32 angle = func_002232C0() * 6.2831851f;
-            f32 up = func_001A2C40(angle);
-            f32 down = func_001A2C40(angle - 1.5707963f);
+            f32 angle = random_fraction_signed() * 6.2831851f;
+            f32 up = float_cos(angle);
+            f32 down = float_cos(angle - 1.5707963f);
 
             model->points[i].place.v = vec_add(at.v, vec_mul(vec_set(up, down, 0.0f, 0.0f), vec_set(0.8333333f, 0.8333333f, 0.0f, 0.0f)));
             at.v = vec_add(at.v, vec_set(step, 0.0f, 0.0f, 0.0f));
@@ -78,10 +78,10 @@ Handle AutoModel_Alloc(s32 kind, s32 parts) {
             f32 r, g, b, a;
 
             model->points[k].normal.v = vec_set(0.0f, 1.0f, 0.0f, 0.0f);
-            r = func_00223368() * 128.0f;
-            g = func_00223368() * 128.0f;
-            b = func_00223368() * 128.0f;
-            a = func_00223368() * 128.0f;
+            r = random_fraction() * 128.0f;
+            g = random_fraction() * 128.0f;
+            b = random_fraction() * 128.0f;
+            a = random_fraction() * 128.0f;
             model->points[k].color.v = vec_set(r, g, b, a);
         }
         model->points[0].uv.v = vec_set(0.3f, 0.0f, 1.0f, 0.0f);

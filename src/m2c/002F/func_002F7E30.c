@@ -3,10 +3,10 @@
 
 void func_00182808(void);
 void func_001945A0(s128);
-void func_001A3BC0(s32, s32);
-void func_001B7B80(void);
-void func_001B82B8(s32);
-void func_001B8488(s32);
+void heap_free(s32, s32);
+void sounds_stop(void);
+void channel_close(s32);
+void channel_stop(s32);
 void func_002EE940(void);
 void func_002F9218(s32);
 void func_00327198(s32);
@@ -68,9 +68,9 @@ void func_002F7E30(void) {
     }
     temp_a0_3 = M2C_FIELD(D_00535A80, s32 *, 0x8C);
     if (temp_a0_3 != 0) {
-        func_001A3BC0(temp_a0_3, D_00534618);
+        heap_free(temp_a0_3, D_00534618);
     }
-    func_001B7B80();
-    func_001B8488(1);
-    func_001B82B8(1);
+    sounds_stop();
+    channel_stop(1);
+    channel_close(1);
 }

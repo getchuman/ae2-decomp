@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
+s32 map_hit_line(s128, s128, s32, s32, s32, u64);
 
 extern f32 D_004D0910[];
 
@@ -13,7 +13,7 @@ void func_00275310(s32 arg0) {
     f32 var_f0;
     s32 temp_v0;
 
-    temp_v0 = func_001D3CE0(
+    temp_v0 = map_hit_line(
         vec_add(M2C_FIELD(arg0, s128 *, 0x150), vec_set(0.0f, 0.99999995f, 0.0f, 0.0f)),
         vec_add(M2C_FIELD(arg0, s128 *, 0x150), vec_set(0.0f, -height, 0.0f, 0.0f)),
         (s32) sp, (s32) (sp + 0x10), 5, 0);

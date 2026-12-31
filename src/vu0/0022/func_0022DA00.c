@@ -26,12 +26,12 @@ typedef struct {
     s64 unkA0;
 } Orbit;
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 void func_00222338(s32, s128);
-s32 func_00223290(void);
+s32 random_int_positive(void);
 void func_0022DD40(Orbit *);
 void func_0022E258(Orbit *, s32);
-s32 func_0038F000(s32, s32);
+s32 __umoddi3(s32, s32);
 extern s128 D_00518460[];
 void func_00222840(s32);
 void func_00222B70(s32, f32, f32, f32);
@@ -56,11 +56,11 @@ void func_0022DA00(Orbit *self) {
             func_00222338(self->unk4, D_00518460[0]);
             self->unk98 = 0;
         }
-        if (self->unkA0 == 0 && func_0038F000(func_00223290(), 0x1C2) == 0xD) {
+        if (self->unkA0 == 0 && __umoddi3(random_int_positive(), 0x1C2) == 0xD) {
             func_0022E258(self, 1);
         }
         old = self->at;
-        point_set(&self->off, self->radius * func_001A2C40(self->angle), 0.0f, self->radius * func_001A2C40(self->angle - 1.5707963f), 0.0f);
+        point_set(&self->off, self->radius * float_cos(self->angle), 0.0f, self->radius * float_cos(self->angle - 1.5707963f), 0.0f);
         height = self->at.f[1];
         point_add(&self->at, &self->centre, &self->off);
         self->at.f[1] = height;

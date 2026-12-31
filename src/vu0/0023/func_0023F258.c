@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
+#include "game.h"
 
 static inline s32 ask_message_8(s32 who, s32 a, s32 b, s32 c, s32 d, s128 e, s128 f) {
     s128 r;
@@ -28,46 +29,46 @@ static inline s32 same_id(s64 a, s64 b) {
     return (s32) a == (s32) b;
 }
 
-s32 func_001B7A88(s32, s128, f32);
-s32 func_001B7E98(s128);
-s32 func_00281290(s128, s128);
+s32 sound_play_at(s32, s128, f32);
+s32 sound_find(s128);
+s32 effect_make(s128, s128);
 
 static inline void effect_at(s128 name, s128 pos) {
     if (vec_is_nonzero(name)) {
-        func_00281290(name, pos);
+        effect_make(name, pos);
     }
 }
 
 static inline void sound_at(s128 name, s128 pos, f32 volume) {
-    s32 id = func_001B7E98(name);
+    s32 id = sound_find(name);
 
     if (id >= 0) {
-        func_001B7A88(id, pos, volume);
+        sound_play_at(id, pos, volume);
     }
 }
 
 #define Fd(p, off) M2C_FIELD(p, s64 *, off)
-void func_0019B9B0(s32);
-void func_0019BB68(s32);
-s32 func_0019E790(s32);
-s128 func_001B79C0(s32);
-void func_001B8488(s32);
-void func_001B86E8(s32, s32, s32);
+void mode_request(s32);
+void map_request(s32);
+s32 map_find_by_type(s32);
+s128 sound_play(s32);
+void channel_stop(s32);
+void channel_set_volume(s32, s32, s32);
 void func_001BCFF0(void);
 void func_001BD010(void);
 void func_001BD0C8(void);
-s32 func_001C83C8(s128, s32);
-void func_001C9D38(s32, s32, s128);
+s32 vibration_stop(s128, s32);
+void fade_start(s32, s32, s128);
 s32 func_001C9FC0(void);
 s32 func_00223660(s32);
 s32 func_00223738(s32);
-void *func_00223810(s32);
+void *pad_data(s32);
 void func_0023F268(s32);
 void func_002414A8(s32, s32, s128);
 void func_00241D68(s32);
-void func_00243428(void);
+void pause_menu_send_close(void);
 void func_002464C0(s32, f32);
-Handle func_0024A150(void);
+Handle window_none(void);
 void func_0026A918(s32, s32, s128);
 void func_0026AA20(Handle *, s128);
 void func_0026D628(void);
@@ -93,27 +94,27 @@ void func_0023F4B0(s32 arg0) {
         }
         break;
     case 0x67:
-        if (func_00223660(0) != 0 || M2C_FIELD(func_00223810(0), s32 *, 0x60) == 1) {
+        if (func_00223660(0) != 0 || M2C_FIELD(pad_data(0), s32 *, 0x60) == 1) {
             func_002414A8(arg0, 0, vec_words(1, 0, 0, 0));
-            func_001B79C0(5);
+            sound_play(5);
         } else if (func_00223738(0) != 0) {
             kind = M2C_FIELD(arg0, s32 *, 0x94);
             if (kind == 1) {
-                func_001B79C0(5);
+                sound_play(5);
                 func_0026A918(arg0 + 0x130, 4, vec_set(1.3f, 1.3f, 0.0f, 0.0f));
                 func_002414A8(arg0, 0, vec_words(kind, 0, 0, 0));
             } else {
                 func_0023F258(arg0, 0x69);
-                func_001B79C0(3);
+                sound_play(3);
             }
         }
         break;
     case 0x69:
-        D_003B20A0.unk64 = 1;
-        func_001B86E8(1, 0, 0x78);
-        func_001B79C0(2);
-        func_001B79C0(0x39);
-        func_001C9D38(9, 0x78, vec_words(1, 2, 0, 0));
+        D_003B20A0.pause = 1;
+        channel_set_volume(1, 0, 0x78);
+        sound_play(2);
+        sound_play(0x39);
+        fade_start(9, 0x78, vec_words(1, 2, 0, 0));
         if (D_003B20A0.unkCC != 0) {
             func_001BCFF0();
         }
@@ -129,7 +130,7 @@ void func_0023F4B0(s32 arg0) {
             } else if (i == 3) {
                 copy_handle(&item, arg0 + 0xF0);
             } else {
-                item = func_0024A150();
+                item = window_none();
             }
 
             func_0026AA20(&item, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
@@ -150,27 +151,27 @@ void func_0023F4B0(s32 arg0) {
                 }
                 func_0026D628();
                 func_002464C0(1, 1.0f);
-                if (D_003B20A0.unk78 == 1) {
-                    func_0019B9B0(1);
-                    func_001B8488(1);
-                    func_001C83C8(0, 0);
-                    func_00243428();
+                if (D_003B20A0.stage == 1) {
+                    mode_request(1);
+                    channel_stop(1);
+                    vibration_stop(0, 0);
+                    pause_menu_send_close();
                 } else {
                     if (M2C_FIELD(arg0, s32 *, 0x94) == 0) {
-                        func_0019BB68(0x71);
-                        func_0019B9B0(3);
+                        map_request(0x71);
+                        mode_request(3);
                         if (D_003B20A0.unkCC != 0) {
                             func_001BD0C8();
                             D_003B20A0.unkCC = 0;
                         }
-                        D_003E0688[0] = D_003B20A0.unk78;
+                        D_003E0688[0] = D_003B20A0.stage;
                     } else {
-                        func_0019BB68(func_0019E790(D_003B20A0.unk78));
-                        func_0019B9B0(3);
-                        func_001B8488(1);
+                        map_request(map_find_by_type(D_003B20A0.stage));
+                        mode_request(3);
+                        channel_stop(1);
                     }
-                    func_001C83C8(0, 0);
-                    func_00243428();
+                    vibration_stop(0, 0);
+                    pause_menu_send_close();
                 }
                 break;
             }

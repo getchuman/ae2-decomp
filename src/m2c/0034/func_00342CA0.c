@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 void func_00342C48(s32, s32);
-void func_00344018(s32);
-void func_00344368(s32);
+void motion_read_bones(s32);
+void motion_blend_bones(s32);
 extern s32 D_00536720;
 
 void func_00342CA0(s32 arg0, s32 arg1) {
@@ -18,9 +18,9 @@ void func_00342CA0(s32 arg0, s32 arg1) {
         if (M2C_FIELD(arg0, s32 *, 0x4C) & 0x10) {
             func_00342C48(arg0, M2C_FIELD(arg0, s32 *, 0x6C));
         } else {
-            func_00344018(arg0);
+            motion_read_bones(arg0);
         }
-        func_00344368(arg0);
+        motion_blend_bones(arg0);
         var_a0 = M2C_FIELD(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x40) << 6) + D_00536720), void **, 0x14), s32 *, 8);
         if (var_a0 > 0) {
             do {

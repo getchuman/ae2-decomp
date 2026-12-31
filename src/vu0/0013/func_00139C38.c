@@ -11,7 +11,7 @@ typedef struct {
 } Mover;
 
 void func_00139B30(Mover *, s128, s32);
-s128 func_0017E868(s128, s128, u64);
+s128 map_stop_at_wall(s128, s128, u64);
 s128 func_0017FF48(s128, s128, s32);
 
 /* 1 if two 128-bit values are not equal. matching device: the volatile keeps the comparison in front of the constants that follow it,
@@ -36,7 +36,7 @@ s32 func_00139C38(Mover *self, s128 way, f32 unused) {
     end = vec_add(from, way);
     wanted = end;
     if (self->walls) {
-        end = func_0017E868(from, end, 0);
+        end = map_stop_at_wall(from, end, 0);
         if (self->ground) {
             end = func_0017FF48(from, end, 2);
         }

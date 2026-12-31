@@ -3,14 +3,15 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
 /* Which picture of the sheet shows a letter that is not a digit; the list ends with letter 0. */
 typedef struct {
     s8 letter, index;
 } Letter;
 
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 extern Letter D_003DCFE0[];
 extern s32 D_004F9CF0[], D_004F9D00[], D_004F9D10[];
 
@@ -104,15 +105,15 @@ void func_0019A758(u8 *text, s32 size, f32 x, f32 y, f32 width, f32 height, f32 
         } else {
             shade = with_w(color, 0.0f);
         }
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = depth;
-        sprite->unkC = func_0034BE98((s32)sheet);
+        sprite->unkC = texture_find_text((s32)sheet);
         set_colors(sprite, shade);
         set_uv(sprite, u << 4, v << 4, w << 4, h << 4);
         ((VecUnion *)&sprite->unk10)->v = vec_set(x, y, 0.0f, 0.0f);
         ((VecUnion *)&sprite->unk30)->v = vec_set(wide, height, 0.0f, 0.0f);
         ((VecUnion *)&sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-        x += (width + gap) * D_003B20A0.unkC4;
+        x += (width + gap) * D_003B20A0.width_ratio;
     }
 }

@@ -4,12 +4,13 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "globals/D_003E01C0.h"
-#include "globals/D_004D08F0.h"
+#include "camera.h"
+#include "game.h"
 void func_002710C8(s32, s32, s128);
 s32 func_002711F0(void);
-s32 func_002C3218(void);
-s32 func_002C3258(s32);
-s32 func_002C3A50(void);
+s32 player_state(void);
+s32 player_get(s32);
+s32 player_is_frozen(void);
 
 extern f32 D_004D090C[];
 
@@ -37,12 +38,12 @@ void func_00273378(s32 arg0) {
     s32 temp_v1_2;
     void *temp_v0;
 
-    temp_v0 = func_002C3258(0);
+    temp_v0 = player_get(0);
     temp_f20 = (2.0f * M2C_MEMBER(temp_v0, f32 *, 0x430)) - 1.0f;
     temp_f21 = (2.0f * M2C_MEMBER(temp_v0, f32 *, 0x434)) - 1.0f;
     M2C_MEMBER(arg0, f32 *, 0x1E8) = (f32) (D_004D090C[0] * 0.26179934f * temp_f20);
     temp_v0_2 = vec_sub(M2C_MEMBER(arg0, s128 *, 0x90), M2C_MEMBER(arg0, s128 *, 0x150));
-    M2C_MEMBER(arg0, f32 *, 0x1EC) = (f32) (D_004D08F0.unk20 * float_clamp((vec_x(vec_length(vec_with_y(temp_v0_2, 0.0f))) - 10.0f) * 0.033333332f * 1.9999999f, 0.05f, 1.4999999f) * temp_f21);
+    M2C_MEMBER(arg0, f32 *, 0x1EC) = (f32) (D_004D08F0.stick_y * float_clamp((vec_x(vec_length(vec_with_y(temp_v0_2, 0.0f))) - 10.0f) * 0.033333332f * 1.9999999f, 0.05f, 1.4999999f) * temp_f21);
     if (M2C_MEMBER(arg0, s32 *, 0x60) != 0) {
         goto block_5;
     }
@@ -68,10 +69,10 @@ block_7:
     if (M2C_MEMBER(arg0, s32 *, 0x60) != 0) {
         goto block_11;
     }
-    if (func_002C3218() == 0x30) {
+    if (player_state() == 0x30) {
         goto block_10;
     }
-    if (func_002C3A50() == 0) {
+    if (player_is_frozen() == 0) {
         goto block_11;
     }
 block_10:
@@ -79,26 +80,26 @@ block_10:
     D_004D08F0.unk60 = 0;
 block_11:
     D_004D08F0.unk68 = 0.0f;
-    if (M2C_MEMBER(&D_003B20A0, s32 *, 0x60) != 0) {
+    if (D_003B20A0.unk60 != 0) {
         goto block_54;
     }
-    if (func_002C3A50() == 0) {
+    if (player_is_frozen() == 0) {
         goto block_14;
     }
     if (func_002711F0() == 0) {
         goto block_54;
     }
 block_14:
-    if (M2C_MEMBER(&D_003B20A0, s32 *, 0x64) == 0) {
+    if (D_003B20A0.pause == 0) {
         goto block_16;
     }
-    if (!(M2C_MEMBER(&D_003B20A0, s32 *, 0x64) & 0x40)) {
+    if (!(D_003B20A0.pause & 0x40)) {
         goto block_54;
     }
 block_16:
     temp_v1 = M2C_MEMBER(arg0, s32 *, 0x74);
-    M2C_MEMBER(arg0, f32 *, 0x1E8) = (f32) (D_004D08F0.unk1C * 0.026179934f * temp_f20);
-    M2C_MEMBER(arg0, f32 *, 0x1EC) = (f32) (D_004D08F0.unk20 * 1.9999999f * temp_f21);
+    M2C_MEMBER(arg0, f32 *, 0x1E8) = (f32) (D_004D08F0.stick_x * 0.026179934f * temp_f20);
+    M2C_MEMBER(arg0, f32 *, 0x1EC) = (f32) (D_004D08F0.stick_y * 1.9999999f * temp_f21);
     if (temp_v1 == 0x9E) {
         goto block_21;
     }
@@ -122,11 +123,11 @@ block_23:
     var_f1 = 1.0f;
 block_24:
     var_f3 = pick(var_f1);
-    temp_f0 = D_004D08F0.unk1C + D_003E01C0.unk10;
-    D_004D08F0.unk1C = temp_f0;
+    temp_f0 = D_004D08F0.stick_x + D_003E01C0.unk10;
+    D_004D08F0.stick_x = temp_f0;
     M2C_MEMBER(arg0, f32 *, 0x1E8) = temp_f0;
-    temp_f0_2 = D_004D08F0.unk20 + D_003E01C0.axis;
-    D_004D08F0.unk20 = temp_f0_2;
+    temp_f0_2 = D_004D08F0.stick_y + D_003E01C0.axis;
+    D_004D08F0.stick_y = temp_f0_2;
     M2C_MEMBER(arg0, f32 *, 0x1EC) = temp_f0_2;
     temp_f2 = M2C_MEMBER(arg0, f32 *, 0x1E8);
     if (float_abs(temp_f2) < 0.4f) {
@@ -154,13 +155,13 @@ block_39:
     if (!(0.3f < float_abs(D_003E01C0.unk10))) {
         goto block_42;
     }
-    D_004D08F0.unk1C = (f32) D_003E01C0.unk10;
+    D_004D08F0.stick_x = (f32) D_003E01C0.unk10;
     M2C_MEMBER(arg0, f32 *, 0x1E8) = (f32) (D_003E01C0.unk10 * -0.031415921f * temp_f20);
 block_42:
     if (!(0.3f < float_abs(D_003E01C0.axis))) {
         goto block_44;
     }
-    D_004D08F0.unk20 = (f32) D_003E01C0.axis;
+    D_004D08F0.stick_y = (f32) D_003E01C0.axis;
     M2C_MEMBER(arg0, f32 *, 0x1EC) = (f32) (D_003E01C0.axis * 1.2f * temp_f21);
 block_44:
     temp_f0_3 = M2C_MEMBER(arg0, f32 *, 0x1E8);

@@ -22,7 +22,7 @@ typedef struct {
 
 void func_0013A080(Mover *);
 void func_00139B30(Mover *, s128, s32);
-s128 func_0017E868(s128, s128, u64);
+s128 map_stop_at_wall(s128, s128, u64);
 void func_001AE590(s128 *, s32, s128, s128, s128, s128);
 
 void func_00139EB0(Mover *self, s128 target, s128 first, s128 last, s32 mode, f32 speed, f32 acceleration) {
@@ -52,7 +52,7 @@ void func_00139EB0(Mover *self, s128 target, s128 first, s128 last, s32 mode, f3
     }
     near = vec_add(origin, vec_scale(first, distance * 0.5f));
     far = vec_sub(target, vec_scale(last, distance * 0.5f));
-    near = func_0017E868(origin, near, 0);
-    far = func_0017E868(target, far, 0);
+    near = map_stop_at_wall(origin, near, 0);
+    far = map_stop_at_wall(target, far, 0);
     func_001AE590(self->curve, 1, origin, near, far, target);
 }

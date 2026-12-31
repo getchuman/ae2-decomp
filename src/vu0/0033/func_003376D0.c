@@ -31,24 +31,24 @@ extern VecUnion D_00525D40;
 extern s128 D_00525D50[];
 extern s128 D_00525D60[];
 extern s128 D_00525D70[];
-s32 func_001C6CF0(s128);
-s32 func_001C72A8(void);
-Handle func_00238348(s128, s128, s128);
-void func_00238590(Handle *);
+s32 voice_load(s128);
+s32 voice_free(void);
+Handle mes_make(s128, s128, s128);
+void window_close(Handle *);
 s32 func_002385D0(Handle *);
 void func_00238900(Handle *, s128, s32);
 void func_00238A28(Handle *);
-void func_00238A90(Handle *, s128);
+void mes_read_dvt(Handle *, s128);
 s32 WinPostMsg(Handle *, s128, s32, s128);
 void func_00199648(s32, s32);
 void func_00199790(s32);
 void func_00199AF8(s32);
-s32 func_00249F10(Handle *);
-void func_0024A138(Handle *);
+s32 window_exists(Handle *);
+void window_clear(Handle *);
 s8 func_00301F68(void);
 s32 func_00301FB0(void);
 void func_0033C288(s32, s32, s32);
-void func_003380C8(s32, s32, s128);
+void object_set_param(s32, s32, s128);
 
 /* Shows the messages of a goal, one step for each state. */
 void func_003376D0(s32 arg0, Goal *self) {
@@ -68,14 +68,14 @@ void func_003376D0(s32 arg0, Goal *self) {
         break;
     case 3:
         if (D_003E0660.unk4EE[self->unk3E4] == 0) {
-            func_001C6CF0(D_00525D20[0]);
-            self->unk3D0 = func_00238348(D_004DE5E0[self->unk3E4], vec_set(0.18f, 0.63f, 0.0f, 0.0f), vec_set(0.78f, 0.32f, 0.0f, 0.0f));
+            voice_load(D_00525D20[0]);
+            self->unk3D0 = mes_make(D_004DE5E0[self->unk3E4], vec_set(0.18f, 0.63f, 0.0f, 0.0f), vec_set(0.78f, 0.32f, 0.0f, 0.0f));
             func_00238900(&self->unk3D0, vec_set(-0.075f, 0.145f, 0.0f, 0.0f), 0);
             func_00238A28(&self->unk3D0);
             WinPostMsg(&self->unk3D0, D_00525D30[0], 6, 0);
             D_003E0660.unk4EE[self->unk3E4] = 1;
             self->unk3E0 = 4;
-            func_00238A90(&self->unk3D0, D_00525D40.v);
+            mes_read_dvt(&self->unk3D0, D_00525D40.v);
             func_00199790(0);
             func_00199AF8(0);
             func_00199648(0, 2);
@@ -85,11 +85,11 @@ void func_003376D0(s32 arg0, Goal *self) {
         break;
     case 4:
         if (func_002385D0(&self->unk3D0) == 1) {
-            if (func_00249F10(&self->unk3D0)) {
-                func_00238590(&self->unk3D0);
+            if (window_exists(&self->unk3D0)) {
+                window_close(&self->unk3D0);
             }
-            func_0024A138(&self->unk3D0);
-            func_001C72A8();
+            window_clear(&self->unk3D0);
+            voice_free();
             self->unk3E0 = 5;
         }
         break;
@@ -116,12 +116,12 @@ void func_003376D0(s32 arg0, Goal *self) {
             break;
         }
         if (kind != 0) {
-            func_001C6CF0(D_00525D50[0]);
-            self->unk3D0 = func_00238348(D_004DE630[kind], vec_set(0.18f, 0.63f, 0.0f, 0.0f), vec_set(0.78f, 0.32f, 0.0f, 0.0f));
+            voice_load(D_00525D50[0]);
+            self->unk3D0 = mes_make(D_004DE630[kind], vec_set(0.18f, 0.63f, 0.0f, 0.0f), vec_set(0.78f, 0.32f, 0.0f, 0.0f));
             func_00238900(&self->unk3D0, vec_set(-0.075f, 0.145f, 0.0f, 0.0f), 0);
             func_00238A28(&self->unk3D0);
             WinPostMsg(&self->unk3D0, D_00525D60[0], 6, 0);
-            func_00238A90(&self->unk3D0, D_00525D70[0]);
+            mes_read_dvt(&self->unk3D0, D_00525D70[0]);
             self->unk3E0 = 6;
         } else {
             self->unk3E0 = 7;
@@ -133,11 +133,11 @@ void func_003376D0(s32 arg0, Goal *self) {
         case 4:
         case 5:
             if (func_002385D0(&self->unk3D0) == 1) {
-                if (func_00249F10(&self->unk3D0)) {
-                    func_00238590(&self->unk3D0);
+                if (window_exists(&self->unk3D0)) {
+                    window_close(&self->unk3D0);
                 }
-                func_0024A138(&self->unk3D0);
-                func_001C72A8();
+                window_clear(&self->unk3D0);
+                voice_free();
                 self->unk3E0 = 8;
             }
             break;
@@ -152,9 +152,9 @@ void func_003376D0(s32 arg0, Goal *self) {
             func_0033C288(1, 1, 1);
         }
         if (self->unk3E0 == 7) {
-            func_003380C8(arg0, 1, vec_with_word_x((s128) 0, 1));
+            object_set_param(arg0, 1, vec_with_word_x((s128) 0, 1));
         } else {
-            func_003380C8(arg0, 1, vec_with_word_x((s128) 0, 2));
+            object_set_param(arg0, 1, vec_with_word_x((s128) 0, 2));
         }
         self->unk3E0 = 0;
         break;

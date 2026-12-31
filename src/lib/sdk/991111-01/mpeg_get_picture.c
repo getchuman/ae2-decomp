@@ -16,7 +16,7 @@ typedef struct {
 } Decoder;
 typedef struct { u8 reserved[0x40]; Decoder *state; } Mpeg;
 int func_00370840(Mpeg *, int, int);
-int func_00374BB0(Decoder *);
+int _sceMpegNextHeader(Decoder *);
 int func_003709E8(Mpeg *);
 void func_00370C10(Decoder *, const char *, u32);
 extern const char D_00529848[];
@@ -35,7 +35,7 @@ int _getpic(Mpeg *mpeg)
     for (;;) {
         if (result != -1) {
             do {
-                type = func_00374BB0(s);
+                type = _sceMpegNextHeader(s);
             } while (type && s->pictureStructure != s->firstField && s->mpeg2);
         }
         switch (type) {

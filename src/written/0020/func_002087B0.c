@@ -5,9 +5,9 @@
 
 s32 func_001C6988(s128);
 void func_001C6A58(s128, s32, f32);
-s32 func_00281290(s128, s128);
-s32 func_002812C0(s128, s128, s128, f32);
-s32 func_00348628(void *, void *, s128);
+s32 effect_make(s128, s128);
+s32 effect_make_turned(s128, s128, s128, f32);
+s32 model_point_matrix(void *, void *, s128);
 extern M2C_UNK D_00512C60[];
 extern M2C_UNK D_00512C90[];
 extern M2C_UNK D_00512CA0[];
@@ -51,7 +51,7 @@ void func_002087B0(void *arg0, void *arg1) {
     }
     temp_a2 = M2C_FIELD(arg1, s128 *, 0x20);
     if (vec_is_nonzero(temp_a2) != 0) {
-        func_00348628(sp, arg0 + 0x30, temp_a2);
+        model_point_matrix(sp, arg0 + 0x30, temp_a2);
         {
             s128 unit = vec_unit_w();
             temp_a1 = mat_apply(sp, unit);
@@ -62,8 +62,8 @@ void func_002087B0(void *arg0, void *arg1) {
         } else {
             var_a2 = vec_normalize(mat_apply(sp, M2C_FIELD(((void *)D_00512C60 + (temp_v0 * 0x10)), s128 *, 0)));
         }
-        func_002812C0(M2C_FIELD(arg1, s128 *, 0x10), temp_a1, var_a2, 1.0f);
+        effect_make_turned(M2C_FIELD(arg1, s128 *, 0x10), temp_a1, var_a2, 1.0f);
         return;
     }
-    func_00281290(temp_a3, M2C_FIELD(arg0, s128 *, 0x2A0));
+    effect_make(temp_a3, M2C_FIELD(arg0, s128 *, 0x2A0));
 }

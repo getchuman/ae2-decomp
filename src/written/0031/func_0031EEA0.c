@@ -3,12 +3,11 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+#include "game.h"
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 
-extern u32 D_003B20E4[];
 extern M2C_UNK D_00524A18[];
-
 
 void func_0031EEA0(f32 fparg0, f32 fparg1) {
     s32 index;
@@ -21,7 +20,7 @@ void func_0031EEA0(f32 fparg0, f32 fparg1) {
     Point *point;
     Sprite *sprite;
 
-    frame = (u32) ((u32) D_003B20E4[0] >> 1) % 36U;
+    frame = (u32) ((u32) D_003B20A0.frame >> 1) % 36U;
     if ((s32) frame < 0x1E) {
         index = 0;
     } else {
@@ -30,10 +29,10 @@ void func_0031EEA0(f32 fparg0, f32 fparg1) {
     point = &points[index];
     u = (int) point->x;
     v = (int) points[index].y;
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 0x80;
-    sprite->unkC = func_0034BE98((s32) (void *)D_00524A18);
+    sprite->unkC = texture_find_text((s32) (void *)D_00524A18);
     set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
     sprite->unk80 = (s16) ((u * 0x10) + 8);
     sprite->unk82 = (s16) ((v * 0x10) + 8);

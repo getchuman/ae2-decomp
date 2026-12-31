@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "gs_packet.h"
+#include "game.h"
 
 /* The names in this file are guesses. */
 typedef struct {
@@ -19,13 +20,12 @@ typedef struct {
 typedef struct {
 } Nothing;
 
-s128 func_001A41B0(const u8 *);
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
-s32 func_0034BE40(s128);
-void func_0034D3E0(s32);
+s128 name_from_text(const u8 *);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
+s32 texture_find(s128);
+void texture_use(s32);
 extern StageRow D_003AF9FC[];
-extern s32 D_003B2118[];
 extern s128 D_00503080[];
 
 static inline s128 vec_scale_add(s128 v, f32 scale, s128 offset) {
@@ -63,20 +63,20 @@ static inline GsEntry *put_corner(GsEntry *entry, f32 x, f32 y, s64 reg) {
 
 /* Draws the stage's picture over the middle 512 x 448 pixels of the screen, turned by the top matrix. */
 void func_001CAC20(void) {
-    s32 stage = D_003B2118[0];
+    s32 stage = D_003B20A0.stage;
     s128 name;
     s128 at;
     GsEntry *packet;
     GsEntry *entry;
 
     if ((u32) (stage - 1) < 30) {
-        name = func_001A41B0(D_003AF9FC[stage].info->name);
+        name = name_from_text(D_003AF9FC[stage].info->name);
     } else {
         name = D_00503080[0];
     }
-    func_0034D3E0(func_0034BE40(name));
+    texture_use(texture_find(name));
 
-    packet = (GsEntry *) func_001C87E8(0x13);
+    packet = (GsEntry *) packet_open_direct(0x13);
     entry = &packet[1];
     entry->l[0] = 0;
     entry->l[1] = 0x47;
@@ -107,5 +107,5 @@ void func_001CAC20(void) {
 
     packet->l[0] = (entry - packet - 1) | 0x1000000000008000LL;
     packet->l[1] = 0xE;
-    func_001C8658((s32) entry, 1);
+    packet_close((s32) entry, 1);
 }

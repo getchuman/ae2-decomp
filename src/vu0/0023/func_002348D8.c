@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mmi.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -45,11 +46,11 @@ typedef struct {
 } Player;
 
 s32 func_002233D0(void);
-void func_001A2890(char *, void *);
+void file_read(char *, void *);
 void func_00234470(void *);
 void func_002344A0(void *);
-s32 func_00394048(char *, const char *, ...);
-char *func_0039459C(char *, const char *);
+s32 sprintf(char *, const char *, ...);
+char *strcpy(char *, const char *);
 void func_0022F530(Player *, u8, u8);
 void func_002326C8(Dance *);
 void func_002328A8(Dance *, s32);
@@ -58,7 +59,6 @@ s32 func_00234768(s128, s32);
 extern char D_00485680[];
 extern char D_00489000[];
 extern char D_005354E0[];
-extern u32 D_003B20E4[];
 extern Work D_0046AF00;
 extern void *D_0046D814[];
 extern Dance *D_0046D818[];
@@ -79,12 +79,12 @@ static inline void set_level(Shown *to, Levels *from, s32 i) {
 s32 func_002348D8(s32 unused, s32 name) {
     char path[0x100];
 
-    func_00394048(path, D_005354E0, D_00485680, name);
+    sprintf(path, D_005354E0, D_00485680, name);
     func_00232B90(D_005354D4);
     func_002344A0(&D_005354D4->unk100);
-    func_001A2890(path, &D_005354D4->unk100);
+    file_read(path, &D_005354D4->unk100);
     func_00234470(&D_005354D4->unk100);
-    func_0039459C(D_00489000, (char *) name);
+    strcpy(D_00489000, (char *) name);
     return 0;
 }
 
@@ -136,9 +136,9 @@ s128 func_00235410(s128 message, s128 arg) {
         }
         if (level.v[0] == level.v[2]) {
             if (level.v[2] == 100) {
-                level.v[(D_003B20E4[0] & 1) * 2] = 95;
+                level.v[(D_003B20A0.frame & 1) * 2] = 95;
             } else if (level.v[2] == 0) {
-                level.v[(D_003B20E4[0] & 1) * 2] = 5;
+                level.v[(D_003B20A0.frame & 1) * 2] = 5;
             }
         }
         return vec_words(D_0046AF00.unk2918->unk22A0, level.v[0], level.v[2], level.v[1]);

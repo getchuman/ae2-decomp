@@ -2,23 +2,24 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "pair64.h"
+#include "game.h"
 
-Pair64 func_00238348(s128, s128, s128);
-void func_00238A90(void *, s128);
-void func_00238590(void *);
+Pair64 mes_make(s128, s128, s128);
+void mes_read_dvt(void *, s128);
+void window_close(void *);
 void func_003336A0(void);
 float func_00334220(int, int);
 int func_00333520(int, int);
-int func_00249F10(void *);
-void func_00248AC0(void *, s128);
-void func_0024C8F0(void *, int);
-void func_00249030(void *, s128);
-void func_00249078(void *, int);
+int window_exists(void *);
+void query_make(void *, s128);
+void WinSetNCal(void *, int);
+void query_send_set_rect(void *, s128);
+void query_send_set_cur(void *, int);
 Pair64 func_00249260(void *);
-void func_0024C1D0(void *, s128);
-void func_0024C240(void *, s128);
-void func_0024C828(void *, s128);
-s32 func_0024B318(void *, s128, s128);
+void WinSetPos(void *, s128);
+void WinSetSize(void *, s128);
+void WinSetMargin(void *, s128);
+s32 win_post(void *, s128, s128);
 int func_002491A0(void *);
 void func_002F9218(int);
 
@@ -47,8 +48,8 @@ int func_0031E968(void *obj) {
     case 1:
         switch (STEP) {
         case 0:
-            *HANDLE = func_00238348(D_004DAA80[0], vec_set(0.2f, 0.2f, 0.0f, 0.0f), vec_set(0.6f, 0.5f, 0.0f, 0.0f));
-            func_00238A90(HANDLE, D_00524950[0]);
+            *HANDLE = mes_make(D_004DAA80[0], vec_set(0.2f, 0.2f, 0.0f, 0.0f), vec_set(0.6f, 0.5f, 0.0f, 0.0f));
+            mes_read_dvt(HANDLE, D_00524950[0]);
             func_003336A0();
             STEP = 5;
             break;
@@ -66,22 +67,22 @@ int func_0031E968(void *obj) {
             if (!(D_003E01C0[PAD * 36] & 0xF000)) STEP = 7;
             break;
         case 7:
-            if (func_00249F10(HANDLE)) func_00238590(HANDLE);
+            if (window_exists(HANDLE)) window_close(HANDLE);
             if (CHOICE) {
                 union { Pair64 pair; s128 v; } data;
                 s128 setup;
                 Pair64 menu;
                 data.pair = D_00524960[0];
                 setup = D_004DAA80[1];
-                func_00248AC0(MENU, setup);
-                func_0024C8F0(MENU, 3);
-                func_00249030(MENU, data.v);
-                func_00249078(MENU, 1);
+                query_make(MENU, setup);
+                WinSetNCal(MENU, 3);
+                query_send_set_rect(MENU, data.v);
+                query_send_set_cur(MENU, 1);
                 menu = func_00249260(MENU);
-                func_0024C1D0(&menu, vec_set(0.06f, 0.31f, 0.0f, 0.0f));
-                func_0024C240(&menu, vec_set(0.91f, 0.35f, 1.0f, 1.0f));
-                func_0024C828(&menu, vec_set(0.13f, 0.08f, 0.0f, 0.0f));
-                func_0024B318(&menu, D_00524970[0], D_00524980[0]);
+                WinSetPos(&menu, vec_set(0.06f, 0.31f, 0.0f, 0.0f));
+                WinSetSize(&menu, vec_set(0.91f, 0.35f, 1.0f, 1.0f));
+                WinSetMargin(&menu, vec_set(0.13f, 0.08f, 0.0f, 0.0f));
+                win_post(&menu, D_00524970[0], D_00524980[0]);
                 STEP = 8;
             } else STEP = 12;
             break;
@@ -102,7 +103,7 @@ int func_0031E968(void *obj) {
             if (!(D_003E01C0[PAD * 36] & 0xF000)) STEP = 12;
             break;
         case 12:
-            if (func_00249F10(HANDLE)) func_00238590(HANDLE);
+            if (window_exists(HANDLE)) window_close(HANDLE);
             STEP = 0;
             done = 1;
             if (ACTION == 1) func_002F9218(10);

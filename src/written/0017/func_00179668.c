@@ -12,7 +12,7 @@ typedef struct {
 } State;
 
 s128 func_0013B498(void *);
-s128 func_0017C778(void);
+s128 player_place(void);
 s32 func_0013B488(void *);
 void func_0013B4C0(void *, s32);
 void func_0013B5F0(void *, f32);
@@ -24,7 +24,7 @@ void func_00179668(State *s) {
         /* Keep the final callbacks as regular calls for matching. */
         do {
             s128 v = func_0013B498(obj);
-            s128 pos = func_0017C778();
+            s128 pos = player_place();
 
             if (low_float(prot3w(pos)) < -10.0f) {
                 if (func_0013B488(obj) != 2) {

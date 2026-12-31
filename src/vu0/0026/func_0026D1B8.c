@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 void func_0026A348(s32, s128);
-void func_0026A560(s32, s128);
+void sprite_window_set_color(s32, s128);
 void func_0026AA20(s32, s128);
 void func_0026A918(s32, s32, s128);
 void func_0026A688(s32, s128);
@@ -14,7 +14,7 @@ typedef struct { s64 a[2]; } Pair;
 void func_0026D1B8(s32 arg0, Pair arg1) {
     if ((++M2C_FIELD(arg0, s32 *, 0xC)) == 7) {
         func_0026A348(arg0 + 0x20, vec_set(0.0f, 0.005f, 0.0f, 0.0f));
-        func_0026A560(arg0 + 0x20, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+        sprite_window_set_color(arg0 + 0x20, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
         func_0026AA20(arg0 + 0x20, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     }
     if (M2C_FIELD(arg0, s32 *, 0xC) == 0x28) {

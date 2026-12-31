@@ -6,8 +6,8 @@ s32 func_001385B0(s32, s128);
 void func_00138F90(s32);
 void func_00138FA0(s32);
 s32 func_0013D290(s32);
-s32 func_0028EBD8(s32);
-s32 func_002C3218(void);
+s32 shot_exists(s32);
+s32 player_state(void);
 
 void func_0013D2E0(s32 arg0) {
     s128 temp_a1;
@@ -16,10 +16,10 @@ void func_0013D2E0(s32 arg0) {
     void *temp_s0;
 
     temp_s0 = arg0 + 0x410;
-    if (func_002C3218() != 0x1D) {
+    if (player_state() != 0x1D) {
         goto block_3;
     }
-    if (func_0028EBD8(5) != 0) {
+    if (shot_exists(5) != 0) {
         goto block_3;
     }
     M2C_FIELD(temp_s0, s32 *, 0x40) = 1;

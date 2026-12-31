@@ -36,7 +36,7 @@ typedef struct {
 #define CORNERS ((Corner *) 0x70001000)
 #define ENTRY(packet) ((GsEntry *) (packet))
 
-s128 func_003533D0(s32);
+s128 depth_list_texture(s32);
 void func_0018D120(VectorCurve *);
 s128 func_0018D370(VectorCurve *, f32);
 
@@ -53,8 +53,8 @@ void func_001C4DB8(void) {
     Corner *corners = CORNERS;
     s128 *matrix = (s128 *) 0x70003210;
     s32 i, j;
-    Entry *list = func_00352DE8(1);
-    Triangles *packet = func_0034A510();
+    Entry *list = depth_list_get(1);
+    Triangles *packet = frame_memory_begin();
 
     for (i = 0; i < 8; i++) {
         Trail *trail = &D_0054A980[i];
@@ -113,7 +113,7 @@ void func_001C4DB8(void) {
                 __asm__ volatile("qmtc2 $0,$vf9");
                 __asm__ volatile("sync");
                 __asm__ volatile("vnop\n\tvcallms 0x0");
-                texture = func_003533D0(-1);
+                texture = depth_list_texture(-1);
                 if (!vu0_wait()) {
                     s32 found;
 
@@ -163,5 +163,5 @@ void func_001C4DB8(void) {
             }
         }
     }
-    func_0034A520(packet);
+    frame_memory_end(packet);
 }

@@ -5,13 +5,13 @@
 #include "vu0.h"
 #include "script_stack.h"
 #include "mmi.h"
-void func_001C9178(s32, f32);
-void *func_002C3208(void);
-s32 func_002C3258(s32);
-s32 func_002C66B0(void);
-void *func_002C6738(void);
+#include "game.h"
+void mat_turn_y(s32, f32);
+void *player_first(void);
+s32 player_get(s32);
+s32 player_vehicle_kind(void);
+void *player_vehicle(void);
 
-extern s32 D_003B2118[];
 extern M2C_UNK D_003DD3C0[];
 extern struct Globals {
     u8 pad[0x60];
@@ -60,18 +60,18 @@ void func_00272460(void *arg0) {
     f32 ratio;
 
     useMotion = 0;
-    player = func_002C3258(0);
-    if (M2C_FIELD(arg0, void **, 0x64) == NULL || M2C_FIELD(arg0, void **, 0x64) == func_002C3208()) {
-        M2C_FIELD(arg0, void **, 0x64) = func_002C3208();
+    player = player_get(0);
+    if (M2C_FIELD(arg0, void **, 0x64) == NULL || M2C_FIELD(arg0, void **, 0x64) == player_first()) {
+        M2C_FIELD(arg0, void **, 0x64) = player_first();
         M2C_FIELD(arg0, s32 *, 0x70) = (s32) M2C_FIELD(player, s32 *, 0x364);
         M2C_FIELD(arg0, f32 *, 0x78) = 0;
         M2C_FIELD(arg0, s32 *, 0x74) = (s32) M2C_FIELD(player, s32 *, 0x510);
         M2C_FIELD(arg0, VecUnion *, 0x90).v = (s128) M2C_FIELD(player, VecUnion *, 0x8A0).v;
         M2C_FIELD(arg0, VecUnion *, 0xA0).v = (s128) M2C_FIELD(player, VecUnion *, 0x8E0).v;
-        temp_v0 = func_002C66B0();
+        temp_v0 = player_vehicle_kind();
         M2C_FIELD(arg0, s32 *, 0x7C) = temp_v0;
         if (temp_v0 >= 0) {
-            temp_v0_2 = func_002C6738();
+            temp_v0_2 = player_vehicle();
             M2C_FIELD(arg0, VecUnion *, 0x90).v = (s128) M2C_FIELD(temp_v0_2, VecUnion *, 0x10).v;
             M2C_FIELD(arg0, VecUnion *, 0xB0).v = (s128) M2C_FIELD(temp_v0_2, VecUnion *, 0x20).v;
             M2C_FIELD(arg0, VecUnion *, 0xA0).v = (s128) M2C_FIELD(temp_v0_2, VecUnion *, 0x20).v;
@@ -135,14 +135,13 @@ void func_00272460(void *arg0) {
         if (focus != NULL) {
             
 
-
             M2C_FIELD(arg0, VecUnion *, 0xA0).v = vec_normalize(vec_with_y(vec_sub(vec_add(M2C_FIELD(focus, VecUnion *, 0x10).v, vec_only_y(9.9999991f)), M2C_FIELD(arg0, VecUnion *, 0x90).v), 0.0f));
             if (M2C_FIELD(arg0, s32 *, 0x13C) == 3) {
                 temp_a1 = vec_with_y(vec_sub(vec_set(D_004D08F0.f170, 0.0f, D_004D08F0.f174, 1.0f), M2C_FIELD(arg0, VecUnion *, 0x90).v), 0.0f);
                 sp80.v = vec_length(temp_a1);
                 ratio = sp80.f[0] / D_004D08F0.f178;
                 angle = 1.3962632f;
-                if (D_003B2118[0] == 0x14) {
+                if (D_003B20A0.stage == 0x14) {
                     angle = 2.4434605f;
                 }
                 point.v = vec_normalize(vec_sub(M2C_FIELD(arg0, VecUnion *, 0x160).v, M2C_FIELD(arg0, VecUnion *, 0x150).v));
@@ -153,7 +152,7 @@ void func_00272460(void *arg0) {
                 if (vec_x(vec_length(temp_a1)) < D_004D08F0.f178) {
                     angle = 0.0f;
                 }
-                func_001C9178(0x70003210, angle * temp_f2);
+                mat_turn_y(0x70003210, angle * temp_f2);
                 M2C_FIELD(arg0, VecUnion *, 0xA0).v = vec_normalize(mat_apply((void *)0x70003210, M2C_FIELD(arg0, VecUnion *, 0xA0).v));
             }
         }
@@ -163,7 +162,7 @@ void func_00272460(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x68) = vec_x(vec_dot(M2C_FIELD(arg0, VecUnion *, 0xA0).v, point.v));
     M2C_FIELD(arg0, f32 *, 0x6C) = vec_x(vec_dot(M2C_FIELD(arg0, VecUnion *, 0xA0).v, vec_set(-point.f[2], point.f[1], point.f[0], 0.0f)));
     point.v = vec_add_xyz(M2C_FIELD(arg0, VecUnion *, 0x90).v, vec_scale(M2C_FIELD(arg0, VecUnion *, 0xB0).v, 2.0f));
-    if ((M2C_FIELD(arg0, void **, 0x64) == func_002C3208()) && (M2C_FIELD(arg0, s32 *, 0x70) == 3)) {
+    if ((M2C_FIELD(arg0, void **, 0x64) == player_first()) && (M2C_FIELD(arg0, s32 *, 0x70) == 3)) {
         var_f4 = 10.0f;
         if (!(M2C_FIELD(arg0, f32 *, 0x68) >= 0.0f)) {
             var_f4 = 0.0f;

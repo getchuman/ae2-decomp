@@ -46,8 +46,8 @@ extern s128 D_004F7EC0;
 extern s128 D_004F7ED0;
 
 void func_0018BF20(s32, s32);
-s32 func_001B79C0(s32);
-void func_00348910(s32, s128, s128);
+s32 sound_play(s32);
+void model_override_texture(s32, s128, s128);
 
 
 
@@ -114,7 +114,7 @@ void func_0018B6E8(void) {
             if (slot->size >= 1.0f) {
                 slot->speed = 10.0f;
                 slot->state = 3;
-                func_001B79C0(2);
+                sound_play(2);
             }
             func_0018BF20(i, 1);
             break;
@@ -174,7 +174,7 @@ void func_0018B6E8(void) {
         if (slot->state == 6 || slot->state == 3) {
             color = D_004F7ED0;
         }
-        func_00348910(D_005382C0.unk44, name, color);
+        model_override_texture(D_005382C0.unk44, name, color);
         if (slot->shown >= 2) {
             slot->shown--;
         }

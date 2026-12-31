@@ -6,11 +6,11 @@
 
 extern s128 D_00501ED0;
 void func_001C2D68(s32);
-void func_00207D88(s32, s128);
+void body_set_direction(s32, s128);
 void func_00208198(s32, s32);
-s32 func_001D3CE0(s128, s128, s32, s32, s32, s64);
-void func_00207D68(s32, s128);
-s32 func_00208480(s32, s128);
+s32 map_hit_line(s128, s128, s32, s32, s32, s64);
+void body_set_place(s32, s128);
+s32 body_set_motion(s32, s128);
 
 /* The place on the ground below or above a point, in the field of 510 by 510 around the origin. The names are guesses. */
 static inline void update_position(s32 arg0) {
@@ -29,9 +29,9 @@ static inline void update_position(s32 arg0) {
     x -= 255.0f;
     z -= 255.0f;
     hit.v = vec_set(x, y, z, 1.0f);
-    func_001D3CE0(vec_with_y_in_high(hit.v, 40.0f), vec_with_y_in_high(hit.v, -40.0f), (s32) &hit, normal, 7, 0);
+    map_hit_line(vec_with_y_in_high(hit.v, 40.0f), vec_with_y_in_high(hit.v, -40.0f), (s32) &hit, normal, 7, 0);
     at = vec_with_y(at, low_float(prot3w(hit.v)));
-    func_00207D68(M2C_FIELD(arg0, s32 *, 0x40), at);
+    body_set_place(M2C_FIELD(arg0, s32 *, 0x40), at);
 }
 
 typedef struct {
@@ -49,8 +49,8 @@ extern s64 func_001C3148(Actor *, s128);
 
 s32 func_001C2E70(s32 arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x5C) == 0) {
-        func_00208480(M2C_FIELD(arg0, s32 *, 0x40), D_00501ED0);
-        func_00207D88(M2C_FIELD(arg0, s32 *, 0x40), vec_axis_z());
+        body_set_motion(M2C_FIELD(arg0, s32 *, 0x40), D_00501ED0);
+        body_set_direction(M2C_FIELD(arg0, s32 *, 0x40), vec_axis_z());
     }
     if (M2C_FIELD(arg0, s32 *, 0x5C) < 26) {
         M2C_FIELD(arg0, s128 *, 0x60) = vec_add(M2C_FIELD(arg0, s128 *, 0x60), ppacw_a0(ppacw_0b(0x1.e66666p-1f)));

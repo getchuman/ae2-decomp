@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 s32 func_001851A8(void *actor, s32 id) {
     s32 type = low_word(script_arg(2));
@@ -37,9 +38,9 @@ s32 func_001851A8(void *actor, s32 id) {
     if (result <= 0) {
         return result;
     }
-    if (M2C_FIELD(actor, s32 *, 0x715C) != id || M2C_FIELD(actor, s32 *, 0x7160) == D_003B20A0.unk44) {
+    if (M2C_FIELD(actor, s32 *, 0x715C) != id || M2C_FIELD(actor, s32 *, 0x7160) == D_003B20A0.frame) {
         M2C_FIELD(actor, s32 *, 0x715C) = id;
-        M2C_FIELD(actor, s32 *, 0x7160) = D_003B20A0.unk44;
+        M2C_FIELD(actor, s32 *, 0x7160) = D_003B20A0.frame;
         return result;
     }
     return 0;

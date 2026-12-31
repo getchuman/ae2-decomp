@@ -13,9 +13,9 @@ typedef struct {
     Sheet sheets[4];
 } Sheets;
 
-s32 func_00249F10(void *);
+s32 window_exists(void *);
 void func_0026A4C0(void *, u16, u16, u16, u16);
-void func_0026AB78(void *, s32);
+void sprite_window_set_texture(void *, s32);
 extern Sheets D_0051D540;
 
 void func_0026B7B8(Handle handle, s32 cell, s32 sheet) {
@@ -24,7 +24,7 @@ void func_0026B7B8(Handle handle, s32 cell, s32 sheet) {
     s32 width = 0x10;
     s32 height = 0x16;
 
-    func_00249F10(&handle);
+    window_exists(&handle);
     if (cell == -1) {
         sheet = 1;
         cell = 0xA;
@@ -35,5 +35,5 @@ void func_0026B7B8(Handle handle, s32 cell, s32 sheet) {
         height = table.sheets[sheet].height;
     }
     func_0026A4C0(&handle, width * (cell % columns), height * (cell / columns), width, height);
-    func_0026AB78(&handle, table.sheets[sheet].image);
+    sprite_window_set_texture(&handle, table.sheets[sheet].image);
 }

@@ -22,7 +22,7 @@ extern s128 func_001C3D98(void *);
 extern void func_001C3C80(void *, f32);
 extern void func_001C4590(void);
 extern void func_001C3350(Actor *, s128);
-extern void func_0029E648(void);
+extern void player_title_step(void);
 extern void func_001C4678(void);
 
 void func_001C4828(s32 mode) {
@@ -46,7 +46,7 @@ void func_001C4828(s32 mode) {
     for (i = 0; i < D_005364B8->count; i++) {
         func_001C3350(&D_005364B8->actors[i], D_005364B8->pos);
     }
-    func_0029E648();
+    player_title_step();
     func_001C4678();
     D_005364B8->frame++;
 }

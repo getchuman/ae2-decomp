@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void func_001C3410(s32);
-void func_0029E8C8(void);
+void player_title_draw(void);
 extern void *D_005364B8;
 
 void func_001C49A0(void) {
@@ -13,6 +13,6 @@ void func_001C49A0(void) {
         func_001C3410((s32) temp_a0_2);
     }
 block_3:
-    func_0029E8C8();
+    player_title_draw();
     return;
 }

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "screen_point.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef union {
@@ -65,17 +66,17 @@ typedef union {
 } Name;
 
 Handle AutoModel_Alloc(s32, s32);
-s128 func_0020BE98(s128, s128, s128);
-void func_001C93B8(Matrix *, s128);
+s128 dvt_send_read_value(s128, s128, s128);
+void mat_from_angles(Matrix *, s128);
 void *func_002240D8(s32);
 void func_00224138(void *, s32);
 void func_00224158(void *, s32, s32);
 void func_00224180(void (*)(Staff *), Staff *);
 void func_00226200(Staff *);
 s128 func_0023A6A0(u8);
-s32 func_00249F10(void *);
-Matrix *func_00343410(s32, s128);
-s32 func_0034BE40(s128);
+s32 window_exists(void *);
+Matrix *motion_bone_matrix(s32, s128);
+s32 texture_find(s128);
 int snprintf(char *, u32, const char *, ...);
 extern s128 D_003F0500[], D_003F0510[], D_003F0520[], D_003F0530[], D_003F0540[], D_003F0550[], D_003F0560[], D_003F0570[], D_003F0580[];
 extern VecUnion D_003F0590, D_00556010;
@@ -104,27 +105,27 @@ static inline f32 adjust(Staff *self, s128 *base, s32 size) {
 
     key = (Name) { (s128) 0 };
     snprintf(text, size, D_00535390, &self->unk3750.v);
-    return low_float(prot3w(func_0020BE98(first, key.v, other)));
+    return low_float(prot3w(dvt_send_read_value(first, key.v, other)));
 }
 
 /* Draws the names of the staff letter by letter. */
 void func_002264A8(Owner *owner, Staff *self) {
     s32 kind;
 
-    func_00249F10(self);
-    if (D_00535388 != D_003B20A0.unk44) {
-        D_00535388 = D_003B20A0.unk44;
-        D_003F0500[0] = func_0020BE98(D_00517380[0], D_00517390[0], unit_w());
-        D_003F0510[0] = func_0020BE98(D_005173A0[0], D_005173B0[0], unit_w());
-        D_003F0520[0] = func_0020BE98(D_005173C0[0], D_005173D0[0], unit_w());
-        D_003F0560[0] = func_0020BE98(D_005173E0[0], D_005173F0[0], unit_w());
-        D_003F0570[0] = func_0020BE98(D_00517400[0], D_00517410[0], unit_w());
-        D_003F0580[0] = func_0020BE98(D_00517420[0], D_00517430[0], unit_w());
-        D_00556010.v = func_0020BE98(D_00517440[0], D_00517450[0], unit_w());
+    window_exists(self);
+    if (D_00535388 != D_003B20A0.frame) {
+        D_00535388 = D_003B20A0.frame;
+        D_003F0500[0] = dvt_send_read_value(D_00517380[0], D_00517390[0], unit_w());
+        D_003F0510[0] = dvt_send_read_value(D_005173A0[0], D_005173B0[0], unit_w());
+        D_003F0520[0] = dvt_send_read_value(D_005173C0[0], D_005173D0[0], unit_w());
+        D_003F0560[0] = dvt_send_read_value(D_005173E0[0], D_005173F0[0], unit_w());
+        D_003F0570[0] = dvt_send_read_value(D_00517400[0], D_00517410[0], unit_w());
+        D_003F0580[0] = dvt_send_read_value(D_00517420[0], D_00517430[0], unit_w());
+        D_00556010.v = dvt_send_read_value(D_00517440[0], D_00517450[0], unit_w());
         D_00535384 = D_00556010.f[0];
-        D_003F0590.v = func_0020BE98(D_00517460[0], D_00517470[0], unit_w());
+        D_003F0590.v = dvt_send_read_value(D_00517460[0], D_00517470[0], unit_w());
     }
-    if (D_003B20A0.unk7C == 0x77) {
+    if (D_003B20A0.map == 0x77) {
         switch (self->language) {
         case 0:
             self->unk3740.v = D_00517480[0];
@@ -190,12 +191,12 @@ void func_002264A8(Owner *owner, Staff *self) {
     if (kind == 0x25) {
         self->unk3740.v = D_00517630[0];
         self->unk3750.v = D_00517640[0];
-        self->unk2C0 = *func_00343410(owner->model, D_00517650[0]);
+        self->unk2C0 = *motion_bone_matrix(owner->model, D_00517650[0]);
         func_00224180(func_00226200, self);
         return;
     }
     if (kind == 0x22 || kind == 0x23 || kind == 0x24) {
-        if (!func_00249F10(&self->model)) {
+        if (!window_exists(&self->model)) {
             self->model = AutoModel_Alloc(0x123, 10);
         }
         if (self->count != 0) {
@@ -220,7 +221,7 @@ void func_002264A8(Owner *owner, Staff *self) {
             {
                 void *packet = func_002240D8(1);
 
-                func_00224138(packet, func_0034BE40(D_00517660[0]));
+                func_00224138(packet, texture_find(D_00517660[0]));
             }
             func_00224180(func_00226200, self);
             func_00224158(func_002240D8(1), 0x42, 0x48);
@@ -284,9 +285,9 @@ void func_002264A8(Owner *owner, Staff *self) {
                         continue;
                     }
                     if (kind == 0x22) {
-                        base = func_00343410(owner->model, D_00517680[0]);
+                        base = motion_bone_matrix(owner->model, D_00517680[0]);
                     } else if (kind == 0x23) {
-                        base = func_00343410(owner->model, D_00517690[0]);
+                        base = motion_bone_matrix(owner->model, D_00517690[0]);
                     } else {
                         base = 0;
                         if (kind == 0x24) {
@@ -295,20 +296,20 @@ void func_002264A8(Owner *owner, Staff *self) {
                     }
                     self->unk2C0 = *base;
                     mat_identity(&place);
-                    ((s128 *) &place)[3] = vec_set(x, y, low_float(pcpyud_a0(func_0020BE98(D_005176B0[0], D_005176C0[0], vec_set(0.0f, 0.0f, -0.6f, 0.0f)))) + depth, 1.0f);
+                    ((s128 *) &place)[3] = vec_set(x, y, low_float(pcpyud_a0(dvt_send_read_value(D_005176B0[0], D_005176C0[0], vec_set(0.0f, 0.0f, -0.6f, 0.0f)))) + depth, 1.0f);
                     depth -= 0.010f;
                     x += low_float(prot3w(func_0023A6A0(self->text[i]))) * 0.03125f * D_0053538C;
                     if (kind == 0x22) {
                         mat_set_scale(&scale, D_00535378);
-                        func_001C93B8(&turn, D_003F0510[0]);
+                        mat_from_angles(&turn, D_003F0510[0]);
                         ((s128 *) &turn)[3] = D_003F0500[0];
                     } else if (kind == 0x23) {
                         mat_set_scale(&scale, D_0053537C);
-                        func_001C93B8(&turn, D_003F0540[0]);
+                        mat_from_angles(&turn, D_003F0540[0]);
                         ((s128 *) &turn)[3] = D_003F0530[0];
                     } else if (kind == 0x24) {
                         mat_set_scale(&scale, D_00535380);
-                        func_001C93B8(&turn, self->unk3760);
+                        mat_from_angles(&turn, self->unk3760);
                         ((s128 *) &turn)[3] = D_003F0560[0];
                     }
                     wide = turn;

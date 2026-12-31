@@ -65,38 +65,38 @@ s32 puts(const char *);
 s32 sprintf(char *, const char *, ...);
 void func_001986A8(void);
 void func_0019F960(void);
-s128 func_0020BE98(s128, s128, s128);
-void func_00223480(const char *, ...);
+s128 dvt_send_read_value(s128, s128, s128);
+void debug_printf(const char *, ...);
 void *func_00224510(u32);
-s128 func_00228CB8(s32, s32);
+s128 pixels_to_window(s32, s32);
 void func_00229B80(Radar *, s32, s128);
-void func_0022A108(Radar *);
-void func_0022A660(void *);
-void func_0022C4F8(void);
+void saru_radar_destroy(Radar *);
+void saru_radar_create(void *);
+void saru_radar_send_close(void);
 void func_00238510(void);
-void func_00238590(Handle);
-void func_002463F8(void);
-void func_002467C8(s32);
-s32 func_00249F10(Handle);
-Radar *func_00249FA0(Handle, const void *, s32, const void *);
-void func_0024A138(Handle *);
-s32 func_0024B140(Handle *, void *, s128, s32, s32);
+void window_close(Handle);
+void mecha_info_make(void);
+void mecha_info_send_close(s32);
+s32 window_exists(Handle);
+Radar *win_memory_checked(Handle, const void *, s32, const void *);
+void window_clear(Handle *);
+s32 win_message_id(Handle *, void *, s128, s32, s32);
 void func_0026A3F8(Handle, s32);
 void func_0026A4C0(Handle, u16, u16, u16, u16);
-void func_0026A560(Handle, s128);
+void sprite_window_set_color(Handle, s128);
 void func_0026A5B0(Handle, s128, s32);
 void func_0026AA20(Handle, s128);
 void func_0026ABF8(Handle, s128);
-Handle func_0026AC68(const void *, u16, u16, u16, u16);
-Handle func_0026B108(void *);
-void func_0026B328(Handle);
+Handle sprite_window_make(const void *, u16, u16, u16, u16);
+Handle sprite_window_make_picture(void *);
+void window_kill(Handle);
 s128 func_0026B370(Handle);
-void func_0026B3B8(Handle, s128);
+void sprite_window_set_place(Handle, s128);
 void func_0026B408(Handle, s128);
 void func_0026B508(Handle);
 void func_0026B578(Handle, s128);
 void func_0026B5F8(Handle, s128);
-void func_0026B630(Handle, f32);
+void sprite_window_set_depth(Handle, f32);
 void func_0026BA18(Handle, s128);
 extern u8 D_0046A930[], D_00517BE0[], D_00517C38[], D_00517C48[], D_00517DE0[], D_00517F10[], D_00535420[];
 extern const char D_00517C20[], D_00517CA0[], D_00517CB0[], D_00535438[];
@@ -112,12 +112,12 @@ extern f32 D_00535428, D_0053542C, D_00535430;
 s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
     f32 line = 0.0f;
 
-    switch (func_0024B140(&window, D_0046A930, message, kind, 13)) {
+    switch (win_message_id(&window, D_0046A930, message, kind, 13)) {
     case 2: {
         Radar *self;
 
         WinSetGroupName(&window, D_00517BD0[0].v);
-        self = func_00249FA0(WinAllocLocalMem(window, sizeof(Radar)), D_00535420, 0x25B, D_00517BE0);
+        self = win_memory_checked(WinAllocLocalMem(window, sizeof(Radar)), D_00535420, 0x25B, D_00517BE0);
         self->time = 0;
         self->unk4 = 0.0f;
         self->mode = 0;
@@ -128,7 +128,7 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
 
         self->time++;
         self->unk4 += 1.0f;
-        if (func_00249F10(self->title) && self->mode == 0) {
+        if (window_exists(self->title) && self->mode == 0) {
             if ((self->time & 15) == 0) {
                 if ((self->time & 32) == 0) {
                     func_0026AA20(self->title, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
@@ -136,17 +136,17 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
                     func_0026AA20(self->title, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                 }
             }
-            func_0026B408(self->title, func_0020BE98(D_00517C00[0].v, D_00517C10[0].v, func_0026B370(self->title)));
+            func_0026B408(self->title, dvt_send_read_value(D_00517C00[0].v, D_00517C10[0].v, func_0026B370(self->title)));
         }
         switch (self->step) {
         case 1:
-            func_0022A108(self);
+            saru_radar_destroy(self);
             break;
         case 2:
-            func_0022A660(self);
+            saru_radar_create(self);
             break;
         }
-        func_00223480(D_00517C20, self->time, self->unk4);
+        debug_printf(D_00517C20, self->time, self->unk4);
         break;
     }
     case 3: {
@@ -155,74 +155,74 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
         s32 i, j, k;
 
         if (self->step == 1) {
-            func_0022C4F8();
+            saru_radar_send_close();
         }
         func_001986A8();
-        func_002467C8(1);
+        mecha_info_send_close(1);
         self->step = 1;
         self->count = 0;
         self->state = 0;
         self->size = vec_set(0.0f, 0.005f, 0.0f, 0.0f);
         self->speed = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         self->unk40 = vec_set(1.0f, 1.0f, 1.0f, 255.0f);
-        self->title = func_0026AC68(D_00517C38, 0, 0, 0x80, 0x20);
+        self->title = sprite_window_make(D_00517C38, 0, 0, 0x80, 0x20);
         if (self->mode == 0) {
             func_0026ABF8(self->title, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
-            func_0026B3B8(self->title, func_00228CB8(0x168, 0x18));
+            sprite_window_set_place(self->title, pixels_to_window(0x168, 0x18));
         }
         if (self->mode == 1) {
-            func_0026A560(self->title, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+            sprite_window_set_color(self->title, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         }
-        self->unkA0 = func_0026B108(func_00224510(0x20));
-        func_0026B3B8(self->unkA0, vec_set(0.09f, 0.29f, 0.0f, 0.0f));
+        self->unkA0 = sprite_window_make_picture(func_00224510(0x20));
+        sprite_window_set_place(self->unkA0, vec_set(0.09f, 0.29f, 0.0f, 0.0f));
         func_0026B578(self->unkA0, vec_set(1.3333333f, 0.9166666f, 0.0f, 0.0f));
-        func_0026A560(self->unkA0, vec_set(128.0f, 128.0f, 128.0f, 60.0f));
-        self->unkB0 = func_0026B108(func_00224510(0x22));
-        func_0026B3B8(self->unkB0, vec_set(0.09f, 0.36f, 0.0f, 0.0f));
+        sprite_window_set_color(self->unkA0, vec_set(128.0f, 128.0f, 128.0f, 60.0f));
+        self->unkB0 = sprite_window_make_picture(func_00224510(0x22));
+        sprite_window_set_place(self->unkB0, vec_set(0.09f, 0.36f, 0.0f, 0.0f));
         func_0026B578(self->unkB0, vec_set(1.3333333f, 1.3333333f, 0.0f, 0.0f));
         func_0026A3F8(self->unkB0, 1);
-        func_0026A560(self->unkB0, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
-        func_0026A560(self->unkA0, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+        sprite_window_set_color(self->unkB0, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+        sprite_window_set_color(self->unkA0, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         func_0026A5B0(self->unkB0, vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
         func_0026A5B0(self->unkA0, vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
-        self->rows[0] = func_0026AC68(D_00517C48, 0, 0, 0x80, 0x18);
-        self->rows[2] = func_0026AC68(D_00517C48, 0, 0x18, 0x80, 0x18);
-        self->rows[1] = func_0026AC68(D_00517C48, 0, 0x30, 0x80, 0x18);
-        self->rows[3] = func_0026AC68(D_00517C48, 0, 0x48, 0x80, 0x18);
+        self->rows[0] = sprite_window_make(D_00517C48, 0, 0, 0x80, 0x18);
+        self->rows[2] = sprite_window_make(D_00517C48, 0, 0x18, 0x80, 0x18);
+        self->rows[1] = sprite_window_make(D_00517C48, 0, 0x30, 0x80, 0x18);
+        self->rows[3] = sprite_window_make(D_00517C48, 0, 0x48, 0x80, 0x18);
         func_0026B508(self->rows[0]);
         func_0026B508(self->rows[1]);
         func_0026B508(self->rows[2]);
         func_0026B508(self->rows[3]);
-        func_0026B630(self->rows[0], 1160.0f);
-        func_0026B630(self->rows[1], 1160.0f);
-        func_0026B630(self->rows[2], 1160.0f);
-        func_0026B630(self->rows[3], 1160.0f);
+        sprite_window_set_depth(self->rows[0], 1160.0f);
+        sprite_window_set_depth(self->rows[1], 1160.0f);
+        sprite_window_set_depth(self->rows[2], 1160.0f);
+        sprite_window_set_depth(self->rows[3], 1160.0f);
         if (self->mode == 0) {
-            func_0026B3B8(self->rows[0], vec_set(-1.0f, D_0053542C - D_00535428, 0.0f, 0.0f));
-            func_0026B3B8(self->rows[1], vec_set(-1.0f, D_0053542C - D_00535428, 0.0f, 0.0f));
-            func_0026B3B8(self->rows[2], vec_set(-1.0f, D_0053542C + D_00535428, 0.0f, 0.0f));
-            func_0026B3B8(self->rows[3], vec_set(-1.0f, D_0053542C + D_00535428, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[0], vec_set(-1.0f, D_0053542C - D_00535428, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[1], vec_set(-1.0f, D_0053542C - D_00535428, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[2], vec_set(-1.0f, D_0053542C + D_00535428, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[3], vec_set(-1.0f, D_0053542C + D_00535428, 0.0f, 0.0f));
             func_0026ABF8(self->rows[0], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             func_0026ABF8(self->rows[1], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             func_0026ABF8(self->rows[2], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             func_0026ABF8(self->rows[3], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
-            func_0026B408(self->rows[0], func_00228CB8(0x20, 0x80));
-            func_0026B408(self->rows[1], func_00228CB8(0x150, 0x80));
-            func_0026B408(self->rows[2], func_00228CB8(0x20, 0xE8));
-            func_0026B408(self->rows[3], func_00228CB8(0x150, 0xE8));
+            func_0026B408(self->rows[0], pixels_to_window(0x20, 0x80));
+            func_0026B408(self->rows[1], pixels_to_window(0x150, 0x80));
+            func_0026B408(self->rows[2], pixels_to_window(0x20, 0xE8));
+            func_0026B408(self->rows[3], pixels_to_window(0x150, 0xE8));
             for (k = 0; k < 4; k++) {
-                Handle mark = func_0026B108(func_00224510(0x6B));
+                Handle mark = sprite_window_make_picture(func_00224510(0x6B));
 
                 self->marks[k] = mark;
                 func_0026ABF8(self->marks[k], vec_set(0.0f, 0.0f, 0.0f, 0.0f));
-                func_0026A560(self->marks[k], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
+                sprite_window_set_color(self->marks[k], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                 func_0026AA20(self->marks[k], vec_set(128.0f, 128.0f, 128.0f, 128.0f));
-                func_0026B630(self->marks[k], 1200.0f);
+                sprite_window_set_depth(self->marks[k], 1200.0f);
             }
-            func_0026B3B8(self->marks[0], func_00228CB8(0x28, 0x90));
-            func_0026B3B8(self->marks[1], func_00228CB8(0x158, 0x90));
-            func_0026B3B8(self->marks[2], func_00228CB8(0x28, 0xF8));
-            func_0026B3B8(self->marks[3], func_00228CB8(0x158, 0xF8));
+            sprite_window_set_place(self->marks[0], pixels_to_window(0x28, 0x90));
+            sprite_window_set_place(self->marks[1], pixels_to_window(0x158, 0x90));
+            sprite_window_set_place(self->marks[2], pixels_to_window(0x28, 0xF8));
+            sprite_window_set_place(self->marks[3], pixels_to_window(0x158, 0xF8));
         } else if (self->mode == 1) {
             VecUnion size, way;
             f32 y;
@@ -237,18 +237,18 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
             func_0026B5F8(self->rows[1], way.v);
             func_0026B5F8(self->rows[2], way.v);
             func_0026B5F8(self->rows[3], way.v);
-            func_0026B3B8(self->rows[0], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[0], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             func_0026B408(self->rows[0], vec_set(D_00535430, 0.30410713f, 0.0f, 0.0f));
             func_0026BA18(self->rows[0], D_00517C60[0].v);
-            func_0026B3B8(self->rows[1], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[1], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             func_0026B408(self->rows[1], vec_set(D_00535430, 0.42440472f, 0.0f, 0.0f));
             line = 0.42440472f;
             func_0026BA18(self->rows[1], D_00517C70[0].v);
-            func_0026B3B8(self->rows[2], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[2], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             y = 0.5447023f;
             func_0026B408(self->rows[2], vec_set(D_00535430, y, 0.0f, 0.0f));
             func_0026BA18(self->rows[2], D_00517C80[0].v);
-            func_0026B3B8(self->rows[3], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
+            sprite_window_set_place(self->rows[3], vec_set(D_00535430, -0.1f, 0.0f, 0.0f));
             y = 0.66499991f;
             func_0026B408(self->rows[3], vec_set(D_00535430, y, 0.0f, 0.0f));
             func_0026BA18(self->rows[3], D_00517C90[0].v);
@@ -340,28 +340,28 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
                 f32 step = j;
 
                 if (j < count) {
-                    cell = self->cells[i][j] = func_0026AC68(D_00517C38, 0, 0x38, 0x18, 0x18);
+                    cell = self->cells[i][j] = sprite_window_make(D_00517C38, 0, 0x38, 0x18, 0x18);
                 } else {
-                    cell = self->cells[i][j] = func_0026AC68(D_00517C38, 0x18, 0x38, 0x18, 0x18);
+                    cell = self->cells[i][j] = sprite_window_make(D_00517C38, 0x18, 0x38, 0x18, 0x18);
                 }
-                func_0026B3B8(cell, vec_set(1.2f, 1.2f, 0.0f, 0.0f));
+                sprite_window_set_place(cell, vec_set(1.2f, 1.2f, 0.0f, 0.0f));
                 func_0026B578(cell, vec_set(3.0f, 3.0f, 0.0f, 0.0f));
-                func_0026A560(cell, vec_set(250.0f, 250.0f, 250.0f, 0.0f));
-                func_0026B630(cell, step * 4.0f + 1180.0f);
+                sprite_window_set_color(cell, vec_set(250.0f, 250.0f, 250.0f, 0.0f));
+                sprite_window_set_depth(cell, step * 4.0f + 1180.0f);
                 if (self->mode == 0) {
                     func_0026ABF8(cell, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                 }
             }
         }
-        self->face = func_0026AC68(D_00517DE0, 0, 0, 0x30, 0x30);
+        self->face = sprite_window_make(D_00517DE0, 0, 0, 0x30, 0x30);
         func_0026B508(self->face);
-        func_0026B630(self->face, 10.0f);
+        sprite_window_set_depth(self->face, 10.0f);
         if (self->mode == 0) {
-            func_0026B3B8(self->face, vec_set(1.2f, 0.15f, 0.0f, 0.0f));
-            func_0026B408(self->face, func_00228CB8(0x18, 0x14));
+            sprite_window_set_place(self->face, vec_set(1.2f, 0.15f, 0.0f, 0.0f));
+            func_0026B408(self->face, pixels_to_window(0x18, 0x14));
             func_0026ABF8(self->face, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         } else if (self->mode == 1) {
-            func_0026B3B8(self->face, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+            sprite_window_set_place(self->face, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
             func_0026B408(self->face, vec_set(0.89999992f, 0.65999f, 0.0f, 0.0f));
             func_0026B578(self->face, vec_set(1.19999993f, 1.19999993f, 0.0f, 0.0f));
             func_0026BA18(self->face, D_00517DF0[0].v);
@@ -399,47 +399,47 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
             Handle weapon;
 
             if (vec_equal(self->gadget, D_00517E00[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0, 0x60, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0, 0x60, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E10[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0, 0xA8, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0, 0xA8, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E20[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0, 0x78, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0, 0x78, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E30[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0, 0x90, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0, 0x90, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E40[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0, 0xC0, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0, 0xC0, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E50[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0x18, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0x18, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E60[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0x48, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0x48, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E70[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E80[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0, 0xD8, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0, 0xD8, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517E90[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0x30, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0x30, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517EA0[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0xD8, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0xD8, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517EB0[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0x78, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0x78, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517EC0[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0xC0, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0xC0, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517ED0[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0x90, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0x90, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517EE0[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0xA8, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0xA8, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517EF0[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0x60, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0x60, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517F00[0].v)) {
-                weapon = func_0026AC68(D_00517F10, 0, 0x28, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517F10, 0, 0x28, 0x80, 0x18);
             } else if (vec_equal(self->gadget, D_00517F20[0].v)) {
-                weapon = func_0026AC68(D_00517C48, 0, 0, 1, 1);
+                weapon = sprite_window_make(D_00517C48, 0, 0, 1, 1);
             } else {
-                weapon = func_0026AC68(D_00517C48, 0x80, 0, 0x80, 0x18);
+                weapon = sprite_window_make(D_00517C48, 0x80, 0, 0x80, 0x18);
             }
             self->weapon = weapon;
         }
-        func_0026B3B8(self->weapon, vec_set(0.725f, -0.1f, 0.0f, 0.0f));
+        sprite_window_set_place(self->weapon, vec_set(0.725f, -0.1f, 0.0f, 0.0f));
         if (self->mode == 0) {
             func_0026B408(self->weapon, vec_set(0.845f, 0.31f, 0.0f, 0.0f));
         } else if (self->mode == 1) {
@@ -448,7 +448,7 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
         }
         func_0026B508(self->weapon);
         self->unk660 = 0;
-        func_0024A138(&self->text);
+        window_clear(&self->text);
         break;
     }
     case 4: {
@@ -460,24 +460,24 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
         }
         self->step = 2;
         if (self->mode == 0) {
-            func_002463F8();
+            mecha_info_make();
         }
-        func_0026B328(self->title);
-        func_0026B328(self->unkA0);
-        func_0026B328(self->unkB0);
-        func_0026B328(self->rows[0]);
-        func_0026B328(self->rows[1]);
-        func_0026B328(self->rows[2]);
-        func_0026B328(self->rows[3]);
+        window_kill(self->title);
+        window_kill(self->unkA0);
+        window_kill(self->unkB0);
+        window_kill(self->rows[0]);
+        window_kill(self->rows[1]);
+        window_kill(self->rows[2]);
+        window_kill(self->rows[3]);
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 5; j++) {
-                func_0026B328(self->cells[i][j]);
+                window_kill(self->cells[i][j]);
             }
         }
-        func_0026B328(self->face);
-        func_0026B328(self->weapon);
+        window_kill(self->face);
+        window_kill(self->weapon);
         for (j = 0; j < 4; j++) {
-            func_0026B328(self->marks[j]);
+            window_kill(self->marks[j]);
         }
         func_00238510();
         if (self->mode == 0) {
@@ -522,8 +522,8 @@ s32 WinProcSaruRadar(Handle window, s128 message, s32 kind, s128 value) {
     case 12: {
         Radar *self = WinGetLocalMem(window);
 
-        if (func_00249F10(self->text)) {
-            func_00238590(self->text);
+        if (window_exists(self->text)) {
+            window_close(self->text);
             func_00229B80(self, self->unk660, value);
         }
         break;

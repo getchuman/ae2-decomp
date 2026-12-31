@@ -6,7 +6,7 @@
 #include "gs_packet.h"
 
 /*
- * What func_0035A068 and func_0035A5A0 have in common: both write the strips of a model to the packet for the vector
+ * What func_0035A068 and smd_draw have in common: both write the strips of a model to the packet for the vector
  * unit. The names are guesses.
  */
 
@@ -52,10 +52,10 @@ typedef struct {
     Material *materials;
 } Shape;
 
-GsEntry *func_001C8570(void);
-void func_001C8658(GsEntry *, s32);
-s32 func_001C8DF8(s32);
-void func_0034D3E0(s32);
+GsEntry *packet_open(void);
+void packet_close(GsEntry *, s32);
+s32 vu1_program_use(s32);
+void texture_use(s32);
 void func_00359E90(s128 *);
 
 /* Entry points of the program for the vector unit. */

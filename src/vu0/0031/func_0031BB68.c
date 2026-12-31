@@ -58,7 +58,7 @@ typedef struct {
     Side sides[2];
 } Game;
 
-f32 func_001A2C40(f32); /* the cosine */
+f32 float_cos(f32); /* the cosine */
 s32 func_002DF0B8(s128, s128, s128, f32);
 f32 func_0031B928(s32, s32);
 f32 func_0031B9D8(s32, s32);
@@ -73,15 +73,15 @@ extern Game *D_00535C38;
 /* Two macros, an inference: inline functions with a pointer or a number give other registers.
    The point beside a runner, as far from the middle as they are wide, in the given direction. */
 #define EDGE_OF(i, angle) \
-    vec_set(D_004D9EC8[i]->body.position.f[0] + (D_004D9EC8[i]->player.shape->radius - 0.5f) * func_001A2C40(angle), \
+    vec_set(D_004D9EC8[i]->body.position.f[0] + (D_004D9EC8[i]->player.shape->radius - 0.5f) * float_cos(angle), \
             D_004D9EC8[i]->body.position.f[1] + D_004D9EC8[i]->player.shape->radius, \
-            D_004D9EC8[i]->body.position.f[2] + (D_004D9EC8[i]->player.shape->radius - 0.5f) * func_001A2C40((angle) - 1.5707963f), 1.0f)
+            D_004D9EC8[i]->body.position.f[2] + (D_004D9EC8[i]->player.shape->radius - 0.5f) * float_cos((angle) - 1.5707963f), 1.0f)
 
 /* The same through three separate stores. The edge is named by an expression here: a pointer to it would be another register. */
 #define SET_EDGE(edge, angle) \
-    edge.f[0] = body->position.f[0] + reach * func_001A2C40(angle); \
+    edge.f[0] = body->position.f[0] + reach * float_cos(angle); \
     edge.f[1] = body->position.f[1] + radius; \
-    edge.f[2] = body->position.f[2] + reach * func_001A2C40((angle) - 1.5707963f)
+    edge.f[2] = body->position.f[2] + reach * float_cos((angle) - 1.5707963f)
 
 /* Works out once per frame who stands between whom in the football game: for each pair of players, for each player and the three points of both goals,
    and for the two who are in control. A bit stands for a player. */

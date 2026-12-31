@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001A3BC0(s32, s32);
+void heap_free(s32, s32);
 extern s32 D_0053479C;
 extern s32 D_00536570;
 extern s32 D_00536574;
@@ -11,6 +11,6 @@ void func_001E1400(void) {
     temp_v0 = D_00536574 - 1;
     D_00536574 = temp_v0;
     if (temp_v0 == 0) {
-        func_001A3BC0(D_00536570, D_0053479C);
+        heap_free(D_00536570, D_0053479C);
     }
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 s32 func_002080D0(s32, f32, f32);
 
 s32 func_00207F30(s32 arg0, s128 arg1) {
@@ -18,7 +18,7 @@ s32 func_00207F30(s32 arg0, s128 arg1) {
             var_f12 = 1.5707963f;
         }
     } else {
-        var_f12 = func_001A2D50(temp_f21 / temp_v1);
+        var_f12 = float_atan(temp_f21 / temp_v1);
         if (temp_v1 < 0.0f) {
             if (0.0f > temp_f21) {
                 var_f0 = -3.1415926f;

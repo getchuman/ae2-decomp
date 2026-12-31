@@ -1,8 +1,8 @@
 #include "common.h"
+#include "game.h"
 
-void func_002812C0(s128, s128, s128, f32);
+void effect_make_turned(s128, s128, s128, f32);
 
-extern s32 D_003B211C[];
 extern s128 D_00502060[];
 extern s128 D_00502070[];
 extern s128 D_00502080[];
@@ -11,9 +11,9 @@ extern s128 D_00502090[];
 void func_001C6A58(s128 arg0, s32 kind, f32 size) {
     s128 name;
 
-    if (D_003B211C[0] == 0x6F) {
+    if (D_003B20A0.map == 0x6F) {
         kind = 9;
-    } else if (D_003B211C[0] == 0x6E || D_003B211C[0] == 0x70) {
+    } else if (D_003B20A0.map == 0x6E || D_003B20A0.map == 0x70) {
         kind = 1;
     }
     if (kind == 6 || kind == 0xA) {
@@ -28,5 +28,5 @@ void func_001C6A58(s128 arg0, s32 kind, f32 size) {
         name = D_00502090[0];
         size *= 0.3f;
     }
-    func_002812C0(name, arg0, 0, size);
+    effect_make_turned(name, arg0, 0, size);
 }

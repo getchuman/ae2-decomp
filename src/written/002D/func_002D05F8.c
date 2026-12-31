@@ -37,19 +37,19 @@ typedef struct {
 } Packet;
 
 /* matching device: the first parameter is a pointer; as a 64-bit number its register is not set in one group with the call before it. */
-void func_00189E58(s64, s32);
-f32 func_001A2C40(f32);
-void func_001C9108(s128 *, f32);
-void func_001C9178(s128 *, f32);
-s128 func_0020BE98(s128, s128, s128);
+void sprite_list_add_model(s64, s32);
+f32 float_cos(f32);
+void mat_turn_x(s128 *, f32);
+void mat_turn_y(s128 *, f32);
+s128 dvt_send_read_value(s128, s128, s128);
 void func_00301360(Self *, s32);
 f32 func_00301588(Self *);
 f32 func_00301590(Self *);
 void func_003015C0(Self *, s128, s32, s32, s32, f32);
 void func_003332F0(f32, f32, s32, s32);
-void func_00342D70(Packet *);
-s32 func_00342F38(s128);
-s32 func_003480D0(s128);
+void motion_pose(Packet *);
+s32 motion_find(s128);
+s32 model_find(s128);
 
 extern s128 D_00520180[], D_00520190[];
 
@@ -60,10 +60,10 @@ extern s128 D_00520180[], D_00520190[];
 #define WORLD ((s128 *) 0x700032D0)
 
 static inline f32 sine(f32 angle) {
-    return func_001A2C40(angle);
+    return float_cos(angle);
 }
 static inline f32 cosine(f32 angle) {
-    return func_001A2C40(angle - 1.5707963f);
+    return float_cos(angle - 1.5707963f);
 }
 
 /* The matrix that moves by a vector */
@@ -92,12 +92,12 @@ s32 func_002D05F8(Self *self) {
         break;
     case 3:
     case 4: {
-        s128 at = func_0020BE98(D_00520180[0], D_00520190[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+        s128 at = dvt_send_read_value(D_00520180[0], D_00520190[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
 
         func_003332F0(low_float(at), low_float(prot3w(at)), 3, 0x100);
         place_at(PLACE, state->pos);
-        func_001C9178(TURN, state->turn.f[0]);
-        func_001C9108(LOCAL, 0.3490658f);
+        mat_turn_y(TURN, state->turn.f[0]);
+        mat_turn_x(LOCAL, 0.3490658f);
         mat_mul(TURN, LOCAL, TURN);
         mat_mul(PLACE, PLACE, TURN);
         if (!(state->time & 2)) {
@@ -116,17 +116,17 @@ s32 func_002D05F8(Self *self) {
 
                 place_at(LOCAL, vec_set(side * state->turn.f[2], 0.0f, ahead * state->turn.f[2], 1.0f));
                 mat_scale(LOCAL, LOCAL, vec_set(low_float(state->slots[i].scale) * 5.0f, low_float(prot3w(state->slots[i].scale)) * 5.0f, low_float(state->slots[i].scale) * 5.0f, 1.0f));
-                func_001C9178(TURN, 6.2831851f / self->state->count * n);
+                mat_turn_y(TURN, 6.2831851f / self->state->count * n);
                 mat_mul(LOCAL, LOCAL, TURN);
                 mat_mul(WORLD, PLACE, LOCAL);
                 mat_copy(&packet, WORLD);
                 n++;
-                packet.model = func_003480D0(state->slots[i].model);
-                packet.texture = func_00342F38(state->slots[i].texture);
+                packet.model = model_find(state->slots[i].model);
+                packet.texture = motion_find(state->slots[i].texture);
                 packet.size = state->slots[i].size;
                 packet.flags = 7;
-                func_00342D70(&packet);
-                func_00189E58((s32) &packet, 2);
+                motion_pose(&packet);
+                sprite_list_add_model((s32) &packet, 2);
             }
         }
         break;

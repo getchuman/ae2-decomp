@@ -6,16 +6,16 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
+#include "game.h"
+Sprite *sprite_new(s32);
 s128 func_0019B5B0(s32);
 f32 func_0019B638(s32);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
-s32 func_0034BE98(s32);
+s32 texture_find_text(s32);
 
 typedef struct { char *name; u16 x, y, w, h; } Picture;
 typedef struct { s32 kind; f32 y; s32 enabled; } Row;
 
-extern f32 D_003B2164[];
 extern Picture D_003EC280[];
 
 static inline void set_blend(Sprite *s, s64 blend) {
@@ -62,10 +62,10 @@ void func_001BE8F8(s32 arg0, Row *rows, s32 arg2, f32 fparg0, f32 fparg1) {
             opacity = opacity * 0x1.666666p-2f;
         }
         texture = &D_003EC280[rows[i].kind];
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 0x10;
-        sprite->unkC = func_0034BE98((s32) texture->name);
+        sprite->unkC = texture_find_text((s32) texture->name);
         set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, opacity));
         set_blend(sprite, 0x44);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.0f, 0.0f, 0.0f);
@@ -78,7 +78,7 @@ void func_001BE8F8(s32 arg0, Row *rows, s32 arg2, f32 fparg0, f32 fparg1) {
     } else {
         cursor = D_0054A8D0.time;
     }
-    position = vec_set(0x1.eb851ep-2f - (D_003B2164[0] * 0x1.47ae14p-3f), D_0054A8D0.unk28 + temp_f23 + 0x1.47ae14p-4f, 0.0f, 0.0f);
+    position = vec_set(0x1.eb851ep-2f - (D_003B20A0.width_ratio * 0x1.47ae14p-3f), D_0054A8D0.unk28 + temp_f23 + 0x1.47ae14p-4f, 0.0f, 0.0f);
     temp_s0 = vec_set(1.0f, 1.0f, 0.0f, 0.0f);
     temp_f20 = func_0019B638(cursor);
     func_00224820(position, temp_s0, 7, 0xA, temp_f20, func_0019B5B0(cursor), 1);

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-void func_00221A20(s32, s32);
+void memory_clear(s32, s32);
 s32 func_00221A48(s128, s128);
 void func_00221D88(s32, s32);
 void func_00222B10(s32, s128);
@@ -40,7 +40,7 @@ void func_00255498(s32 arg0) {
     s128 tmp26;
     s32 tmp60;
 
-    func_00221A20(arg0, 0x2200);
+    memory_clear(arg0, 0x2200);
     M2C_MEMBER(arg0_, s128 *, 0) = (s128) (M2C_MEMBER((void *)D_0051B390, VecUnion *, 0).v);
     M2C_MEMBER(arg0_, s32 *, 0x10) = 0;
     tmp26_8 = M2C_MEMBER((void *)D_0051B3A0, VecUnion *, 0).v;

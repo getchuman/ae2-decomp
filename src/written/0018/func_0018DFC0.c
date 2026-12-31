@@ -1,7 +1,7 @@
 #include "script_stack.h"
 
 void func_001841A8(s32, s32);
-s32 func_001DA650(s128);
+s32 object_find(s128);
 s32 func_001DA6F8(s32);
 s32 func_001DA978(s32);
 
@@ -49,7 +49,7 @@ void func_0018DFC0(s32 type, s32 value) {
 
     switch (type) {
     case 0:
-        target0 = func_001DA6F8(func_001DA650(D_004F8D50.q));
+        target0 = func_001DA6F8(object_find(D_004F8D50.q));
         script_begin();
         if (value) {
             script_push(vec_set(26.93f, 14.79f, -78.86f, 1.0f));
@@ -63,7 +63,7 @@ void func_0018DFC0(s32 type, s32 value) {
         script_end();
         break;
     case 1:
-        target1 = func_001DA6F8(func_001DA650(D_004F8D60.q));
+        target1 = func_001DA6F8(object_find(D_004F8D60.q));
         script_begin();
         script_push(vec_words(1, 0, 0, 0));
         switch (value) {
@@ -115,7 +115,7 @@ void func_0018DFC0(s32 type, s32 value) {
         break;
     case 3:
     case 4:
-        receiver = func_001DA6F8(func_001DA650(D_004F8EB0.q));
+        receiver = func_001DA6F8(object_find(D_004F8EB0.q));
         script_begin();
         script_push(vec_words(type, value * 6, 0, 0));
         object = func_001DA978(receiver);
@@ -123,7 +123,7 @@ void func_0018DFC0(s32 type, s32 value) {
         script_end();
         break;
     case 5:
-        receiver = func_001DA6F8(func_001DA650(D_004F8EC0.q));
+        receiver = func_001DA6F8(object_find(D_004F8EC0.q));
         script_begin();
         script_push(vec_words(type, value, 0, 0));
         object = func_001DA978(receiver);
@@ -131,7 +131,7 @@ void func_0018DFC0(s32 type, s32 value) {
         script_end();
         break;
     case 2:
-        receiver = func_001DA6F8(func_001DA650(D_004F8ED0.q));
+        receiver = func_001DA6F8(object_find(D_004F8ED0.q));
         script_begin();
         script_push(vec_words(1, 0, 0, 0));
         switch (value) {
@@ -163,7 +163,7 @@ void func_0018DFC0(s32 type, s32 value) {
         script_end();
         break;
     case 6:
-        receiver = func_001DA6F8(func_001DA650(D_004F8F60.q));
+        receiver = func_001DA6F8(object_find(D_004F8F60.q));
         script_begin();
         script_push(vec_words(type, value * 6, 0, 0));
         object = func_001DA978(receiver);
@@ -171,7 +171,7 @@ void func_0018DFC0(s32 type, s32 value) {
         script_end();
         break;
     case 7:
-        receiver = func_001DA6F8(func_001DA650(D_004F8F70.q));
+        receiver = func_001DA6F8(object_find(D_004F8F70.q));
         script_begin();
         script_push(vec_words(type, value, 0, 0));
         object = func_001DA978(receiver);
@@ -179,7 +179,7 @@ void func_0018DFC0(s32 type, s32 value) {
         script_end();
         break;
     case 8:
-        receiver = func_001DA6F8(func_001DA650(D_004F8F80.q));
+        receiver = func_001DA6F8(object_find(D_004F8F80.q));
         script_begin();
         script_push(vec_words(type, value * 6, 0, 0));
         object = func_001DA978(receiver);

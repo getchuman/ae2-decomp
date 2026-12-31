@@ -53,9 +53,9 @@ typedef struct {
     s32 first;
 } Order;
 
-s32 func_00281290(s128, s128);
-s32 func_002812C0(s128, s128, s128, f32);
-s32 func_002816E0(s32, s128 *, s128 *, s32, s128);
+s32 effect_make(s128, s128);
+s32 effect_make_turned(s128, s128, s128, f32);
+s32 effect_follow(s32, s128 *, s128 *, s32, s128);
 s32 func_002DDF08(Thing *, Thing *, s128 *, s128 *, s128, s128, f32);
 void func_002DE768(Thing *, s128, f32);
 void func_002F9FF0(s32);
@@ -114,8 +114,8 @@ void func_002DB5C0(Thing *self) {
                 func_002F9FF0(1);
                 thing->unkB8 |= 0x20000000;
                 if (self->unk98 >= 2.0f) {
-                    func_002812C0(D_005209A0[0], self->unk1A0, self->unk180.q, 0.0f);
-                    func_002816E0(func_00281290(D_005209B0[0], 0), &self->unk1A0, &self->unk180.q, 0, 0);
+                    effect_make_turned(D_005209A0[0], self->unk1A0, self->unk180.q, 0.0f);
+                    effect_follow(effect_make(D_005209B0[0], 0), &self->unk1A0, &self->unk180.q, 0, 0);
                 }
             }
             return;

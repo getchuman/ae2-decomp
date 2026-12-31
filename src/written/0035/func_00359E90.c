@@ -1,7 +1,7 @@
 #include "gs_packet.h"
 
-GsEntry *func_001C8570(void);
-void func_001C8658(GsEntry *, int);
+GsEntry *packet_open(void);
+void packet_close(GsEntry *, int);
 extern s128 D_003DD300[];
 extern s128 D_003DD3C0[];
 
@@ -27,7 +27,7 @@ void func_00359E90(s128 *source) {
     __asm__ volatile("lqc2 $vf29,%0" : : "m"(D_003DD300[16]));
     __asm__ volatile("lqc2 $vf30,%0" : : "m"(D_003DD300[17]));
 
-    p = func_001C8570();
+    p = packet_open();
     p[-1].h[0] = 7;
     p[-1].b[3] = 0x10;
     p[-1].b[15] = 0x6C;
@@ -41,5 +41,5 @@ void func_00359E90(s128 *source) {
     p[6].q = 0;
     p[6].b[15] = 0x14;
     p[6].h[6] = 4;
-    func_001C8658(p + 7, 3);
+    packet_close(p + 7, 3);
 }

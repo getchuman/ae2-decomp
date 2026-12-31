@@ -4,15 +4,16 @@
 #include "float_minmax.h"
 #include "vu0.h"
 #include "globals/D_0048E300.h"
+#include "game.h"
 
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 void func_0020C308(s32, s32);
 void func_00222BC8(s32, s32);
-s64 func_00223290(void);
+s64 random_int_positive(void);
 s128 func_0024F548(s128);
 void func_00250C88(s32);
 void func_00251170(s32);
-s32 func_002812C0(s128, s128, s128, f32);
+s32 effect_make_turned(s128, s128, s128, f32);
 
 extern M2C_UNK D_003EE4F0[];
 extern s128 D_0051B2A0;
@@ -43,24 +44,24 @@ void func_00254830(s32 arg0, s32 arg1) {
         if (!(vec_x(vec_distance(M2C_MEMBER(position, s128 *, 0), ((Slots *)arg0)->positions[i])) < 5.0f)) {
             goto advance;
         }
-        func_002812C0(D_0051B2A0, func_0024F548(((Slots *)arg0)->positions[i]), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
+        effect_make_turned(D_0051B2A0, func_0024F548(((Slots *)arg0)->positions[i]), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
         ((Slots *)arg0)->states[i] = 0U;
         func_00222BC8(M2C_MEMBER((arg0 + entryOffset), s32 *, 4), 0);
-        func_001B79C0(0x23);
-        func_001B79C0(0x13);
-        if (((s32) (func_00223290() & 1)) != 0) {
-            func_001B79C0(0x1053);
+        sound_play(0x23);
+        sound_play(0x13);
+        if (((s32) (random_int_positive() & 1)) != 0) {
+            sound_play(0x1053);
         } else {
-            func_001B79C0(0x1054);
+            sound_play(0x1054);
         }
         /* Retail tests the frame parity but plays the same cue either way. */
-        if (!(M2C_MEMBER(&D_003B20A0, s32 *, 0x44) & 1)) {
+        if (!((s32) D_003B20A0.frame & 1)) {
             goto block_9;
         }
-        func_001B79C0(0x1141);
+        sound_play(0x1141);
         goto block_10;
     block_9:
-        func_001B79C0(0x1141);
+        sound_play(0x1141);
     block_10:
         remaining = 0;
         func_00250C88(arg0);
@@ -74,9 +75,9 @@ void func_00254830(s32 arg0, s32 arg1) {
         if (remaining != 0) {
             goto block_14;
         }
-        func_001B79C0(8);
-        func_001B79C0(9);
-        func_001B79C0(0x38);
+        sound_play(8);
+        sound_play(9);
+        sound_play(0x38);
     block_14:
         if (D_0048E300.unk36280 == 1) {
             goto block_16;
@@ -86,7 +87,7 @@ void func_00254830(s32 arg0, s32 arg1) {
         if (remaining != D_0048E300.unk36280) {
             goto block_19;
         }
-        func_001B79C0(0x26);
+        sound_play(0x26);
     block_19:
         if (remaining != 0) {
             goto advance;

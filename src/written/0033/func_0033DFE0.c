@@ -4,10 +4,10 @@
 
 #include "vu0.h"
 #include "float_minmax.h"
-f32 func_001A2C40(f32);
-s32 func_001DA650(s128);
+f32 float_cos(f32);
+s32 object_find(s128);
 s32 func_001DA6F8(s32);
-s128 func_001DA888(s32);
+s128 object_position(s32);
 s128 func_00335FB0(s32);
 
 /* The names are guesses. */
@@ -56,10 +56,10 @@ s32 func_0033DFE0(s32 arg0, s32 task, s32 work) {
         }
         M2C_MEMBER(work, f32 *, 0x3DC) += 0.03f;
         M2C_MEMBER(work, f32 *, 0x3DC) = float_mod(M2C_MEMBER(work, f32 *, 0x3DC) + 0.03f, 1.5707963f);
-        M2C_MEMBER(work, f32 *, 0x3D8) = func_001A2C40(M2C_MEMBER(work, f32 *, 0x3DC) - 1.5707963f) * 0.02f;
-        target = func_001DA6F8(func_001DA650(D_004DE740[M2C_MEMBER(work, s32 *, 0x3C0)].target.q));
+        M2C_MEMBER(work, f32 *, 0x3D8) = float_cos(M2C_MEMBER(work, f32 *, 0x3DC) - 1.5707963f) * 0.02f;
+        target = func_001DA6F8(object_find(D_004DE740[M2C_MEMBER(work, s32 *, 0x3C0)].target.q));
         mat_identity((void *)0x70003210);
-        M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = vec_add(func_001DA888(target), vec_with_y((s128) 0, 10.0f));
+        M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = vec_add(object_position(target), vec_with_y((s128) 0, 10.0f));
         projected = func_00335FB0(0x70003210);
         M2C_MEMBER(work, f32 *, 0x3D0) = low_float(projected);
         M2C_MEMBER(work, f32 *, 0x3D4) = low_float(prot3w(projected));

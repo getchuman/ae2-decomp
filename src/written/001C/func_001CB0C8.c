@@ -2,8 +2,8 @@
 #include "float_minmax.h"
 #include "gs_packet.h"
 
-GsEntry *func_001C87E8(s32);
-void func_001C8658(GsEntry *, s32);
+GsEntry *packet_open_direct(s32);
+void packet_close(GsEntry *, s32);
 
 /* Pixels from the middle of the screen to the units of the graphics chip: sixteenths, the middle at 2048. */
 static inline s16 to_fixed(f32 pixels) {
@@ -22,7 +22,7 @@ static inline GsEntry *put_corner(GsEntry *entry, f32 x, f32 y, s32 z, s64 reg) 
 /* Covers the middle 512 x 448 pixels of the screen with black; the argument (0 to 1) says how dark. The names are guesses. */
 void func_001CB0C8(f32 dark) {
     s32 alpha = int_min(dark * 128.0f, 128);
-    GsEntry *packet = func_001C87E8(0x13);
+    GsEntry *packet = packet_open_direct(0x13);
     GsEntry *entry = packet + 1;
 
     entry->l[0] = 0;
@@ -42,5 +42,5 @@ void func_001CB0C8(f32 dark) {
     entry = put_corner(entry, 256.0f, 224.0f, -1, 5);
     packet->l[0] = (entry - packet - 1) | 0x1000000000008000LL;
     packet->l[1] = 0xE;
-    func_001C8658(entry, 1);
+    packet_close(entry, 1);
 }

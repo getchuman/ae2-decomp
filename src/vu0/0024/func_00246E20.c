@@ -28,10 +28,10 @@ typedef struct {
     s128 unk4E0;
 } Menu;
 s128 func_0020BF90(s128, s128, s128);
-s32 func_00249F10(Handle *);
-s128 func_0024C608(Handle *);
+s32 window_exists(Handle *);
+s128 window_rect(Handle *);
 void func_0026AA20(void *, s128);
-void func_0026B3B8(Handle, s128);
+void sprite_window_set_place(Handle, s128);
 void func_0026B578(Handle *, s128);
 void func_003332F0(f32, f32, s32, s32);
 extern ScriptValue D_0051A2F0, D_0051A300, D_0051A310;
@@ -39,13 +39,13 @@ extern ScriptValue D_0051A2F0, D_0051A300, D_0051A310;
 void func_00246E20(Menu *self) {
     Vector pos;
 
-    if (!func_00249F10(&self->box)) {
+    if (!window_exists(&self->box)) {
         return;
     }
     if (self->unk9C != 0) {
         self->unk4C4 = self->unk4C0;
     }
-    pos.v = func_0024C608(&self->box);
+    pos.v = window_rect(&self->box);
     pos.f[0] += pos.f[2] * 0.5f;
     pos.f[1] += pos.f[3] * self->unk4C4;
     switch (self->kind) {
@@ -55,13 +55,13 @@ void func_00246E20(Menu *self) {
 
         way.q = func_0020BF90(self->unk4E0, D_0051A2F0.q, vec_set(0.135f, 0, 0, 0));
 
-        func_0026B3B8(self->left, vec_sub(pos.v, way.q));
-        func_0026B3B8(self->right, vec_add(pos.v, way.q));
+        sprite_window_set_place(self->left, vec_sub(pos.v, way.q));
+        sprite_window_set_place(self->right, vec_add(pos.v, way.q));
         break;
     }
     case 0x988:
-        func_0026B3B8(self->left, vec_set(0.5f, 0.5f, 0, 0));
-        func_0026B3B8(self->right, vec_set(0.5f, 0.7f, 0, 0));
+        sprite_window_set_place(self->left, vec_set(0.5f, 0.5f, 0, 0));
+        sprite_window_set_place(self->right, vec_set(0.5f, 0.7f, 0, 0));
         func_0026B578(&self->left, vec_set(1.3f, 1.3f, 0, 0));
         func_0026B578(&self->right, vec_set(1.3f, 1.3f, 0, 0));
         func_003332F0(0.75f, 0.9f, 3, 0x14);

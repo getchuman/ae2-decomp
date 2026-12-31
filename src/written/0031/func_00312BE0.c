@@ -16,8 +16,8 @@ typedef struct {
     s32 wDC[5];
     s32 wF0[8];
 } Item;
-void *func_001A39B8(s32, char *, s32);
-s128 func_001A41B0(char *);
+void *heap_alloc_end(s32, char *, s32);
+s128 name_from_text(char *);
 void func_001AD330(s32, s128, s32, s128 (*)(s32, s32));
 void func_00312DD8(s128, s32, s128);
 s32 func_003131D0(f32, f32);
@@ -28,7 +28,7 @@ void func_00318518(void);
 void func_00318C00(void);
 void func_0031C7B0(s32);
 void func_0031C9D8(void);
-s32 func_00394048(char *, char *, ...);
+s32 sprintf(char *, char *, ...);
 extern s32 D_004D9EC8[];
 extern char D_005241C0[], D_005241D0[], D_005241E0[], D_005241F0[];
 extern s32 D_00534618;
@@ -41,10 +41,10 @@ void func_00312BE0(void) {
     s32 i;
     char text[0x80];
 
-    D_00535BF8 = (s32) func_001A39B8(0x4780, D_005241C0, D_00534618);
+    D_00535BF8 = (s32) heap_alloc_end(0x4780, D_005241C0, D_00534618);
     for (i = 0; i < 0xB; i++) {
-        func_00394048(text, D_005241D0, i);
-        func_00312DD8(func_001A41B0(text), 0, 0);
+        sprintf(text, D_005241D0, i);
+        func_00312DD8(name_from_text(text), 0, 0);
     }
     func_00313228();
     for (i = 0; i < 0xB; i++) {
@@ -62,12 +62,12 @@ void func_00312BE0(void) {
     func_0031C7B0(M2C_FIELD(D_00535C38, s32 *, 0x1C));
     func_0031C9D8();
     func_00318518();
-    D_00535BFC = func_001A39B8(0x220, D_005241E0, D_00534618);
+    D_00535BFC = heap_alloc_end(0x220, D_005241E0, D_00534618);
     for (i = 0; i < 2; i++) {
         Item *item;
 
-        func_00394048(text, D_005241F0, i);
-        name = func_001A41B0(text);
+        sprintf(text, D_005241F0, i);
+        name = name_from_text(text);
         D_00535BFC[i].name = name;
         func_001AD330((s32) &D_00535BFC[i].name, D_00535BFC[i].name, (s32) &D_00535BFC[i], func_00313BB8);
         item = (Item *) (i * sizeof(Item) + (s32) D_00535BFC);

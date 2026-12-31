@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001C88A0();
+void packet_call_normal();
 void func_001C88C0();
 void func_00364E00();
 
@@ -58,5 +58,5 @@ void func_00364F88(void) {
         var_a0_8_5_6_4_4_2_2 = var_s0_4_6_9_9;
         var_s2_7_8_9_6_3_4_9_9 += 0x40;
     } while (var_s1_2_9_7_6_3_5_8_7_7_3 <= 0x8FFF);
-    func_001C88A0(var_s0_4_6_9_9);
+    packet_call_normal(var_s0_4_6_9_9);
 }

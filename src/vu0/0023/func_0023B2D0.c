@@ -30,15 +30,15 @@ typedef struct {
 
 s32 func_00223FE0(s32);
 void func_0026A710(void *);
-void func_001B7250(s32);
+void sound_set_stereo(s32);
 void func_0026A918(Handle *, s32, s128);
-void func_0026A560(void *, s128);
+void sprite_window_set_color(void *, s128);
 void func_0023B270(s32);
-s32 func_001B7170(s32);
-void func_001B7350(s32);
-void func_001B72D8(s32);
-void func_001B9010(s32);
-void func_001B8998(s32);
+s32 sound_step_to_level(s32);
+void sound_banks_set_volume(s32);
+void channels_set_volume(s32);
+void pcm_set_volume(s32);
+void voice_stream_set_volume(s32);
 void func_0023B238(s32, s32);
 
 /* Changes the setting on the chosen line of the options menu with left and right, then passes on the two levels. */
@@ -121,7 +121,7 @@ void func_0023B2D0(Options *self) {
             shown = self->flag[3] == 1 ? self->unk940 : self->unk950;
             func_0026A710(&shown);
             changed = 1;
-            func_001B7250(D_003E0660.unk43);
+            sound_set_stereo(D_003E0660.unk43);
         }
         break;
     }
@@ -133,7 +133,7 @@ void func_0023B2D0(Options *self) {
             self->unkB64 = old - (old > 0);
             if (old != self->unkB64) {
                 func_0026A918(&self->unk9B0, 4, vec_set(1.4f, 1.4f, 0.0f, 0.0f));
-                func_0026A560(&self->unk9B0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+                sprite_window_set_color(&self->unk9B0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
                 changed = 1;
             }
             break;
@@ -144,7 +144,7 @@ void func_0023B2D0(Options *self) {
             self->unkB64 = old + (old < 10);
             if (old != self->unkB64) {
                 func_0026A918(&self->unk9D0, 4, vec_set(1.4f, 1.4f, 0.0f, 0.0f));
-                func_0026A560(&self->unk9D0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+                sprite_window_set_color(&self->unk9D0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
                 changed = 1;
             }
             break;
@@ -159,7 +159,7 @@ void func_0023B2D0(Options *self) {
             self->unkB65 = old - (old > 0);
             if (old != self->unkB65) {
                 func_0026A918(&self->unk9C0, 4, vec_set(1.4f, 1.4f, 0.0f, 0.0f));
-                func_0026A560(&self->unk9C0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+                sprite_window_set_color(&self->unk9C0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
                 changed = 1;
             }
         } else if (right == 1 || (right >= 16 && right % 3 == 0)) {
@@ -168,7 +168,7 @@ void func_0023B2D0(Options *self) {
             self->unkB65 = old + (old < 10);
             if (old != self->unkB65) {
                 func_0026A918(&self->unk9E0, 4, vec_set(1.4f, 1.4f, 0.0f, 0.0f));
-                func_0026A560(&self->unk9E0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+                sprite_window_set_color(&self->unk9E0, vec_set(255.0f, 255.0f, 255.0f, 255.0f));
                 changed = 1;
             }
         }
@@ -196,10 +196,10 @@ void func_0023B2D0(Options *self) {
     case 10:
         break;
     }
-    func_001B7350(func_001B7170(self->unkB65));
-    func_001B72D8(func_001B7170(self->unkB64));
-    func_001B9010(self->unkB64);
-    func_001B8998(self->unkB65);
+    sound_banks_set_volume(sound_step_to_level(self->unkB65));
+    channels_set_volume(sound_step_to_level(self->unkB64));
+    pcm_set_volume(self->unkB64);
+    voice_stream_set_volume(self->unkB65);
     if (changed) {
         func_0023B238((s32)self, 3);
     }

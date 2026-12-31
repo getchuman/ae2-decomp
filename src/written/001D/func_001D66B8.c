@@ -1,7 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 
-s32 func_003480D0(s128);
+s32 model_find(s128);
 
 extern const s128 D_00504CF0, D_00504D00, D_00504D10, D_00504D20;
 
@@ -13,7 +13,7 @@ s32 func_001D66B8(s32 mask, s32 *dest) {
 
     for (i = 0; i < 4; i++) {
         if ((mask >> i) & 1) {
-            *dest++ = func_003480D0(names[i]);
+            *dest++ = model_find(names[i]);
             count++;
         }
     }

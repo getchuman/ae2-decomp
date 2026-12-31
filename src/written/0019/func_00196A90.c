@@ -5,6 +5,7 @@
 #include "float_minmax.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
 typedef struct {
     u32 width, height, b, c;
@@ -98,10 +99,9 @@ typedef struct {
     s32 opacity;
 } Blend; /* size 0x10 */
 
-Sprite *func_0018A3F8(s32);
-s128 func_00228CB8(s32, s32);
-void func_0024B318(Handle, s128, s128);
-extern f32 D_003B2164[];
+Sprite *sprite_new(s32);
+s128 pixels_to_window(s32, s32);
+void win_post(Handle, s128, s128);
 extern Blend D_003DCCF0[];
 extern VecUnion D_003DCD40[];
 extern VecUnion D_003DCDE0[];
@@ -115,9 +115,9 @@ void func_00194B30(s128, s128, s128, s32, s32);
 void func_001954D8(Letter *, Window *);
 void func_00197150(Window *, Letter *, s32);
 s32 func_002243B0(s128, s128, s32, s32);
-s32 func_00249F10(Handle *);
-s128 func_0024C678(Handle);
-s32 func_0034BE98(char *);
+s32 window_exists(Handle *);
+s128 window_inner_rect(Handle);
+s32 texture_find_text(char *);
 s32 WinGetPriority(Handle *);
 extern VecUnion D_003DCE80;
 extern Text D_003DCEE0[];
@@ -153,7 +153,7 @@ void func_00196A90(Window *self) {
     if (state->flags & 0x20000) {
         s32 across = func_00194770(name);
         s32 down = func_00194798(name);
-        s32 texture = func_0034BE98(D_004F9B68);
+        s32 texture = texture_find_text(D_004F9B68);
 
         func_00194B30(vec_set(self->x, self->y - 0.022321428f, (across * 24 + 24.0f) * 0.001953125f, (down * 13 + 20.0f) * 2.0f * 0.0022321428f),
                       vec_set(80.0f, 80.0f, 80.0f, self->alpha * 64.0f), vec_set(255.0f, 255.0f, 255.0f, self->alpha * 128.0f), texture, self->layer);
@@ -174,10 +174,10 @@ void func_00196A90(Window *self) {
             }
             x = self->x + letter->x * letter->scale * ((Clock *) &D_003B20A0)->scale + (letter->unk40[0] + letter->unk40[2]);
             y = self->y + letter->y * letter->scale + (letter->unk40[1] + letter->unk40[3]);
-            if (func_00249F10(&self->object)) {
+            if (window_exists(&self->object)) {
                 VecUnion at;
 
-                at.v = func_0024C678(self->object);
+                at.v = window_inner_rect(self->object);
                 x += at.f[0];
                 y += at.f[1];
             }
@@ -209,7 +209,7 @@ void func_00196A90(Window *self) {
             }
         }
         if (D_003E0660.plain || letter->code.b[0] != 1) {
-            if (func_00249F10(&self->object) == 1) {
+            if (window_exists(&self->object) == 1) {
                 func_00197150(self, letter, WinGetPriority(&self->object) + 10);
             } else {
                 func_00197150(self, letter, letter->layer);
@@ -250,7 +250,7 @@ void func_00197150(Window *self, Letter *letter, s32 depth) {
     if (letter->unkC5 == 0) {
         return;
     }
-    x = left + letter->x * letter->scale * D_003B2164[0] + (letter->unk40[0] + letter->unk40[2]);
+    x = left + letter->x * letter->scale * D_003B20A0.width_ratio + (letter->unk40[0] + letter->unk40[2]);
     y = top + letter->y * letter->scale + (letter->unk40[1] + letter->unk40[3]);
     wide = width * 0.001953125f * letter->scale;
     high = height / 2 * 2.0f * 0.0022321428f * letter->scale;
@@ -284,7 +284,7 @@ void func_00197150(Window *self, Letter *letter, s32 depth) {
     if (down >= 0x400) {
         height -= down - 0x3FF;
     }
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = depth;
     sprite->unkC = image_at(text, letter->code.b[1]);
@@ -336,19 +336,19 @@ void func_00197150(Window *self, Letter *letter, s32 depth) {
     sprite->unk82 = v;
     sprite->unk84 = width * 16 - 8;
     sprite->unk86 = height * 16 - 8;
-    if (func_00249F10(&self->object)) {
+    if (window_exists(&self->object)) {
         shade.w[0] = (s32) sprite;
-        func_0024B318(self->object, D_004F9B80.v, shade.v);
+        win_post(self->object, D_004F9B80.v, shade.v);
     }
-    if (func_00249F10(&self->object) == 0) {
+    if (window_exists(&self->object) == 0) {
         return;
     }
     if (color == 0 || color == 7 || color == 9) {
         return;
     }
-    shadow = func_0018A3F8(0);
+    shadow = sprite_new(0);
     *(SpriteWords *) shadow = *(SpriteWords *) sprite;
     shadow->unk8 = depth - 4;
-    ((VecUnion *) &shadow->unk10)->v = vec_add(((VecUnion *) &shadow->unk10)->v, func_00228CB8(2, 2));
+    ((VecUnion *) &shadow->unk10)->v = vec_add(((VecUnion *) &shadow->unk10)->v, pixels_to_window(2, 2));
     set_colors(shadow, vec_set(0.0f, 0.0f, 0.0f, 128.0f));
 }

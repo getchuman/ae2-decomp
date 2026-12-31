@@ -1,16 +1,17 @@
 #include "script_stack.h"
+#include "game.h"
 
-void func_00381D40(void *, void *);
-void func_00381698(void *, s32);
-void func_00382030(void *);
-double func_0038FF90(s32);
-void func_00381B50(void *, double);
-void func_003820D8(void *, s32);
-void func_00382D60(void *, s32, s32);
-void func_00381510(void *, s32);
-void func_00381C20(void *, void *);
-double func_003818F8(void *, s32);
-s32 func_00390048(double);
+void lua_getglobal(void *, void *);
+void lua_type(void *, s32);
+void lua_newtable(void *);
+double litodp(s32);
+void lua_pushnumber(void *, double);
+void lua_settable(void *, s32);
+void lua_call(void *, s32, s32);
+void lua_settop(void *, s32);
+void lua_pushstring(void *, void *);
+double lua_tonumber(void *, s32);
+s32 dptoli(double);
 
 s32 func_001B66A8(void **vm, s128 name) {
     s32 result;
@@ -18,23 +19,23 @@ s32 func_001B66A8(void **vm, s128 name) {
     /* The script call reserves space for up to 16 arguments. */
     s32 capacity = 16;
     s128 values[capacity];
-    s32 count = D_003B20A0.secondary->top - D_003B20A0.secondary->saved[D_003B20A0.secondary->depth - 1];
+    s32 count = D_003B20A0.script2->top - D_003B20A0.script2->saved[D_003B20A0.script2->depth - 1];
     s32 i;
 
-    func_00381D40(*vm, &key);
-    func_00381698(*vm, 1);
-    func_00382030(*vm);
+    lua_getglobal(*vm, &key);
+    lua_type(*vm, 1);
+    lua_newtable(*vm);
     for (i = 0; i < count; i++) {
         s128 *p = &values[i];
         void *state = *vm;
 
-        *p = D_003B20A0.secondary->stack[i + D_003B20A0.secondary->saved[D_003B20A0.secondary->depth - 1]];
-        func_00381B50(state, func_0038FF90(i));
-        func_00381C20(*vm, p);
-        func_003820D8(*vm, 2);
+        *p = D_003B20A0.script2->stack[i + D_003B20A0.script2->saved[D_003B20A0.script2->depth - 1]];
+        lua_pushnumber(state, litodp(i));
+        lua_pushstring(*vm, p);
+        lua_settable(*vm, 2);
     }
-    func_00382D60(*vm, 1, 1);
-    result = func_00390048(func_003818F8(*vm, 1));
-    func_00381510(*vm, -2);
+    lua_call(*vm, 1, 1);
+    result = dptoli(lua_tonumber(*vm, 1));
+    lua_settop(*vm, -2);
     return result;
 }

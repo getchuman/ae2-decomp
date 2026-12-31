@@ -21,7 +21,7 @@ extern s32 _sceFsIobSemaMK(void);
 extern s32 WaitSema(s32);
 extern s32 SignalSema(s32);
 extern s32 sceSifCallRpc(ClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
-extern void func_003A0358(void);
+extern void _sceFs_Rcv_Intr(void);
 extern void func_003A0838(void);
 
 extern ClientData D_00617F40;
@@ -49,7 +49,7 @@ s32 sceFsInit(void) {
     q->a = 0;
     q->b = 0;
     DIntr();
-    sceSifAddCmdHandler(0x80000011, func_003A0358, D_00617F80);
+    sceSifAddCmdHandler(0x80000011, _sceFs_Rcv_Intr, D_00617F80);
     sceSifAddCmdHandler(0x80000013, func_003A0838, q);
     EIntr();
     while (1) {

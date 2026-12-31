@@ -18,7 +18,7 @@ extern char D_005295E8[];
 extern char D_00529608[];
 
 void scePrintf(const char *fmt, ...);
-void func_0036D710(void);
+void cmd_sem_init(void);
 s32 PollSema(s32 sema);
 s32 SignalSema(s32 sema);
 s32 func_0036DEE8(s32 mode);
@@ -42,7 +42,7 @@ s32 sceCdDiskReady(s32 mode)
     if (D_004E0ED0 > 0) {
         scePrintf(D_005295D8);
     }
-    func_0036D710();
+    cmd_sem_init();
     if (D_004E0EEC != PollSema(D_004E0EEC)) {
         return 6;
     }

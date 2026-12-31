@@ -40,11 +40,11 @@ typedef struct {
 s32 func_00221A40(void);
 s128 func_0024DE10(void *, s32);
 s128 func_0024F5C8(s128);
-Matrix *func_00343410(s32, s128);
+Matrix *motion_bone_matrix(s32, s128);
 s32 func_0025E5F8(void);
-f32 func_001A2C40(f32);
-void func_001C91E8(void *, f32);
-void func_001C93B8(void *, s128);
+f32 float_cos(f32);
+void mat_turn_z(void *, f32);
+void mat_from_angles(void *, s128);
 extern World D_0048E300;
 extern s128 D_0048D2F0[4];
 extern VecUnion D_0048D330;
@@ -82,7 +82,7 @@ static inline void set_turn(Matrix *to, Matrix *from) {
 
 /* The matrix of the bone with this name */
 static inline Matrix *find_bone(Body *body, s128 *name) {
-    return func_00343410(body->unk40, *name);
+    return motion_bone_matrix(body->unk40, *name);
 }
 
 /* Whether the kind is one of two. The name is a guess. */
@@ -141,7 +141,7 @@ void func_00251448(Body *body, World *self) {
         a.v = vec_negate(self->sides[index].pieces[1].v);
         b.v = self->sides[index].pieces[2].v;
         D_0048D330.f[1] = angle_wrap(angle_zx(a.f[0], a.f[1]) - angle_zx(b.f[0], b.f[1])) - 1.5707963f;
-        func_001C93B8(&m1, D_0048D330.v);
+        mat_from_angles(&m1, D_0048D330.v);
         set_turn(bone, &m1);
     }
     {
@@ -151,7 +151,7 @@ void func_00251448(Body *body, World *self) {
         a.v = vec_negate(self->sides[index].pieces[0].v);
         b.v = self->sides[index].pieces[1].v;
         D_0048D340.f[1] = angle_wrap(angle_zx(a.f[0], a.f[1]) - angle_zx(b.f[0], b.f[1])) + 3.1415926f;
-        func_001C93B8(&m2, D_0048D340.v);
+        mat_from_angles(&m2, D_0048D340.v);
         set_turn(bone, &m2);
     }
     {
@@ -161,7 +161,7 @@ void func_00251448(Body *body, World *self) {
         a.v = self->sides[index].pieces[3].v;
         b.v = vec_negate(self->sides[index].pieces[2].v);
         D_0048D350.f[1] = angle_wrap(angle_zx(a.f[0], a.f[1]) - angle_zx(b.f[0], b.f[1])) + 1.5707963f;
-        func_001C93B8(&m3, D_0048D350.v);
+        mat_from_angles(&m3, D_0048D350.v);
         set_turn(bone, &m3);
     }
     {
@@ -171,7 +171,7 @@ void func_00251448(Body *body, World *self) {
         a.v = self->sides[index].pieces[4].v;
         b.v = vec_negate(self->sides[index].pieces[3].v);
         D_0048D360.f[1] = angle_wrap(angle_zx(a.f[0], a.f[1]) - angle_zx(b.f[0], b.f[1])) + 3.1415926f;
-        func_001C93B8(&m4, D_0048D360.v);
+        mat_from_angles(&m4, D_0048D360.v);
         set_turn(bone, &m4);
     }
     if (D_003EE4F0.unk130 == 0xE2A82) {
@@ -179,34 +179,34 @@ void func_00251448(Body *body, World *self) {
             f32 time = func_0025E5F8();
             Matrix *bone = find_bone(body, &D_0051B100[0]);
 
-            D_0048D390.f[1] = func_001A2C40(time * 0.1f - 1.5707963f) * 0.8f + 3.1415926f;
+            D_0048D390.f[1] = float_cos(time * 0.1f - 1.5707963f) * 0.8f + 3.1415926f;
             mat_identity(&m5);
-            func_001C93B8(&m5, D_0048D390.v);
+            mat_from_angles(&m5, D_0048D390.v);
             set_turn(bone, &m5);
         }
         {
             f32 time = func_0025E5F8();
             Matrix *bone = find_bone(body, &D_0051B110[0]);
 
-            D_0048D3A0.f[2] = func_001A2C40(time * 0.2f - 1.5707963f) * 0.5f + 1.3f;
+            D_0048D3A0.f[2] = float_cos(time * 0.2f - 1.5707963f) * 0.5f + 1.3f;
             mat_identity(&m6);
-            func_001C93B8(&m6, D_0048D3A0.v);
+            mat_from_angles(&m6, D_0048D3A0.v);
             set_turn(bone, &m6);
         }
         {
             f32 time = func_0025E5F8();
             Matrix *bone = find_bone(body, &D_0051B120[0]);
 
-            D_0048D3B0.f[2] = func_001A2C40(time * 0.14285714f - 1.5707963f) * 0.5f + 1.3f;
+            D_0048D3B0.f[2] = float_cos(time * 0.14285714f - 1.5707963f) * 0.5f + 1.3f;
             mat_identity(&m7);
-            func_001C93B8(&m7, D_0048D3B0.v);
+            mat_from_angles(&m7, D_0048D3B0.v);
             set_turn(bone, &m7);
         }
     }
     {
         Matrix *bone = find_bone(body, &D_0051B130[0]);
 
-        func_001C91E8(&m7, func_001A2C40(func_0025E5F8() * 13 * 0.015707962f - 1.5707963f) * 0.2f);
+        mat_turn_z(&m7, float_cos(func_0025E5F8() * 13 * 0.015707962f - 1.5707963f) * 0.2f);
         mat_mul(bone, bone, &m7);
     }
     D_00535684 += 13.0f;
@@ -226,14 +226,14 @@ void func_00251448(Body *body, World *self) {
                 goal = -0.4f;
             }
             self->sides[index].parts[k].bend += (goal - self->sides[index].parts[k].bend) * 0.058823526f;
-            func_001C91E8(&m5, self->sides[index].parts[k].bend);
+            mat_turn_z(&m5, self->sides[index].parts[k].bend);
             mat_mul(&m5, &m5, &m6);
             mat_mul(bone, bone, &m5);
         }
         names = D_0048D420;
         bone = find_bone(body, &names[side]);
         D_0048D440.f[0] = side == 0 ? -2.0f : 2.0f;
-        func_001C93B8(&m8, D_0048D440.v);
+        mat_from_angles(&m8, D_0048D440.v);
         mat_mul(bone, bone, &m8);
     }
 }

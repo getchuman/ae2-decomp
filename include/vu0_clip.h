@@ -41,10 +41,10 @@ typedef struct {
 #define PHYSICAL(p) (((u32) (p) << 4) >> 4)
 #define UNCACHED(p) (PHYSICAL(p) | 0x20000000)
 
-Entry *func_00352DE8(s32);
-s128 func_003534C0(s32);
-Triangles *func_0034A510(void);
-void func_0034A520(Triangles *);
+Entry *depth_list_get(s32);
+s128 depth_list_locked_texture(s32);
+Triangles *frame_memory_begin(void);
+void frame_memory_end(Triangles *);
 
 extern s128 D_003DD300[];
 extern s128 D_003DD3C0[];

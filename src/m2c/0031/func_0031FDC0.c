@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001B7AF0(s32);
+void sound_stop(s32);
 
 void func_0031FDC0(s32 arg0) {
     s32 temp_v0;
@@ -21,7 +21,7 @@ void func_0031FDC0(s32 arg0) {
                     M2C_FIELD(var_s0, s32 *, 0x18) = 0;
                     temp_s1 = M2C_FIELD(var_s0, void **, 0);
                     if (temp_v0 >= 0) {
-                        func_001B7AF0(temp_v0);
+                        sound_stop(temp_v0);
                     }
                     M2C_FIELD(var_s0, s32 *, 8) = -1;
                     if (M2C_FIELD(var_s0, s32 *, 0xC) > 0) {

@@ -27,7 +27,7 @@ typedef struct {
     s128 places[5];
 } World;
 
-Pressed *func_00223810(s32);
+Pressed *pad_data(s32);
 s128 func_0024F548(s128);
 void func_00259580(void *, void *, s32, f32, f32);
 void func_002595A8(void *, f32, f32);
@@ -47,16 +47,16 @@ void func_0025B3B0(Menu *self) {
     case 100:
         if (self->timer >= 6) {
             point.v = screen_point_any(func_0024F548(D_0048E300.places[self->index]));
-            if (func_00223810(0)->left == 1) {
+            if (pad_data(0)->left == 1) {
                 self->index -= self->index > 0;
-            } else if (func_00223810(0)->right == 1) {
+            } else if (pad_data(0)->right == 1) {
                 self->index += self->index < 4;
             }
-            if (func_00223810(0)->unk14 == 1) {
+            if (pad_data(0)->unk14 == 1) {
                 self->mode = 103;
                 func_00259580(self->cursor, D_0048D658, 2, 200.0f, 100.0f);
             }
-            if (func_00223810(0)->unk1C == 1) {
+            if (pad_data(0)->unk1C == 1) {
                 func_00259760(self, 0);
             }
         }
@@ -76,7 +76,7 @@ void func_0025B3B0(Menu *self) {
             self->mode = 100;
             break;
         }
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->timer = 0;
             self->mode = 100;
         }
@@ -91,10 +91,10 @@ void func_0025B3B0(Menu *self) {
         s32 left, right, up, down;
         VecUnion move;
 
-        left = func_00223810(0)->left;
-        right = func_00223810(0)->right;
-        up = func_00223810(0)->up;
-        down = func_00223810(0)->down;
+        left = pad_data(0)->left;
+        right = pad_data(0)->right;
+        up = pad_data(0)->up;
+        down = pad_data(0)->down;
         move.v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
         if (left == 1 || left > 10) {
             move.v = vec_add(move.v, vec_set(-step, 0.0f, 0.0f, 0.0f));
@@ -109,7 +109,7 @@ void func_0025B3B0(Menu *self) {
             move.v = vec_add(move.v, vec_set(0.0f, -step, 0.0f, 0.0f));
         }
         D_0048E300.places[self->index] = vec_add(*place, move.v);
-        if (func_00223810(0)->unk1C == 1) {
+        if (pad_data(0)->unk1C == 1) {
             self->timer = 0;
             self->mode = 103;
         }

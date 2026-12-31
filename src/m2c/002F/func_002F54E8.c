@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 void func_001941C0(s128, f32, f32);
 void func_00194930(s128, f32);
-extern s32 D_003B2104[];
 extern s128 D_004D6710[];
 extern s32 D_00535A80;
 
 s32 func_002F54E8(s32 arg0, s32 arg1) {
     s128 a, b;
 
-    if (D_003B2104[0] != 0) {
+    if (D_003B20A0.pause != 0) {
         return 0;
     }
     a = D_004D6710[M2C_FIELD(arg0, s32 *, 0x200)];

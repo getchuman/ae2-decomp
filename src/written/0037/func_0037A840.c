@@ -2,9 +2,9 @@
 
 int func_0037A840(Track *track)
 {
-    Voice *v = func_00378A08(0);
-    SoundState *state = func_00378A58();
-    u8 *event = func_00378AC8()->event;
+    Voice *v = snd_voice(0);
+    SoundState *state = snd_state();
+    u8 *event = snd_context()->event;
     int i = 0;
     u32 kind = 1;
     u32 clear = ~8u;

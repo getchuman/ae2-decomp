@@ -29,8 +29,8 @@ typedef union {
 
 extern Text D_003DCF04[];
 extern s128 D_004F9890;
-s32 func_00249F10(void *);
-void func_0024B240(void *, s128, s32, s128);
+s32 window_exists(void *);
+void WinPostMsg(void *, s128, s32, s128);
 
 void func_00195578(Window *w) {
     Line *lines = D_003DCF04[w->index].lines;
@@ -50,11 +50,11 @@ void func_00195578(Window *w) {
     height = lineHeight * 0.0022321428f;
     height *= 0.5f;
     w->y += (height + first + 0.0022321428f) * 2.0f;
-    if (func_00249F10(w->object)) {
+    if (window_exists(w->object)) {
         msg.w[0] = 0;
         msg.w[1] = 0;
         msg.w[2] = 41;
         msg.w[3] = 0;
-        func_0024B240(w->object, D_004F9890, 6, msg.q);
+        WinPostMsg(w->object, D_004F9890, 6, msg.q);
     }
 }

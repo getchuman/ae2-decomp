@@ -8,7 +8,7 @@ extern Table D_003E0668;
 extern u8 D_003E0758[];
 extern s32 func_002FB100(s32, s32);
 extern s32 func_002FB180(s32, s32, s32);
-extern void func_00392EC4(void *, s32, s32);
+extern void memset(void *, s32, s32);
 
 void func_001C6720(s32 populate) {
     s32 group, i, count, index;
@@ -23,6 +23,6 @@ void func_001C6720(s32 populate) {
             }
         }
     } else {
-        func_00392EC4(D_003E0758, 0, 400);
+        memset(D_003E0758, 0, 400);
     }
 }

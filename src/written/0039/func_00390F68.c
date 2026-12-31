@@ -13,8 +13,8 @@ typedef struct { s32 word; } __attribute__((packed)) PackedWord;
 
 extern char D_0052BA60[];
 extern char D_0052BA68[];
-s32 func_00394444(const char *, const char *);
-s32 func_0039472C(const char *);
+s32 strcmp(const char *, const char *);
+s32 strlen(const char *);
 u8 *func_00390210(u8 *, u32 *);
 u8 *func_00390258(u8 *, s32 *);
 
@@ -22,13 +22,13 @@ u8 *func_00390F68(s32 *frame, CieInfo *info) {
     u8 *p;
 
     info->augmentation = (char *)frame + 13 - frame[1];
-    if (func_00394444(info->augmentation, D_0052BA60) != 0 &&
-        func_00394444(info->augmentation, D_0052BA68) != 0 &&
+    if (strcmp(info->augmentation, D_0052BA60) != 0 &&
+        strcmp(info->augmentation, D_0052BA68) != 0 &&
         info->augmentation[0] != 'z') {
         return NULL;
     }
-    p = (u8 *)info->augmentation + func_0039472C(info->augmentation) + 1;
-    if (func_00394444(info->augmentation, D_0052BA68) == 0) {
+    p = (u8 *)info->augmentation + strlen(info->augmentation) + 1;
+    if (strcmp(info->augmentation, D_0052BA68) == 0) {
         info->eh = ((PackedWord *)p)->word;
         p += 4;
     } else {

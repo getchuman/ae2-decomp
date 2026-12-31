@@ -12,8 +12,8 @@ typedef struct {
     u8 unk4[0x8C];
 } Light;
 
-s32 func_0034BE98(s32);
-f32 func_001A2C40(f32); /* the cosine */
+s32 texture_find_text(s32);
+f32 float_cos(f32); /* the cosine */
 extern Corner *D_004D1180[];
 extern s32 D_004D1188[];
 extern char D_0051E1C8[], D_0051E1D8[], D_0051E1E8[], D_0051E1F8[];
@@ -24,10 +24,10 @@ extern Light D_005D6AD0[];
 void func_00281C30(void) {
     s32 i, j;
 
-    D_0053663C = func_0034BE98((s32) D_0051E1C8);
-    D_00536640 = func_0034BE98((s32) D_0051E1D8);
-    D_00536644 = func_0034BE98((s32) D_0051E1E8);
-    D_00536648 = func_0034BE98((s32) D_0051E1F8);
+    D_0053663C = texture_find_text((s32) D_0051E1C8);
+    D_00536640 = texture_find_text((s32) D_0051E1D8);
+    D_00536644 = texture_find_text((s32) D_0051E1E8);
+    D_00536648 = texture_find_text((s32) D_0051E1F8);
     for (j = 0; j < 2; j++) {
         Corner *points = D_004D1180[j];
         s32 count = D_004D1188[j];
@@ -38,8 +38,8 @@ void func_00281C30(void) {
         for (i = 1; i < count + 1; i++) {
             f32 number = i;
             f32 angle = number * 6.2831851f / (count - 1);
-            f32 x = func_001A2C40(angle) * 1.5f;
-            f32 y = func_001A2C40(angle - 1.5707963f);
+            f32 x = float_cos(angle) * 1.5f;
+            f32 y = float_cos(angle - 1.5707963f);
             f32 part = number / (count - 1);
 
             points[i].position = vec_set(x, y, 2.6f, 1.0f);

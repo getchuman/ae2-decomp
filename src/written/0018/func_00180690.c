@@ -27,8 +27,8 @@ typedef struct {
 #define CORNERS ((Corner *) 0x70001000)
 #define ENTRY(packet) ((GsEntry *) (packet))
 
-s32 func_0034A5C8(void);
-s128 func_003533D0(s32);
+s32 frame_memory_left(void);
+s128 depth_list_texture(s32);
 
 void func_001806E8(s128, f32, f32, Color, Color, s32, s32, s128 *, s32, s32);
 
@@ -79,16 +79,16 @@ static inline s64 line_tag(s64 bits, s64 count) {
    point to point, and flags has the way to draw for the graphics chip. */
 void func_001806E8(s128 position, f32 scale, f32 brightness, Color color, Color step, s32 flags, s32 blend, s128 *points, s32 count, s32 first) {
     s128 translation;
-    Entry *list = func_00352DE8(1);
+    Entry *list = depth_list_get(1);
     Triangles *packet;
     Corner *corners;
     s128 at, now, change;
     s32 i, extra, index;
 
-    if ((u32) func_0034A5C8() < count * 0x30 + 0x4000) {
+    if ((u32) frame_memory_left() < count * 0x30 + 0x4000) {
         return;
     }
-    packet = func_0034A510();
+    packet = frame_memory_begin();
     corners = CORNERS;
     now = vec_with_w(*(s128 *) &color, color.w * brightness);
     change = vec_with_w(*(s128 *) &step, step.w * brightness);
@@ -131,7 +131,7 @@ void func_001806E8(s128 position, f32 scale, f32 brightness, Color color, Color 
         __asm__ volatile("qmtc2 $0,$vf9");
         __asm__ volatile("sync");
         __asm__ volatile("vnop\n\tvcallms 0x0");
-        texture = func_003533D0(-1);
+        texture = depth_list_texture(-1);
         if (!vu0_wait()) {
             s32 found, size;
 
@@ -178,5 +178,5 @@ void func_001806E8(s128 position, f32 scale, f32 brightness, Color color, Color 
         at = next;
         now = later;
     }
-    func_0034A520(packet);
+    frame_memory_end(packet);
 }

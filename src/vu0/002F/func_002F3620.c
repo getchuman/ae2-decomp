@@ -3,10 +3,9 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE40(s128);
-
-extern f32 D_003B2164[];
+#include "game.h"
+Sprite *sprite_new(s32);
+s32 texture_find(s128);
 
 void func_002F3620(f32 fparg0, f32 fparg1, s128 arg0, f32 fparg2, f32 fparg3, f32 fparg4, s32 arg1) {
     s128 tmp67_9;
@@ -19,10 +18,10 @@ void func_002F3620(f32 fparg0, f32 fparg1, s128 arg0, f32 fparg2, f32 fparg3, f3
     s128 tmp20;
     Sprite *temp_v0;
     Sprite * temp_v0_3;
-    temp_v0_3 = func_0018A3F8(0);
+    temp_v0_3 = sprite_new(0);
     temp_v0_3->unk4 = 1;
     temp_v0_3->unk8 = arg1;
-    tmp21 = func_0034BE40(arg0_);
+    tmp21 = texture_find(arg0_);
     temp_v0_3->unkC = tmp21;
     set_colors(temp_v0_3, color_set(fparg2, fparg2, fparg2, fparg4));
     temp_v0_3->unk80 = 8;
@@ -31,7 +30,7 @@ void func_002F3620(f32 fparg0, f32 fparg1, s128 arg0, f32 fparg2, f32 fparg3, f3
     temp_v0_3->unk86 = 0x3F0;
     tmp20 = vec_set(fparg0, fparg1_, 0.0f, 0.0f);
     ((VecUnion *) &temp_v0_3->unk10)->v = tmp20;
-    tmp20 = vec_set((fparg3 * 0.072265625f) / D_003B2164[0], fparg3 * 0.08258928f, 0.0f, 0.0f);
+    tmp20 = vec_set((fparg3 * 0.072265625f) / D_003B20A0.width_ratio, fparg3 * 0.08258928f, 0.0f, 0.0f);
     ((VecUnion *) &temp_v0_3->unk30)->v = tmp20;
     tmp67_9 = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &temp_v0_3->unk50)->v = tmp67_9;

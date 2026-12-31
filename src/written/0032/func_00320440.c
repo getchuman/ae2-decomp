@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "script_stack.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -77,8 +78,8 @@ typedef struct {
     s32 unk148;
 } Show;
 
-f32 func_001A2C40(f32); /* the cosine */
-s32 func_001B79C0(s32);
+f32 float_cos(f32); /* the cosine */
+s32 sound_play(s32);
 s32 func_00317E98(void);
 s32 func_0031EE88(void);
 s32 func_0031F0A0(void);
@@ -106,7 +107,6 @@ s32 func_00324FC8(void);
 void func_00326738(s32, s128, s128, s128, s32);
 void *func_003268B8(s32, s128, s128, s128, s32);
 
-extern u32 D_003B20E4[];
 extern Runner *D_004D9EC8[];
 extern Show D_004DAFC0;
 extern s128 D_00524F00[], D_00524F10[], D_00524F20[], D_00525060[];
@@ -200,9 +200,9 @@ void func_00320440(s128 *name) {
                 if (now != before) {
                     S.swing = 0.0f;
                     if (now == 0) {
-                        func_001B79C0(7);
+                        sound_play(7);
                     } else {
-                        func_001B79C0(6);
+                        sound_play(6);
                     }
                 }
                 S.swing = float_min(S.swing + 0.3f, 3.1415926f);
@@ -218,8 +218,8 @@ void func_00320440(s128 *name) {
             break;
         }
         grow = S.beat * 0.02f;
-        swing = func_001A2C40(S.swing - 1.5707963f) * 0.03f;
-        light = func_001A2C40(S.swing - 1.5707963f) * 127.0f;
+        swing = float_cos(S.swing - 1.5707963f) * 0.03f;
+        light = float_cos(S.swing - 1.5707963f) * 127.0f;
         func_00324AC8(D_00535C38->minutes, 1, 1, vec_set(240 / 512.0f, 8 / 448.0f, grow + 24 / 512.0f, grow + 24 / 448.0f), WHITE);
         func_00326738(0x50, vec_set(266 / 512.0f, 8 / 448.0f, grow + 24 / 512.0f, grow + 24 / 448.0f), vec_words(0, 0, 32, 32), WHITE, 15);
         size = grow + swing;
@@ -243,7 +243,7 @@ void func_00320440(s128 *name) {
             switch (D_00535C38->prize) {
             case 0:
                 sprite = 0x6A;
-                m = (D_003B20E4[0] >> 1) % 36;
+                m = (D_003B20A0.frame >> 1) % 36;
                 n = m < 30 ? 0 : m - 30;
                 part = vec_words(six[n].x, six[n].y, 64, 64);
                 if (!S.unk148) {
@@ -252,7 +252,7 @@ void func_00320440(s128 *name) {
                 break;
             case 1:
                 sprite = 0x75;
-                part = vec_words(three[steps[(D_003B20E4[0] >> 2) & 7]].x, three[steps[(D_003B20E4[0] >> 2) & 7]].y, 64, 64);
+                part = vec_words(three[steps[(D_003B20A0.frame >> 2) & 7]].x, three[steps[(D_003B20A0.frame >> 2) & 7]].y, 64, 64);
                 if (!S.unk148) {
                     func_00326738(sprite, at, part, WHITE, 13);
                 }
@@ -264,37 +264,37 @@ void func_00320440(s128 *name) {
                 if (ball->held >= D_00535C38->limit / 2) {
                     speed = ball->held < D_00535C38->limit * 3 / 4 ? 5 : 9;
                 }
-                if ((D_003B20A0.unk44 & 7) == 0 && !D_003B20A0.unk64 && !func_0031EE88()) {
-                    func_001B79C0(0x2825);
+                if ((D_003B20A0.frame & 7) == 0 && !D_003B20A0.pause && !func_0031EE88()) {
+                    sound_play(0x2825);
                 }
                 if (D_00535A80->state == 0) {
-                    if (speed == 5 && ((D_003B20A0.unk44 / (10 - speed)) & 7) == 1 && !D_003B20A0.unk64 && !func_0031EE88()) {
-                        func_001B79C0(0x2826);
+                    if (speed == 5 && ((D_003B20A0.frame / (10 - speed)) & 7) == 1 && !D_003B20A0.pause && !func_0031EE88()) {
+                        sound_play(0x2826);
                     }
-                    if (speed == 9 && ((D_003B20A0.unk44 / (10 - speed)) & 7) == 1 && !D_003B20A0.unk64 && !func_0031EE88()) {
-                        func_001B79C0(0x2827);
+                    if (speed == 9 && ((D_003B20A0.frame / (10 - speed)) & 7) == 1 && !D_003B20A0.pause && !func_0031EE88()) {
+                        sound_play(0x2827);
                     }
                 }
                 sprite = 0x69;
-                part = vec_words(back[(D_003B20A0.unk44 / (10 - speed)) & 7].x, back[(D_003B20A0.unk44 / (10 - speed)) & 7].y, 64, 64);
+                part = vec_words(back[(D_003B20A0.frame / (10 - speed)) & 7].x, back[(D_003B20A0.frame / (10 - speed)) & 7].y, 64, 64);
                 if (!S.unk148) {
                     func_00326738(sprite, at, part, WHITE, 13);
                 }
                 if (!S.unk148) {
-                    func_00326738(sprite, at, vec_words(back[(D_003B20A0.unk44 / (10 - speed)) & 7].x + 64.0f, back[(D_003B20A0.unk44 / (10 - speed)) & 7].y, 64, 64), WHITE, 13);
+                    func_00326738(sprite, at, vec_words(back[(D_003B20A0.frame / (10 - speed)) & 7].x + 64.0f, back[(D_003B20A0.frame / (10 - speed)) & 7].y, 64, 64), WHITE, 13);
                 }
                 break;
             }
             case 3:
                 sprite = 0x67;
-                part = vec_words(eight[(D_003B20E4[0] >> 2) & 7].x, eight[(D_003B20E4[0] >> 2) & 7].y, 64, 64);
+                part = vec_words(eight[(D_003B20A0.frame >> 2) & 7].x, eight[(D_003B20A0.frame >> 2) & 7].y, 64, 64);
                 if (!S.unk148) {
                     func_00326738(sprite, at, part, WHITE, 13);
                 }
                 break;
             case 4:
                 sprite = 0x68;
-                part = vec_words(twelve[(D_003B20E4[0] / 6) % 12].x, twelve[(D_003B20E4[0] / 6) % 12].y, 64, 64);
+                part = vec_words(twelve[(D_003B20A0.frame / 6) % 12].x, twelve[(D_003B20A0.frame / 6) % 12].y, 64, 64);
                 if (!S.unk148) {
                     func_00326738(sprite, at, part, WHITE, 13);
                 }
@@ -326,7 +326,7 @@ void func_00320440(s128 *name) {
         func_00322810();
         switch (D_00535A80->state) {
         case 0:
-            if (func_00317E98() && (D_003B20E4[0] & 0x38)) {
+            if (func_00317E98() && (D_003B20A0.frame & 0x38)) {
                 func_003268B8(0x16, vec_set(0.5f, 0.3f, 255 / 512.0f, 16 / 448.0f), vec_words(0, (D_00535C38->side ^ 1) * 32, 255, 32), WHITE, 13);
             }
             break;

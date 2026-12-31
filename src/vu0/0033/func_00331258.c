@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "script_stack.h"
+#include "game.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -24,11 +25,11 @@ typedef struct {
     void *trail;       /* 0x1B8 */
 } Row;
 
-Sprite *func_0018A3F8(s32);
-f32 func_001A2C40(f32); /* the cosine */
+Sprite *sprite_new(s32);
+f32 float_cos(f32); /* the cosine */
 s32 func_001BB1D8(s32);
 s32 func_001BB2A8(s32);
-void func_0026CAD8(void *, s128);
+void timer_window_set_color(void *, s128);
 s32 func_0032F168(s32);
 s32 func_0032F1C0(s32);
 s32 func_0032F358(s32);
@@ -37,7 +38,7 @@ void func_00331A48(Row *);
 void func_003320C8(Row *, s32, f32, f32);
 void func_003324C0(Row *);
 void func_00332570(Row *);
-s32 func_0034BE98(char *);
+s32 texture_find_text(char *);
 s128 func_00335C28(void *, s32);
 extern s32 D_003E0678[];
 extern char D_005258D0[];
@@ -62,7 +63,7 @@ static inline void set_uv(Sprite *sprite, s32 u, s32 v, s32 width, s32 height) {
 
 /* A value that goes up and down between -1 and 1, with another phase for each index. */
 static inline f32 wave_of(s32 index) {
-    return func_001A2C40((f32) ((D_003B20A0.unk44 * 4 + index * 10) % 360) * 3.1415926f * 0.0055555553f - 1.5707963f);
+    return float_cos((f32) ((D_003B20A0.frame * 4 + index * 10) % 360) * 3.1415926f * 0.0055555553f - 1.5707963f);
 }
 
 /* A row of things: a sprite for each, which goes up and down, and four more with the trail of the selected one; then the line below it. */
@@ -86,9 +87,9 @@ void func_00331258(Row *self) {
         f32 size;
 
         wave = wave_of(i);
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         set_layer(sprite, 0x14);
-        sprite->unkC = func_0034BE98(D_005258D0);
+        sprite->unkC = texture_find_text(D_005258D0);
         set_colors(sprite, func_003310E0(self, i));
         kind = func_0032F358(i);
         if (kind > 0) {
@@ -122,9 +123,9 @@ void func_00331258(Row *self) {
         f32 size;
 
         wave = wave_of(selected);
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         set_layer(sprite, 0x15);
-        sprite->unkC = func_0034BE98(D_005258D0);
+        sprite->unkC = texture_find_text(D_005258D0);
         set_blend(sprite, 0x48);
         kind = func_0032F358(selected);
         if (kind > 0) {
@@ -151,7 +152,7 @@ void func_00331258(Row *self) {
             func_003324C0(self);
             func_00332570(self);
         } else {
-            func_0026CAD8(D_005E0E50, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
+            timer_window_set_color(D_005E0E50, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         }
     }
 }

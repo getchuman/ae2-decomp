@@ -2,11 +2,11 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "matrix_stack.h"
+#include "game.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 f32 func_00367B48(s32, s32, s32, f32);
 extern M2C_UNK D_003AF9FC[];
-extern s32 D_003B2118[];
 
 void func_001CB1C8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
     s128 hoisted;
@@ -15,7 +15,7 @@ void func_001CB1C8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
     s32 var_a0;
     s32 var_v1;
 
-    var_a0 = D_003B2118[0];
+    var_a0 = D_003B20A0.stage;
     var_v1 = 0;
     temp_f1 = 1.0f - fparg0;
     if ((u32) (var_a0 - 1) < 0x1EU) {
@@ -32,6 +32,6 @@ void func_001CB1C8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
         matrix_translate(hoisted);
     }
     matrix_scale(func_00367B48(var_a0, arg1, arg2, fparg0 * 8.0f) * 0.03f);
-    hoisted = vec_only_y((func_001A2C40((fparg0 * 6.2831851f) - 1.5707963f) * -0.5f));
+    hoisted = vec_only_y((float_cos((fparg0 * 6.2831851f) - 1.5707963f) * -0.5f));
     matrix_translate(hoisted);
 }

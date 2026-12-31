@@ -3,8 +3,8 @@
 #include "float_minmax.h"
 #include "mmi.h"
 
-s128 func_001B79C0(s32);
-void func_00272058(f32, f32, f32, s32);
+s128 sound_play(s32);
+void camera_shake(f32, f32, f32, s32);
 void func_002EF278(s32, s32);
 s32 func_00326AD0(s128, f32);
 s32 func_00333660(s32);
@@ -64,29 +64,29 @@ s32 func_002EF438(s32 arg0) {
         goto block_39;
     case 3:
         if (M2C_MEMBER(arg0, s32 *, 0x120) == 2) {
-            func_001B79C0(0x2851);
+            sound_play(0x2851);
         }
-        func_001B79C0(0x10);
+        sound_play(0x10);
         M2C_MEMBER(arg0, u32 *, 0x108) = 4U;
         goto block_39;
     case 4:
         M2C_MEMBER(arg0, f32 *, 0x128) = float_max(M2C_MEMBER(arg0, f32 *, 0x128) - 0.05f, 0.0f);
         func_002EF278(arg0, 1);
         if (M2C_MEMBER(arg0, f32 *, 0x128) <= 0.0005f) {
-            func_001B79C0(0x23);
+            sound_play(0x23);
             M2C_MEMBER(arg0, u32 *, 0x108) = 5U;
         }
         goto out;
     case 5:
-        func_00272058(9.9999991f, 8.0f, 0.0f, 0x10);
+        camera_shake(9.9999991f, 8.0f, 0.0f, 0x10);
         func_002EF278(arg0, 1);
         switch (M2C_MEMBER(arg0, s32 *, 0x120)) {
         case 0:
         case 3:
-            func_001B79C0(0x2847);
+            sound_play(0x2847);
             break;
         case 5:
-            func_001B79C0(0x2848);
+            sound_play(0x2848);
             break;
         }
         M2C_MEMBER(arg0, u32 *, 0x108) = 6U;

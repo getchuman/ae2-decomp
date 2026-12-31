@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001A3BC0(void *, int);
+void heap_free(void *, int);
 void func_00318F00(void);
 
 typedef struct {
@@ -35,19 +35,19 @@ void func_00314EA8(void) {
     }
     func_00318F00();
     if (D_00535BF8->secondary)
-        func_001A3BC0(D_00535BF8->secondary, D_00534618);
+        heap_free(D_00535BF8->secondary, D_00534618);
     for (i = 0; i < 6; i++)
-        func_001A3BC0(D_00535BF8->buffers[i], D_00534618);
+        heap_free(D_00535BF8->buffers[i], D_00534618);
     for (i = 0; i < M2C_FIELD(D_00535C38, int *, 0x20); i++) {
         if (D_00535BF8[i].obj)
-            func_001A3BC0(D_00535BF8[i].obj, D_00534618);
+            heap_free(D_00535BF8[i].obj, D_00534618);
     }
     if (D_00535BF8) {
-        func_001A3BC0(D_00535BF8, D_00534618);
+        heap_free(D_00535BF8, D_00534618);
         D_00535BF8 = NULL;
     }
     if (D_00535BFC) {
-        func_001A3BC0(D_00535BFC, D_00534618);
+        heap_free(D_00535BFC, D_00534618);
         D_00535BFC = NULL;
     }
 }

@@ -17,8 +17,8 @@ typedef struct {
 
 extern Draw *D_005344E0;
 extern s32 D_00536338;
-GsEntry *func_0034A510(void);
-void func_0034A520(GsEntry *);
+GsEntry *frame_memory_begin(void);
+void frame_memory_end(GsEntry *);
 
 void func_0018A4E0(Effect *effect) {
     Draw *draw;
@@ -28,7 +28,7 @@ void func_0018A4E0(Effect *effect) {
     s32 i;
     u16 depth = effect->depth;
 
-    packet = func_0034A510();
+    packet = frame_memory_begin();
     packet->h[0] = 0x76;
     packet->b[3] = 0x60;
     packet->b[11] = 0x13;
@@ -54,7 +54,7 @@ void func_0018A4E0(Effect *effect) {
         y += 0x400000;
         p++;
     }
-    func_0034A520(p);
+    frame_memory_end(p);
     addr = ((u32)packet << 4) >> 4;
     draw = &D_005344E0[D_00536338];
     draw->depth = depth;

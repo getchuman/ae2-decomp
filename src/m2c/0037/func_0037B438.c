@@ -4,17 +4,17 @@
 
 #include "common.h"
 #include "m2c_macros.h"
-s32 func_00378A08(s32);
-s32 func_00378A58(void);
-s32 func_00378AC8(void);
+s32 snd_voice(s32);
+s32 snd_state(void);
+s32 snd_context(void);
 s32 func_0037AA28(s32, s32);
 s32 func_0037ABC8(s32, s32);
 
 extern M2C_UNK D_004E2BC8[];
 extern M2C_UNK D_0060FF80[];
 
-static inline s32 func_00378AC8_inline(void) {
-    return func_00378AC8();
+static inline s32 snd_context_inline(void) {
+    return snd_context();
 }
 static inline s32 func_0037AA28_inline(s32 a0, s32 a1) {
     return func_0037AA28(a0, a1);
@@ -37,9 +37,9 @@ void func_0037B438(s32 arg0) {
     void *temp_a1;
 
     tmp6 = arg0;
-    var_s0 = func_00378A08(0);
-    var_s3 = func_00378A58();
-    var_s4 = func_00378AC8_inline();
+    var_s0 = snd_voice(0);
+    var_s3 = snd_state();
+    var_s4 = snd_context_inline();
     if (M2C_FIELD(tmp6, s32 *, 0) & 8)
     {
         var_s2 = 0x2F;

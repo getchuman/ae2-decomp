@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "pair64.h"
+#include "game.h"
 
 typedef struct {
     u32 flags;
@@ -24,16 +25,14 @@ typedef struct {
 } State;
 
 typedef struct { u8 pad[0x14]; s32 value; u8 pad18[0xDC]; s32 lastInputFrame; } Info;
-typedef struct { u8 pad[0x44]; s32 frame; } Globals;
-extern Globals D_003B20A0;
 extern u32 D_003E01C4[], D_003DCEA0[];
 extern s32 D_00534658;
 
-s32 func_00249F10(Pair64);
+s32 window_exists(Pair64);
 s32 func_00239140(Pair64);
 s32 func_002391A8(Pair64);
 
-void func_00238E80(Pair64, s32);
+void mes_send_snd_play(Pair64, s32);
 s32 func_00238F70(Pair64);
 
 void func_001956B0(State *);
@@ -48,7 +47,7 @@ void func_001956F8(State *arg0, Event *arg1) {
     }
 }
 
-Info *func_00223810(s32);
+Info *pad_data(s32);
 
 s32 func_00223630(s32);
 s32 func_00223660(s32);
@@ -60,10 +59,10 @@ s32 func_00197968(State *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
-    if ((u32) (D_003B20A0.frame - arg0->lastInputFrame) < 0xFU) {
+    if ((u32) ((s32) D_003B20A0.frame - arg0->lastInputFrame) < 0xFU) {
         return var_v0;
     }
-    if ((u32) (D_003B20A0.frame - D_0053465C) < 0xFU) {
+    if ((u32) ((s32) D_003B20A0.frame - D_0053465C) < 0xFU) {
         return var_v0;
     }
     if (func_00223738(0) == 0) {
@@ -71,20 +70,20 @@ s32 func_00197968(State *arg0) {
             goto block_5;
         }
     }
-    D_0053465C = D_003B20A0.frame;
+    D_0053465C = (s32) D_003B20A0.frame;
     arg0->lastInputFrame = (s32) D_003B20A0.frame;
     return 1;
 block_5:
     if (func_00223630(0) == 0) {
-        if (!(M2C_FIELD(func_00223810(0), s32 *, 0x34) == 1 || M2C_FIELD(func_00223810(0), s32 *, 0x30) == 1 || M2C_FIELD(func_00223810(0), s32 *, 0x44) == 1)) {
+        if (!(M2C_FIELD(pad_data(0), s32 *, 0x34) == 1 || M2C_FIELD(pad_data(0), s32 *, 0x30) == 1 || M2C_FIELD(pad_data(0), s32 *, 0x44) == 1)) {
             var_v0 = 0;
-            if (M2C_FIELD(func_00223810(0), s32 *, 0x40) != 1) {
+            if (M2C_FIELD(pad_data(0), s32 *, 0x40) != 1) {
                 return var_v0;
             }
         }
-        D_0053465C = D_003B20A0.frame;
+        D_0053465C = (s32) D_003B20A0.frame;
         arg0->lastInputFrame = (s32) D_003B20A0.frame;
-        func_00223810(0)->lastInputFrame = (s32) D_003B20A0.frame;
+        pad_data(0)->lastInputFrame = (s32) D_003B20A0.frame;
         var_v0 = 1;
         return var_v0;
     }
@@ -97,7 +96,7 @@ void func_00197A88(State *s) {
     s32 a = 0, b = 0;
     s32 skip;
 
-    if (func_00249F10(*handle) == 1) {
+    if (window_exists(*handle) == 1) {
         a = (u16)func_00239140(*handle);
         b = (u16)func_002391A8(*handle);
     }
@@ -115,12 +114,12 @@ void func_00197A88(State *s) {
         }
     } else if (e->flags & 0x20) {
         s->frame = 0;
-        if (D_003B20A0.frame != D_00534658 && func_00197968(s)) {
-            D_00534658 = D_003B20A0.frame;
-            if (func_00249F10(*handle) == 1) {
-                func_00238E80(*handle, 3);
+        if ((s32) D_003B20A0.frame != D_00534658 && func_00197968(s)) {
+            D_00534658 = (s32) D_003B20A0.frame;
+            if (window_exists(*handle) == 1) {
+                mes_send_snd_play(*handle, 3);
             }
-            if (func_00249F10(*handle) == 1) {
+            if (window_exists(*handle) == 1) {
                 if (!func_00238F70(*handle)) {
                     e->flags &= ~0x20;
                     func_001956F8(s, e);
@@ -139,8 +138,8 @@ void func_00197A88(State *s) {
         }
     } else if (e->flags & 0x40) {
         if (D_003E01C4[0] & 0x9300) {
-            if (func_00249F10(*handle) == 1) {
-                func_00238E80(*handle, 0x70);
+            if (window_exists(*handle) == 1) {
+                mes_send_snd_play(*handle, 0x70);
             }
             e->flags &= ~0x40;
         }
@@ -154,7 +153,7 @@ void func_00197A88(State *s) {
         e->flags &= ~8;
     } else {
         e->flags |= 8;
-        skip = func_00223810(0)->value < 6;
+        skip = pad_data(0)->value < 6;
         skip = !skip;
         if (e->flags & 0x400) {
             skip = 0;

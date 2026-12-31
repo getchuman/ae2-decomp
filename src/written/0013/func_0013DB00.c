@@ -13,10 +13,10 @@ typedef struct {
 } DrawTable;
 
 s32 func_0017D190(s32, s32 *);
-f32 func_00138518(s32);
+f32 boss_player_distance(s32);
 s32 func_00138ED0(s32);
 s32 func_00138F50(s32);
-s32 func_002C3C50(void);
+s32 player_health(void);
 
 s32 func_0013DB00(s32 who, DrawTable *draw) {
     s32 row, key, drawn;
@@ -24,7 +24,7 @@ s32 func_0013DB00(s32 who, DrawTable *draw) {
 
     switch (draw->kind) {
     case 0:
-        key = func_00138518(who);
+        key = boss_player_distance(who);
         for (row = 0; row < draw->rows - 1; row++) {
             if (draw->table[row * draw->columns] >= key) {
                 break;
@@ -32,7 +32,7 @@ s32 func_0013DB00(s32 who, DrawTable *draw) {
         }
         break;
     case 1:
-        key = func_002C3C50() / 10;
+        key = player_health() / 10;
         for (row = 0; row < draw->rows - 1; row++) {
             if (key == draw->table[row * draw->columns]) {
                 break;

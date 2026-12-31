@@ -3,12 +3,12 @@
 #include "vu0.h"
 #include "screen_vertex.h"
 
-s32 func_001C85F8(void *);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
-void func_0034D208(s32);
-void func_0034D6E8(s32);
-s32 func_0034BE98(void *);
+s32 packet_call(void *);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
+void texture_load(s32);
+void texture_send_direct(s32);
+s32 texture_find_text(void *);
 
 extern s128 D_003DD630[], D_003DD660[], D_004DD8A0[], D_004DE110[];
 extern s32 D_00535EB0[];
@@ -19,24 +19,24 @@ void func_003350C0(void *m) {
     s64 n;
     s32 i, tex;
 
-    func_001C85F8(D_003DD660);
+    packet_call(D_003DD660);
     for (i = 0; i < 4; i++) {
         v[i].v = vec_scale(D_004DE110[i], 5.0f);
         v[i].f[3] = 1.0f;
         v[i].v = mat_apply(m, v[i].v);
     }
-    p = (GsEntry *) func_001C87E8(0x11);
+    p = (GsEntry *) packet_open_direct(0x11);
     n = 0;
     tag = p;
     vertex_begin();
     if (tag != p) {
         tag->l[0] |= n;
     }
-    func_001C8658((s32) p, 1);
-    tex = func_0034BE98(D_00535EB0);
-    func_0034D208(tex);
-    func_0034D6E8(tex);
-    p = (GsEntry *) func_001C87E8(0x11);
+    packet_close((s32) p, 1);
+    tex = texture_find_text(D_00535EB0);
+    texture_load(tex);
+    texture_send_direct(tex);
+    p = (GsEntry *) packet_open_direct(0x11);
     p[0].l[0] = 0x1000000000008001LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0x3000000062LL;
@@ -89,6 +89,6 @@ void func_003350C0(void *m) {
     p[1].l[0] = 0x50000;
     p[1].l[1] = 0x47;
     p += 2;
-    func_001C8658((s32) p, 1);
-    func_001C85F8(D_003DD630);
+    packet_close((s32) p, 1);
+    packet_call(D_003DD630);
 }

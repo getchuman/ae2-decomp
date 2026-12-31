@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "script_stack.h"
 
-s32 func_00345888(s128);
-void func_00345C60(s32, s32);
+s32 arr_add(s128);
+void arr_set_flags(s32, s32);
 s32 func_0035DEF8(s128);
 
 s32 func_00338B48(s32 arg0, s32 arg1, s32 arg2) {
@@ -18,10 +18,10 @@ s32 func_00338B48(s32 arg0, s32 arg1, s32 arg2) {
         return -1;
     }
     M2C_FIELD(arg1, s32 *, 0x25C) = func_0035DEF8(temp_s0);
-    temp_v0 = func_00345888(temp_s0);
+    temp_v0 = arr_add(temp_s0);
     M2C_FIELD(arg1, s32 *, 0x260) = temp_v0;
     if (M2C_FIELD(arg1, s32 *, 0x2B8) < 0) {
-        func_00345C60(temp_v0, 2);
+        arr_set_flags(temp_v0, 2);
     }
     return M2C_FIELD(arg1, s32 *, 0x260);
 }

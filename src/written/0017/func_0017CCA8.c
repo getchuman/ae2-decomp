@@ -1,8 +1,8 @@
 #include "vu0.h"
 #include "direction.h"
 
-s128 func_0017CA78(s128, f32);
-s128 func_0017CAC8(s128, f32);
+s128 vec_turn_x(s128, f32);
+s128 vec_turn_y(s128, f32);
 
 static inline f32 y_of(s128 v) {
     return low_float(prot3w(v));
@@ -38,5 +38,5 @@ s128 func_0017CCA8(s128 from, s128 to, f32 step) {
     if (z_of(from) + low_float(from) == 0.0f || z_of(to) + low_float(to) == 0.0f) {
         yaw = 0;
     }
-    return vec_normalize(func_0017CAC8(func_0017CA78(from, -pitch * step), -yaw * step));
+    return vec_normalize(vec_turn_y(vec_turn_x(from, -pitch * step), -yaw * step));
 }

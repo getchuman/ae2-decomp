@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A39B8(s32, s32, s32);
+s32 heap_alloc_end(s32, s32, s32);
 void func_002DFC40(s32);
 extern M2C_UNK D_00520AA0[];
 extern M2C_UNK D_00520AB0[];
@@ -18,7 +18,7 @@ void func_002DFB38(void) {
     void *var_s0;
     void *var_v0;
     var_s0 = D_00535BF8;
-    temp_v0 = func_001A39B8(0x3E4E0, (s32) (void *)D_00520AA0, D_00534618);
+    temp_v0 = heap_alloc_end(0x3E4E0, (s32) (void *)D_00520AA0, D_00534618);
     D_00535A28 = temp_v0;
     M2C_FIELD(temp_v0, s32 *, 0x3E1C4) = -1;
     M2C_FIELD(temp_v0, s32 *, 0x3E1C0) = 0;

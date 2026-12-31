@@ -4,6 +4,7 @@
 #include "float_minmax.h"
 #include "globals/D_003E0660.h"
 #include "globals/D_0053C078.h"
+#include "game.h"
 
 /* How much wider each digit is than usual. The names are guesses. */
 typedef struct {
@@ -13,11 +14,11 @@ typedef struct {
 
 void *memset(void *, s32, u32);
 void func_0019A758(u8 *, s32, f32, f32, f32, f32, f32, s128, s32);
-s32 func_001B79C0(s32);
-void func_001B7BD0(s32, f32);
+s32 sound_play(s32);
+void sound_set_volume(s32, f32);
 s32 func_002243B0(s128, s128, s32, s32);
-s32 func_002B4C78(void);
-f32 func_002B4CA8(void);
+s32 player_new_gadget_slot(void);
+f32 player_new_gadget_fade(void);
 extern u8 D_00534660[];
 
 /* A digit that is not needed yet is drawn darker. */
@@ -33,7 +34,7 @@ void func_00198828(f32 left, f32 top) {
     f32 x, y;
 
     memset(&shake, 0, sizeof(shake));
-    if (!(D_003B20A0.unk64 & 0x8000)) {
+    if (!(D_003B20A0.pause & 0x8000)) {
         switch (D_0053C078.state) {
         case 4: {
             s32 i;
@@ -102,7 +103,7 @@ void func_00198828(f32 left, f32 top) {
                 }
             } else {
                 D_0053C078.wait = 4;
-                func_001B7BD0(func_001B79C0(0x14), 0.5f);
+                sound_set_volume(sound_play(0x14), 0.5f);
             }
             break;
         }
@@ -142,21 +143,21 @@ void func_00198828(f32 left, f32 top) {
     if (D_003B20A0.unkCC) {
         y += 0.06f;
     }
-    if (func_002B4C78() == 0 || func_002B4C78() == 1 || func_002B4C78() == 3) {
-        x = left - func_002B4CA8() * 0.09f;
+    if (player_new_gadget_slot() == 0 || player_new_gadget_slot() == 1 || player_new_gadget_slot() == 3) {
+        x = left - player_new_gadget_fade() * 0.09f;
     }
     func_002243B0(vec_set(x + -0.04125f, D_0053C078.size[0] * (y + 0.1f) - 0.1f + 0.05f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), 0x43, 0xFFFA);
-    func_0019A758(D_00534660, 1, x + D_003B20A0.unkC4 * 0.0275f, D_0053C078.size[0] * (y + 0.1f) - 0.1f + 0.05f, 0.058f, 0.08f, 0.0f,
+    func_0019A758(D_00534660, 1, x + D_003B20A0.width_ratio * 0.0275f, D_0053C078.size[0] * (y + 0.1f) - 0.1f + 0.05f, 0.058f, 0.08f, 0.0f,
                   vec_set(128.0f, 128.0f, 128.0f, D_0053C078.size[0] * 128.0f), 0xFFFA);
     text[0] = value / 100 + '0';
     text[1] = 0;
-    func_0019A758(text, 1, x + D_003B20A0.unkC4 * 0.0825f, D_0053C078.size[1] * (y + 0.1f) - 0.1f + 0.05f, shake.grow[1] + 0.055f, shake.grow[1] + 0.1f, 0.0f,
+    func_0019A758(text, 1, x + D_003B20A0.width_ratio * 0.0825f, D_0053C078.size[1] * (y + 0.1f) - 0.1f + 0.05f, shake.grow[1] + 0.055f, shake.grow[1] + 0.1f, 0.0f,
                   vec_set(128.0f, 128.0f, 128.0f, digit_light(D_0053C078.size[1], value < 100)), 0xFFFA);
     text[0] = value % 100 / 10 + '0';
     text[1] = 0;
-    func_0019A758(text, 1, x + D_003B20A0.unkC4 * 0.1375f, D_0053C078.size[2] * (y + 0.1f) - 0.1f + 0.05f, shake.grow[2] + 0.055f, shake.grow[2] + 0.1f, 0.0f,
+    func_0019A758(text, 1, x + D_003B20A0.width_ratio * 0.1375f, D_0053C078.size[2] * (y + 0.1f) - 0.1f + 0.05f, shake.grow[2] + 0.055f, shake.grow[2] + 0.1f, 0.0f,
                   vec_set(128.0f, 128.0f, 128.0f, digit_light(D_0053C078.size[2], value < 10)), 0xFFFA);
     text[0] = value % 10 + '0';
-    func_0019A758(text, 1, x + D_003B20A0.unkC4 * 0.19249999f, D_0053C078.size[3] * (y + 0.1f) - 0.1f + 0.05f, shake.grow[3] + 0.055f, shake.grow[3] + 0.1f, 0.0f,
+    func_0019A758(text, 1, x + D_003B20A0.width_ratio * 0.19249999f, D_0053C078.size[3] * (y + 0.1f) - 0.1f + 0.05f, shake.grow[3] + 0.055f, shake.grow[3] + 0.1f, 0.0f,
                   vec_set(128.0f, 128.0f, 128.0f, D_0053C078.size[3] * 128.0f), 0xFFFA);
 }

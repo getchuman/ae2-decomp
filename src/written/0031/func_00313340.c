@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s32 func_0019F030(void *);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-s128 func_0019F128(s128);
-void func_0019F408(void);
-void func_0019F088(s32);
+s32 settings_open(void *);
+void settings_select(s32, s128, s128);
+s32 settings_next(void);
+s128 setting_value(s128);
+void settings_deselect(void);
+void settings_close(s32);
 
 extern void *D_00535BF8;
 extern s128 D_005242A0[];
@@ -22,15 +22,15 @@ extern s128 D_00524320[];
 extern s128 D_00524330[];
 extern s128 D_00524340[];
 
-#define VALUE(name) low_float(func_0019F128(((VecUnion *)name)->v))
+#define VALUE(name) low_float(setting_value(((VecUnion *)name)->v))
 #define PARAM(offset) M2C_MEMBER(D_00535BF8, f32 *, offset)
 #define OBJECT(offset) M2C_MEMBER(M2C_MEMBER(D_00535BF8, void **, 0x84), f32 *, offset)
 
 void func_00313340(void *arg0) {
     f32 x;
-    s32 handle = func_0019F030(arg0);
-    func_0019F300(handle, D_005242A0[0], D_005242B0[0]);
-    func_0019F340();
+    s32 handle = settings_open(arg0);
+    settings_select(handle, D_005242A0[0], D_005242B0[0]);
+    settings_next();
     x = VALUE(D_005242C0);
     PARAM(0x98) = x;
     x = VALUE(D_005242D0);
@@ -51,6 +51,6 @@ void func_00313340(void *arg0) {
     OBJECT(0x50) = x;
     M2C_MEMBER(D_00535BF8, s32 *, 0x88) = 0;
     M2C_MEMBER(D_00535BF8, s32 *, 0xC0) = 0;
-    func_0019F408();
-    func_0019F088(handle);
+    settings_deselect();
+    settings_close(handle);
 }

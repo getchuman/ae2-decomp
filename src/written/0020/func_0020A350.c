@@ -6,14 +6,14 @@
 s128 func_001AE7D8(s32);
 s128 func_001AE870(s32);
 s32 func_001AE908(s32, f32);
-void func_001C8300(s128, s128, s32, f32);
-s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
-void func_00207D68(s32, s128);
-void func_00207D88(s32, s128);
+void vibration_play_at(s128, s128, s32, f32);
+s32 map_hit_line(s128, s128, s32, s32, s32, u64);
+void body_set_place(s32, s128);
+void body_set_direction(s32, s128);
 s32 func_00208678(s32);
-void func_00272070(f32, f32, f32, f32, s32, s128);
-s32 func_002C66B0(void);
-s32 func_002C6738(void);
+void camera_shake_at(f32, f32, f32, f32, s32, s128);
+s32 player_vehicle_kind(void);
+s32 player_vehicle(void);
 
 extern M2C_UNK D_00512D90[];
 
@@ -44,26 +44,26 @@ s32 func_0020A350(s32 arg0) {
     length = 35.0f;
     near_offset = vec_scale(vec_axis_y(), 5.0f);
     far_offset = vec_scale(vec_axis_y(), length);
-    if (func_002C66B0() == 3) {
-        mask = (u32)func_002C6738();
+    if (player_vehicle_kind() == 3) {
+        mask = (u32)player_vehicle();
     } else {
         mask = 0;
     }
-    if (func_001D3CE0(vec_add(origin, near_offset), vec_sub(origin, far_offset), (s32) &hit, (s32) &normal, 7, mask) == 2) {
+    if (map_hit_line(vec_add(origin, near_offset), vec_sub(origin, far_offset), (s32) &hit, (s32) &normal, 7, mask) == 2) {
         position = hit;
     } else {
-        if (func_001D3CE0(vec_add(origin, far_offset), vec_sub(origin, near_offset), (s32) &hit, (s32) &normal, 7, mask) == 2) {
+        if (map_hit_line(vec_add(origin, far_offset), vec_sub(origin, near_offset), (s32) &hit, (s32) &normal, 7, mask) == 2) {
             position = hit;
         } else {
             position = origin;
         }
     }
     origin = vec_sub(position, vec_only_y((1.5f)));
-    func_00207D68(M2C_FIELD(arg0, s32 *, 0x30), origin);
-    func_00207D88(M2C_FIELD(arg0, s32 *, 0x30), rotation);
+    body_set_place(M2C_FIELD(arg0, s32 *, 0x30), origin);
+    body_set_direction(M2C_FIELD(arg0, s32 *, 0x30), rotation);
     if (func_00208678(M2C_FIELD(arg0, s32 *, 0x30)) != 0) {
-        func_00272070(2.0f, 12.0f, 0.0f, 450.0f, 0x10, origin);
-        func_001C8300(M2C_FIELD((void *)D_00512D90, s128 *, 0), origin, 0, 450.0f);
+        camera_shake_at(2.0f, 12.0f, 0.0f, 450.0f, 0x10, origin);
+        vibration_play_at(M2C_FIELD((void *)D_00512D90, s128 *, 0), origin, 0, 450.0f);
     }
     return status;
 }

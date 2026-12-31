@@ -28,14 +28,14 @@ typedef struct {
 } T005D1350;
 
 void func_00192E70(u32);
-s32 func_001B79C0(s32);
-s128 func_0020BE98(s128, s128, s128);
+s32 sound_play(s32);
+s128 dvt_send_read_value(s128, s128, s128);
 void func_00221D88(s32, s32);
 void func_00222BC8(s32, s32);
-s128 func_0026FB20(s32);
-s128 func_0026FB60(s32);
-s32 func_002812C0(s128, s128, s128, f32);
-s128 func_00351848(s32, s32, s128);
+s128 camera_eye(s32);
+s128 camera_look(s32);
+s32 effect_make_turned(s128, s128, s128, f32);
+s128 light_set_value(s32, s32, s128);
 extern f32 D_0048D59C[];
 extern World D_0048E300;
 extern s128 D_0051B4E0[];
@@ -68,30 +68,30 @@ void func_00256E80(void) {
     for (i = 0; i < D_0048E300.count; i++) {
         if (timer == 170) {
             if (D_0048E300.count == 1) {
-                D_005D1280[i] = vec_add(func_0020BE98(D_0051B500[0], D_005D1350.unkB0, unit_w()), func_0020BE98(D_0051B510[0], D_0051B520[0], unit_w()));
+                D_005D1280[i] = vec_add(dvt_send_read_value(D_0051B500[0], D_005D1350.unkB0, unit_w()), dvt_send_read_value(D_0051B510[0], D_0051B520[0], unit_w()));
             } else if (i == 0) {
-                D_005D1280[i] = vec_with_w(vec_add(D_0048E300.sides[0].pos, func_0020BE98(D_0051B530[0], D_0051B540[0], unit_w())), 1.0f);
+                D_005D1280[i] = vec_with_w(vec_add(D_0048E300.sides[0].pos, dvt_send_read_value(D_0051B530[0], D_0051B540[0], unit_w())), 1.0f);
             } else {
-                D_005D1280[i] = vec_with_w(vec_add(D_0048E300.sides[1].pos, func_0020BE98(D_0051B550[0], D_0051B560[0], unit_w())), 1.0f);
+                D_005D1280[i] = vec_with_w(vec_add(D_0048E300.sides[1].pos, dvt_send_read_value(D_0051B550[0], D_0051B560[0], unit_w())), 1.0f);
             }
-            from = func_0026FB20(-1);
-            to = func_0026FB60(-1);
+            from = camera_eye(-1);
+            to = camera_look(-1);
             /* Both results stay unused. */
             near = vec_add(from, vec_with_length(vec_sub(to, from), 10.0f));
             vec_normalize(vec_sub(from, to));
             D_005D12A0[0] = 0;
         }
         if (timer == 110) {
-            func_002812C0(first, D_005D1280[i], D_005D12A0[0], 1.0f);
-            func_001B79C0(9);
-            func_001B79C0(0x10);
+            effect_make_turned(first, D_005D1280[i], D_005D12A0[0], 1.0f);
+            sound_play(9);
+            sound_play(0x10);
             D_0048E300.unk3D1E0 = D_0048E300.unk3D1F0 = vec_set(0.0f, 0.0f, 0.0f, 1.0f);
         } else if (timer == 90) {
-            func_001B79C0(0x12);
+            sound_play(0x12);
             if (random_unit() < 0.5f) {
-                func_001B79C0(0x42);
+                sound_play(0x42);
             } else {
-                func_001B79C0(0x43);
+                sound_play(0x43);
             }
         }
         if (timer == 170) {
@@ -100,10 +100,10 @@ void func_00256E80(void) {
             func_00221D88(D_0048E300.sides[i].unk14, 1);
         }
         if (timer == 66 || timer == 46 || timer == 26) {
-            func_002812C0(second, D_005D1280[i], D_005D12A0[0], 1.0f);
-            func_002812C0(D_0051B570[0], D_005D1280[i], D_005D12A0[0], 2.0f);
+            effect_make_turned(second, D_005D1280[i], D_005D12A0[0], 1.0f);
+            effect_make_turned(D_0051B570[0], D_005D1280[i], D_005D12A0[0], 2.0f);
         } else if (timer == 20) {
-            func_001B79C0(0x39);
+            sound_play(0x39);
         }
     }
     D_0048E300.timer -= D_0048E300.timer > 0;
@@ -113,7 +113,7 @@ void func_00256E80(void) {
     }
     D_0048E300.unk3D1C0 = vec_add(D_0048E300.unk3D1C0, vec_scale(vec_sub(D_0048E300.unk3D1E0, D_0048E300.unk3D1C0), 0.052631576f));
     D_0048E300.unk3D1D0 = vec_add(D_0048E300.unk3D1D0, vec_scale(vec_sub(D_0048E300.unk3D1F0, D_0048E300.unk3D1D0), 0.052631576f));
-    func_00351848(D_0048E300.unk3D1A4, 0, D_0048E300.unk3D1B0);
-    func_00351848(D_0048E300.unk3D1A4, 1, D_0048E300.unk3D1C0);
-    func_00351848(D_0048E300.unk3D1A8, 1, D_0048E300.unk3D1D0);
+    light_set_value(D_0048E300.unk3D1A4, 0, D_0048E300.unk3D1B0);
+    light_set_value(D_0048E300.unk3D1A4, 1, D_0048E300.unk3D1C0);
+    light_set_value(D_0048E300.unk3D1A8, 1, D_0048E300.unk3D1D0);
 }

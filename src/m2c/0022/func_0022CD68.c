@@ -2,15 +2,15 @@
 #include "handle.h"
 #include "m2c_macros.h"
 
-s32 func_00249F10(Handle *);
-Handle func_0024A150(void);
+s32 window_exists(Handle *);
+Handle window_none(void);
 void *WinGetLocalMem(Handle *);
 
 Handle func_0022CD68(Handle handle) {
-    if (func_00249F10(&handle) != 0) {
+    if (window_exists(&handle) != 0) {
         void *local = WinGetLocalMem(&handle);
 
         return M2C_FIELD(local, Handle *, 0x20);
     }
-    return func_0024A150();
+    return window_none();
 }

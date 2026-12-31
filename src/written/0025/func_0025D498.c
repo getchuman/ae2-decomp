@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 #include "handle.h"
 
-Handle func_0024A150(void);
-s32 func_0024B0B8(s32);
+Handle window_none(void);
+s32 WinGetLocalMem(s32);
 s32 func_0024DC20(s32);
 Handle func_0025D780(s32, s32, s32);
 Handle func_0025D858(s32, s32);
@@ -25,7 +25,7 @@ void func_0025D498(s32 obj) {
         Handle *slots = (Handle *) (obj + 0x3AD70);
 
         for (i = 0; i < 32; i++) {
-            first = func_0024A150();
+            first = window_none();
             slots[i] = first;
         }
     }
@@ -33,7 +33,7 @@ void func_0025D498(s32 obj) {
         Handle *slots = (Handle *) (obj + 0x3AF70);
 
         for (i = 0; i < 32; i++) {
-            second = func_0024A150();
+            second = window_none();
             slots[i] = second;
         }
     }
@@ -72,7 +72,7 @@ void func_0025D498(s32 obj) {
         case 0x9C:
             other = func_0025D858(obj, 0x9C);
             func_0025E578(&other, M2C_FIELD(entry, s128 *, 0));
-            child = func_0024B0B8((s32) &other);
+            child = WinGetLocalMem((s32) &other);
             M2C_FIELD(child, volatile s128 *, 0x70) = M2C_FIELD(entry, s128 *, 0x20);
             M2C_FIELD(child, f32 *, 0x80) = M2C_FIELD(entry, volatile f32 *, 0x30);
             break;

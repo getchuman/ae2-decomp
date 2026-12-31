@@ -4,18 +4,18 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "float_minmax.h"
+#include "game.h"
 
 typedef struct {
     s32 id[4];
 } Kinds;
 
-Sprite *func_0018A3F8(s32);
-f32 func_001A2C40(f32);
-s128 func_0020BE98(s128, s128, s128);
+Sprite *sprite_new(s32);
+f32 float_cos(f32);
+s128 dvt_send_read_value(s128, s128, s128);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
-s32 func_0034BE98(s32);
+s32 texture_find_text(s32);
 
-extern s32 D_003B2104[];
 extern Kinds D_00522A40;
 extern s128 D_00522A50[], D_00522A60[], D_00522A70[], D_00522A80[], D_00522A90[], D_00522AA0[];
 extern s128 D_00522AB0[], D_00522AC0[], D_00522AD0[], D_00522AE0[], D_00522AF0[], D_00522B00[];
@@ -38,10 +38,10 @@ static inline f32 y_of(s128 v) {
 static inline f32 swing_of(void *self) {
     f32 r = 0.0f;
 
-    if (D_003B2104[0] & 0x8000) {
+    if (D_003B20A0.pause & 0x8000) {
         return r;
     }
-    r = func_001A2C40(M2C_FIELD(self, f32 *, 0x72C) * 1.5707963f - 1.5707963f) * -0.02f;
+    r = float_cos(M2C_FIELD(self, f32 *, 0x72C) * 1.5707963f - 1.5707963f) * -0.02f;
     return r;
 }
 
@@ -69,15 +69,15 @@ void func_003015C0(void *self, s128 position, s32 upright, s32 flags, s32 layer,
     s32 i;
 
     offset = 0.0f;
-    texture = func_0034BE98((s32) (void *) D_00535AE8);
+    texture = texture_find_text((s32) (void *) D_00535AE8);
     kinds = D_00522A40;
     textOffset = 0.1f;
-    place = func_0020BE98(D_00522A50[0], D_00522A60[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    size = func_0020BE98(D_00522A70[0], D_00522A80[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
-    textPlace = func_0020BE98(D_00522A90[0], D_00522AA0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    textSize = func_0020BE98(D_00522AB0[0], D_00522AC0[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
-    shadow = func_0020BE98(D_00522AD0[0], D_00522AE0[0], vec_set(0.03f, 0.03f, 0.0f, 0.0f));
-    move = func_0020BE98(D_00522AF0[0], D_00522B00[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
+    place = dvt_send_read_value(D_00522A50[0], D_00522A60[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    size = dvt_send_read_value(D_00522A70[0], D_00522A80[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
+    textPlace = dvt_send_read_value(D_00522A90[0], D_00522AA0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    textSize = dvt_send_read_value(D_00522AB0[0], D_00522AC0[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
+    shadow = dvt_send_read_value(D_00522AD0[0], D_00522AE0[0], vec_set(0.03f, 0.03f, 0.0f, 0.0f));
+    move = dvt_send_read_value(D_00522AF0[0], D_00522B00[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
     step += x_of(move);
     swing = swing_of(self);
     M2C_FIELD(self, f32 *, 0x72C) += 0.03f;
@@ -104,7 +104,7 @@ void func_003015C0(void *self, s128 position, s32 upright, s32 flags, s32 layer,
             swing = -swing;
         }
         angle -= 3.1415926f;
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = layer;
         sprite->unkC = texture;
@@ -123,7 +123,7 @@ void func_003015C0(void *self, s128 position, s32 upright, s32 flags, s32 layer,
         sprite->unk88 = turn + angle;
         sprite->unk8C = 0.0f;
 
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = layer;
         sprite->unkC = texture;

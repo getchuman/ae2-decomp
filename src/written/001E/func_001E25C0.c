@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-s32 func_001B2680(s32, s128);
+s32 table_find(s32, s128);
 f32 func_001E1F88(s128, s32, s32);
 s128 func_001E2070(s128, s32);
 f32 func_001E22E8(s32, f32, f32);
@@ -17,7 +17,7 @@ s128 func_001E25C0(s32 obj, s128 key, s32 arg2, s128 value, s32 arg4, s32 flags)
     if (flags & 1) {
         M2C_FIELD(obj, s32 *, 4) = 0;
     } else {
-        M2C_FIELD(obj, s32 *, 4) = func_001B2680(D_00536580, key);
+        M2C_FIELD(obj, s32 *, 4) = table_find(D_00536580, key);
     }
     {
         s32 ref = M2C_FIELD(obj, s32 *, 4);

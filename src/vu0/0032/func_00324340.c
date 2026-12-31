@@ -6,16 +6,16 @@
 #include "screen_vertex.h"
 #include "any_field.h"
 
-s32 func_001C85F8(void *);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
-void func_0034D208(s32);
-void func_0034D6E8(s32);
+s32 packet_call(void *);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
+void texture_load(s32);
+void texture_send_direct(s32);
 extern s128 D_003DD660[], D_003DD630[], D_004DD8A0[], D_004DD860[];
 extern s32 D_004DAE1C[], D_004DACB4[], D_004DACAC[];
 extern s128 D_004DAEB0[];
 extern f32 D_004DAFC0[];
-void func_001C9178(void *, f32);
+void mat_turn_y(void *, f32);
 
 typedef struct { s128 r[4]; } Mtx4;
 
@@ -29,25 +29,25 @@ void func_00324340(s128 pos, s32 arg1) {
     s64 n;
     s32 i, tex;
 
-    func_001C85F8(D_003DD660);
+    packet_call(D_003DD660);
     at.v = pos;
     at.f[1] = 0.1f;
     mat_set_scale(&s, 8.0f);
     move_to(&a, at.v);
-    func_001C9178(&b, ((VecUnion *) D_004DAFC0)->f[0]);
+    mat_turn_y(&b, ((VecUnion *) D_004DAFC0)->f[0]);
     mat_mul(&m, &a, &b);
     mat_mul(&m, &m, &s);
     for (i = 0; i < 4; i++) {
         v[i].v = mat_apply(&m, D_004DD860[i]);
     }
-    p = (GsEntry *) func_001C87E8(0x11);
+    p = (GsEntry *) packet_open_direct(0x11);
     vertex_begin();
     if (arg1 == 0) tex = D_004DACAC[0];
     else tex = D_004DACB4[0];
-    func_001C8658((s32) p, 1);
-    func_0034D208(tex);
-    func_0034D6E8(tex);
-    p = (GsEntry *) func_001C87E8(0x11);
+    packet_close((s32) p, 1);
+    texture_load(tex);
+    texture_send_direct(tex);
+    p = (GsEntry *) packet_open_direct(0x11);
     p[0].l[0] = 0x1000000000008001LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0x8000000044LL;
@@ -101,6 +101,6 @@ void func_00324340(s128 pos, s32 arg1) {
     p[1].l[0] = 0x50000;
     p[1].l[1] = 0x47;
     p += 2;
-    func_001C8658((s32) p, 1);
-    func_001C85F8(D_003DD630);
+    packet_close((s32) p, 1);
+    packet_call(D_003DD630);
 }

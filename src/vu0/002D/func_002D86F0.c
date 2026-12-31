@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 s128 func_001C9B90(s128, s128, s128);
-void func_00200470(s32, f32);
+void move_path_set_param(s32, f32);
 s128 func_00200518(s32);
 s128 func_002005E8(s32);
 extern s32 D_005366EC;
@@ -38,7 +38,7 @@ void func_002D86F0(s32 arg0, void *arg1) {
         M2C_FIELD(arg1, f32 *, 0x3CC) = (f32) M2C_FIELD(arg1, f32 *, 0x3C8);
         temp_f3_2 = temp_f3 + (((sp20_x / sp30_x) - temp_f3) * temp_f1);
         M2C_FIELD(arg1, f32 *, 0x3E0) = temp_f3_2;
-        func_00200470(M2C_FIELD(arg1, s32 *, 0xBC), temp_f3_2 * M2C_FIELD(arg1, f32 *, 0xD4));
+        move_path_set_param(M2C_FIELD(arg1, s32 *, 0xBC), temp_f3_2 * M2C_FIELD(arg1, f32 *, 0xD4));
         M2C_FIELD(arg1, s128 *, 0) = func_00200518(M2C_FIELD(arg1, s32 *, 0xBC));
         M2C_FIELD(arg1, s128 *, 0x10) = func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC));
     }

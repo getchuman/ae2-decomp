@@ -64,7 +64,7 @@ s32 func_0032CDC8(s128);
 void func_002D7C60(s32, Object *);
 void func_002D8608(s32, Object *);
 void func_002D86F0(s32, Object *);
-void func_00339388(s32, Object *, s32);
+void stage_object_step(s32, Object *, s32);
 void func_0033BC40(s32, Object *);
 
 extern Game *D_00535C38;
@@ -86,7 +86,7 @@ static inline void take(Object *self, s128 place) {
 }
 
 /* Finds out whether the object is to be shown, and where: each bit of "wanted" stands for one situation of the game. */
-s128 func_002D74A0(s32 arg0, Object *self, s128 arg2) {
+s128 futsaru_cam_step(s32 arg0, Object *self, s128 arg2) {
     self->place = 0;
     self->unk2CC &= ~1;
     if (func_002F92D8() == 0) {
@@ -202,7 +202,7 @@ s128 func_002D74A0(s32 arg0, Object *self, s128 arg2) {
     } else if (self->wanted < 0) {
         self->unk2CC |= 1;
     }
-    func_00339388(arg0, self, 0);
+    stage_object_step(arg0, self, 0);
     if (self->unk2BC & 0x20) {
         func_002D86F0(arg0, self);
     } else {

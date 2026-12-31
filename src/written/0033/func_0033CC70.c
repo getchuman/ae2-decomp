@@ -18,7 +18,7 @@ typedef struct {
     s32 states[16];    /* 0x47C */
 } Group;
 
-s32 func_001DA650(s128);
+s32 object_find(s128);
 s32 func_001DA8C8(s32);
 s32 func_0033B780(s32);
 
@@ -28,7 +28,7 @@ s32 func_0033CC70(s32 arg0, s32 arg1, Group *group) {
 
     if (group->unk2BC & 2) {
         for (i = 0; i < group->count; i++) {
-            s32 object = func_0033B780(func_001DA650(group->names[i]));
+            s32 object = func_0033B780(object_find(group->names[i]));
 
             if (object != 0) {
                 s32 state = func_001DA8C8(object);
@@ -54,7 +54,7 @@ s32 func_0033CC70(s32 arg0, s32 arg1, Group *group) {
         }
     } else {
         for (i = 0; i < group->count; i++) {
-            s32 object = func_0033B780(func_001DA650(group->names[i]));
+            s32 object = func_0033B780(object_find(group->names[i]));
 
             if (object != 0) {
                 count += func_001DA8C8(object) & 1;

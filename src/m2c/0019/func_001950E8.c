@@ -6,7 +6,7 @@ typedef union { s32 w[4]; s128 q; } Args;
 extern s128 D_004F9870[];
 s32 func_00195210(s128);
 void func_00195410(s32, s32);
-s32 func_00249F10(s32);
+s32 window_exists(s32);
 s32 WinPostMsg(s32, s128, s32, s128);
 
 void func_001950E8(f32 farg0, s32 arg0, f32 farg1, Four *arg1, s32 arg2, s32 arg3, f32 farg2, f32 farg3, s32 arg4, s32 arg5) {
@@ -22,7 +22,7 @@ void func_001950E8(f32 farg0, s32 arg0, f32 farg1, Four *arg1, s32 arg2, s32 arg
     M2C_FIELD(p, s32 *, 0x1C) = arg4;
     M2C_FIELD(p, s8 *, 0xC7) = arg5;
     func_00195410(p, h);
-    if (func_00249F10(h)) {
+    if (window_exists(h)) {
         Args a;
         a.w[0] = p;
         a.w[1] = arg0;

@@ -9,9 +9,9 @@ typedef struct {
     Handle handle;
 } Owner;
 
-Handle func_0024A150(void);
+Handle window_none(void);
 
 void func_00220828(Owner *self) {
     self->unk14 = 0;
-    self->handle = func_0024A150();
+    self->handle = window_none();
 }

@@ -3,22 +3,23 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "messages.h"
-s32 func_001D3428(s128, f32, s32, s64 *, s32);
+#include "boss/boss_blue.h"
+s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 
-s128 func_001383B8(s32);
+s128 boss_place(s32);
 s32 func_001383A0(s32) __attribute__((pure));
 
-void func_00143EF0(s32 arg0) {
+void func_00143EF0(BossBlue *self) {
     s64 list[32];
-    s32 body = M2C_FIELD(arg0, s32 *, 0);
+    s32 body = self->unk0;
     s32 n, i;
 
-    if (M2C_FIELD(arg0, s32 *, 4) != 7) {
-        n = func_001D3428(func_001383B8(body), 5.0f, 0x10, list, 32);
+    if (self->unk4 != 7) {
+        n = map_find_hulls(boss_place(body), 5.0f, 0x10, list, 32);
         for (i = 0; i < n; i++) {
             s64 id = list[i];
 
-            send_message_11((s32) id, (s32) (id >> 32), func_001383A0(body), 0x16, func_001383B8(body), (s128) 0);
+            send_message_11((s32) id, (s32) (id >> 32), func_001383A0(body), 0x16, boss_place(body), (s128) 0);
         }
     }
 }

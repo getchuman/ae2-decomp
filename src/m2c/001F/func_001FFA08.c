@@ -8,7 +8,7 @@ void func_001FFA08(void) {
 
 }
 
-void func_00200270(void *arg0) {
+void move_path_free(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0);

@@ -15,8 +15,8 @@ typedef struct {
     s128 pos;
 } Player;
 
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
-Player *func_002C3208(void);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, u64);
+Player *player_first(void);
 
 static inline s128 limit(s128 v, f32 max) {
     f32 length = vec_x(vec_length(v));
@@ -52,7 +52,7 @@ static inline s128 moved_xz(s128 *pos, s128 by) {
 
 /* The camera behind the player, looking at the boss. */
 void func_001864D0(Boss *boss, View *view) {
-    s128 player = func_002C3208()->pos;
+    s128 player = player_first()->pos;
     s128 dir = vec_normalize(vec_with_y(vec_sub(boss->pos, player), 0.0f));
     f32 flat = low_float(vec_distance_xz(player, boss->pos));
     f32 to_boss = low_float(distance_xz(boss->pos, player));
@@ -70,7 +70,7 @@ void func_001864D0(Boss *boss, View *view) {
         s128 from = vec_add_to_y(boss->pos, 20.0f);
         s128 to = vec_with_y(vec_sub(player, vec_scale(dir, 60.0f)), low_float(prot3w(from)));
 
-        if (func_001D3CE0(from, to, &hit, &normal, 1, 0) == 2) {
+        if (map_hit_line(from, to, &hit, &normal, 1, 0) == 2) {
             view->eye_goal = vec_add(hit, vec_scale(dir, 2.0f));
         } else {
             view->eye_goal = vec_add_to_y(vec_sub(player, vec_scale(dir, 60.0f)), 20.0f);

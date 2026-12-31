@@ -57,7 +57,7 @@ typedef struct {
     State state;
 } Object;
 
-s32 func_002C3C50(void);
+s32 player_health(void);
 s32 func_003076C0(Object *, s32, s32);
 void func_003081E8(Object *);
 void func_003081F0(Object *, s128, s32, s32);
@@ -73,7 +73,7 @@ s128 func_00308488(s32);
 s128 func_003078C0(Object *self) {
     s32 sum = 0;
     s32 stage = D_003E0660.unk8;
-    s32 score = func_002C3C50();
+    s32 score = player_health();
     s32 draw = random_below(100) + 1;
     f32 limit = random_unit() * 100.0f;
     f32 total;

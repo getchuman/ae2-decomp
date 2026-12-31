@@ -19,9 +19,9 @@ typedef struct {
 
 s128 func_002023B8(s32, s128, s128, s128 *);
 s128 func_00202818(s32, s128, s128, s128 *, s128 *);
-s128 func_00207D60(s32);
-void func_00207D68(s32, s128);
-s128 func_00207D78(s32);
+s128 body_place(s32);
+void body_set_place(s32, s128);
+s128 body_direction(s32);
 
 static inline f32 distance_of(s128 a, s128 b) {
     VecUnion r;
@@ -59,8 +59,8 @@ s128 func_001E9228(Actor *self, s32 slide) {
     f32 distance;
     s32 model = self->model;
 
-    start = func_00207D60(model);
-    point = vec_add(start, vec_scale(func_00207D78(model), self->speed));
+    start = body_place(model);
+    point = vec_add(start, vec_scale(body_direction(model), self->speed));
     if (slide != 0) {
         point = slide_move(self, start, point);
     } else {
@@ -75,6 +75,6 @@ s128 func_001E9228(Actor *self, s32 slide) {
     } else {
         point = vec_add(point, vec_only_y(self->lift));
     }
-    func_00207D68(self->model, point);
+    body_set_place(self->model, point);
     return point;
 }

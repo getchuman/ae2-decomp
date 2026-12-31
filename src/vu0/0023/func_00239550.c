@@ -18,7 +18,7 @@ typedef struct {
     s32 unk5488;
 } Owner;
 
-Handle func_0024A150(void);
+Handle window_none(void);
 
 void func_00239550(Owner *self) {
     Handle *handles = self->handles;
@@ -29,7 +29,7 @@ void func_00239550(Owner *self) {
     self->unk5488 = 0;
     self->unk260 = 0;
     for (i = 0; i < 1000; i++) {
-        Handle handle = func_0024A150();
+        Handle handle = window_none();
 
         *counts++ = 0;
         copy_handle(handles, &handle);

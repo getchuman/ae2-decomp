@@ -1,6 +1,6 @@
 #include "gs_packet.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 
 /* One corner in the middle of the 4096 x 4096 drawing area, in front of everything. The names are guesses. */
 static inline void fan_corner(GsEntry *p, f32 x, f32 y, s64 kind) {
@@ -18,8 +18,8 @@ static inline void fan_corner(GsEntry *p, f32 x, f32 y, s64 kind) {
 static inline void fan_point(GsEntry *p, f32 at) {
     f32 angle = at * 0x1.1d0158p+4f;
     f32 radius = at * 0x1.204188p+0f;
-    f32 x = func_001A2C40(angle) * 512.0f * radius;
-    f32 y = func_001A2C40(angle - 0x1.921fb4p+0f) * 448.0f * radius;
+    f32 x = float_cos(angle) * 512.0f * radius;
+    f32 y = float_cos(angle - 0x1.921fb4p+0f) * 448.0f * radius;
 
     fan_corner(p, x, y, 5);
 }

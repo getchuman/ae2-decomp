@@ -3,7 +3,7 @@
 #include "mmi.h"
 
 #include "float_minmax.h"
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 
 f32 func_00336408(s128 first, s128 second) {
     f32 firstZ;
@@ -22,7 +22,7 @@ f32 func_00336408(s128 first, s128 second) {
             firstAngle = -1.5707963f;
         }
     } else {
-        firstAngle = func_001A2D50(firstZ / firstX);
+        firstAngle = float_atan(firstZ / firstX);
         if (firstX < 0.0f) {
             if (firstZ < 0.0f) {
                 firstAngle += -3.1415926f;
@@ -39,7 +39,7 @@ f32 func_00336408(s128 first, s128 second) {
             secondAngle = -1.5707963f;
         }
     } else {
-        secondAngle = func_001A2D50(secondZ / secondX);
+        secondAngle = float_atan(secondZ / secondX);
         if (secondX < 0.0f) {
             if (secondZ < 0.0f) {
                 secondAngle += -3.1415926f;

@@ -11,10 +11,10 @@ typedef struct {
 } Grid;
 
 s128 func_00201CE8(s32);
-s32 func_001D3428(s128, f32, s32, s64 *, s32);
+s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 s32 func_001DB9E0(s32);
 void func_00201BD8(s32, s128 *, s128 *, f32 *, f32 *);
-s32 func_002020C8(s32, s128, f32);
+s32 box_touches_ball(s32, s128, f32);
 s32 func_001D2D68(s128, s128, s128 *, s128 *);
 extern s128 D_00512760[];
 
@@ -22,7 +22,7 @@ static inline s32 is_blocked(s32 area) {
     s64 found[32];
     s32 blocked = 0;
     s32 i = 0;
-    s32 count = func_001D3428(func_00201CE8(area), 0.0f, 0x80, found, 32);
+    s32 count = map_find_hulls(func_00201CE8(area), 0.0f, 0x80, found, 32);
 
     for (; i < count; i++) {
         s64 id = found[i];
@@ -65,7 +65,7 @@ void func_001F5720(Grid *self) {
             s128 place = vec_add(vec_add(vec_scale(D_00512760[0], x), vec_scale(D_00512760[2], z)), vec_origin());
 
             place = vec_with_y_in_high(place, (low + high) * 0.5f);
-            if (func_002020C8(self->area, place, 0.0f)) {
+            if (box_touches_ball(self->area, place, 0.0f)) {
                 if (func_001D2D68(vec_with_y_in_high(place, high + 10.0f), vec_with_y_in_high(place, low - 10.0f), &hit, &hit) != 2) {
                     self->places[self->count++] = place;
                 }

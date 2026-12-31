@@ -1,15 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "float_minmax.h"
-
-extern s32 D_003B2104[];
+#include "game.h"
 
 s32 func_002F2AC0(s32 arg0, s32 arg1) {
     s32 entry = arg0 + 0x210;
     s32 result = 0;
     s32 i;
 
-    if (D_003B2104[0] != 0) {
+    if (D_003B20A0.pause != 0) {
         return 0;
     }
     for (i = 0; i < 2; i++) {

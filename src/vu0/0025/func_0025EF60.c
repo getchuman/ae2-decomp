@@ -4,7 +4,7 @@
 #include "mmi.h"
 #include "handle.h"
 s32 WinGetLocalMem(s32);
-s32 func_0024B140(s32, s32, s128, s32, s32);
+s32 win_message_id(s32, s32, s128, s32, s32);
 extern s32 D_0048D830[];
 extern s128 D_0051BBE0[];
 extern s128 D_0051BBF0[];
@@ -14,16 +14,16 @@ extern volatile s32 D_00535728;
 extern volatile s32 D_0053572C;
 extern s32 D_005D60A0[];
 void func_0024B3D0(s128, s128, s32, s128);
-void func_0024B318(s32, s128, s128);
+void win_post(s32, s128, s128);
 s32 func_0025EF60(HandleWide a, s128 arg1, s32 arg2) {
     s32 x;
 
-    switch (func_0024B140((s32) &a, (s32) D_0048D830, arg1, arg2, 3)) {
+    switch (win_message_id((s32) &a, (s32) D_0048D830, arg1, arg2, 3)) {
     case 0:
         x = M2C_FIELD(WinGetLocalMem((s32) &a), s32 *, 0x60);
         D_00535724++;
         D_0053572C = x;
-        func_0024B318((s32) D_005D60A0, D_0051BBE0[0], 0);
+        win_post((s32) D_005D60A0, D_0051BBE0[0], 0);
         break;
     case 1:
         D_00535728++;

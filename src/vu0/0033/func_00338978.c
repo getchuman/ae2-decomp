@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "script_stack.h"
 
-void func_00200470(s32, f32);
+void move_path_set_param(s32, f32);
 s128 func_00200518(s32);
 s128 func_002005E8(s32);
 
@@ -34,7 +34,7 @@ block_6:
             }
         }
         if (var_f12 > 0.0f) {
-            func_00200470(M2C_FIELD(arg1, s32 *, 0xBC), var_f12);
+            move_path_set_param(M2C_FIELD(arg1, s32 *, 0xBC), var_f12);
             M2C_FIELD(arg1, s128 *, 0) = func_00200518(M2C_FIELD(arg1, s32 *, 0xBC));
             M2C_FIELD(arg1, s128 *, 0x10) = func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC));
         }

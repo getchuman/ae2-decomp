@@ -5,7 +5,7 @@ typedef int v16qi __attribute__((mode(V16QI)));
 typedef int v8hi __attribute__((mode(V8HI)));
 typedef int v4si __attribute__((mode(V4SI)));
 
-/* A part of a model as func_0034A0E8 passes it. The names are guesses. */
+/* A part of a model as model_send_parts passes it. The names are guesses. */
 typedef struct {
     s32 offset;
     u16 unk4, unk6;
@@ -36,8 +36,8 @@ typedef struct {
 
 #define CORNERS ((Corner *) 0x70001000)
 
-s64 func_0034BFC0(s32);
-s128 func_003533D0(s32);
+s64 texture_offset_of(s32);
+s128 depth_list_texture(s32);
 
 static inline s64 texture_offset(s64 offset) {
     s128 v;
@@ -106,7 +106,7 @@ static inline s32 vu0_word(s32 offset) {
 
 /* Moves the corners of a part with two bones each and draws its triangles with clipping. */
 void func_00349D88(Part *part, Vertex *vertex) {
-    Entry *list = func_00352DE8(1);
+    Entry *list = depth_list_get(1);
     Triangle *triangle;
     s32 i, id, count;
     s64 offset;
@@ -150,14 +150,14 @@ void func_00349D88(Part *part, Vertex *vertex) {
         vertex++;
     }
     id = part->texture;
-    texture = func_003533D0(id);
+    texture = depth_list_texture(id);
     if (id >= 0) {
-        offset = func_0034BFC0(id);
+        offset = texture_offset_of(id);
     } else {
         offset = 0;
     }
     offset = texture_offset(offset);
-    packet = func_0034A510();
+    packet = frame_memory_begin();
     count = part->count;
     for (i = 0; i < count; i++) {
         s32 j;
@@ -209,5 +209,5 @@ void func_00349D88(Part *part, Vertex *vertex) {
             }
         }
     }
-    func_0034A520(packet);
+    frame_memory_end(packet);
 }

@@ -1,4 +1,5 @@
 #include "script_stack.h"
+#include "game.h"
 
 typedef struct {
     u8 pad[0x90];
@@ -6,7 +7,7 @@ typedef struct {
     s32 last;
 } State;
 
-extern s32 func_002C3C28(void);
+extern s32 player_attack_number(void);
 
 s32 func_0013E868(State *s) {
     s32 arg = low_word(script_arg_of(D_003B2140[0], 2));
@@ -14,7 +15,7 @@ s32 func_0013E868(State *s) {
         return 0;
     }
     if (arg == 1 || arg == 11) {
-        s32 current = func_002C3C28();
+        s32 current = player_attack_number();
         if (s->last == current) {
             return 0;
         }

@@ -33,25 +33,25 @@ typedef struct {
     f32 unk474;
 } Self;
 
-f32 func_001A2C40(f32);
-s128 func_001C9500(s128);
-s32 func_001DA650(s128);
-s128 func_001DA888(s32);
-void func_00200470(s32, f32);
+f32 float_cos(f32);
+s128 direction_from_angles(s128);
+s32 object_find(s128);
+s128 object_position(s32);
+void move_path_set_param(s32, f32);
 s128 func_002005E8(s32);
-s128 func_0026FCD8(s32, s128);
-s128 func_0026FD40(s32, s128);
-s32 func_00270608(s32, f32, s32);
-f32 func_00336210(f32);
+s128 camera_set_eye(s32, s128);
+s128 camera_set_look(s32, s128);
+s32 camera_switch(s32, f32, s32);
+f32 angle_wrap_turn(f32);
 s32 func_0033B780(s32);
 extern Ball *D_004D9EC8[];
 extern s32 D_005366EC, D_005366F0;
 
 static inline f32 sine(f32 angle) {
-    return func_001A2C40(angle);
+    return float_cos(angle);
 }
 static inline f32 cosine(f32 angle) {
-    return func_001A2C40(angle - 1.5707963f);
+    return float_cos(angle - 1.5707963f);
 }
 
 /* Moves the camera: in a circle around a point, or at the place of the thing itself. */
@@ -62,28 +62,28 @@ void func_002D8230(s32 unused, Self *self) {
         self->radius = self->unk3DC;
         self->eyeHeight = self->unk3D4;
         if (self->flags & 0x800) {
-            self->angle = self->unk474 = func_00336210(direction(D_004D9EC8[0]->speed.f[0], D_004D9EC8[0]->speed.f[2]));
+            self->angle = self->unk474 = angle_wrap_turn(direction(D_004D9EC8[0]->speed.f[0], D_004D9EC8[0]->speed.f[2]));
         } else {
             self->angle = self->unk468;
         }
         at = vec_add(self->center, vec_set(self->radius * sine(self->angle), 0.0f, -self->radius * cosine(self->angle), 1.0f));
-        func_0026FCD8(self->camera, vec_add(at, vec_set(0.0f, self->eyeHeight, 0.0f, 1.0f)));
-        func_0026FD40(self->camera, vec_add(self->center, vec_set(0.0f, self->aimHeight, 0.0f, 1.0f)));
-        func_00270608(self->camera, self->unk3C0, 0);
+        camera_set_eye(self->camera, vec_add(at, vec_set(0.0f, self->eyeHeight, 0.0f, 1.0f)));
+        camera_set_look(self->camera, vec_add(self->center, vec_set(0.0f, self->aimHeight, 0.0f, 1.0f)));
+        camera_switch(self->camera, self->unk3C0, 0);
     } else {
         if (self->model != 0) {
-            self->view = func_001C9500(func_002005E8(self->model));
+            self->view = direction_from_angles(func_002005E8(self->model));
         } else {
             self->view = self->unk80;
         }
         self->unk3E0 = 0;
         if (vec_is_nonzero(self->target)) {
-            s32 thing = func_0033B780(func_001DA650(self->target));
+            s32 thing = func_0033B780(object_find(self->target));
 
             if (thing == 0) {
                 return;
             }
-            at = func_001DA888(thing);
+            at = object_position(thing);
         } else if (self->mode & 0x18) {
             if (self->mode & 0x10) {
                 at = vec_add_xyz(self->pos, vec_scale(self->view, 30.0f));
@@ -94,11 +94,11 @@ void func_002D8230(s32 unused, Self *self) {
             at = self->center;
         }
         self->aim = at;
-        func_0026FCD8(self->camera, vec_add(self->pos, vec_set(0.0f, self->eyeHeight, 0.0f, 1.0f)));
-        func_0026FD40(self->camera, vec_add(at, vec_set(0.0f, self->aimHeight, 0.0f, 1.0f)));
-        func_00270608(self->camera, self->unk3C0, 0);
+        camera_set_eye(self->camera, vec_add(self->pos, vec_set(0.0f, self->eyeHeight, 0.0f, 1.0f)));
+        camera_set_look(self->camera, vec_add(at, vec_set(0.0f, self->aimHeight, 0.0f, 1.0f)));
+        camera_switch(self->camera, self->unk3C0, 0);
         if (self->model != 0) {
-            func_00200470(self->model, 0.0f);
+            move_path_set_param(self->model, 0.0f);
         }
     }
     {

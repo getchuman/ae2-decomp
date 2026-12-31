@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 typedef struct {
     s32 code;
@@ -41,14 +42,14 @@ loop_1:
 
 void func_0018DB98(void);
 void func_0018DBF0(s128);
-void func_0019D740(void);
+void stage_timer_reset(void);
 s32 func_0019D7F8(void);
 s32 func_0019D808(void);
 s32 func_0019D818(void);
 s32 func_0019D830(void);
-s128 func_001A41B0(char *);
+s128 name_from_text(char *);
 s128 func_001B6818(void **, s128);
-s32 func_001DA650(s128);
+s32 object_find(s128);
 s32 func_001DA6F8(s32);
 void *func_001DA978(s32);
 extern s32 D_003E0664[];
@@ -82,20 +83,20 @@ s32 func_0018DCF0(void) {
     if (D_005345B8 >= 1 && D_005345B8 <= 10) {
         entry = func_0018DBA8(D_005345B8);
         if (entry) {
-            id = func_001DA6F8(func_001DA650(D_004F8D20.q));
+            id = func_001DA6F8(object_find(D_004F8D20.q));
             script_begin();
-            script_push(func_001A41B0(entry->name));
+            script_push(name_from_text(entry->name));
             script_push(D_004F8D30.q);
             object = func_001DA978(id);
             SCRIPT_RECEIVER(object)(object, 0x3A, (s128)0);
             script_end();
             func_0018DB98();
-            func_0019D740();
-            D_003B20A0.flags |= 1;
+            stage_timer_reset();
+            D_003B20A0.unkD0 |= 1;
             return 1;
         }
         func_0018DB98();
-        func_0019D740();
+        stage_timer_reset();
         return 0;
     }
     if (D_005345B8 == 13) {
@@ -119,6 +120,6 @@ s32 func_0018DCF0(void) {
         }
     }
     func_0018DB98();
-    func_0019D740();
+    stage_timer_reset();
     return result;
 }

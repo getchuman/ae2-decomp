@@ -3,16 +3,16 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 
-s32 func_0034BE98(s32);
+s32 texture_find_text(s32);
 extern M2C_UNK D_00500EC0[];
 
 void func_001BD5A8(f32 fparg0, f32 fparg1) {
     Sprite *temp_v0;
 
-    temp_v0 = func_0018A3F8(0);
+    temp_v0 = sprite_new(0);
     temp_v0->unk4 = 1;
     temp_v0->unk8 = 5;
-    temp_v0->unkC = func_0034BE98((s32) (void *)D_00500EC0);
+    temp_v0->unkC = texture_find_text((s32) (void *)D_00500EC0);
     temp_v0->unk70 = 0x44;
     temp_v0->unk84 = 0x1000;
     temp_v0->unk86 = 0x400;

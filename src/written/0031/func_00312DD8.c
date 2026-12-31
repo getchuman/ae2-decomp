@@ -136,7 +136,7 @@ typedef struct {
     u32 mode; /* 0xA0 */
 } Game;
 
-s32 func_001A39B8(s32, s32, s32);
+s32 heap_alloc_end(s32, s32, s32);
 
 extern s32 D_00534618;
 extern Game *D_00535A80;
@@ -183,10 +183,10 @@ void func_00312DD8(s128 position, s32 unused0, s128 unused1) {
     motion->second = NULL;
     motion->first = NULL;
     if (D_00535C38->count == 0) {
-        motion->second = (Model *) func_001A39B8(0xF0, (s32) D_00535C00, D_00534618);
+        motion->second = (Model *) heap_alloc_end(0xF0, (s32) D_00535C00, D_00534618);
         motion->first = NULL;
         for (i = 0; i < 6; i++) {
-            model = (Model *) func_001A39B8(0x110, (s32) D_00535C08, D_00534618);
+            model = (Model *) heap_alloc_end(0x110, (s32) D_00535C08, D_00534618);
             player->parts[i] = model;
             model->unk60 = 0;
             model->unk84 = 0;
@@ -227,7 +227,7 @@ void func_00312DD8(s128 position, s32 unused0, s128 unused1) {
         motion->unk68 = 0;
     } else {
         motion->second = NULL;
-        model = (Model *) func_001A39B8(0xD0, (s32) D_00535C10, D_00534618);
+        model = (Model *) heap_alloc_end(0xD0, (s32) D_00535C10, D_00534618);
         motion->first = model;
         motion->unkC = 3.1415926f;
         motion->unk34 = 0;

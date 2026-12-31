@@ -3,8 +3,8 @@
 
 void func_00214458(Handle *);
 void *func_00224510(s32);
-Handle func_0026B108(void *);
-void func_0026B630(Handle *, f32);
+Handle sprite_window_make_picture(void *);
+void sprite_window_set_depth(Handle *, f32);
 
 /* Two inline functions that each get the address of the state: the names are guesses. */
 static inline void update_flags(T0048E300 *state) {
@@ -24,9 +24,9 @@ static inline void update_flags(T0048E300 *state) {
 
 static inline void show_picture(T0048E300 *state) {
     if (state->unk36280 == 2) {
-        state->unk3D180 = func_0026B108(func_00224510(state->unk3D170 == 0 ? 0x74 : 0x75));
+        state->unk3D180 = sprite_window_make_picture(func_00224510(state->unk3D170 == 0 ? 0x74 : 0x75));
         func_00214458(&state->unk3D180);
-        func_0026B630(&state->unk3D180, 4.0f);
+        sprite_window_set_depth(&state->unk3D180, 4.0f);
     }
 }
 

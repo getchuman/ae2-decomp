@@ -16,10 +16,10 @@ typedef struct {
     s16 unk80, unk82, unk84, unk86;
     f32 unk88, unk8C;
 } FloatSprite;
-s32 func_0018A3F8(s32);
+s32 sprite_new(s32);
 
 void func_001B2B78(s32 unused, FloatSprite *from) {
-    FloatSprite *to = (FloatSprite *)func_0018A3F8(0);
+    FloatSprite *to = (FloatSprite *)sprite_new(0);
     s32 image = from->unkC;
     s32 depth;
 

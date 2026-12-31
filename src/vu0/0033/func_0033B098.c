@@ -5,7 +5,7 @@
 #include "messages.h"
 
 s32 func_001DA978(s32);
-void func_003380C8(s32, s32, s128);
+void object_set_param(s32, s32, s128);
 
 void func_0033B098(s32 arg0, s32 arg1) {
     s32 hit = 0;
@@ -41,7 +41,7 @@ void func_0033B098(s32 arg0, s32 arg1) {
             return;
     }
     if (hit != 0) {
-        func_003380C8(arg0, 2, vec_normalize(M2C_FIELD(arg1, s128 *, 0x300)));
+        object_set_param(arg0, 2, vec_normalize(M2C_FIELD(arg1, s128 *, 0x300)));
         send_message(func_001DA978(arg0), 0x36, vec_with_word_x((s128) 0, 1));
     }
 }

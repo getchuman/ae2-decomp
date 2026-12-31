@@ -6,7 +6,7 @@
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline s128 vec_limit(s128 v, f32 max) { f32 d = vec_x(vec_length(v)); if (max < d) { v = vec_scale(v, max / d); } return v; }
 s128 func_00184640(s128, s128, f32);
-s32 func_002C3208(void);
+s32 player_first(void);
 void func_003559D0(s32);
 
 void func_00356098(void *arg0, void *unused) {
@@ -16,7 +16,7 @@ void func_00356098(void *arg0, void *unused) {
     s128 temp_v0;
     void *temp_s1;
 
-    temp_a0 = M2C_FIELD(func_002C3208(), VecUnion *, 0x10).v;
+    temp_a0 = M2C_FIELD(player_first(), VecUnion *, 0x10).v;
     temp_s1 = M2C_FIELD(arg0, void **, 0x7210);
     sp0_x = vec_x(vec_distance(temp_a0, M2C_FIELD(arg0, VecUnion *, 0x140).v));
     temp_v0 = vec_sub(temp_a0, M2C_FIELD(arg0, VecUnion *, 0x140).v);

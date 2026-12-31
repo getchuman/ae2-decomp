@@ -6,7 +6,7 @@
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--U-100%25-007ec6" alt="NTSC-U: 100 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
-<a href="#names"><img src="https://img.shields.io/badge/named_functions-11.5_%25-2f81f7" alt="Named functions: 11.5 %"></a>
+<a href="#names"><img src="https://img.shields.io/badge/named_functions-52.8_%25-2f81f7" alt="Named functions: 52.8 %"></a>
 <a href="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
@@ -14,6 +14,10 @@ A matching decompilation of **Ape Escape 2** for PlayStation 2: C source code th
 the game's executable. It covers the American version; work on the European and the Japanese one (*Saru! Get You! 2*) has not started. The
 tools and the way of working come from Open-Ape's [ae3-decomp](https://github.com/Open-Ape/ae3-decomp), which has done this
 for Ape Escape 3.
+
+How does the net pick a monkey? On the ground the game looks for one as soon as the swing starts
+([player_net_catch.c](src/vu0/002B/player_net_catch.c)). It takes the first monkey it finds within reach that is right next to you or no
+more than 45 degrees to either side of the swing ([player_find_monkey.c](src/written/002A/player_find_monkey.c)).
 
 > **Warning.** This repository contains no game data, executables, disc images or proprietary toolchains. You need your
 > own copy of the game. Read [LEGAL.md](LEGAL.md) before contributing.
@@ -30,11 +34,68 @@ Every function of the American version is matched.
 
 ### Names
 
-1,086 of the 9,431 functions have a real name (11.5 %), nearly all of them library code. Libraries with a public source have
-the names of that source. 92 names of the game's own functions, and the names of 19 of its source files, stand in the
-executable itself ([docs/source-files.md](docs/source-files.md)). All other functions are still called by their address
-(`func_00123456`), and most types, fields and variables are guesses or placeholders. The names we know are in
-[config/symbol_addrs.txt](config/symbol_addrs.txt).
+<!-- names -->
+4,981 of the 9,431 functions have a name (52.8 %). 2,731 of these names come from the game or a library,
+and 2,250 are guesses from what the code does.
+<!-- /names -->
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/names-dark.svg">
+<img src="docs/images/names-light.svg" width="680" alt="Share of functions with a name: all, the game's own code, and each area of the game. The table below has the numbers.">
+</picture>
+
+<details>
+<summary>The numbers for each area</summary>
+
+<!-- areas -->
+| Area | Functions | Named | Of these, guesses | Share named |
+|---|---:|---:|---:|---:|
+| All functions | 9,431 | 4,981 | 2,250 | 52.8 % |
+| The game's own code | 8,101 | 3,890 | 2,050 | 48.0 % |
+| Monkeys | 520 | 479 | 43 | 92.1 % |
+| Settings and scripts | 157 | 154 | 33 | 98.1 % |
+| Bosses | 1,113 | 418 | 149 | 37.6 % |
+| Modes, files, cutscenes, movies | 945 | 569 | 473 | 60.2 % |
+| Sound, saves, controllers | 594 | 273 | 240 | 46.0 % |
+| Enemies, weapons, objects | 956 | 408 | 192 | 42.7 % |
+| Menus and font | 1,189 | 295 | 66 | 24.8 % |
+| Camera and effects | 219 | 115 | 103 | 52.5 % |
+| Player, gadgets, vehicles | 614 | 569 | 448 | 92.7 % |
+| Stages and their objects | 1,170 | 299 | 38 | 25.6 % |
+| Drawing, models, light | 624 | 311 | 265 | 49.8 % |
+| Libraries | 1,330 | 1,091 | 200 | 82.0 % |
+<!-- /areas -->
+
+The areas are ranges of addresses, so a few functions near a border may belong to the next one.
+
+</details>
+
+Where the names come from:
+
+- **Libraries.** Those with a public source have the names of that source.
+- **The game.** 92 names stand in the executable as they are, together with the names of 19 source files
+  ([docs/source-files.md](docs/source-files.md)). Others are made from its tables, settings and window messages
+  ([docs/names.md](docs/names.md)).
+- **Guesses** are marked as such. A byte match can't tell whether a name is right.
+
+What still makes the sources hard to read:
+
+<!-- readability -->
+| Left in the game's own sources | Number |
+|---|---:|
+| Functions without a name | 4,211 |
+| Variables of the decompiler (`arg0`, `temp_v0`) | 69,269 |
+| Macros of the decompiler (`M2C_FIELD`) | 28,952 |
+| Fields without a name (`unk1C`) | 18,719 |
+| Uses of functions and data without a name (`func_00123456`, `D_00123456`) | 63,283 |
+| Matching devices with a comment, in 169 files (some have none yet) | 207 |
+<!-- /readability -->
+
+[docs/graphics.md](docs/graphics.md) explains how the drawing code fits together, and [docs/system.md](docs/system.md) the start, files,
+memory, sound, movies and saves.
+
+All other functions are still called by their address (`func_00123456`), and most types, fields and variables are guesses or
+placeholders. The names we know are in [config/symbol_addrs.txt](config/symbol_addrs.txt).
 
 ### What the numbers mean
 
@@ -63,7 +124,8 @@ a C program, not C++ ([docs/setup.md](docs/setup.md#5-the-compiler) has the evid
 that source in `src/lib/`: Lua 4.0, zlib 1.1.3, newlib and GCC's libgcc. What we learned about the compiler is in
 [docs/matching-notes.md](docs/matching-notes.md).
 
-`python3 tools/progress.py` prints the current numbers.
+`python3 tools/progress.py` prints the current numbers of matched functions. `python3 tools/readability.py --write` counts the names and
+placeholders again and updates the chart and the tables above.
 
 ## Supported versions
 

@@ -4,8 +4,8 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 *func_00378A30(s32) __attribute__((pure));
-s32 *func_00378A68(s32);
+s32 *snd_track(s32) __attribute__((pure));
+s32 *snd_bank(s32);
 
 s32 func_0037D358(u32 arg0, s32 arg1) {
     volatile s32 *voice;
@@ -13,10 +13,10 @@ s32 func_0037D358(u32 arg0, s32 arg1) {
     s32 i;
 
     if (arg0 < 0x30 && arg1 >= 0 && arg1 < 0x80) {
-        voice = func_00378A30(arg0);
+        voice = snd_track(arg0);
         voice[0] |= 0x2000;
         if ((voice[0] & 5) == 1) {
-            s32 a = *func_00378A68(*(u16 *) &voice[6]);
+            s32 a = *snd_bank(*(u16 *) &voice[6]);
             u16 *b = (u16 *) (a + M2C_FIELD(a, s32 *, 0x10));
 
             for (i = 0; i < b[0] + 1; i++) {

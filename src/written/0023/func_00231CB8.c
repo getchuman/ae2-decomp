@@ -19,7 +19,7 @@ typedef struct {
 void *func_002240D8(s32);
 void func_00224138(void *, s32);
 void func_00224158(void *, s32, s32);
-s32 func_0034BE40(s128);
+s32 texture_find(s128);
 
 extern s128 D_005187B0[];
 extern f32 D_005354B0;
@@ -38,7 +38,7 @@ void func_00231CB8(Net *net) {
     s32 i, j;
 
     quad = func_002240D8(1);
-    func_00224138(quad, func_0034BE40(D_005187B0[0]));
+    func_00224138(quad, texture_find(D_005187B0[0]));
     func_00224158(func_002240D8(1), 0x42, 10);
     for (i = 0; i < 9; i++) {
         for (j = 0; j < 7; j++) {

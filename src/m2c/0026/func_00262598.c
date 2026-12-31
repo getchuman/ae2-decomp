@@ -5,7 +5,7 @@ void func_0020C920(s32, s128);
 void func_0020D950(s32);
 void func_00254AF0(void);
 void func_00257668(void);
-void func_0025CE78(void);
+void editor_make(void);
 void func_0025E628(s32);
 void func_0025E950(s32, s32);
 void func_0025E960(s32, s32);
@@ -28,7 +28,7 @@ void func_00262598(s32 arg0) {
         func_0020D950((s32) (void *)D_003EE4F0);
         func_0020C920(0x80, 0);
         func_00254AF0();
-        func_0025CE78();
+        editor_make();
         func_0025E950(arg0, 0x67);
         return;
     case 0x67:

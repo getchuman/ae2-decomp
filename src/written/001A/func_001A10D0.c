@@ -5,7 +5,7 @@
 s64 func_001A0FC0(u64);
 
 /* Builds a packet that draws the texture over the whole target: the area of the target, the texture, and one sprite of
-   the size of the target. func_001A1388 passes one more value, which is not used. The names are guesses. */
+   the size of the target. display_init passes one more value, which is not used. The names are guesses. */
 void func_001A10D0(GsEntry *p, s32 target, s32 texture, s32 depth, s32 width, s32 height, s32 texture_width,
                    s32 texture_height, s32 unused) {
     GsEntry *e = p + 2;

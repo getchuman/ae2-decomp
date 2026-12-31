@@ -41,19 +41,19 @@ typedef struct {
     s32 flags;
 } Self;
 
-f32 func_001A2C40(f32);
-s128 func_001DA888(s32);
-s128 func_001DA898(s32);
+f32 float_cos(f32);
+s128 object_position(s32);
+s128 object_direction(s32);
 s32 func_003357A8(s32, s128);
-s128 func_00338108(s32, s32);
+s128 object_param(s32, s32);
 s32 func_0033B780(s32);
 
 static inline f32 sine(f32 angle) {
-    return func_001A2C40(angle);
+    return float_cos(angle);
 }
 
 static inline f32 cosine(f32 angle) {
-    return func_001A2C40(angle - 1.5707963f);
+    return float_cos(angle - 1.5707963f);
 }
 
 /* Puts the points on a sphere, or on a part of it with flag 0x80, around a place or a part of the model. */
@@ -73,9 +73,9 @@ void func_002ED350(s32 unused, Self *self, f32 size) {
         if (part == 0) {
             return;
         }
-        center = func_001DA888(part);
+        center = object_position(part);
         if (vec_is_nonzero(self->offset)) {
-            if (func_003357A8(0x70003210, func_001DA898(part)) != 0) {
+            if (func_003357A8(0x70003210, object_direction(part)) != 0) {
                 v = mat_apply((void *) 0x70003210, self->offset);
                 center = vec_add_xyz(center, v);
             } else {
@@ -115,7 +115,7 @@ void func_002ED350(s32 unused, Self *self, f32 size) {
             p->unkAC = 0.0f;
             if (self->flags & 1) {
                 if (self->model != 0) {
-                    p->push = func_00338108(self->model, 2);
+                    p->push = object_param(self->model, 2);
                     p->push = vec_with_y(p->push, 0.0f);
                 }
             } else {

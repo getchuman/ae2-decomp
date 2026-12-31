@@ -1,23 +1,23 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "gs_packet.h"
+#include "game.h"
 
 typedef struct {
     s16 kind, count;
     s32 unk4;
     u64 packet;
 } DrawEntry;
-s32 func_0034A510(void);
-void func_0034A520(s32);
+s32 frame_memory_begin(void);
+void frame_memory_end(s32);
 extern u32 D_004F7DF0[];
 extern DrawEntry *D_005344E0;
 extern s32 D_00536338;
-extern s32 D_003B20E4[];
 
 void func_0018A628(s32 self) {
-    s32 frame = D_003B20E4[0];
+    s32 frame = (s32) D_003B20A0.frame;
     u16 count = M2C_FIELD(self, u16 *, 8);
-    GsEntry *start = (GsEntry *)func_0034A510();
+    GsEntry *start = (GsEntry *)frame_memory_begin();
     GsEntry *p;
     s16 y;
     s32 i;
@@ -49,7 +49,7 @@ void func_0018A628(s32 self) {
         p[1].l[1] = (s32)(0x9000 | ((y + i * 4 + 0x720) << 20));
         p += 2;
     }
-    func_0034A520((s32)p);
+    frame_memory_end((s32)p);
     addr = (u32)start << 4 >> 4;
     entry = &D_005344E0[D_00536338];
     entry->kind = 0x10;

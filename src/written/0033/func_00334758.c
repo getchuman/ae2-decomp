@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 
 /* The direction tests read the same buttons as a word for single bits and
    a doubleword for diagonal combinations. The stick vector supplies X and Y. */
@@ -40,7 +40,7 @@ s32 func_00334758(void) {
                 angle = -1.5707963f;
             }
         } else {
-            angle = func_001A2D50(x / y);
+            angle = float_atan(x / y);
             if (y < 0.0f) {
                 if (x < 0.0f) {
                     var_f0 = -3.1415926f;

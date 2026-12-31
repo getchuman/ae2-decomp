@@ -6,7 +6,7 @@
 #include "matrix_stack.h"
 
 void func_0017D4A8(s32, s32, s32, Matrix *);
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
 
@@ -28,7 +28,7 @@ void func_0017DD10(s32 arg0, s32 arg1, s32 arg2, s128 pos, s128 dir, s128 normal
             yaw = -1.5707963f;
         }
     } else {
-        yaw = func_001A2D50(x / z);
+        yaw = float_atan(x / z);
         if (z < 0.0f) {
             if (x < 0.0f) {
                 yaw += -3.1415926f;

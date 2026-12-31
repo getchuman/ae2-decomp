@@ -26,10 +26,10 @@ typedef struct {
     f32 unk9C0;
 } Menu;
 
-s128 func_0020BE98(s128, s128, s128);
-Sprite *func_0018A3F8(s32);
+s128 dvt_send_read_value(s128, s128, s128);
+Sprite *sprite_new(s32);
 s128 func_00224F80(s128, s128, s32, s32, s128);
-s32 func_0034BE40(s128);
+s32 texture_find(s128);
 extern s128 D_00520410[], D_00520420[], D_00520430[], D_00520440[], D_00520450[], D_00520460[], D_00520470[], D_00520480[];
 extern s128 D_00520490[], D_005204A0[], D_005204B0[], D_005204C0[];
 
@@ -44,9 +44,9 @@ static inline void set_uv(Sprite *sprite, s16 u, s16 v, s16 width, s16 height) {
    return a number, but returns none: without that the compiler jumps to the last call. The caller does not use the result. */
 s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
     Gauge *gauge = &self->panel->gauge;
-    s128 at = func_0020BE98(D_00520410[0], D_00520420[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    s128 size = func_0020BE98(D_00520430[0], D_00520440[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-    s128 shadow = func_0020BE98(D_00520450[0], D_00520460[0], vec_set(0.03f, 0.03f, 0.0f, 0.0f));
+    s128 at = dvt_send_read_value(D_00520410[0], D_00520420[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    s128 size = dvt_send_read_value(D_00520430[0], D_00520440[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    s128 shadow = dvt_send_read_value(D_00520450[0], D_00520460[0], vec_set(0.03f, 0.03f, 0.0f, 0.0f));
     f32 left = low_float(at);
     f32 top = low_float(prot3w(at));
     f32 wide = low_float(size);
@@ -61,11 +61,11 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         f32 picture_height;
 
         if (self->unk9BC == 0) {
-            scale = low_float(func_0020BE98(D_00520470[0], D_00520480[0], vec_set(1.0f, 0.0f, 0.0f, 0.0f)));
+            scale = low_float(dvt_send_read_value(D_00520470[0], D_00520480[0], vec_set(1.0f, 0.0f, 0.0f, 0.0f)));
         } else {
             scale = 1.0f;
         }
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 0xC9;
         sprite->unkC = -1;
@@ -73,7 +73,7 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         ((VecUnion *) &sprite->unk10)->v = vec_set(low_float(shadow) + x + gauge->unk40 + 0.53f - gauge->unk44 + left, low_float(prot3w(shadow)) + y + top + 0.53f, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk30)->v = vec_set(scale * 0.62812501f * wide, scale * 0.71785718f * high, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 0xCA;
         sprite->unkC = -1;
@@ -87,10 +87,10 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         frame_height += 0.017857143f;
         ((VecUnion *) &sprite->unk30)->v = vec_set(scale * frame_width, scale * frame_height, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = 0xCB;
-        sprite->unkC = func_0034BE40(self->picture);
+        sprite->unkC = texture_find(self->picture);
         set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         ((VecUnion *) &sprite->unk10)->v = vec_set(x + gauge->unk40 + 0.5f - gauge->unk44 + left - self->unk9C0 * left, y + top + 0.5f - self->unk9C0 * top, 0.0f, 0.0f);
         picture_width = wide * 0.61250001f;
@@ -101,9 +101,9 @@ s32 func_002D2BB0(Menu *self, f32 x, f32 y) {
         set_uv(sprite, 8, 8, 0x2000, 0x1C00);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         if (self->unk9BC != 0) {
-            func_00224F80(func_0020BE98(D_00520490[0], D_005204A0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 8, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+            func_00224F80(dvt_send_read_value(D_00520490[0], D_005204A0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 8, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         } else {
-            func_00224F80(func_0020BE98(D_005204B0[0], D_005204C0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 7, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
+            func_00224F80(dvt_send_read_value(D_005204B0[0], D_005204C0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f)), vec_set(0.0f, 0.0f, 0.0f, 0.0f), 7, 0xFA, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         }
     }
 }

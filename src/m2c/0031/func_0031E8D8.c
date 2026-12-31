@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0024A138(s32);
+s32 window_clear(s32);
 
 void func_0031E8D8(s32 arg0) {
     s32 var_s1;
@@ -12,7 +12,7 @@ void func_0031E8D8(s32 arg0) {
     var_s1 = 5;
     var_a0 = var_s0;
     do {
-        func_0024A138(var_a0);
+        window_clear(var_a0);
         var_s0 += 0x10;
         var_s1 -= 1;
         var_a0 = var_s0;

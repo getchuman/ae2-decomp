@@ -1,15 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A3868(s32, s32, s32);
-s128 func_001A41B0(s32);
+s32 heap_alloc(s32, s32, s32);
+s128 name_from_text(s32);
 void func_001AD330(s32, s128, s32, s32);
 s128 func_00320360(s32, s32);
 s32 func_00335B18(s32, s32);
 s32 func_00335CD8(s128, s128, f32);
 void func_00335D40(s32, s128, s128, f32);
-s32 func_0034BE98(s32);
-s32 func_00394048(s32, s32, s32, ...);
+s32 texture_find_text(s32);
+s32 sprintf(s32, s32, s32, ...);
 typedef struct { s32 f0; u8 p0[0xC]; } T004DAAA0;
 extern T004DAAA0 D_004DAAA0;
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; u8 p0[0x18]; s32 f30; s32 f34; s32 f38; s32 f3C; u8 p1[0x10]; s32 f50; u8 p2[0xB4]; s32 f108; s32 f10C; s32 f110; s32 f114; s32 f118; u8 p3[0x4]; s128 f120; s32 f130; s32 f134; u8 p4[0x8]; s32 f140; u8 p5[0x4]; s32 f148; } T004DAFC0;
@@ -36,16 +36,16 @@ void func_0031FF88(void) {
     void *var_s0_3;
     void *var_v0;
     for (i = 0; ((Pair4 *) &D_004DAAA0)[i].a != 0; i++) {
-        ((Pair4 *) &D_004DAAA0)[i].b = func_0034BE98(((Pair4 *) &D_004DAAA0)[i].a);
+        ((Pair4 *) &D_004DAAA0)[i].b = texture_find_text(((Pair4 *) &D_004DAAA0)[i].a);
     }
-    temp_v0 = func_001A3868(0x320, (s32) (void *)D_00524ED0, D_0053479C);
+    temp_v0 = heap_alloc(0x320, (s32) (void *)D_00524ED0, D_0053479C);
     D_00535C40 = temp_v0;
     for (var_s1 = 0; var_s1 < 0xA; var_s1++) {
         temp_a2 = var_s1;
-        func_00394048((s32) sp, (s32) (void *)D_00524EE0, temp_a2);
+        sprintf((s32) sp, (s32) (void *)D_00524EE0, temp_a2);
         temp_a0 = ((s32) (temp_v0) + var_s1 * 0x50);
         temp_a2_2 = ((s32) (temp_v0) + var_s1 * 0x50);
-        func_001AD330(temp_a0, func_001A41B0((s32) sp), temp_a2_2, (s32) func_00320360);
+        func_001AD330(temp_a0, name_from_text((s32) sp), temp_a2_2, (s32) func_00320360);
     }
     D_004DAFC0.f0 = 0;
     D_004DAFC0.f120 = 0;

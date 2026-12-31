@@ -5,7 +5,7 @@
 #include "vu0.h"
 #include "mat_translate_value.h"
 
-void func_001C93B8(void *, s128);
+void mat_from_angles(void *, s128);
 int func_001D2D68(s128, s128, void *, void *);
 void func_0030E438(int, void *, s128, s128, s128);
 void func_0030EC98(void *, int);
@@ -17,7 +17,7 @@ extern s128 D_004D8530[];
 #define CORNERS ((s128 *)((u8 *)obj + 0x420))
 #define EXTENT vec_set(F(float, 0x3C0), 0.0f, F(float, 0x3C4), 1.0f)
 
-void func_00272058(float, float, float, int);
+void camera_shake(float, float, float, int);
 void func_0030EF20(void *, s128, float);
 s128 func_00335718(s128, s128, s128);
 
@@ -36,7 +36,7 @@ void func_0030E438(int id, void *obj, s128 pos, s128 dir, s128 rot) {
     for (i = 0; i < 4; i++) {
         corners[i] = vec_mul(EXTENT, D_004D8530[i]);
         mat_translate_value(M, pos);
-        func_001C93B8(R, rot);
+        mat_from_angles(R, rot);
         mat_mul(M, M, R);
         corners[i] = mat_apply(M, corners[i]);
     }
@@ -95,7 +95,7 @@ void func_0030E438(int id, void *obj, s128 pos, s128 dir, s128 rot) {
             if (F(float, 0x3D4) < -1.5f && !F(int, 0xBC)) {
                 for (j = 0; j < 4; j++)
                     func_0030EF20(obj, CORNERS[j], 1.5f);
-                func_00272058(1.9999999f, 8.0f, 0.0f, 0x10);
+                camera_shake(1.9999999f, 8.0f, 0.0f, 0x10);
                 F(int, 0x2CC) |= 0x4000;
             }
         } else {

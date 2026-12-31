@@ -1,5 +1,6 @@
 #include "script_stack.h"
 #include "settings.h"
+#include "setting_entries.h"
 
 typedef struct {
     s128 name;
@@ -10,22 +11,11 @@ typedef struct {
     s32 unk44;
 } T001DA1B8;
 
-s32 func_0019F030(s32);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
-void func_001B2608(s32, s128, T001DA1B8 *);
-s32 func_001B2680(s32, s128);
+void table_add(s32, s128, T001DA1B8 *);
+s32 table_find(s32, s128);
 T001DA1B8 *func_001DA000(void);
 void func_001DA170(void);
 
-extern ScriptValue D_0050FDE0;
-extern ScriptValue D_0050FDF0;
-extern ScriptValue D_0050FE00;
-extern ScriptValue D_0050FE10;
-extern ScriptValue D_0050FE20;
-extern ScriptValue D_0050FE30;
-extern ScriptValue D_0050FE40;
 extern s32 D_00534FB8;
 extern s32 D_00534FBC;
 extern s32 D_00534FC0;
@@ -41,21 +31,21 @@ void func_001DA1B8(s32 arg0, s32 unused) {
     T001DA1B8 *item;
 
     func_001DA170();
-    D_00534FC0 = func_0019F030(arg0);
-    func_0019F300(D_00534FC0, 0, 0);
-    while (func_0019F340() == 0) {
-        if (func_001B2680(D_00534FBC, func_0019F128(D_0050FDE0.q)) == 0) {
-            ScriptValue name = script_value(func_0019F128(D_0050FDF0.q));
+    D_00534FC0 = settings_open(arg0);
+    settings_select(D_00534FC0, 0, 0);
+    while (settings_next() == 0) {
+        if (table_find(D_00534FBC, setting_value(NAME("class"))) == 0) {
+            ScriptValue name = script_value(setting_value(NAME("class")));
             continue;
         }
         item = func_001DA000();
-        item->name = func_0019F128(D_0050FE00.q);
-        item->unk10 = func_0019F128(D_0050FE10.q);
-        item->unk20 = vec_with_w(func_0019F128(D_0050FE20.q), 1.0f);
-        item->unk30 = vec_with_w(func_0019F128(D_0050FE30.q), 0.0f);
-        item->unk40 = low_word(setting_or(D_0050FE40.q, 1));
+        item->name = setting_value(NAME("name"));
+        item->unk10 = setting_value(NAME("class"));
+        item->unk20 = vec_with_w(setting_value(NAME("pos")), 1.0f);
+        item->unk30 = vec_with_w(setting_value(NAME("rot")), 0.0f);
+        item->unk40 = low_word(setting_or(NAME("spawn"), 1));
         item->unk44 = 0;
-        func_001B2608(D_00534FB8, item->name, item);
+        table_add(D_00534FB8, item->name, item);
     }
-    func_0019F408();
+    settings_deselect();
 }

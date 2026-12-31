@@ -4,8 +4,8 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-f32 func_001A2D50(f32);
-void func_001C9178(void *, f32);
+f32 float_atan(f32);
+void mat_turn_y(void *, f32);
 void func_0017CBB8(void *, s128, s128, f32);
 static inline s128 script_float(f32 value) {
     s128 r;
@@ -34,7 +34,7 @@ static inline f32 angle_xz(f32 x, f32 z) {
             angle = -1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / z);
+        angle = float_atan(x / z);
         if (z < 0.0f) {
             if (x < 0.0f) {
                 angle += -3.1415926f;
@@ -46,17 +46,17 @@ static inline f32 angle_xz(f32 x, f32 z) {
     return angle;
 }
 
-s32 func_002C3208(void);
+s32 player_first(void);
 
 void func_0017F760(s128 arg0, s128 arg1, s128 arg2, s128 arg3, s128 arg4) {
     VecUnion m[4], turn[4], look[4];
 
     mat_translation(m, &arg0);
-    func_001C9178(turn, angle_xz(low_float(arg1), low_float(pcpyud_a0(arg1))));
+    mat_turn_y(turn, angle_xz(low_float(arg1), low_float(pcpyud_a0(arg1))));
     mat_mul(m, m, turn);
     if (!vec_equal(arg2, arg3)) {
         func_0017CBB8(look, arg2, arg3, 0.0f);
         mat_mul(m, m, look);
     }
-    send_message_12(func_002C3208(), m, arg4, 0.0f);
+    send_message_12(player_first(), m, arg4, 0.0f);
 }

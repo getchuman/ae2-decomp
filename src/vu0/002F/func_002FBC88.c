@@ -1,4 +1,6 @@
 #include "stage_entry.h"
+#include "game.h"
+#include "setting_entries.h"
 
 typedef struct {
     s128 unk0;
@@ -20,11 +22,7 @@ s32 func_002FB100(s32, s32);
 s32 func_002FB180(s32, s32, s32);
 
 extern ScriptValue D_005225E0;
-extern ScriptValue D_005225F0;
-extern ScriptValue D_00522600;
-extern ScriptValue D_00522610;
 extern char D_00522620[];
-extern ScriptValue D_00522630;
 extern ScriptValue D_00522640;
 extern ScriptValue D_00522650;
 extern ScriptValue D_00522660;
@@ -45,21 +43,21 @@ void func_002FBC88(T002FBC88 *arg0) {
             continue;
         }
         found = 0;
-        list = func_0019F030(func_00192D80(func_0019E8B0(D_003B20A0.unk7C), D_005225E0.q));
-        func_0019F300(list, D_005225F0.q, D_00522600.q);
-        while (func_0019F340() == 0) {
-            if (number == low_word(setting_or_minus_one(D_00522610.q))) {
-                func_00394048(buffer, D_00522620, number);
-                entry->unk0 = func_001A41B0(buffer);
-                entry->unk10 = setting_or(D_00522630.q, D_00522640.q);
+        list = settings_open(pack_file_data(map_pack_name(D_003B20A0.map), D_005225E0.q));
+        settings_select(list, NAME("class"), NAME("monkey_pants"));
+        while (settings_next() == 0) {
+            if (number == low_word(setting_or_minus_one(NAME("index")))) {
+                sprintf(buffer, D_00522620, number);
+                entry->unk0 = name_from_text(buffer);
+                entry->unk10 = setting_or(NAME("data_col"), D_00522640.q);
                 found = 1;
                 break;
             }
         }
-        func_0019F408();
-        func_0019F088(list);
+        settings_deselect();
+        settings_close(list);
         if (found == 0) {
-            func_00394048(buffer, D_00522620, number);
+            sprintf(buffer, D_00522620, number);
             entry->unk0 = D_00522650.q;
             entry->unk10 = D_00522660.q;
         }

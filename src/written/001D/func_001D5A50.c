@@ -5,7 +5,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "any_field.h"
-s32 func_001D3428(s128, f32, s32, s64 *, s32);
+s32 map_find_hulls(s128, f32, s32, s64 *, s32);
 
 s32 func_001D5A50(s32 arg0, s32 receiver, s32 source) {
     s64 list[32];
@@ -20,7 +20,7 @@ s32 func_001D5A50(s32 arg0, s32 receiver, s32 source) {
         return 0;
     }
     up = vec_add(at, vec_only_y(4.0f));
-    n = func_001D3428(up, 4.0f, 0x20, list, 32);
+    n = map_find_hulls(up, 4.0f, 0x20, list, 32);
     i = 0;
     if (n > 0) {
         cursor = list;

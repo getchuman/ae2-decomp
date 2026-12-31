@@ -4,7 +4,7 @@
 void func_002595B8(s32);
 s32 func_002596E8(s32);
 void func_00259760(s32, s32);
-void func_0025CF18(void);
+void editor_kill(void);
 
 void func_00259870(s32 arg0) {
     s32 temp_s0;
@@ -34,7 +34,7 @@ void func_00259870(s32 arg0) {
         func_00259760(arg0, 5);
         return;
     case 6:
-        func_0025CF18();
+        editor_kill();
         return;
     }
 }

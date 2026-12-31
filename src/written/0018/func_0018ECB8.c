@@ -20,9 +20,9 @@ extern s32 D_005345A4;
 extern Entry D_003DC5E0[];
 extern s8 D_003E066E[];
 extern s32 D_003B20A0[];
-void func_002C3A70(s32);
-void func_002C3450(void);
-void func_001B6668(s32, s32);
+void player_set_visible(s32);
+void player_gadget_exit(void);
+void values_call_text(s32, s32);
 
 /* Set once the entry with this id has been started. */
 #define STARTED(i) D_003E066E[(i) + 0x530]
@@ -40,10 +40,10 @@ s32 func_0018ECB8(s128 key) {
             STARTED(e->id) = 1;
             D_00536340 = e->flags;
             if (D_00536340 & 2) {
-                func_002C3A70(0);
+                player_set_visible(0);
             }
-            func_002C3450();
-            func_001B6668(D_003B20A0[0xC0 / 4], e->sound);
+            player_gadget_exit();
+            values_call_text(D_003B20A0[0xC0 / 4], e->sound);
             return 1;
         }
     }

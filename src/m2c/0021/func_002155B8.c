@@ -9,7 +9,7 @@ extern Glyph D_00554D44[];
 extern char D_00514040[];
 s128 func_0023A750(s32);
 
-s32 func_0034BE98(s32);
+s32 texture_find_text(s32);
 void func_002155B8(void) {
     union { s128 v; s32 w[4]; } size;
     s32 i, x, y, w, h;
@@ -23,7 +23,7 @@ void func_002155B8(void) {
         y = size.w[1];
         w = size.w[2];
         h = size.w[3];
-        p->page = func_0034BE98((s32) D_00514040);
+        p->page = texture_find_text((s32) D_00514040);
         p->w[0] = x;
         p->w[1] = y;
         p->w[2] = w;

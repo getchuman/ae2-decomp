@@ -2,12 +2,12 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_0017C3B0(s128, s128);
-s128 func_0017C778(void);
+s128 direction_between_flat(s128, s128);
+s128 player_place(void);
 s32 func_0013A940(s32, s128, s128, f32);
 
 void func_0013AA58(s32 arg0, s128 pos, f32 distance, f32 width, s32 unused) {
-    s128 dir = func_0017C3B0(pos, func_0017C778());
+    s128 dir = direction_between_flat(pos, player_place());
     f32 near = distance;
     f32 far;
 

@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-M2C_UNK func_001B79C0(s32);
+M2C_UNK sound_play(s32);
 s32 func_003084A0();
 s32 func_0030A800();
 
@@ -19,7 +19,7 @@ s32 func_00308D10(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xA94) != 0) {
         return var_v0;
     }
-    func_001B79C0(0x2066);
+    sound_play(0x2066);
     temp_v1 = (s128) 0;
     temp_s0 = vec_sub_xyz(M2C_FIELD(arg0, s128 *, 0xAA0), vec_with_y(temp_v1, 2.9999998f));
     value3 = (M2C_FIELD(arg0, s32 *, 0xAB0));

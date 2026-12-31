@@ -1,7 +1,7 @@
 #include "item_anim.h"
 
-void func_00343318(s32, s32);
-s32 func_00343328(s32, s128);
+void motion_bone_matrix_at(s32, s32);
+s32 motion_bone_find(s32, s128);
 
 void func_0035E3D8(Instance *obj, s128 name) {
     Work work;
@@ -13,6 +13,6 @@ void func_0035E3D8(Instance *obj, s128 name) {
     work.id = id;
     work.time = obj->time;
     work.flags = 7;
-    func_00342D70(&work);
-    func_00343318(id, func_00343328(id, name));
+    motion_pose(&work);
+    motion_bone_matrix_at(id, motion_bone_find(id, name));
 }

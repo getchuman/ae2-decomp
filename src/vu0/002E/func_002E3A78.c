@@ -86,9 +86,9 @@ typedef struct {
     s32 unk4[35];
 } Pad;
 
-f32 func_001A2C40(f32); /* the cosine */
-f32 func_001A2D50(f32); /* the arc tangent */
-s128 func_001B79C0(s32);
+f32 float_cos(f32); /* the cosine */
+f32 float_atan(f32); /* the arc tangent */
+s128 sound_play(s32);
 f32 func_002D88B0(void);
 void func_002EA278(Player *, Action *);
 void func_002E3780(Player *, Body *, Motion *, Action *, f32, f32, f32);
@@ -99,7 +99,7 @@ void func_003184C0(Runner *, s32);
 f32 func_0031B928(s32, s32);
 f32 func_0031B9D8(s32, s32);
 s32 func_0031EE88(void);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 f32 func_00336338(s32);
 
 extern Pad D_003E01C0[];
@@ -107,7 +107,7 @@ extern Runner *D_004D9EC8[];
 extern Match *D_00535A80;
 
 static inline s128 way_of(f32 angle) {
-    return vec_set(-func_001A2C40(angle - 1.5707963f), 0.0f, func_001A2C40(angle), 1.0f);
+    return vec_set(-float_cos(angle - 1.5707963f), 0.0f, float_cos(angle), 1.0f);
 }
 
 s32 func_002E3A78(Player *player, Body *body, Motion *motion, Action *action) {
@@ -125,7 +125,7 @@ s32 func_002E3A78(Player *player, Body *body, Motion *motion, Action *action) {
         pad = action->pad;
         if ((u32) pad < 2) {
             to = func_002D88B0();
-            wish = func_00336210(to + func_00336338(pad));
+            wish = angle_wrap_turn(to + func_00336338(pad));
             if (D_003E01C0[pad].now & 0x400) {
                 D_004D9EC8[0]->player.ball->unk88 |= 0x60;
             }
@@ -133,7 +133,7 @@ s32 func_002E3A78(Player *player, Body *body, Motion *motion, Action *action) {
             wish = func_0031B9D8(-2, player->number);
         }
         to = func_0031B9D8(0, player->number);
-        turn = func_00336210(to - wish);
+        turn = angle_wrap_turn(to - wish);
         player->unk54 = 0.0f;
         player->unk50 = 0.0f;
         player->unk48 = 0.0f;
@@ -181,7 +181,7 @@ s32 func_002E3A78(Player *player, Body *body, Motion *motion, Action *action) {
                         angle = 1.5707963f;
                     }
                 } else {
-                    angle = func_001A2D50(z / x);
+                    angle = float_atan(z / x);
                     if (x < 0.0f) {
                         if (z < 0.0f) {
                             angle += -3.1415926f;
@@ -190,7 +190,7 @@ s32 func_002E3A78(Player *player, Body *body, Motion *motion, Action *action) {
                         }
                     }
                 }
-                player->angle = func_00336210(angle - 1.5707963f);
+                player->angle = angle_wrap_turn(angle - 1.5707963f);
                 body->unk1A0.v = body->way.v;
                 player->unk48 = body->unkC0 + 0.5f;
                 if (player->unk48 < 0.8f) {
@@ -203,7 +203,7 @@ s32 func_002E3A78(Player *player, Body *body, Motion *motion, Action *action) {
             func_002E3780(player, body, motion, action, to, wish, turn);
         } else {
             body->unk1B8 = 0.0f;
-            func_001B79C0(0xB1);
+            sound_play(0xB1);
             motion->unk8 |= 2;
             player->unk38 &= ~0x10;
             func_003184C0(D_004D9EC8[player->number], 0x14);

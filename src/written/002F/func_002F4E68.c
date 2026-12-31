@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_00342F38(s128);
-s32 func_00342F70(s32);
+s32 motion_find(s128);
+s32 motion_length(s32);
 
 extern M2C_UNK D_004D6930[];
 
@@ -13,7 +13,7 @@ void func_002F4E68(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     temp_s1 = arg0 + ((arg1 * 0x50) + 0x1AC0);
     M2C_FIELD(temp_s1, s32 *, 8) = arg2;
-    M2C_FIELD(temp_s1, f32 *, 4) = (f32) ((f32) func_00342F70(func_00342F38(M2C_FIELD(((void *)D_004D6930 + (arg2 * 0x10)), VecUnion *, 0).v)) - 1.0f);
+    M2C_FIELD(temp_s1, f32 *, 4) = (f32) ((f32) motion_length(motion_find(M2C_FIELD(((void *)D_004D6930 + (arg2 * 0x10)), VecUnion *, 0).v)) - 1.0f);
     if (arg3 == 0) {
         f32 r = random_unit();
         s32 p = arg0 + ((arg1 * 0x50) + 0x1AC0);

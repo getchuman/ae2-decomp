@@ -2,13 +2,13 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s32 func_00192D80(s128, s128);
-s32 func_0019F030(s32);
-void func_0019F088(s32);
-s32 func_0019F148(s32, s32);
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
+s32 pack_file_data(s128, s128);
+s32 settings_open(s32);
+void settings_close(s32);
+s32 settings_copy(s32, s32);
+void settings_select(s32, s128, s128);
+s32 settings_next(void);
+void settings_deselect(void);
 void func_0020AE48(s32);
 s32 func_0020AEE0(s32, s128);
 
@@ -45,12 +45,12 @@ void func_0020B158(void *arg0) {
     VecUnion last, word;
     s32 reader, done;
 
-    table->file = func_00192D80(*(s128 *) D_00513160, *(s128 *) D_00513170);
-    reader = func_0019F030(table->file);
-    func_0019F300(reader, *(s128 *) D_00513180, *(s128 *) D_00513190);
-    while ((done = func_0019F340()) == 0) {
+    table->file = pack_file_data(*(s128 *) D_00513160, *(s128 *) D_00513170);
+    reader = settings_open(table->file);
+    settings_select(reader, *(s128 *) D_00513180, *(s128 *) D_00513190);
+    while ((done = settings_next()) == 0) {
         Group *group = NULL;
-        s32 count = func_0019F148((s32) words, 0x80) * 2;
+        s32 count = settings_copy((s32) words, 0x80) * 2;
         s32 i = 0;
         s16 pairs = 0;
         s128 a, b, c;
@@ -91,7 +91,7 @@ void func_0020B158(void *arg0) {
         }
         group->count = pairs;
     }
-    func_0019F408();
-    func_0019F088(reader);
+    settings_deselect();
+    settings_close(reader);
     func_0020AE48((s32) table);
 }

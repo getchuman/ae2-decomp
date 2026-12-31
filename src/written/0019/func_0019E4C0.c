@@ -1,7 +1,7 @@
 #include "common.h"
 #include "globals/D_003E0660.h"
+#include "game.h"
 
-extern s8 D_003B216C[];
 typedef struct { s32 key, index, value; } Entry;
 extern Entry D_003DD1D8[];
 extern s8 D_003E0668[];
@@ -13,7 +13,7 @@ s32 func_0019E4C0(s32 arg0) {
     s32 index;
 
     p = D_003DD1D8;
-    if (D_003E0660.unk4 == 2 && !D_003E0660.unk73 && !D_003B216C[0]) {
+    if (D_003E0660.unk4 == 2 && !D_003E0660.unk73 && !D_003B20A0.unkCC) {
         D_0053C128.f8 = 0x6D;
         D_0053C128.fC = 0xB;
         return 1;

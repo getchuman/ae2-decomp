@@ -57,7 +57,7 @@ void __do_global_dtors(void)
 extern Callback D_004E5B70[];
 extern char D_006144E8[];
 void func_00390920(void *, void *);
-int func_00391D88(Callback);
+int atexit(Callback);
 
 void __do_global_ctors(void)
 {
@@ -68,5 +68,5 @@ void __do_global_ctors(void)
     if (count == -1)
         for (count = 0; D_004E5B70[count + 1]; count++) {}
     for (i = count; i; i--) D_004E5B70[i]();
-    func_00391D88(__do_global_dtors);
+    atexit(__do_global_dtors);
 }

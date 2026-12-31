@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_00350D28(s32, s32);
-s32 func_00350D50(s32, s128);
-s32 func_00350DA0(s32, s128);
-s32 func_00350E18(s32, s128);
+s128 model_pack_file_name(s32, s32);
+s32 model_pack_file_find(s32, s128);
+s32 model_pack_request(s32, s128);
+s32 model_pack_file_state(s32, s128);
 
 void func_00334C78(s32 arg0) {
     s128 temp_v0;
@@ -19,9 +19,9 @@ void func_00334C78(s32 arg0) {
     if (vec_is_nonzero(M2C_FIELD(arg0, s128 *, 0x40)) != 0) {
         goto block_16;
     }
-    temp_v0 = func_00350D28(M2C_FIELD(arg0, s32 *, 0), func_00350D50(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s128 *, 0x30)));
+    temp_v0 = model_pack_file_name(M2C_FIELD(arg0, s32 *, 0), model_pack_file_find(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s128 *, 0x30)));
     M2C_FIELD(arg0, s128 *, 0x10) = temp_v0;
-    temp_v0_2 = func_00350E18(M2C_FIELD(arg0, s32 *, 0), temp_v0);
+    temp_v0_2 = model_pack_file_state(M2C_FIELD(arg0, s32 *, 0), temp_v0);
     if (temp_v0_2 != 0) {
         goto block_4;
     }
@@ -38,7 +38,7 @@ block_4:
     if (temp_v0_2 >= 5) {
         return;
     block_10:
-        func_00350DA0(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s128 *, 0x10));
+        model_pack_request(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s128 *, 0x10));
         var_a1 = M2C_FIELD(arg0, s128 *, 0x30);
         M2C_FIELD(arg0, s128 *, 0x30) = (s128) 0;
         M2C_FIELD(arg0, s128 *, 0x70) = (s128) M2C_FIELD(arg0, s128 *, 0x60);

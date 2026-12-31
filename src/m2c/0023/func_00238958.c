@@ -3,13 +3,13 @@
 #include "m2c_macros.h"
 
 void func_00238310(s32);
-u16 func_00249F10();
+u16 window_exists();
 s32 WinGetLocalMem(s32);
 
 void func_00238958(Handle handle, u16 arg1) {
     u32 temp_s0;
 
-    if (1 != func_00249F10(&handle)) {
+    if (1 != window_exists(&handle)) {
         return;
     }
     temp_s0 = WinGetLocalMem(&handle);

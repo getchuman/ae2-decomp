@@ -8,7 +8,7 @@ void WinCreate(s32, s32, s128, s128);
 s32 func_002658E8();
 void WinSetRegularDrawKick(s32, s32, s128);
 void WinSetGroupName(s32, s128);
-s32 func_0024B318(s32, s128, s128);
+s32 win_post(s32, s128, s128);
 extern s128 D_0051CC20;
 extern s128 D_0051CC30;
 extern Handle D_0051CC00[];
@@ -22,5 +22,5 @@ void func_00265A88(s32 arg0) {
     WinCreate((s32) &t, (s32) func_002658E8, x.v, y.v);
     WinSetRegularDrawKick((s32) &t, 0, 0);
     WinSetGroupName((s32) &t, D_0051CC20);
-    func_0024B318((s32) &t, D_0051CC30, vec_words(arg0, 0, 0, 0));
+    win_post((s32) &t, D_0051CC30, vec_words(arg0, 0, 0, 0));
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_001A3868();
+void *heap_alloc();
 extern M2C_UNK D_005127E0[];
 extern M2C_UNK D_005127F0[];
 extern M2C_UNK D_00512800[];
@@ -32,15 +32,15 @@ void func_002010D8(void) {
     for (var_v1 = 0; var_v1 < 4; var_v1++) {
         ((struct { s32 b; u8 c[0x14]; } *) (D_00554B60))[var_v1].b = -1;
     }
-    temp_v0_9 = func_001A3868(0x8000, (void *)D_005351A0, D_0053479C);
+    temp_v0_9 = heap_alloc(0x8000, (void *)D_005351A0, D_0053479C);
     D_005365EC = D_005365E8 = temp_v0_9;
-    temp_v0_2_9 = func_001A3868(0x2000, (void *)D_005127E0, D_0053479C);
+    temp_v0_2_9 = heap_alloc(0x2000, (void *)D_005127E0, D_0053479C);
     D_005365F0 = temp_v0_2_9;
     D_005365F4 = temp_v0_2_9;
-    temp_v0_3_4_6 = func_001A3868(0x18000, (void *)D_005127F0, D_0053479C);
+    temp_v0_3_4_6 = heap_alloc(0x18000, (void *)D_005127F0, D_0053479C);
     D_005365F8 = temp_v0_3_4_6;
     D_005365FC = temp_v0_3_4_6;
-    temp_v0_9 = func_001A3868(0x7800, (void *)D_00512800, D_0053479C);
+    temp_v0_9 = heap_alloc(0x7800, (void *)D_00512800, D_0053479C);
     var_a0 = D_005365E8;
     D_00536600 = temp_v0_9;
     D_00536604 = temp_v0_9;

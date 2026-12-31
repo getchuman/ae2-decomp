@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 s128 func_001C9B90(s128, s128, s128);
 
 /* Finds two points on the way around the line from..to for something at pos that is closer to it than radius. Returns whether there
@@ -39,17 +39,17 @@ s32 func_002DED88(s128 pos, s128 from, s128 to, VecUnion *first, VecUnion *secon
             back = angle + 3.1415926f;
 
             x = low_float(pos);
-            x += distance * func_001A2C40(angle);
+            x += distance * float_cos(angle);
             t = low_float(prot3w(v));
             first->f[1] = t;
             z = low_float(pcpyud_a0(pos));
             first->f[0] = x;
-            z += distance * func_001A2C40(angle - 1.5707963f);
+            z += distance * float_cos(angle - 1.5707963f);
             first->f[2] = z;
 
-            second->f[0] = first->f[0] + distance * func_001A2C40(back);
+            second->f[0] = first->f[0] + distance * float_cos(back);
             second->f[1] = low_float(prot3w(pos));
-            second->f[2] = first->f[2] + distance * func_001A2C40(back - 1.5707963f);
+            second->f[2] = first->f[2] + distance * float_cos(back - 1.5707963f);
             return 1;
         }
     }

@@ -1,11 +1,12 @@
 #include "script_stack.h"
 #include "globals/D_0053C078.h"
+#include "game.h"
 
 extern char D_00534688[];
 
-s32 func_00394048(char *, char *, ...);
+s32 sprintf(char *, char *, ...);
 void func_0019A758(char *, s32, f32, f32, f32, f32, f32, s128, s32);
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 s32 func_001A4198(s32);
 void func_00224820(s128, s128, s32, s32, f32, s128, u16);
 
@@ -15,7 +16,7 @@ static inline f32 to_radians(f32 degrees) {
 
 static inline f32 wave(f32 a) {
     a -= 0x1.921fb4p+0f;
-    return func_001A2C40(a);
+    return float_cos(a);
 }
 
 void func_00199C68(void) {
@@ -28,14 +29,14 @@ void func_00199C68(void) {
     if (D_0053C078.count < 5) {
         count = D_0053C078.count;
     } else {
-        func_00394048(buffer, D_00534688, D_0053C078.count);
+        sprintf(buffer, D_00534688, D_0053C078.count);
         func_0019A758(buffer, 1, 0x1.ae147ap-1f, y + 0x1.47ae14p-7f, 0x1.db22d0p-5f, 0x1.47ae14p-4f, D_0053C078.count >= 10 ? -0x1.47ae14p-7f : 0.0f, vec_splat(128.0f), 0x14);
         x = 0x1.8a3d70p-1f;
         count = 1;
     }
     x += 0x1.1eb850p-4f;
     for (i = 0; i < count; i++) {
-        f32 offset = wave(to_radians((D_003B20A0.unk44 * 4 + i * 150) % 360)) * 0x1.47ae14p-8f;
+        f32 offset = wave(to_radians((D_003B20A0.frame * 4 + i * 150) % 360)) * 0x1.47ae14p-8f;
 
         x -= 0.0625f;
         func_00224820(vec_set(x, y + offset, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f), func_001A4198(D_0053C078.icon), 0xFFFA, 0.0f, vec_splat(128.0f), 0);

@@ -25,14 +25,14 @@ static inline void path_start(Path *p, s128 a, s128 b, s128 c, s128 d) {
     p->unkA8 = 0;
 }
 
-s128 func_00207D60(s32) __attribute__((pure));
-s128 func_00207D78(s32) __attribute__((pure));
+s128 body_place(s32) __attribute__((pure));
+s128 body_direction(s32) __attribute__((pure));
 s128 func_00209FE8(s32, s32);
 
 void func_0020A160(s32 arg0) {
     s32 body = M2C_FIELD(arg0, s32 *, 0x30);
-    s128 from = func_00207D60(body);
-    s128 dir = func_00207D78(body);
+    s128 from = body_place(body);
+    s128 dir = body_direction(body);
     s128 to = func_00209FE8(arg0, 1);
     s128 a = vec_add(from, vec_scale(dir, 30.0f));
     s128 side = vec_normalize_xz(vec_sub(to, a));

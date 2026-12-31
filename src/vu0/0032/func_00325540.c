@@ -4,6 +4,7 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "float_minmax.h"
+#include "game.h"
 
 /* What the function shows of the structure. The names are guesses. */
 typedef struct {
@@ -41,8 +42,8 @@ extern ScriptValue D_00525190[]; /* "sf_ana02_w" */
 void func_00326100(void);
 Sprite *func_003268B8(s32, s128, s128, s128, s32);
 void func_003318D0(s32, s32, s32, f32 *, s32);
-s32 func_0034BE40(s128);
-Sprite *func_0018A3F8(s32);
+s32 texture_find(s128);
+Sprite *sprite_new(s32);
 
 static inline void set_place(Sprite *sprite, s32 x, s32 y, s32 width, s32 height) {
     sprite->unk80 = x;
@@ -118,14 +119,14 @@ s32 func_00325610(s32 wait, s32 unused) {
         D_004DAFC0.band = float_max(D_004DAFC0.band - 0.08f, 0.0f);
         func_003318D0(D_004DAFC0.band * 64.0f, 0x40, 0x40, light, 0);
         for (i = 0, row = 0.0f, top = -0.14285714f; i < 64; i++) {
-            Sprite *sprite = func_0018A3F8(0);
+            Sprite *sprite = sprite_new(0);
 
             sprite->unk4 = 1;
             sprite->unk8 = i + 0x405;
-            sprite->unkC = func_0034BE40(D_00525190[0].q);
+            sprite->unkC = texture_find(D_00525190[0].q);
             set_place(sprite, 0, (s32) row * 16, 0xFF0, 0x10);
             ((VecUnion *) &sprite->unk10)->v = vec_set(0.5f, top + 0.54285715f, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(0.498046875f / D_003B20A0.unkC4, 0.0044642857f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(0.498046875f / D_003B20A0.width_ratio, 0.0044642857f, 0.0f, 0.0f);
             set_colors(sprite, vec_set(140.0f, 128.0f, 108.0f, light[i] * 128.0f));
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.0f, 0.0f, 0.0f);
             row += 1.0f;

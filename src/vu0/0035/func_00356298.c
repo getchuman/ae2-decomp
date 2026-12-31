@@ -76,7 +76,7 @@ typedef struct {
 
 s128 func_00184640(s128, s128, f32);
 s32 func_00184BF0(Motion *);
-Mark *func_00184D20(void *, s128);
+Mark *saru_part_find(void *, s128);
 void func_00185570(void *, s32);
 void func_00185E70(void *, void *, void *);
 s32 func_00186080(void *, s32, s32, s128);
@@ -84,10 +84,10 @@ void func_00186158(void *, s32);
 void func_001861A8(void *, void *, void *);
 void func_001C4BB8(s32, s128, s128);
 s32 func_001DA978(s32);
-s64 func_002702D8(s32, u32, s32, f32);
-s32 func_00281290(s128, s128);
-s32 func_00281620(s32, s128);
-Player *func_002C3208(void);
+s64 camera_set_motion(s32, u32, s32, f32);
+s32 effect_make(s128, s128);
+s32 effect_move(s32, s128);
+Player *player_first(void);
 void func_003557D0(void);
 void func_00355810(void);
 void func_00355870(Boss *, Motion *);
@@ -116,27 +116,27 @@ static inline s128 way_to(s128 to, s128 from) {
 /* Moves an effect; makes it first if there is none. */
 static inline void show_at(s32 *effect, s128 name, s128 position) {
     if (*effect) {
-        func_00281620(*effect, position);
+        effect_move(*effect, position);
     } else {
-        *effect = func_00281290(name, position);
+        *effect = effect_make(name, position);
     }
 }
 
 /* What a boss does in each picture: it goes to the player, swings its chain, jumps or throws, and tells its partner where its marks are. */
 void func_00356298(Boss *self, Motion *motion) {
     Work *work = &self->work;
-    s128 player = func_002C3208()->position;
+    s128 player = player_first()->position;
     f32 distance = vec_x(vec_distance(player, self->position));
 
     func_00355870(self, motion);
     func_001861A8(self, self->body, D_004DF4E0);
     func_00185E70(self, self->body, D_004DF740);
     if (work->unk78 > 0) {
-        Mark *mark = func_00184D20(self->body, D_00527330[0]);
+        Mark *mark = saru_part_find(self->body, D_00527330[0]);
 
         func_00186080(self, 0, 0x24A1, mark ? mark->position : self->position);
     } else {
-        Mark *mark = func_00184D20(self->body, D_00527340[0]);
+        Mark *mark = saru_part_find(self->body, D_00527340[0]);
 
         if (mark) {
             show_at(&self->smoke, D_00527350[0], mark->position);
@@ -152,7 +152,7 @@ void func_00356298(Boss *self, Motion *motion) {
     case 2:
         if (work->unk6C > 0) {
             func_00355A20(self, 3);
-            func_002702D8(-2, 3, func_001DA978(self->unk7214), 70.0f);
+            camera_set_motion(-2, 3, func_001DA978(self->unk7214), 70.0f);
         }
         break;
     case 3:
@@ -284,7 +284,7 @@ void func_00356298(Boss *self, Motion *motion) {
     case 11:
         self->direction.v = func_00184640(way_to(player, self->position), self->direction.v, 0.1f);
         if ((s32) motion->frame == 135) {
-            Mark *mark = func_00184D20(self->body, D_00527360[0]);
+            Mark *mark = saru_part_find(self->body, D_00527360[0]);
             s32 partner;
 
             script_begin();
@@ -316,8 +316,8 @@ void func_00356298(Boss *self, Motion *motion) {
         break;
     }
     if (work->unk78 > 0) {
-        Mark *high = func_00184D20(self->body, D_00527370[0]);
-        Mark *low = func_00184D20(self->body, D_00527380[0]);
+        Mark *high = saru_part_find(self->body, D_00527370[0]);
+        Mark *low = saru_part_find(self->body, D_00527380[0]);
 
         if (high && low && work->chain >= 0) {
             func_001C4BB8(work->chain, high->position, low->position);

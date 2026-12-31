@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00281B80(s32);
+void plamp_delete(s32);
 extern s32 *D_00534598;
 extern s32 D_0053459C;
 
@@ -21,7 +21,7 @@ void func_0018EEB0(void) {
                     var_s1 = 1;
                     do {
                         if (M2C_FIELD(var_s0, s32 *, 0) != 0) {
-                            func_00281B80(M2C_FIELD(var_s0, s32 *, 4));
+                            plamp_delete(M2C_FIELD(var_s0, s32 *, 4));
                             M2C_FIELD(var_s0, s32 *, 0) = 0;
                         }
                         var_s1 -= 1;

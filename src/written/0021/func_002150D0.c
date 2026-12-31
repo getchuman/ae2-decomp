@@ -3,19 +3,19 @@
 #include "mmi.h"
 #include "float_minmax.h"
 
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 void func_00214D78(s32);
 void func_002153B8(s32, s32);
-s32 func_00222010(s32);
-void func_00223480(s32, ...);
-s32 func_00342F38(s128);
+s32 auto_model_get(s32);
+void debug_printf(s32, ...);
+s32 motion_find(s128);
 
 extern M2C_UNK D_00513FD0[];
 extern M2C_UNK D_00513FE0[];
 
 /* Counts the time up to 28 and hands it to the item. */
 static inline void advance(s32 arg0) {
-    s32 item = func_00222010(M2C_FIELD(arg0, s32 *, 0x40));
+    s32 item = auto_model_get(M2C_FIELD(arg0, s32 *, 0x40));
 
     M2C_FIELD(arg0, f32 *, 0x50) += 1.0f;
     M2C_FIELD(arg0, f32 *, 0x50) = float_clamp(M2C_FIELD(arg0, f32 *, 0x50), 0.0f, 28.0f);
@@ -31,26 +31,26 @@ void func_002150D0(s32 arg0) {
     temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x48);
     switch (temp_v0_3) {
     case 0x64:
-        temp_s0 = func_00222010(M2C_FIELD(arg0, s32 *, 0x40));
-        temp_v0 = func_00342F38(M2C_FIELD((void *)D_00513FD0, s128 *, 0));
+        temp_s0 = auto_model_get(M2C_FIELD(arg0, s32 *, 0x40));
+        temp_v0 = motion_find(M2C_FIELD((void *)D_00513FD0, s128 *, 0));
         M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
         M2C_FIELD(temp_s0, s32 *, 0x40) = temp_v0;
         temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x24);
         switch (temp_v1_2) {
         case 0:
-            func_001B79C0(0x31F5);
+            sound_play(0x31F5);
             break;
         case 1:
-            func_001B79C0(0x31F6);
+            sound_play(0x31F6);
             break;
         case 2:
-            func_001B79C0(0x31F7);
+            sound_play(0x31F7);
             break;
         case 3:
-            func_001B79C0(0x31F8);
+            sound_play(0x31F8);
             break;
         case 4:
-            func_001B79C0(0x31F9);
+            sound_play(0x31F9);
             break;
         }
         func_002153B8(arg0, 0x67);
@@ -66,7 +66,7 @@ void func_002150D0(s32 arg0) {
         return;
     case 0x69:
         advance(arg0);
-        func_00223480((s32) (void *)D_00513FE0);
+        debug_printf((s32) (void *)D_00513FE0);
         if (M2C_FIELD(arg0, s32 *, 0x4C) >= 6) {
             M2C_FIELD(arg0, s32 *, 0x54) = 1;
         }

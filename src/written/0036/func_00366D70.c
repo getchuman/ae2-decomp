@@ -5,8 +5,8 @@
 void func_0019A748(s32);
 s128 func_001AD390(s128, s128, s128, s128);
 void func_00243368(s32);
-s32 func_00270608(s32, f32, s32);
-void func_002C3A20(s32);
+s32 camera_switch(s32, f32, s32);
+void player_freeze(s32);
 void func_002C3A60(s32);
 s32 func_00366CD8(s128);
 void func_00366F60(s32);
@@ -22,7 +22,7 @@ void func_00366D70(s32 arg0) {
 
     s32 handle;
 
-    func_002C3A20(1);
+    player_freeze(1);
     func_002C3A60(1);
     func_0019A748(0);
     func_00243368(1);
@@ -38,6 +38,6 @@ void func_00366D70(s32 arg0) {
 
     handle = low_word(func_001AD390(M2C_FIELD((void *)D_00528860, s128 *, 0), first, second, vec_words(5, 0, 0, 0)));
     M2C_FIELD(arg0, s32 *, 0x7C) = handle;
-    func_00270608(handle, 0.9f, 0);
+    camera_switch(handle, 0.9f, 0);
     M2C_FIELD(arg0, s32 *, 0x84) = 0x32;
 }

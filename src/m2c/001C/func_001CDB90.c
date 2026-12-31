@@ -1,20 +1,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0034A530(s32);
+s32 frame_memory_alloc(s32);
 void func_001CD030(s32, s32);
 void func_001CD100(s32);
-s32 func_0034C830(s32);
-void func_0034C960(s32, s32, s32, s32, s32);
+s32 gs_memory_take(s32);
+void picture_upload(s32, s32, s32, s32, s32);
 void func_001CD460(void);
-s32 func_0034A510(void);
+s32 frame_memory_begin(void);
 s32 func_001CD130(s32);
 s32 func_0019FA48(void);
 s32 func_0019FA30(void);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
-s32 func_001C85A8(void);
-void func_0034A520(s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
+s32 packet_wait_next(void);
+void frame_memory_end(s32);
 void func_001CD528(void);
 void func_001CD628(void);
 #include "gs_packet.h"
@@ -25,21 +25,21 @@ void func_001CDB90(void) {
     u32 tw;
     s64 clut;
     GsEntry *p;
-    size = func_0034A530(0x400);
+    size = frame_memory_alloc(0x400);
     func_001CD030(size, (s32) func_001CD100);
-    pal = func_0034C830(1);
+    pal = gs_memory_take(1);
     size *= 0x10;
-    func_0034C960(0, 0x10, 0x10, pal << 5, (s32) ((u32) size >> 4));
+    picture_upload(0, 0x10, 0x10, pal << 5, (s32) ((u32) size >> 4));
     clut = (s64) pal << 42;
     func_001CD460();
-    s = func_0034A510();
+    s = frame_memory_begin();
     a = func_001CD130(s);
     x = func_0019FA48();
     y = func_0019FA30();
     tw = (u32) (s * 0x10) >> 4;
     d = (a - s) >> 4;
     do {
-        p = (GsEntry *) func_001C87E8(0x13);
+        p = (GsEntry *) packet_open_direct(0x13);
         n--;
         p->l[0] = 0x1000000000008002LL;
         p->l[1] = 0xE;
@@ -52,15 +52,15 @@ void func_001CDB90(void) {
         p++;
         x++;
         y++;
-        func_001C8658((s32) p, 1);
-        p = (GsEntry *) func_001C85A8();
+        packet_close((s32) p, 1);
+        p = (GsEntry *) packet_wait_next();
         p->h[0] = d;
         p->w[1] = tw;
         p->b[0xB] = 0x11;
         p->b[0xF] = 0x50;
         p->h[6] = d;
     } while (n >= 0);
-    func_0034A520(a);
+    frame_memory_end(a);
     func_001CD528();
     func_001CD628();
 }

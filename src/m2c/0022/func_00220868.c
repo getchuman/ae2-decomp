@@ -7,13 +7,13 @@ typedef struct {
     Handle handle;
 } Owner;
 
-void func_00218ED0(Handle *);
-s32 func_00249F10(Handle *);
-Handle func_0024A150(void);
+void mc_command_kill(Handle *);
+s32 window_exists(Handle *);
+Handle window_none(void);
 
 void func_00220868(Owner *self) {
-    if (func_00249F10(&self->handle) != 0) {
-        func_00218ED0(&self->handle);
+    if (window_exists(&self->handle) != 0) {
+        mc_command_kill(&self->handle);
     }
-    self->handle = func_0024A150();
+    self->handle = window_none();
 }

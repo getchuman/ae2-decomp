@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 
 extern M2C_UNK D_00522E00[];
 
@@ -38,10 +38,10 @@ void func_00303680(s32 arg0, s128 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fp
                 var_fp = ((s8) tmp230) - 0x30;
             }
             tmp214 = 1;
-            tmp274 = func_0018A3F8(0);
+            tmp274 = sprite_new(0);
             tmp274->unk4 = tmp214;
             tmp274->unk8 = arg2_;
-            tmp274->unkC = func_0034BE98(D_00522E00);
+            tmp274->unkC = texture_find_text(D_00522E00);
             set_colors(tmp274, arg1_);
             tmp13 = var_fp % 10;
             tmp274->unk82 = 8;

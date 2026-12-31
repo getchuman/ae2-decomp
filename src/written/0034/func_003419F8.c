@@ -4,7 +4,7 @@
 
 #include "vu0.h"
 void func_001C9B50(s32, s128, s128, s128);
-s32 func_00200330(s32, f32);
+s32 move_path_step(s32, f32);
 s128 func_00200518(s32);
 s128 func_00200588(s32);
 s128 func_002005E8(s32);
@@ -45,7 +45,7 @@ void func_003419F8(s32 arg0, s32 arg1) {
                         scale = factor;
                     }
                 }
-                temp_v0 = func_00200330(M2C_FIELD(arg1, s32 *, 0xBC), speed * scale);
+                temp_v0 = move_path_step(M2C_FIELD(arg1, s32 *, 0xBC), speed * scale);
                 if (temp_v0 == -1) {
                     flags = M2C_FIELD(arg1, s32 *, 0x2C4);
                     if (M2C_FIELD(arg1, f32 *, 0xC4) < 0.0f) {

@@ -3,8 +3,9 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "float_minmax.h"
+#include "game.h"
 
-s32 func_00298140(void);
+s32 pipocchi_is_present(void);
 typedef union { u32 frame; f32 value; } Word;
 extern u32 D_003B20E4[];
 
@@ -25,5 +26,5 @@ void func_00267240(void *self) {
     M2C_FIELD(self, s128 *, 0x40) = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
     M2C_FIELD(self, s32 *, 0x90) = 0;
     M2C_FIELD(self, s32 *, 0x98) = 0;
-    M2C_FIELD(self, s16 *, 0x9C) = func_00298140() != 0;
+    M2C_FIELD(self, s16 *, 0x9C) = pipocchi_is_present() != 0;
 }

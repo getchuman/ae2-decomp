@@ -1,7 +1,7 @@
 #include "common.h"
 #include "globals/D_0053C078.h"
 
-s32 func_002C34A0(void);
+s32 player_gadget(void);
 extern s32 D_0053C0FC[];
 
 void func_00199648(s32 arg0, s32 arg1) {
@@ -29,7 +29,7 @@ void func_00199648(s32 arg0, s32 arg1) {
             D_0053C078.unk28 = 0x3E7;
         }
     } else if (D_0053C078.unk34 != 0) {
-        if (arg1 == 0 && func_002C34A0() == 5) {
+        if (arg1 == 0 && player_gadget() == 5) {
             return;
         }
         D_0053C078.unk34 = 0;

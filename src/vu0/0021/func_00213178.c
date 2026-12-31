@@ -34,25 +34,25 @@ typedef struct {
     u16 is_back;
 } State;
 
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 void func_0020F0F8(State *, s32);
-void func_00213C60(State *, s32);
+void dance_set_state(State *, s32);
 s32 func_00223660(s32);
 s32 func_00223738(s32);
 s32 func_00223FE0(s32);
 void *func_00224510(s32);
-Fade *func_00224DB0(s128);
+Fade *screen_fill(s128);
 s128 func_00235410(s128, s128);
 void func_00235860(s32, s32, s32, s32, s32);
 Handle func_00238468(s128);
-void func_00238590(Handle);
-void func_00238A90(Handle, s128);
-s32 func_00249F10(Handle);
+void window_close(Handle);
+void mes_read_dvt(Handle, s128);
+s32 window_exists(Handle);
 void func_0026A3F8(Handle, s32);
 void func_0026AA20(Handle, s128);
-Handle func_0026B108(void *);
-void func_0026B328(Handle);
-void func_0026B3B8(Handle, s128);
+Handle sprite_window_make_picture(void *);
+void window_kill(Handle);
+void sprite_window_set_place(Handle, s128);
 void func_0026B408(Handle, s128);
 void func_0026B508(Handle);
 extern VecUnion D_003EE290[];
@@ -74,7 +74,7 @@ void func_00213178(State *self) {
 
     switch (self->state) {
     case 0x64:
-        func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 1;
+        screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 1;
         func_00235860(self->stage, 1, 0, 0, 1);
         func_00235410(vec_words(0xB, 0, 0, 0), 0);
         func_00235410(vec_words(5, 0, 0, 0), 0);
@@ -82,8 +82,8 @@ void func_00213178(State *self) {
         func_00235410(vec_words(0xC, 0, 0, 0), vec_words(0, 1, 0, 0));
         func_00235410(vec_words(0xC, 0, 0, 0), vec_words(1, 1, 0, 0));
         for (i = 0; i < 2; i++) {
-            self->cursors[i] = func_0026B108(func_00224510(i == 0 ? 0x7B : 0x7C));
-            func_0026B3B8(self->cursors[i], vec_set(-0.19999999f, -0.19999999f, 0.0f, 0.0f));
+            self->cursors[i] = sprite_window_make_picture(func_00224510(i == 0 ? 0x7B : 0x7C));
+            sprite_window_set_place(self->cursors[i], vec_set(-0.19999999f, -0.19999999f, 0.0f, 0.0f));
             func_0026B508(self->cursors[i]);
         }
         self->picks[0] = 0;
@@ -96,11 +96,11 @@ void func_00213178(State *self) {
         break;
     case 0x67:
         if (self->time < 30) {
-            func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 1;
+            screen_fill(vec_set(0.0f, 0.0f, 0.0f, 255.0f))->unk8 = 1;
         }
         if (self->time == 30) {
             self->text = func_00238468(D_00513D40[0].v);
-            func_00238A90(self->text, D_00513D50[0].v);
+            mes_read_dvt(self->text, D_00513D50[0].v);
         }
         if (self->time == 60) {
             func_0020F0F8(self, 0x69);
@@ -115,7 +115,7 @@ void func_00213178(State *self) {
 
                 self->picks[j] += func_00223FE0(j);
                 if (self->picks[j] != old) {
-                    func_001B79C0(0);
+                    sound_play(0);
                 }
                 self->picks[j] = int_clamp(self->picks[j], 0, 1);
                 if (func_00223738(j)) {
@@ -126,7 +126,7 @@ void func_00213178(State *self) {
 
                         if (self->is_done[other] == 1 && self->picks[other] == self->picks[j]) {
                             is_free = 0;
-                            func_001B79C0(0x18);
+                            sound_play(0x18);
                         }
                     }
                     if (is_free == 1) {
@@ -135,11 +135,11 @@ void func_00213178(State *self) {
                         if (self->players == 1) {
                             func_00235410(vec_words(0xA, 0, 0, 0), vec_words(9, 7, (self->picks[j] + 1) & 1, 0));
                         }
-                        func_001B79C0(0);
+                        sound_play(0);
                         self->is_done[j] = 1;
                     }
                 } else if (func_00223660(j)) {
-                    func_001B79C0(5);
+                    sound_play(5);
                     self->is_back = 1;
                     func_0026AA20(self->cursors[0], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
                     func_0026AA20(self->cursors[1], vec_set(128.0f, 128.0f, 128.0f, 0.0f));
@@ -162,8 +162,8 @@ void func_00213178(State *self) {
     case 0xCB:
         func_00235410(vec_words(1, 0, 0, 0), 0);
         func_0020F0F8(self, 0x83);
-        if (func_00249F10(self->text)) {
-            func_00238590(self->text);
+        if (window_exists(self->text)) {
+            window_close(self->text);
         }
         break;
     case 0x83: {
@@ -171,8 +171,8 @@ void func_00213178(State *self) {
 
         answer.v = func_00235410(vec_words(3, 0, 0, 0), 0);
         if (self->time == 60) {
-            func_0026B328(self->cursors[0]);
-            func_0026B328(self->cursors[1]);
+            window_kill(self->cursors[0]);
+            window_kill(self->cursors[1]);
         }
         if (answer.w[0] == 1) {
             func_0020F0F8(self, 0x84);
@@ -180,31 +180,31 @@ void func_00213178(State *self) {
         break;
     }
     case 0x84:
-        func_0026B328(self->cursors[0]);
-        func_0026B328(self->cursors[1]);
+        window_kill(self->cursors[0]);
+        window_kill(self->cursors[1]);
         self->unk210 = 1;
-        if (func_00249F10(self->text)) {
-            func_00238590(self->text);
+        if (window_exists(self->text)) {
+            window_close(self->text);
         }
         if (self->is_back == 0) {
             switch (self->kind) {
             case 0:
             case 1:
-                func_00213C60(self, 0x272B);
+                dance_set_state(self, 0x272B);
                 break;
             case 2:
-                func_00213C60(self, 0x272C);
+                dance_set_state(self, 0x272C);
                 break;
             }
         } else {
-            func_00213C60(self, 0x2729);
+            dance_set_state(self, 0x2729);
         }
         break;
     }
     for (n = 0; n < self->players; n++) {
         Handle *cursor = &self->cursors[n];
 
-        if (func_00249F10(*cursor)) {
+        if (window_exists(*cursor)) {
             func_0026B408(*cursor, n == 0 ? D_003EE290[self->picks[0]].v : vec_add(D_003EE290[self->picks[n]].v, vec_set(0.0f, 0.11f, 0.0f, 0.0f)));
         }
     }

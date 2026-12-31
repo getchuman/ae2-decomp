@@ -1,14 +1,14 @@
 #include "common.h"
 
-s32 func_00298140(void);
-s32 func_0029B358(void);
+s32 pipocchi_is_present(void);
+s32 player_is_revivable(void);
 
 s32 func_00180058(void) {
     s32 temp_v0;
 
-    temp_v0 = func_00298140();
+    temp_v0 = pipocchi_is_present();
     if (temp_v0 != 0) {
-        return func_0029B358();
+        return player_is_revivable();
     }
     return temp_v0;
 }

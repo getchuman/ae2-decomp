@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 s32 func_001432E0(s32, s32, s32);
-void func_00345CA0(s32);
-void func_00345D00(s32);
+void arr_hide(s32);
+void arr_unhide(s32);
 
 void func_00143708(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_a1;
@@ -21,9 +21,9 @@ void func_00143708(s32 arg0, s32 arg1, s32 arg2) {
         if (temp_v0 != 0) {
             if (M2C_FIELD(var_s0, s8 *, 0) != 0) {
                 if (arg2 != 0) {
-                    func_00345D00(M2C_FIELD(temp_v0, s32 *, 0x260));
+                    arr_unhide(M2C_FIELD(temp_v0, s32 *, 0x260));
                 } else {
-                    func_00345CA0(M2C_FIELD(temp_v0, s32 *, 0x260));
+                    arr_hide(M2C_FIELD(temp_v0, s32 *, 0x260));
                 }
             }
         }

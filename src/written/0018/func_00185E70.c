@@ -4,9 +4,9 @@
 
 #include "vu0.h"
 
-void *func_00184D20(void *, s128);
-void func_00281290(s128, s128);
-void func_00281330(s128, void *, f32);
+void *saru_part_find(void *, s128);
+void effect_make(s128, s128);
+void effect_make_on(s128, void *, f32);
 
 void func_00185E70(void *object, void *state, void *entries) {
     s32 one;
@@ -32,7 +32,7 @@ void func_00185E70(void *object, void *state, void *entries) {
         scratch = (void *)0x70003000;
         do {
             if ((current == id) && (M2C_MEMBER(row, s32 *, 4) == frame)) {
-                transform = func_00184D20(state, M2C_MEMBER(row, s128 *, 0x20));
+                transform = saru_part_find(state, M2C_MEMBER(row, s128 *, 0x20));
                 if (transform == NULL) {
                     mat_identity(matrix);
                     position = M2C_MEMBER(object, s128 *, 0x140);
@@ -42,10 +42,10 @@ void func_00185E70(void *object, void *state, void *entries) {
                 type = M2C_MEMBER(row, s32 *, 8);
                 switch (type) {
                 case 0:
-                    func_00281290(M2C_MEMBER(row, s128 *, 0x10), M2C_MEMBER(transform, s128 *, 0x30));
+                    effect_make(M2C_MEMBER(row, s128 *, 0x10), M2C_MEMBER(transform, s128 *, 0x30));
                     break;
                 case 1:
-                    func_00281330(M2C_MEMBER(row, s128 *, 0x10), transform, M2C_MEMBER(row, f32 *, 0xC));
+                    effect_make_on(M2C_MEMBER(row, s128 *, 0x10), transform, M2C_MEMBER(row, f32 *, 0xC));
                     break;
                 }
             }

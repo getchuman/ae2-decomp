@@ -3,7 +3,7 @@
 #include "float_minmax.h"
 #include "globals/D_003E01C0.h"
 
-M2C_UNK func_001B79C0();
+M2C_UNK sound_play();
 f32 func_003336B8();
 extern void *D_003B3B1C[];
 extern void *D_00535A80;
@@ -29,7 +29,7 @@ s32 func_00182958(void) {
     var_f20 = func_003336B8(6);
     if (D_003E01C0.pressed & 0x6000) {
         var_f20 = 1.0f;
-        func_001B79C0(0x16);
+        sound_play(0x16);
     }
     if (var_f20 > 0.0f) {
         M2C_FIELD(temp_s0, s32 *, 8) = 0;
@@ -48,7 +48,7 @@ block_9:
         return 1;
     }
     if (D_003E01C0.pressed & 0x9008) {
-        func_001B79C0(5, temp_a1);
+        sound_play(5, temp_a1);
         return 1;
     }
     if (temp_s1 != temp_a1) {

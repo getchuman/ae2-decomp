@@ -8,9 +8,9 @@ typedef struct {
     s32 unk18[2];
 } Item;
 
-s32 func_0019F030(s32);
-void func_0019F088(s32);
-void func_001A2260(void *);
+s32 settings_open(s32);
+void settings_close(s32);
+void file_backup(void *);
 
 extern Item D_003B6790[];
 extern u8 D_004F8480[];
@@ -19,7 +19,7 @@ extern u8 D_004F8480[];
    nop is left of each. */
 void func_0018D730(void) {
     Item *item = D_003B6790;
-    s32 file = func_0019F030(0);
+    s32 file = settings_open(0);
 
     while (item->active) {
         if (!item->used) {
@@ -29,6 +29,6 @@ void func_0018D730(void) {
         }
         item++;
     }
-    func_001A2260(D_004F8480);
-    func_0019F088(file);
+    file_backup(D_004F8480);
+    settings_close(file);
 }

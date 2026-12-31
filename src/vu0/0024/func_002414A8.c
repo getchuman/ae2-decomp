@@ -5,16 +5,16 @@
 #include "vu0.h"
 
 void func_0026A5B0(s32, s128, s32);
-void func_00246578(void);
+void mecha_info_send_small(void);
 void func_002464C0(s32, f32);
 void func_0023E858(s32);
 void func_00241440(s32);
 void func_00246628(s32);
 void func_0026AA20(s32, s128);
 void func_00241D78(s32, s128);
-void func_0023E700(s32);
-void func_00246520(void);
-s32 func_002C34A0(void);
+void option_make(s32);
+void mecha_info_send_big(void);
+s32 player_gadget(void);
 extern Handle D_00519C70[];
 extern f32 D_005355A4;
 
@@ -27,7 +27,7 @@ void func_002414A8(s32 arg0, u32 arg1, s128 arg2) {
     case 3:
         func_0026A5B0(arg0 + 0x760, vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
         func_0026A5B0(arg0 + 0x770, vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
-        func_00246578();
+        mecha_info_send_small();
         break;
     case 1:
         func_002464C0(0, 1.0f);
@@ -68,7 +68,7 @@ void func_002414A8(s32 arg0, u32 arg1, s128 arg2) {
         func_0026AA20(arg0 + 0xE0, x.v);
         func_00241D78(arg0, vec_set(0.5f, 1.2f, 0.0f, 0.0f));
         func_002464C0(0, 0.0f);
-        func_0023E700(0);
+        option_make(0);
         break;
     }
     case 2:
@@ -81,12 +81,12 @@ void func_002414A8(s32 arg0, u32 arg1, s128 arg2) {
         break;
     case 3:
         M2C_FIELD(arg0, s32 *, 0x994)++;
-        func_00246520();
+        mecha_info_send_big();
         func_0026A5B0(arg0 + 0x760, vec_set(1.0f, 1.0f, 1.0f, 1.0f), 0);
         func_0026A5B0(arg0 + 0x770, vec_set(1.0f, 1.0f, 1.0f, 1.0f), 0);
         M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
         M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x88) = func_002C34A0();
+        M2C_FIELD(arg0, s32 *, 0x88) = player_gadget();
         func_00241440(arg0);
         break;
     }

@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "mat_translate_value.h"
+#include "game.h"
 
 typedef struct {
     s128 m[4];
@@ -21,16 +22,16 @@ extern void *D_00535A80, *D_00535C38;
 extern void *D_004D9EC8[];
 extern s128 D_00524470[];
 float func_003361C8(float, float);
-float func_00336210(float);
-void func_001C9178(void *, float);
-int func_00342F38(s128);
-int func_003480D0(s128);
-int func_00342F70(int);
+float angle_wrap_turn(float);
+void mat_turn_y(void *, float);
+int motion_find(s128);
+int model_find(s128);
+int motion_length(int);
 int func_0031EE88(void);
-s32 func_00342D70(Render *);
+s32 motion_pose(Render *);
 int func_00317E98(void);
-Matrix *func_00343410(int, s128);
-void func_00348A68(Render *);
+Matrix *motion_bone_matrix(int, s128);
+void model_queue_add(Render *);
 
 #define I(o) M2C_FIELD(obj, int *, o)
 #define F(o) M2C_FIELD(obj, float *, o)
@@ -53,10 +54,10 @@ void func_00314948(void *obj) {
     /* Matching device: keep the second matrix destination in v1. */
     void *dest;
 
-    F(0xD8) = func_00336210(F(0xD8) + func_003361C8(F(0xD4), F(0xD8)) * 0.25f);
+    F(0xD8) = angle_wrap_turn(F(0xD8) + func_003361C8(F(0xD4), F(0xD8)) * 0.25f);
     mat_translate_value(trans, V(0x90));
     trans[3].f[3] = 1.0f;
-    func_001C9178(rot, F(0xD8));
+    mat_turn_y(rot, F(0xD8));
     mat_set_scale(scale, 1.0f);
     /* Matching device: use base registers for the matrix stores. */
     out = draw.m;
@@ -78,11 +79,11 @@ void func_00314948(void *obj) {
         I(0x1C) = I(0x18) = 1;
     }
     if (I(0) != I(4)) F(0x24) = 0.0f;
-    draw.anim = func_00342F38(CLIP[I(4)].name);
-    draw.model = func_003480D0(CLIP[SLOT(2)].name);
+    draw.anim = motion_find(CLIP[I(4)].name);
+    draw.model = model_find(CLIP[SLOT(2)].name);
     draw.frame = F(0x24);
     draw.flags = 7;
-    F(0x2C) = func_00342F70(draw.anim) - 1.0f;
+    F(0x2C) = motion_length(draw.anim) - 1.0f;
     if (D_003B2104[0] || func_0031EE88()) goto render;
     mode = M2C_FIELD(D_00535A80, int *, 0xC0);
     if (mode == 10 || mode == 5 || mode == 9 || mode == 8 || mode == 6) goto render;
@@ -106,21 +107,21 @@ void func_00314948(void *obj) {
                 if (next == SLOT(5) && F(0xF8) == 1.0f)
                     I(4) = SLOT(7);
                 F(0x28) = ((Queue *)obj)->items[I(0x18)].speed;
-                if (I(4) > 0) F(0x2C) = func_00342F70(draw.anim) - 1.0f;
+                if (I(4) > 0) F(0x2C) = motion_length(draw.anim) - 1.0f;
                 I(0x18)++;
             }
         }
     }
 render:
-    func_00342D70(&draw);
+    motion_pose(&draw);
     if (func_00317E98()) {
         s128 point;
-        bone = *func_00343410(draw.anim, D_00524470[0]);
+        bone = *motion_bone_matrix(draw.anim, D_00524470[0]);
         point = bone.rows[3];
         M2C_FIELD(D_004D9EC8[0], s128 *, 0x1B0) = point;
         M2C_FIELD(D_004D9EC8[0], s128 *, 0x1A0) = point;
         V(0xE0) = point;
     }
     draw.flags = 0;
-    func_00348A68(&draw);
+    model_queue_add(&draw);
 }

@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "gs_packet.h"
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
 
 extern M2C_UNK D_005E7F90[];
 
@@ -27,7 +27,7 @@ void func_0034ABF8(void) {
     void *temp_v0_8;
     void *temp_v0_9;
 
-    temp_v0 = (GsEntry *) func_001C87E8(0x11);
+    temp_v0 = (GsEntry *) packet_open_direct(0x11);
     temp_v0->l[0] = (s64) 0x100000000000800ALL;
     temp_v0->l[1] = 0xE;
     temp_v0++;
@@ -61,5 +61,5 @@ void func_0034ABF8(void) {
     temp_v0++;
     temp_v0->l[0] = (s32) 0x8E009000;
     temp_v0->l[1] = 5;
-    func_001C8658((s32) (temp_v0 + 0x1), 1);
+    packet_close((s32) (temp_v0 + 0x1), 1);
 }

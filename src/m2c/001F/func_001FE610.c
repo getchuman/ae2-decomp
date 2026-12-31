@@ -1,8 +1,8 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "monkey.h"
 
-void func_001FE610(s32 arg0, s32 arg1) {
+void func_001FE610(Monkey *monkey, s32 arg1) {
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x1C0) = arg1;
+        monkey->dmg_iso_len = arg1;
     }
 }

@@ -58,9 +58,9 @@ typedef struct {
     s32 unk37D4;
 } Game;
 
-s32 func_001B79C0(s32);
-void func_001B7AF0(s32);
-void func_001C9D38(s32, s32, s128);
+s32 sound_play(s32);
+void sound_stop(s32);
+void fade_start(s32, s32, s128);
 s32 func_001C9FC0(void);
 void func_002F9508(void);
 void func_002F9530(void);
@@ -122,7 +122,7 @@ void func_0031DA90(Game *game) {
             func_0031F0E8(100);
             break;
         case 1:
-            func_001C9D38(8, 10, 0);
+            fade_start(8, 10, 0);
             D_00535A80->step = 2;
             break;
         case 2:
@@ -136,11 +136,11 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 4:
-            func_001B79C0(0x2841);
+            sound_play(0x2841);
             if (D_00535C38->formation == 0) {
-                func_001B79C0(0x2836);
+                sound_play(0x2836);
             } else {
-                func_001B79C0(0x2837);
+                sound_play(0x2837);
             }
             D_00535A80->step = 5;
             /* fallthrough */
@@ -159,12 +159,12 @@ void func_0031DA90(Game *game) {
         case 0:
             D_00535C38->timer = 60;
             func_002F9508();
-            func_001C9D38(3, 30, 0);
+            fade_start(3, 30, 0);
             D_00535A80->step = 1;
             break;
         case 1:
             if (func_001C9FC0()) {
-                func_001B79C0(0x2841);
+                sound_play(0x2841);
                 D_00535A80->step = 2;
             }
             break;
@@ -189,7 +189,7 @@ void func_0031DA90(Game *game) {
         case 0:
             func_002F9508();
             D_00535C38->timer = 120;
-            func_001B79C0(0x2836);
+            sound_play(0x2836);
             D_00535A80->step = 1;
             break;
         case 1:
@@ -198,7 +198,7 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 2:
-            func_001C9D38(0, 10, vec_with_word_x(0, 1));
+            fade_start(0, 10, vec_with_word_x(0, 1));
             D_00535A80->step = 5;
             break;
         case 5:
@@ -238,7 +238,7 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 2:
-            func_001C9D38(0, 10, vec_with_word_x(0, 1));
+            fade_start(0, 10, vec_with_word_x(0, 1));
             D_00535A80->step = 5;
             break;
         case 5:
@@ -267,7 +267,7 @@ void func_0031DA90(Game *game) {
         case 0:
             func_002F9508();
             D_00535C38->timer = 120;
-            func_001B79C0(0x2837);
+            sound_play(0x2837);
             D_00535A80->step = 1;
             break;
         case 1:
@@ -276,8 +276,8 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 2:
-            func_001B79C0(0x2846);
-            func_001C9D38(9, 240, vec_with_word_x(0, 1));
+            sound_play(0x2846);
+            fade_start(9, 240, vec_with_word_x(0, 1));
             D_00535A80->step = 5;
             break;
         case 5:
@@ -304,11 +304,11 @@ void func_0031DA90(Game *game) {
         switch (D_00535A80->step) {
         case 0:
             if (D_00535A80->state == 6 || D_00535A80->state == 3) {
-                func_001B79C0(0x2842);
+                sound_play(0x2842);
             }
             func_002F9508();
             func_00318250(10000);
-            func_001B79C0(0x2835);
+            sound_play(0x2835);
             D_00535A80->step = 5;
             break;
         case 5:
@@ -318,12 +318,12 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 6:
-            func_001C9D38(0, 10, 0);
+            fade_start(0, 10, 0);
             D_00535A80->step = 7;
             /* fallthrough */
         case 7:
             if (func_001C9FC0()) {
-                func_001C9D38(1, 30, 0);
+                fade_start(1, 30, 0);
                 D_00535A80->step = 8;
             }
             break;
@@ -426,17 +426,17 @@ void func_0031DA90(Game *game) {
             D_00535A80->goals[1] = goals[1];
             D_00535C38->unk30 = 0;
             if (D_00535C38->sounds[0] >= 0) {
-                func_001B7AF0(D_00535C38->sounds[0]);
+                sound_stop(D_00535C38->sounds[0]);
                 D_00535C38->sounds[0] = -1;
             }
             if (D_00535C38->sounds[1] >= 0) {
-                func_001B7AF0(D_00535C38->sounds[1]);
+                sound_stop(D_00535C38->sounds[1]);
                 D_00535C38->sounds[1] = -1;
             }
             if (D_00535C38->unk28 == 2) {
-                D_00535C38->sounds[0] = func_001B79C0(0x2829);
+                D_00535C38->sounds[0] = sound_play(0x2829);
             } else {
-                D_00535C38->sounds[1] = func_001B79C0(0x2830);
+                D_00535C38->sounds[1] = sound_play(0x2830);
             }
             func_0031F0E8(50);
             D_00535C38->timer = 0;
@@ -496,7 +496,7 @@ void func_0031DA90(Game *game) {
             }
             break;
         case 9:
-            func_001C9D38(2, 60, vec_with_word_x(0, 1));
+            fade_start(2, 60, vec_with_word_x(0, 1));
             D_00535A80->step = 10;
             /* fallthrough */
         case 10:
@@ -518,11 +518,11 @@ void func_0031DA90(Game *game) {
             D_00535A80->step = 0;
             D_00535A80->state = 2;
             if (D_00535C38->sounds[0] >= 0) {
-                func_001B7AF0(D_00535C38->sounds[0]);
+                sound_stop(D_00535C38->sounds[0]);
                 D_00535C38->sounds[0] = -1;
             }
             if (D_00535C38->sounds[1] >= 0) {
-                func_001B7AF0(D_00535C38->sounds[1]);
+                sound_stop(D_00535C38->sounds[1]);
                 D_00535C38->sounds[1] = -1;
             }
             func_0031F0E8(100);

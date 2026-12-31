@@ -4,12 +4,12 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_0020BE98(s128, s128, s128);
+s128 dvt_send_read_value(s128, s128, s128);
 s32 func_00223EF0(s32);
-void func_0022CF40(s32, s128);
+void common_sprite_send_set_pos(s32, s128);
 void func_0023B238(s32, s32);
 s128 func_0026B370(void *);
-void func_00393F20(s32, s32, s32, s32, ...);
+void snprintf(s32, s32, s32, s32, ...);
 
 extern M2C_UNK D_00519808[];
 extern M2C_UNK D_00519820[];
@@ -77,9 +77,9 @@ block_4:
     temp_s1 = vec_unit_w();
     temp_s0 = M2C_FIELD((void *)D_00519820, s128 *, 0);
     M2C_FIELD(text, s128 *, 0) = (s128) 0;
-    func_00393F20((s32) text, 0x10, (s32) (void *)D_00519808, M2C_FIELD(arg0, s32 *, 0xB50));
-    temp_v0 = func_0020BE98(temp_s0, M2C_FIELD(text, s128 *, 0), temp_s1);
+    snprintf((s32) text, 0x10, (s32) (void *)D_00519808, M2C_FIELD(arg0, s32 *, 0xB50));
+    temp_v0 = dvt_send_read_value(temp_s0, M2C_FIELD(text, s128 *, 0), temp_s1);
     temp_v0_2 = vec_with_z(temp_v0, 0);
-    func_0022CF40(arg0 + 0xB40, vec_add(temp_s2, vec_with_w(temp_v0_2, 0)));
+    common_sprite_send_set_pos(arg0 + 0xB40, vec_add(temp_s2, vec_with_w(temp_v0_2, 0)));
     return;
 }

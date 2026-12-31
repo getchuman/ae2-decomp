@@ -4,11 +4,11 @@
 #include "vu0.h"
 #include "pair64.h"
 
-s128 func_00228CB8(s32, s32);
+s128 pixels_to_window(s32, s32);
 void func_0023A430(s32);
 s128 func_0023A6A0(u8);
-s32 func_00249F10(s32);
-void func_0026B3B8(s32, s128);
+s32 window_exists(s32);
+void sprite_window_set_place(s32, s128);
 
 void func_0023A290(s32 arg0) {
     VecUnion position;
@@ -37,15 +37,15 @@ void func_0023A290(s32 arg0) {
     do {
         character = M2C_FIELD(text, s8 *, 0);
         if (character == 0xA) {
-            position.v = vec_add(position.v, vec_scale(func_00228CB8(0, 0x20), M2C_FIELD(arg0, f32 *, 0x1A0) * low_float(prot3w(M2C_FIELD(arg0, s128 *, 0x5490)))));
+            position.v = vec_add(position.v, vec_scale(pixels_to_window(0, 0x20), M2C_FIELD(arg0, f32 *, 0x1A0) * low_float(prot3w(M2C_FIELD(arg0, s128 *, 0x5490)))));
             position.f[0] = 0.0f;
         } else {
             current = M2C_FIELD(handles, Pair64 *, 0x0);
-            if (func_00249F10((s32) &current) != 0) {
-                func_0026B3B8((s32) &current, (s128) position.v);
+            if (window_exists((s32) &current) != 0) {
+                sprite_window_set_place((s32) &current, (s128) position.v);
             }
             advance.v = vec_scale(func_0023A6A0(character & 0xFF), M2C_FIELD(arg0, f32 *, 0x1A0) * low_float(M2C_FIELD(arg0, s128 *, 0x5490)));
-            position.v = vec_add((s128) position.v, func_00228CB8((s32) advance.f[1], 0));
+            position.v = vec_add((s128) position.v, pixels_to_window((s32) advance.f[1], 0));
         }
         i += 1;
         handles += 0x10;

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "camera.h"
 
 void func_002710C8(s32, s32, s128);
-extern M2C_UNK D_004CBAF0[];
 extern s32 D_004D08F4[];
 
 void func_00271000(s32 arg0, s32 arg1, f32 fparg0) {

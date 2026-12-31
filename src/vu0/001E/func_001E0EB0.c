@@ -3,7 +3,7 @@
 #include "matrix_stack.h"
 
 void func_00281BA0(s32, f32, f32);
-void func_00281EC8(s32, s32);
+void plamp_draw(s32, s32);
 
 void func_001E0EB0(s32 arg0, s128 arg1) {
     matrix_push();
@@ -14,6 +14,6 @@ void func_001E0EB0(s32 arg0, s128 arg1) {
     } else {
         func_00281BA0(M2C_FIELD(arg0, s32 *, 0), 0.1f, 1.0f);
     }
-    func_00281EC8(M2C_FIELD(arg0, s32 *, 0), (s32) matrix_top());
+    plamp_draw(M2C_FIELD(arg0, s32 *, 0), (s32) matrix_top());
     matrix_pop();
 }

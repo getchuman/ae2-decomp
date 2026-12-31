@@ -21,15 +21,15 @@ typedef struct {
     s32 unk40;
 } Target;
 
-s32 func_00342F38(s128);
-s32 func_00342F70(s32);
+s32 motion_find(s128);
+s32 motion_length(s32);
 
 void func_00137F38(State *self, Target *target, s128 name, s32 kind) {
     f32 length;
 
-    self->unk0 = func_00342F38(name);
+    self->unk0 = motion_find(name);
     self->unk4 = 0;
-    length = func_00342F70(self->unk0);
+    length = motion_length(self->unk0);
     self->unkC = 1;
     self->unk10 = kind;
     self->unk14 = 0;

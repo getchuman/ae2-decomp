@@ -42,7 +42,7 @@ void func_0023E908(Menu *self) {
             self->selected = 0;
         }
         if (old != self->selected) {
-            func_001B79C0(0);
+            sound_play(0);
             self->unk90 = 0;
         }
     }

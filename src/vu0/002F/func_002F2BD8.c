@@ -2,6 +2,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
 /* What the function shows of the menu. The names are guesses. */
 typedef struct {
@@ -24,11 +25,11 @@ typedef struct {
     f32 x, y;
 } Place;
 
-Sprite *func_0018A3F8(s32);
-f32 func_001A2C40(f32); /* the cosine */
+Sprite *sprite_new(s32);
+f32 float_cos(f32); /* the cosine */
 void func_002F3230(f32, f32, s32, s32, s32, s128);
 void func_002F3A20(Menu *, s32);
-s32 func_0034BE98(const char *);
+s32 texture_find_text(const char *);
 
 extern VecUnion D_004D6650[]; /* the name and the size of each picture */
 extern char D_004D66D0[];
@@ -57,31 +58,31 @@ void func_002F2BD8(Menu *self) {
         size = (s32 *) picture_part(places[i].picture * 2 + 1);
         width = size[0];
         height = size[1];
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = i / 3 + 1;
-        sprite->unkC = func_0034BE98((char *) &D_004D6650[places[i].picture * 2]);
+        sprite->unkC = texture_find_text((char *) &D_004D6650[places[i].picture * 2]);
         sprite->unk84 = width * 16;
         sprite->unk80 = 8;
         sprite->unk86 = height * 16;
         sprite->unk82 = 8;
         if (places[i].picture == 0) {
             ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y + shift, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.unkC4, height * 0.00223214275f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.width_ratio, height * 0.00223214275f, 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
             if (self->sides[0].unk97C != 0) {
                 light = 64.0f;
             }
         } else if (places[i].picture == 1) {
             ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y - shift, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.unkC4, height * 0.00223214275f, 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f / D_003B20A0.width_ratio, height * 0.00223214275f, 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
             if (self->sides[1].unk97C != 0) {
                 light = 64.0f;
             }
         } else {
             ((VecUnion *) &sprite->unk10)->v = vec_set(places[i].x, places[i].y, 0.0f, 0.0f);
-            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f * (1.0f - shift) / D_003B20A0.unkC4, height * 0.00223214275f * (1.0f - shift), 0.0f, 0.0f);
+            ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.001953125f * (1.0f - shift) / D_003B20A0.width_ratio, height * 0.00223214275f * (1.0f - shift), 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         }
         set_colors(sprite, vec_set(light, light, light, light));
@@ -94,24 +95,24 @@ void func_002F2BD8(Menu *self) {
         func_002F3A20(self, 0);
         func_002F3A20(self, 1);
     }
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 2;
-    sprite->unkC = func_0034BE98(D_004D66D0);
+    sprite->unkC = texture_find_text(D_004D66D0);
     set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     sprite->unk84 = 0x800;
     sprite->unk80 = 0;
     sprite->unk86 = 0x400;
     sprite->unk82 = 0;
     {
-        f32 x = func_001A2C40(D_00535A7C * 0.031f - 1.5707963f) * 0.01f + 0.5f;
-        f32 y = func_001A2C40(D_00535A7C * 0.029f - 1.5707963f) * 0.005f + 0.52714283f;
+        f32 x = float_cos(D_00535A7C * 0.031f - 1.5707963f) * 0.01f + 0.5f;
+        f32 y = float_cos(D_00535A7C * 0.029f - 1.5707963f) * 0.005f + 0.52714283f;
 
         ((VecUnion *) &sprite->unk10)->v = vec_set(x, y, 0.0f, 0.0f);
     }
-    ((VecUnion *) &sprite->unk30)->v = vec_set(0.25f / D_003B20A0.unkC4, 0.14285714f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk30)->v = vec_set(0.25f / D_003B20A0.width_ratio, 0.14285714f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 1.0f, 0.0f, 0.0f);
-    sprite->unk88 = func_001A2C40(D_00535A7C * 0.033f - 1.5707963f) * 0.05f;
+    sprite->unk88 = float_cos(D_00535A7C * 0.033f - 1.5707963f) * 0.05f;
     sprite->unk8C = 0.0f;
     D_00535A7C++;
     light = self->sides[0].unk97C != 0 ? 64.0f : 128.0f;

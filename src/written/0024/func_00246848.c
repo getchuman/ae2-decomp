@@ -7,14 +7,14 @@ typedef struct {
     u8 pad0[0x50];
     Pair64 names[4];
 } Entry;
-s32 func_0024A170(s128);
-Entry *func_0024B0B8(s128 *);
+s32 window_is_none(s128);
+Entry *WinGetLocalMem(s128 *);
 extern s128 D_0048CC70[];
 
 Pair64 func_00246848(s32 kind) {
-    Entry *entry = func_0024B0B8(D_0048CC70);
+    Entry *entry = WinGetLocalMem(D_0048CC70);
 
-    func_0024A170(D_0048CC70[0]);
+    window_is_none(D_0048CC70[0]);
     switch (kind) {
     case 0:
         return entry->names[2];

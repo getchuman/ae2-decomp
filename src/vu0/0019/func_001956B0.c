@@ -2,6 +2,7 @@
 #include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 typedef struct {
     u32 width, height, b, c;
@@ -75,20 +76,18 @@ f32 func_00197848(s128);
 Code *func_00197928(Window *, Code *);
 void func_00197A88(Window *);
 void push_1byte_code(Window *, s32);
-s32 func_001C6EF0(s32);
+s32 voice_play_number(s32);
 Handle func_00238C60(Handle);
 u16 func_00238F70(Handle);
 s32 func_00239140(Handle);
 Handle func_00249260(Handle);
-s32 func_00249F10(Handle *);
-Handle func_0024A150(void);
-void func_0024B318(Handle, s128, s128);
+s32 window_exists(Handle *);
+Handle window_none(void);
+void win_post(Handle, s128, s128);
 s128 WinGetGroupName(Handle);
 s32 WinPostMsg(Handle *, s128, s32, s128);
 void WinSetPos(Handle *, s128);
 void WinSetSize(Handle *, s128);
-extern s32 D_003B20E4[];
-extern f32 D_003B2164[];
 extern Text D_003DCEE0[];
 extern VecUnion D_004F98A0, D_004F98B0, D_004F98F0, D_004F9900, D_004F9910, D_004F9920, D_004F9930, D_004F9940, D_004F9950, D_004F9960;
 extern VecUnion D_004F9970, D_004F9980, D_004F9990;
@@ -104,7 +103,7 @@ void func_001956B0(Window *self) {
     func_001952C0(*self->name);
     self->state = 0;
     self->count = 0;
-    D_00534638 = D_003B20E4[0];
+    D_00534638 = (s32) D_003B20A0.frame;
 }
 
 void func_00195760(Handle *object, s32 number) {
@@ -112,7 +111,7 @@ void func_00195760(Handle *object, s32 number) {
     Message message;
 
     copy_pair(&handle, object);
-    if (func_00249F10(&handle) == 1) {
+    if (window_exists(&handle) == 1) {
         message.w[2] = number;
         message.w[0] = 0;
         message.w[1] = 0;
@@ -126,7 +125,7 @@ void func_001957D0(Handle *object, s32 number) {
     Message message;
 
     copy_pair(&handle, object);
-    if (func_00249F10(&handle) == 1) {
+    if (window_exists(&handle) == 1) {
         message.w[2] = number;
         message.w[0] = 0;
         message.w[1] = 0;
@@ -147,17 +146,17 @@ void func_00195CE8(Window *self) {
     if (func_00195738() == 0) {
         func_00197A88(self);
     }
-    if ((self->flags & 0x20) && func_00249F10(&self->object) == 1) {
+    if ((self->flags & 0x20) && window_exists(&self->object) == 1) {
         WinPostMsg(&self->object, D_004F98F0.v, 6, 0);
     }
     if (func_00195738() == 0 && (self->flags & 0xF8)) {
         return;
     }
     if (!(self->flags & 2)) {
-        if (func_00249F10(&self->object) == 1) {
+        if (window_exists(&self->object) == 1) {
             WinPostMsg(&self->object, D_004F9900.v, 5, 0);
         }
-        if (func_00249F10(&self->object) == 1 && (u16) func_00239140(self->object) == 1) {
+        if (window_exists(&self->object) == 1 && (u16) func_00239140(self->object) == 1) {
             return;
         }
         func_001945A0(*self->name);
@@ -178,8 +177,8 @@ void func_00195CE8(Window *self) {
                 func_00195578(self);
                 break;
             case 'b':
-                if (func_00249F10(&self->object)) {
-                    func_0024B318(self->object, D_004F9910.v, vec_words(code->b[2] + 0x80, 0, 0, 0));
+                if (window_exists(&self->object)) {
+                    win_post(self->object, D_004F9910.v, vec_words(code->b[2] + 0x80, 0, 0, 0));
                 }
                 break;
             case 'w':
@@ -230,7 +229,7 @@ void func_00195CE8(Window *self) {
             case 'k':
                 if (code->b[2] == 0x14) {
                     self->flags |= 0x80;
-                    if (func_00249F10(&self->object) == 1) {
+                    if (window_exists(&self->object) == 1) {
                         Message message;
 
                         message.w[0] = 0;
@@ -243,7 +242,7 @@ void func_00195CE8(Window *self) {
                     /* nothing more to do */
                 } else if (code->b[2] == 0x12) {
                     self->flags |= 0x20;
-                    if (func_00249F10(&self->object) == 1) {
+                    if (window_exists(&self->object) == 1) {
                         Message message;
 
                         message.w[0] = 0;
@@ -266,8 +265,8 @@ void func_00195CE8(Window *self) {
             case 'c':
                 self->unk50 = code->b[2];
                 self->unk4C = code->b[3];
-                if (func_00249F10(&self->object)) {
-                    func_0024B318(self->object, D_004F9940.v, vec_words(self->unk50, self->unk4C, 0, 0));
+                if (window_exists(&self->object)) {
+                    win_post(self->object, D_004F9940.v, vec_words(self->unk50, self->unk4C, 0, 0));
                 }
                 break;
             case 'a':
@@ -280,8 +279,8 @@ void func_00195CE8(Window *self) {
                 } else {
                     s32 clear = 1;
 
-                    if (func_00249F10(&self->object) == 1) {
-                        func_0024B318(self->object, D_004F9950.v, 0);
+                    if (window_exists(&self->object) == 1) {
+                        win_post(self->object, D_004F9950.v, 0);
                         clear = func_00238F70(self->object) != 1;
                     }
                     if (clear) {
@@ -294,26 +293,26 @@ void func_00195CE8(Window *self) {
                 break;
             case 'v':
                 if (!(self->flags & 0x100)) {
-                    func_001C6EF0(code->b[2]);
+                    voice_play_number(code->b[2]);
                 }
                 break;
             case 'e':
                 self->unk90 = code->b[2];
                 break;
             case 'i':
-                if (func_00249F10(&self->object) == 1) {
+                if (window_exists(&self->object) == 1) {
                     WinPostMsg(&self->object, D_004F9960.v, 6, vec_words(code->b[2], code->b[3], 0, 0));
                 }
                 break;
             case 'u':
-                if (func_00249F10(&self->object)) {
-                    func_0024B318(self->object, D_004F9970.v, vec_words(code->b[2], 0, 0, 0));
+                if (window_exists(&self->object)) {
+                    win_post(self->object, D_004F9970.v, vec_words(code->b[2], 0, 0, 0));
                 } else {
                     push_1byte_code(self, code->b[2]);
                 }
                 break;
             case 'n':
-                if (func_00249F10(&self->object) == 1) {
+                if (window_exists(&self->object) == 1) {
                     WinPostMsg(&self->object, D_004F9980.v, 6, vec_words(code->b[2], code->b[3], 0, 0));
                 }
                 break;
@@ -324,12 +323,12 @@ void func_00195CE8(Window *self) {
                 f32 x = code->b[2] * 2.0f * 1.0039216f * 0.001953125f;
                 f32 y = code->b[3] * 2.0f * 0.87843133f * 0.0022321428f;
 
-                if (func_00249F10(&self->object)) {
+                if (window_exists(&self->object)) {
                     s32 grouped = 0;
-                    Handle parent = func_0024A150();
+                    Handle parent = window_none();
 
                     parent = func_00238C60(self->object);
-                    if (func_00249F10(&parent)) {
+                    if (window_exists(&parent)) {
                         grouped = vec_equal(WinGetGroupName(parent), D_004F9990.v) != 0;
                     }
                     if (grouped == 0) {
@@ -346,7 +345,7 @@ void func_00195CE8(Window *self) {
                 break;
             }
             case 'r':
-                if (func_00249F10(&self->object)) {
+                if (window_exists(&self->object)) {
                     WinSetSize(&self->object, vec_set(code->b[2] * 2.0f * 1.0039216f * 0.001953125f, code->b[3] * 2.0f * 0.43921567f * 0.0044642855f, 0.0f, 0.0f));
                 }
                 break;
@@ -364,8 +363,8 @@ void func_00195CE8(Window *self) {
             across = (letter & 7) + 1;
             left = text->lines[self->line].width * 0.001953125f * across;
             shift = func_00197848(vec_set(wide, left, joined, down));
-            if (func_00249F10(&self->object) == 1) {
-                x = self->x - left + shift + (wide - wide * D_003B2164[0] * self->unk58);
+            if (window_exists(&self->object) == 1) {
+                x = self->x - left + shift + (wide - wide * D_003B20A0.width_ratio * self->unk58);
             } else {
                 x = self->x + (shift - left);
             }
@@ -383,7 +382,7 @@ void func_00195CE8(Window *self) {
         }
         code = func_00197928(self, code);
         if (code == NULL) {
-            D_00534638 = D_003B20E4[0];
+            D_00534638 = (s32) D_003B20A0.frame;
             self->flags &= ~2;
             return;
         }

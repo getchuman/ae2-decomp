@@ -44,7 +44,7 @@ typedef struct {
 
 s128 func_001C9B90(s128, s128, s128);
 s32 func_001D38E8(s128, s128, s128 *, s128 *, s32, s32);
-s32 func_00281290(s128, s128);
+s32 effect_make(s128, s128);
 void func_002DE148(Ball *, s32, s32, s128 *, s128 *);
 void func_002F9FF0(s32);
 
@@ -75,9 +75,9 @@ void func_002DC670(Ball *ball) {
                 limit = ball->radius + 0.1f;
             }
             if (limit < ball->pos.f[1] && D_00535C38->unk34 < 0) {
-                func_00281290(D_005209F0[0], ball->pos.v);
+                effect_make(D_005209F0[0], ball->pos.v);
                 if (ball->length >= 2.0f) {
-                    func_00281290(D_00520A00[0], ball->pos.v);
+                    effect_make(D_00520A00[0], ball->pos.v);
                 }
                 func_002F9FF0(3);
             }

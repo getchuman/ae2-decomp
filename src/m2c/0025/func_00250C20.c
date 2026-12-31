@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_00250700(s32);
-s128 func_0026B328(s32);
+s128 window_kill(s32);
 
 s8 func_00250C20(s32 arg0) {
     s32 var_s1;
@@ -15,5 +15,5 @@ s8 func_00250C20(s32 arg0) {
         var_s0 += 0x40;
         var_a0 = var_s0;
     }
-    func_0026B328((arg0 + 0x3A810));
+    window_kill((arg0 + 0x3A810));
 }

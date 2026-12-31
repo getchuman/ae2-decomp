@@ -5,7 +5,7 @@
 #include "vu0.h"
 void func_001B9958(s32, f32, f32);
 void func_001E0EB0(s32, s128);
-s128 func_00207D60(s32);
+s128 body_place(s32);
 void *func_002087A8(s32);
 void func_00208E90(s32, s32);
 
@@ -23,7 +23,7 @@ void func_001C3410(s32 object) {
 
     func_00208E90(M2C_FIELD(object, s32 *, 0x40), 0);
     origin = mat_apply(func_002087A8(M2C_FIELD(object, s32 *, 0x48)), vec_unit_w());
-    position = vec_with_y(origin, low_float(prot3w(func_00207D60(M2C_FIELD(object, s32 *, 0x40)))));
+    position = vec_with_y(origin, low_float(prot3w(body_place(M2C_FIELD(object, s32 *, 0x40)))));
     scaled = vec_scale(M2C_FIELD(object, s128 *, 0x70), 1.1f);
     high = ppacw(0.0f, scaled);
     high = prot3w(high);

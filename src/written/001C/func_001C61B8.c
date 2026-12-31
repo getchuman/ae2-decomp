@@ -9,7 +9,7 @@ typedef struct {
     s64 mask;
 } Test;
 
-s32 func_001D3CE0(s128, s128, VecUnion *, VecUnion *, s32, s64);
+s32 map_hit_line(s128, s128, VecUnion *, VecUnion *, s32, s64);
 
 extern f32 D_00534588;
 
@@ -33,7 +33,7 @@ s32 func_001C61B8(Test *test, s128 start, s128 facing, s128 end) {
         dot.v = vec_dot(normal.v, facing);
         if (dot.f[0] < test->minDot) goto out;
     }
-    result = func_001D3CE0(start, end, &normal, &normal, 1, test->mask) == 0;
+    result = map_hit_line(start, end, &normal, &normal, 1, test->mask) == 0;
 out:
     return result;
 }

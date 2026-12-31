@@ -1,6 +1,6 @@
 #include "sound_tracks.h"
 
-SoundState *func_00378A58(void);
+SoundState *snd_state(void);
 
 int func_0037A4E8(int group, int priority, int bank) {
     SoundState *state;
@@ -10,7 +10,7 @@ int func_0037A4E8(int group, int priority, int bank) {
     u32 age1, age2;
     Voice *v;
 
-    state = func_00378A58();
+    state = snd_state();
     first = -1;
     age1 = -1;
     second = -1;
@@ -18,7 +18,7 @@ int func_0037A4E8(int group, int priority, int bank) {
     if (group) {
         for (i = 0; i < 48; i++) {
             index = state->cursor % 48;
-            v = func_00378A08(index);
+            v = snd_voice(index);
             if (!(v->flags & 0x100) && v->kind == 2 && v->group == group && v->bank == bank)
                 return index;
             state->cursor++;
@@ -26,14 +26,14 @@ int func_0037A4E8(int group, int priority, int bank) {
     }
     for (i = 0; i < 48; i++) {
         index = state->cursor % 48;
-        v = func_00378A08(index);
+        v = snd_voice(index);
         if (!(v->flags & 0x100) && v->kind == 0)
             return index;
         state->cursor++;
     }
     for (i = 0; i < 48; i++) {
         index = state->cursor % 48;
-        v = func_00378A08(index);
+        v = snd_voice(index);
         if (!(v->flags & 0x100)) {
             if (v->kind == 1) {
                 if (v->age < age1) {

@@ -3,14 +3,14 @@
 #include "vu0.h"
 
 s128 func_001E32E8(s32) __attribute__((pure));
-s32 func_001FE660(s32);
-s32 func_001FE678(s32) __attribute__((pure));
-s128 func_00207D60(s32) __attribute__((pure));
+s32 monkey_sensor(s32);
+s32 monkey_model(s32) __attribute__((pure));
+s128 body_place(s32) __attribute__((pure));
 
 s32 func_00122068(s32 arg0, s128 arg1) {
-    s32 m = func_001FE678(arg0);
-    s32 e = func_001FE660(arg0);
-    s128 pos = func_00207D60(m);
+    s32 m = monkey_model(arg0);
+    s32 e = monkey_sensor(arg0);
+    s128 pos = body_place(m);
     s128 a = vec_drop_y(vec_sub(arg1, pos));
     s128 b = vec_drop_y(vec_sub(func_001E32E8(e), pos));
     f32 n = vec_x(vec_length(a));

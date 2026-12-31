@@ -35,7 +35,7 @@ typedef struct {
 } Player;
 
 void func_00222338(s32, s128);
-u64 func_00223290(void);
+u64 random_int_positive(void);
 s32 func_0022DDB8(Orbit *);
 extern s128 D_0046ACE0[];
 extern s128 D_0046AD20[];
@@ -59,19 +59,19 @@ void func_0022DE98(Orbit *self) {
         self->unk74 = self->unk70;
         switch (self->unk70) {
         case 4:
-            func_00222338(self->unk4, *color_at(D_0046ACE0, func_00223290() & 3));
+            func_00222338(self->unk4, *color_at(D_0046ACE0, random_int_positive() & 3));
             break;
         case 3:
-            func_00222338(self->unk4, *color_at(D_0046AD20, func_00223290() % 6));
+            func_00222338(self->unk4, *color_at(D_0046AD20, random_int_positive() % 6));
             break;
         case 2:
-            func_00222338(self->unk4, *color_at(D_0046AD80, func_00223290() & 3));
+            func_00222338(self->unk4, *color_at(D_0046AD80, random_int_positive() & 3));
             break;
         case 1:
-            func_00222338(self->unk4, *color_at(D_0046ADC0, func_00223290() & 3));
+            func_00222338(self->unk4, *color_at(D_0046ADC0, random_int_positive() & 3));
             break;
         default:
-            func_00222338(self->unk4, *color_at(D_0046AE00, func_00223290() % 5));
+            func_00222338(self->unk4, *color_at(D_0046AE00, random_int_positive() % 5));
             break;
         }
     }

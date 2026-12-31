@@ -5,17 +5,17 @@
 typedef struct {
     s32 x, y, right, bottom;
 } Area;
-s32 func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+s32 sprite_new(s32);
+s32 texture_find_text(s32);
 extern s32 D_00500EC0[];
 extern Area D_003EC220[];
 
 void func_001BD6C0(s32 i, f32 x, f32 y) {
-    Sprite *sprite = (Sprite *)func_0018A3F8(0);
+    Sprite *sprite = (Sprite *)sprite_new(0);
 
     sprite->unk4 = 1;
     sprite->unk8 = 5;
-    sprite->unkC = func_0034BE98((s32)D_00500EC0);
+    sprite->unkC = texture_find_text((s32)D_00500EC0);
     sprite->unk70 = 0x44;
     sprite->unk80 = D_003EC220[i].x << 4;
     sprite->unk82 = D_003EC220[i].y << 4;

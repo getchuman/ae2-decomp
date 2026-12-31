@@ -8,9 +8,9 @@
 
 s32 func_00185FF8(u8 *, s32, s32);
 void func_00186158(u8 *, s32);
-f32 func_001A2C40(f32);
-void func_001C9178(Matrix *, f32);
-s32 func_002C3208(void);
+f32 float_cos(f32);
+void mat_turn_y(Matrix *, f32);
+s32 player_first(void);
 
 void func_00353748(u8 *actor, u8 *state) {
     Matrix rotation;
@@ -19,7 +19,7 @@ void func_00353748(u8 *actor, u8 *state) {
     s128 target, forward, direction;
     u8 *params = M2C_FIELD(actor, u8 **, 0x7210);
     turn = M2C_FIELD(params, f32 *, 0x54);
-    target = M2C_FIELD(func_002C3208(), s128 *, 0x10);
+    target = M2C_FIELD(player_first(), s128 *, 0x10);
     distance.v = vec_distance(target, M2C_FIELD(actor, s128 *, 0x140));
     dist = distance.f[0];
     switch (M2C_FIELD(actor, s32 *, 0x7150)) {
@@ -54,14 +54,14 @@ void func_00353748(u8 *actor, u8 *state) {
     forward = vec_normalize(vec_with_y(M2C_FIELD(state, s128 *, 0x60), 0.0f));
     dot.v = vec_dot(forward, direction);
     M2C_FIELD(state, f32 *, 0x50) = dot.f[0];
-    if (func_001A2C40(turn * 0.15915494f) < M2C_FIELD(state, f32 *, 0x50)) {
+    if (float_cos(turn * 0.15915494f) < M2C_FIELD(state, f32 *, 0x50)) {
         func_00186158(actor, 1);
     } else {
         if (low_float(prot3w(vec_cross(forward, direction))) > 0.0f) {
-            func_001C9178(&rotation, turn * 0.15915494f);
+            mat_turn_y(&rotation, turn * 0.15915494f);
             direction = mat_apply(&rotation, forward);
         } else {
-            func_001C9178(&rotation, -turn * 0.15915494f);
+            mat_turn_y(&rotation, -turn * 0.15915494f);
             direction = mat_apply(&rotation, forward);
         }
         func_00185FF8(actor, 1, 0x2482);

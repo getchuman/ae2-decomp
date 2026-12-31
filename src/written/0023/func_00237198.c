@@ -1,6 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
 typedef struct {
     u8 pad0[0xA4];
@@ -12,7 +13,7 @@ typedef struct {
     u16 unk160;
 } Wave;
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 s32 func_0018C860(s32, s32, s128);
 
 void func_00237198(Wave *self) {
@@ -22,20 +23,20 @@ void func_00237198(Wave *self) {
     if (self->unk160 == 1) {
         for (i = 0; i < 2; i++) {
             if (self->unkA4[i] == 1) {
-                x = func_001A2C40(self->unkB4[i]);
-                self->unkD0[i] = vec_set(x, func_001A2C40(self->unkB4[i] - 1.5707963f), 0.0f, 0.0f);
+                x = float_cos(self->unkB4[i]);
+                self->unkD0[i] = vec_set(x, float_cos(self->unkB4[i] - 1.5707963f), 0.0f, 0.0f);
             } else if (self->unkA8[i] == 1) {
                 {
-                    Globals *globals = &D_003B20A0;
+                    GameState *globals = &D_003B20A0;
 
-                    angle = globals->unk44;
+                    angle = globals->frame;
                 }
                 angle *= 0.25f;
                 if (self->unkB0[i] == 0) {
                     angle = 3.1415926f - angle;
                 }
-                x = func_001A2C40(angle);
-                self->unkD0[i] = vec_set(x, func_001A2C40(angle - 1.5707963f), 0.0f, 0.0f);
+                x = float_cos(angle);
+                self->unkD0[i] = vec_set(x, float_cos(angle - 1.5707963f), 0.0f, 0.0f);
             } else if (self->unkAC[i] == 1) {
                 self->unkBC[i] += 0.14f;
                 if (self->unkBC[i] > 3.0f) {
@@ -48,8 +49,8 @@ void func_00237198(Wave *self) {
                 if (part <= 0.0f) {
                     part = 0.0f;
                 }
-                x = func_001A2C40(self->unkB4[i]);
-                self->unkD0[i] = vec_scale(vec_set(x, func_001A2C40(self->unkB4[i] - 1.5707963f), 0.0f, 0.0f), 0.92f - part);
+                x = float_cos(self->unkB4[i]);
+                self->unkD0[i] = vec_scale(vec_set(x, float_cos(self->unkB4[i] - 1.5707963f), 0.0f, 0.0f), 0.92f - part);
             } else {
                 self->unkD0[i] = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
             }

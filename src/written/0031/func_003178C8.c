@@ -1,13 +1,13 @@
 #include "common.h"
 #include "float_minmax.h"
 #include "m2c_macros.h"
-f32 func_001A2D50(f32);
+f32 float_atan(f32);
 void func_00317678(s32);
 s32 func_00317D80(s32);
 f32 func_0031B9D8(s32, s32);
 s32 func_0031EE88(void);
 f32 func_003361C8(f32, f32);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 
 extern void *D_004D9EC8[];
 extern void *D_00535A80;
@@ -21,7 +21,7 @@ static inline f32 heading(f32 x, f32 z) {
         if (!(z < 0.0f))
             angle = 1.5707963f;
     } else {
-        angle = func_001A2D50(z / x);
+        angle = float_atan(z / x);
         if (x < 0.0f) {
             if (z < 0.0f)
                 angle += -3.1415926f;
@@ -29,7 +29,7 @@ static inline f32 heading(f32 x, f32 z) {
                 angle += 3.1415926f;
         }
     }
-    return func_00336210(angle - 1.5707963f);
+    return angle_wrap_turn(angle - 1.5707963f);
 }
 
 #define INT(o) M2C_FIELD(arg0, s32 *, o)
@@ -85,9 +85,9 @@ void func_003178C8(s32 arg0) {
             } else
                 speed = SPEED(0x5C);
             if (!(diff > 0.0f))
-                FLT(0x94) = func_00336210(FLT(0x94) - speed);
+                FLT(0x94) = angle_wrap_turn(FLT(0x94) - speed);
             else
-                FLT(0x94) = func_00336210(FLT(0x94) + speed);
+                FLT(0x94) = angle_wrap_turn(FLT(0x94) + speed);
             goto done;
         }
     } else {
@@ -103,12 +103,12 @@ void func_003178C8(s32 arg0) {
                 INT(0x1F8) |= 0x100;
         }
     }
-    FLT(0x94) = func_00336210(FLT(0x94) + diff * 0.25f);
+    FLT(0x94) = angle_wrap_turn(FLT(0x94) + diff * 0.25f);
     INT(0xB4) &= ~0x4000;
 done:
     if (INT(0x1F8) & 0x100000) {
         INT(0xC) &= ~7;
-        angle = func_00336210(FLT(0x94) - heading(FLT(0x180), FLT(0x188)));
+        angle = angle_wrap_turn(FLT(0x94) - heading(FLT(0x180), FLT(0x188)));
         if (angle > 0.78539813f && angle <= 2.3561943f)
             INT(0xC) |= 2;
         else if (angle > 2.3561943f && angle <= 3.9269906f)

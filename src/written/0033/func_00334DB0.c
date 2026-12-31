@@ -3,10 +3,10 @@
 #include "mmi.h"
 
 void func_00334C78(s32);
-s128 func_00350D28(s32, s32);
-s32 func_00350D50(s32, s128);
-s32 func_00350E18(s32, s128);
-s32 func_00350E58(s32, s128);
+s128 model_pack_file_name(s32, s32);
+s32 model_pack_file_find(s32, s128);
+s32 model_pack_file_state(s32, s128);
+s32 model_pack_release(s32, s128);
 
 s32 func_00334DB0(s32 arg0) {
     s128 temp_v0;
@@ -18,12 +18,12 @@ s32 func_00334DB0(s32 arg0) {
         func_00334C78(arg0);
     }
     if (!M2C_FIELD(var_s0, s32 *, 0x24)) return 2;
-    if (func_00350E18(M2C_FIELD(var_s0, s32 *, 0), M2C_FIELD(var_s0, s128 *, 0x10)) != 4 &&
+    if (model_pack_file_state(M2C_FIELD(var_s0, s32 *, 0), M2C_FIELD(var_s0, s128 *, 0x10)) != 4 &&
         M2C_FIELD(var_s0, s32 *, 0x24) == 1) return 0;
     if (M2C_FIELD(var_s0, s32 *, 0x20) != 0) {
         temp_v0 = M2C_FIELD(var_s0, s128 *, 0x50);
         if (vec_equal(temp_v0, M2C_FIELD(var_s0, s128 *, 0x40)) == 0) {
-            func_00350E58(M2C_FIELD(var_s0, s32 *, 0), func_00350D28(M2C_FIELD(var_s0, s32 *, 0), func_00350D50(M2C_FIELD(var_s0, s32 *, 0), temp_v0)));
+            model_pack_release(M2C_FIELD(var_s0, s32 *, 0), model_pack_file_name(M2C_FIELD(var_s0, s32 *, 0), model_pack_file_find(M2C_FIELD(var_s0, s32 *, 0), temp_v0)));
             M2C_FIELD(var_s0, s128 *, 0x50) = (s128) M2C_FIELD(var_s0, s128 *, 0x40);
         }
     }

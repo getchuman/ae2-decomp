@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "boss/boss_red.h"
 
-s32 func_00161140(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x790);
+s32 func_00161140(BossRed *self) {
+    return self->unk790;
 }

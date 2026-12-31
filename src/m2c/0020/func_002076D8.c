@@ -5,7 +5,7 @@
 #include "messages.h"
 #include "float_minmax.h"
 s128 func_00207548(s128);
-s32 func_003458C8(s128, s32);
+s32 arr_add_matrix(s128, s32);
 extern s32 D_0053660C, D_00536614, *D_00536610;
 
 void func_002076D8(s128 arg0, s32 arg1) {
@@ -13,7 +13,7 @@ void func_002076D8(s128 arg0, s32 arg1) {
         arg0 = func_00207548(arg0);
     }
     if (D_00536614 < 0x100) {
-        s32 item = func_003458C8(arg0, arg1);
+        s32 item = arr_add_matrix(arg0, arg1);
         s32 *count = &D_00536614;
 
         s32 index = *count;

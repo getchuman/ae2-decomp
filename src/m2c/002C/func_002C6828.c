@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_002C3258(s32);
-s32 func_002C36C8(void);
+s32 player_get(s32);
+s32 player_is_in_vehicle(void);
 
 s128 func_002C6828(void) {
     s32 temp_s0;
 
-    temp_s0 = func_002C3258(0);
-    if (func_002C36C8() == 0) {
+    temp_s0 = player_get(0);
+    if (player_is_in_vehicle() == 0) {
         goto block_2;
     }
     goto block_4;

@@ -2,6 +2,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "handle.h"
+#include "game.h"
 
 /* What the functions show of the structures. The names are guesses. */
 typedef struct Part {
@@ -79,14 +80,14 @@ typedef struct {
 s128 func_001AD390(s128, s128, s128, s128);
 void func_0020C308(void *, s32);
 s32 func_00221A48(s128, s128);
-s32 func_00222010(s32);
+s32 auto_model_get(s32);
 void func_00222038(s32, void *, void *, World *);
 void func_00222240(s32, void *);
 void func_00222B70(s32, f32, f32, f32);
 void func_00222BC8(s32, s32);
 s32 func_002284D0(Handle *);
-Handle func_00228A40(s128);
-Handle func_0024A150(void);
+Handle point_make(s128);
+Handle window_none(void);
 f32 func_0024D938(void);
 void func_0024DBA8(void *, f32);
 void func_0024DBE0(void *, f32);
@@ -106,13 +107,12 @@ void func_002555F0(World *, s32);
 void func_00255BB8(World *);
 void func_0025D310(void);
 void func_0025D498(World *);
-s32 func_00270608(s32, f32, s32);
-s32 func_00342F38(s128);
-s32 func_003480D0(s128);
-void func_003516C8(void);
-s32 func_003519C8(s32, s128, s128, s128);
-s32 func_003519E0(s32, s128, s128);
-extern s32 D_003B20E4[];
+s32 camera_switch(s32, f32, s32);
+s32 motion_find(s128);
+s32 model_find(s128);
+void lights_clear(void);
+s32 light_add_vector(s32, s128, s128, s128);
+s32 light_add(s32, s128, s128);
 extern u8 D_003EE4F0[];
 extern VecUnion D_0048D270;
 extern s128 D_0048D2A0[];
@@ -142,11 +142,11 @@ void func_00254DC0(World *self, Marker *marker, s32 side) {
 
     marker->name = D_0051B2C0;
     marker->side = side;
-    model = func_00228A40(self->sides[side].place.v);
+    model = point_make(self->sides[side].place.v);
     copy_handle(&marker->model, &model);
-    shown = (Model *) func_00222010(func_002284D0(&marker->model));
-    shown->unk44 = func_003480D0(D_0051B2D0);
-    shown->unk40 = func_00342F38(D_0051B2E0);
+    shown = (Model *) auto_model_get(func_002284D0(&marker->model));
+    shown->unk44 = model_find(D_0051B2D0);
+    shown->unk40 = motion_find(D_0051B2E0);
     marker->unk28 = 0;
     func_00254F40(self, marker, 0x99);
 }
@@ -166,7 +166,7 @@ void func_00256010(World *self) {
     func_00255498(&self->sides[1]);
     func_00255BB8(self);
     self->unk36284 = low_word(func_001AD390(D_0051B460[0], vec_unit_w(), 0, vec_with_word_x(0, 5)));
-    func_00270608(self->unk36284, 0.0f, 0);
+    camera_switch(self->unk36284, 0.0f, 0);
     self->unk36288 = low_word(func_001AD390(D_0051B470[0], vec_unit_w(), 0, vec_with_word_x(0, 5)));
     func_002529E0(self);
     for (i = 0; i < 2; i++) {
@@ -229,7 +229,7 @@ void func_00256010(World *self) {
     D_0048D2A0[0] = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
     func_0025D310();
     func_0025D498(self);
-    self->unk3A700 = D_003B20E4[0];
+    self->unk3A700 = (s32) D_003B20A0.frame;
     func_0020C308(D_003EE4F0, 0xE2A80);
     if (D_0048E300.kind == 1) {
         func_00222BC8(D_0048E300.sides[1].unk14, 0);
@@ -241,12 +241,12 @@ void func_00256010(World *self) {
         func_00254DC0(self, &self->markers[1], 1);
     }
     D_0048E300.unk3D190 = D_0048E300.unk3D170 = -1;
-    D_0048E300.unk3D180 = func_0024A150();
+    D_0048E300.unk3D180 = window_none();
     D_0048E300.unk3D19C = 0x7FE7;
     D_0048E300.unk3D1A0 = 0xAA;
-    func_003516C8();
-    D_0048E300.unk3D1A4 = func_003519C8(1, D_0051B4A0[0], vec_set(0.0f, 0.0f, 0.0f, 1.0f), vec_set(0.0f, 0.0f, 0.0f, 1.0f));
-    D_0048E300.unk3D1A8 = func_003519E0(3, D_0051B4B0[0], vec_set(0.0f, 0.0f, 0.0f, 1.0f));
+    lights_clear();
+    D_0048E300.unk3D1A4 = light_add_vector(1, D_0051B4A0[0], vec_set(0.0f, 0.0f, 0.0f, 1.0f), vec_set(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0048E300.unk3D1A8 = light_add(3, D_0051B4B0[0], vec_set(0.0f, 0.0f, 0.0f, 1.0f));
     D_0048E300.unk3D1B0 = vec_set(1.0f, 1.0f, 1.0f, 1.0f);
     D_0048E300.unk3D1E0 = D_0048E300.unk3D1C0 = vec_set(0.8f, 0.8f, 0.8f, 1.0f);
     D_0048E300.unk3D1F0 = D_0048E300.unk3D1D0 = vec_set(0.3f, 0.3f, 0.3f, 1.0f);
@@ -257,6 +257,6 @@ void func_00256010(World *self) {
     D_0048E300.unk3D2E0 = 0;
     D_0048E300.unk3D2F0 = D_0048E300.unk3D300 = vec_unit_w();
     D_0048E300.unk3D310 = 0;
-    D_0048E300.unk3D320 = func_0024A150();
-    D_0048E300.unk3D330 = func_0024A150();
+    D_0048E300.unk3D320 = window_none();
+    D_0048E300.unk3D330 = window_none();
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 extern M2C_UNK D_003E01C4[];
 
 s32 func_00333520(s32 arg0, s32 arg1) {
@@ -22,7 +22,7 @@ s32 func_00333520(s32 arg0, s32 arg1) {
         goto block_6;
     }
 block_4:
-    func_001B79C0(2);
+    sound_play(2);
     goto block_12;
 block_6:
     if (arg1 & 0x9000) {
@@ -30,13 +30,13 @@ block_6:
     }
     goto block_10;
 block_8:
-    func_001B79C0(5);
+    sound_play(5);
     goto block_12;
 block_10:
     if (!(arg1 & 0xF00)) {
         goto block_12;
     }
-    func_001B79C0(0x16);
+    sound_play(0x16);
 block_12:
     var_v0 = temp_s0;
 block_13:

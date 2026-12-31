@@ -5,10 +5,10 @@
 #include "messages.h"
 #include "float_minmax.h"
 typedef s128 Matrix[4];
-void func_00281EC8(s32, s128 *);
-void func_00342D70(s32);
-void func_00348628(s128 *, s32, s128);
-void func_00348A68(s32);
+void plamp_draw(s32, s128 *);
+void motion_pose(s32);
+void model_point_matrix(s128 *, s32, s128);
+void model_queue_add(s32);
 extern s32 D_00534598;
 extern s32 D_0053459C;
 
@@ -40,7 +40,7 @@ void func_0018F2C8(void) {
         } else {
             M2C_FIELD(item, s32 *, 0xAC) = 7;
         }
-        func_00342D70(item + 0x60);
+        motion_pose(item + 0x60);
         for (k = 0; k < 2; k++) {
             s32 part = item + 0x1A0 + k * 0x40;
 
@@ -50,9 +50,9 @@ void func_0018F2C8(void) {
                 s128 name = M2C_FIELD(part, s128 *, 0x30);
 
                 M2C_FIELD(item, s32 *, 0xA4) = M2C_FIELD(part, s32 *, 8);
-                func_00348628(m, item + 0x60, name);
+                model_point_matrix(m, item + 0x60, name);
                 M2C_FIELD(item, s32 *, 0xA4) = old;
-                func_00281EC8(M2C_FIELD(part, s32 *, 4), m);
+                plamp_draw(M2C_FIELD(part, s32 *, 4), m);
                 state = M2C_FIELD(part, s32 *, 0x10);
             }
         }
@@ -70,6 +70,6 @@ void func_0018F2C8(void) {
             M2C_FIELD(item, s32 *, 0xE4) = kind;
             M2C_FIELD(item, s32 *, 0xAC) |= 0x100;
         }
-        func_00348A68(item + 0x60);
+        model_queue_add(item + 0x60);
     }
 }

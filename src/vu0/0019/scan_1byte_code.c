@@ -32,13 +32,13 @@ typedef struct {
     s64 part[18];
 } SpriteWords;
 
-Sprite *func_0018A3F8(s32);
-s128 func_00228CB8(s32, s32);
+Sprite *sprite_new(s32);
+s128 pixels_to_window(s32, s32);
 s128 func_0023A6A0(u8);
 s128 func_0023A750(s32);
-u16 func_00249F10(Handle *);
-u8 *func_00249FA0(Handle *, char *, s32, char *);
-s32 func_0034BE98(char *);
+u16 window_exists(Handle *);
+u8 *win_memory_checked(Handle *, char *, s32, char *);
+s32 texture_find_text(char *);
 extern char D_004F9830[], D_004F98D0[], D_004F98E0[];
 
 static inline void set_part(Sprite *sprite, s32 x, s32 y, s32 width, s32 height) {
@@ -54,14 +54,14 @@ void scan_1byte_code(Text *self, s32 pass) {
     u8 *text;
     s32 image, i;
 
-    if (func_00249F10(&self->text) == 0) {
+    if (window_exists(&self->text) == 0) {
         return;
     }
-    text = func_00249FA0(&self->text, D_004F9830, 0x680, D_004F98D0);
+    text = win_memory_checked(&self->text, D_004F9830, 0x680, D_004F98D0);
     if (self->length <= 0) {
         return;
     }
-    image = func_0034BE98(D_004F98E0);
+    image = texture_find_text(D_004F98E0);
     if (self->centered) {
         f32 width = 0.0f;
 
@@ -86,7 +86,7 @@ void scan_1byte_code(Text *self, s32 pass) {
             place.f[0] = start.f[0];
             place.f[1] += self->size * 0.07f;
         } else if (pass == 0) {
-            Sprite *sprite = func_0018A3F8(0);
+            Sprite *sprite = sprite_new(0);
             Sprite *shadow;
 
             sprite->unk4 = 1;
@@ -100,10 +100,10 @@ void scan_1byte_code(Text *self, s32 pass) {
             ((VecUnion *) &sprite->unk30)->v = vec_set(0.0625f, 0.07142857f, 0.0f, 0.0f);
             ((VecUnion *) &sprite->unk40)->v = vec_set(self->size, self->size, 0.0f, 0.0f);
             size.v = func_0023A6A0(letter);
-            place.v = vec_add(place.v, func_00228CB8((s32) (size.f[1] * self->size), 0));
-            shadow = func_0018A3F8(0);
+            place.v = vec_add(place.v, pixels_to_window((s32) (size.f[1] * self->size), 0));
+            shadow = sprite_new(0);
             *(SpriteWords *) shadow = *(SpriteWords *) sprite;
-            ((VecUnion *) &shadow->unk10)->v = vec_add(((VecUnion *) &shadow->unk10)->v, func_00228CB8(2, 2));
+            ((VecUnion *) &shadow->unk10)->v = vec_add(((VecUnion *) &shadow->unk10)->v, pixels_to_window(2, 2));
             shadow->unk8--;
             set_colors(shadow, vec_set(0.0f, 0.0f, 0.0f, 128.0f));
         }

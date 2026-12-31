@@ -46,7 +46,7 @@ void func_0020D330(f32, f32);
 void func_0020D678(void);
 void func_0020D6D0(void);
 void func_0020D9E8(void);
-void *func_00223810(s32);
+void *pad_data(s32);
 s32 func_00225948(void);
 void func_00229690(s128, s128);
 
@@ -117,9 +117,9 @@ void func_0020CDC8(void) {
         func_00225948();
     }
     menu = &D_003EE4F0;
-    if (M2C_FIELD(func_00223810(0), s32 *, 8) == 1) {
+    if (M2C_FIELD(pad_data(0), s32 *, 8) == 1) {
         menu->selection -= menu->selection > 0;
-    } else if (M2C_FIELD(func_00223810(0), s32 *, 0xC) == 1) {
+    } else if (M2C_FIELD(pad_data(0), s32 *, 0xC) == 1) {
         menu->selection += menu->selection < 1;
     }
     D_00554CD0.unk0 = vec_set(189.0f, 152.0f, 0.0f, 0.0f);
@@ -134,7 +134,7 @@ void func_0020CDC8(void) {
     }
     D_003EE4F0.unk30.f[1] += 0.00089759782f;
     func_0020CAF0();
-    if (M2C_FIELD(func_00223810(0), s32 *, 0x14) == 1) {
+    if (M2C_FIELD(pad_data(0), s32 *, 0x14) == 1) {
         switch (menu->selection) {
         case 0:
             switch (func_00225948()) {

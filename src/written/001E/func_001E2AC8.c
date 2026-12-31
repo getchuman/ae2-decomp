@@ -30,13 +30,13 @@ typedef struct {
 } Finder;
 
 s32 func_001E0BA8(void);
-s32 func_0028EBD8(s32);
-s128 func_0028EDA0(s32);
-Actor *func_0028EE38(s32);
-Actor *func_002C3208(void);
-s32 func_002C3218(void);
-s128 func_002C3370(void);
-s32 func_002C66B0(void);
+s32 shot_exists(s32);
+s128 shot_speed(s32);
+Actor *shot_find(s32);
+Actor *player_first(void);
+s32 player_state(void);
+s128 player_center(void);
+s32 player_vehicle_kind(void);
 extern s32 D_003E08FC[];
 
 static inline s32 int_max_in_place(s32 a, s32 b) {
@@ -70,10 +70,10 @@ void func_001E2B48(Finder *self) {
         return entry + 1;
     }
 
-    target->actor = func_002C3208();
-    target->ground = func_002C3370();
-    mode = func_002C66B0();
-    place = func_002C3370();
+    target->actor = player_first();
+    target->ground = player_center();
+    mode = player_vehicle_kind();
+    place = player_center();
     if (mode == 3) {
         at = vec_add(place, vec_only_y(20.0f));
     } else {
@@ -81,7 +81,7 @@ void func_001E2B48(Finder *self) {
     }
     target->place = at;
     kind = 3;
-    switch (func_002C3218()) {
+    switch (player_state()) {
     case 9:
         kind = 0;
         break;
@@ -138,7 +138,7 @@ void func_001E2B48(Finder *self) {
         kind = 7;
         break;
     }
-    if (func_0028EBD8(4)) {
+    if (shot_exists(4)) {
         kind = int_max_in_place(5, kind);
     }
     target->kind = kind;
@@ -147,7 +147,7 @@ void func_001E2B48(Finder *self) {
     self->count = 1;
     target++;
     if (func_001E0BA8()) {
-        Actor *actor = func_0028EE38(5);
+        Actor *actor = shot_find(5);
 
         target->actor = actor;
         if (actor) {
@@ -157,14 +157,14 @@ void func_001E2B48(Finder *self) {
             target = add(target);
         }
     }
-    target->actor = func_0028EE38(6);
+    target->actor = shot_find(6);
     if (target->actor) {
         target->ground = target->actor->position.v;
         target->place = vec_add(target->ground, lift);
-        if (func_0028EBD8(6)) {
+        if (shot_exists(6)) {
             rank = 0;
             if (D_003E08FC[0] != 3) {
-                f32 speed = vec_x(vec_length(func_0028EDA0(6)));
+                f32 speed = vec_x(vec_length(shot_speed(6)));
 
                 rank = 3;
                 if (speed > 1.0f) {

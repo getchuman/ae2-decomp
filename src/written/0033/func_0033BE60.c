@@ -13,7 +13,7 @@ typedef struct {
     u8 pad2C4[0x28];
     s32 slot;
 } Actor;
-void func_00345208(s32, s32, f32, s32);
+void arr_start_motion(s32, s32, f32, s32);
 
 void func_0033BE60(s32 arg0, Actor *self) {
     s32 kind;
@@ -23,11 +23,11 @@ void func_0033BE60(s32 arg0, Actor *self) {
     }
     kind = (self->state & 0x04000000) ? 3 : 1;
     if (vec_is_nonzero(self->name) || (self->flags & 8)) {
-        func_00345208(self->effect, self->slot, 0.0f, kind);
+        arr_start_motion(self->effect, self->slot, 0.0f, kind);
     } else {
-        func_00345208(self->effect, self->slot, 1.0f, kind);
+        arr_start_motion(self->effect, self->slot, 1.0f, kind);
     }
     if (self->mode & 0x10000) {
-        func_00345208(self->effect, self->slot, 1.0f, 3);
+        arr_start_motion(self->effect, self->slot, 1.0f, 3);
     }
 }

@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s32 func_00249FA0(s32, s32, s32, s32);
+s32 win_memory_checked(s32, s32, s32, s32);
 void WinChkValid(s32);
 void WinSetPos(s32, s128);
 s128 func_0020BF90(s128, s128, s128);
@@ -13,8 +13,8 @@ void WinSetSize(s32, s128);
 s128 WinGetSize(s32);
 void WinSetMargin(s32, s128);
 s128 WinGetMargin(s32);
-s32 func_0024B318(s32, s128, s128);
-void func_0020BDB0(s128);
+s32 win_post(s32, s128, s128);
+void dvt_send_add_class(s128);
 extern s128 D_0051ACC0;
 extern s128 D_0051ACF0;
 extern s128 D_0051ACE0;
@@ -44,7 +44,7 @@ void CWin_ReadDVT(s32 arg0) {
     s32 o, k;
     if (vec_equal(M2C_FIELD(arg0, s128 *, 0x20), D_0051ACC0)) return;
     copy_handle(&h, (Handle *) (arg0 + 0x30));
-    o = func_00249FA0((s32) &h, (s32) D_005355F0, 0x827, (s32) D_0051ACD0);
+    o = win_memory_checked((s32) &h, (s32) D_005355F0, 0x827, (s32) D_0051ACD0);
     WinChkValid((s32) &h);
     if (D_003E06A4[0] != 0) WinSetPos((s32) &h, func_0020BF90(M2C_FIELD(o, s128 *, 0x20), D_0051ACF0, func_0020BF90(M2C_FIELD(o, s128 *, 0x20), D_0051ACE0, WinGetPos((s32) &h))));
     else WinSetPos((s32) &h, func_0020BF90(M2C_FIELD(o, s128 *, 0x20), D_0051AD00, WinGetPos((s32) &h)));
@@ -62,7 +62,7 @@ void CWin_ReadDVT(s32 arg0) {
     else if (k == 7) name = D_0051ADB0;
     else name = D_0051ADC0;
     u.v = name;
-    func_0024B318((s32) &h, D_0051ADD0, name);
-    func_0024B318((s32) &h, D_0051ADE0, func_0020BF90(M2C_FIELD(o, s128 *, 0x20), D_0051ADF0, vec_set(0.0f, 0.0f, 0.0f, 128.0f)));
-    func_0020BDB0(M2C_FIELD(o, s128 *, 0x20));
+    win_post((s32) &h, D_0051ADD0, name);
+    win_post((s32) &h, D_0051ADE0, func_0020BF90(M2C_FIELD(o, s128 *, 0x20), D_0051ADF0, vec_set(0.0f, 0.0f, 0.0f, 128.0f)));
+    dvt_send_add_class(M2C_FIELD(o, s128 *, 0x20));
 }

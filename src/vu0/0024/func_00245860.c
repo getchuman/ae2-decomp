@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "vu0.h"
 #include "mmi.h"
-void func_00223480(s32, ...);
+void debug_printf(s32, ...);
 void func_00244E88(s32);
 void func_00243608(s32);
 void func_00245A10(s32);
@@ -33,7 +33,7 @@ void func_00245860(s32 arg0) {
     tmp74_3_4 = M2C_FIELD(arg0, s32 *, 0x18);
     switch (tmp74_3_4) {
     case 0:
-        func_00223480((s32) (void *)D_0051A060);
+        debug_printf((s32) (void *)D_0051A060);
         func_00244E88(arg0_);
         break;
     case 1:

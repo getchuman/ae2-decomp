@@ -1,12 +1,12 @@
 #include "sound_tracks.h"
 
 /* Matching device: the track lookup only computes the address of the selected entry. */
-Track *func_00378A30(int) __attribute__((pure));
-SoundState *func_00378A58(void);
+Track *snd_track(int) __attribute__((pure));
+SoundState *snd_state(void);
 
 void func_0037AC58(Track *t)
 {
-    Voice *v = func_00378A08(0);
+    Voice *v = snd_voice(0);
     int i;
 
     if (t->flags & 4) {
@@ -29,7 +29,7 @@ void func_0037AC58(Track *t)
 void func_0037AD20(Track *t)
 {
     u8 *event = t->sequence + t->position;
-    SoundState *state = func_00378A58();
+    SoundState *state = snd_state();
     t->tempo = (event[3] << 8) | event[2];
     t->step = ((t->ticks * t->tempo) << 12) / state->rate / 60;
     t->position += 4;
@@ -37,9 +37,9 @@ void func_0037AD20(Track *t)
 
 void func_0037B130(Track *t)
 {
-    Voice *v = func_00378A08(0);
-    SoundState *state = func_00378A58();
-    Context *ctx = func_00378AC8();
+    Voice *v = snd_voice(0);
+    SoundState *state = snd_state();
+    Context *ctx = snd_context();
     int i;
 
     for (i = 0; i < 48; i++, v++) {
@@ -58,9 +58,9 @@ void func_0037B130(Track *t)
 
 void func_0037B658(Track *t)
 {
-    Voice *voice = func_00378A08(0);
-    SoundState *state = func_00378A58();
-    Context *ctx = func_00378AC8();
+    Voice *voice = snd_voice(0);
+    SoundState *state = snd_state();
+    Context *ctx = snd_context();
     int i;
 
     ctx->channels[t->channel * 16 + 0x1b] = ctx->event[1];
@@ -80,7 +80,7 @@ void func_0037B658(Track *t)
 
 void func_0037B770(Track *t)
 {
-    u8 *event = func_00378AC8()->event;
+    u8 *event = snd_context()->event;
     u8 *data = t->sequence;
     t->flags |= 0x80;
     if (event[4]) {
@@ -113,22 +113,22 @@ void func_0037BE98(Track *t)
         t->delay += delay << 12;
 }
 
-int func_0037C4D8(int command, u32 x, u32 y, u32 z)
+int snd_transfer(int command, u32 x, u32 y, u32 z)
 {
-    SoundState *state = func_00378A58();
+    SoundState *state = snd_state();
     state->counter++;
     {
         u32 c = (y << 24) | (z & 0xffffff);
         u32 b = (x << 16) | ((y >> 8) & 0xffff);
         u32 a = (state->counter << 8) | ((x >> 16) & 255);
-        return func_00378FC0(command, a, b, c);
+        return snd_command(command, a, b, c);
     }
 }
 
 int func_0037C568(int mode)
 {
-    SoundState *state = func_00378A58();
-    SoundReply *reply = func_00378AD8();
+    SoundState *state = snd_state();
+    SoundReply *reply = snd_reply();
     int result = -1;
 
     switch (mode) {
@@ -149,7 +149,7 @@ int func_0037CA10(u32 index)
     int result = -1;
 
     if (index < 48) {
-        Track *track = func_00378A30(index);
+        Track *track = snd_track(index);
         track->flags |= 0x2000;
         if ((track->flags & 3) == 1) {
             memset(&track->position, 0, 0x50);
@@ -161,11 +161,11 @@ int func_0037CA10(u32 index)
     return result;
 }
 
-int func_0037D230(u32 index)
+int snd_track_state(u32 index)
 {
     int result = -1;
     if (index < 48) {
-        Track *track = func_00378A30(index);
+        Track *track = snd_track(index);
         track->flags |= 0x2000;
         if (track->flags & 1) {
             result = (track->flags >> 1) & 1;
@@ -181,7 +181,7 @@ int func_0037D2B0(u32 index, int channel, int mode)
 {
     int result = -1;
     if (index < 48 && channel >= 0 && channel < 16) {
-        Track *track = func_00378A30(index);
+        Track *track = snd_track(index);
         track->flags |= 0x2000;
         if (track->flags & 1) {
             /* matching device: preload the sequence pointer in a1 for the mode test. */
@@ -197,15 +197,15 @@ int func_0037D2B0(u32 index, int channel, int mode)
     return result;
 }
 
-void func_0037D658(int id)
+void snd_effect_stop(int id)
 {
     u32 index = id & 0x7fff;
     if (index < 48) {
-        Track *track = func_00378A30(index);
+        Track *track = snd_track(index);
         track->flags |= 0x2000;
         if (track->flags & 4) {
-            Voice *v = func_00378A08(0);
-            SoundState *state = func_00378A58();
+            Voice *v = snd_voice(0);
+            SoundState *state = snd_state();
             int i;
 
             track->flags &= ~0x88;
@@ -213,7 +213,7 @@ void func_0037D658(int id)
             for (i = 0; i < 48; i++, v++) {
                 if (v->kind == 2 && v->track == index) {
                     if (id & 0x8000)
-                        func_00378FC0(2, i, 0, 0);
+                        snd_command(2, i, 0, 0);
                     state->stop |= 1ULL << i;
                 }
             }
@@ -222,10 +222,10 @@ void func_0037D658(int id)
     }
 }
 
-void func_0037D828(u32 index, int left, int right)
+void snd_effect_set_left_right(u32 index, int left, int right)
 {
     if (index < 48 && left >= -4096 && left <= 4096 && right >= -4096 && right <= 4096) {
-        Track *track = func_00378A30(index);
+        Track *track = snd_track(index);
         track->flags |= 0x2000;
         track->left = left;
         track->right = right;
@@ -234,10 +234,10 @@ void func_0037D828(u32 index, int left, int right)
     }
 }
 
-void func_0037D8C8(u32 index, int volume)
+void snd_effect_set_gain(u32 index, int volume)
 {
     if (index < 48 && volume >= 0 && volume < 0x4000) {
-        Track *track = func_00378A30(index);
+        Track *track = snd_track(index);
         track->flags |= 0x2000;
         track->volume = volume;
         track->flags |= 0x400;
@@ -245,11 +245,11 @@ void func_0037D8C8(u32 index, int volume)
     }
 }
 
-int func_0037D938(int core)
+int snd_voice_reserve(int core)
 {
     int chosen = -1;
     u32 age = -1;
-    SoundState *state = func_00378A58();
+    SoundState *state = snd_state();
     int start, end, i;
     Voice *v;
 
@@ -269,7 +269,7 @@ int func_0037D938(int core)
     default:
         return -1;
     }
-    v = func_00378A08(start);
+    v = snd_voice(start);
     for (i = start; i < end; i++, v++) {
         if (!v->kind) {
             v->flags |= 0x100;
@@ -285,9 +285,9 @@ int func_0037D938(int core)
     }
     if (chosen == -1)
         return -1;
-    v = func_00378A08(chosen);
+    v = snd_voice(chosen);
     v->flags |= 0x100;
-    func_00378FC0(2, chosen, 0, 0);
+    snd_command(2, chosen, 0, 0);
     state->stop |= 1ULL << chosen;
     memset(&v->age, 0, 0x54);
     v->track = -1;

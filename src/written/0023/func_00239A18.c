@@ -3,10 +3,10 @@
 #include "mmi.h"
 #include "handle.h"
 
-void *func_0024B0B8(s32);
-s32 func_0024B140(s32, s32, s128, s32, s32);
-s32 func_0024B670(s32, s128, s32, s128);
-void func_0026A560(void *, s128);
+void *WinGetLocalMem(s32);
+s32 win_message_id(s32, s32, s128, s32, s32);
+s32 WinProcDef(s32, s128, s32, s128);
+void sprite_window_set_color(void *, s128);
 void func_0026A688(s32, s128);
 void func_0026AA20(s32, s128);
 void func_0026AA60(s32, s128);
@@ -23,12 +23,12 @@ void func_00239A18(HandleWide arg0, s128 arg1, s32 arg2, s128 arg3) {
     s128 temp_v0_2;
     void *temp_v0;
 
-    if (func_0024B140((s32) &arg0, (s32) (void *)D_0048C240, arg1, arg2, 1) == 2) {
-        temp_v0 = func_0024B0B8((s32) &arg0);
+    if (win_message_id((s32) &arg0, (s32) (void *)D_0048C240, arg1, arg2, 1) == 2) {
+        temp_v0 = WinGetLocalMem((s32) &arg0);
         if (M2C_FIELD(temp_v0, s32 *, 0x14C) == 0xA) {
             func_0026B1A0((s32) sp, (s32) &arg0);
             func_0026B978((s32) sp, 0x1E);
-            func_0026A560(sp, M2C_FIELD(temp_v0, s128 *, 0xA0));
+            sprite_window_set_color(sp, M2C_FIELD(temp_v0, s128 *, 0xA0));
             temp_v0_2 = M2C_FIELD(temp_v0, s128 *, 0xA0);
             func_0026AA20((s32) sp, vec_with_w(temp_v0_2, 0.0f));
             func_0026A688((s32) sp, vec_splat(0x1.333332p-2f));
@@ -38,5 +38,5 @@ void func_00239A18(HandleWide arg0, s128 arg1, s32 arg2, s128 arg3) {
             func_0026B6B8((s32) sp, 0x48);
         }
     }
-    func_0024B670((s32) &arg0, arg1, arg2, arg3);
+    WinProcDef((s32) &arg0, arg1, arg2, arg3);
 }

@@ -102,12 +102,12 @@ typedef struct {
     VecUnion unk100;
 } Start;
 
-f32 func_001A2C40(f32); /* the cosine */
-s128 func_001B79C0(s32);
-void func_001C8260(s128, s32);
-s32 func_00281290(s128, s128);
-s32 func_002812C0(s128, s128, s128, f32);
-s32 func_002816E0(s32, VecUnion *, VecUnion *, s32, s128);
+f32 float_cos(f32); /* the cosine */
+s128 sound_play(s32);
+void vibration_play(s128, s32);
+s32 effect_make(s128, s128);
+s32 effect_make_turned(s128, s128, s128, f32);
+s32 effect_follow(s32, VecUnion *, VecUnion *, s32, s128);
 s128 func_002DF1F8(s128, s128);
 s32 func_002DF278(s128, s128);
 s32 func_002DF718(Runner *, f32, s32);
@@ -133,7 +133,7 @@ extern Start *D_00535BFC;
 extern Game *D_00535C38;
 
 static inline f32 sine_before(f32 angle) {
-    return func_001A2C40(angle - 1.5707963f);
+    return float_cos(angle - 1.5707963f);
 }
 
 s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
@@ -147,7 +147,7 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
 
     if (body->pos.f[1] > 30.999999f) {
         if (player->ball->unkE0++ > 900) {
-            func_001B79C0(0x2835);
+            sound_play(0x2835);
             func_0031C968(2);
         }
     } else {
@@ -168,7 +168,7 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
             player->ball->unk5C = 0.0f;
             player->ball->unk60 = 0.0f;
             D_004D9EC8[0]->player.ball->unk88 |= 1;
-            body->way.v = vec_set(sine_before(-start->angle), start->rise, func_001A2C40(start->angle), 1.0f);
+            body->way.v = vec_set(sine_before(-start->angle), start->rise, float_cos(start->angle), 1.0f);
             player->unk18 = start->speed;
             if (D_00535C38->unk4C & 1) {
                 if (D_00535C38->kind != 4) {
@@ -188,7 +188,7 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
                 }
             }
             D_00535C38->state = 7;
-            func_001B79C0(0x2838);
+            sound_play(0x2838);
             D_004D9EC8[0]->player.ball->unk78 = 0;
             for (i = 0; i < 10; i++) {
                 func_003183D0(D_004D9EC8[i + 1], 2, 30);
@@ -208,11 +208,11 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
             func_00318A08(0);
             body->pos.v = place.v;
             player->unk18 = 1.0f;
-            func_001B79C0(0x8A4);
-            func_002812C0(D_00521600.v, body->pos.v, 0, 2.95f);
+            sound_play(0x8A4);
+            effect_make_turned(D_00521600.v, body->pos.v, 0, 2.95f);
             body->pos.f[1] += 50.0f;
             body->unk90.v = body->pos.v;
-            func_002812C0(D_00521610.v, body->pos.v, 0, 1.3f);
+            effect_make_turned(D_00521610.v, body->pos.v, 0, 1.3f);
             player->ball->unk84 = 1;
             player->ball->unk80 = 0;
             return 0;
@@ -226,7 +226,7 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
             player->ball->unk5C = 0.0f;
             player->ball->unk60 = 0.0f;
             if (left) {
-                body->way.v = vec_set(sine_before(-D_004D9EC8[5]->body.unk134), D_004D9EC8[5]->body.unk138, func_001A2C40(D_004D9EC8[5]->body.unk134), 1.0f);
+                body->way.v = vec_set(sine_before(-D_004D9EC8[5]->body.unk134), D_004D9EC8[5]->body.unk138, float_cos(D_004D9EC8[5]->body.unk134), 1.0f);
                 player->unk18 = D_004D9EC8[5]->body.unk110;
                 if (D_004D9EC8[0]->player.ball->unk88 & 0x40) {
                     D_004D9EC8[0]->player.ball->unk88 &= ~0x40;
@@ -237,7 +237,7 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
                 D_004D9EC8[0]->player.ball->unk78 = D_004D9EC8[5]->player.number;
             }
             if (D_004D9EC8[10]->player.flags & 0x40) {
-                body->way.v = vec_set(sine_before(-D_004D9EC8[10]->body.unk134), D_004D9EC8[10]->body.unk138, func_001A2C40(D_004D9EC8[10]->body.unk134), 1.0f);
+                body->way.v = vec_set(sine_before(-D_004D9EC8[10]->body.unk134), D_004D9EC8[10]->body.unk138, float_cos(D_004D9EC8[10]->body.unk134), 1.0f);
                 player->unk18 = D_004D9EC8[10]->body.unk110;
                 if (D_004D9EC8[0]->player.ball->unk88 & 0x40) {
                     D_004D9EC8[0]->player.ball->unk88 &= ~0x40;
@@ -272,7 +272,7 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
                     body->way.v = vec_set(angle, 1.0f, angle, 1.0f);
                 } else {
                     angle = by->body.unk134 + player->ball->unk58;
-                    body->way.v = vec_set(-func_001A2C40(angle - 1.5707963f), by->body.unk138, func_001A2C40(angle), 1.0f);
+                    body->way.v = vec_set(-float_cos(angle - 1.5707963f), by->body.unk138, float_cos(angle), 1.0f);
                 }
                 player->unk18 = by->body.unk110;
                 if (D_004D9EC8[0]->player.ball->unk88 & 0x40) {
@@ -285,18 +285,18 @@ s32 func_002E1788(Player *player, Body *body, Motion *motion, Action *action) {
                 if (by->player.kind == 5) {
                     player->unk18 = float_min(player->unk18, 3.0f);
                 }
-                func_002812C0(D_00521620.v, body->pos.v, body->way.v, 2.0f);
+                effect_make_turned(D_00521620.v, body->pos.v, body->way.v, 2.0f);
                 if (player->unk18 >= 2.5f) {
-                    func_002812C0(D_00521630.v, body->pos.v, body->way.v, 2.0f);
+                    effect_make_turned(D_00521630.v, body->pos.v, body->way.v, 2.0f);
                     if (D_004D9EC8[0]->player.ball->unk88 & 0x80) {
-                        func_002816E0(func_00281290(D_00521640.v, 0), &body->pos, &body->way, 0, 0);
+                        effect_follow(effect_make(D_00521640.v, 0), &body->pos, &body->way, 0, 0);
                         func_00315028(1.0f);
                     } else {
-                        func_002816E0(func_00281290(D_00521650.v, 0), &body->pos, &body->way, 0, 0);
+                        effect_follow(effect_make(D_00521650.v, 0), &body->pos, &body->way, 0, 0);
                         func_00315028(0.8f);
                     }
                     if (func_002F9B38(side) == 0) {
-                        func_001C8260(D_00521660.v, side);
+                        vibration_play(D_00521660.v, side);
                     }
                 }
                 if (player->unk18 < 1.5f) {

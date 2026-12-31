@@ -28,11 +28,11 @@ typedef struct Work {
     /* 0x44 */ s32 unk44;
 } Work;
 
-void func_0019F300(s32, s128, s128);
-s32 func_0019F340(void);
-void func_0019F408(void);
-Definition *func_001B2680(s32, s128);
-s128 func_001C9500(s128);
+void settings_select(s32, s128, s128);
+s32 settings_next(void);
+void settings_deselect(void);
+Definition *table_find(s32, s128);
+s128 direction_from_angles(s128);
 s128 func_001DA700(Work *);
 s32 func_001DABD0(s128, s128, s128, s128);
 
@@ -46,10 +46,10 @@ s32 func_001DA368(Work *work, s32 flags, s128 arg2, s128 arg3) {
     Parameter *p;
 
     if (!(flags & 1)) {
-        func_0019F300(D_00534FC0, D_0050FE50.q, func_001DA700(work));
-        func_0019F340();
+        settings_select(D_00534FC0, D_0050FE50.q, func_001DA700(work));
+        settings_next();
     }
-    definition = func_001B2680(D_00534FBC, work->unk10);
+    definition = table_find(D_00534FBC, work->unk10);
     if (definition->unk18 == 0) {
         return 0;
     }
@@ -57,8 +57,8 @@ s32 func_001DA368(Work *work, s32 flags, s128 arg2, s128 arg3) {
     script_begin();
     if (parameter != NULL) {
         for (p = parameter; p->name.c[0] != 0; p++) {
-            if (func_0019F108(p->name.q) != 0) {
-                script_push(func_0019F128(p->name.q));
+            if (setting_exists(p->name.q) != 0) {
+                script_push(setting_value(p->name.q));
             } else {
                 script_push(p->value);
             }
@@ -68,11 +68,11 @@ s32 func_001DA368(Work *work, s32 flags, s128 arg2, s128 arg3) {
     if (flags & 2) {
         work->unk44 = func_001DABD0(work->unk0, work->unk10, arg2, arg3);
     } else {
-        work->unk44 = func_001DABD0(work->unk0, work->unk10, work->unk20, func_001C9500(work->unk30));
+        work->unk44 = func_001DABD0(work->unk0, work->unk10, work->unk20, direction_from_angles(work->unk30));
     }
     script_end();
     if (!(flags & 1)) {
-        func_0019F408();
+        settings_deselect();
     }
     return work->unk44;
 }

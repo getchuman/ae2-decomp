@@ -2,7 +2,7 @@
 
 s32 func_0013DB00(s32, s32);
 void func_0017CA68(s32, s32);
-s32 func_002C3218(void);
+s32 player_state(void);
 
 void func_00160958(s32 arg0) {
     u32 temp_v0;
@@ -18,7 +18,7 @@ void func_00160958(s32 arg0) {
         func_0017CA68(arg0 + 4, 4);
         return;
     case 2:
-        if (func_002C3218() != 0) {
+        if (player_state() != 0) {
             return;
         }
         func_0017CA68(arg0 + 4, 5);

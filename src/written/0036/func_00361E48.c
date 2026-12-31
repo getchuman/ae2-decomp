@@ -97,17 +97,17 @@ typedef struct {
 
 s128 func_00184640(s128, s128, f32);
 s32 func_00184BF0(void *);
-Mark *func_00184D20(void *, s128);
+Mark *saru_part_find(void *, s128);
 void func_001853E8(void *, s128, s128, s128);
 void func_00185518(Robot *, s32);
 void func_00185E70(void *, void *, void *);
-s32 func_00185FD0(Robot *, s32);
+s32 saru_play_sound(Robot *, s32);
 void func_001861A8(void *, void *, void *);
 void func_00191DE0(s128, s128, s32, s32);
-s32 func_001C8280(s128, f32, s32);
-Effect *func_00281290(s128, s128);
-Effect *func_00281620(Effect *, s128);
-Player *func_002C3208(void);
+s32 vibration_play_level(s128, f32, s32);
+Effect *effect_make(s128, s128);
+Effect *effect_move(Effect *, s128);
+Player *player_first(void);
 s32 func_00359680(void *);
 void func_00361D08(void);
 void func_00361D48(void);
@@ -119,12 +119,12 @@ void func_00184750(Robot *);
 void func_001847A0(Robot *);
 void func_00185E00(Robot *, s32, s32, f32);
 void func_00186108(Robot *);
-void func_001B6C00(s32, s128, s128);
-void func_001C8260(s128, s32);
-void func_001DAC18(void *);
-void func_001DAC60(s32);
-void func_00272058(f32, f32, f32, s32);
-void func_00280FA0(Effect *);
+void script_set_global(s32, s128, s128);
+void vibration_play(s128, s32);
+void object_delete(void *);
+void object_remove(s32);
+void camera_shake(f32, f32, f32, s32);
+void effect_end(Effect *);
 void func_00361D88(Robot *);
 void func_00361DF0(Robot *);
 void func_00361E20(void);
@@ -166,7 +166,7 @@ static inline void then(Robot *self, s32 state) {
 
 static inline void stop(Effect **effect) {
     if (*effect) {
-        func_00280FA0(*effect);
+        effect_end(*effect);
         *effect = 0;
     }
 }
@@ -253,12 +253,12 @@ void func_00361E48(Robot *self, s32 state) {
         break;
     case 19:
         work->unk78 = 1;
-        func_00272058(2.0f, 4.0f, 0.5f, 40);
+        camera_shake(2.0f, 4.0f, 0.5f, 40);
         play(&self->body, 17, 1, 46.0f);
         then(self, 20);
         self->speed.v = vec_scale(self->speed.v, settings->slower);
         self->push.v = 0;
-        func_001C8260(D_005281A0[0], 0);
+        vibration_play(D_005281A0[0], 0);
         break;
     case 20:
         play(&self->body, 18, 1, 0.0f);
@@ -287,12 +287,12 @@ void func_00361E48(Robot *self, s32 state) {
         func_001847A0(self);
         blend(&self->body, 22, 1);
         self->waitKind = 0;
-        func_001B6C00((s32) D_003B215C[0], work->unk50, D_005281B0[0].v);
+        script_set_global((s32) D_003B215C[0], work->unk50, D_005281B0[0].v);
         break;
     case 255:
         if (work->other) {
-            func_001DAC18((void *) work->other);
-            func_001DAC60(work->other);
+            object_delete((void *) work->other);
+            object_remove(work->other);
             work->other = 0;
         }
         break;
@@ -303,7 +303,7 @@ void func_00361E48(Robot *self, s32 state) {
 
 /* The end of the robot. */
 void func_00362740(Robot *self) {
-    Mark *mark = func_00184D20(&self->body, D_005281C0[0]);
+    Mark *mark = saru_part_find(&self->body, D_005281C0[0]);
     Work *work = &self->work;
     s128 at;
 
@@ -315,7 +315,7 @@ void func_00362740(Robot *self) {
     self->second.hidden = 1;
     func_00184558(work->name, at);
     func_00361D88(self);
-    func_001C8260(D_005281D0[0], 0);
+    vibration_play(D_005281D0[0], 0);
 }
 
 static inline s128 vec_limit(s128 v, f32 max) {
@@ -356,9 +356,9 @@ static inline void attack(Robot *self, Settings *settings, s128 way) {
 /* Moves an effect; makes it first if there is none. */
 static inline void show_at(Effect **effect, s128 name, s128 position) {
     if (*effect) {
-        func_00281620(*effect, position);
+        effect_move(*effect, position);
     } else {
-        *effect = func_00281290(name, position);
+        *effect = effect_make(name, position);
     }
 }
 
@@ -369,7 +369,7 @@ static inline void slow_down(Robot *self, f32 step) {
 }
 
 /* What a walking robot that is a boss does in each picture. */
-void func_003627B8(Robot *self, void *motion) {
+void saru_usi_run_state(Robot *self, void *motion) {
     Animation *body = &self->body;
     Work *work = &self->work;
     Settings *settings = self->settings;
@@ -379,7 +379,7 @@ void func_003627B8(Robot *self, void *motion) {
     func_001861A8(self, body, D_004E0890);
     switch (self->state) {
     case 3:
-        if (far_to(self->position.v, func_002C3208()->position) < settings->start) {
+        if (far_to(self->position.v, player_first()->position) < settings->start) {
             func_00361E48(self, 7);
         } else {
             func_00361E48(self, 13);
@@ -387,7 +387,7 @@ void func_003627B8(Robot *self, void *motion) {
         break;
     case 2:
         if (func_00184BF0(motion)) {
-            if (far_to(self->position.v, func_002C3208()->position) < settings->start) {
+            if (far_to(self->position.v, player_first()->position) < settings->start) {
                 func_00361E48(self, 7);
             } else {
                 func_00361E48(self, 13);
@@ -396,8 +396,8 @@ void func_003627B8(Robot *self, void *motion) {
         break;
     case 4:
         if (self->frames == 1) {
-            func_00281290(D_005281F0[0], func_00184D20(body, D_005281E0[0])->row[3]);
-            func_00185FD0(self, 0x1143);
+            effect_make(D_005281F0[0], saru_part_find(body, D_005281E0[0])->row[3]);
+            saru_play_sound(self, 0x1143);
         }
         if (self->frames == 54) {
             body->id = 1;
@@ -415,9 +415,9 @@ void func_003627B8(Robot *self, void *motion) {
         break;
     case 7:
     case 8:
-        walk(self, settings, way_to(self->position.v, func_002C3208()->position));
+        walk(self, settings, way_to(self->position.v, player_first()->position));
         if (self->state == 8 && (s32) body->time % 20 == 0) {
-            func_001C8280(D_00528200[0], 0.9f, 0);
+            vibration_play_level(D_00528200[0], 0.9f, 0);
         }
         if (self->frames > settings->walkTime || work->unk74) {
             func_00361E48(self, 11);
@@ -426,7 +426,7 @@ void func_003627B8(Robot *self, void *motion) {
         break;
     case 14:
         if (func_00184BF0(motion)) {
-            s128 player = func_002C3208()->position;
+            s128 player = player_first()->position;
             s128 way = way_to(self->position.v, player);
             f32 distance = vec_x(vec_distance(player, self->position.v));
             f32 side = low_float(prot3w(vec_cross(way, self->direction.v)));
@@ -451,7 +451,7 @@ void func_003627B8(Robot *self, void *motion) {
         break;
     case 15:
     case 16: {
-        s128 player = func_002C3208()->position;
+        s128 player = player_first()->position;
         f32 step = (body->time - 21.0f) * (1 / 21.0f);
         s128 way;
 
@@ -481,11 +481,11 @@ void func_003627B8(Robot *self, void *motion) {
     }
     case 17:
         if (body->time > 76.0f) {
-            attack(self, settings, way_to(self->position.v, func_002C3208()->position));
+            attack(self, settings, way_to(self->position.v, player_first()->position));
         }
         break;
     case 18: {
-        s128 player = func_002C3208()->position;
+        s128 player = player_first()->position;
 
         attack(self, settings, way_to(self->position.v, player));
         if (vec_x(vec_dot(vec_normalize(vec_sub(player, self->position.v)), self->direction.v)) < 0.0f) {
@@ -494,7 +494,7 @@ void func_003627B8(Robot *self, void *motion) {
         break;
     }
     case 11:
-        self->direction.v = func_00184640(way_to(self->position.v, func_002C3208()->position), self->direction.v, 0.01f);
+        self->direction.v = func_00184640(way_to(self->position.v, player_first()->position), self->direction.v, 0.01f);
         slow_down(self, settings->brake);
         func_00362678(self, -10.0f);
         break;
@@ -505,7 +505,7 @@ void func_003627B8(Robot *self, void *motion) {
         Mark *mark;
 
         slow_down(self, settings->brake19);
-        mark = func_00184D20(body, D_00528210[0]);
+        mark = saru_part_find(body, D_00528210[0]);
         show_at(&self->effect, D_00528220[0], mark->row[3]);
         func_00362678(self, -10.0f);
         break;
@@ -515,7 +515,7 @@ void func_003627B8(Robot *self, void *motion) {
         func_00362678(self, -10.0f);
         break;
     case 22: {
-        s128 player = func_002C3208()->position;
+        s128 player = player_first()->position;
 
         if (body->time > 210.0f) {
             walk(self, settings, way_to(self->position.v, player));

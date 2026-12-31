@@ -17,7 +17,7 @@ typedef struct {
     s32 pad6C[13];
 } Effect; /* size 0xA0 */
 
-void func_001B22F8(Effect *);
+void shape_draw(Effect *);
 
 /* Starts an effect of kind 1. */
 void func_00364C10(void) {
@@ -34,5 +34,5 @@ void func_00364C10(void) {
     effect.from = 0xFF8080;
     effect.to = 0x60FF8080;
     effect.unk60 = 0;
-    func_001B22F8(&effect);
+    shape_draw(&effect);
 }

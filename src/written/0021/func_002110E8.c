@@ -1,8 +1,8 @@
 #include "common.h"
 
-s32 func_001B7A08(s32, s32, s32);
-s64 func_00223290(void);
-u64 func_0038F000(s64, s32);
+s32 sound_play_levels(s32, s32, s32);
+s64 random_int_positive(void);
+u64 __umoddi3(s64, s32);
 
 extern s32 D_003EE1D0[];
 
@@ -14,12 +14,12 @@ void func_002110E8(s32 chance) {
     if (chance >= 100) {
         chance = 100;
     }
-    skip = (u64)chance < func_0038F000(func_00223290(), 100);
+    skip = (u64)chance < __umoddi3(random_int_positive(), 100);
     if (skip) {
         return;
     }
     {
-        func_001B7A08(D_003EE1D0[(s32)func_0038F000(func_00223290(), 17)], 1500, 1500);
+        sound_play_levels(D_003EE1D0[(s32)__umoddi3(random_int_positive(), 17)], 1500, 1500);
         return;
     }
 }

@@ -97,7 +97,7 @@ s32 func_0032CCB8(s32);
 s32 func_0032CE78(s32, s32);
 s32 func_0032CEB0(s32, s32);
 s32 func_0032CEE8(s32, s32, s32, s32, s32, s32);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 
 extern Runner *D_004D9EC8[];
 extern Rules *D_00535A28;
@@ -345,7 +345,7 @@ s32 func_0032B3C0(s32 id, Player *passer) {
             }
         }
         if (rule->defender.testAngle) {
-            f32 angle = func_00336210(func_0031B9D8(passer->index, player->index) - passer->angle + 3.1415926f);
+            f32 angle = angle_wrap_turn(func_0031B9D8(passer->index, player->index) - passer->angle + 3.1415926f);
             s32 sector;
 
             if (angle > 0.39269907f && angle <= 1.1780972f) {

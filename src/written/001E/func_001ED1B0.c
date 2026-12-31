@@ -4,17 +4,17 @@
 
 #include "vu0.h"
 #include "float_minmax.h"
-f32 func_001A2D50(f32) __attribute__((pure));
-s32 func_001E7200(s32) __attribute__((pure));
-s32 func_001E7328(s32) __attribute__((pure));
+f32 float_atan(f32) __attribute__((pure));
+s32 minion_config(s32) __attribute__((pure));
+s32 minion_model(s32) __attribute__((pure));
 void func_001E7508(s32, f32);
 f32 func_001E8E30(s32, f32, f32, f32);
 f32 func_001E8F70(s32, f32, f32, f32);
 s128 func_001E9228(s32, s32);
 f32 func_001E9510(s32);
-s128 func_00207D60(s32) __attribute__((pure));
+s128 body_place(s32) __attribute__((pure));
 f32 func_00207D80(s32) __attribute__((pure));
-s32 func_002C3208(void);
+s32 player_first(void);
 
 void func_001ED1B0(s32 arg0) {
     f32 x;
@@ -31,11 +31,11 @@ void func_001ED1B0(s32 arg0) {
     s128 horizontal;
 
     var_s2 = arg0;
-    var_s3 = func_001E7200(arg0);
-    var_s1 = func_001E7328(var_s2);
-    var_s0 = func_00207D60(var_s1);
+    var_s3 = minion_config(arg0);
+    var_s1 = minion_model(var_s2);
+    var_s0 = body_place(var_s1);
     yaw = func_00207D80(var_s1);
-    horizontal = vec_drop_y(vec_sub(M2C_FIELD(func_002C3208(), s128 *, 0x10), var_s0));
+    horizontal = vec_drop_y(vec_sub(M2C_FIELD(player_first(), s128 *, 0x10), var_s0));
     z = low_float(pcpyud_a0(horizontal));
     x = low_float(horizontal);
     if (z == 0.0f) {
@@ -44,7 +44,7 @@ void func_001ED1B0(s32 arg0) {
             angle = -1.5707963f;
         }
     } else {
-        angle = func_001A2D50(x / z);
+        angle = float_atan(x / z);
         if (z < 0.0f) {
             if (x < 0.0f) {
                 angle += -3.1415926f;

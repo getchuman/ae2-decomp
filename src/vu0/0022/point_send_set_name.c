@@ -1,0 +1,20 @@
+#include "common.h"
+#include "m2c_macros.h"
+#include "mmi.h"
+#include "pair64.h"
+
+s32 window_exists(s32);
+s32 WinPostMsg(s32, s128, s32, s128);
+s32 strlen(s32);
+extern M2C_UNK D_00517780[];
+
+void point_send_set_name(Pair64 *arg0, s128 arg1) {
+    Pair64 c_0;
+    VecUnion v_10;
+
+    v_10.v = arg1;
+    c_0 = M2C_FIELD(arg0, Pair64 *, 0x0);
+    window_exists((s32) &c_0);
+    strlen((s32) &v_10);
+    WinPostMsg((s32) &c_0, M2C_FIELD((void *)D_00517780, VecUnion *, 0).v, 6, v_10.v);
+}

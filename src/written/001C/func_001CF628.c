@@ -6,9 +6,9 @@
 #include "ground_origin.h"
 
 s128 func_001B28A8(s128, s128);
-s128 func_001DA888(s32);
-s128 func_001DA898(s32);
-void func_001DA8C0(s32, s32);
+s128 object_position(s32);
+s128 object_direction(s32);
+void object_set_flags(s32, s32);
 s32 func_001DA978(s32);
 void func_00207B78(s32, s128, f32);
 void func_00207C78(s32, s128, s32, u64);
@@ -24,9 +24,9 @@ s32 func_001CF628(s32 arg0, s32 arg1) {
     s32 model;
     u64 id;
 
-    func_001DA8C0(arg0, 2);
-    pos = func_001DA888(arg0);
-    offset = vec_scale(func_001DA898(arg0), 2.5f);
+    object_set_flags(arg0, 2);
+    pos = object_position(arg0);
+    offset = vec_scale(object_direction(arg0), 2.5f);
     first = ground_from(vec_sub(pos, offset), 35.0f);
     M2C_FIELD(arg1, s128 *, 0x20) = first;
     M2C_FIELD(arg1, s128 *, 0) = first;

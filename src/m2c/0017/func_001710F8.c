@@ -1,16 +1,17 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "boss/boss_goriack.h"
 
-void func_00137C10(s32);
-s128 func_001B79C0(s32);
-void func_00345CA0(s32);
+void boss_sound_stop(s32);
+s128 sound_play(s32);
+void arr_hide(s32);
 
-void func_001710F8(s32 arg0) {
+void func_001710F8(BossGoriack *self) {
     s32 temp_s1;
 
-    temp_s1 = M2C_FIELD(arg0, s32 *, 0);
-    func_00345CA0(M2C_FIELD(arg0, s32 *, 0x14BC));
-    func_00345CA0(M2C_FIELD(arg0, s32 *, 0x14C0));
-    func_00137C10(temp_s1);
-    func_001B79C0(M2C_FIELD(arg0, s32 *, 0x544));
+    temp_s1 = self->unk0;
+    arr_hide(self->unk14BC);
+    arr_hide(self->unk14C0);
+    boss_sound_stop(temp_s1);
+    sound_play(self->unk544);
 }

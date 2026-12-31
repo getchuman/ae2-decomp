@@ -1,6 +1,6 @@
 #include "common.h"
 #include "float_minmax.h"
-#include "globals/D_004D08F0.h"
+#include "camera.h"
 
 s32 func_00192E78(s32);
 

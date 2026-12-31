@@ -3,14 +3,14 @@
 #include "float_minmax.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
-extern s32 D_003B2118[];
 extern VecUnion D_005D6650[];
 typedef struct { u8 unk0[8]; s32 unk8; u8 unkC[0x84]; s32 unk90; } S8F0;
 extern S8F0 D_004D08F0;
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
-s32 func_0026F938(void);
-s32 func_002C6738(void);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, s64);
+s32 camera_current(void);
+s32 player_vehicle(void);
 
 void func_00274FB0(s32 arg0) {
     VecUnion u;
@@ -25,16 +25,16 @@ void func_00274FB0(s32 arg0) {
     }
     id = 0;
     if (M2C_FIELD(arg0, s32 *, 0x7C) >= 0) {
-        id = (u32) func_002C6738();
+        id = (u32) player_vehicle();
     }
     k = 0.5f;
-    if (D_003B2118[0] == 4) {
+    if (D_003B20A0.stage == 4) {
         k = 1.0f;
     }
     top = vec_add_xyz(M2C_FIELD(arg0, s128 *, 0x90), vec_only_y(M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x64), f32 *, 0x4C) * k + M2C_FIELD(arg0, f32 *, 0xB4) * 2.0f));
     at = M2C_FIELD(arg0, s128 *, 0x150);
-    r = func_001D3CE0(top, vec_add_xyz(at, vec_with_length(vec_sub(top, at), 0.49999998f)), &out[0], &out[1], 5, id);
-    s = func_001D3CE0(M2C_FIELD(arg0, s128 *, 0xC0), vec_add_xyz(M2C_FIELD(arg0, s128 *, 0x90), vec_only_y(41.999997f)), &out[2], &out[3], 5, 0);
+    r = map_hit_line(top, vec_add_xyz(at, vec_with_length(vec_sub(top, at), 0.49999998f)), &out[0], &out[1], 5, id);
+    s = map_hit_line(M2C_FIELD(arg0, s128 *, 0xC0), vec_add_xyz(M2C_FIELD(arg0, s128 *, 0x90), vec_only_y(41.999997f)), &out[2], &out[3], 5, 0);
     if (s == 2) {
         if (r != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x1F8) < 8) {
@@ -70,7 +70,7 @@ void func_00274FB0(s32 arg0) {
             M2C_FIELD(arg0, f32 *, 0x150) = x;
             M2C_FIELD(arg0, f32 *, 0x158) = z;
         }
-        if (func_0026F938() == D_004D08F0.unk8) {
+        if (camera_current() == D_004D08F0.unk8) {
             D_004D08F0.unk90 = 0;
         }
     }

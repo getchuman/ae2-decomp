@@ -25,7 +25,7 @@ typedef struct {
 
 extern Input D_003E01C0;
 extern Cursor D_0054A8D0;
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 
 void func_001BE780(s32 *index, Item *items, s32 count, f32 unused0, f32 unused1) {
     if (D_003E01C0.repeat || (D_003E01C0.pressed & 0xF0)) {
@@ -52,7 +52,7 @@ void func_001BE780(s32 *index, Item *items, s32 count, f32 unused0, f32 unused1)
                     *index = old;
                     done = 1;
                 } else if (items[*index].enabled) {
-                    func_001B79C0(0);
+                    sound_play(0);
                     done = 1;
                 }
             } while (!done);

@@ -27,16 +27,16 @@ typedef struct {
 } Local;
 
 s32 WinGetLocalMem(s32);
-s32 func_00249F10(Handle);
+s32 window_exists(Handle);
 s32 func_0024D6D0(s32, s32);
 void func_0026A5B0(Handle, s128, s32);
 void func_0026ABF8(Handle, s128);
 s128 func_0026B370(Handle);
-void func_0026B3B8(Handle, s128);
+void sprite_window_set_place(Handle, s128);
 void func_0026B700(Handle, s32, s128);
 void func_0026CA10(Handle, s128);
 void func_0026CA50(Handle, f32);
-void func_0026CAD8(Handle, s128);
+void timer_window_set_color(Handle, s128);
 void func_0026CBF0(Handle, f32);
 void func_0026CC30(Handle);
 extern s128 D_0048D8F0[];
@@ -62,15 +62,15 @@ void func_0025F598(Panel *self) {
         func_0026ABF8(row, unit_w());
         func_0026B700(row, 0, place.v);
         func_0026ABF8(self->at270[i], unit_w());
-        func_0026B3B8(self->at270[i], vec_sub_xyz(place.v, D_0048D8F0[0]));
+        sprite_window_set_place(self->at270[i], vec_sub_xyz(place.v, D_0048D8F0[0]));
         func_0026A5B0(self->at270[i], color, 1);
         func_0026ABF8(self->at2D0[i], unit_w());
-        func_0026B3B8(self->at2D0[i], vec_sub_xyz(place.v, D_0048D900[0]));
+        sprite_window_set_place(self->at2D0[i], vec_sub_xyz(place.v, D_0048D900[0]));
         func_0026A5B0(self->at2D0[i], color, 1);
         func_0026ABF8(self->at330[i], unit_w());
-        func_0026B3B8(self->at330[i], vec_sub_xyz(place.v, D_0048D910[0]));
+        sprite_window_set_place(self->at330[i], vec_sub_xyz(place.v, D_0048D910[0]));
         func_0026A5B0(self->at330[i], color, 1);
-        func_00249F10(row);
+        window_exists(row);
         line = self->lines[i];
         place.v = end.v = func_0026B370(row);
         end.v = vec_add(place.v, D_0048D920[0]);
@@ -78,13 +78,13 @@ void func_0025F598(Panel *self) {
         func_0026CA50(line, D_0048D930.f[0]);
         func_0026CBF0(line, D_0048D930.f[1]);
         func_0026CC30(line);
-        func_0026CAD8(line, shade);
+        timer_window_set_color(line, shade);
         shadow = self->shadows[i];
         end.v = func_0026B370(row);
         end.v = vec_add(end.v, D_0048D920[0]);
         func_0026CA10(shadow, vec_add(end.v, vec_set(0.0f, D_0048D930.f[2], 0.0f, 0.0f)));
         func_0026CA50(shadow, D_0048D930.f[0]);
         func_0026CBF0(shadow, D_0048D930.f[1]);
-        func_0026CAD8(shadow, shade);
+        timer_window_set_color(shadow, shade);
     }
 }

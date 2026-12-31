@@ -11,7 +11,7 @@ typedef struct {
     Member members[5];
     s32 count;
 } Group;
-s128 func_00207D60(s32) __attribute__((pure));
+s128 body_place(s32) __attribute__((pure));
 void func_001C2AE8(Member *, f32);
 extern Group *D_005364B8;
 
@@ -20,7 +20,7 @@ void func_001C4678(void) {
     s32 i, j;
 
     for (i = 0; i < D_005364B8->count; i++) {
-        pos[i] = func_00207D60(D_005364B8->members[i].object);
+        pos[i] = body_place(D_005364B8->members[i].object);
     }
     for (i = 0; i < D_005364B8->count; i++) {
         for (j = i + 1; j < D_005364B8->count; j++) {

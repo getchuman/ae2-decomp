@@ -6,7 +6,7 @@
 s128 func_001AD390(s128, s128, s128, s128);
 void func_00229608(void);
 void func_0022CFA0(s32);
-s32 func_00270608(s32, f32, s32);
+s32 camera_switch(s32, f32, s32);
 
 extern M2C_UNK D_00513770[];
 extern M2C_UNK D_00513780[];
@@ -30,15 +30,15 @@ void func_0020F108(s32 self) {
     M2C_FIELD(self, s128 *, 0xB0) = origin;
     first = low_word(func_001AD390(M2C_FIELD((void *)D_00513770, s128 *, 0), vec_unit_w(), (s128) 0, vec_with_word_x((s128)0, 5)));
     M2C_FIELD(self, s32 *, 0x40) = first;
-    func_00270608(first, 0.0f, 0);
+    camera_switch(first, 0.0f, 0);
     second = low_word(func_001AD390(M2C_FIELD((void *)D_00513780, s128 *, 0), vec_unit_w(), (s128) 0, vec_with_word_x((s128)0, 5)));
     M2C_FIELD(self, s32 *, 0x44) = second;
-    func_00270608(second, 0.0f, 0);
+    camera_switch(second, 0.0f, 0);
     third = low_word(func_001AD390(M2C_FIELD((void *)D_00513790, s128 *, 0), vec_unit_w(), (s128) 0, vec_with_word_x((s128)0, 5)));
     M2C_FIELD(self, s32 *, 0x48) = third;
-    func_00270608(third, 0.0f, 0);
+    camera_switch(third, 0.0f, 0);
     fourth = low_word(func_001AD390(M2C_FIELD((void *)D_005137A0, s128 *, 0), vec_unit_w(), (s128) 0, vec_with_word_x((s128)0, 5)));
     M2C_FIELD(self, s32 *, 0x240) = fourth;
-    func_00270608(fourth, 0.0f, 0);
+    camera_switch(fourth, 0.0f, 0);
     func_00229608();
 }

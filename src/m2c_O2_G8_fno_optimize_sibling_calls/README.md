@@ -4,14 +4,14 @@ the source, or another language, may be the real reason.
 
 - func_0013A348
 - func_00158950
-- func_00161148
+- boss_red_camera_update
 - func_00188E50
-- func_001A1B68
+- unpack_file
 - func_002331E0
 - func_0023AF30
 - func_002648D0
 - func_0031AAD0
 - func_00337C70
 - func_003545E0
-- func_0035E0E8
+- sto_add_motion
 - func_0036F678

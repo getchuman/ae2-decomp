@@ -50,7 +50,7 @@ int _sceMpegPictureData0(Decoder *s)
 int func_00373880(Decoder *, int, int *, int *, int [2][2][2]);
 u32 func_00374780(Decoder *, int);
 int func_00373668(Decoder *);
-int func_00373C60(Decoder *, int *, int *, int *, int [2][2][2], int [2][2], int [4]);
+int _decMB0(Decoder *, int *, int *, int *, int [2][2][2], int [2][2], int [4]);
 int func_00373BA0(Decoder *, int [2][2][2], int *, int [2][2], int *);
 int _motionComp0(Decoder *, int, int, int, int, int [2][2][2], int [2][2], int [4]);
 extern const char D_00529B50[];
@@ -86,7 +86,7 @@ int _slice0(Decoder *s, int limit)
             return 2;
         }
         if (increment == 1) {
-            if (!func_00373C60(s, &macroblockType, &motionType, &dctType, prediction, fieldSelect, dualPrime)) {
+            if (!_decMB0(s, &macroblockType, &motionType, &dctType, prediction, fieldSelect, dualPrime)) {
                 s->invalidCode = 0;
                 return 1;
             }

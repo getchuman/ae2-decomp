@@ -20,7 +20,7 @@ typedef struct {
     s32 flags;
 } T003E0660;
 
-s32 func_0019F340(void);
+s32 settings_next(void);
 s32 func_001BA820(s128);
 void func_001BA938(s32, s32);
 
@@ -51,8 +51,8 @@ static inline s32 number_allowed(s32 number) {
 }
 
 Counts *func_001BA9A0(Item *item, s32 arg1) {
-    Counts *counts = &D_0053646C[func_001BA820(func_0019F128(D_00500C70.q))];
-    s32 count = low_word(func_0019F128(D_00500C80.q));
+    Counts *counts = &D_0053646C[func_001BA820(setting_value(D_00500C70.q))];
+    s32 count = low_word(setting_value(D_00500C80.q));
     s32 i;
 
     counts->unk0 = 0;
@@ -62,9 +62,9 @@ Counts *func_001BA9A0(Item *item, s32 arg1) {
         s128 name;
         s32 number;
 
-        func_0019F340();
-        value = low_word(func_0019F128(D_00500C90.q));
-        name = func_0019F128(D_00500CA0.q);
+        settings_next();
+        value = low_word(setting_value(D_00500C90.q));
+        name = setting_value(D_00500CA0.q);
         number = name_number(name);
         if (arg1 == 1) {
             func_001BA938(value, number);
@@ -72,7 +72,7 @@ Counts *func_001BA9A0(Item *item, s32 arg1) {
         if (number_allowed(number)) {
             item->unk0 = value;
             item->kind = vec_equal(name, D_00500C60.q) ? 2 : 1;
-            item->unk8 = low_word(func_0019F128(D_00500CB0.q));
+            item->unk8 = low_word(setting_value(D_00500CB0.q));
             if (item->kind == 2) {
                 counts->unk4++;
             }

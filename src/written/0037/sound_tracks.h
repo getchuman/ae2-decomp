@@ -61,21 +61,21 @@ typedef struct {
     u8 bank, program, note, reserved57;
 } Voice;
 
-Voice *func_00378A08(int);
-int func_00378FC0(int, int, int, int);
+Voice *snd_voice(int);
+int snd_command(int, int, int, int);
 
 void *memset(void *, int, unsigned int);
 
 typedef struct {
     u8 *bank, *program, *channels, *data, *event;
 } Context;
-Context *func_00378AC8(void);
+Context *snd_context(void);
 
 typedef struct {
     int status[2][24];
     u8 reservedC0[0x100];
     volatile u32 counter;
 } SoundReply;
-SoundReply *func_00378AD8(void);
+SoundReply *snd_reply(void);
 
 #endif

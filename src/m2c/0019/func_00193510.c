@@ -3,8 +3,8 @@
 #include "mmi.h"
 #include "float_minmax.h"
 #include "gs_packet.h"
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
 extern s64 D_003DD4E0[];
 
 void func_00193510(void) {
@@ -12,7 +12,7 @@ void func_00193510(void) {
     s32 i;
     GsEntry *p;
     for (i = 0; i < 4; i++) {
-        p = (GsEntry *) func_001C87E8(0x13);
+        p = (GsEntry *) packet_open_direct(0x13);
         p[0].l[0] = 0x1000000000008008LL;
         p[0].l[1] = 0xE;
         p[1].l[0] = tex;
@@ -47,6 +47,6 @@ void func_00193510(void) {
         }
         p[8].l[0] = 0x8E009000LL;
         p[8].l[1] = 5;
-        func_001C8658((s32) (&p[9]), 1);
+        packet_close((s32) (&p[9]), 1);
     }
 }

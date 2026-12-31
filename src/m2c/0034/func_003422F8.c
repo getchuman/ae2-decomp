@@ -1,17 +1,17 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_002C3208(void);
-s32 func_0028EE38(s32);
+s32 player_first(void);
+s32 shot_find(s32);
 extern s32 D_00535ED8;
 
 s32 func_003422F8(s32 arg0, s32 arg1) {
     s32 r = 0;
 
     if (arg1 == 0x11 || arg1 == 0x12) {
-        r = func_002C3208();
+        r = player_first();
     } else if (arg1 == 7) {
-        r = func_0028EE38(6);
+        r = shot_find(6);
     }
     if (r == 0) {
         if (M2C_FIELD(arg0, s32 *, 0x2BC) & 8) {

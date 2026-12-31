@@ -1,8 +1,8 @@
 #include "common.h"
 
-s32 func_00249F10(s32);
-void func_0026B328(s32);
-void func_0026CD08(s32);
+s32 window_exists(s32);
+void window_kill(s32);
+void timer_window_kill(s32);
 
 void func_0025F400(s32 arg0) {
     s32 temp_a0;
@@ -20,22 +20,22 @@ void func_0025F400(s32 arg0) {
     var_s4 = arg0 + 0x330;
     var_s5 = 0;
 loop_1:
-    if (func_00249F10(var_s1) == 0) {
+    if (window_exists(var_s1) == 0) {
         goto block_3;
     }
-    func_0026CD08(var_s1);
+    timer_window_kill(var_s1);
 block_3:
-    if (func_00249F10(var_s0) == 0) {
+    if (window_exists(var_s0) == 0) {
         goto block_5;
     }
-    func_0026CD08(var_s0);
+    timer_window_kill(var_s0);
 block_5:
     temp_a0 = var_s2;
     var_s2 += 0x10;
-    func_0026B328(temp_a0);
-    func_0026B328(var_s3);
+    window_kill(temp_a0);
+    window_kill(var_s3);
     var_s5 += 1;
-    func_0026B328(var_s4);
+    window_kill(var_s4);
     var_s3 += 0x10;
     var_s4 += 0x10;
     var_s0 += 0x10;

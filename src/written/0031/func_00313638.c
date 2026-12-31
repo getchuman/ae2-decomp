@@ -4,8 +4,8 @@
 
 #include "vu0.h"
 f32 func_0031D7F0(s32, s32);
-s32 func_00394048(s32, s32, s32, ...);
-s32 func_0039459C(s32, s32);
+s32 sprintf(s32, s32, s32, ...);
+s32 strcpy(s32, s32);
 
 extern M2C_UNK D_00524400[];
 extern s32 D_00535A80;
@@ -34,9 +34,9 @@ void func_00313638(void) {
         M2C_MEMBER(var_s2, s32 *, 0xC0) = temp_a3;
         var_s0 += temp_hi * 0x130;
         var_s0 += data;
-        func_00394048((s32) sp, (s32) (void *)D_00524400, temp_a2, temp_a3);
+        sprintf((s32) sp, (s32) (void *)D_00524400, temp_a2, temp_a3);
         var_s0 += 0x15290;
-        func_0039459C((s32) (var_s2 + 0x670), (s32) sp);
+        strcpy((s32) (var_s2 + 0x670), (s32) sp);
         var_s1 = M2C_MEMBER(var_s0, s32 *, 0x10C);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x90) = (s32) (var_s1 - 1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x54) = func_0031D7F0(0x1B, var_s1);

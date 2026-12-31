@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A3868(s32, s32, s32);
+s32 heap_alloc(s32, s32, s32);
 extern s32 D_0053479C;
 extern M2C_UNK D_005351B8[];
 extern M2C_UNK D_005351C0[];
@@ -20,7 +20,7 @@ void func_00207750(void) {
     s32 var_v1;
     s32 var_v1_2;
 
-    temp_v0 = func_001A3868(0x6600, (s32) (void *)D_005351B8, D_0053479C);
+    temp_v0 = heap_alloc(0x6600, (s32) (void *)D_005351B8, D_0053479C);
     var_a0 = 0x1E;
     D_00536618 = temp_v0;
     D_0053661C = temp_v0;
@@ -32,7 +32,7 @@ void func_00207750(void) {
         var_v1 = temp_v0_2;
     } while (var_a0 >= 0);
     M2C_MEMBER(D_00536618, s32 *, 0x65FC) = 0;
-    temp_v0_3 = func_001A3868(0x6000, (s32) (void *)D_005351C0, D_0053479C);
+    temp_v0_3 = heap_alloc(0x6000, (s32) (void *)D_005351C0, D_0053479C);
     var_a0_2 = 0xFE;
     D_00536620 = temp_v0_3;
     D_00536624 = temp_v0_3;

@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "float_minmax.h"
 #include "script_stack.h"
+#include "game.h"
 
 void func_002F4E68(s32, s32, s32, s32);
 
@@ -16,7 +17,7 @@ void func_002F4F68(s32 arg0) {
         switch (M2C_FIELD(p, s32 *, 8)) {
         case 0:
             p[0] = float_mod(p[0] + 1.0f, p[1]);
-            if (random_below(D_003B20A0.unk44 & 0x1FF) == 0 && p[0] <= 1.0f) {
+            if (random_below(D_003B20A0.frame & 0x1FF) == 0 && p[0] <= 1.0f) {
                 func_002F4E68(arg0, i, 1, 1);
             }
             break;

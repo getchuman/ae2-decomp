@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0024A138(s32);
+void window_clear(s32);
 void func_002CFC58(s32);
 s32 func_003021A8(s32, s32, s32);
 s8 func_00302360(s32, s32);
@@ -16,7 +16,7 @@ s32 func_002D0C38(s32 arg0) {
     var_s0 = arg0;
     var_s1 = M2C_FIELD(var_s0, s32 *, 0x734);
     var_s1 += 0x290;
-    func_0024A138(var_s1);
+    window_clear(var_s1);
     value1 = M2C_FIELD(var_s0, s32 *, 0x3F0);
     temp_v0 = func_003021A8(value1, -1, 1);
     M2C_FIELD(var_s1, u32 *, 0x10) = temp_v0;

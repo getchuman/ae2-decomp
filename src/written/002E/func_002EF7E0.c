@@ -2,20 +2,20 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "pair64.h"
+#include "game.h"
 
-s128 func_00238590(s32);
-void func_00238A90(s32, s128);
-s32 func_00249F10(s32);
+s128 window_close(s32);
+void mes_read_dvt(s32, s128);
+s32 window_exists(s32);
 void func_0031EEA0(f32, f32);
 s32 func_00333520(s32, s32);
 f32 func_00334220(s32, s32);
 
-extern f32 D_003B2164[];
 extern M2C_UNK D_004D6620[];
 extern s128 D_00521A90;
 extern void *D_00535A80;
 
-Pair64 func_00238348(s128, s128, s128);
+Pair64 mes_make(s128, s128, s128);
 
 s32 func_002EF7E0(s32 arg0) {
     f32 axis;
@@ -48,7 +48,7 @@ dispatch:
         offset = slot * 0x10;
         data = (void *)D_004D6620 + offset;
 
-        h_ = func_00238348(M2C_FIELD(data, s128 *, 0), first, second);
+        h_ = mes_make(M2C_FIELD(data, s128 *, 0), first, second);
         offset = base + (offset + 0x90);
         {
             s64 b = h_.b;
@@ -56,7 +56,7 @@ dispatch:
             M2C_FIELD(offset, Pair64 *, 0).b = b;
             M2C_FIELD(offset, Pair64 *, 0).a = a;
         }
-        func_00238A90((s32) offset, D_00521A90);
+        mes_read_dvt((s32) offset, D_00521A90);
         M2C_FIELD(arg0, s32 *, 0x110) = 1;
         return 0;
     }
@@ -73,8 +73,8 @@ dispatch:
             /* Keep the index calculation separate from the base address. */
 
             slot = arg0 + index;
-            if (func_00249F10(slot) != 0) {
-                func_00238590(slot);
+            if (window_exists(slot) != 0) {
+                window_close(slot);
                 return 1;
             }
             return 1;
@@ -87,7 +87,7 @@ dispatch:
 reload:
         state = M2C_FIELD(arg0, s32 *, 0x110);
 draw:
-        func_0031EEA0(0.229f - D_003B2164[0] * 0.154f, (f32)state * 0.075f + 0.68f);
+        func_0031EEA0(0.229f - D_003B20A0.width_ratio * 0.154f, (f32)state * 0.075f + 0.68f);
         /* fall through */
     default:
         return 0;

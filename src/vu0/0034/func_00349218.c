@@ -1,21 +1,21 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0034BE40(s128);
-void func_0034C110(s32, s32, s32);
+s32 texture_find(s128);
+void texture_set_offset(s32, s32, s32);
 
 #include "mmi.h"
 
-s32 func_00342D70(s32);
-s32 func_00347B48(s32);
-s32 func_003480D0(s128);
+s32 motion_pose(s32);
+s32 model_drawing(s32);
+s32 model_find(s128);
 void func_00349288(void *);
-void func_0034A300(s32, s32, s32);
-void func_0034A360(s32, s32, s32);
-void func_0034B320(s32, s32);
-void func_0034B3E8(u32, u32, u32, u32);
+void model_draw_part(s32, s32, s32);
+void model_draw_parts(s32, s32, s32);
+void gs_set_prmode(s32, s32);
+void gs_set_fog(u32, u32, u32, u32);
 s32 func_003522A8(s128);
-void func_00365398(s32, s32);
+void vms_draw_model(s32, s32);
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -64,7 +64,7 @@ void func_00349218(s32 arg0) {
         var_s1 = temp_v0;
         do {
             if (M2C_FIELD(var_s0, s32 *, 0) == 1) {
-                func_0034C110(func_0034BE40(M2C_FIELD(var_s0, s128 *, 0x10)), M2C_FIELD(var_s0, s32 *, 4), M2C_FIELD(var_s0, s32 *, 8));
+                texture_set_offset(texture_find(M2C_FIELD(var_s0, s128 *, 0x10)), M2C_FIELD(var_s0, s32 *, 4), M2C_FIELD(var_s0, s32 *, 8));
             }
             var_s1 -= 1;
             var_s0 += 0x20;
@@ -73,18 +73,18 @@ void func_00349218(s32 arg0) {
 }
 
 /* Draws the things a packet names, with the depth of the model's center. */
-void func_00349308(Packet *packet) {
+void model_draw(Packet *packet) {
     Model *model = &D_0053672C[packet->index];
     VecUnion place;
     s32 depth, i;
 
     switch (model->kind) {
     case 3:
-        func_00342D70((s32) packet);
-        func_0034A300(func_00347B48(packet->index), func_003522A8(packet->matrix[3]), packet->order);
+        motion_pose((s32) packet);
+        model_draw_part(model_drawing(packet->index), func_003522A8(packet->matrix[3]), packet->order);
         return;
     case 4:
-        func_00342D70((s32) packet);
+        motion_pose((s32) packet);
         place.v = transformed_center(packet->matrix, model);
         if (packet->flags & 0x100) {
             func_00349288(packet);
@@ -93,7 +93,7 @@ void func_00349308(Packet *packet) {
             func_00349218((s32) packet);
         }
         if (packet->flags & 0x4000) {
-            func_0034B3E8(packet->blue, 0, packet->green, packet->red);
+            gs_set_fog(packet->blue, 0, packet->green, packet->red);
         }
         depth = func_003522A8(place.v);
         if (packet->flags & 0x200) {
@@ -103,22 +103,22 @@ void func_00349308(Packet *packet) {
                 s128 name = packet->names[i];
 
                 if (!vec_is_zero(name)) {
-                    s32 id = func_003480D0(name);
+                    s32 id = model_find(name);
 
                     if (id >= 0) {
-                        func_0034A360(func_00347B48(id), depth, packet->order);
+                        model_draw_parts(model_drawing(id), depth, packet->order);
                     }
                 }
             }
         } else {
-            func_0034A360(func_00347B48(packet->index), depth, packet->order);
+            model_draw_parts(model_drawing(packet->index), depth, packet->order);
         }
         if (packet->flags & 0x4000) {
-            func_0034B320(0, 1);
+            gs_set_prmode(0, 1);
         }
         break;
     case 2:
-        func_00365398(func_00347B48(packet->index), (s32) packet);
+        vms_draw_model(model_drawing(packet->index), (s32) packet);
         break;
     }
 }

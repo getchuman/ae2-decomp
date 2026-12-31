@@ -7,8 +7,8 @@ extern M2C_UNK D_00528560[];
 #include "mmi.h"
 #include "script_stack.h"
 
-s128 func_001DA888(s32);
-s128 func_001DA898(s32);
+s128 object_position(s32);
+s128 object_direction(s32);
 void func_003668A8(s32, s128, f32);
 void func_00366990(s32);
 extern s32 D_003E067C[];
@@ -25,11 +25,11 @@ void func_00366958(void *arg0) {
     func_00366F60((s32) (void *)D_00528560);
 }
 
-s128 func_003669C8(s32 arg0, s32 arg1) {
+s128 station_char_create(s32 arg0, s32 arg1) {
     s128 temp_s0;
     temp_s0 = script_arg(0);
-    M2C_FIELD(arg1, s128 *, 0x40) = func_001DA888(arg0);
-    M2C_FIELD(arg1, s128 *, 0x50) = func_001DA898(arg0);
+    M2C_FIELD(arg1, s128 *, 0x40) = object_position(arg0);
+    M2C_FIELD(arg1, s128 *, 0x50) = object_direction(arg0);
     M2C_FIELD(arg1, s32 *, 0x7C) = -1;
     M2C_FIELD(arg1, s8 *, 0xC) = 0;
     M2C_FIELD(arg1, s128 *, 0xC0) = (s128) 0;

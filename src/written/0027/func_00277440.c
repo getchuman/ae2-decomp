@@ -8,12 +8,12 @@
  * overlapping pointer and vector accesses. */
 typedef union { f32 f; s32 w; void *p; } Field;
 
-s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
-void func_002A08E8(s32);
-s32 func_002AC610(s32, s32, f32, f32);
-void func_002AD238(s32);
-s32 func_002C3258(s32);
-s32 func_002C35C8(void);
+s32 map_hit_line(s128, s128, s32, s32, s32, u64);
+void player_clear_land(s32);
+s32 player_fall(s32, s32, f32, f32);
+void player_land(s32);
+s32 player_get(s32);
+s32 player_is_creeping(void);
 
 extern M2C_UNK D_005D6690[];
 
@@ -84,17 +84,17 @@ block_5:
     M2C_MEMBER(speed, f32 *, 4) = var_f1;
     M2C_MEMBER(velocity, f32 *, 4) = var_f1;
 block_7:
-    M2C_MEMBER(func_002C3258(0), s8 *, 0x987) = (s8) mode;
+    M2C_MEMBER(player_get(0), s8 *, 0x987) = (s8) mode;
 block_8:
     vector = M2C_MEMBER(arg0, void **, 0xC);
     M2C_MEMBER(vector, Field *, 4).w = 0;
     zeroComponent = M2C_MEMBER(vector, Field *, 4).f;
     start = M2C_MEMBER(position, s128 *, 0);
-    if (func_001D3CE0(start, vec_add(start, vec_set(zeroComponent, M2C_MEMBER(arg0, f32 *, 0x80), zeroComponent, zeroComponent)), (s32) &hit.v, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 2) {
+    if (map_hit_line(start, vec_add(start, vec_set(zeroComponent, M2C_MEMBER(arg0, f32 *, 0x80), zeroComponent, zeroComponent)), (s32) &hit.v, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 2) {
         goto done;
     }
     hit.f[1] -= 0.1f;
-    if (func_001D3CE0(hit.v, vec_sub(hit.v, vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80))), (s32) &ground, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) == 0) {
+    if (map_hit_line(hit.v, vec_sub(hit.v, vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80))), (s32) &ground, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) == 0) {
         goto block_11;
     }
     goto block_13;
@@ -106,7 +106,7 @@ block_13:
     if (M2C_MEMBER(arg0, s8 *, 0xC0) == 0) {
         goto done;
     }
-    M2C_MEMBER(position, VecUnion *, 0).v = (s128) M2C_MEMBER(func_002C3258(0), s128 *, 0x850);
+    M2C_MEMBER(position, VecUnion *, 0).v = (s128) M2C_MEMBER(player_get(0), s128 *, 0x850);
     goto done;
 block_16:
     if (mode != 2) {
@@ -127,7 +127,7 @@ block_20:
     if (M2C_MEMBER(arg0, s8 *, 0xC0) == 0) {
         goto block_26;
     }
-    subject = (void *)func_002C3258(0);
+    subject = (void *)player_get(0);
     if (!(M2C_MEMBER(subject, s64 *, 0x498) & ((s64) 0xFFFF << 32))) {
         goto block_24;
     }
@@ -159,10 +159,10 @@ block_28:
         goto done;
     }
 block_32:
-    if (func_001D3CE0(vec_add(origin.v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x80), 0.0f, 0.0f)), vec_add(origin.v, vec_set(0.0f, 0.1f, 0.0f, 0.0f)), (s32) &ground, (s32) &hit.v, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 0) {
+    if (map_hit_line(vec_add(origin.v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x80), 0.0f, 0.0f)), vec_add(origin.v, vec_set(0.0f, 0.1f, 0.0f, 0.0f)), (s32) &ground, (s32) &hit.v, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 0) {
         goto done;
     }
-    if (func_001D3CE0(vec_add(origin.v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0xAC), 0.0f, 0.0f)), vec_add(origin.v, vec_set(0.0f, threshold, 0.0f, 0.0f)), (s32) &ground, (s32) &hit.v, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 2) {
+    if (map_hit_line(vec_add(origin.v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0xAC), 0.0f, 0.0f)), vec_add(origin.v, vec_set(0.0f, threshold, 0.0f, 0.0f)), (s32) &ground, (s32) &hit.v, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 2) {
         goto done;
     }
     M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x18), VecUnion *, 0).v = hit.v;
@@ -194,23 +194,23 @@ block_42:
     M2C_MEMBER(velocity, f32 *, 8) = 0.0f;
     goto done;
 block_43:
-    actor = func_002C3258(0);
+    actor = player_get(0);
     M2C_MEMBER(position, f32 *, 4) = (f32) (ground.f[1] - M2C_MEMBER(arg0, f32 *, 0x84));
     if (M2C_MEMBER(actor, Field *, 0x364).w == 0x31) {
         goto block_45;
     }
     goto block_48;
 block_45:
-    func_002A08E8(actor);
+    player_clear_land(actor);
     goto done;
 block_48:
     if (M2C_MEMBER(arg0, s32 *, 0xBC) == 0) {
         goto block_50;
     }
-    func_002AD238(actor);
+    player_land(actor);
     M2C_MEMBER(actor, f32 *, 0x534) = 1.0f;
 block_50:
-    if (func_002C35C8() != 0) {
+    if (player_is_creeping() != 0) {
         goto block_52;
     }
     goto block_55;
@@ -256,7 +256,7 @@ block_68:
     if (M2C_MEMBER(arg0, s8 *, 0xC0) == 0) {
         goto done;
     }
-    player = func_002C3258(0);
+    player = player_get(0);
     if (M2C_MEMBER(arg0, s32 *, 0xBC) == 0) {
         goto block_73;
     }
@@ -271,7 +271,7 @@ block_73:
         goto block_83;
     }
     projected = vec_add_xyz(M2C_MEMBER(player, s128 *, 0x8A0), vec_scale(M2C_MEMBER(player, s128 *, 0x8E0), M2C_MEMBER(player, f32 *, 0x48)));
-    clear = func_001D3CE0(vec_add(projected, vec_with_y((s128) 0, 8.1249991f)), vec_add(projected, vec_with_y((s128) 0, -15.0f)), (s32) &ground, (s32) &hit.v, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) == 0;
+    clear = map_hit_line(vec_add(projected, vec_with_y((s128) 0, 8.1249991f)), vec_add(projected, vec_with_y((s128) 0, -15.0f)), (s32) &ground, (s32) &hit.v, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) == 0;
     action = M2C_MEMBER(player, s32 *, 0x364);
     if (action == 0xC) {
         goto block_78;
@@ -288,7 +288,7 @@ block_79:
     }
     amount = -0.8f;
 block_81:
-    func_002AC610(player, clear, 0.7f, amount);
+    player_fall(player, clear, 0.7f, amount);
     if (M2C_MEMBER(player, s32 *, 0x510) != 6) {
         goto block_85;
     }
@@ -302,11 +302,11 @@ block_84:
     M2C_MEMBER(player, f32 *, 0x8F0) = (f32) (M2C_MEMBER(player, f32 *, 0x8F0) * 0.5f);
     M2C_MEMBER(player, f32 *, 0x8F8) = (f32) (M2C_MEMBER(player, f32 *, 0x8F8) * 0.5f);
 block_85:
-    if (func_001D3CE0(vec_add(M2C_MEMBER(position, s128 *, 0), vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80) * 0.5f)), vec_add(M2C_MEMBER(position, s128 *, 0), vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80))), (s32) &overhead.v, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 2) {
+    if (map_hit_line(vec_add(M2C_MEMBER(position, s128 *, 0), vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80) * 0.5f)), vec_add(M2C_MEMBER(position, s128 *, 0), vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80))), (s32) &overhead.v, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) != 2) {
         goto done;
     }
     overhead.f[1] -= 0.1f;
-    if (func_001D3CE0(overhead.v, vec_sub(overhead.v, vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80))), (s32) &lower, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) == 0) {
+    if (map_hit_line(overhead.v, vec_sub(overhead.v, vec_with_y((s128) 0, M2C_MEMBER(arg0, f32 *, 0x80))), (s32) &lower, (s32) &normal, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, u64 *, 0xA0)) == 0) {
         goto block_88;
     }
     goto block_93;

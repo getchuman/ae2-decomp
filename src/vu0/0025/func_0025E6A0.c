@@ -39,9 +39,9 @@ typedef union {
     char text[16];
 } Name;
 s32 func_0025E918(void);
-void func_00221A20(void *, s32);
-s32 func_00192D80(s128, s128);
-s32 func_00192DE8(s128, s128);
+void memory_clear(void *, s32);
+s32 pack_file_data(s128, s128);
+s32 pack_file_size(s128, s128);
 s128 func_0024F548(s128);
 void func_0024DEA8(Menu *, s128);
 void func_0024DC48(Menu *, s32);
@@ -68,10 +68,10 @@ static inline s32 load_file(Save *save, s32 number) {
     void *data;
     s32 i;
 
-    func_00221A20(save, sizeof(Save));
+    memory_clear(save, sizeof(Save));
     file.q = file_name(number);
-    data = (void *)func_00192D80(D_0051BB80.q, file.q);
-    memcpy(save, data, func_00192DE8(D_0051BB90.q, file.q));
+    data = (void *)pack_file_data(D_0051BB80.q, file.q);
+    memcpy(save, data, pack_file_size(D_0051BB90.q, file.q));
     if (save->magic == 0x18399913) {
         for (i = 0; i < 32; i++) {
             save->actors[i].kind = 0x99;

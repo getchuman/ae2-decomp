@@ -9,11 +9,11 @@ typedef struct {
     s32 size;
 } Face;
 
-s32 func_0034A5C8(void);
-void func_0034D3E0(s32);
-s32 func_001C87E8(s32);
-s32 func_001C85A8(void);
-void func_001C8658(s32, s32);
+s32 frame_memory_left(void);
+void texture_use(s32);
+s32 packet_open_direct(s32);
+s32 packet_wait_next(void);
+void packet_close(s32, s32);
 
 extern s128 D_003EC0B0[];
 extern s32 D_003EC130[][4];
@@ -74,7 +74,7 @@ static inline f32 vu0_front(void) {
 
 /* Puts a list of corners that was made before into the chain. */
 #define FACE_CALL(face)                 \
-    p = (GsEntry *) func_001C85A8();    \
+    p = (GsEntry *) packet_wait_next();    \
     p->h[0] = (face).size;              \
     p->w[1] = (face).address;           \
     p->b[0xB] = 0;                      \
@@ -90,7 +90,7 @@ void func_001BA000(s128 *matrix, s32 brightness, s32 kind, s32 inside) {
     s128 color;
     s32 found;
 
-    if ((u32) func_0034A5C8() < 0x400) {
+    if ((u32) frame_memory_left() < 0x400) {
         return;
     }
     brightness = brightness * D_00534EC8;
@@ -113,16 +113,16 @@ void func_001BA000(s128 *matrix, s32 brightness, s32 kind, s32 inside) {
         __asm__ volatile("vnop\n\tvcallms 0x0");
         vu0_join();
         __asm__ volatile("sync\n\tvnop\n\tvcallms 0x1B8");
-        packet = (GsEntry *) func_0034A510();
+        packet = (GsEntry *) frame_memory_begin();
         found = positions_copy((Value *) (packet + 1));
         packet->l[0] = found | 0x1022C00000008000LL;
         packet->l[1] = 5;
         faces[i].size = found + 1;
         faces[i].front = vu0_front() > 0.0f;
         faces[i].address = PHYSICAL(packet);
-        func_0034A520((Triangles *) (packet + found + 1));
+        frame_memory_end((Triangles *) (packet + found + 1));
     }
-    p = (GsEntry *) func_001C87E8(0x13);
+    p = (GsEntry *) packet_open_direct(0x13);
     p[0].l[0] = 0x1000000000008003LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0x80000000LL;
@@ -131,13 +131,13 @@ void func_001BA000(s128 *matrix, s32 brightness, s32 kind, s32 inside) {
     p[2].l[1] = 0x47;
     p[3].l[0] = 0x60;
     p[3].l[1] = 0x42;
-    func_001C8658((s32) (p + 4), 1);
+    packet_close((s32) (p + 4), 1);
     for (i = 0; i < 6; i++) {
         if (faces[i].front) {
             FACE_CALL(faces[i]);
         }
     }
-    p = (GsEntry *) func_001C87E8(0x13);
+    p = (GsEntry *) packet_open_direct(0x13);
     p[0].l[0] = 0x1000000000008003LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0;
@@ -146,13 +146,13 @@ void func_001BA000(s128 *matrix, s32 brightness, s32 kind, s32 inside) {
     p[2].l[1] = 0x47;
     p[3].l[0] = 0x60;
     p[3].l[1] = 0x42;
-    func_001C8658((s32) (p + 4), 1);
+    packet_close((s32) (p + 4), 1);
     for (i = 0; i < 6; i++) {
         if (faces[i].front) {
             FACE_CALL(faces[i]);
         }
     }
-    p = (GsEntry *) func_001C87E8(0x13);
+    p = (GsEntry *) packet_open_direct(0x13);
     p[0].l[0] = 0x1000000000008003LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0x80000000LL;
@@ -161,7 +161,7 @@ void func_001BA000(s128 *matrix, s32 brightness, s32 kind, s32 inside) {
     p[2].l[1] = 0x47;
     p[3].l[0] = 0x60;
     p[3].l[1] = 0x42;
-    func_001C8658((s32) (p + 4), 1);
+    packet_close((s32) (p + 4), 1);
     if (!inside) {
         for (i = 0; i < 6; i++) {
             if (!faces[i].front) {
@@ -192,18 +192,18 @@ void func_001BA000(s128 *matrix, s32 brightness, s32 kind, s32 inside) {
         vu0_join();
         __asm__ volatile("sync\n\tvnop\n\tvcallms 0x1B8");
     }
-    func_0034D3E0(D_00536458[kind]);
-    p = (GsEntry *) func_001C87E8(0x13);
+    texture_use(D_00536458[kind]);
+    p = (GsEntry *) packet_open_direct(0x13);
     p[0].l[0] = 0x1000000000008002LL;
     p[0].l[1] = 0xE;
     p[1].l[0] = 0x35001;
     p[1].l[1] = 0x47;
     p[2].l[0] = 0x46;
     p[2].l[1] = 0x42;
-    func_001C8658((s32) (p + 3), 1);
-    p = (GsEntry *) func_001C87E8(0x13);
+    packet_close((s32) (p + 3), 1);
+    p = (GsEntry *) packet_open_direct(0x13);
     found = corners_copy((Value *) (p + 1));
     p->l[0] = found | 0x302AC00000008000LL;
     p->l[1] = 0x512;
-    func_001C8658((s32) (p + found * 3 + 1), 1);
+    packet_close((s32) (p + found * 3 + 1), 1);
 }

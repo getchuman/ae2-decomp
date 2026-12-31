@@ -84,7 +84,7 @@ typedef struct {
     /* 0x35 */ s8 active;
     /* 0x36 */ u8 pad36[0x5A];
 } Pad; /* size 0x90 */
-s128 func_001B79C0(s32);
+s128 sound_play(s32);
 s128 func_003349C8(s32);
 s32 func_00335970(s128, s128, Mark *, s32, s32, f32, f32);
 void func_00335D90(s32, s128, f32);
@@ -179,7 +179,7 @@ s32 func_002F1208(Screen *self, s32 player) {
             }
         }
         if (top != side->top) {
-            func_001B79C0(0x16);
+            sound_play(0x16);
         }
     }
     if (vec_is_nonzero(stick)) {
@@ -190,7 +190,7 @@ s32 func_002F1208(Screen *self, s32 player) {
             side->from = func_00335970(vec_set(side->marks[old].x, side->marks[old].y, 0.0f, 1.0f), stick, side->marks, old, 5, 60.0f * 0.017453291f, 0.5f);
             if (side->from != old) {
                 moved = 1;
-                func_001B79C0(0x16);
+                sound_play(0x16);
                 side->change = moved;
             }
             side->to = side->from;
@@ -201,7 +201,7 @@ s32 func_002F1208(Screen *self, s32 player) {
             side->to = func_00335970(vec_set(side->marks[old].x, side->marks[old].y, 0.0f, 1.0f), stick, side->marks, old, 15, 60.0f * 0.017453291f, 1.0f);
             if (side->to != old) {
                 moved = 1;
-                func_001B79C0(0x16);
+                sound_play(0x16);
                 side->change = moved;
             }
             now = side->to;
@@ -215,7 +215,7 @@ s32 func_002F1208(Screen *self, s32 player) {
             side->to = func_00335970(vec_set(side->marks[old].x, side->marks[old].y, 0.0f, 1.0f), stick, side->marks, old, 15, 60.0f * 0.017453291f, 1.0f);
             if (side->to != old) {
                 moved = 1;
-                func_001B79C0(0x16);
+                sound_play(0x16);
                 side->change = moved;
             }
             now = side->to;
@@ -241,7 +241,7 @@ s32 func_002F1208(Screen *self, s32 player) {
                     side->top = side->lastTop;
                 } else {
                     moved = 1;
-                    func_001B79C0(0x16);
+                    sound_play(0x16);
                     side->to = now;
                     side->change = moved;
                 }

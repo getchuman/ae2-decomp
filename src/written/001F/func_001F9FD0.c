@@ -1,5 +1,6 @@
 #include "pack_handle.h"
 #include "vu0.h"
+#include "game.h"
 
 s32 func_001DABD0(s128, s128, s128, s128);
 extern ScriptValue D_00512450;

@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+#include "game.h"
 
 /* The names are guesses. */
 typedef struct {
@@ -32,24 +33,22 @@ typedef struct {
 
 void WinKill(Handle *);
 s32 WinPostMsg(Handle *, s128, s32, s128);
-Sprite *func_0018A3F8(s32);
-s32 func_0019BB00(void);
-s128 func_0020BE98(s128, s128, s128);
-u64 func_00223290(void);
+Sprite *sprite_new(s32);
+s32 mode_current(void);
+s128 dvt_send_read_value(s128, s128, s128);
+u64 random_int_positive(void);
 void *func_00224510(u32);
 Handle func_00244D30(s32, Handle, s32);
-s32 func_00249F10(Handle *);
+s32 window_exists(Handle *);
 void func_0026A4C0(Handle *, u16, u16, u16, u16);
 void func_0026A5B0(Handle *, s128, s32);
 void func_0026AA20(Handle *, s128);
-void func_0026AB78(Handle *, void *);
-void func_0026B3B8(Handle *, s128);
+void sprite_window_set_texture(Handle *, void *);
+void sprite_window_set_place(Handle *, s128);
 void func_0026B578(Handle *, s128);
-void func_0026B630(Handle *, f32);
-s32 func_002C3218(void);
-s32 func_0034BE98(s32);
-extern s32 D_003B2104[];
-extern f32 D_003B2164[];
+void sprite_window_set_depth(Handle *, f32);
+s32 player_state(void);
+s32 texture_find_text(s32);
 extern s32 D_003E066C[];
 extern VecUnion D_0048CA10[], D_0048CA60[];
 extern u8 D_00519F38[], D_00519F48[];
@@ -80,13 +79,13 @@ void func_00244E88(State *state) {
     s32 hidden = 0;
     s32 i, k, n, open, half, full, count, show, late;
 
-    if (!(D_003B2104[0] & 0x8000)) {
-        if (++state->count >= 0x33 && func_00223290() % 100 == 0x1F) {
+    if (!(D_003B20A0.pause & 0x8000)) {
+        if (++state->count >= 0x33 && random_int_positive() % 100 == 0x1F) {
             state->count = -0x32;
         }
     }
-    if (func_0019BB00() == 3) {
-        if (func_002C3218() == 0x2E && state->index == 0) {
+    if (mode_current() == 3) {
+        if (player_state() == 0x2E && state->index == 0) {
             for (k = 0; k < 5; k++) {
                 func_0026A5B0(&state->windows[k], vec_set(1.0f, 1.0f, 1.0f, 0.0f), 0);
             }
@@ -97,7 +96,7 @@ void func_00244E88(State *state) {
             }
         }
     }
-    if (func_0019BB00() == 8) {
+    if (mode_current() == 8) {
         for (k = 0; k < 5; k++) {
             func_0026A5B0(&state->windows[k], vec_set(1.0f, 1.0f, 1.0f, 0.0f), 1);
         }
@@ -115,11 +114,11 @@ void func_00244E88(State *state) {
             func_0026AA20(&state->windows[k], vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         }
     }
-    D_0048CA10[0].v = func_0020BE98(D_00519FA0[0], D_00519FB0[0], vec_unit_w());
-    D_0048CA10[1].v = func_0020BE98(D_00519FC0[0], D_00519FD0[0], vec_unit_w());
-    D_0048CA10[2].v = func_0020BE98(D_00519FE0[0], D_00519FF0[0], vec_unit_w());
-    D_0048CA10[3].v = func_0020BE98(D_0051A000[0], D_0051A010[0], vec_unit_w());
-    D_0048CA10[4].v = func_0020BE98(D_0051A020[0], D_0051A030[0], vec_unit_w());
+    D_0048CA10[0].v = dvt_send_read_value(D_00519FA0[0], D_00519FB0[0], vec_unit_w());
+    D_0048CA10[1].v = dvt_send_read_value(D_00519FC0[0], D_00519FD0[0], vec_unit_w());
+    D_0048CA10[2].v = dvt_send_read_value(D_00519FE0[0], D_00519FF0[0], vec_unit_w());
+    D_0048CA10[3].v = dvt_send_read_value(D_0051A000[0], D_0051A010[0], vec_unit_w());
+    D_0048CA10[4].v = dvt_send_read_value(D_0051A020[0], D_0051A030[0], vec_unit_w());
     mat_set_scale(&m, state->size);
     switch (state->mode) {
     case 0x64:
@@ -133,8 +132,8 @@ void func_00244E88(State *state) {
         break;
     }
     for (i = 0; i < 5; i++) {
-        places[i].v = mat_apply(&m, vec_mul(D_0048CA10[i].v, vec_set(D_003B2164[0], 1.0f, 1.0f, 1.0f)));
-        places[i].f[0] += (1.0f - D_003B2164[0]) * 0.04f;
+        places[i].v = mat_apply(&m, vec_mul(D_0048CA10[i].v, vec_set(D_003B20A0.width_ratio, 1.0f, 1.0f, 1.0f)));
+        places[i].f[0] += (1.0f - D_003B20A0.width_ratio) * 0.04f;
     }
     count = D_003E066C[0];
     half = -1;
@@ -146,14 +145,14 @@ void func_00244E88(State *state) {
         before[i] = state->shown[i];
     }
     for (i = 0; i < 5; i++) {
-        func_0026B3B8(&state->windows[i], places[i].v);
-        func_0026B630(&state->windows[i], (5 - i) + 65500.0f);
+        sprite_window_set_place(&state->windows[i], places[i].v);
+        sprite_window_set_depth(&state->windows[i], (5 - i) + 65500.0f);
         func_0026B578(&state->windows[i], vec_mul(vec_set(0.6f, 0.6f, 0.0f, 0.0f), vec_set(state->size, state->size, 0.0f, 0.0f)));
         WinPostMsg(&state->windows[i], D_0051A050[0], 6, (s128) 0);
         if (i < full) {
             if (i == half) {
                 state->shown[i] = 2;
-                func_0026AB78(&state->windows[i], D_00519F38);
+                sprite_window_set_texture(&state->windows[i], D_00519F38);
                 func_0026A4C0(&state->windows[i], 0xC0, 0xC0, 0x40, 0x40);
             } else {
                 s32 frame = (state->count + i * 4) / 3;
@@ -165,12 +164,12 @@ void func_00244E88(State *state) {
                     frame = 0;
                 }
                 state->shown[i] = 3;
-                func_0026AB78(&state->windows[i], D_00519F38);
+                sprite_window_set_texture(&state->windows[i], D_00519F38);
                 func_0026A4C0(&state->windows[i], (frame & 3) * 64, (frame >> 2) * 64, 0x40, 0x40);
             }
         } else {
             state->shown[i] = 1;
-            func_0026AB78(&state->windows[i], D_00519F48);
+            sprite_window_set_texture(&state->windows[i], D_00519F48);
             func_0026A4C0(&state->windows[i], 0, 0, 0x40, 0x40);
         }
     }
@@ -187,7 +186,7 @@ void func_00244E88(State *state) {
             if (state->shown[i] != before[i]) {
                 Handle *effect = &state->effects[i];
 
-                if (func_00249F10(effect)) {
+                if (window_exists(effect)) {
                     WinKill(effect);
                 }
                 if ((before[i] == 2 || before[i] == 3) && state->shown[i] == 1) {
@@ -214,11 +213,11 @@ void func_00244E88(State *state) {
                 VecUnion at;
 
                 at.v = mat_apply(&m, D_0048CA60[0].v);
-                sprite = func_0018A3F8(0);
+                sprite = sprite_new(0);
                 sprite->unk4 = 1;
                 sprite->unk8 = 2;
                 set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
-                sprite->unkC = func_0034BE98(icon->image);
+                sprite->unkC = texture_find_text(icon->image);
                 set_part(sprite, icon->u, icon->v, icon->width, icon->height);
                 ((VecUnion *) &sprite->unk10)->v = vec_set(at.f[0], at.f[1], 0.0f, 0.0f);
                 ((VecUnion *) &sprite->unk30)->v = vec_set(state->size * 0.26f, state->size * 0.34f, 0.0f, 0.0f);

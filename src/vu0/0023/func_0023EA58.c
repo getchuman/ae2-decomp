@@ -55,17 +55,17 @@ typedef struct {
     s32 unk64;
 } Pad;
 
-void *func_00223810(s32);
-void func_00223480(const char *, ...);
+void *pad_data(s32);
+void debug_printf(const char *, ...);
 void func_00224F48(s32);
 void func_002414A8(s32, u32, s128);
 void func_00241D68(Menu *);
 void func_00241D70(s32, s32);
 void func_00241D78(void *, s128);
-void func_00243428(void);
+void pause_menu_send_close(void);
 Pair64 func_00246848(s32);
 void func_0026A430(Handle *, s128);
-void func_0026A560(Handle *, s128);
+void sprite_window_set_color(Handle *, s128);
 void func_0026A918(Handle *, s32, s128);
 void func_0026AA20(Handle *, s128);
 void func_0026AAA8(Handle *, Pair64 *);
@@ -75,11 +75,11 @@ void func_0026B460(Handle *);
 void func_0026B490(Handle *);
 void func_0026B578(Handle *, s128);
 void func_0026B5F8(Handle *, s128);
-void func_0026B630(Handle *, f32);
-s32 func_00286078(s32);
-s32 func_002C3258(s32);
-void func_002C34C0(s32);
-s32 func_002C3568(void);
+void sprite_window_set_depth(Handle *, f32);
+s32 gadget_entry(s32);
+s32 player_get(s32);
+void player_set_water_net(s32);
+s32 player_has_water_net(void);
 extern Input D_003E01C0;
 extern s32 D_003E0664[];
 extern char D_00519AB0[];
@@ -162,23 +162,23 @@ void func_0023EA58(Menu *self) {
         }
         func_00241D70((s32) self, next);
         if (old != self->u.a.chosen) {
-            func_001B79C0(0);
+            sound_play(0);
             self->u.a.unk90 = 0;
         }
     }
-    func_00223480(D_00519AB0, self->u.a.chosen);
+    debug_printf(D_00519AB0, self->u.a.chosen);
     func_00241D78(self, vec_add(func_0026B370(&self->u.windows[(u32) (FIRST_ENTRY + self->u.a.chosen)]), vec_set(0.05f, 0.0f, 0.0f, 0.0f)));
     self->unk784++;
     if (self->u.a.unk8C >= 6 && self->unk784 >= 14 && (D_003E01C0.pressed & 0xF000)) {
         s32 button;
-        Player *player = (Player *) func_002C3258(0);
+        Player *player = (Player *) player_get(0);
         s32 pressed = D_003E01C0.pressed;
 
         button = pressed & 0x1000 ? 0 : pressed & 0x2000 ? 1 : pressed & 0x4000 ? 2 : 3;
-        if (((Item *) func_00286078(self->u.a.chosen))->unk43 != 1) {
-            func_001B79C0(0x18);
+        if (((Item *) gadget_entry(self->u.a.chosen))->unk43 != 1) {
+            sound_play(0x18);
         } else if (player->numbers[FIRST_BUTTON + button] == self->u.a.chosen) {
-            func_001B79C0(1);
+            sound_play(1);
         } else {
             Handle picture;
             Pair64 target;
@@ -191,16 +191,16 @@ void func_0023EA58(Menu *self) {
             if (!has_item(player, self->u.a.unk88)) {
                 self->u.a.unk88 = self->u.a.chosen;
             }
-            func_001B79C0(2);
+            sound_play(2);
             func_0026A918(&self->u.windows[(u32) (FIRST_ENTRY + self->u.a.chosen)], 4, vec_set(0.3f, 0.3f, 0.0f, 0.0f));
             picture = func_0026B1A0(&self->u.windows[(u32) (FIRST_ENTRY + self->u.a.chosen)]);
             self->unk784 = 0;
             func_0026B578(&picture, vec_set(1.5f, 1.5f, 0.0f, 0.0f));
             func_0026B5F8(&picture, vec_set(0.7f, 0.7f, 0.0f, 0.0f));
             func_0026A430(&picture, vec_set(9.0f, 9.0f, 0.0f, 0.0f));
-            func_0026A560(&picture, vec_set(200.0f, 200.0f, 200.0f, 128.0f));
+            sprite_window_set_color(&picture, vec_set(200.0f, 200.0f, 200.0f, 128.0f));
             func_0026AA20(&picture, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
-            func_0026B630(&picture, 1.0f);
+            sprite_window_set_depth(&picture, 1.0f);
             switch (button) {
             case 0:
                 target = func_00246848(2);
@@ -223,20 +223,20 @@ void func_0023EA58(Menu *self) {
             func_0026B460(&picture);
             place.v = func_0026B370(&target);
             for (i = 0; i < 2; i++) {
-                func_0026A560(&self->u.windows[0x76 + i], vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+                sprite_window_set_color(&self->u.windows[0x76 + i], vec_set(255.0f, 255.0f, 255.0f, 255.0f));
                 func_0026AA20(&self->u.windows[0x76 + i], vec_set(128.0f, 128.0f, 128.0f, 128.0f));
             }
         }
     }
     if (self->u.a.chosen == 2 && (D_003E01C0.pressed & 0x800) && D_003E0664[0] >= 3) {
-        func_001B79C0(0x24);
-        func_002C34C0(func_002C3568() ^ 1);
+        sound_play(0x24);
+        player_set_water_net(player_has_water_net() ^ 1);
     }
-    if (((Pad *) func_00223810(0))->unk60 == 1) {
-        func_001B79C0(5);
+    if (((Pad *) pad_data(0))->unk60 == 1) {
+        sound_play(5);
         func_002414A8((s32) self, 0, vec_words(1, 0, 0, 0));
-    } else if (((Pad *) func_00223810(0))->unk64 == 1 && (self->unk988 == 1 || ((Pad *) func_00223810(0))->unk64 == 1)) {
-        func_00243428();
+    } else if (((Pad *) pad_data(0))->unk64 == 1 && (self->unk988 == 1 || ((Pad *) pad_data(0))->unk64 == 1)) {
+        pause_menu_send_close();
     } else {
         func_00224F48(0);
         func_00224F48(2);

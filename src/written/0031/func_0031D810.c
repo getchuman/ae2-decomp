@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "globals/D_003E01C0.h"
-s32 func_001B79C0(s32);
+s32 sound_play(s32);
 s32 func_0031D1D0(s128);
 void func_0031E930(s32, s32, s32);
 
@@ -22,12 +22,12 @@ void func_0031D810(s32 arg0) {
     if (GAME(0xC0))
         return;
     if (D_003E01C0.pressed & 8) {
-        func_001B79C0(3);
+        sound_play(3);
         func_0031E930(arg0, 1, 0);
         return;
     }
     if (D_003E01C0.unk94 & 8) {
-        func_001B79C0(3);
+        sound_play(3);
         func_0031E930(arg0, 1, 1);
         return;
     }

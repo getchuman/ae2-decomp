@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A3868(s32, s32, s32);
-s32 func_001DA650(s128);
-void func_00393F20(s32, s32, s32, s32, ...);
+s32 heap_alloc(s32, s32, s32);
+s32 object_find(s128);
+void snprintf(s32, s32, s32, s32, ...);
 extern s32 D_0053479C;
 extern M2C_UNK D_00535118[];
 extern M2C_UNK D_00535120[];
@@ -24,12 +24,12 @@ void func_001E12F0(void) {
     if (temp_v0 != 1) {
         goto block_9;
     }
-    D_00536570 = func_001A3868(0x88, (s32) (void *)D_00535118, D_0053479C);
+    D_00536570 = heap_alloc(0x88, (s32) (void *)D_00535118, D_0053479C);
     for (var_s1 = 0; var_s1 < 0x10; var_s1++) {
         temp_s0 = D_00536570 + (var_s1 * 8);
         M2C_FIELD(sp, s128 *, 0x0) = 0;
-        func_00393F20((s32) sp, 0x10, (s32) (void *)D_00535120, var_s1);
-        temp_v0_3 = func_001DA650(M2C_FIELD(sp, s128 *, 0x0));
+        snprintf((s32) sp, 0x10, (s32) (void *)D_00535120, var_s1);
+        temp_v0_3 = object_find(M2C_FIELD(sp, s128 *, 0x0));
         M2C_FIELD(temp_s0, s32 *, 0) = temp_v0_3;
         if (temp_v0_3 == 0) {
             goto block_5;
@@ -38,8 +38,8 @@ void func_001E12F0(void) {
         goto block_7;
     block_5:
         M2C_FIELD(sp, s128 *, 0x10) = 0;
-        func_00393F20((s32) (sp + 0x10), 0x10, (s32) (void *)D_00535128, var_s1);
-        temp_v0_4 = func_001DA650(M2C_FIELD(sp, s128 *, 0x10));
+        snprintf((s32) (sp + 0x10), 0x10, (s32) (void *)D_00535128, var_s1);
+        temp_v0_4 = object_find(M2C_FIELD(sp, s128 *, 0x10));
         M2C_FIELD(temp_s0, s32 *, 0) = temp_v0_4;
         if (temp_v0_4 == 0) {
             goto block_8;

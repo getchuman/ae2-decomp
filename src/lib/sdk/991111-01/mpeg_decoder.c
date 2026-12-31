@@ -30,9 +30,9 @@ typedef struct {
 } Decoder;
 
 u32 func_00374978(Decoder *, int);
-void func_00374330(Decoder *, int *, int *, int, int, int, int, int);
-void func_00375D30(Decoder *, RefPicture *, int);
-void func_00375E40(Decoder *, RefPicture *, RefPicture *, int);
+void _motionVector(Decoder *, int *, int *, int, int, int, int, int);
+void _dispRefImage(Decoder *, RefPicture *, int);
+void _dispRefImageField(Decoder *, RefPicture *, RefPicture *, int);
 
 void _pictureDisplayExtension(Decoder *s)
 {
@@ -59,7 +59,7 @@ void _sceMpegOutputFrame(Decoder *s, int frameNumber, int display)
 {
     if (display) {
         if (s->pictureStructure == 3) {
-            func_00375D30(s, s->pictureType == 3 ? s->frame[3] : s->frame[0], frameNumber - 1);
+            _dispRefImage(s, s->pictureType == 3 ? s->frame[3] : s->frame[0], frameNumber - 1);
         } else {
             RefPicture *top, *bottom;
             if (s->pictureType == 3) {
@@ -69,7 +69,7 @@ void _sceMpegOutputFrame(Decoder *s, int frameNumber, int display)
                 top = s->topField[0];
                 bottom = s->bottomField[0];
             }
-            func_00375E40(s, top, bottom, frameNumber - 1);
+            _dispRefImageField(s, top, bottom, frameNumber - 1);
         }
     }
     if (s->outputState == 1)
@@ -109,13 +109,13 @@ void _motionVectors(Decoder *s, int pmv[2][2][2], int delta[2], int field[2][2],
     if (count == 1) {
         if (format == 0 && !dualPrime)
             field[1][direction] = field[0][direction] = func_00374978(s, 1);
-        func_00374330(s, pmv[0][direction], delta, horizontal, vertical, dualPrime, mvScale, 0);
+        _motionVector(s, pmv[0][direction], delta, horizontal, vertical, dualPrime, mvScale, 0);
         pmv[1][direction][0] = pmv[0][direction][0];
         pmv[1][direction][1] = pmv[0][direction][1];
     } else {
         field[0][direction] = func_00374978(s, 1);
-        func_00374330(s, pmv[0][direction], delta, horizontal, vertical, dualPrime, mvScale, 0);
+        _motionVector(s, pmv[0][direction], delta, horizontal, vertical, dualPrime, mvScale, 0);
         field[1][direction] = func_00374978(s, 1);
-        func_00374330(s, pmv[1][direction], delta, horizontal, vertical, dualPrime, mvScale, 0);
+        _motionVector(s, pmv[1][direction], delta, horizontal, vertical, dualPrime, mvScale, 0);
     }
 }

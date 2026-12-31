@@ -1,5 +1,6 @@
 #include "vu0.h"
 #include "gs_packet.h"
+#include "game.h"
 
 typedef struct {
     u8 pad[8];
@@ -18,10 +19,10 @@ typedef struct {
 
 extern Draw *D_005344E0;
 extern s32 D_00536338;
-GsEntry *func_0034A510(void);
-void func_0034A520(GsEntry *);
+GsEntry *frame_memory_begin(void);
+void frame_memory_end(GsEntry *);
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 u32 func_0019FA48(void);
 
 void func_0018A790(Effect *effect) {
@@ -33,13 +34,13 @@ void func_0018A790(Effect *effect) {
     u32 addr;
     u16 depth = effect->depth;
 
-    scale = func_001A2C40((D_003B20A0.unk44 % 300) * 0x1.921fb4p+2f * 0x1.b4e81ap-9f - 0x1.921fb4p+0f);
-    scale *= func_001A2C40((D_003B20A0.unk44 % 100) * 0x1.921fb4p+2f * 0x1.47ae14p-7f - 0x1.921fb4p+0f);
-    scale *= func_001A2C40((D_003B20A0.unk44 % 40) * 0x1.921fb4p+2f * 0x1.999998p-6f - 0x1.921fb4p+0f);
-    scale *= func_001A2C40((D_003B20A0.unk44 % 500) * 0x1.921fb4p+2f * 0x1.0624dcp-9f - 0x1.921fb4p+0f);
+    scale = float_cos((D_003B20A0.frame % 300) * 0x1.921fb4p+2f * 0x1.b4e81ap-9f - 0x1.921fb4p+0f);
+    scale *= float_cos((D_003B20A0.frame % 100) * 0x1.921fb4p+2f * 0x1.47ae14p-7f - 0x1.921fb4p+0f);
+    scale *= float_cos((D_003B20A0.frame % 40) * 0x1.921fb4p+2f * 0x1.999998p-6f - 0x1.921fb4p+0f);
+    scale *= float_cos((D_003B20A0.frame % 500) * 0x1.921fb4p+2f * 0x1.0624dcp-9f - 0x1.921fb4p+0f);
     scale *= scale * 64.0f;
     count = (s32)(random_unit() * 32.0f) + 32;
-    packet = func_0034A510();
+    packet = frame_memory_begin();
     packet->h[0] = count * 3 + 6;
     packet->b[3] = 0x60;
     packet->b[11] = 0x13;
@@ -69,7 +70,7 @@ void func_0018A790(Effect *effect) {
         p[2].l[1] = (s32)(0x9000 | ((y + 0x720U) << 20));
         p += 3;
     }
-    func_0034A520(p);
+    frame_memory_end(p);
     depth--;
     addr = ((u32)packet << 4) >> 4;
     draw = &D_005344E0[D_00536338];

@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "m2c_macros.h"
 
-void *func_0024B0B8(Handle *);
+void *WinGetLocalMem(Handle *);
 void func_0026A918(Handle *, s32, s128);
 
 void func_0026B578(Handle h, s128 arg1) {
@@ -12,7 +12,7 @@ void func_0026B578(Handle h, s128 arg1) {
     void *obj;
     void *ptr;
 
-    obj = func_0024B0B8(&h);
+    obj = WinGetLocalMem(&h);
     v.v = arg1;
     ptr = M2C_FIELD(obj, void **, 0);
     xy = vec_set(v.f[0], v.f[1], 0.0f, 0.0f);

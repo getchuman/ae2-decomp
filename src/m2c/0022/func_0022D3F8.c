@@ -3,8 +3,8 @@
 
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
 static inline void copy_pair(void *to, void *from) { ((s64 *) to)[0] = ((s64 *) from)[0]; ((s64 *) to)[1] = ((s64 *) from)[1]; }
-void func_001AE568(s32);
-s32 func_001B7D60(s32, s32);
+void pad_stop_vibration(s32);
+s32 sound_bank_open(s32, s32);
 void func_002224B0(s32, s32);
 void func_0022D2E8(void);
 void func_0022E290(s32);
@@ -28,7 +28,7 @@ void func_0022D3F8(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_s0_2;
     void *temp_s0;
     D_0046AF00.f0 = 0x10;
-    func_001B7D60(0, 1);
+    sound_bank_open(0, 1);
     var_a0 = (void *)D_00484280;
     for (var_s0 = 0; var_s0 < 0xA; var_s0++) {
         temp_a1 = var_s0;
@@ -40,8 +40,8 @@ void func_0022D3F8(s32 arg0, s32 arg1, s32 arg2) {
         temp_a0 = ((s32) (D_00484280) + var_s0_2 * 0x200);
         func_0022E290((s32) temp_a0);
     }
-    func_001AE568(0);
-    func_001AE568(1);
+    pad_stop_vibration(0);
+    pad_stop_vibration(1);
     copy_pair(sp, (void *)D_0046AC80);
     func_0022F8C8((s32) (void *)D_0046D900, (s32) sp, 0x9821, arg0);
     if (D_0046AF00.f2910 != 2) {

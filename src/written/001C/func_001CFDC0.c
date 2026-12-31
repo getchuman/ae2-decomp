@@ -8,10 +8,10 @@
 s128 func_001B28A8(s128, s128);
 void func_001B2B10(s128);
 s32 func_001CFAD8(s32, s32);
-s32 func_001D3428(s128, f32, s32, s32, s32);
-s32 func_001D3CE0(s128, s128, s32, s32, s32, s64);
+s32 map_find_hulls(s128, f32, s32, s32, s32);
+s32 map_hit_line(s128, s128, s32, s32, s32, s64);
 s32 func_001DB9E0(s32);
-s128 func_00207D68(s32, s128);
+s128 body_set_place(s32, s128);
 void func_00208198(s32, s32);
 
 extern M2C_UNK D_00503090[];
@@ -25,7 +25,7 @@ typedef struct {
 
 static inline s128 slide(s128 from, s128 to) {
     s128 hit;
-    s32 kind = func_001D3CE0(from, to, (s32) &hit, 0, 7, 0);
+    s32 kind = map_hit_line(from, to, (s32) &hit, 0, 7, 0);
 
     if (kind == 2) {
         return *(s128 *) &hit;
@@ -39,7 +39,7 @@ static inline s32 is_blocked(s128 at, s64 *hits) {
     s32 i, count;
     s32 blocked = 0;
 
-    count = func_001D3428(at, 0.0f, 0x80, (s32) hits, 0x20);
+    count = map_find_hulls(at, 0.0f, 0x80, (s32) hits, 0x20);
     for (i = 0; i < count; i++) {
         s64 hit = hits[i];
         s32 flags = func_001DB9E0((s32) hit);
@@ -60,7 +60,7 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
 #define STICK ((Stick *) obj)
     STICK->old[0] = STICK->end[0];
     STICK->old[1] = STICK->end[1];
-    if (func_001D3CE0(STICK->end[0], STICK->end[1], 0, 0, 0xF, STICK->mask) != 0) {
+    if (map_hit_line(STICK->end[0], STICK->end[1], 0, 0, 0xF, STICK->mask) != 0) {
         STICK->speed[0] = vec_normalize(vec_add(vec_random(), vec_only_y(1.5f)));
         STICK->speed[1] = vec_normalize(vec_add(vec_random(), vec_only_y(1.5f)));
     }
@@ -100,7 +100,7 @@ s32 func_001CFDC0(s32 arg0, s32 obj) {
     {
         s128 middle = vec_with_w(vec_scale(vec_add(STICK->end[0], STICK->end[1]), 0.5f), 1.0f);
 
-        func_00207D68(STICK->model, middle);
+        body_set_place(STICK->model, middle);
         if (is_blocked(middle, hits)) {
             return 1;
         }

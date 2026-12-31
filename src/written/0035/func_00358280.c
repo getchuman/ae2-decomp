@@ -8,13 +8,13 @@ typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 #include "script_stack.h"
 void func_00184750(s32);
 void func_001847A0(s32);
-s32 func_00185FD0(s32, s32);
+s32 saru_play_sound(s32, s32);
 void func_00186108(s32);
 void func_00186158(s32, s32);
-s32 func_001C8260(s128, s32);
-void func_001DA8C0(s32, s32);
+s32 vibration_play(s128, s32);
+void object_set_flags(s32, s32);
 s32 func_001DA978(s32);
-s32 func_002812C0(s128, s128, s128, f32);
+s32 effect_make_turned(s128, s128, s128, f32);
 void func_003558A8(s32, s32, s32, s32, f32);
 static inline void func_003558A8_inline(s32 a0, s32 a1, s32 a2, s32 a3, f32 a4) { func_003558A8(a0, a1, a2, a3, a4); }
 void func_003559A0(s32, f32);
@@ -50,7 +50,7 @@ void func_00358280(s32 arg0, s32 arg1) {
         case 0x14:
             func_003558A8_inline(arg0, 0xF, 2, 0, 0.0f);
             func_003559A0_inline(arg0, 2.0f);
-            func_001DA8C0(M2C_FIELD(arg0, s32 *, 0x7214), 2);
+            object_set_flags(M2C_FIELD(arg0, s32 *, 0x7214), 2);
             break;
         case 0x15:
             var_a1 = 0x10;
@@ -73,18 +73,18 @@ void func_00358280(s32 arg0, s32 arg1) {
                 M2C_FIELD(state, s128 *, 0x30) = (s128) M2C_FIELD(func_001DA978(M2C_FIELD(state, E32 *, 0x50)), s128 *, 0x10);
             }
             func_003558A8_inline(arg0, 0x10, 2, 0xA, 0.0f);
-            func_001DA8C0(M2C_FIELD(arg0, s32 *, 0x7214), 0);
+            object_set_flags(M2C_FIELD(arg0, s32 *, 0x7214), 0);
             break;
         case 0xFF:
             target = func_001DA978(M2C_FIELD(state, E32 *, 0x50));
             SCRIPT_RECEIVER(target)(target, 0x3F, (s128) 0);
-            func_00185FD0(arg0, 0x183);
-            func_002812C0(*(s128 *) &D_00527640, M2C_FIELD(arg0, s128 *, 0x140), 0, 4.0f);
+            saru_play_sound(arg0, 0x183);
+            effect_make_turned(*(s128 *) &D_00527640, M2C_FIELD(arg0, s128 *, 0x140), 0, 4.0f);
             func_001847A0(arg0);
             func_00184750(arg0);
             func_00186108(arg0);
-            func_001C8260(D_00527650.q, 0);
-            func_001DA8C0(M2C_FIELD(arg0, s32 *, 0x7214), 0);
+            vibration_play(D_00527650.q, 0);
+            object_set_flags(M2C_FIELD(arg0, s32 *, 0x7214), 0);
             break;
         }
         M2C_FIELD(arg0, s32 *, 0x7150) = arg1;

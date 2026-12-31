@@ -148,7 +148,7 @@
 #define low_float(v) ({ f32 r_; NEEDS_128_BITS(v); __asm__("sll %0,%1,0" : "=r"(r_) : "r"(v)); r_; })
 /* The low 64 bits of a 128-bit value.
    matching device: the compiler does not write "or rd, rs, $0" for this, and no form in C gives it. The game has it 15 times in 10 functions,
-   always with a value that is 128 bits wide: from lq or qmfc2, a parameter, or a register that qfsrv uses next. func_001F6250 */
+   always with a value that is 128 bits wide: from lq or qmfc2, a parameter, or a register that qfsrv uses next. bullet_create */
 #define low_long(v) ({ s64 r_; NEEDS_128_BITS(v); __asm__("or %0,%1,$0" : "=r"(r_) : "r"(v)); r_; })
 /* all ones if the vector is not zero, else 0. 298 functions show this block, always with these six instructions.
    The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference. The conditional
@@ -189,7 +189,7 @@ static inline s128 vec_or(s128 v, s128 d) {
 }
 
 /* 1 if two 128-bit values are equal; 213 functions show this sequence. The nor stands directly after the ppach in 494 of 498 places in the
-   game; written in C, the compiler moves other instructions in between. func_00130D70 */
+   game; written in C, the compiler moves other instructions in between. btrap_settings_load */
 static inline s32 vec_equal(s128 a, s128 b) {
     s64 p;
     s128 e;
@@ -281,7 +281,7 @@ static inline s128 vec_with_y(s128 v, f32 y) {
 }
 
 /* matching device: vec_with_y with the upper half and the result in one variable, set by the instructions themselves. The game then
-   takes the upper half anew inside a loop, or copies it where two of these follow each other. func_0029E648, func_00276670 */
+   takes the upper half anew inside a loop, or copies it where two of these follow each other. player_title_step, func_00276670 */
 static inline s128 vec_with_y_in_high(s128 v, f32 y) {
     s128 low = pextlw(y, v);
     s128 high;
@@ -299,7 +299,7 @@ static inline s128 vec_with_z(s128 v, f32 z) {
 }
 
 /* matching device: vec_with_z with the upper half and the result in one variable, set by the instructions themselves.
-   func_00138410, func_0016F380, func_0014E040 */
+   boss_set_place_flat, func_0016F380, func_0014E040 */
 static inline s128 vec_with_z_in_high(s128 v, f32 z) {
     s128 high;
 
@@ -311,7 +311,7 @@ static inline s128 vec_with_z_in_high(s128 v, f32 z) {
 }
 
 /* matching device: vec_with_z in single instructions with the result in the variable of v. The game takes the upper half of the same
-   vector anew here, while vec_with_z shares it. func_001504C8, func_001791D8 */
+   vector anew here, while vec_with_z shares it. bs_pink_psychic_create, func_001791D8 */
 static inline s128 vec_with_z_in_place(s128 v, f32 z) {
     s128 high;
 

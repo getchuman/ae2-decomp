@@ -27,9 +27,9 @@ typedef struct {
 
 extern s128 D_0048C600;
 
-void func_0024A138(HandleWide *);
-s32 func_00249F10(HandleWide *);
-void func_0026A560(HandleWide *, s128);
+void window_clear(HandleWide *);
+s32 window_exists(HandleWide *);
+void sprite_window_set_color(HandleWide *, s128);
 s128 func_0026A650(HandleWide *);
 void func_0026AA20(HandleWide *, s128);
 void func_0026B578(HandleWide *, s128);
@@ -57,7 +57,7 @@ void func_0023B840(Dial *self) {
     s128 shade;
 
     for (i = 0; i < 4; i++) {
-        func_0024A138(&chosen[i]);
+        window_clear(&chosen[i]);
     }
     if (self->unkB58 == 1) {
         switch (self->kinds[self->selected]) {
@@ -99,7 +99,7 @@ void func_0023B840(Dial *self) {
         }
     }
     for (i = 0; i < 4; i++) {
-        if (func_00249F10(&chosen[i]) == 1) {
+        if (window_exists(&chosen[i]) == 1) {
             func_0026AA20(&chosen[i], D_0048C600);
             func_0026B578(&chosen[i], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
         }
@@ -114,7 +114,7 @@ void func_0023B840(Dial *self) {
             color.v = shade;
             func_0026AA20(&self->lights[row * 10 + i], color.v);
             if (vec_x(vec_length(color.v)) > vec_x(vec_length(func_0026A650(&self->lights[row * 10 + i])))) {
-                func_0026A560(&self->lights[row * 10 + i], vec_set(255.0f, 255.0f, 255.0f, 255.0f));
+                sprite_window_set_color(&self->lights[row * 10 + i], vec_set(255.0f, 255.0f, 255.0f, 255.0f));
             }
         }
     }

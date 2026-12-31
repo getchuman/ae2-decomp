@@ -4,6 +4,7 @@
 #include "vu0.h"
 #include "script_stack.h"
 #include "float_minmax.h"
+#include "game.h"
 
 /* What the function shows of the structures. The names are guesses. */
 typedef struct {
@@ -54,17 +55,17 @@ void func_001948F8(s128, s32, s32);
 void func_00194930(s128, f32);
 void func_00194948(s128, s32);
 void func_00194AB0(s128);
-s32 func_001B79C0(s32);
-void func_001C9D38(s32, s32, s128);
+s32 sound_play(s32);
+void fade_start(s32, s32, s128);
 s32 func_001C9F90(void);
 Handle func_00221158(s32);
 s32 func_00221238(Handle);
 void func_00221270(Handle);
-Handle func_00238348(s128, s128, s128);
-void func_00238A90(void *, s128);
-void func_0024A138(void *);
+Handle mes_make(s128, s128, s128);
+void mes_read_dvt(void *, s128);
+void window_clear(void *);
 s32 WinSetPriority(Handle, s32);
-s32 func_00249F10(void *);
+s32 window_exists(void *);
 void func_002F7DE0(Menu *);
 void func_002F8098(s32);
 void func_002F8348(s32, f32, f32);
@@ -84,7 +85,6 @@ extern Title *D_00535A80;
 extern Picture D_004D6A80[];
 extern s128 D_004D6AC0[];
 extern s128 D_004D6B10[];
-extern s8 D_003B2174[];
 extern s8 D_003E06A2[];
 extern VecUnion D_00521F30[], D_00521F40[], D_00521F50[], D_00521F60[];
 
@@ -105,16 +105,16 @@ void func_002F71A8(void) {
         result = func_00334EC8(menu);
         if (result == 1) {
             if (++menu->index >= 2) {
-                func_001B79C0(0x2840);
+                sound_play(0x2840);
                 menu->state = result;
-                func_001C9D38(1, 8, 0);
+                fade_start(1, 8, 0);
             }
         }
         break;
     }
     case 1:
         for (i = 0; i < 5; i++) {
-            func_00194018(D_004D6AC0[i], 0.5f - D_003B20A0.unkC4 * 0.2f, i * 0.08f + 0.5f);
+            func_00194018(D_004D6AC0[i], 0.5f - D_003B20A0.width_ratio * 0.2f, i * 0.08f + 0.5f);
             func_00194948(D_004D6AC0[i], 1);
             func_00194AB0(D_004D6AC0[i]);
         }
@@ -166,7 +166,7 @@ void func_002F71A8(void) {
             break;
         case 0:
         case 2:
-            func_001C9D38(0, 8, 0);
+            fade_start(0, 8, 0);
             menu->state = 4;
             break;
         }
@@ -205,21 +205,21 @@ void func_002F71A8(void) {
     case 10: {
         Handle window;
 
-        func_0024A138(&window);
+        window_clear(&window);
         if (func_002F99B8()) {
-            menu->windows[0] = func_00238348(D_004D6B10[0], vec_set(0.05f, 0.25f, 0.0f, 0.0f), vec_set(0.9f, 0.15f, 0.0f, 0.0f));
+            menu->windows[0] = mes_make(D_004D6B10[0], vec_set(0.05f, 0.25f, 0.0f, 0.0f), vec_set(0.9f, 0.15f, 0.0f, 0.0f));
             window = menu->windows[0];
             WinSetPriority(window, 20);
         } else {
-            menu->windows[1] = func_00238348(D_004D6B10[1], vec_set(0.05f, 0.25f, 0.0f, 0.0f), vec_set(0.9f, 0.15f, 0.0f, 0.0f));
+            menu->windows[1] = mes_make(D_004D6B10[1], vec_set(0.05f, 0.25f, 0.0f, 0.0f), vec_set(0.9f, 0.15f, 0.0f, 0.0f));
             window = menu->windows[1];
             WinSetPriority(window, 20);
         }
-        func_00238A90(&window, D_00521F30[0].v);
-        menu->windows[2] = func_00238348(D_004D6B10[2], vec_set(0.05f, 0.5f, 0.0f, 0.0f), vec_set(0.9f, 0.35f, 0.0f, 0.0f));
+        mes_read_dvt(&window, D_00521F30[0].v);
+        menu->windows[2] = mes_make(D_004D6B10[2], vec_set(0.05f, 0.5f, 0.0f, 0.0f), vec_set(0.9f, 0.35f, 0.0f, 0.0f));
         window = menu->windows[2];
         WinSetPriority(window, 20);
-        func_00238A90(&window, D_00521F40[0].v);
+        mes_read_dvt(&window, D_00521F40[0].v);
         menu->state = 11;
     }
     case 11: {
@@ -231,7 +231,7 @@ void func_002F71A8(void) {
             D_00535A80->choice += step_of(way);
             D_00535A80->choice = int_clamp(D_00535A80->choice, 0, 1);
         }
-        func_002F8348(1, 0.254f - D_003B20A0.unkC4 * 0.1f, D_00535A80->choice * 0.07f + 0.698f);
+        func_002F8348(1, 0.254f - D_003B20A0.width_ratio * 0.1f, D_00535A80->choice * 0.07f + 0.698f);
         func_003332F0(0.75f, 0.9f, 3, 40);
         if (func_00333660(0x9000)) {
             func_002F7DE0(menu);
@@ -250,8 +250,8 @@ void func_002F71A8(void) {
         break;
     }
     case 14:
-        menu->windows[4] = func_00238348(D_004D6B10[4], vec_set(0.1f, 0.05f, 0.0f, 0.0f), vec_set(0.8f, 0.8f, 0.0f, 0.0f));
-        func_00238A90(&menu->windows[4], D_00521F50[0].v);
+        menu->windows[4] = mes_make(D_004D6B10[4], vec_set(0.1f, 0.05f, 0.0f, 0.0f), vec_set(0.8f, 0.8f, 0.0f, 0.0f));
+        mes_read_dvt(&menu->windows[4], D_00521F50[0].v);
         menu->state = 15;
     case 15:
         func_002F8098(0);
@@ -262,16 +262,16 @@ void func_002F71A8(void) {
         } else if (func_00333660(0x6008)) {
             func_002F7DE0(menu);
             func_002F9740();
-            func_00249F10(&menu->card);
+            window_exists(&menu->card);
             menu->card = func_00221158(0x1111);
             menu->state = 16;
         }
         break;
     case 16:
-        if (func_00249F10(&menu->card)) {
+        if (window_exists(&menu->card)) {
             s32 result = func_00221238(menu->card);
 
-            D_003B2174[0] = 1;
+            D_003B20A0.unkD4 = 1;
             func_002F8098(0);
             if (result == 0) {
                 break;
@@ -297,7 +297,7 @@ void func_002F71A8(void) {
         func_002F7DE0(menu);
         menu->state = 12;
     case 12:
-        func_001C9D38(0, 8, 0);
+        fade_start(0, 8, 0);
         menu->state = 13;
     case 13:
         func_002F8098(0);
@@ -310,9 +310,9 @@ void func_002F71A8(void) {
         }
         break;
     case 21:
-        menu->windows[3] = func_00238348(D_004D6B10[3], vec_set(0.0f, 0.0f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f));
+        menu->windows[3] = mes_make(D_004D6B10[3], vec_set(0.0f, 0.0f, 0.0f, 0.0f), vec_set(1.0f, 1.0f, 0.0f, 0.0f));
         WinSetPriority(menu->windows[3], 20);
-        func_00238A90(&menu->windows[3], D_00521F60[0].v);
+        mes_read_dvt(&menu->windows[3], D_00521F60[0].v);
         menu->option = D_003E06A2[0];
         menu->state = 22;
     case 22: {
@@ -330,7 +330,7 @@ void func_002F71A8(void) {
         } else if (func_00333660(0x6008)) {
             menu->state = 23;
         }
-        func_002F8348(1, 0.394f - D_003B20A0.unkC4 * 0.09f, (menu->option ^ 1) * 0.075f + 0.465f);
+        func_002F8348(1, 0.394f - D_003B20A0.width_ratio * 0.09f, (menu->option ^ 1) * 0.075f + 0.465f);
         break;
     }
     case 23:
@@ -351,7 +351,7 @@ void func_002F71A8(void) {
         break;
     case 20:
         menu->unk110 = 0;
-        func_001C9D38(1, 8, 0);
+        fade_start(1, 8, 0);
         menu->state = 1;
         break;
     case 24:
@@ -371,7 +371,7 @@ void func_002F71A8(void) {
         }
         break;
     case 26:
-        func_001C9D38(0, 8, 0);
+        fade_start(0, 8, 0);
         menu->state = 27;
     case 27:
         func_002F8098(0);

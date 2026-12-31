@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0036EF90(s32, s32, s32, s32, void *);
+s32 cdreadstm(s32, s32, s32, s32, void *);
 void scePrintf(const char *format, ...);
 extern s32 D_004E0ED0;
 extern s32 D_004E2930;
@@ -13,5 +13,5 @@ s32 func_0036EEA0(void)
     if (D_004E0ED0 > 0) {
         scePrintf(D_00529730);
     }
-    return func_0036EF90(0, 0, 0, 7, D_0060E158);
+    return cdreadstm(0, 0, 0, 7, D_0060E158);
 }

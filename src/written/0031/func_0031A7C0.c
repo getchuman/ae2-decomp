@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001B79C0(s32);
-void func_001B7AF0(s32);
+s32 sound_play(s32);
+void sound_stop(s32);
 void *func_00317FB0(void);
 typedef struct {
     u8 pad[0x34];
@@ -30,24 +30,24 @@ void func_0031A7C0(void) {
             M2C_MEMBER(S->target, int *, 0xF4) = 30;
             M2C_MEMBER(S->target, int *, 0xB8) |= 1;
             if (S->first >= 0) {
-                func_001B7AF0(S->first);
+                sound_stop(S->first);
                 S->first = -1;
             }
             if (S->second >= 0) {
-                func_001B7AF0(S->second);
+                sound_stop(S->second);
                 S->second = -1;
             }
             if (S->now == 0)
-                S->first = func_001B79C0(0x2829);
+                S->first = sound_play(0x2829);
             else
-                S->second = func_001B79C0(0x2830);
+                S->second = sound_play(0x2830);
         } else {
             if (S->first >= 0) {
-                func_001B7AF0(S->first);
+                sound_stop(S->first);
                 S->first = -1;
             }
             if (S->second >= 0) {
-                func_001B7AF0(S->second);
+                sound_stop(S->second);
                 S->second = -1;
             }
         }

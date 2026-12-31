@@ -2,7 +2,7 @@
 #include "messages.h"
 #include "vu0.h"
 
-s32 func_0028EE38(s32);
+s32 shot_find(s32);
 
 /* mat_translation of vu0.h for a matrix of VecUnion. The compiler keeps these stores in front of the next loads. */
 static inline void translation_matrix(VecUnion *m, VecUnion *position) {
@@ -24,7 +24,7 @@ static inline void translation_matrix(VecUnion *m, VecUnion *position) {
 }
 
 void func_0017EB70(s128 arg0) {
-    s32 who = func_0028EE38(6);
+    s32 who = shot_find(6);
 
     if (who != 0) {
         VecUnion m[4], at;

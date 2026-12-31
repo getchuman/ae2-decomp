@@ -4,28 +4,30 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_00281290(s128, s128);
-void func_00137AE0(s32, s32);
-void func_00137CD0(s32, s128, s32);
+#include "boss/boss_red.h"
+#include "game.h"
+s32 effect_make(s128, s128);
+void boss_sound_play(s32, s32);
+void boss_set_motion(s32, s128, s32);
 void func_00137D28(s32, s128, s32, f32);
-s32 func_00137DE8(s32);
-s32 func_00137E30(s32, s32);
-s32 func_00137E88(s32, s128);
-s128 func_001383B8(s32);
-s128 func_00138468(s32);
-f32 func_00138500(s32, s128);
-s128 func_00138B18(s32, s128);
+s32 boss_motion(s32);
+s32 boss_motion_passed(s32, s32);
+s32 boss_motion_is(s32, s128);
+s128 boss_place(s32);
+s128 boss_direction(s32);
+f32 boss_distance_to(s32, s128);
+s128 name_table_value(s32, s128);
 s32 func_00139518(s32, f32);
-void func_00139580(s32, f32);
-void func_00139740(s32, s128);
-void func_00139768(s32);
-s32 func_001397C8(s32, s128, f32);
+void boss_turn(s32, f32);
+void boss_turn_to(s32, s128);
+void boss_turn_to_player(s32);
+s32 boss_turn_toward(s32, s128, f32);
 void func_001398A8(s32, s128, f32, s32);
 s32 func_00139998(s32);
 s128 func_001399B0(s32);
 s32 func_0013A7F0(s32, s128, f32);
 void func_0013D420(s32, s128, s128, s128);
-void func_0013D548(s32, s128);
+void boss_effect_stop(s32, s128);
 void func_0013D688(s32, s128, s128);
 s32 func_0013E230(s32);
 s128 func_00160CC8(s32, f32);
@@ -35,10 +37,9 @@ void func_00161238(s32);
 void func_00161610(s32);
 void func_00161790(s32, s32);
 s32 func_001618D8(s32);
-s128 func_0017C778(void);
+s128 player_place(void);
 void func_0017CA68(s32, s32);
-s128 func_001B79C0(s32);
-extern s32 D_003B20E4[];
+s128 sound_play(s32);
 extern s128 D_004F2680[];
 extern s128 D_004F2690[];
 extern s128 D_004F26A0[];
@@ -55,132 +56,132 @@ extern s128 D_004F2740[];
 extern s128 D_004F2750[];
 extern s128 D_004F2760[];
 
-void func_0015DCD8(s32 arg0, s32 arg1) {
-    s32 who = M2C_FIELD(arg1, s32 *, 0);
+void func_0015DCD8(s32 arg0, BossRed *self) {
+    s32 who = self->unk0;
 
-    switch (M2C_FIELD(arg1, u32 *, 8)) {
+    switch (M2C_FIELD((s32) self, u32 *, 8)) {
     case 0:
-        if (func_0013E230(arg1 + 0x780) == 0) {
-            M2C_FIELD(arg1, s32 *, 8)++;
+        if (func_0013E230((s32) self + 0x780) == 0) {
+            self->unk8++;
         }
-        if (M2C_FIELD(arg1, s32 *, 0xC)++ >= M2C_FIELD(arg1, s32 *, 0x54)) {
-            M2C_FIELD(arg1, s32 *, 8)++;
+        if (self->unkC++ >= self->lariatWait) {
+            self->unk8++;
         }
         break;
     case 1:
-        func_00139768(who);
-        func_00137CD0(who, M2C_FIELD(arg1, s128 *, 0x240), 1);
-        func_00281290(D_004F2680[0], func_00138B18(who, D_004F2690[0]));
-        func_00137AE0(who, M2C_FIELD(arg1, s32 *, 0x5EC));
-        func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6C8));
-        M2C_FIELD(arg1, s32 *, 8)++;
+        boss_turn_to_player(who);
+        boss_set_motion(who, self->unk240, 1);
+        effect_make(D_004F2680[0], name_table_value(who, D_004F2690[0]));
+        boss_sound_play(who, self->unk5EC);
+        sound_play(self->unk6C8);
+        self->unk8++;
         break;
     case 2:
-        if (func_00137DE8(who) == 0) {
-            func_00137CD0(who, M2C_FIELD(arg1, s128 *, 0x1F0), 1);
-            func_001610C0(arg1, 4.0f, 40.0f, 60.0f);
-            M2C_FIELD(arg1, s128 *, 0x770) = func_00160CC8(arg1, 150.0f);
-            if (vec_equal(M2C_FIELD(arg1, s128 *, 0x770), (s128) 0)) {
-                M2C_FIELD(arg1, s128 *, 0x770) = func_00160CC8(arg1, 200.0f);
+        if (boss_motion(who) == 0) {
+            boss_set_motion(who, self->unk1F0, 1);
+            func_001610C0((s32) self, 4.0f, 40.0f, 60.0f);
+            self->unk770.v = func_00160CC8((s32) self, 150.0f);
+            if (vec_equal(self->unk770.v, (s128) 0)) {
+                self->unk770.v = func_00160CC8((s32) self, 200.0f);
             }
-            M2C_FIELD(arg1, s32 *, 8)++;
+            self->unk8++;
         }
         break;
     case 3:
-        func_001397C8(who, M2C_FIELD(arg1, s128 *, 0x770), 4.0f);
-        if (func_00137E30(who, 0x1E) != 0) {
-            func_001610C0(arg1, 4.0f, 40.0f, 90.0f);
-            func_001398A8(who, M2C_FIELD(arg1, s128 *, 0x770), M2C_FIELD(arg1, f32 *, 0x1C), 1);
-            func_00160F60(arg1);
-            func_00137AE0(who, M2C_FIELD(arg1, s32 *, 0x64C));
-            M2C_FIELD(arg1, s32 *, 8)++;
+        boss_turn_toward(who, self->unk770.v, 4.0f);
+        if (boss_motion_passed(who, 0x1E) != 0) {
+            func_001610C0((s32) self, 4.0f, 40.0f, 90.0f);
+            func_001398A8(who, self->unk770.v, self->runSpd, 1);
+            func_00160F60((s32) self);
+            boss_sound_play(who, self->unk64C);
+            self->unk8++;
         }
         break;
     case 4:
-        if (func_00137E30(who, 0xC) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6B0));
+        if (boss_motion_passed(who, 0xC) != 0) {
+            sound_play(self->unk6B0);
         }
-        if (func_00137E30(who, 0x1C) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6B0));
+        if (boss_motion_passed(who, 0x1C) != 0) {
+            sound_play(self->unk6B0);
         }
-        if (func_00137DE8(who) == 0) {
-            func_00137CD0(who, M2C_FIELD(arg1, s128 *, 0x200), -1);
+        if (boss_motion(who) == 0) {
+            boss_set_motion(who, self->unk200, -1);
         }
-        if (func_00138500(who, func_001399B0(who)) < 100.0f && func_00137E88(who, M2C_FIELD(arg1, s128 *, 0x250)) == 0) {
-            func_00137D28(who, M2C_FIELD(arg1, s128 *, 0x250), 1, 1.4f);
+        if (boss_distance_to(who, func_001399B0(who)) < 100.0f && boss_motion_is(who, self->unk250) == 0) {
+            func_00137D28(who, self->unk250, 1, 1.4f);
         }
         if (func_00139998(who) == 0) {
-            func_00139740(who, M2C_FIELD(arg1, s128 *, 0x770));
-            func_00139580(who, 180.0f);
-            func_00161790(M2C_FIELD(arg1, s32 *, 0x840), 0);
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x688));
-            func_001610C0(arg1, 4.0f, 20.0f, 40.0f);
-            M2C_FIELD(arg1, s32 *, 8)++;
+            boss_turn_to(who, self->unk770.v);
+            boss_turn(who, 180.0f);
+            func_00161790(self->unk840, 0);
+            sound_play(self->unk688);
+            func_001610C0((s32) self, 4.0f, 20.0f, 40.0f);
+            self->unk8++;
         }
         break;
     case 5:
-        if (func_00137DE8(who) == 0) {
+        if (boss_motion(who) == 0) {
             s128 dir;
 
-            func_00139740(who, M2C_FIELD(arg1, s128 *, 0x770));
-            func_00137CD0(who, M2C_FIELD(arg1, s128 *, 0x260), 1);
-            M2C_FIELD(arg1, f32 *, 0x734) = M2C_FIELD(arg1, f32 *, 0x58);
-            M2C_FIELD(arg1, s32 *, 0x738) = M2C_FIELD(arg1, s32 *, 0x60);
-            dir = vec_normalize(vec_with_y(func_00138468(who), 10.0f));
+            boss_turn_to(who, self->unk770.v);
+            boss_set_motion(who, self->unk260, 1);
+            self->unk734 = self->lariatSpd;
+            self->unk738 = self->lariatTime;
+            dir = vec_normalize(vec_with_y(boss_direction(who), 10.0f));
             func_0013D420(who, D_004F26A0[0], D_004F26B0[0], D_004F26C0[0]);
             func_0013D420(who, D_004F26D0[0], D_004F26E0[0], D_004F26F0[0]);
             func_0013D688(who, D_004F2700[0], dir);
             func_0013D688(who, D_004F2710[0], dir);
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6CC));
-            func_001610C0(arg1, 4.0f, 40.0f, 40.0f);
-            M2C_FIELD(arg1, s32 *, 8)++;
+            sound_play(self->unk6CC);
+            func_001610C0((s32) self, 4.0f, 40.0f, 40.0f);
+            self->unk8++;
         }
         break;
     case 6:
-        if (func_00137E30(who, 0xC) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6B0));
+        if (boss_motion_passed(who, 0xC) != 0) {
+            sound_play(self->unk6B0);
         }
-        if (func_00137E30(who, 0x1A) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6B0));
+        if (boss_motion_passed(who, 0x1A) != 0) {
+            sound_play(self->unk6B0);
         }
-        if (func_00137E30(who, 0x26) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6B0));
+        if (boss_motion_passed(who, 0x26) != 0) {
+            sound_play(self->unk6B0);
         }
-        if (func_00137E30(who, 0x36) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x6B0));
+        if (boss_motion_passed(who, 0x36) != 0) {
+            sound_play(self->unk6B0);
         }
-        if (func_00137DE8(who) == 0) {
-            func_00137CD0(who, M2C_FIELD(arg1, s128 *, 0x270), -1);
+        if (boss_motion(who) == 0) {
+            boss_set_motion(who, self->unk270, -1);
         }
-        func_00139518(who, M2C_FIELD(arg1, f32 *, 0x734));
-        M2C_FIELD(arg1, f32 *, 0x734) -= M2C_FIELD(arg1, f32 *, 0x5C);
-        func_00161610(arg1);
-        if (!(D_003B20E4[0] & 7)) {
-            func_00281290(D_004F2720[0], func_001383B8(who));
+        func_00139518(who, self->unk734);
+        self->unk734 -= self->lariatBrk;
+        func_00161610((s32) self);
+        if (!((s32) D_003B20A0.frame & 7)) {
+            effect_make(D_004F2720[0], boss_place(who));
         }
-        if (func_001618D8(arg1) == 0 && func_0013A7F0(who, func_00138B18(who, D_004F2730[0]), M2C_FIELD(arg1, f32 *, 0x64)) != 0) {
-            M2C_FIELD(arg1, s32 *, 0x70C) = 1;
-            func_00281290(D_004F2740[0], vec_add(func_0017C778(), vec_set(0.0f, 13.9999991f, 0.0f, 1.0f)));
+        if (func_001618D8((s32) self) == 0 && func_0013A7F0(who, name_table_value(who, D_004F2730[0]), self->lariatColl) != 0) {
+            self->unk70C = 1;
+            effect_make(D_004F2740[0], vec_add(player_place(), vec_set(0.0f, 13.9999991f, 0.0f, 1.0f)));
         }
-        if (M2C_FIELD(arg1, f32 *, 0x734) <= 2.0f) {
-            func_00137CD0(who, M2C_FIELD(arg1, s128 *, 0x290), 1);
-            func_0013D548(who, D_004F2750[0]);
-            func_0013D548(who, D_004F2760[0]);
-            M2C_FIELD(arg1, s32 *, 8)++;
+        if (self->unk734 <= 2.0f) {
+            boss_set_motion(who, self->unk290, 1);
+            boss_effect_stop(who, D_004F2750[0]);
+            boss_effect_stop(who, D_004F2760[0]);
+            self->unk8++;
         }
         break;
     case 7:
-        func_00139518(who, M2C_FIELD(arg1, f32 *, 0x734));
-        M2C_FIELD(arg1, f32 *, 0x734) -= M2C_FIELD(arg1, f32 *, 0x5C);
-        if (M2C_FIELD(arg1, f32 *, 0x734) <= 0.0f) {
-            func_00161238(arg1);
-            M2C_FIELD(arg1, s32 *, 8)++;
+        func_00139518(who, self->unk734);
+        self->unk734 -= self->lariatBrk;
+        if (self->unk734 <= 0.0f) {
+            func_00161238((s32) self);
+            self->unk8++;
         }
         break;
     case 8:
-        if (func_00137DE8(who) == 0) {
-            func_001610C0(arg1, 1.0f, 20.0f, 20.0f);
-            func_0017CA68(arg1 + 4, 1);
+        if (boss_motion(who) == 0) {
+            func_001610C0((s32) self, 1.0f, 20.0f, 20.0f);
+            func_0017CA68((s32) self + 4, 1);
         }
         break;
     }

@@ -3,14 +3,13 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "pair64.h"
+#include "game.h"
 
 void func_0023F0E8(s32);
 void func_00241D78(s32, s128);
 void func_0026A918(s32, s32, s128);
 void func_0026AA20(s32, s128);
 s128 func_0026B370(s32);
-
-extern s8 D_003B216C[];
 
 /* matching device: all six halves are read before the first one is stored */
 static inline void store_three(Pair64 *a, Pair64 *b, Pair64 *c, s64 xa, s64 xb, s64 ya, s64 yb, s64 za, s64 zb) {
@@ -47,7 +46,7 @@ void func_0023F268(s32 arg0) {
         func_0026AA20((s32) &c_0, vec_set(200.0f, 200.0f, 200.0f, 128.0f));
         func_0026AA20((s32) &c_10, vec_set(70.0f, 70.0f, 70.0f, 128.0f));
         func_0026AA20((s32) &c_20, vec_set(70.0f, 70.0f, 70.0f, 128.0f));
-        if (D_003B216C[0] == 0) {
+        if (D_003B20A0.unkCC == 0) {
             func_0026AA20((s32) &c_20, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         }
         func_0026A918((s32) &c_0, 3, vec_set(1.3f, 1.1f, 0.0f, 0.0f));

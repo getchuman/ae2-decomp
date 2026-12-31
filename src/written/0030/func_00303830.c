@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00345B60(s32);
-s32 func_00345888(s128);
-void func_00345D00(s32);
+void arr_delete(s32);
+s32 arr_add(s128);
+void arr_unhide(s32);
 
 /* The names are guesses. */
 typedef struct {
@@ -35,7 +35,7 @@ extern s128 D_004D7620[], D_004D75E0[], D_004D7600[];
 #define RELEASE(handle)              \
     do {                             \
         if (handle >= 0) {           \
-            func_00345B60(handle);   \
+            arr_delete(handle);   \
             handle = -1;             \
         }                            \
     } while (0)
@@ -57,7 +57,7 @@ void func_00303830(s32 arg0, Menu *menu)
         if (i == 10) continue;
         offset = i << 5;
         if (choice->handle >= 0) {
-            func_00345B60(choice->handle);
+            arr_delete(choice->handle);
             choice->handle = -1;
         }
         if (!ENABLED(menu, offset)) continue;
@@ -70,8 +70,8 @@ void func_00303830(s32 arg0, Menu *menu)
             copy.words.unk4 = unused;
             name = choice->index;
             name -= 1;
-            choice->handle = func_00345888(*(s128 *) (name * 16 + (s32) copy.words.names));
-            func_00345D00(choice->handle);
+            choice->handle = arr_add(*(s128 *) (name * 16 + (s32) copy.words.names));
+            arr_unhide(choice->handle);
         }
         if (i == 1) continue;
         if (i == current) choice->weight += (1.0f - choice->weight) * 0.25f;
@@ -80,20 +80,20 @@ void func_00303830(s32 arg0, Menu *menu)
 
     RELEASE(MARK(menu, 0));
     if (current == 0) {
-        MARK(menu, 0) = func_00345888(D_004D7620[0]);
+        MARK(menu, 0) = arr_add(D_004D7620[0]);
     } else {
-        MARK(menu, 0) = func_00345888(D_004D7620[1]);
+        MARK(menu, 0) = arr_add(D_004D7620[1]);
     }
     RELEASE(MARK(menu, 1));
     if (current == 1) {
-        MARK(menu, 1) = func_00345888(D_004D75E0[0]);
+        MARK(menu, 1) = arr_add(D_004D75E0[0]);
     } else {
-        MARK(menu, 1) = func_00345888(D_004D75E0[1]);
+        MARK(menu, 1) = arr_add(D_004D75E0[1]);
     }
     RELEASE(MARK(menu, 2));
     if (current == 1) {
-        MARK(menu, 2) = func_00345888(D_004D7600[0]);
+        MARK(menu, 2) = arr_add(D_004D7600[0]);
     } else {
-        MARK(menu, 2) = func_00345888(D_004D7600[1]);
+        MARK(menu, 2) = arr_add(D_004D7600[1]);
     }
 }

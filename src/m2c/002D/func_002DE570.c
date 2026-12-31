@@ -1,15 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 
 void func_002DE570(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1) {
     f32 temp_f0;
     f32 temp_f20;
 
     temp_f20 = 1.5707963f;
-    M2C_FIELD(arg0, f32 *, 0x180) = func_001A2C40(M2C_FIELD(arg1, f32 *, 0x8C) + temp_f20);
-    temp_f0 = func_001A2C40((M2C_FIELD(arg1, f32 *, 0x8C) + temp_f20) - temp_f20);
+    M2C_FIELD(arg0, f32 *, 0x180) = float_cos(M2C_FIELD(arg1, f32 *, 0x8C) + temp_f20);
+    temp_f0 = float_cos((M2C_FIELD(arg1, f32 *, 0x8C) + temp_f20) - temp_f20);
     M2C_FIELD(arg0, f32 *, 0x98) = fparg0;
     M2C_FIELD(arg0, f32 *, 0x188) = temp_f0;
     M2C_FIELD(arg0, s32 *, 0x1E4) = 0;

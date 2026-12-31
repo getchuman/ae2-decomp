@@ -1,16 +1,16 @@
 #include "common.h"
 
-void func_0019C0F0(void);
-void func_0019C1A8(s128);
+void common_pack_load(void);
+void player_pack_load(s128);
 extern s128 D_00500F70[];
 extern s128 D_00500F80[];
 extern s128 D_00500F90[];
 extern s128 D_00500FA0[];
 
 void func_001BE118(void) {
-    func_0019C0F0();
-    func_0019C1A8(D_00500F70[0]);
-    func_0019C1A8(D_00500F80[0]);
-    func_0019C1A8(D_00500F90[0]);
-    func_0019C1A8(D_00500FA0[0]);
+    common_pack_load();
+    player_pack_load(D_00500F70[0]);
+    player_pack_load(D_00500F80[0]);
+    player_pack_load(D_00500F90[0]);
+    player_pack_load(D_00500FA0[0]);
 }

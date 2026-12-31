@@ -4,8 +4,8 @@
 
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 
 extern M2C_UNK D_00535EC8[];
 
@@ -15,12 +15,12 @@ void func_0033E4F8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fpa
     s32 texture;
     Sprite *sprite;
 
-    texture = func_0034BE98((s32) (void *)D_00535EC8);
+    texture = texture_find_text((s32) (void *)D_00535EC8);
     brightness = 128.0f;
     if (arg2 == 0) {
         brightness = 60.0f;
     }
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 1;
     sprite->unkC = (s16) texture;

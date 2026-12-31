@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0022C318(s32, s32, void *, f32);
-void func_0022C4F8(void);
+void saru_radar_make(s32, s32, void *, f32);
+void saru_radar_send_close(void);
 extern M2C_UNK D_005E0A00[];
 
 void func_002FBBC8(void *arg0, void *arg1) {
     void *base_D_005E0A00;
     if (M2C_FIELD(arg0, s32 *, 0x720) & 7) {
-        func_0022C4F8();
+        saru_radar_send_close();
         return;
     }
     base_D_005E0A00 = D_005E0A00;
@@ -19,5 +19,5 @@ void func_002FBBC8(void *arg0, void *arg1) {
     M2C_FIELD(base_D_005E0A00, s32 *, 0x48) = (s32) M2C_FIELD(arg1, s32 *, 8);
     M2C_FIELD(base_D_005E0A00, s32 *, 0x4C) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
     M2C_FIELD(base_D_005E0A00, s32 *, 0x124) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
-    func_0022C318((s32) base_D_005E0A00, 1, 0, 1.0f);
+    saru_radar_make((s32) base_D_005E0A00, 1, 0, 1.0f);
 }

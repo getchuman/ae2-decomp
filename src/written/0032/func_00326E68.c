@@ -2,10 +2,10 @@
 #include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-#include "globals/D_003B20A0.h"
+#include "game.h"
 
-Sprite *func_0018A3F8(s32);
-s32 func_0034BE98(s32);
+Sprite *sprite_new(s32);
+s32 texture_find_text(s32);
 
 extern u8 D_00525218[];
 
@@ -33,17 +33,17 @@ void func_00326E68(s8 *text, s128 color, s32 layer, f32 startX, f32 y, f32 width
         } else {
             row = 2;
         }
-        sprite = func_0018A3F8(0);
+        sprite = sprite_new(0);
         sprite->unk4 = 1;
         sprite->unk8 = layer;
-        sprite->unkC = func_0034BE98((s32) D_00525218);
+        sprite->unkC = texture_find_text((s32) D_00525218);
         set_colors(sprite, color);
         sprite->unk80 = (s16) (column << 0xB);
         sprite->unk82 = (s16) (row << 0xB);
         sprite->unk84 = 0x800;
         sprite->unk86 = 0x800;
         ((VecUnion *) &sprite->unk10)->v = vec_set(x, y, 0.0f, 0.0f);
-        ((VecUnion *) &sprite->unk30)->v = vec_set(width / D_003B20A0.unkC4, height, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(width / D_003B20A0.width_ratio, height, 0.0f, 0.0f);
         ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
         x += width + spacing;
     }

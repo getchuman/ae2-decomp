@@ -6,10 +6,11 @@
 #include "float_minmax.h"
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
+#include "game.h"
+Sprite *sprite_new(s32);
 void func_001C0338(void);
 void func_001C05C0(void);
-s32 func_0034BE98(s32);
+s32 texture_find_text(s32);
 
 extern M2C_UNK D_00501190[];
 extern f32 D_00534F0C;
@@ -25,19 +26,19 @@ void func_001C0780(void) {
     f32 x, y;
     Sprite *sprite;
 
-    sprite = func_0018A3F8(0);
+    sprite = sprite_new(0);
     sprite->unk4 = 1;
     sprite->unk8 = 0;
-    sprite->unkC = func_0034BE98((s32) (void *) D_00501190);
+    sprite->unkC = texture_find_text((s32) (void *) D_00501190);
     set_colors(sprite, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
     VEC(sprite->unk50) = vec_set(0.0f, 0.0f, 0.0f, 0.0f);
     sprite->unk80 = 0;
     sprite->unk82 = 0;
     sprite->unk84 = 0x3FF0;
     sprite->unk86 = 0x3FF0;
-    VEC(sprite->unk10) = vec_set((D_00534F0C - width) * D_003B20A0.unkC4, D_00534F10 - height, 0.0f, 0.0f);
+    VEC(sprite->unk10) = vec_set((D_00534F0C - width) * D_003B20A0.width_ratio, D_00534F10 - height, 0.0f, 0.0f);
     VEC(sprite->unk30) = vec_set(width * 8.0f, height * 8.0f, 0.0f, 0.0f);
-    if (!(D_003B20A0.unk64 & 0x8000)) {
+    if (!(D_003B20A0.pause & 0x8000)) {
         x = D_00534F0C - 0.0005f;
         D_00534F0C = float_mod(x, width);
         y = D_00534F10 + 0.002f;

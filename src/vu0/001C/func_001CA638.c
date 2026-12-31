@@ -4,7 +4,7 @@
 
 #include "matrix_stack.h"
 #include "sprite.h"
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 void func_00192068(s32);
 
 extern M2C_UNK D_003ED470[];
@@ -18,7 +18,7 @@ void func_001CA638(s32 arg0) {
 
     row = M2C_MEMBER((void *)D_003ED470, void **, 0);
     func_00192068(2);
-    temp_v0 = func_0018A3F8(0);
+    temp_v0 = sprite_new(0);
     temp_v0->unk4 = 1;
     temp_v0->unk8 = 0x200;
     temp_v0->unkC = -1;
@@ -31,7 +31,7 @@ void func_001CA638(s32 arg0) {
         var_f20 = 0.0f;
     }
     for (var_s3 = 0; var_s3 < 32; var_s3++) {
-        temp_v0 = func_0018A3F8(0);
+        temp_v0 = sprite_new(0);
         temp_v0->unk4 = 1;
         temp_v0->unk8 = 0x201;
         temp_v0->unkC = -1;

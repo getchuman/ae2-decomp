@@ -2,13 +2,13 @@
 #include "m2c_macros.h"
 
 void func_00198568(void);
-void func_001A0C10(s32, s32, s32, s32);
-s32 func_001A39B8(s32, s32, s32);
-void func_001B82B8(s32);
-s32 func_001B8390(s32, s32, s32);
-s32 func_001B83F8(s32);
-void func_001B8488(s32);
-void func_0024A138(s32);
+void background_color_set(s32, s32, s32, s32);
+s32 heap_alloc_end(s32, s32, s32);
+void channel_close(s32);
+s32 channel_play(s32, s32, s32);
+s32 channel_start(s32);
+void channel_stop(s32);
+void window_clear(s32);
 void func_002EE560(void);
 void func_002F9218(s32);
 void func_00326A40(void);
@@ -31,8 +31,8 @@ void func_002EE9B8(void) {
     s32 var_s1;
     s32 var_s2;
     s32 var_v0;
-    func_001A0C10(0, 0, 0, 0);
-    var_s1 = func_001A39B8(0x140, (s32) (void *)D_00521990, D_00534618);
+    background_color_set(0, 0, 0, 0);
+    var_s1 = heap_alloc_end(0x140, (s32) (void *)D_00521990, D_00534618);
     M2C_MEMBER(var_s1, s32 *, 0x100) = 0;
     var_s0 = var_s1 + 0x90;
     M2C_MEMBER(D_00535A80, s32 *, 0x94) = var_s1;
@@ -42,17 +42,17 @@ void func_002EE9B8(void) {
     M2C_MEMBER(var_s1, s32 *, 0x11C) = 0;
     var_a0 = var_s0;
     for (var_s2 = 0; var_s2 < 6; var_s2++) {
-        func_0024A138(var_a0);
+        window_clear(var_a0);
         var_s0 += 0x10;
         var_a0 = var_s0;
     }
     func_002EE560();
     func_00334BD8(var_s1, D_00534618);
     func_00334C00(var_s1, (s32) (void *)D_005219A0, 7);
-    func_001B8488(1);
-    func_001B82B8(1);
-    func_001B8390(1, 0x24, 1);
-    func_001B83F8(1);
+    channel_stop(1);
+    channel_close(1);
+    channel_play(1, 0x24, 1);
+    channel_start(1);
     temp_v0 = M2C_MEMBER(D_00535A80, s32 *, 0xA0);
     var_a0_2 = 0;
     if (temp_v0 != 1) {

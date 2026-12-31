@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001B83F8(s32);
+s32 channel_start(s32);
 void func_0020C308(s32, s32);
 void func_00222038(s32, s32, s32, s32);
 void func_00222BC8(s32, s32);
@@ -12,7 +12,7 @@ extern M2C_UNK D_003EE4F0[];
 void func_00257580(s32 arg0) {
     s32 temp_v0;
 
-    func_001B83F8(0);
+    channel_start(0);
     func_00256BA0();
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x3D190) == 0;
     M2C_FIELD(arg0, s32 *, 0x3D170) = temp_v0;

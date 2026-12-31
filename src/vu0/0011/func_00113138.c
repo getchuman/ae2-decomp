@@ -12,48 +12,48 @@ static inline s32 next_state(s32 owner, s32 from) {
     s32 d;
     s128 v = M2C_FIELD(from, s128 *, 0x30);
 
-    a = func_00129D30(func_001FE5B0(), v);
-    d = func_00128458(func_001FE5B8(), M2C_FIELD(a, s128 *, 0x10));
-    func_001FE5C8(owner, a);
-    func_001FE5F0(owner, d);
+    a = monkey_settings_find(monkey_profiles(), v);
+    d = monkey_config_settings_find(monkey_configs(), M2C_FIELD(a, s128 *, 0x10));
+    monkey_set_profile(owner, a);
+    monkey_set_config(owner, d);
     return a;
 }
 
-s32 func_001B7A88(s32, s128, f32);
-s32 func_001FE5C0(s32) __attribute__((pure));
-s32 func_001FE678(s32) __attribute__((pure));
-s32 func_001FE690(s32) __attribute__((pure));
+s32 sound_play_at(s32, s128, f32);
+s32 monkey_get_profile(s32) __attribute__((pure));
+s32 monkey_model(s32) __attribute__((pure));
+s32 monkey_marks(s32) __attribute__((pure));
 s32 func_002087A8(s32);
-s32 func_00281290(s128, s128);
+s32 effect_make(s128, s128);
 void func_001E11F8(s128, s32);
-void func_001FE600(s32, s32);
-void func_00272058(f32, f32, f32, s32);
+void monkey_set_flags(s32, s32);
+void camera_shake(f32, f32, f32, s32);
 
 #include "script_stack.h"
 
 extern s128 D_004E6760[];
-s32 func_001FEE50(s32) __attribute__((pure));
+s32 monkey_task_owner(s32) __attribute__((pure));
 s32 func_001FEE58(s32) __attribute__((pure));
-s32 func_001FF128(s32);
+s32 monkey_task_hit(s32);
 
 s32 func_00113138(s32 arg0) {
     s32 state;
     s128 pos;
 
-    state = func_001FE5C0(arg0);
-    pos = mat_apply((void *) func_002087A8(M2C_FIELD(func_001FE690(arg0), s32 *, 8)), vec_unit_w());
+    state = monkey_get_profile(arg0);
+    pos = mat_apply((void *) func_002087A8(M2C_FIELD(monkey_marks(arg0), s32 *, 8)), vec_unit_w());
     func_001E11F8(pos, (s32) D_004E6770);
-    func_00272058(1.0f, 12.0f, 0.7f, 0x28);
-    func_00281290(D_004E67B0[0], pos);
-    func_001B7A88(0x2404, pos, 3.0f);
+    camera_shake(1.0f, 12.0f, 0.7f, 0x28);
+    effect_make(D_004E67B0[0], pos);
+    sound_play_at(0x2404, pos, 3.0f);
     state = next_state(arg0, state);
     state = next_state(arg0, state);
-    func_001E0140(func_001FE678(arg0), state, 0);
-    func_001FE600(arg0, 0);
+    func_001E0140(monkey_model(arg0), state, 0);
+    monkey_set_flags(arg0, 0);
     return state;
 }
 
-s32 func_001141D0(s32 arg0) {
+s32 monkey_skier_trace_on_hit(s32 arg0) {
     s32 owner;
     s32 work;
     s32 c;
@@ -62,10 +62,10 @@ s32 func_001141D0(s32 arg0) {
     s32 move;
     s128 v;
 
-    owner = func_001FEE50(arg0);
+    owner = monkey_task_owner(arg0);
     work = func_001FEE58(arg0);
-    c = func_001FE5C0(owner);
-    state = func_001FF128(arg0);
+    c = monkey_get_profile(owner);
+    state = monkey_task_hit(arg0);
     cmd = low_word(script_arg(2));
     if (state == 5 && cmd != 8) {
         move = cmd != 0x15 && cmd != 0x17;
@@ -84,10 +84,10 @@ s32 func_001141D0(s32 arg0) {
 }
 
 s32 func_001E4548(s32, f32);
-s32 func_001FE670(s32);
-s128 func_002C3370(void);
+s32 monkey_vital(s32);
+s128 player_center(void);
 
-s32 func_00114F08(s32 arg0) {
+s32 monkey_base_skier_on_hit(s32 arg0) {
     f32 distance;
     s128 pos;
     s32 work;
@@ -100,10 +100,10 @@ s32 func_00114F08(s32 arg0) {
     s32 move;
     s32 flags;
 
-    owner = func_001FEE50(arg0);
+    owner = monkey_task_owner(arg0);
     work = func_001FEE58(arg0);
-    current = func_001FE5C0(owner);
-    state = func_001FF128(arg0);
+    current = monkey_get_profile(owner);
+    state = monkey_task_hit(arg0);
     if (state == 5) {
         move = 0;
         cmd = low_word(script_arg(2));
@@ -124,9 +124,9 @@ s32 func_00114F08(s32 arg0) {
                     flags = 2;
                     if ((u32) (action - 3) >= 2U) {
                         if (action == 1) {
-                            pos = func_002C3370();
-                            distance = low_float(vec_distance_xz(pos, mat_apply((void *) func_002087A8(M2C_FIELD(func_001FE690(owner), s32 *, 0)), vec_unit_w())));
-                            result = func_001E4548(func_001FE670(owner), distance);
+                            pos = player_center();
+                            distance = low_float(vec_distance_xz(pos, mat_apply((void *) func_002087A8(M2C_FIELD(monkey_marks(owner), s32 *, 0)), vec_unit_w())));
+                            result = func_001E4548(monkey_vital(owner), distance);
                             flags = 0xC;
                             if (result != 2) {
                                 flags = (result == 1) ? 4 : 2;

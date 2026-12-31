@@ -1,4 +1,5 @@
 #include "stage_entry.h"
+#include "game.h"
 
 extern char D_005223F0[];
 extern ScriptValue D_00522400;
@@ -36,10 +37,10 @@ void func_002FB3F8(StageRecordOwner *arg0, StageRecord *arg1, s32 number) {
     arg1->number = number;
     i = 0;
     do {
-        func_00394048(name, D_005223F0, i + 1);
-        list = func_0019F030(func_00192D80(func_0019E8B0(D_003B20A0.unk7C), func_001A41B0(name)));
-        func_0019F300(list, D_00522400.q, D_00522410.q);
-        while (func_0019F340() == 0) {
+        sprintf(name, D_005223F0, i + 1);
+        list = settings_open(pack_file_data(map_pack_name(D_003B20A0.map), name_from_text(name)));
+        settings_select(list, D_00522400.q, D_00522410.q);
+        while (settings_next() == 0) {
             if (low_word(setting_or_minus_one(D_00522420.q)) == number) {
                 arg1->unk8 = low_word(setting_or_zero(D_00522430.q));
                 arg1->unkC = low_word(setting_or_zero(D_00522440.q));
@@ -48,8 +49,8 @@ void func_002FB3F8(StageRecordOwner *arg0, StageRecord *arg1, s32 number) {
                 arg1->unk40 = setting_or_zero(D_00522470.q);
                 arg1->unk14 = low_word(setting_or_zero(D_00522480.q));
                 for (i = 0; i < 8; i++) {
-                    func_00394048(buffer, D_00535AD0, i);
-                    arg1->unk50[i] = setting_or_zero(func_001A41B0(buffer));
+                    sprintf(buffer, D_00535AD0, i);
+                    arg1->unk50[i] = setting_or_zero(name_from_text(buffer));
                 }
                 arg1->unkD0 = setting_or_zero(D_00522490.q);
                 arg1->unkE0 = setting_or_zero(D_005224A0.q);
@@ -61,8 +62,8 @@ void func_002FB3F8(StageRecordOwner *arg0, StageRecord *arg1, s32 number) {
                 break;
             }
         }
-        func_0019F408();
-        func_0019F088(list);
+        settings_deselect();
+        settings_close(list);
         i++;
     } while (i < 2 && found == 0);
     if (found == 0) {

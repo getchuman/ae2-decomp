@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001A0C10(s32, s32, s32, s32);
-s32 func_001A39B8(s32, s32, s32);
-void func_001B82B8(s32);
-s32 func_001B8390(s32, s32, s32);
-s32 func_001B83F8(s32);
-void func_001B8488(s32);
-void func_001C9D38(s32, s32, s128);
-void func_0024A138(s32);
+void background_color_set(s32, s32, s32, s32);
+s32 heap_alloc_end(s32, s32, s32);
+void channel_close(s32);
+s32 channel_play(s32, s32, s32);
+s32 channel_start(s32);
+void channel_stop(s32);
+void fade_start(s32, s32, s128);
+void window_clear(s32);
 void func_002EE560(void);
 void func_002F56F0(s32);
 void func_002F9218(s32);
@@ -35,8 +35,8 @@ void func_002EFAE8(void) {
     void *temp_v0;
     void *var_a0;
     void *var_s0;
-    func_001A0C10(0, 0, 0, 0);
-    temp_v0 = func_001A39B8(0x1D50, (s32) (void *)D_00521AF0, D_00534618);
+    background_color_set(0, 0, 0, 0);
+    temp_v0 = heap_alloc_end(0x1D50, (s32) (void *)D_00521AF0, D_00534618);
     M2C_MEMBER(temp_v0, s32 *, 0x1B4) = 0;
     var_s0 = temp_v0 + 0x120;
     M2C_MEMBER(D_00535A80, void **, 0x90) = temp_v0;
@@ -47,7 +47,7 @@ void func_002EFAE8(void) {
     M2C_MEMBER(temp_v0, s32 *, 0x1C8) = 0;
     var_a0 = var_s0;
     for (var_s1 = 0; var_s1 < 8; var_s1++) {
-        func_0024A138((s32) var_a0);
+        window_clear((s32) var_a0);
         var_s0 += 0x10;
         var_a0 = var_s0;
     }
@@ -58,7 +58,7 @@ void func_002EFAE8(void) {
     }
     goto block_7;
 block_4:
-    func_001C9D38(1, 8, 0);
+    fade_start(1, 8, 0);
     M2C_MEMBER(temp_v0, s32 *, 0x1D4) = 0;
     func_00337BE0(M2C_MEMBER((void *)D_00521B00, s128 *, 0), 1);
     func_00337BE0(M2C_MEMBER((void *)D_00521B10, s128 *, 0), 0);
@@ -72,7 +72,7 @@ block_7:
     }
     goto block_11;
 block_9:
-    func_001C9D38(1, 8, 0);
+    fade_start(1, 8, 0);
     M2C_MEMBER(temp_v0, s32 *, 0x1D4) = 0;
     func_00337BE0(M2C_MEMBER((void *)D_00521B20, s128 *, 0), 1);
     func_00337BE0(M2C_MEMBER((void *)D_00521B30, s128 *, 0), 0);
@@ -95,10 +95,10 @@ block_12:
     func_00334BD8((s32) temp_s1, D_00534618);
     func_00334C00((s32) temp_s1, (s32) (void *)D_00521B90, 1);
     func_002F56F0((s32) temp_v0);
-    func_001B8488(1);
-    func_001B82B8(1);
-    func_001B8390(1, 0x34, 1);
-    func_001B83F8(1);
+    channel_stop(1);
+    channel_close(1);
+    channel_play(1, 0x34, 1);
+    channel_start(1);
     M2C_MEMBER(temp_v0, s32 *, 0x1C10) = 0;
     M2C_MEMBER(temp_v0, s32 *, 0x1CC) = -1;
     M2C_MEMBER(temp_v0, s32 *, 0x1D0) = -1;

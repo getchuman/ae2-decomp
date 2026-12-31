@@ -4,12 +4,12 @@
 #include "matrix_stack.h"
 #include "sprite.h"
 #include "handle.h"
-Sprite *func_0018A3F8(s32);
+Sprite *sprite_new(s32);
 f32 func_001BD340(s32);
 f32 func_001BD498(s32, s32);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
-void func_0026CB58(s32, f32);
-s32 func_0034BE98(s32);
+void timer_window_set_time(s32, f32);
+s32 texture_find_text(s32);
 
 extern M2C_UNK D_00500EC0[];
 
@@ -25,11 +25,11 @@ void func_001BD828(HandleWide arg0, s32 arg1, s32 arg2) {
             var_f20 = temp_f0;
         }
     }
-    func_0026CB58((s32) &arg0, var_f20);
-    temp_v0 = func_0018A3F8(0);
+    timer_window_set_time((s32) &arg0, var_f20);
+    temp_v0 = sprite_new(0);
     temp_v0->unk4 = 1;
     temp_v0->unk8 = 5;
-    temp_v0->unkC = func_0034BE98((s32) (void *)D_00500EC0);
+    temp_v0->unkC = texture_find_text((s32) (void *)D_00500EC0);
     temp_v0->unk70 = 0x44;
     temp_v0->unk80 = 0x1800;
     temp_v0->unk82 = 0xC00;

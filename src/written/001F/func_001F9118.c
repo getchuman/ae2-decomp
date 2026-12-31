@@ -27,25 +27,25 @@ typedef struct {
     Trail *trail;
 } Shot;
 
-void func_001923B0(Trail *, s128);
+void effect_cont_set_place(Trail *, s128);
 void func_001923C0(Trail *, s128);
-s32 func_001B7A88(s32, s128, f32);
-s32 func_001B7E98(s128);
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
+s32 sound_play_at(s32, s128, f32);
+s32 sound_find(s128);
+s32 map_hit_line(s128, s128, s128 *, s128 *, s32, s64);
 void func_001F8C58(Shot *);
-s32 func_002812C0(s128, s128, s128, f32);
+s32 effect_make_turned(s128, s128, s128, f32);
 
 static inline void effect(s128 dir, s128 at, s128 name) {
     if (vec_is_nonzero(name)) {
-        func_002812C0(name, at, dir, 1.0f);
+        effect_make_turned(name, at, dir, 1.0f);
     }
 }
 
 static inline void sound(s128 at, s128 name) {
-    s32 id = func_001B7E98(name);
+    s32 id = sound_find(name);
 
     if (id >= 0) {
-        func_001B7A88(id, at, 1.0f);
+        sound_play_at(id, at, 1.0f);
     }
 }
 
@@ -66,7 +66,7 @@ s32 func_001F9118(void *unused, Shot *shot) {
     shot->pos = vec_add(shot->pos, shot->speed);
     shot->speed = vec_add(shot->speed, shot->gain);
     shot->dir = vec_normalize(shot->speed);
-    result = func_001D3CE0(shot->old, shot->pos, &point, &normal, 3, 0);
+    result = map_hit_line(shot->old, shot->pos, &point, &normal, 3, 0);
     if (result == 2) {
         shot->speed = vec_add(shot->speed, vec_scale(normal, -2.0f * vec_x(vec_dot(normal, shot->speed))));
         shot->speed = vec_scale(shot->speed, params->bounce);
@@ -83,7 +83,7 @@ s32 func_001F9118(void *unused, Shot *shot) {
         shot->life = 0;
         shot->pos = shot->old;
     }
-    func_001923B0(shot->trail, shot->pos);
+    effect_cont_set_place(shot->trail, shot->pos);
     func_001923C0(shot->trail, vec_negate(shot->dir));
     mat_mul(shot->turn, shot->turn, shot->spin);
     shot->frame += 1.0f;

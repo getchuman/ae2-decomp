@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001C85F8(s32);
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
+s32 packet_call(s32);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
 extern M2C_UNK D_003DD4C0[];
 extern M2C_UNK D_003DD5D0[];
 extern M2C_UNK D_003DD630[];
@@ -27,8 +27,8 @@ void func_0034FCD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v0_8;
     void *temp_v0_9;
 
-    func_001C85F8((s32) (void *)D_003DD660);
-    temp_v0 = func_001C87E8(0x11);
+    packet_call((s32) (void *)D_003DD660);
+    temp_v0 = packet_open_direct(0x11);
     M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x1000000000000006LL;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 0xE;
     temp_v0 += 0x10;
@@ -73,8 +73,8 @@ void func_0034FCD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0 += 0x10;
     M2C_FIELD(temp_v0, s64 *, 0x0) = 0;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 0x3F;
-    func_001C8658((s32) (temp_v0 + 0x10), 1);
-    func_001C85F8((s32) (void *)D_003DD4C0);
-    func_001C85F8((s32) (void *)D_003DD630);
-    func_001C85F8((s32) ((void *)D_003DD5D0 + ((D_00534734 & 1) * 0x30)));
+    packet_close((s32) (temp_v0 + 0x10), 1);
+    packet_call((s32) (void *)D_003DD4C0);
+    packet_call((s32) (void *)D_003DD630);
+    packet_call((s32) ((void *)D_003DD5D0 + ((D_00534734 & 1) * 0x30)));
 }

@@ -5,11 +5,11 @@
 
 s128 func_001E32E8(s32);
 s32 func_001E32F0(s32);
-s32 func_001FE660(s32);
-s32 *func_001FE690(s32);
+s32 monkey_sensor(s32);
+s32 *monkey_marks(s32);
 s128 *func_002087A8(s32);
-s32 func_002C3208(void);
-s128 func_002C3370(void);
+s32 player_first(void);
+s128 player_center(void);
 
 static inline f32 length_of(s128 v) {
     VecUnion r;
@@ -23,8 +23,8 @@ static inline s128 target_of(s32 self) {
     s32 other = func_001E32F0(self);
 
     if (other != 0 && ((s32 *)other)[15] != 0) {
-        if (other == func_002C3208()) {
-            return func_002C3370();
+        if (other == player_first()) {
+            return player_center();
         }
         return ((s128 *)other)[1];
     }
@@ -33,8 +33,8 @@ static inline s128 target_of(s32 self) {
 
 /* The direction and the end of a shot. The names are guesses. */
 void func_001E3788(s32 actor, s128 *end, s128 *way, s128 *turn) {
-    s128 origin = mat_apply(func_002087A8(*func_001FE690(actor)), vec_unit_w());
-    s32 self = func_001FE660(actor);
+    s128 origin = mat_apply(func_002087A8(*monkey_marks(actor)), vec_unit_w());
+    s32 self = monkey_sensor(actor);
     s128 target;
     s128 delta;
     s128 direction;

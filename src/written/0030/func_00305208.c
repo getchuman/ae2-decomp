@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-s32 func_002C3208(void);
+s32 player_first(void);
 s128 func_00335FB0(s32);
 
 
@@ -37,7 +37,7 @@ s32 func_00305208(s128 arg0) {
     if (status != 0.0f) {
         goto outside;
     }
-    actor = func_002C3208();
+    actor = player_first();
     if (actor == 0) {
         goto outside;
     }

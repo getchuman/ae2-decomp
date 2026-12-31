@@ -53,7 +53,7 @@ typedef struct {
 
 f32 func_0031B9D8(s32, s32);
 s32 func_0032CEE8(s32, s32, s32, s32, s32, s32);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 extern Pad D_003E01C0[];
 /* The ball, then the men of both teams */
 extern void *D_004D9EC8[];
@@ -76,7 +76,7 @@ s32 func_002E9F38(s32 team, Player *player, s32 unused, Input *input) {
                 Place *place = &((Man *) D_004D9EC8[i])->place;
 
                 if (i != player->id && place->kind != 5) {
-                    f32 turn = func_00336210(angle - func_0031B9D8(place->id, player->id));
+                    f32 turn = angle_wrap_turn(angle - func_0031B9D8(place->id, player->id));
 
                     if (turn > 5.890486f || turn <= 0.392699063f) {
                         s32 distance = func_0032CEE8(player->id, place->id, 0, player->unk8, 0, 0);

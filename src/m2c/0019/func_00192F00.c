@@ -1,18 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001A0490(s32, s32, s32);
-void func_001C8658(s32, s32);
-s32 func_001C87E8(s32);
-s32 func_0034C858(s32, s32);
+s32 gs_pages(s32, s32, s32);
+void packet_close(s32, s32);
+s32 packet_open_direct(s32);
+s32 gs_memory_take_locked(s32, s32);
 extern s32 D_00534628;
 
 void func_00192F00(void) {
     s32 temp_s6;
     void *temp_v0;
 
-    temp_s6 = func_0034C858(func_001A0490(0, 0x200, 0x1C0), 0x1003);
-    temp_v0 = func_001C87E8(0x13);
+    temp_s6 = gs_memory_take_locked(gs_pages(0, 0x200, 0x1C0), 0x1003);
+    temp_v0 = packet_open_direct(0x13);
     M2C_FIELD(temp_v0, s64 *, 0x0) = (s64) 0x100000000000800ALL;
     M2C_FIELD(temp_v0, s64 *, 0x8) = 0xE;
     M2C_FIELD(temp_v0, u64 *, 0x10) = (u32) (temp_s6 | 0x80000);
@@ -35,6 +35,6 @@ void func_00192F00(void) {
     M2C_FIELD(temp_v0, s64 *, 0x98) = 5;
     M2C_FIELD(temp_v0, s64 *, 0xa0) = 0x60;
     M2C_FIELD(temp_v0, s64 *, 0xa8) = 0x15;
-    func_001C8658((s32) (temp_v0 + 0xb0), 1);
+    packet_close((s32) (temp_v0 + 0xb0), 1);
     D_00534628 = temp_s6;
 }

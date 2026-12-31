@@ -4,6 +4,7 @@
 #include "mmi.h"
 #include "stage_entry.h"
 #include "vu0.h"
+#include "game.h"
 
 extern char D_005223F0[];
 extern ScriptValue D_00522570;
@@ -23,10 +24,10 @@ void func_002FB928(StageRecordOwner *arg0) {
 
     i = 0;
     do {
-        func_00394048(name, D_005223F0, i + 1);
-        list = func_0019F030(func_00192D80(func_0019E8B0(D_003B20A0.unk7C), func_001A41B0(name)));
-        func_0019F300(list, D_00522570.q, D_00522580.q);
-        while (func_0019F340() == 0) {
+        sprintf(name, D_005223F0, i + 1);
+        list = settings_open(pack_file_data(map_pack_name(D_003B20A0.map), name_from_text(name)));
+        settings_select(list, D_00522570.q, D_00522580.q);
+        while (settings_next() == 0) {
             if (low_word(setting_or_minus_one(D_00522590.q)) == record->number) {
                 record->unk110 = setting_or_zero(D_005225A0.q);
                 record->unk120 = setting_or_zero(D_005225B0.q);
@@ -36,8 +37,8 @@ void func_002FB928(StageRecordOwner *arg0) {
                 break;
             }
         }
-        func_0019F408();
-        func_0019F088(list);
+        settings_deselect();
+        settings_close(list);
         i++;
     } while (i < 2 && found == 0);
     if (found == 0) {

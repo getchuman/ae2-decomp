@@ -1,15 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-#include "globals/D_003B20A0.h"
+#include "game.h"
 #include "globals/D_0048E300.h"
 
-s128 func_001B79C0(s32);
-s32 func_0024B240(s32, s128, s32, s128);
+s128 sound_play(s32);
+s32 WinPostMsg(s32, s128, s32, s128);
 void func_0024F0A0(s32, s32, s32);
 s128 func_0024F5C8(s128);
 s32 func_0025D1C0(s128, f32);
-s32 func_002812C0(s128, s128, s128, f32);
+s32 effect_make_turned(s128, s128, s128, f32);
 
 extern s128 D_0051BA50;
 extern s128 D_0051BA60;
@@ -40,19 +40,19 @@ void func_0025CF60(s32 index) {
         return;
     }
     if (world->player[index].part[0].state == 0x72 && world->player[index].part[1].state == 0x72) {
-        if (M2C_FIELD(object, s32 *, 0) == 4 && (u32) (D_003B20A0.frame - world->frame) >= 6) {
-            func_002812C0(D_0051BA50, place.v, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
-            world->frame = D_003B20A0.frame;
-            func_0024B240(object + 0x30, D_0051BA60, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
+        if (M2C_FIELD(object, s32 *, 0) == 4 && (u32) ((s32) D_003B20A0.frame - world->frame) >= 6) {
+            effect_make_turned(D_0051BA50, place.v, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
+            world->frame = (s32) D_003B20A0.frame;
+            WinPostMsg(object + 0x30, D_0051BA60, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
             reverse(world, index, 0);
             reverse(world, index, 1);
         }
-    } else if (M2C_FIELD(object, s32 *, 0) == 2 && (u32) (D_003B20A0.frame - world->frame) >= 0xB) {
+    } else if (M2C_FIELD(object, s32 *, 0) == 2 && (u32) ((s32) D_003B20A0.frame - world->frame) >= 0xB) {
         func_0024F0A0((s32) &world->player[index].part[0], 0x72, 0);
         func_0024F0A0((s32) &world->player[index].part[1], 0x72, 0);
-        func_002812C0(D_0051BA70, place.v, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
-        func_001B79C0(0x1142);
-        func_0024B240(object + 0x30, D_0051BA80, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
-        world->frame = D_003B20A0.frame;
+        effect_make_turned(D_0051BA70, place.v, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
+        sound_play(0x1142);
+        WinPostMsg(object + 0x30, D_0051BA80, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
+        world->frame = (s32) D_003B20A0.frame;
     }
 }

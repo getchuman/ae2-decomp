@@ -3,17 +3,18 @@
 #include "mmi.h"
 #include "vu0.h"
 
-s128 func_0026FAD0(void);
-s128 func_0026FAF8(void);
-s32 func_001C8DF8(s32);
-void func_003665C8(void *);
-void func_0034D3E0(s32);
-s32 func_0034BE40(s128);
-s32 func_001C87E8(s32);
-void func_001C8658(s32, s32);
-s32 func_001C8570(void);
-f32 func_001A2C40(f32);
+s128 view_eye(void);
+s128 view_look(void);
+s32 vu1_program_use(s32);
+void vu1_send_projection(void *);
+void texture_use(s32);
+s32 texture_find(s128);
+s32 packet_open_direct(s32);
+void packet_close(s32, s32);
+s32 packet_open(void);
+f32 float_cos(f32);
 #include "gs_packet.h"
+#include "game.h"
 extern s32 D_003B2104[], D_003DD3C0[], D_00500E20[], D_2000[];
 extern f32 D_003DD270[];
 extern s32 D_00534EE0;
@@ -27,26 +28,26 @@ void func_001BBA50(void) {
     if (D_003B2104[0] == 0) {
         D_00534EEC++;
     }
-    a.v = func_0026FAD0();
-    b.v = func_0026FAF8();
+    a.v = view_eye();
+    b.v = view_look();
     pos.v = vec_add(a.v, vec_scale(vec_normalize(vec_sub(b.v, a.v)), 100.0f));
     org.v = vec_sub(pos.v, vec_set(200.0f, 200.0f, 200.0f, 0.0f));
     off.f[0] = ((f32) ((s32) pos.f[0] / 400 * 400) - pos.f[0] + 400.0f) * 0.0025f;
     off.f[1] = ((f32) ((s32) pos.f[1] / 400 * 400) - pos.f[1] + 400.0f) * 0.0025f;
     off.f[2] = ((f32) ((s32) pos.f[2] / 400 * 400) - pos.f[2] + 400.0f) * 0.0025f;
-    func_001C8DF8(0x110007);
-    func_003665C8(D_003DD3C0);
-    func_0034D3E0(func_0034BE40(*(s128 *) D_00500E20));
-    p = (GsEntry *) func_001C87E8(0x13);
+    vu1_program_use(0x110007);
+    vu1_send_projection(D_003DD3C0);
+    texture_use(texture_find(*(s128 *) D_00500E20));
+    p = (GsEntry *) packet_open_direct(0x13);
     p->l[0] = 0x1000000000008001LL;
     p->l[1] = 0xE;
     p++;
     p->l[0] = 0x51001;
     p->l[1] = 0x47;
     p++;
-    func_001C8658((s32) p, 1);
+    packet_close((s32) p, 1);
     for (i = 0; i < 4; i++) {
-        p = (GsEntry *) func_001C8570();
+        p = (GsEntry *) packet_open();
         p[-1].h[0] = 0xA;
         p[-1].b[3] = 0x10;
         p[-1].b[11] = 0x11;
@@ -55,8 +56,8 @@ void func_001BBA50(void) {
         p[1].q = vec_set(400.0f, 400.0f, 400.0f, 1.0f);
         p[2].q = off.v;
         p[2].f[1] -= (f32) (0x7D0 - D_00534EEC % 0x7D0) * 0.0005f;
-        p[2].f[0] += (func_001A2C40((f32) ((i * 30 + D_00534EEC) % 120) * 0.05235986f - 1.5707963f) + 1.0f) * 0.0025f;
-        p[2].f[2] += (func_001A2C40((f32) ((i * 30 + D_00534EEC) % 120) * 0.05235986f) + 1.0f) * 0.0025f;
+        p[2].f[0] += (float_cos((f32) ((i * 30 + D_00534EEC) % 120) * 0.05235986f - 1.5707963f) + 1.0f) * 0.0025f;
+        p[2].f[2] += (float_cos((f32) ((i * 30 + D_00534EEC) % 120) * 0.05235986f) + 1.0f) * 0.0025f;
         if (p[2].f[0] > 1.0f) p[2].f[0] -= 1.0f;
         if (p[2].f[1] > 1.0f) p[2].f[1] -= 1.0f;
         if (p[2].f[2] > 1.0f) p[2].f[2] -= 1.0f;
@@ -71,6 +72,6 @@ void func_001BBA50(void) {
         p[9].q = 0;
         p[9].b[11] = 0x14;
         p[9].h[4] = (u32) D_2000 >> 3;
-        func_001C8658((s32) (p + 10), 3);
+        packet_close((s32) (p + 10), 3);
     }
 }

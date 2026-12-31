@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "float_minmax.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 void func_00323C98(f32, f32, s128, s32);
 extern s32 D_00535A80;
 
@@ -30,7 +30,7 @@ void func_003239C8(s32 arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x270) != 0) {
         M2C_FIELD(arg0, f32 *, 0x268) = float_mod(M2C_FIELD(arg0, f32 *, 0x268) + 0.4f, 3.1415926f);
-        d = (s32) (func_001A2C40(M2C_FIELD(arg0, f32 *, 0x268) - 1.5707963f) * 40.0f);
+        d = (s32) (float_cos(M2C_FIELD(arg0, f32 *, 0x268) - 1.5707963f) * 40.0f);
     } else {
         d = 0;
     }

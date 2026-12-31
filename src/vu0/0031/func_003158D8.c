@@ -4,6 +4,7 @@
 #include "pair64.h"
 #include "script_stack.h"
 #include "vu0.h"
+#include "game.h"
 
 /* The names and types are guesses. */
 typedef struct {
@@ -149,17 +150,16 @@ extern Actor *D_004D9EC8[];
 extern Course *D_00535C38;
 extern Game *D_00535A80;
 
-void func_001C9178(void *, f32);
+void mat_turn_y(void *, f32);
 void func_00316070(Actor *, Draw *);
 void func_00316458(Actor *, Draw *);
 void func_00316460(Actor *, Draw *);
 s32 func_0031EE88(void);
-s32 func_00342D70(Draw *);
-s32 func_00342F38(s128);
-s32 func_00342F70(s32);
-MtxHalves *func_00343410(s32, s128);
-s32 func_003480D0(s128);
-extern s32 D_003B2104[];
+s32 motion_pose(Draw *);
+s32 motion_find(s128);
+s32 motion_length(s32);
+MtxHalves *motion_bone_matrix(s32, s128);
+s32 model_find(s128);
 extern VecUnion D_004D9E00[];
 extern s128 D_004D9E40[];
 extern VecUnion D_005244D0;
@@ -177,7 +177,7 @@ void func_003158D8(Actor *self, Draw *draw) {
     position = self->position;
     mat_translation(&place, &position);
     place.f[15] = 1.0f;
-    func_001C9178(&turn, -self->angle);
+    mat_turn_y(&turn, -self->angle);
     mat_set_scale(&scale, 1.0f);
     mat_mul(&draw->place, &place, &turn);
     mat_mul(&draw->place, &draw->place, &scale);
@@ -186,17 +186,17 @@ void func_003158D8(Actor *self, Draw *draw) {
     if (self->lastMotion != self->motion) {
         func_00316458(self, draw);
     }
-    draw->motion = func_00342F38(D_004D86E0[self->motion].name.v);
-    draw->model = func_003480D0(D_004D86E0[0].name.v);
+    draw->motion = motion_find(D_004D86E0[self->motion].name.v);
+    draw->model = model_find(D_004D86E0[0].name.v);
     draw->time = self->time;
     draw->flags = 7;
-    self->length = (f32) func_00342F70(draw->motion) - 1.0f;
+    self->length = (f32) motion_length(draw->motion) - 1.0f;
     if (self->lastMotion != self->motion && self->lastMotion == 1) {
         self->blendLeft = 3.0f;
         self->blendTime = self->time;
     }
     if (self->blendLeft > 0.0f) {
-        draw->lastMotion = func_00342F38(D_004D86E0[1].name.v);
+        draw->lastMotion = motion_find(D_004D86E0[1].name.v);
         draw->flags |= 8;
         draw->lastTime = self->blendTime;
         draw->blend = (3.0f - self->blendLeft) * 0.33333334f;
@@ -205,7 +205,7 @@ void func_003158D8(Actor *self, Draw *draw) {
             self->blendLeft = 0.0f;
         }
     }
-    if (D_003B2104[0] == 0 && !func_0031EE88() && D_00535A80->unkC0 != 10 && D_00535A80->unkC0 != 5 && D_00535A80->unkC0 != 9 &&
+    if (D_003B20A0.pause == 0 && !func_0031EE88() && D_00535A80->unkC0 != 10 && D_00535A80->unkC0 != 5 && D_00535A80->unkC0 != 9 &&
         D_00535A80->unkC0 != 8 && D_00535A80->unkC0 != 6) {
         self->time += self->speed;
         if (self->time >= self->length) {
@@ -241,25 +241,25 @@ void func_003158D8(Actor *self, Draw *draw) {
                 self->motion = self->queue[self->next - 1].motion;
                 self->speed = self->queue[self->next - 1].speed;
                 if (self->motion > 0) {
-                    self->length = (f32) func_00342F70(draw->motion) - 1.0f;
+                    self->length = (f32) motion_length(draw->motion) - 1.0f;
                 }
                 self->next++;
             }
         }
     }
-    func_00342D70(draw);
+    motion_pose(draw);
     self->unk220 = self->unk210.v;
-    point.halves = *func_00343410(draw->motion, D_004D9E00[self->shape->point].v);
+    point.halves = *motion_bone_matrix(draw->motion, D_004D9E00[self->shape->point].v);
     self->unk210.f[0] = point.f[12];
     self->unk210.f[1] = point.f[13];
     self->unk210.f[2] = point.f[14];
     self->unk290.v = self->unk280.v;
-    point.halves = *func_00343410(draw->motion, D_005244D0.v);
+    point.halves = *motion_bone_matrix(draw->motion, D_005244D0.v);
     self->unk280.v = vec_set(point.f[12], point.f[13], point.f[14], 1.0f);
     if (self->kind == 5) {
         if ((D_004D9EC8[5]->unkB4 & 0x200000) || (D_004D9EC8[10]->unkB4 & 0x200000)) {
             if (self->motion == 0x7E || self->motion == 0x80 || self->motion == 0x7F || self->motion == 0x88) {
-                point.halves = *func_00343410(draw->motion, D_005244E0);
+                point.halves = *motion_bone_matrix(draw->motion, D_005244E0);
                 point.row[3] = mat_apply(&point, D_004D9E40[D_00535C38->mode]);
                 if (!(D_004D9EC8[0]->body->flags & 4)) {
                     self->unk370.v = point.row[3];
@@ -270,7 +270,7 @@ void func_003158D8(Actor *self, Draw *draw) {
         }
         for (i = 0; i < 2; i++) {
             self->trails[i].before.v = self->trails[i].now.v;
-            point.halves = *func_00343410(draw->motion, D_004D9E00[i + 2].v);
+            point.halves = *motion_bone_matrix(draw->motion, D_004D9E00[i + 2].v);
             self->trails[i].now.v = point.row[3];
         }
     }

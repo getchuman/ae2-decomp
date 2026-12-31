@@ -8,11 +8,11 @@ void func_00194508(s128, f32, f32);
 void func_001945A0(s128);
 void func_00194680(s128);
 void func_00194948(s128, s32);
-void func_001C9D38(s32, s32, s128);
+void fade_start(s32, s32, s128);
 s32 func_001C9FC0(void);
-s128 func_0020BE98(s128, s128, s128);
-void func_00238590(void *);
-s32 func_00249F10(s32);
+s128 dvt_send_read_value(s128, s128, s128);
+void window_close(void *);
+s32 window_exists(s32);
 s128 func_003022D0(s32, s32);
 void func_00302458(s32);
 s32 func_003028E8(s32);
@@ -48,8 +48,8 @@ s32 func_002D3260(s32 arg0) {
     menu = M2C_FIELD(object, void **, 0x734) + 0x330;
     zeros = ppacw(x, x);
     packed = ppacwn(zeros, half);
-    origin = func_0020BE98(M2C_FIELD((void *)D_005204D0, s128 *, 0), M2C_FIELD((void *)D_005204E0, s128 *, 0), packed);
-    scale = low_float(func_0020BE98(M2C_FIELD((void *)D_005204F0, s128 *, 0), M2C_FIELD((void *)D_00520500, s128 *, 0), vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
+    origin = dvt_send_read_value(M2C_FIELD((void *)D_005204D0, s128 *, 0), M2C_FIELD((void *)D_005204E0, s128 *, 0), packed);
+    scale = low_float(dvt_send_read_value(M2C_FIELD((void *)D_005204F0, s128 *, 0), M2C_FIELD((void *)D_00520500, s128 *, 0), vec_set(1.0f, 1.0f, 1.0f, 1.0f)));
     origin_x = low_float(origin);
     y = low_float(prot3w(origin));
     temp_v1 = M2C_FIELD(object, u32 *, 0x73C);
@@ -93,8 +93,8 @@ s32 func_002D3260(s32 arg0) {
         break;
     case 2:
         func_00302F18(object);
-        if (func_00249F10((s32) menu) != 0) {
-            func_00238590(menu);
+        if (window_exists((s32) menu) != 0) {
+            window_close(menu);
         }
         M2C_FIELD(object, u32 *, 0x73C) = 3U;
         break;
@@ -109,7 +109,7 @@ s32 func_002D3260(s32 arg0) {
         M2C_FIELD(object, u32 *, 0x73C) = 4U;
         break;
     case 4:
-        func_001C9D38(0xA, 0x46, (s128) 0);
+        fade_start(0xA, 0x46, (s128) 0);
         M2C_FIELD(object, s32 *, 0x980) = 1;
         func_0032F078((void *) (object + 0x3C0));
         M2C_FIELD(object, u32 *, 0x73C) = 5U;

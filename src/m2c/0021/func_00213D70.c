@@ -18,7 +18,7 @@ void func_002123E0(s32);
 void func_00212E70(s32);
 void func_00213178(s32);
 void func_00213938(s32);
-void func_00223480(s32, ...);
+void debug_printf(s32, ...);
 extern M2C_UNK D_00513E40[];
 
 void func_00213D70(s32 arg0) {
@@ -81,7 +81,7 @@ void func_00213D70(s32 arg0) {
         func_00211190(arg0);
         return;
     case 0x272A:
-        func_00223480((s32) (void *)D_00513E40);
+        debug_printf((s32) (void *)D_00513E40);
         return;
     }
 }

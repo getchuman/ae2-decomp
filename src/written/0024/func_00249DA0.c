@@ -27,11 +27,11 @@ typedef struct {
     KeyBits keys[0x800];
 } Table;
 
-s32 func_00221950(s32, s32);
+s32 menu_alloc(s32, s32);
 s32 func_002219B0(s32, s32);
-void func_00221A20(s32, s32);
+void memory_clear(s32, s32);
 void func_00249CC0(void);
-s32 func_0024A170(s128);
+s32 window_is_none(s128);
 
 extern u16 D_005355D8;
 extern const Name D_005355E0[];
@@ -46,7 +46,7 @@ Key func_00249DA0(s32 size, s32 arg1) {
         func_00249CC0();
         D_005355D8 = 1;
     }
-    while (!func_0024A170(table->keys[table->last].v)) {
+    while (!window_is_none(table->keys[table->last].v)) {
         if (++table->last >= table->count) {
             table->last = 1;
         }
@@ -63,10 +63,10 @@ Key func_00249DA0(s32 size, s32 arg1) {
             table->blocks[i] = func_002219B0(size, arg1);
             table->kinds[i] = kind;
         } else if (kind == 12) {
-            table->blocks[i] = func_00221950(size, arg1);
+            table->blocks[i] = menu_alloc(size, arg1);
             table->kinds[i] = kind;
         }
     }
-    func_00221A20(table->blocks[i], size);
+    memory_clear(table->blocks[i], size);
     return table->keys[i].key;
 }

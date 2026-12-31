@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 void func_00201BD8(s32, s32, s32, s32, s32);
-s32 func_002020C8(s32, s128, f32);
+s32 box_touches_ball(s32, s128, f32);
 
 extern M2C_UNK D_00512760[];
 
@@ -42,7 +42,7 @@ s32 func_001C5930(s32 area, s128 *places, s32 tries) {
     do {
         s128 at = vec_add(vec_add(vec_scale(axis_x, start_x + size_x * random_unit()), vec_scale(axis_z, start_z + size_z * random_unit())), offset);
 
-        if (func_002020C8(area, at, 0.0f) != 0) {
+        if (box_touches_ball(area, at, 0.0f) != 0) {
             places[count++] = at;
         }
         i++;

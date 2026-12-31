@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game.h"
 
 M2C_UNK func_0031EEA0(f32, f32);
 M2C_UNK func_003332F0(f32, f32, M2C_UNK, M2C_UNK);
-extern f32 D_003B2164[];
 
 void func_0031ED98(void *arg0) {
     s32 temp_v1;
@@ -17,7 +17,7 @@ void func_0031ED98(void *arg0) {
         if (M2C_FIELD(arg0, s32 *, 0x37B4) != 5) {
             return;
         }
-        func_0031EEA0(0.386f - (D_003B2164[0] * 0.156f), ((f32) M2C_FIELD(arg0, s32 *, 0x37B8) * 0.075f) + 0.44f);
+        func_0031EEA0(0.386f - (D_003B20A0.width_ratio * 0.156f), ((f32) M2C_FIELD(arg0, s32 *, 0x37B8) * 0.075f) + 0.44f);
         return;
     }
 }

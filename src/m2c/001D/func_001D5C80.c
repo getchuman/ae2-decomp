@@ -3,8 +3,8 @@
 
 void func_001AD330(s32, s128, s32, s32);
 s32 func_001D5A50(s32, s32, s32);
-s32 func_0028EE38(s32);
-s32 func_002C3208(void);
+s32 shot_find(s32);
+s32 player_first(void);
 extern s32 D_00536508;
 extern s32 D_0053650C;
 
@@ -20,8 +20,8 @@ void func_001D5C80(void) {
     void *temp_s1;
 
     var_s6 = 0;
-    var_s4 = func_002C3208();
-    var_s3 = func_0028EE38(6);
+    var_s4 = player_first();
+    var_s3 = shot_find(6);
     func_001AD330((s32) sp, 0, 0, 0);
     M2C_FIELD(sp, s32 *, 0x40) = 0xC;
     if (D_0053650C > 0) {

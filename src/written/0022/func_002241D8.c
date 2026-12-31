@@ -2,15 +2,15 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+#include "game.h"
 
-void func_00223480(s32, ...);
+void debug_printf(s32, ...);
 s32 func_00352280(s128);
 void func_00366288(s32, s32, s32, s32, s32);
 void func_00366390(s32);
 void func_003663F8(s64, s64);
 s32 func_00366488(s32, s32);
 
-extern s32 D_003B20E4[];
 extern M2C_UNK D_00516B20[];
 extern s32 D_00535348;
 extern M2C_UNK *D_0053534C;
@@ -25,9 +25,9 @@ void func_002241D8(void) {
     s32 count, remaining;
     s128 *out, *b, *c, *d;
 
-    if (D_00535350 != D_003B20E4[0]) {
-        D_00535350 = D_003B20E4[0];
-        func_00223480((s32)D_00516B20, D_00535348);
+    if (D_00535350 != (s32) D_003B20A0.frame) {
+        D_00535350 = (s32) D_003B20A0.frame;
+        debug_printf((s32)D_00516B20, D_00535348);
         mat_set_scale(identity, 1.0f);
         count = ((u32)entry - (u32)base) / 288U;
         entry = base;

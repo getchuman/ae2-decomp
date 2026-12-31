@@ -65,7 +65,7 @@ s32 func_002DF718(Fighter *, f32, s32);
 void func_002F9FF0(s32);
 void func_00315028(f32);
 Fighter *func_00317FB0(void);
-f32 func_00336210(f32);
+f32 angle_wrap_turn(f32);
 extern Fighter *D_004D9EC8[];
 extern Pair D_00535A18[];
 extern Round *D_00535C38;
@@ -114,7 +114,7 @@ void func_002DBC20(Fighter *self) {
                 power = speed * 0.33333334f;
             }
             delta.v = vec_sub(other->unk1B0.v, at.v);
-            angle = float_abs(func_00336210(other->unk8C - func_00336210(angle_zx(delta.f[0], delta.f[2]) - 1.5707963f)));
+            angle = float_abs(angle_wrap_turn(other->unk8C - angle_wrap_turn(angle_zx(delta.f[0], delta.f[2]) - 1.5707963f)));
             if (other->unk80[0xB] < speed && last == 0 && func_002DF718(other, angle, 0)) {
                 func_002DE4A8(self, &at.v, power, 0.0f);
                 other->unkB8 &= ~0x40;

@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
+#include "game.h"
 
 void func_00348C88(s32, s32, s32, s64);
 void func_00348FE8(s32);
 
-extern s32 D_003B2110[];
 extern M2C_UNK D_00526820[];
 extern s32 D_0053672C;
 
@@ -18,7 +18,7 @@ void func_00349080(s32 arg0, s32 arg1) {
     void *rule;
     s128 test;
 
-    if (D_003B2110[0]) return;
+    if (D_003B20A0.unk70) return;
     if (!arg1) {
         func_00348FE8(arg0);
         return;

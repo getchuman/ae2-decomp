@@ -2,13 +2,13 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-f32 func_001A2C40(f32);
+f32 float_cos(f32);
 s32 func_00224820(s128, s128, s32, s32, f32, s128, u16);
 void func_0033E4F8(s32, s32, s32, f32, f32, f32);
 
 #include "script_stack.h"
+#include "game.h"
 extern s32 D_00535EC4;
-
 
 s32 func_0033E2B0(s32 arg0, s32 arg1, s32 arg2) {
     f32 wave;
@@ -20,15 +20,14 @@ s32 func_0033E2B0(s32 arg0, s32 arg1, s32 arg2) {
     u32 phase;
     u32 fastPhase;
 
-
-    phase = (u32) D_003B20A0.unk44 % 360U;
+    phase = (u32) D_003B20A0.frame % 360U;
     temp_s3 = M2C_FIELD(arg2, s32 *, 0x3C0);
     var_f0 = (f32)phase;
-    wave = func_001A2C40((var_f0 * 3.1415926f * 0.0055555553f) - 1.5707963f);
-    fastPhase = (u32)(D_003B20A0.unk44 * 4) % 360U;
+    wave = float_cos((var_f0 * 3.1415926f * 0.0055555553f) - 1.5707963f);
+    fastPhase = (u32)(D_003B20A0.frame * 4) % 360U;
     var_f0_2 = (f32)fastPhase;
-    fastWave = func_001A2C40((var_f0_2 * 3.1415926f * 0.0055555553f) - 1.5707963f);
-    if (D_003B20A0.unk64 & 0x20) {
+    fastWave = float_cos((var_f0_2 * 3.1415926f * 0.0055555553f) - 1.5707963f);
+    if (D_003B20A0.pause & 0x20) {
         M2C_FIELD(arg2, s32 *, 0x3C8) = 1;
     }
     if (D_00535EC4 == 0) {

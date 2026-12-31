@@ -3,6 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "pair64.h"
+#include "game.h"
 
 void func_00222038(s32, s32, s32, s32);
 void func_00230640(s32, s32);
@@ -18,7 +19,6 @@ void func_00230358(s32, s32);
 void func_0022F6B0(s32);
 extern M2C_UNK D_00518640[];
 extern M2C_UNK D_00518650[];
-extern s32 D_003B20E4[];
 
 /* Inferred wrappers keep constants local to each call. */
 static inline void func_00222090_inline(s32 a0, s32 a1) {
@@ -78,7 +78,7 @@ void func_0022F9B8(s32 arg0) {
     zero = 0.0f;
     M2C_FIELD(arg0, VecUnion *, 0x7810).v = (M2C_FIELD(arg0, VecUnion *, 0x7820).v = vec_set(0.0f, 0.0f, 0.0f, 0.0f));
     M2C_FIELD(arg0, VecUnion *, 0x7830).v = (M2C_FIELD(arg0, VecUnion *, 0x7840).v = vec_set(0.0f, 0.0f, 0.0f, zero));
-    M2C_FIELD(arg0, s32 *, 0x7850) = D_003B20E4[0];
+    M2C_FIELD(arg0, s32 *, 0x7850) = (s32) D_003B20A0.frame;
     M2C_FIELD(arg0, s32 *, 0x786C) = 1;
     M2C_FIELD(arg0, f32 *, 0x7878) = (M2C_FIELD(arg0, f32 *, 0x7854) = 0.0f);
     M2C_FIELD(arg0, s32 *, 0x785C) = 0;

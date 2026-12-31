@@ -3,7 +3,7 @@
 
 extern s128 D_00518CE0;
 void func_0022E260(s32);
-void func_001AE568(s32);
+void pad_stop_vibration(s32);
 void func_0022F8B0(s32);
 void func_0024A6A8(s128);
 extern M2C_UNK D_00484280[];
@@ -17,8 +17,8 @@ void func_00235128(s32 arg0) {
     for (i = 0; i < 10; i++) {
         func_0022E260((s32) D_00484280 + i * 0x200);
     }
-    func_001AE568(0);
-    func_001AE568(1);
+    pad_stop_vibration(0);
+    pad_stop_vibration(1);
     func_0022F8B0((s32) (void *)D_0046D900);
     func_0022F8B0((s32) ((void *)D_0046D900 + 0x7880));
     if (D_0046D810[0] == 2) {
