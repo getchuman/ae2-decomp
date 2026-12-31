@@ -8,10 +8,10 @@ typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 #include "script_stack.h"
 void func_00184750(s32);
 void func_001847A0(s32);
-void func_00185FD0(s32, s32);
+s32 func_00185FD0(s32, s32);
 void func_00186108(s32);
 void func_00186158(s32, s32);
-void func_001C8260(s128, s32);
+s32 func_001C8260(s128, s32);
 void func_001DA8C0(s32, s32);
 s32 func_001DA978(s32);
 s32 func_002812C0(s128, s128, s128, f32);
@@ -30,9 +30,6 @@ typedef s128 (*MatrixReceiver)(s32, s32, s128);
 void func_00358280(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 matrix;
-    /* Matching device: keep the name pointer in v1 while passing the position. */
-    register s128 *name __asm__("$3");
-    s128 pos, zero;
     s32 target;
     s32 var_a1;
     void *receiver;
@@ -82,10 +79,7 @@ void func_00358280(s32 arg0, s32 arg1) {
             target = func_001DA978(M2C_FIELD(state, E32 *, 0x50));
             SCRIPT_RECEIVER(target)(target, 0x3F, (s128) 0);
             func_00185FD0(arg0, 0x183);
-            name = (s128 *) &D_00527640;
-            pos = M2C_FIELD(arg0, s128 *, 0x140);
-            zero = 0;
-            func_002812C0(*name, pos, zero, 4.0f);
+            func_002812C0(*(s128 *) &D_00527640, M2C_FIELD(arg0, s128 *, 0x140), 0, 4.0f);
             func_001847A0(arg0);
             func_00184750(arg0);
             func_00186108(arg0);

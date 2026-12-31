@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORBIDDEN_PATH = re.compile(r"^(asm/|assets/|build/|linker/|baserom/(?!README\.md$)|toolchain/(?!README\.md$))|"
                             r"(^|/)S[CL][UEP][SM]_\d{3}\.\d{2}$|\.(iso|bin|elf|o|a|exe|dll|s|S)$", re.I)
 # Assembly sources: only here, and written in instructions (which functions may have one: tools/compare_all.py).
-ASM_SOURCE = re.compile(r"^src/asm/\w+\.S$")
+ASM_SOURCE = re.compile(r"^src/asm/(game/)?\w+\.S$")
 ASM_DATA = re.compile(r"\.(byte|[248]byte|word|long|int|dword|quad|octa|incbin|ascii|asciz|string)\b")
 LOCAL_TEXT = re.compile(r"[A-Za-z]:[\\/]Users|/mnt/[a-z]/|/home/[a-z]+/|@(gmail|icloud|outlook|hotmail)\.",
                         re.I)

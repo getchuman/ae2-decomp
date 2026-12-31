@@ -1,7 +1,8 @@
 #include "common.h"
+#include "mmi.h"
 #include "m2c_macros.h"
 
-void func_002039B8(s32, s32, s32);
+s128 *func_002039B8(VecUnion *, s32, s32 *);
 
 void func_00203C68(s32 *arg0) {
     s128 names[64];
@@ -21,7 +22,7 @@ void func_00203C68(s32 *arg0) {
     n++;
     }
     if (n >= 2) {
-        func_002039B8((s32) names, n, (s32) x);
+        func_002039B8((VecUnion *) names, n, (s32 *) x);
     }
     for (i = 0; i < n; i++) {
     }

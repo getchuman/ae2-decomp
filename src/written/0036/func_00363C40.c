@@ -34,12 +34,8 @@ void func_00363C40(void *arg0, s32 arg1) {
     s128 angle;
     s128 firstName;
     s128 secondName;
-    s128 temp_a3_2;
-    s128 temp_a3_3;
-    s128 direction;
     s128 origin;
     s128 temp_v0_3;
-    register s128 zero __asm__("$3");
     s32 temp_a1_2;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -98,16 +94,12 @@ void func_00363C40(void *arg0, s32 arg1) {
         position = origin;
         M2C_FIELD(state, s32 *, 0x6C) = 0;
         M2C_FIELD(state, s32 *, 0x1C) = 0;
-        zero = (s128) 0;
-        temp_a3_2 = pcpyud(zero, zero);
         M2C_FIELD(state, E32 *, 0x64) = secondHandle;
         M2C_FIELD(state, E32 *, 0x68) = 0;
-        temp_a3_3 = pextlw(1.0f, temp_a3_2);
-        direction = pcpyld(prot3w(temp_a3_3), zero);
         M2C_FIELD(state, s128 *, 0x50) = script_arg_of(stack, 4);
         M2C_FIELD(state, volatile s32 *, 0x70) = 0;
         M2C_FIELD(state, volatile E32 *, 0x78) = 0;
-        temp_v0_4 = func_001DABD0(D_00528440, D_00528450, position, direction);
+        temp_v0_4 = func_001DABD0(D_00528440, D_00528450, position, vec_with_z(0, 1.0f));
     }
     M2C_FIELD(state, s32 *, 0x7C) = temp_v0_4;
     M2C_FIELD(func_001DA978(temp_v0_4), s32 *, 0x4C) = 0;

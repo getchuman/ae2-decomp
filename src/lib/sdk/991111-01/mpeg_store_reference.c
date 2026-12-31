@@ -47,8 +47,8 @@ static inline void writePort(u32 *port, u32 value)
 /* matching device: the DMA channel address is materialized only after QWC. */
 static inline void startChannel(u32 offset, u32 value)
 {
-    register u32 base __asm__("$2");
-    register u32 start __asm__("$3");
+    u32 base;
+    u32 start;
     __asm__ volatile("lui %0,0x1000" : "=r"(base) : : "memory");
     base |= offset;
     __asm__("" : "+r"(base));
@@ -66,7 +66,7 @@ void func_003761C0(Decoder *s, void *output, int blocks)
     waitForIpu();
     DIntr();
     {
-        register u32 physical __asm__("$2") = PHYSICAL(dest);
+        u32 physical = PHYSICAL(dest);
         REG32(0x1000b010) = physical;
     }
     REG32(0x1000b020) = qwc;
@@ -118,10 +118,10 @@ void _sceMpegCscStoreRefImage(Decoder *s, RefPicture *pic)
         {
             /* matching device: keep MADR, QWC and CHCR in separate registers and delay the CHCR
              * address load until the physical address has been stored. */
-            register u32 *qwc __asm__("$5") = (u32 *)0x1000b420;
-            register u32 *chcr __asm__("$3");
+            u32 *qwc = (u32 *)0x1000b420;
+            u32 *chcr;
             u32 *madr = (u32 *)0x1000b410;
-            register u32 address __asm__("$4") = PHYSICAL(pic->pixels);
+            u32 address = PHYSICAL(pic->pixels);
             register u32 size __asm__("$2");
             register u32 start __asm__("$4");
             __asm__("" : "+r"(madr));

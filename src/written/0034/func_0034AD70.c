@@ -1,22 +1,15 @@
 #include "mmi.h"
 
-/* Match the transfer of the w component to the FPU. */
-static inline f32 component_w(s128 v)
-{
-    register s128 lane __asm__("$2") = prot3w(pcpyud_a0(v));
-    s32 word;
-    union { f32 f; s32 i; } result;
-
-    __asm__("sll %0,%1,0" : "=r"(word) : "r"(lane));
-    result.i = word;
-    return result.f;
+/* The w component of a vector as a float. */
+static inline f32 component_w(s128 v) {
+    return low_float(prot3w(pcpyud_a0(v)));
 }
 
 /* Intersect a ray with a plane, leaving the hit in vf6 and scaled products in vf7. */
 s32 func_0034AD70(s128 plane, s128 direction, s128 origin)
 {
     s128 inputs[3];
-    s128 a, b;
+    s128 product;
     f32 distance, divisor;
 
     inputs[0] = plane;
@@ -29,12 +22,10 @@ s32 func_0034AD70(s128 plane, s128 direction, s128 origin)
                      "vmaddaz.w ACC,$vf0,$vf4z\n\tvmaddw.w $vf4,$vf0,$vf1w\n\t"
                      "vmulax.xyzw ACC,$vf0,$vf0x\n\tvmsubax.w ACC,$vf0,$vf5x\n\t"
                      "vmsubay.w ACC,$vf0,$vf5y\n\tvmsubz.w $vf5,$vf0,$vf5z");
-    __asm__ volatile("qmfc2.ni %0,$vf4" : "=r"(a));
-    distance = component_w(a);
-    __asm__ volatile("qmfc2.ni %0,$vf5" : "=r"(b));
-    divisor = component_w(b);
-    /* Keep the divisor in the FPU register used for the product. */
-    __asm__("" : "+f"(divisor));
+    __asm__ volatile("qmfc2.ni %0,$vf4" : "=r"(product));
+    distance = component_w(product);
+    __asm__ volatile("qmfc2.ni %0,$vf5" : "=r"(product));
+    divisor = component_w(product);
     if (divisor * distance <= 0.0f) {
         __asm__ volatile("vsub.xyzw $vf7,$vf0,$vf0");
         return 0;

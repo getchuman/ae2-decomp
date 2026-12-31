@@ -7,7 +7,7 @@ void func_0026A560(void *, s128);
 void func_0026A8B0(void *, s128);
 void func_0026B3B8(void *, s128);
 void func_0026B578(void *, s128);
-void func_0026B7B8(void *, s32, s32);
+void func_0026B7B8(Handle, s32, s32);
 Handle func_0026BA60(s32);
 
 void func_0026CD38(void *arg0) {
@@ -35,7 +35,7 @@ void func_0026CD38(void *arg0) {
         } else {
             two = func_0026BA60(1);
             h = *slot = two;
-            func_0026B7B8(&h, i, 2);
+            func_0026B7B8(h, i, 2);
             func_0026B578(&h, vec_set(30.0f, 30.0f, 0.0f, 0.0f));
         }
         func_0026B3B8(&h, vec_set(-20.0f, -20.0f, 0.0f, 0.0f));

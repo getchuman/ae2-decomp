@@ -105,12 +105,8 @@ block_19:
     var_a0 = sp10.v;
 block_20:
     copy = var_a0;
-    __asm__ volatile("" : "+r"(copy));
     sp20.v = vec_length(copy);
-    /* Keep the threshold load between the vector spill and its scalar reload. */
-    __asm__ volatile("" : : "m"(sp20));
     temp_f1 = 0.1f;
-    __asm__ volatile("" : "+f"(temp_f1));
     if (!(temp_f1 < sp20.f[0])) {
         goto block_22;
     }
@@ -118,13 +114,10 @@ block_20:
     sp10.v = var_a0;
 block_22:
     copy = var_a0;
-    __asm__ volatile("" : "+r"(copy));
     end = vec_add(sp0.v, copy);
     var_a0 = sp0.v;
     hit = &sp30;
     normal = &sp40;
-    /* Keep the argument setup before the collision mask. */
-    __asm__ volatile("" : : "r"(var_a0), "r"(hit), "r"(normal));
     result = func_001D3CE0(var_a0, end, hit, normal, 7, 0);
     if (result != 2) {
         goto block_24;

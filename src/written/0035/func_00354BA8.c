@@ -12,7 +12,7 @@ void func_003594B8(void *, s128, s128);
 s32 func_002812C0(s128, s128, s128, f32);
 s32 func_002813A0(s32, s128, f32);
 s32 func_00281330(s128, void *, f32);
-void func_00281620(s32, s128);
+s32 func_00281620(s32, s128);
 void *func_002815A8(void *, void *, f32);
 void func_00354048(void *, s32);
 void func_00280FA0(s32);
@@ -41,24 +41,7 @@ void func_00354BA8(void *obj, void *anim)
             func_001DAC18(func_001F7578(0, M2C_FIELD(obj, volatile s128 *, 0x770),
                                       M2C_FIELD(obj, volatile s128 *, 0x760),
                                       D_00526C10[0], 22, 0, 0));
-            {
-                /* Matching device: form the upper lanes before setting up a0.
-                 * Keep both copies live for the packed Y updates. */
-                register f32 rate __asm__("$f0");
-                s128 zero = 0;
-                register s128 high __asm__("$3");
-                s128 top, start, delta;
-                register void *target __asm__("$4");
-                __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(zero));
-                __asm__("por %0,$0,%1" : "=r"(top) : "r"(high) : "$4");
-                target = obj + 0xEC0;
-                __asm__ volatile("pextlw %0,%1,%2" : "=r"(start) : "r"(-2.0f), "r"(zero), "r"(top));
-                rate = 0.4f;
-                __asm__("pcpyld %0,%1,%2" : "=r"(start) : "r"(top), "r"(start));
-                __asm__("pextlw %0,%1,%2" : "=r"(delta) : "r"(rate), "r"(zero));
-                __asm__("pcpyld %0,%1,%2" : "=r"(delta) : "r"(high), "r"(delta));
-                func_003594B8(target, start, delta);
-            }
+            func_003594B8(obj + 0xEC0, vec_with_y_in_high(0, -2.0f), vec_with_y_in_high(0, 0.4f));
             I(obj, 0x717C) = func_002812C0(D_00526C20[0], V(anim, 0xB0), V(obj, 0x760), 1.0f);
             if (I(obj, 0x717C))
                 func_002813A0(I(obj, 0x717C), V(obj, 0x760), 1.0f);
@@ -81,11 +64,7 @@ void func_00354BA8(void *obj, void *anim)
         params = M2C_FIELD(obj, void **, 0x7210);
         if (I(obj, 0x7178)) {
             func_00281620(I(obj, 0x7178), V(obj, 0x770));
-            {
-                /* Matching device: preserve the original v1 spill of the position vector. */
-                register s128 copy __asm__("$3") = V(obj, 0x760);
-                tmp = copy;
-            }
+            tmp = V(obj, 0x760);
             func_002815A8((void *)I(obj, 0x7178), obj + 0x740, 3.0f);
         }
         if (!I(work, 0x40) && I(anim, 0x20)++ % 10 == 0)

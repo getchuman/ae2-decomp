@@ -9,7 +9,9 @@ typedef struct {
 } Part;
 
 typedef struct {
-    u8 pad[0x20];
+    u8 pad[0x14];
+    s32 kind;
+    u8 pad18[8];
     s32 count;
     Part *parts;
     s32 otherCount;

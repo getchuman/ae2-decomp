@@ -24,15 +24,27 @@ void func_002096B0(s32);
 s32 func_00281290(s128, s128);
 extern s128 D_00504E10, D_00504E20;
 
+/* matrix_translate with the transfer of the vector as a statement of its own. */
+static inline void matrix_move(s128 v) {
+    vu0_save_8();
+    __asm__ volatile("vmr32.xyzw $vf3,$vf0");
+    __asm__ volatile("qmtc2 %0,$vf4" : : "r"(v));
+    __asm__ volatile("vmr32.xyzw $vf2,$vf3\n\tvmove.w $vf4,$vf0\n\tvmr32.xyzw $vf1,$vf2");
+    matrix_load_top();
+    vu0_multiply_4();
+    matrix_store_top();
+    vu0_restore_8();
+}
+
 s32 func_001D9088(s32 unused, Motion *m) {
     s128 pos = m->pos;
 
     func_002096A8((s32)m->item);
     m->pos = vec_add(m->pos, m->velocity);
     if (func_001D3CE0(pos, m->pos, 0, 0, 1, 0) == 2) {
-        /* Matching device: keep the two positive halves in the same
+        /* Matching device: keep the two positive halves in the same register
            and form the negative Y component with neg.s. */
-        register f32 half = 0.5f;
+        f32 half = 0.5f;
         f32 zero = 0.0f;
         f32 down;
         s128 high;
@@ -64,18 +76,7 @@ s32 func_001D9088(s32 unused, Motion *m) {
     if (vec_is_nonzero(m->axis)) {
         matrix_push();
         matrix_identity();
-        {
-            /* Keep the float transfer and packed translation in v1 and v0. */
-            f32 height = 4.0f;
-            f32 y;
-            register s128 up __asm__("$2");
-            __asm__("" : "+f"(height));
-            y = height;
-
-            up = pcpyld_0b(pextlw_a0(y));
-            __asm__("" : "+r"(up));
-            matrix_translate(up);
-        }
+        matrix_move(vec_only_y(4.0f));
         matrix_rotate_axis(m->axis, m->angle);
         func_00208198(m->item, matrix_top());
         matrix_pop();

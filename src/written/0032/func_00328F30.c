@@ -1,52 +1,55 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
-s128 func_001DBA18(s32);
 
+/* What the function shows of the structures. The names are guesses. */
+typedef struct {
+    u8 pad0[0xC0];
+    s32 target;
+    u8 padC4[0x32C];
+    s32 rank;       /* 0x3F0 */
+} Actor;
+
+typedef struct {
+    s32 id;
+    Actor *actor;
+} Entry;
+
+s128 func_001DBA18(s32);
 extern f32 D_00535E5C[];
 extern s32 D_00536708;
-extern M2C_UNK D_005E0DC0[];
+extern Entry D_005E0DC0[];
 
-s32 func_00328F30(void) {
-    s8 *entry;
-    /* matching device: keep the selected entry in s3 across the distance calls. */
-    register s8 *selected __asm__("$19");
-    s8 *var_v0;
-    f32 distance;
-    f32 bestDistance;
-    s32 temp_v1;
+/* The entry with the smallest distance; of two that are equally far away, the one with the higher rank. */
+Entry *func_00328F30(void) {
+    s32 best_rank = -3;
+    Entry *found = 0;
+    f32 least = D_00535E5C[0];
+    Entry *entry;
     s32 i;
-    s32 bestRank;
-    s32 rank;
-    bestRank = -3;
-    selected = NULL;
-    bestDistance = D_00535E5C[0];
-    var_v0 = NULL;
-    if (D_00536708 != 0) {
-        if (D_00536708 == 1) {
-            return (s32) D_005E0DC0;
-        }
-        entry = (void *) D_005E0DC0;
-        for (i = 0; i < D_00536708; i++) {
-            temp_v1 = M2C_FIELD(M2C_FIELD(entry, void **, 4), s32 *, 0xC0);
-            distance = (temp_v1 != 0) ? (vec_x(vec_length(func_001DBA18(temp_v1)))) : (0.0f);
-            if (distance == bestDistance) {
-                rank = M2C_FIELD(M2C_FIELD(entry, void **, 4), s32 *, 0x3F0);
-                if (bestRank < rank) {
-                    selected = entry;
-                    bestRank = rank;
-                }
-            } else if (bestDistance > distance) {
-                selected = entry;
-                bestDistance = distance;
-                bestRank = M2C_FIELD(M2C_FIELD(entry, void **, 4), s32 *, 0x3F0);
-            }
-            entry += 8;
-        }
 
-        var_v0 = selected;
+    if (D_00536708 == 0) {
+        return 0;
     }
-    return (s32) var_v0;
+    if (D_00536708 == 1) {
+        return D_005E0DC0;
+    }
+    for (i = 0, entry = D_005E0DC0; i < D_00536708; i++, entry++) {
+        s32 target = entry->actor->target;
+        f32 distance = target ? vec_x(vec_length(func_001DBA18(target))) : 0.0f;
+
+        if (distance == least) {
+            s32 rank = entry->actor->rank;
+
+            if (rank > best_rank) {
+                best_rank = rank;
+                found = entry;
+            }
+        } else if (distance < least) {
+            least = distance;
+            best_rank = entry->actor->rank;
+            found = entry;
+        }
+    }
+    return found;
 }

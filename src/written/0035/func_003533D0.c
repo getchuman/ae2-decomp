@@ -1,7 +1,7 @@
 #include "packet_queue.h"
 
-s128 func_003533D0(s32 id)
-{
+/* The tag that calls the packet of an id in the active half; a new id gets the next packet. The value for a negative id is a tag without one. */
+s128 func_003533D0(s32 id) {
     Quad tag;
     Queue *queue;
     Packet *base;
@@ -22,21 +22,11 @@ s128 func_003533D0(s32 id)
     for (i = 0; i < count; i++) {
         if (ids[i] == id) {
             tag.w[1] = (s32)&base[i];
-            goto done;
+            return tag.q;
         }
     }
-    {
-        /* Matching device: keep both element addresses live before updating the queue. */
-        register Packet *packet __asm__("$2");
-        s32 *slot;
-        packet = &base[i];
-        slot = (s32 *)((i << 2) + (s32)ids);
-        count++;
-        __asm__("" : "+r"(slot) : "r"(packet));
-        tag.w[1] = (s32)packet;
-        *slot = id;
-        queue->count = count;
-    }
-done:
+    tag.w[1] = (s32)&base[i];
+    ids[i] = id;
+    queue->count = count + 1;
     return tag.q;
 }

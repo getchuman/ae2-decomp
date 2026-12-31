@@ -33,30 +33,17 @@ extern s128 D_00526D90[];
 
 #define FIELD(base, offset) M2C_MEMBER(base, s32 *, offset)
 
-static inline s128 response(s32 value) {
-    /* Matching device: pin the response construction registers. */
-    register s128 zero __asm__("$2") = (s128)0;
-    s128 high = pcpyud(zero, zero);
-    register s32 code __asm__("$3") = value;
-    return pcpyld(high, prot3w(pextlw(code, zero)));
-}
-
 s128 func_00355260(s32 id, s32 message) {
     s32 actor = func_001DA910(id, 0x7660);
     switch (message) {
     case 1:
-        {
-            /* Matching device: keep the actor argument ahead of the id move. */
-            s32 owner = actor;
-            __asm__("" : "+r"(owner));
-            func_00354ED8(owner, id);
-        }
-        goto init;
+        func_00354ED8(actor, id);
+        func_00185330(actor);
+        break;
     case 5:
         if (FIELD(actor, 0x7150) == 0xFF) return 1;
-    init:
         func_00185330(actor);
-        return 0;
+        break;
     case 7:
         func_00355190(actor);
         return 0;
@@ -76,27 +63,24 @@ s128 func_00355260(s32 id, s32 message) {
             if (!action) break;
             amount = func_001851A8(actor, tick);
             if (amount > 0) {
-                if (FIELD(state, 0x30) > 0 || !FIELD(state, 0x3C)) return response(1);
+                if (FIELD(state, 0x30) > 0 || !FIELD(state, 0x3C)) return vec_with_word_x((s128) 0, 1);
                 func_001B79C0(0x2468);
                 if (func_00184810(actor, amount) <= 0) {
                     func_00354048(actor, 0xFF);
                 } else {
-                    s128 zero = (s128)0;
-                    s128 high = pcpyud(zero, zero);
-                    s128 dir = pcpyld(prot3w(pextlw(1.0f, high)), zero);
-                    func_00359510(actor + 0xEC0, dir, -0.1f, 0.03f);
+                    func_00359510(actor + 0xEC0, vec_with_z((s128) 0, 1.0f), -0.1f, 0.03f);
                     func_00359570(actor + 0xF40, 1);
                     FIELD(state, 0x30) = FIELD(settings, 0x5C);
                 }
-                return response(2);
+                return vec_with_word_x((s128) 0, 2);
             }
             if (amount >= 0) return 0;
             if (func_00184838(actor, -amount)) func_001848A8(actor, script_arg(4));
-            return response(3);
+            return vec_with_word_x((s128) 0, 3);
         case 2: {
             s32 amount = func_00185280(actor, tick);
             if (!amount) return 0;
-            if (FIELD(state, 0x34) > 0 || !FIELD(state, 0x3C)) return response(1);
+            if (FIELD(state, 0x34) > 0 || !FIELD(state, 0x3C)) return vec_with_word_x((s128) 0, 1);
             if ((FIELD(actor, 0x1DCC) -= amount) <= 0) {
                 func_00353BB0(actor, actor + 0x1DB0, 0xFF);
                 if (FIELD(state, 0x54)) {
@@ -108,12 +92,12 @@ s128 func_00355260(s32 id, s32 message) {
                 func_00359570(actor + 0x2B20, 1);
                 FIELD(state, 0x34) = FIELD(settings, 0x5C);
             }
-            return response(2);
+            return vec_with_word_x((s128) 0, 2);
         }
         case 3: {
             s32 amount = func_00185280(actor, tick);
             if (!amount) return 0;
-            if (FIELD(state, 0x38) > 0 || !FIELD(state, 0x3C)) return response(1);
+            if (FIELD(state, 0x38) > 0 || !FIELD(state, 0x3C)) return vec_with_word_x((s128) 0, 1);
             if ((FIELD(actor, 0x2BBC) -= amount) <= 0) {
                 func_00353BB0(actor, actor + 0x2BA0, 0xFF);
                 if (FIELD(state, 0x58)) {
@@ -125,7 +109,7 @@ s128 func_00355260(s32 id, s32 message) {
                 func_00359570(actor + 0x3910, 1);
                 FIELD(state, 0x38) = FIELD(settings, 0x5C);
             }
-            return response(2);
+            return vec_with_word_x((s128) 0, 2);
         }
         case 4:
             if (type != 8) return 0;
@@ -136,7 +120,7 @@ s128 func_00355260(s32 id, s32 message) {
                 func_00281330(D_00526D70[0], func_00184D20(actor + 0x1D0, D_00526D80[0]), 1.0f);
                 func_00186158(actor, 0);
             }
-            return vec_with_word_x((s128)0, 3);
+            return vec_with_word_x((s128) 0, 3);
         }
         break;
     }

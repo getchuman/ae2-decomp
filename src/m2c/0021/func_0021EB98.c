@@ -1,21 +1,21 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "handle.h"
 
-void func_0024A150(s32);
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    u8 pad0[0x234];
+    s32 count;
+    u8 pad238[8];
+    Handle items[64];
+} Owner;
 
-void func_0021EB98(s32 arg0) {
-    u8 sp[0x10];
-    u32 var_s1;
-    void *var_s0;
+Handle func_0024A150(void);
 
-    var_s0 = arg0 + 0x240;
-    var_s1 = 0;
-    M2C_FIELD(arg0, s32 *, 0x234) = 0;
-    do {
-        var_s1 += 1;
-        func_0024A150((s32) sp);
-        M2C_FIELD(var_s0, s64 *, 0) = M2C_FIELD(sp, s64 *, 0x0);
-        M2C_FIELD(var_s0, s64 *, 8) = M2C_FIELD(sp, s64 *, 0x8);
-        var_s0 += 0x10;
-    } while (var_s1 < 0x40U);
+void func_0021EB98(Owner *self) {
+    u32 i;
+
+    self->count = 0;
+    for (i = 0; i < 64; i++) {
+        self->items[i] = func_0024A150();
+    }
 }

@@ -24,8 +24,7 @@ void func_00341010(s32 arg0, s32 arg1) {
         item = func_003422F8(arg1, M2C_FIELD(arg1, s32 *, 0x4A8));
         if (item != 0) {
             s128 translation;
-            /* matching device: hold the scratchpad position in v1 during the height adjustment. */
-            register s128 pos __asm__("$3");
+            s128 pos;
 
             M2C_FIELD(arg1, s32 *, 0x2E4) = 2;
             if (func_00200508(M2C_FIELD(arg1, s32 *, 0xBC)) == 0) {
@@ -44,7 +43,7 @@ void func_00341010(s32 arg0, s32 arg1) {
             func_001C93B8((void *) 0x70003250, rot);
             mat_mul((void *) 0x70003210, (void *) 0x70003210, (void *) 0x70003250);
             pos = ((Pad *) 0x70003000)->at;
-            ((Pad *) 0x70003000)->at = vec_with_y(pos, low_float(prot3w(pos)) - M2C_FIELD(item, f32 *, 0x4C) + M2C_FIELD(arg1, f32 *, 0x3CC));
+            ((Pad *) 0x70003000)->at = vec_with_y_in_high(pos, low_float(prot3w(pos)) - M2C_FIELD(item, f32 *, 0x4C) + M2C_FIELD(arg1, f32 *, 0x3CC));
             mat_copy((void *) (arg1 + 0x430), (void *) 0x70003210);
         }
     }

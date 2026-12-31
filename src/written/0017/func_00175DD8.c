@@ -47,27 +47,14 @@ extern M2C_UNK D_004F64C0[];
 extern M2C_UNK D_004F64D0[];
 extern M2C_UNK D_004F64E0[];
 
-/* Matching device: keep the upper lanes in v1 and the zero vector and
-   destination argument in s3 and s0 across the calls in case 3. */
-static inline s128 set_z(s128 vec, f32 z) {
-    register s128 high __asm__("$3") = pcpyud(vec, vec);
-    high = prot3w(pextlw(z, high));
-    return pcpyld(high, vec);
-}
-
 void func_00175DD8(s32 arg0, s32 arg1) {
     s128 point;
-    s128 zeroHigh;
-    register s128 zero __asm__("$19");
     s128 destination;
-    register s128 goal __asm__("$16");
-    s128 base;
     s32 actor;
     s32 choice;
     s32 sound;
     s32 soundOffset;
     u32 phase;
-    s128 pos;
 
     phase = M2C_FIELD(arg1, u32 *, 8);
     actor = M2C_FIELD(arg1, s32 *, 0);
@@ -135,9 +122,7 @@ void func_00175DD8(s32 arg0, s32 arg1) {
         }
         break;
     case 3:
-        zero = (s128) 0;
-        zeroHigh = pcpyud(zero, zero);
-        func_00138470(actor, pcpyld(prot3w(pextlw(1.0f, zeroHigh)), zero));
+        func_00138470(actor, vec_with_z_in_high(0, 1.0f));
         func_00179480(arg1);
         func_00178380(arg1);
         func_00139A40(actor, 20.0f, -0.1f);
@@ -148,13 +133,11 @@ void func_00175DD8(s32 arg0, s32 arg1) {
             func_00179848(arg1);
         } else {
             if (low_float(pcpyud_a0(func_001383B8(actor))) > 0.0f) {
-                pos = func_001383B8(actor);
-                goal = vec_add(pos, pcpyld(prot3w(pextlw(30.0f, zeroHigh)), zero));
+                destination = vec_add(func_001383B8(actor), vec_with_z_in_high(0, 30.0f));
             } else {
-                base = func_001383B8(actor);
-                goal = set_z(base, 50.0f);
+                destination = vec_with_z(func_001383B8(actor), 50.0f);
             }
-            destination = func_0017D058(goal);
+            destination = func_0017D058(destination);
         }
         func_001398D0(actor, destination, func_00139A80(actor), 1);
         func_00138FA8(actor, 0);

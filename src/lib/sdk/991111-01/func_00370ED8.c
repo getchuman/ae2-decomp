@@ -54,7 +54,6 @@ void func_00370ED8(Mpeg *m)
         register Image *last __asm__("$2") = &s->bottom[2];
         __asm__("" : : "r"(last) : "memory");
         m->height = h;
-        __asm__("" : : "r"(last) : "memory");
         bytes = 384;
         __asm__ volatile("" : : "r"(bytes) : "memory");
         __asm__("" : "=r"(factor) : "0"(bytes));

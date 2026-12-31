@@ -8,7 +8,7 @@ void func_0020CAF0(void);
 void func_0020D310(s32);
 void func_0020D330(f32, f32);
 s32 func_00223738(s32);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 void func_00229690(s128, s128);
 
 typedef struct { s32 f0; u8 p0[0xC]; u32 f10; u8 p1[0x20]; f32 f34; u8 p2[0x8]; s128 f40; s128 f50; u8 p3[0xB0]; s32 f110; f32 f114; u8 p4[0xC4]; u32 f1DC; } T003EE4F0;
@@ -24,12 +24,9 @@ void func_0020D048(void) {
     s128 var_v1;
     s32 var_a2;
     s128 origin;
-    u32 selected;
     u32 old;
     s128 menu;
     s32 step;
-    /* Keep the loop comparison separate from the switch index. */
-    register u32 current __asm__("$9");
     u32 var_v0;
     /* Retail reuses a scratch vector. The loop overwrites it before any result is consumed. */
 
@@ -45,16 +42,14 @@ void func_0020D048(void) {
     menu = vec_set(187.0f, 107.0f, 0.0f, 15.0f);
     M2C_MEMBER((void *)D_00554D00, s128 *, 0) = menu;
     var_v1 = sp0.v;
-    selected = state->f10;
     var_a2 = 0;
-    current = selected;
     for (; var_a2 < 5; var_a2++) {
-        if ((current != var_a2) || (((s32) state->f0 >> 1) & 3)) {
+        if ((state->f10 != var_a2) || (((s32) state->f0 >> 1) & 3)) {
             var_v1 = vec_add(M2C_MEMBER((void *)D_00554D00, s128 *, 0), vec_set(0.0f, (f32) var_a2 * M2C_MEMBER((void *)D_00554D00, f32 *, 0xC), 0.0f, 0.0f));
         }
     }
     sp0.v = var_v1;
-    switch (selected) {
+    switch (state->f10) {
     case 0:
         func_0020D330(178.0f, 258.0f);
         break;

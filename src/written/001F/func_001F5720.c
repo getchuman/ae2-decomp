@@ -1,33 +1,12 @@
+#include "common.h"
+#include "mmi.h"
 #include "vu0.h"
-/* Matching devices: the register bindings and empty constraints preserve
- * EE argument setup, loop counters, and the order of the packed Y updates.
- * Scale in the same VU0 pipeline as vec_scale, retaining X in a GPR and
- * transferring Z to v0 only after issuing qmtc2. */
 
-#define SCALE(a,b) ({ s128 r_; \
-    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); \
-    __asm__ volatile("ctc2 %0,$vi21" : : "r"(b)); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vmuli.xyzw $vf1,$vf1,I"); \
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); \
-    r_; \
-    })
-
-#define SCALE_Z(a,b) ({ s128 r_; \
-    f32 fz; \
-    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); \
-    fz = (b); \
-    __asm__ volatile("ctc2 %0,$vi21" : : "r"(fz)); \
-    __asm__ volatile("vnop"); \
-    __asm__ volatile("vmuli.xyzw $vf1,$vf1,I"); \
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(r_)); \
-    r_; \
-    })
-
+/* The places of an area. The names are guesses. */
 typedef struct {
     s32 area;
-    u8 pad[12];
-    s128 positions[32];
+    s32 pad4[3];
+    s128 places[32];
     s32 count;
 } Grid;
 
@@ -39,86 +18,58 @@ s32 func_002020C8(s32, s128, f32);
 s32 func_001D2D68(s128, s128, s128 *, s128 *);
 extern s128 D_00512760[];
 
-static inline s32 skip_area(s32 area, s64 *entries) {
-    s64 *list;
+static inline s32 is_blocked(s32 area) {
+    s64 found[32];
+    s32 blocked = 0;
     s32 i = 0;
-    s32 flags = 0;
-    s32 result;
-    s128 pos = func_00201CE8(area);
-    s32 count;
-    f32 zero = 0.0f;
+    s32 count = func_001D3428(func_00201CE8(area), 0.0f, 0x80, found, 32);
 
-    count = func_001D3428(pos, zero, 0x80, entries, 32);
-    if (count > 0) {
-        list = entries;
-        do {
-            s64 entry = *(volatile s64 *)list++;
-            s32 mask = func_001DB9E0((s32)entry);
-            s32 bit = mask & 1;
+    for (; i < count; i++) {
+        s64 id = found[i];
+        s32 flags = func_001DB9E0((s32) id);
 
-            mask &= 2;
-            if (mask) { result = 0; goto done; }
-            flags |= bit;
-            i++;
-        } while (i < count);
+        if (flags & 2) {
+            return 0;
+        }
+        blocked |= flags & 1;
     }
-    result = flags;
-done:
-    return result;
+    return blocked;
 }
 
-void func_001F5720(Grid *grid) {
-    s64 list[32];
-    s128 start, end;
-    f32 low, high;
-    s128 out;
-    f32 endX, endZ;
-    f32 z;
-    f32 x;
+/* vec_unit_w as a function: the result gets another register than from the macro. */
+static inline s128 vec_origin(void) {
+    return vec_unit_w();
+}
 
-    grid->count = 0;
-    if (skip_area(grid->area, list)) return;
-    func_00201BD8(grid->area, &start, &end, &low, &high);
+/* Fills the area with places one apart that stand on the ground. */
+void func_001F5720(Grid *self) {
+    s128 start;
+    s128 end;
+    f32 low;
+    f32 high;
+    s128 hit;
+    f32 x;
+    f32 z;
+    f32 endX;
+    f32 endZ;
+
+    self->count = 0;
+    if (is_blocked(self->area)) {
+        return;
+    }
+    func_00201BD8(self->area, &start, &end, &low, &high);
     endX = low_float(end);
     endZ = low_float(pcpyud_a0(end));
-    x = low_float(start);
-    while (x < endX && grid->count < 32) {
-        f32 z0 = low_float(pcpyud_a0(start));
+    for (x = low_float(start); x < endX && self->count < 32; x += 1.0f) {
+        for (z = low_float(pcpyud_a0(start)); z < endZ && self->count < 32; z += 1.0f) {
+            s128 place = vec_add(vec_add(vec_scale(D_00512760[0], x), vec_scale(D_00512760[2], z)), vec_origin());
 
-        z = z0;
-        while (z < endZ && grid->count < 32) {
-            s128 pos;
-            f32 mid;
-            register s128 origin __asm__("$2");
-            register s128 upper __asm__("$16");
-            pos = vec_add(SCALE(D_00512760[0], x), SCALE_Z(D_00512760[2], z));
-            __asm__ volatile("qmfc2 %0,$vf0" : "=r"(origin));
-            pos = vec_add(pos, origin);
-            upper = pcpyud(pos, pos);
-            mid = (low + high) * 0.5f;
-
-            pos = pcpyld(upper, pextlw(mid, pos));
-            if (func_002020C8(grid->area, pos, 0.0f)) {
-                s128 top;
-                s128 bottom;
-                s128 up;
-                s128 copy;
-                f32 h = high;
-                register s128 *dst __asm__("$6") = &out;
-
-                f32 lo = low;
-                up = pcpyud(pos, pos);
-                /* Preserve both copies of ZW across the vertical cast. */
-                __asm__ volatile("por %0,$0,%1" : "=r"(copy) : "r"(up));
-
-                top = pcpyld(up, pextlw(h + 10.0f, pos));
-                bottom = pcpyld(copy, pextlw(lo - 10.0f, pos));
-                if (func_001D2D68(top, bottom, dst, dst) != 2) {
-                    grid->positions[grid->count++] = pos;
+            place = vec_with_y_in_high(place, (low + high) * 0.5f);
+            if (func_002020C8(self->area, place, 0.0f)) {
+                if (func_001D2D68(vec_with_y_in_high(place, high + 10.0f), vec_with_y_in_high(place, low - 10.0f), &hit, &hit) != 2) {
+                    self->places[self->count++] = place;
                 }
             }
-            z += 1.0f;
         }
-        x += 1.0f;
     }
 }

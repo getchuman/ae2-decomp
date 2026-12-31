@@ -95,10 +95,8 @@ void func_00314948(void *obj) {
             I(0xC) = 0;
             I(0x18) = 0;
         } else {
-            int index = I(0x18);
-            int next = ((Queue *)obj)->items[index].clip;
-            /* Matching device: preserve the slot in t0 until after the clip update. */
-            register int slot __asm__("$8") = index;
+            int next = ((Queue *)obj)->items[I(0x18)].clip;
+
             if (next < 0) {
                 M2C_FIELD(D_00535C38, int *, 0x54) = 0;
                 I(0x1C) = 0;
@@ -107,9 +105,8 @@ void func_00314948(void *obj) {
                 F(0x24) = 0.0f;
                 if (next == SLOT(5) && F(0xF8) == 1.0f)
                     I(4) = SLOT(7);
-                F(0x28) = ((Queue *)obj)->items[slot].speed;
+                F(0x28) = ((Queue *)obj)->items[I(0x18)].speed;
                 if (I(4) > 0) F(0x2C) = func_00342F70(draw.anim) - 1.0f;
-                __asm__("" : : "r"(slot));
                 I(0x18)++;
             }
         }

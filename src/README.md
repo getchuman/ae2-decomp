@@ -14,3 +14,7 @@ Two sources cannot have the same file name, because each object is named after i
 
 `written/` holds functions written by hand and those of the same shape. The other folders hold drafts by m2c, sorted by what
 they need: compiler options, or the vector helpers in `include/` (`vu0/`).
+
+`asm/` holds the functions that were written in assembly in the original program, as commented assembly: the start-up code, `setjmp` and
+`longjmp`, the write-back of the data cache, the exception handlers, the motion compensation of the MPEG library and one kernel
+call. `config/original_asm.txt` lists which functions may be written that way; everything else needs a C source.

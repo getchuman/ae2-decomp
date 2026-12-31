@@ -38,7 +38,7 @@ void func_002C27C0(Player *);
 s32 func_002711C0(void);
 void func_001B7AF0(s32);
 s32 func_001B79C0(s32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 void func_0029BE40(Player *, s32);
 s128 func_00286FC8(s128, s128, s128, s32, s128);
 s32 func_00281290(s128, s128);

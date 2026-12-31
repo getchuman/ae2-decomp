@@ -1,7 +1,7 @@
 #include "common.h"
 
 s32 func_001DA8F8(s32);
-s32 func_001DA980(s32, s32, s128);
+s128 func_001DA980(s32, s32, s128);
 s32 func_001FEE58(s32);
 
 void func_00115910(s32 arg0) {

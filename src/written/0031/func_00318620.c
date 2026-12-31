@@ -12,8 +12,7 @@ void func_00318620(s32 arg0, s32 arg1, s32 arg2) {
     f32 previous;
     f32 temp_f0;
     f32 temp_f1;
-    /* Matching device: leave the switch result in f0 for the subtraction. */
-    register f32 var_f0 __asm__("$f0");
+    f32 var_f0;
     void *temp_a0;
 
     if ((M2C_FIELD(D_00535A80, s32 *, 0xC0) != 0xB) && (func_0031EE88() == 0)) {
@@ -50,9 +49,8 @@ void func_00318620(s32 arg0, s32 arg1, s32 arg2) {
         temp_a0 = M2C_FIELD(arg0, void **, 0);
 
         previous = M2C_FIELD(temp_a0, f32 *, 0x50);
-        temp_f0 = previous - var_f0;
-        M2C_FIELD(temp_a0, f32 *, 0x50) = temp_f0;
-        if (M2C_FIELD(temp_a0, f32 *, 0x4C) != temp_f0) {
+        M2C_FIELD(temp_a0, f32 *, 0x50) -= var_f0;
+        if (M2C_FIELD(temp_a0, f32 *, 0x4C) != M2C_FIELD(temp_a0, f32 *, 0x50)) {
             if (M2C_FIELD(temp_a0, s32 *, 0x58) == 0) {
                 M2C_FIELD(temp_a0, f32 *, 0x48) = previous;
             }

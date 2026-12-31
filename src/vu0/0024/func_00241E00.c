@@ -70,7 +70,7 @@ typedef struct {
 void func_001A4128(Monkeys *, s32);
 f32 func_00223368(void);
 u32 func_00224490(s32, s32);
-s32 func_00224510(u32);
+void *func_00224510(u32);
 void func_002414A8(Menu *, u32, s128);
 void func_00241D70(Menu *, s32);
 Handle func_0024A150(void);
@@ -81,7 +81,7 @@ void func_0026A8B0(Handle, s128);
 void func_0026AA20(Handle, s128);
 void func_0026ABF8(Handle, s128);
 Handle func_0026AC68(void *, u16, u16, u16, u16);
-Handle func_0026B108(s32);
+Handle func_0026B108(void *);
 Handle func_0026B148(void *, s128);
 Handle func_0026B1A0(Handle);
 void func_0026B3B8(Handle, s128);

@@ -28,28 +28,19 @@ s32 func_00345888(s128);
 void func_00345C60(s32, s32);
 s32 func_0035DEF8(s128);
 
-extern f32 D_00533CF0;
-extern f32 D_00533CF4;
-
-/* Matching device: register pins keep the final flags test in the branch delay
- * slot. The empty constraint preserves the copy of script argument 12. */
 s128 func_0033FE08(s32 arg0, s32 arg1, s128 unused) {
     f32 temp_f2;
-    f32 temp_f0;
     f32 temp_f1;
-    f32 step;
     f32 duration;
-    s128 temp_s0;
-    register s128 primaryName __asm__("$16");
+    s128 name;
     s128 modelName;
-    s32 temp_a0;
+    s32 model;
     s32 options;
     s128 secondaryName;
     s32 flags;
-    s32 active;
     s32 complete;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
+    s32 motion;
+    s32 firstMotion;
     s32 hasPrimary;
 
     func_00338300(arg0, arg1, 0);
@@ -60,13 +51,13 @@ s128 func_0033FE08(s32 arg0, s32 arg1, s128 unused) {
         M2C_FIELD(arg1, s128 *, 0x470) = (s128) M2C_FIELD(arg1, s128 *, 0);
         M2C_FIELD(arg1, s128 *, 0x480) = (s128) M2C_FIELD(arg1, s128 *, 0x10);
     }
-    temp_s0 = script_arg(0);
-    if (vec_is_nonzero(temp_s0) != 0) {
-        M2C_FIELD(arg1, s32 *, 0x25C) = func_0035DEF8(temp_s0);
-        temp_a0 = func_00345888(temp_s0);
-        M2C_FIELD(arg1, s32 *, 0x260) = temp_a0;
+    name = script_arg(0);
+    if (vec_is_nonzero(name) != 0) {
+        M2C_FIELD(arg1, s32 *, 0x25C) = func_0035DEF8(name);
+        model = func_00345888(name);
+        M2C_FIELD(arg1, s32 *, 0x260) = model;
         if (M2C_FIELD(arg1, s32 *, 0x2B8) < 0) {
-            func_00345C60(temp_a0, 2);
+            func_00345C60(model, 2);
         }
     }
     func_00338640(arg0, arg1, 1);
@@ -83,15 +74,13 @@ s128 func_0033FE08(s32 arg0, s32 arg1, s128 unused) {
     temp_f1 = low_float(script_arg(9));
     temp_f2 = low_float(script_arg(10));
     M2C_FIELD(arg1, s128 *, 0x3F0) = (s128) 0;
-    temp_f0 = low_float(script_arg(11)) * 10.0f;
-    primaryName = script_arg(12);
-    hasPrimary = vec_is_nonzero(primaryName);
+    name = script_arg(12);
+    hasPrimary = vec_is_nonzero(name);
     M2C_FIELD(arg1, f32 *, 0x3C8) = temp_f2;
     M2C_FIELD(arg1, f32 *, 0x3C4) = (f32) (temp_f1 * 10.0f);
-    M2C_FIELD(arg1, f32 *, 0x3CC) = temp_f0;
+    M2C_FIELD(arg1, f32 *, 0x3CC) = (low_float(script_arg(11)) * 10.0f);
     if (hasPrimary != 0) {
-        __asm__("" : "+r"(primaryName));
-        M2C_FIELD(arg1, void **, 0xC0) = func_001DB958(primaryName);
+        M2C_FIELD(arg1, void **, 0xC0) = func_001DB958(name);
     }
     flags = M2C_FIELD(arg1, s32 *, 0x2BC) & 8;
     secondaryName = script_arg(13);
@@ -109,34 +98,30 @@ s128 func_0033FE08(s32 arg0, s32 arg1, s128 unused) {
     M2C_FIELD(arg1, s32 *, 0x4A4) = -1;
     M2C_FIELD(arg1, s32 *, 0x4A0) = 0;
     M2C_FIELD(arg1, s32 *, 0x4B0) = 0;
-    step = D_00533CF0;
     M2C_FIELD(arg1, s32 *, 0x4AC) = 0;
     func_003382C8(arg0, arg1);
-    temp_v0_2 = func_002001F0(func_00200150(modelName), 2);
-    func_00200470(temp_v0_2, 0.0f);
+    motion = func_002001F0(func_00200150(modelName), 2);
+    func_00200470(motion, 0.0f);
     do {
-        complete = func_00200330(temp_v0_2, step);
-        duration += step;
+        complete = func_00200330(motion, 0.1f);
+        duration += 0.1f;
     } while (complete == 0);
-    M2C_FIELD(arg1, f32 *, 0x3E8) = (f32) ((duration * D_00533CF4) / duration);
+    M2C_FIELD(arg1, f32 *, 0x3E8) = (f32) ((duration * 0.016666666f) / duration);
     M2C_FIELD(arg1, f32 *, 0x3D0) = duration;
-    func_00200270(temp_v0_2);
+    func_00200270(motion);
     options = M2C_FIELD(arg1, s32 *, 0x2BC);
-    if (!(options & 0xE)) goto test;
-    {
+    if (options & 0xE) {
         M2C_FIELD(arg1, s128 *, 0) = (s128) M2C_FIELD(arg1, s128 *, 0x470);
         M2C_FIELD(arg1, s128 *, 0x10) = (s128) M2C_FIELD(arg1, s128 *, 0x480);
         M2C_FIELD(arg1, s128 *, 0x490) = (s128) M2C_FIELD(arg1, s128 *, 0x80);
     }
-test:
-    active = options & 8;
-    if (active) {
-        temp_v0_3 = func_002001F0(func_00200150(modelName), 1);
-        func_00200470(temp_v0_3, 0.0f);
-        M2C_FIELD(arg1, s128 *, 0x4E0) = func_00200518(temp_v0_3);
-        func_00200470(temp_v0_3, M2C_FIELD(arg1, f32 *, 0xD4));
-        M2C_FIELD(arg1, s128 *, 0x4F0) = func_00200518(temp_v0_3);
-        func_00200270(temp_v0_3);
+    if (options & 8) {
+        firstMotion = func_002001F0(func_00200150(modelName), 1);
+        func_00200470(firstMotion, 0.0f);
+        M2C_FIELD(arg1, s128 *, 0x4E0) = func_00200518(firstMotion);
+        func_00200470(firstMotion, M2C_FIELD(arg1, f32 *, 0xD4));
+        M2C_FIELD(arg1, s128 *, 0x4F0) = func_00200518(firstMotion);
+        func_00200270(firstMotion);
     }
     return 0;
 }

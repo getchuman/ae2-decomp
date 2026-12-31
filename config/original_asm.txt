@@ -1,18 +1,23 @@
-// Functions that were written in assembly in the original program: 181. Only these may have an assembly source (.S).
+// Functions that were written in assembly in the original program: 188. Only these may have an assembly source (.S).
 // They are listed only where the instructions themselves show it:
-//   crt0       1  program entry: clears .bss 16 bytes at a time with sq, sets $gp and $sp, calls the kernel in line
+//   crt0       4  a nop in front of the program entry; program entry: clears .bss 16 bytes at a time with sq, sets $gp and $sp, calls the kernel in line; the two small
+//                functions behind it, _exit and _root, which have a kernel call without a return or a jump in the place of a call
 //   mpeg      18  libmpeg motion compensation: loops over lq/sq counted with the trapping `addi`, no stack frame
 //   syscall  158  EE kernel call stubs: load the call number, `syscall`, return (exactly that shape). They are written as C functions
 //                around the shared `syscall` macros (src/lib/sdk/kernel, include/ee_kernel_traps.h) and count as matched;
 //                tools/progress.py says how many of the matched functions they are
 //   libc       2  setjmp and longjmp: every saved register to and from the buffer in $a0
 //   sdk        1  cache write-back over an address range: `cache` and `sync` in an unrolled loop, only $t registers from $t9 down
-//   handler    1  exception handler: saves all registers through $k0, ends with eret
+//   handler    3  exception handlers: save or restore all registers through $k0, leave exception mode with eret
+//   float      2  cosine and arctangent of the game: madda.s and madd.s, constants as li.s loads them, empty branch slots
 // Not listed: the vector library at 0036C608-0036D260 (src/lib_vu0), func_0034AD48 and func_0034AD68, which match as C functions
 // with inline assembly, and compiled functions that contain a system call, an interrupt mask (di, ei, mfc0) or mtc0: those are C, with one helper
 // of include/ee_kernel_traps.h for each such instruction.
 // name = kind
+func_00100000 = crt0
 func_00100008 = crt0
+func_001000B8 = crt0
+func_001000C0 = crt0
 func_003724F8 = mpeg
 func_00372570 = mpeg
 func_00372608 = mpeg
@@ -193,3 +198,7 @@ func_00393A68 = libc
 func_00393AC0 = libc
 func_0039F1F0 = sdk
 func_003A50C0 = handler
+func_003A5200 = handler
+func_003A5300 = handler
+func_001A2C40 = float
+func_001A2D50 = float

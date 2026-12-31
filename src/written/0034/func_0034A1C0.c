@@ -5,12 +5,10 @@ s128 *func_001C8570(void);
 void func_001C8658(s128 *, int);
 extern s128 D_003DD2A0[];
 
-/* Matching device: alternate pinned addresses for the individual VU0 loads.
-   Volatile writes keep the final VIF command after the quadword clear. */
+/* Each load names its address itself, so the game computes it every time.
+   Matching device: volatile writes keep the final VIF command after the quadword clear. */
 void func_0034A1C0(s128 *source) {
     s128 *p = func_001C8570();
-    register s128 *even __asm__("$4");
-    s128 *odd;
 
     M2C_FIELD(p, s16 *, -0x10) = 0x11;
     M2C_FIELD(p, s8 *, -1) = 0x6C;
@@ -35,18 +33,12 @@ void func_0034A1C0(s128 *source) {
     __asm__ volatile("sqc2 $vf24,%0" : "=m"(p[6]));
     p += 7;
 
-    even = D_003DD2A0;
-    __asm__ volatile("lqc2 $vf25,%0" : : "m"(even[0]));
-    odd = D_003DD2A0;
-    __asm__ volatile("lqc2 $vf26,%0" : : "m"(odd[1]));
-    even = D_003DD2A0;
-    __asm__ volatile("lqc2 $vf27,%0" : : "m"(even[2]));
-    odd = D_003DD2A0;
-    __asm__ volatile("lqc2 $vf28,%0" : : "m"(odd[3]));
-    even = D_003DD2A0;
-    __asm__ volatile("lqc2 $vf29,%0" : : "m"(even[4]));
-    odd = D_003DD2A0;
-    __asm__ volatile("lqc2 $vf30,%0" : : "m"(odd[5]));
+    __asm__ volatile("lqc2 $vf25,%0" : : "m"(D_003DD2A0[0]));
+    __asm__ volatile("lqc2 $vf26,%0" : : "m"(D_003DD2A0[1]));
+    __asm__ volatile("lqc2 $vf27,%0" : : "m"(D_003DD2A0[2]));
+    __asm__ volatile("lqc2 $vf28,%0" : : "m"(D_003DD2A0[3]));
+    __asm__ volatile("lqc2 $vf29,%0" : : "m"(D_003DD2A0[4]));
+    __asm__ volatile("lqc2 $vf30,%0" : : "m"(D_003DD2A0[5]));
     __asm__ volatile("sqc2 $vf25,%0" : "=m"(p[0]));
     __asm__ volatile("sqc2 $vf26,%0" : "=m"(p[1]));
     __asm__ volatile("sqc2 $vf27,%0" : "=m"(p[2]));
@@ -55,12 +47,9 @@ void func_0034A1C0(s128 *source) {
     __asm__ volatile("sqc2 $vf30,%0" : "=m"(p[5]));
     p += 6;
 
-    even = (s128 *)0x70003000;
-    __asm__ volatile("lqc2 $vf15,%0" : : "m"(even[0]));
-    odd = (s128 *)0x70003000;
-    __asm__ volatile("lqc2 $vf16,%0" : : "m"(odd[1]));
-    even = (s128 *)0x70003000;
-    __asm__ volatile("lqc2 $vf17,%0" : : "m"(even[2]));
+    __asm__ volatile("lqc2 $vf15,0(%0)" : : "r"(0x70003000));
+    __asm__ volatile("lqc2 $vf16,16(%0)" : : "r"(0x70003000));
+    __asm__ volatile("lqc2 $vf17,32(%0)" : : "r"(0x70003000));
     __asm__ volatile("sqc2 $vf15,%0" : "=m"(p[0]));
     __asm__ volatile("sqc2 $vf16,%0" : "=m"(p[1]));
     __asm__ volatile("sqc2 $vf17,%0" : "=m"(p[2]));

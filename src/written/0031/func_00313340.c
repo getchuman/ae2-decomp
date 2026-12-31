@@ -4,7 +4,7 @@
 
 s32 func_0019F030(void *);
 void func_0019F300(s32, s128, s128);
-void func_0019F340(void);
+s32 func_0019F340(void);
 s128 func_0019F128(s128);
 void func_0019F408(void);
 void func_0019F088(s32);
@@ -31,8 +31,6 @@ void func_00313340(void *arg0) {
     s32 handle = func_0019F030(arg0);
     func_0019F300(handle, D_005242A0[0], D_005242B0[0]);
     func_0019F340();
-    /* Matching device: keep v0 free for the first value. */
-    __asm__("" ::: "$2");
     x = VALUE(D_005242C0);
     PARAM(0x98) = x;
     x = VALUE(D_005242D0);

@@ -30,7 +30,6 @@ Sprite *func_0018A3F8(s32);
 void func_001CA420(s32 unused) {
     Vertex *base = D_003ED470.points;
     f32 radius;
-    /* Preserve the pass register. */
     s32 i;
     s32 j;
 
@@ -40,39 +39,26 @@ void func_001CA420(s32 unused) {
     }
     radius = D_003ED470.progress * 0x1.b6db6cp-1f / D_003ED470.limit;
     for (i = 0; i < 4; i++) {
-        s32 active;
-        Vertex *p;
-        /* Match the packed blue and alpha register. */
-        s128 high;
-        /* Match the constant channel register. */
-        register f32 white __asm__("$18");
-
         radius -= i * 0x1.47ae14p-7f;
         if (radius < 0.0f) {
             radius = 0.0f;
         }
-        active = 1;
-        p = base;
-        white = 255.0f;
-        high = ppacw(32.0f, white);
-        for (j = 0; j < 32; j++, p++) {
+        for (j = 0; j < 32; j++) {
             Sprite *s = func_0018A3F8(0);
-            s128 low;
-            /* Matching device: repack the two low channels per sprite. */
-            __asm__ volatile("ppacw %0,%1,%1" : "=r"(low) : "r"(white));
-            s->unk4 = active;
+
+            s->unk4 = 1;
             s->unk8 = 0x200;
             s->unkC = -1;
             s->unk70 = 0x42;
-            set_colors(s, ppacwn(high, low));
+            set_colors(s, color_set(255.0f, 255.0f, 255.0f, 32.0f));
             {
-                s128 vertices = vec_set(radius * p[0].x + 0.5f, radius * p[0].y + 0.5f,
-                               radius * p[1].x + 0.5f, radius * p[1].y + 0.5f);
-                s128 tex = vec_set(p[0].u, p[0].v, p[1].u, p[1].v);
+                s128 vertices = vec_set(radius * base[j].x + 0.5f, radius * base[j].y + 0.5f,
+                               radius * base[j + 1].x + 0.5f, radius * base[j + 1].y + 0.5f);
+                s128 tex = vec_set(base[j].u, base[j].v, base[j + 1].u, base[j + 1].v);
                 s->unk10 = vertices;
                 s->unk20 = tex;
             }
-            s->unk7C = active;
+            s->unk7C = 1;
         }
     }
 }

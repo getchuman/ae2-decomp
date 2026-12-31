@@ -5,8 +5,8 @@
 #include "vu0.h"
 #include "handle.h"
 s32 func_00249FA0(s32, s32, s32, s32);
-HandleWide WinAllocLocalMem(s32, s32);
-HandleWide func_0024A150(void);
+Handle WinAllocLocalMem(s32, s32);
+Handle func_0024A150(void);
 s32 WinGetLocalMem(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 void WinProcDef(s32, s128, s32, s128);
@@ -26,19 +26,18 @@ void func_00350980(s32);
 void func_0026B328(s32);
 void func_00265A88(s32);
 
-void WinProcMemSeq_m_staff_roll(HandleWide a, s128 arg1, s32 arg2, s128 arg3) {
+void WinProcMemSeq_m_staff_roll(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     switch (func_0024B140((s32) &a, (s32) D_004CB800, arg1, arg2, 3)) {
     case 2: {
-        HandleWide h = WinAllocLocalMem((s32) &a, 0x50);
+        Handle h = WinAllocLocalMem((s32) &a, 0x50);
         s32 n = func_00249FA0((s32) &h, (s32) D_0051CAB0, 0x6A1, (s32) D_0051CEC0);
 
         func_00221A20(n, 0x50);
         M2C_FIELD(n, s32 *, 0) = 0;
         h = func_0024A150();
-        M2C_FIELD(n, s64 *, 0x10) = h.id;
-        M2C_FIELD(n, s64 *, 0x18) = h.index;
+        M2C_FIELD(n, Handle *, 0x10) = h;
         M2C_FIELD(n, AnyField *, 0x20).w = 0;
-        M2C_FIELD(n, HandleWide *, 0x30) = func_0024A150();
+        M2C_FIELD(n, Handle *, 0x30) = func_0024A150();
         func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f));
         func_00265B40(n, 0x64);
         break;

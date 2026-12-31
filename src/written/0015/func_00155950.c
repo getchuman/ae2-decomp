@@ -15,7 +15,7 @@ s128 func_001383B8(s32);
 s128 func_00138B18(s32, s128);
 void *func_00138E40(s32, s128);
 s32 func_00139518(s32, f32);
-void func_001395C0(s32, s128, f32);
+s32 func_001395C0(s32, s128, f32);
 s32 func_0013A7F0(s32, s128, f32);
 void func_0013B4C0(s32, s32);
 void func_0013B5E8(s32, f32);
@@ -63,7 +63,6 @@ extern s128 D_004F0BC0[];
 extern s128 D_004F0BD0[];
 
 void func_00155950(u32 arg0, s32 arg1) {
-    /* Matching device: keep the actor in s3 and the case 2 limit in v0. */
     s128 length;
     s32 who = M2C_FIELD(arg1, s32 *, 0);
     s32 boss = func_001DA910(M2C_FIELD(arg1, s32 *, 0x438), 0);
@@ -98,7 +97,6 @@ void func_00155950(u32 arg0, s32 arg1) {
     case 2: {
         s128 at = func_001383B8(who);
         s32 count;
-        register s32 limit __asm__("$2");
         s128 way = func_0017C3B0(at, 0);
         if (M2C_FIELD(arg1, s32 *, 0x464) != 0) {
             way = vec_scale(way, -5.0f);
@@ -116,8 +114,7 @@ void func_00155950(u32 arg0, s32 arg1) {
         func_001395C0(who, at, M2C_FIELD(arg1, f32 *, 0x45C));
         count = M2C_FIELD(arg1, s32 *, 0x460) + 1;
         M2C_FIELD(arg1, s32 *, 0x460) = count;
-        limit = M2C_FIELD(arg1, s32 *, 0x50);
-        if (count >= limit) {
+        if (count >= M2C_FIELD(arg1, s32 *, 0x50)) {
             func_00156708(arg1, 0x19, 1, 0);
             func_0013D548(who, D_004F0AD0[0]);
             func_0013D548(who, D_004F0AE0[0]);

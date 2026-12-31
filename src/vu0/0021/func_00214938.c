@@ -1,11 +1,11 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
-#include "pair64.h"
+#include "handle.h"
 
 typedef struct {
     u8 pad0[0x10];
-    Pair64 window;
+    Handle window;
     u8 pad20[0x40];
 } Part;
 
@@ -25,29 +25,29 @@ typedef struct {
     /* 0x190 */ u8 pad190[0xC0];
     /* 0x250 */ s128 unk250;
     /* 0x260 */ u8 pad260[0x40];
-    /* 0x2A0 */ Pair64 camera;
+    /* 0x2A0 */ Handle camera;
     /* 0x2B0 */ u8 pad2B0[0x20];
-    /* 0x2D0 */ Pair64 window;
+    /* 0x2D0 */ Handle window;
 } Scene;
 
 s32 WinPostMsg(s32 *, s128, s32, s128);
 s128 func_001B79C0(s32);
 s128 func_0020BE98(s128, s128, s128);
-void func_00214458(Pair64 *);
+void func_00214458(Handle *);
 s32 func_00222010(s32);
 void func_00222880(s32, f32);
 void func_002228B8(s32, f32);
-s32 func_00224510(s32);
-s32 func_002284D0(Pair64 *);
-void func_00228838(Pair64 *, s128);
-s128 func_002289A8(Pair64 *);
-void func_00228B40(Pair64 *);
-s32 func_00249F10(Pair64 *);
+void *func_00224510(s32);
+s32 func_002284D0(Handle *);
+void func_00228838(Handle *, s128);
+s128 func_002289A8(Handle *);
+void func_00228B40(Handle *);
+s32 func_00249F10(Handle *);
 s32 func_0024B3D0(s128, s128, s32, s128);
-s32 func_0026B108(Pair64 *, s32);
-void func_0026B3B8(Pair64 *, s128);
-void func_0026B578(Pair64 *, s128);
-void func_0026B5F8(Pair64 *, s128);
+Handle func_0026B108(void *);
+void func_0026B3B8(Handle *, s128);
+void func_0026B578(Handle *, s128);
+void func_0026B5F8(Handle *, s128);
 s32 func_00342F38(s128);
 extern s128 D_003EE420[];
 extern s128 D_00514050[], D_00514060[], D_00514090[], D_005140A0[], D_005140B0[], D_005140C0[], D_005140D0[];
@@ -71,7 +71,7 @@ void func_00214948(Scene *self, s32 kind) {
 }
 
 void func_00214D30(Part *part) {
-    Pair64 *window = &part->window;
+    Handle *window = &part->window;
 
     if (func_00249F10(window) == 1) {
         func_00228B40(window);
@@ -79,8 +79,7 @@ void func_00214D30(Part *part) {
 }
 
 void func_00215BB8(Scene *self) {
-    Pair64 window;
-    Pair64 *old = &self->window;
+    Handle *old = &self->window;
     s32 rank = 0;
     s32 text;
 
@@ -96,8 +95,7 @@ void func_00215BB8(Scene *self) {
             text = 0x79;
         }
     }
-    func_0026B108(&window, func_00224510(text));
-    self->window = window;
+    self->window = func_0026B108(func_00224510(text));
     func_00214458(old);
     func_0026B3B8(old, vec_set(0.5f, 0.67f, 0.0f, 0.0f));
     func_0026B578(old, vec_set(10.0f, 0.0f, 0.0f, 0.0f));
@@ -105,7 +103,7 @@ void func_00215BB8(Scene *self) {
 }
 
 void func_00215F18(Scene *self) {
-    Pair64 *camera = &self->camera;
+    Handle *camera = &self->camera;
 
     func_00249F10(camera);
     func_00228838(camera, D_003EE420[0]);

@@ -23,8 +23,8 @@ typedef struct {
 } Decoder;
 void func_00370C48(Decoder *, const char *);
 extern const char D_00529A78[];
-void func_00373248(void *, void *);
-void func_003731E8(void *, void *, void *);
+void _copyRefImage(void *, void *);
+void _copyAddRefImage(void *, void *, void *);
 
 void _doMC(Decoder *s, int index)
 {
@@ -38,9 +38,9 @@ void _doMC(Decoder *s, int index)
     if (s->block[index].intra && s->block[index].skipped)
         func_00370C48(s, D_00529A78);
     if (s->block[index].intra)
-        func_00373248(s->block[index].output, s->block[index].samples);
+        _copyRefImage(s->block[index].output, s->block[index].samples);
     else if (s->block[index].skipped)
-        func_00373248(s->block[index].output, s->scratch);
+        _copyRefImage(s->block[index].output, s->scratch);
     else
-        func_003731E8(s->block[index].output, s->scratch, s->block[index].samples);
+        _copyAddRefImage(s->block[index].output, s->scratch, s->block[index].samples);
 }

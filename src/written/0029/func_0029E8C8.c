@@ -1,4 +1,3 @@
-#include "vec_cross_arg.h"
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
@@ -15,17 +14,17 @@ s32 func_00348A68(s32);
 
 extern s8 D_0053592E;
 
+/* matching device: the second operand goes through a variable of its own; the game has a copy of it. */
+static inline s128 cross_product(s128 a, s128 b) {
+    s128 second = b;
+
+    return vec_cross(a, second);
+}
+
 void func_0029E8C8(void) {
-    u8 sp[0x40] __attribute__((aligned(16)));
-    s128 temp_a0;
-    s128 temp_v0_2;
-    s128 temp_v0_3;
-    s128 temp_v1;
-    s128 temp_v1_2;
-    s128 pos;
-    s128 w;
-    /* Preserve the low half in v0 when replacing the Y component. */
-    register s128 low __asm__("$2");
+    VecUnion axes[4];
+    s128 right;
+    s128 front;
     s32 temp_s1;
     s32 temp_v0;
 
@@ -40,20 +39,12 @@ void func_0029E8C8(void) {
         func_00348A68(temp_s1);
     }
     func_002837B8(4);
-    temp_v1 = vec_scale(M2C_FIELD(temp_v0, VecUnion *, 0x840).v, 1.1f);
-    temp_v1_2 = vec_with_w(temp_v1, 0.0f);
-    temp_v0_2 = ppacw_0b(ppacw_0b(1.0f));
-    temp_a0 = temp_v1_2;
-    M2C_FIELD(sp, VecUnion *, 0x0).v = temp_v0_2;
-    M2C_FIELD(sp, VecUnion *, 0x10).v = temp_v1_2;
-    temp_v0_3 = vec_cross_arg(temp_v0_2, temp_a0);
-    M2C_FIELD(sp, VecUnion *, 0x20).v = temp_v0_3;
-    M2C_FIELD(sp, VecUnion *, 0x20).v = vec_normalize(temp_v0_3);
-    pos = M2C_FIELD(temp_v0, VecUnion *, 0x6A0).v;
-    low = pextlw(M2C_FIELD(temp_v0, f32 *, 0x8A4), pos);
-    pos = pcpyud(pos, pos);
-    pos = pcpyld(pos, low);
-    w = vec_with_w(pos, 1.0f);
-    M2C_FIELD(sp, VecUnion *, 0x30).v = w;
-    func_001B9958((s32) sp, 5.9999996f, 0.4f);
+    front = vec_with_w(vec_scale(M2C_FIELD(temp_v0, s128 *, 0x840), 1.1f), 0.0f);
+    right = ppacw_0b(ppacw_0b(1.0f));
+    axes[0].v = right;
+    axes[1].v = front;
+    axes[2].v = cross_product(right, front);
+    axes[2].v = vec_normalize(axes[2].v);
+    axes[3].v = vec_with_w(vec_with_y_in_high(M2C_FIELD(temp_v0, s128 *, 0x6A0), M2C_FIELD(temp_v0, f32 *, 0x8A4)), 1.0f);
+    func_001B9958((s32) axes, 5.9999996f, 0.4f);
 }

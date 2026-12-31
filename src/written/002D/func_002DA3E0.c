@@ -29,21 +29,12 @@ static inline f32 heading(f32 x, f32 z) {
 
 void func_002DA3E0(s32 arg0, s32 arg1) {
     f32 sp0_x;
-    /* Matching device: retain the two heading components and scalar
-     * temporaries in their original FPU registers. Volatile preserves
-     * the separate sign checks after updating the angle. */
+    f32 old;
+    f32 time;
+    f32 drag;
+    f32 turn;
     f32 z;
     f32 x;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f1;
-    register f32 one __asm__("$f0");
-    f32 temp_f1_2;
-    f32 temp_f3;
-    f32 temp_f5;
-    f32 var_f0_3;
-    f32 var_f0_4;
     f32 var_f1;
     f32 var_f23;
     s128 temp_s0;
@@ -57,35 +48,16 @@ void func_002DA3E0(s32 arg0, s32 arg1) {
     x = low_float(temp_s0);
     var_f23 = heading(x, z);
     var_f1 = heading(low_float(temp_s2), -low_float(pcpyud_a0(temp_s2)));
-    temp_f1 = var_f23 - var_f1;
-    if (temp_f1 < 0.0f) {
-        temp_f0 = temp_f1 - 3.1415926f;
-        var_f0_3 = float_mod(temp_f0, 6.2831851f) + 3.1415926f;
-    } else {
-        temp_f0_2 = temp_f1 + 3.1415926f;
-        var_f0_3 = float_mod(temp_f0_2, 6.2831851f) - 3.1415926f;
-    }
-    temp_f5 = M2C_FIELD(arg1, f32 *, 0x7B8);
-    one = 1.0f;
-    temp_f3 = M2C_FIELD(arg1, f32 *, 0x7BC);
-    M2C_FIELD(arg1, f32 *, 0x7BC) = temp_f3 + one;
-    temp_f1_2 = temp_f5 + (var_f0_3 * -0.4f * sp0_x);
-    temp_f0_3 = temp_f3 * 0.0001f * temp_f3;
-    M2C_FIELD(arg1, f32 *, 0x7B8) = temp_f1_2;
-    if (temp_f1_2 > 0.0f) {
-        var_f0_4 = temp_f1_2 - temp_f0_3;
-    } else {
-        var_f0_4 = temp_f1_2 + temp_f0_3;
-    }
-    M2C_FIELD(arg1, f32 *, 0x7B8) = var_f0_4;
-    if (!(temp_f5 > 0.0f) || !(M2C_FIELD(arg1, volatile f32 *, 0x7B8) <= 0.0f)) {
-        if (temp_f5 < 0.0f) {
-            if (M2C_FIELD(arg1, volatile f32 *, 0x7B8) >= 0.0f) {
-                goto block_28;
-            }
-        }
-    } else {
-block_28:
+    turn = angle_wrap(var_f23 - var_f1);
+    old = M2C_FIELD(arg1, f32 *, 0x7B8);
+    time = M2C_FIELD(arg1, f32 *, 0x7BC);
+    M2C_FIELD(arg1, f32 *, 0x7B8) = old + turn * -0.4f * sp0_x;
+    drag = time * 0.0001f * time;
+    M2C_FIELD(arg1, f32 *, 0x7BC) = time + 1.0f;
+    M2C_FIELD(arg1, f32 *, 0x7B8) += M2C_FIELD(arg1, f32 *, 0x7B8) > 0.0f ? -drag : drag;
+    /* matching device: the volatile reads. The game loads the angle again for each comparison. */
+    if ((old > 0.0f && M2C_FIELD(arg1, volatile f32 *, 0x7B8) <= 0.0f)
+        || (old < 0.0f && M2C_FIELD(arg1, volatile f32 *, 0x7B8) >= 0.0f)) {
         M2C_FIELD(arg1, f32 *, 0x7BC) = 0.0f;
         M2C_FIELD(arg1, f32 *, 0x7B8) = 0.0f;
     }

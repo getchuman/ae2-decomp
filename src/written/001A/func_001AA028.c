@@ -17,78 +17,41 @@ typedef struct {
     s32 numStamps, used, next;
 } Video;
 
+#define max(a, b) ((a) > (b) ? (a) : (b))
+
 s32 func_001AA028(Video *video, Stamp *input) {
-    /* Matching devices: retain the ring base and live offsets in their
-     * allocated registers. Volatile writes preserve stamp reset order. */
-    s32 used;
-    s32 position;
-    s32 capacity;
-    s32 bytes;
-    s32 skip;
-    s32 newCount;
-    register Stamp *stamps __asm__("$3");
-    register s32 start __asm__("$3");
-    s32 remaining;
-    s32 nextLength;
-    s32 length;
-    s32 index;
-    s32 more;
-    Stamp *stamp;
-    s32 delta;
+    s32 more = 1;
+    s32 index = (video->next - video->used + video->numStamps) % video->numStamps;
+    s32 size = video->count * 2048;
 
-    s32 current = video->next;
+    if (video->used > 0) {
+        while (more) {
+            Stamp *stamp = &video->stamps[index];
 
-    more = 1;
-    used = video->used;
-    capacity = video->numStamps;
-    index = (current - used + capacity) % capacity;
-    bytes = video->count << 0xB;
-    if (used > 0) {
-        stamps = video->stamps;
-        stamp = &stamps[index];
-        length = stamp->len;
-        if ((length != 0) && (input->len != 0)) {
-            Stamp *ring = stamps;
-            s64 empty = -1;
-
-            do {
-                register s32 sum __asm__("$2");
-                position = stamp->pos;
-                start = input->pos;
-                delta = (position + bytes) - start;
-                sum = start + input->len;
-                skip = sum - position;
-                if (length < skip) {
-                    skip = length;
-                }
-                remaining = length - skip;
-                if ((delta % bytes) < input->len) {
-                    stamp->pos = (position + skip) % bytes;
-                    stamp->len = remaining;
-                    if (remaining == 0) {
-                        if (stamp->pts >= 0) {
-                            ((volatile Stamp *)stamp)->len = 0;
-                            stamp->pos = 0;
-                            stamp->pts = empty;
-                            ((volatile Stamp *)stamp)->dts = empty;
-                        }
-                        newCount = video->used - 1;
-                        video->used = (s32) ((newCount < 0) ? 0 : newCount);
-                    }
-                } else {
-                    more = 0;
-                }
-                index = (s32) (index + 1) % video->numStamps;
-                if (more != 0) {
-                    stamp = &ring[index];
-                    nextLength = stamp->len;
-                    length = nextLength;
-                    if ((nextLength != 0) && (input->len != 0)) {
-                        continue;
-                    }
-                }
+            if (stamp->len == 0 || input->len == 0) {
                 break;
-            } while (1);
+            }
+            if ((stamp->pos + size - input->pos) % size < input->len) {
+                s32 skip = input->pos + input->len - stamp->pos;
+
+                if (stamp->len < skip) {
+                    skip = stamp->len;
+                }
+                stamp->pos = (stamp->pos + skip) % size;
+                stamp->len -= skip;
+                if (stamp->len == 0) {
+                    if (stamp->pts >= 0) {
+                        stamp->pts = -1;
+                        stamp->dts = -1;
+                        stamp->pos = 0;
+                        stamp->len = 0;
+                    }
+                    video->used = max(video->used - 1, 0);
+                }
+            } else {
+                more = 0;
+            }
+            index = (index + 1) % video->numStamps;
         }
     }
     return 0;

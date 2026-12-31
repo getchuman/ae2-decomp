@@ -41,7 +41,7 @@ void func_00192320(s32, s32);
 s8 func_00192390(s32, s128, s128, f32);
 s32 func_00192458(s32, s128, f32);
 void func_00192490(s32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 void func_001AD330(void *, s128, s32, s32);
 s32 func_001D3608(s128, s128, f32, s32, s64 *, s32);
 void func_001E0D18(s32, s32);

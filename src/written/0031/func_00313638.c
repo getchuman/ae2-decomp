@@ -11,24 +11,6 @@ extern M2C_UNK D_00524400[];
 extern s32 D_00535A80;
 extern s32 D_00535BF8;
 
-/* matching device: random_below with the bound held in s6 across the loop. */
-static inline s32 choose(s32 n) {
-    register s32 bound __asm__("$22") = n;
-    s32 r;
-
-    __asm__ volatile("lqc2 $vf13,80(%0)" : : "r"(&D_003B20A0));
-    __asm__ volatile("vrinit R,$vf13x");
-    __asm__ volatile("vrnext.x $vf1,R");
-    __asm__ volatile("vrnext.x $vf1,R");
-    __asm__ volatile("vrnext.x $vf1,R");
-    __asm__ volatile("cfc2 %0,$vi20" : "=r"(r));
-    r <<= 9;
-    __asm__ volatile("multu %0,%1" : : "r"(r), "r"(bound));
-    __asm__ volatile("mfhi %0" : "=r"(r));
-    __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));
-    return r;
-}
-
 void func_00313638(void) {
     u8 sp[0x10];
     s32 data;
@@ -39,9 +21,7 @@ void func_00313638(void) {
     s32 var_s1;
     s32 var_s3;
     void *var_s2;
-    register s32 limit __asm__("$22");
 
-    limit = 2;
     var_s2 = (void *) D_00535BF8 + 0x680;
     for (var_s3 = 0; var_s3 < 0xA; var_s3++) {
         data = D_00535A80;
@@ -109,7 +89,7 @@ void func_00313638(void) {
             M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x84) = 3.5f;
         }
         M2C_MEMBER(var_s2, f32 *, 0xA8) = func_0031D7F0(4, 1);
-        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x68) = choose(limit);
+        M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), s32 *, 0x68) = random_below(2);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x6C) = func_0031D7F0(9, 1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x70) = func_0031D7F0(0xA, 1);
         M2C_MEMBER(M2C_MEMBER(var_s2, void **, 0x80), f32 *, 0x74) = func_0031D7F0(0xB, 1);

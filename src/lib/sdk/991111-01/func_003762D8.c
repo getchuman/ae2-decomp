@@ -41,9 +41,9 @@ int func_003762D8(int channel, ColorTransfer *transfer)
         return 0;
     }
     if (transfer->completed < transfer->batches - 1) {
-        register u32 ctrl __asm__("$3");
-        register u32 address __asm__("$5");
-        register u32 size __asm__("$4");
+        u32 ctrl;
+        u32 address;
+        u32 size;
         DIntr();
         address = transfer->address;
         size = 0xffc0;
@@ -54,7 +54,7 @@ int func_003762D8(int channel, ColorTransfer *transfer)
         IPU_CMD = 0x700003ff;
         transfer->address = (transfer->address + 0xffc00) & 0x0fffffff;
     } else if (transfer->completed == transfer->batches - 1) {
-        register u32 ctrl __asm__("$5");
+        u32 ctrl;
         register u32 address __asm__("$4");
         transfer->blocks -= transfer->completed * 1023;
         DIntr();

@@ -3,8 +3,6 @@
 #include "mmi.h"
 #include "vu0.h"
 
-typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
-
 void func_00276628(s32);
 s32 func_00276670(s32);
 void func_00276E30(s32);
@@ -13,85 +11,112 @@ void func_002C61E8(s32);
 
 extern M2C_UNK D_004D5A10[];
 
-void func_002C5FA0(void *arg0) {
-    u8 sp[0x120] __attribute__((aligned(16)));
-    /* Matching device: retain the original vector copy register. */
-    register s128 copy __asm__("$11");
-    f32 len;
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f4;
-    s128 temp_v0;
-    s128 temp_v1;
-    s32 temp_t1;
-    void *temp_s1;
-    void *temp_t0;
+typedef struct {
+    s32 to;
+    s32 at;
+    s32 speed;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s128 unk20;
+    s128 unk30;
+    f32 angle[6];
+    s32 unk58[2];
+    f32 range[6];
+    s32 unk78[2];
+    f32 unk80;
+    f32 unk84;
+    f32 unk88;
+    s32 unk8C;
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    s32 unk9C;
+    u64 unkA0;
+    f32 unkA8;
+    f32 unkAC;
+    f32 unkB0;
+    f32 unkB4;
+    s32 unkB8;
+    s32 unkBC;
+    s8 unkC0;
+    u8 unkC1[0x2F];
+    s128 unkF0;
+    s128 unk100;
+} Mover;
 
-    temp_s1 = (void *)D_004D5A10 + (M2C_FIELD(arg0, E32 *, 0x50) << 7);
-    func_00276628((s32) sp);
-    temp_f4 = M2C_FIELD(arg0, f32 *, 0x4C);
-    temp_t0 = arg0 + 0x280;
-    temp_t1 = M2C_FIELD(arg0, E32 *, 0x50);
-    M2C_FIELD(sp, void **, 0x0) = arg0 + 0x230;
-    temp_v1 = (s128) 0;
-    M2C_FIELD(sp, void **, 0x8) = arg0 + 0x250;
-    M2C_FIELD(sp, VecUnion *, 0x20).v = temp_v1;
-    M2C_FIELD(sp, void **, 0xC) = arg0 + 0x260;
-    M2C_FIELD(sp, void **, 0x10) = arg0 + 0x270;
-    M2C_FIELD(sp, void **, 0x14) = (sp + 0xF0);
-    M2C_FIELD(sp, void **, 0x18) = (sp + 0x100);
-    M2C_FIELD(sp, s32 *, 0xB8) = 0x27;
-    M2C_FIELD(sp, f32 *, 0xA8) = M2C_FIELD(arg0, f32 *, 0x48);
-    M2C_FIELD(sp, f32 *, 0xB4) = M2C_FIELD(temp_s1, f32 *, 0x24);
-    M2C_FIELD(sp, s32 *, 0x98) = 7;
-    M2C_FIELD(sp, u64 *, 0xA0) = (u64) ((u64) (u32) arg0 << 0x20) >> 0x20;
-    copy = M2C_FIELD(temp_t0, VecUnion *, 0).v;
-    M2C_FIELD(sp, VecUnion *, 0x30).v = copy;
-    M2C_FIELD(sp, f32 *, 0x80) = temp_f4 * 0.5f;
-    M2C_FIELD(sp, f32 *, 0x84) = M2C_FIELD(temp_s1, f32 *, 0x20);
-    M2C_FIELD(sp, s8 *, 0xC0) = 0;
-    M2C_FIELD(sp, void **, 0x4) = temp_t0;
-    M2C_FIELD(sp, s32 *, 0xBC) = 0;
-    M2C_FIELD(sp, f32 *, 0xAC) = temp_f4;
-    M2C_FIELD(sp, s32 *, 0x94) = 2;
-    if ((temp_t1 == 0) || (temp_t1 == 2)) {
-        M2C_FIELD(sp, s32 *, 0x94) = 3;
-        M2C_FIELD(sp, f32 *, 0x88) = temp_f4 * 0.1f;
-        /* Keep the source pointer live until after the parameter stores. */
-        __asm__ volatile("" : : "r"(temp_t0));
+typedef struct {
+    u8 unk0[0x1C];
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+    f32 unk28;
+    f32 unk2C;
+    f32 unk30;
+    u8 unk34[0x4C];
+} Kind;
+
+void func_002C5FA0(void *arg0) {
+    Mover m;
+    Kind *kind;
+    f32 len;
+
+    kind = &((Kind *) D_004D5A10)[M2C_FIELD(arg0, s32 *, 0x50)];
+    func_00276628((s32) &m);
+    m.unkC0 = 0;
+    m.to = (s32) arg0 + 0x230;
+    m.speed = (s32) arg0 + 0x250;
+    m.unkC = (s32) arg0 + 0x260;
+    m.unk10 = (s32) arg0 + 0x270;
+    m.unk14 = (s32) &m.unkF0;
+    m.unk18 = (s32) &m.unk100;
+    m.unkB8 = 0x27;
+    m.at = (s32) arg0 + 0x280;
+    m.unkA8 = M2C_FIELD(arg0, VecUnion *, 0x40).f[2]; /* matching device: read as part of a vector, which decides its place among the loads */
+    m.unkB4 = kind->unk24;
+    m.unk98 = 7;
+    m.unkA0 = (u32) arg0;
+    m.unkBC = 0;
+    m.unkAC = M2C_FIELD(arg0, f32 *, 0x4C);
+    m.unk30 = M2C_FIELD(arg0, VecUnion *, 0x280).v;
+    m.unk94 = 2;
+    m.unk80 = M2C_FIELD(arg0, f32 *, 0x4C) * 0.5f;
+    m.unk20 = 0;
+    m.unk84 = kind->unk20;
+    if (M2C_FIELD(arg0, s32 *, 0x50) == 0 || M2C_FIELD(arg0, s32 *, 0x50) == 2) {
+        m.unk94 = 3;
+        m.unk88 = M2C_FIELD(arg0, f32 *, 0x4C) * 0.1f;
     }
-    temp_f0 = M2C_FIELD(sp, f32 *, 0xA8) * M2C_FIELD(temp_s1, f32 *, 0x2C);
-    temp_f1 = M2C_FIELD(sp, f32 *, 0xA8) * M2C_FIELD(temp_s1, f32 *, 0x28);
-    M2C_FIELD(sp, f32 *, 0x40) = 0.0f;
-    M2C_FIELD(sp, f32 *, 0x64) = temp_f0;
-    M2C_FIELD(sp, f32 *, 0x68) = temp_f0;
-    M2C_FIELD(sp, f32 *, 0xB0) = -4.9999996f;
-    M2C_FIELD(sp, s32 *, 0x90) = 6;
-    M2C_FIELD(sp, f32 *, 0x44) = 2.3561941f;
-    M2C_FIELD(sp, f32 *, 0x48) = 3.9269901f;
-    M2C_FIELD(sp, f32 *, 0x4C) = -0.78539801f;
-    M2C_FIELD(sp, f32 *, 0x50) = 0.78539801f;
-    M2C_FIELD(sp, f32 *, 0x6C) = temp_f1;
-    M2C_FIELD(sp, f32 *, 0x70) = temp_f1;
-    M2C_FIELD(sp, f32 *, 0x54) = 3.1415921f;
-    M2C_FIELD(sp, f32 *, 0x74) = M2C_FIELD(sp, f32 *, 0xA8) * M2C_FIELD(temp_s1, f32 *, 0x30);
-    M2C_FIELD(sp, f32 *, 0x60) = M2C_FIELD(sp, f32 *, 0xA8);
-    temp_v0 = M2C_FIELD(arg0, VecUnion *, 0x250).v;
-    M2C_FIELD(sp, VecUnion *, 0x110).v = vec_length(vec_with_y(temp_v0, M2C_FIELD(sp, f32 *, 0x40)));
-    len = M2C_FIELD(sp, f32 *, 0x110);
-    if ((M2C_FIELD(arg0, s32 *, 0x5C) != 0) || (0.004999999f < len)) {
-        if ((u32) (temp_t1 - 3) < 2U) {
+    m.unkB0 = -4.9999996f;
+    m.unk90 = 6;
+    m.angle[1] = 2.3561941f;
+    m.angle[2] = 3.9269901f;
+    m.range[1] = m.unkA8 * kind->unk2C;
+    m.range[2] = m.unkA8 * kind->unk2C;
+    m.angle[0] = 0.0f;
+    m.angle[3] = -0.78539801f;
+    m.angle[4] = 0.78539801f;
+    m.range[3] = m.unkA8 * kind->unk28;
+    m.range[4] = m.unkA8 * kind->unk28;
+    m.angle[5] = 3.1415921f;
+    m.range[5] = m.unkA8 * kind->unk30;
+    m.range[0] = m.unkA8;
+    len = vec_x(vec_length(vec_with_y(M2C_FIELD(arg0, VecUnion *, 0x250).v, m.angle[0])));
+    if (M2C_FIELD(arg0, s32 *, 0x5C) != 0 || len > 0.004999999f) {
+        if (M2C_FIELD(arg0, s32 *, 0x50) == 3 || M2C_FIELD(arg0, s32 *, 0x50) == 4) {
             func_002C61E8((s32) arg0);
         }
-        func_00276670((s32) sp);
+        func_00276670((s32) &m);
     } else if (len <= 0.004999999f) {
         M2C_FIELD(arg0, s32 *, 0x250) = 0;
         M2C_FIELD(arg0, s32 *, 0x258) = 0;
     }
-    if ((M2C_FIELD(arg0, E32 *, 0x50) != 0) && (M2C_FIELD(arg0, E32 *, 0x50) != 4)) {
-        M2C_FIELD(sp, f32 *, 0x80) = M2C_FIELD(arg0, f32 *, 0x4C);
-        M2C_FIELD(sp, f32 *, 0x84) = M2C_FIELD(temp_s1, f32 *, 0x1C);
-        func_00276E30((s32) sp);
-        func_00277440((s32) sp);
+    if (M2C_FIELD(arg0, s32 *, 0x50) != 0 && M2C_FIELD(arg0, s32 *, 0x50) != 4) {
+        m.unk80 = M2C_FIELD(arg0, f32 *, 0x4C);
+        m.unk84 = kind->unk1C;
+        func_00276E30((s32) &m);
+        func_00277440((s32) &m);
     }
 }

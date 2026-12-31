@@ -484,7 +484,7 @@ void func_00210390(void *arg0) {
 
 s32 func_001B79C0(s32);
 s128 func_002107A8(s32);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 extern s128 D_003EE270[];
 extern s128 D_003EE280[];
 extern s128 D_00513BB0[];

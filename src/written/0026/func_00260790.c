@@ -31,7 +31,7 @@ void func_0024B318(Handle *, s128, s128);
 void func_00249030(Handle *, s128);
 void func_00248FD8(Handle *, s128);
 void func_00249078(Handle *, s32);
-Handle func_00249260(Handle *);
+Handle func_00249260(Handle);
 void func_0024C158(Handle *, s32, s128);
 void func_0024C1D0(Handle *, s128);
 void func_0024C240(Handle *, s128);
@@ -47,7 +47,7 @@ void func_002602A8(Menu *, s32);
 void func_0025E950(Menu *, s32);
 void func_0025E960(Menu *, s32);
 s32 func_002490C8(Handle *);
-void func_0025F4C8(Menu *);
+void func_0025F4C8(Menu *, s32);
 void func_0025F598(Menu *);
 void func_00260650(Menu *);
 s32 func_00249F10(Handle *);
@@ -92,7 +92,7 @@ void func_00260790(Menu *m) {
         func_00249030(&m->first, vec_set(0.059999f, 0.18f, 0.384062f, 0.701071f));
         func_00248FD8(&m->first, vec_set(0.04f, 0.04f, 0.13f, 0.0f));
         func_00249078(&m->first, m->initial);
-        a = func_00249260(&m->first);
+        a = func_00249260(m->first);
         func_0024C158(&a, 0, 0);
         func_0024C1D0(&a, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         func_0024C240(&a, vec_set(0.01f, 0.01f, 0.0f, 0.0f));
@@ -107,7 +107,7 @@ void func_00260790(Menu *m) {
         copy_handle(&m->second, &k);
         global[0] = m->second;
         func_00248EA0(&m->second);
-        b = func_00249260(&m->second);
+        b = func_00249260(m->second);
         func_0024C158(&b, 0, 0);
         for (i = 0; i < 6; i++) {
             func_00249470(&m->second, D_0051BF20, i / 5 * 48, i % 5 * 48, 48, 48);
@@ -132,7 +132,7 @@ void func_00260790(Menu *m) {
         choices[0] = func_002490C8(&m->first);
         choices[1] = func_002490C8(&m->second);
         if (choices[0] != m->selected[0]) {
-            func_0025F4C8(m);
+            func_0025F4C8(m, choices[0]);
             if (m->frame >= 4) func_00249078(&m->second, 5);
         }
         m->selected[0] = choices[0];

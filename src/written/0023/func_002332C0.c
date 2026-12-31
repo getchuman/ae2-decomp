@@ -1,58 +1,53 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
-#include "handle.h"
+
+/* What the function shows of the structures. The names are guesses. */
+typedef struct {
+    s32 state;
+    u8 pad4[0xC];
+    s128 scale;
+    s128 position;
+    f32 unk30;
+    s32 picture;
+    u8 pad38[8];
+} Effect; /* size 0x40 */
+
+typedef struct {
+    u8 pad0[0x2700];
+    Effect effects[2];
+} Dance;
 
 s128 func_0020BE98(s128, s128, s128);
-s32 func_00224510(u32);
-void func_0026A560(void *, s128);
+void *func_00224510(s32);
+void func_0026A560(Handle, s128);
 void func_0026A918(Handle, s32, s128);
-void func_0026AA20(void *, s128);
-s32 func_0026B108(s32, void *);
+void func_0026AA20(Handle, s128);
+Handle func_0026B108(void *);
 void func_0026B3B8(Handle, s128);
-void func_0026B578(Handle *, s128);
-void func_0026B5F8(void *, s128);
-void func_0026B630(void *, f32);
-void func_0026B978(void *, s32);
+void func_0026B578(Handle, s128);
+void func_0026B5F8(Handle, s128);
+void func_0026B630(Handle, f32);
+void func_0026B978(Handle, s32);
 extern s32 D_0046D810[];
 extern s128 D_00518B90[];
 extern s128 D_00518BA0[];
 extern s32 D_00535248;
 
-void func_002332C0(s32 arg0, s32 arg1) {
-    s128 tmp95;
-    /* Matching device: retain the object in s0, the slot offset in a0 and its state in a2. */
-    register s32 p __asm__("$16") = arg0;
-    register s32 offset __asm__("$4") = arg1 * 64;
-    f32 tmp96;
-    s128 tmp17;
-    register s32 state __asm__("$6");
-    s128 tmp48;
-    s128 tmp94;
+void func_002332C0(Dance *self, s32 i) {
+    if (self->effects[i].state == 1 && D_00535248 == 0 && D_0046D810[0] == 1) {
+        Effect *effect = &self->effects[i];
+        Handle handle = func_0026B108(func_00224510(effect->picture));
 
-    /* Keep the initial state lookup separate from the later address calculation. */
-    __asm__("" : "+r"(p));
-    state = M2C_MEMBER(offset + arg0, s32 *, 0x2700);
-    if ((state == 1)) {
-        if ((D_00535248 == 0 && D_0046D810[0] == state)) {
-            Handle h;
-            p += offset;
-            p += 0x2700;
-            func_0026B108((s32)&h, (void *)func_00224510(M2C_MEMBER(p, s32 *, 0x34)));
-            tmp94 = M2C_MEMBER(p, s128 *, 0x20);
-            func_0026B3B8(h, tmp94);
-            func_0026B578(&h, M2C_MEMBER(p, VecUnion *, 0x10).v);
-            tmp17 = func_0020BE98(D_00518B90[0], D_00518BA0[0], vec_set(3.0f, 3.0f, 0.0f, 0.0f));
-            func_0026B5F8(&h, tmp17);
-            tmp96 = M2C_MEMBER(p, f32 *, 0x30);
-            tmp95 = vec_set(tmp96, 0.0f, 0.0f, 0.0f);
-            func_0026A918(h, 0, tmp95);
-            func_0026B978(&h, 0x1E);
-            func_0026A560(&h, vec_set(0.0f, 0.0f, 0.0f, 255.0f));
-            tmp48 = vec_set(255.0f, 255.0f, 255.0f, 0.0f);
-            func_0026AA20(&h, tmp48);
-            func_0026B630(&h, 65530.0f);
-        }
+
+        func_0026B3B8(handle, effect->position);
+        func_0026B578(handle, effect->scale);
+        func_0026B5F8(handle, func_0020BE98(D_00518B90[0], D_00518BA0[0], vec_set(3.0f, 3.0f, 0.0f, 0.0f)));
+        func_0026A918(handle, 0, vec_set(effect->unk30, 0.0f, 0.0f, 0.0f));
+        func_0026B978(handle, 30);
+        func_0026A560(handle, vec_set(0.0f, 0.0f, 0.0f, 255.0f));
+        func_0026AA20(handle, vec_set(255.0f, 255.0f, 255.0f, 0.0f));
+        func_0026B630(handle, 65530.0f);
     }
 }

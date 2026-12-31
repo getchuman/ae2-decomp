@@ -20,11 +20,8 @@ static inline void effect_at(s128 name, s128 pos) {
 static inline void sound_at(s128 name, s128 pos) {
     s32 id = func_001B7E98(name);
 
-    /* Matching device: prepare the volume before the sound lookup result is tested. */
-    register f32 volume __asm__("$f12") = 1.0f;
-
     if (id >= 0) {
-        func_001B7A88(id, pos, volume);
+        func_001B7A88(id, pos, 1.0f);
     }
 }
 

@@ -27,8 +27,6 @@ void func_00187B68(s32 *info, char *path) {
     s32 size;
     char *p;
     s32 fd;
-    /* Match the transfer length register. */
-    register s32 length __asm__("$16");
 
     func_0039CB60(D_00536320);
     switch (func_00187A00(path)) {
@@ -36,23 +34,28 @@ void func_00187B68(s32 *info, char *path) {
         while (!func_00187948(info, path + 7)) {
         }
         break;
-    case 1:
+    case 1: {
+        s32 length;
+
         fd = func_003A0AF8(path, 1);
         length = func_003A0F00(fd, 0, 2);
         func_003A0D80(fd);
         info[1] = length;
         break;
-    case 2:
+    }
+    case 2: {
+        s32 count;
+
         func_001872E8();
         p = path;
         while (*p != ',') {
             p++;
         }
         func_0039459C(req.path, p + 1);
-        length = func_0039472C(req.path) + 17;
+        count = func_0039472C(req.path) + 17;
         req.op = 0;
         do {
-            if (func_003A13A8(D_00534478, &req, length) >= 0 &&
+            if (func_003A13A8(D_00534478, &req, count) >= 0 &&
                 func_003A1138(D_00534478, &size, 4) >= 0) {
                 break;
             }
@@ -60,6 +63,7 @@ void func_00187B68(s32 *info, char *path) {
         } while (1);
         info[1] = size;
         break;
+    }
     }
     func_0039CB40(D_00536320);
 }

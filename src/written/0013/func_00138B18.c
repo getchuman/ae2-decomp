@@ -1,21 +1,24 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_00138B18(s32 base, s128 key) {
-    /* Matching devices: pin the index and result and recompute the
-       indexed address after the key comparison. */
-    s32 i;
-    s32 count = M2C_FIELD(base, s32 *, 0x1C34);
-    s128 value = M2C_FIELD(base, s128 *, 0x10);
+/* A table that gives each key a value. The names are guesses. */
+typedef struct {
+    u8 unk0[0x10];
+    s128 fallback;
+    u8 unk20[0x1C14];
+    s32 count;
+    u8 unk1C38[8];
+    s128 key[24];
+    s128 value[24];
+} Table;
 
-    for (i = 0; i < count; i++) {
-        s32 offset = i * 16;
-        if (vec_equal(key, M2C_FIELD(offset + base, s128 *, 0x1C40)) == 1) {
-            s32 entry;
-            __asm__("" : "+r"(base));
-            entry = offset + base;
-            value = M2C_FIELD(entry, s128 *, 0x1DC0);
+s128 func_00138B18(Table *table, s128 key) {
+    s32 i;
+    s128 value = table->fallback;
+
+    for (i = 0; i < table->count; i++) {
+        if (vec_equal(key, table->key[i]) == 1) {
+            value = table->value[i];
             break;
         }
     }

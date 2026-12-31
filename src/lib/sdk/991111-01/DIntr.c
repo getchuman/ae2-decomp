@@ -18,7 +18,6 @@ s32 DIntr(void)
             __asm__ volatile("sync.p");
             __asm__ volatile("mfc0 %0, $12" : "=r"(current));
             mask = 0x10000;
-            __asm__("" : "+r"(mask));
             current &= mask;
         } while (current);
     } else {

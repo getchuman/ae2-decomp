@@ -19,7 +19,7 @@
 int strncmp(const char *s1, const char *s2, u32 n)
 {
     /* matching device: fixed registers here and below; several variables take turns in one register. */
-    register unsigned long *a1 asm("$7");
+    unsigned long *a1;
     register unsigned long *a2 asm("$8");
     int align;
 
@@ -37,12 +37,12 @@ int strncmp(const char *s1, const char *s2, u32 n)
         a1 = (unsigned long *)s1;
         if (!low) {
             register unsigned long highs asm("$8");
-            register u128 ones128 asm("$10");
+            u128 ones128;
             register u128 highs128 asm("$9");
             register long part asm("$3");
-            register long high asm("$2");
-            register u128 v1 asm("$3");
-            register u128 v2 asm("$2");
+            long high;
+            u128 v1;
+            u128 v2;
 
             v1 = *(u128 *)s1;
             /* matching device: the extra input and the empty asm keep this copy between the two loads. */
@@ -78,7 +78,6 @@ int strncmp(const char *s1, const char *s2, u32 n)
                 int last = n < 16;
 
                 /* matching device: advance after the test, in the branch delay slot. */
-                __asm__("" : : "r"(v1), "r"(last));
                 a2 += 2;
                 if (!last) {
                     /* matching device: the load below uses the pointer itself, not a copy of the sum. */

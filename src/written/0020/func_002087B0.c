@@ -5,9 +5,9 @@
 
 s32 func_001C6988(s128);
 void func_001C6A58(s128, s32, f32);
-void func_00281290(s128, s128);
-void func_002812C0(s128, s128, s128, f32);
-void func_00348628(void *, void *, s128, s128);
+s32 func_00281290(s128, s128);
+s32 func_002812C0(s128, s128, s128, f32);
+s32 func_00348628(void *, void *, s128);
 extern M2C_UNK D_00512C60[];
 extern M2C_UNK D_00512C90[];
 extern M2C_UNK D_00512CA0[];
@@ -51,11 +51,9 @@ void func_002087B0(void *arg0, void *arg1) {
     }
     temp_a2 = M2C_FIELD(arg1, s128 *, 0x20);
     if (vec_is_nonzero(temp_a2) != 0) {
-        func_00348628(sp, arg0 + 0x30, temp_a2, temp_a3);
+        func_00348628(sp, arg0 + 0x30, temp_a2);
         {
-            /* Matching device: keep the unit vector in v1 until the transform. */
-            register s128 unit __asm__("$3") = vec_unit_w();
-            __asm__("" : "+r"(unit));
+            s128 unit = vec_unit_w();
             temp_a1 = mat_apply(sp, unit);
         }
         temp_v0 = M2C_FIELD(arg1, s32 *, 4);

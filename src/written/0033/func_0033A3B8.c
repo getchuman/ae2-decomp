@@ -31,9 +31,6 @@ static inline void send_transform(s32 target, VecUnion *matrix, s32 owner) {
 #define VEC(off) M2C_FIELD(actor, s128 *, off)
 
 s32 func_0033A3B8(s32 id, s32 actor) {
-    /* Matching device: the pins preserve the filter test and 64-bit hit loads.
-       Empty barriers keep the filter live on the fallthrough path and retain
-       the mask followed by the zero test in the return calculation. */
     s64 hits[32];
     s32 result = 0;
     s32 blocked = 0;
@@ -49,13 +46,7 @@ s32 func_0033A3B8(s32 id, s32 actor) {
         if (!(FIELD(0x2B8) & 0x100)) return 0;
         break;
     case 19:
-        {
-            s32 bits = FIELD(0x2C0);
-            register s32 filter __asm__("$2") = 0x10000200;
-            if (!(bits & filter)) return 0;
-            __asm__ volatile("" : : "r"(filter));
-        }
-        if (!(FIELD(0x2B8) & 0x100)) return 0;
+        if (!(FIELD(0x2C0) & 0x10000200) || !(FIELD(0x2B8) & 0x100)) return 0;
         break;
     case 7: {
         u64 self;

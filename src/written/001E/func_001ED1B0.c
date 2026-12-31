@@ -17,15 +17,12 @@ f32 func_00207D80(s32) __attribute__((pure));
 s32 func_002C3208(void);
 
 void func_001ED1B0(s32 arg0) {
-    register f32 x __asm__("$2");
-    register f32 z __asm__("$3");
+    f32 x;
+    f32 z;
     VecUnion dist;
     f32 temp_f0;
-    register f32 angle __asm__("$f1");
+    f32 angle;
     f32 temp_f1;
-    f32 var_f0;
-    f32 dz;
-    f32 dx;
     f32 yaw;
     s128 var_s0;
     s32 var_s1;
@@ -38,28 +35,21 @@ void func_001ED1B0(s32 arg0) {
     var_s1 = func_001E7328(var_s2);
     var_s0 = func_00207D60(var_s1);
     yaw = func_00207D80(var_s1);
-    var_s0 = vec_sub(M2C_FIELD(func_002C3208(), s128 *, 0x10), var_s0);
-    horizontal = vec_drop_y(var_s0);
+    horizontal = vec_drop_y(vec_sub(M2C_FIELD(func_002C3208(), s128 *, 0x10), var_s0));
     z = low_float(pcpyud_a0(horizontal));
     x = low_float(horizontal);
-    /* Extract both components before the transfers to the FPU. */
-    __asm__("" : "+r"(z), "+r"(x));
-    dz = z;
-    dx = x;
-    if (dz == 0.0f) {
+    if (z == 0.0f) {
         angle = 1.5707963f;
-        if (dx < 0.0f) {
+        if (x < 0.0f) {
             angle = -1.5707963f;
         }
     } else {
-        angle = func_001A2D50(dx / dz);
-        if (dz < 0.0f) {
-            if (dx < 0.0f) {
-                var_f0 = -3.1415926f;
-                angle += var_f0;
+        angle = func_001A2D50(x / z);
+        if (z < 0.0f) {
+            if (x < 0.0f) {
+                angle += -3.1415926f;
             } else {
-                var_f0 = 3.1415926f;
-                angle += var_f0;
+                angle += 3.1415926f;
             }
         }
     }

@@ -14,27 +14,19 @@ s32 func_0033B780(s32);
 
 extern M2C_UNK D_005200E0[];
 
+typedef struct { s32 unk0; s32 kind; s32 mask; s32 unkC; } Entry;
+typedef struct { u8 unk0[0xC]; Entry entries[16]; } Node;
 s128 func_002CF8F0(s32 arg0, s32 arg1, s128 arg2) {
     s32 mask;
     s32 object;
     s32 id;
     s32 index;
     s32 state;
-    void *field;
     void *current;
-    void *flags;
     void *nextChild;
     void *next;
-    /* Matching device: preserve the list cursor, entry cursor and indexed
-     * status loads in their original registers. */
-    register void *first __asm__("$20");
-    void *second;
-    register void *cursor __asm__("$16");
-    s32 one;
-    s32 result;
-    register s32 off __asm__("$3");
     void *child;
-    register void *node __asm__("$17");
+    void *node;
 
     func_00339388(arg0, arg1, 0);
     node = M2C_FIELD(arg1, void **, 0x3C0);
@@ -50,36 +42,24 @@ s128 func_002CF8F0(s32 arg0, s32 arg1, s128 arg2) {
                     if (mask & 0x01000000) {
                         func_002CFB78((s32) node);
                     }
-                    index = 0;
-                    first = node + 0x10;
-                    second = node + 0x14;
-                    cursor = node + 0xC;
-                    for (; index < 0x10; index++) {
-                        /* Matching device: compute both field addresses from the
-                         * same scaled index before testing either value. */
-                        off = index * 0x10;
-                        __asm__("" : "+r"(off) : "r"(index));
-                        flags = second + off;
-                        __asm__("" : "+r"(off) : "r"(flags));
-                        field = first + off;
-                        if ((M2C_FIELD(field, s32 *, 0) >= 0) && (mask & M2C_FIELD(flags, s32 *, 0))) {
-                            func_002CFC10((s32) node, (s32) cursor);
+                    for (index = 0; index < 0x10; index++) {
+                        if (((Node *) node)->entries[index].kind >= 0 && (mask & ((Node *) node)->entries[index].mask)) {
+                            func_002CFC10((s32) node, (s32) &((Node *) node)->entries[index]);
                         }
-                        cursor += 0x10;
                     }
                     child = M2C_FIELD(node, void **, 8);
                     if (child != NULL) {
-                        /* Matching device: hoist the conditional move operand. */
-                        one = 1;
-                        __asm__("" : "+r"(one));
+
                         do {
                             state = M2C_FIELD(child, s32 *, 0xC);
                             nextChild = M2C_FIELD(child, void **, 0);
                             if (state <= 0) {
                                 func_002919B0(M2C_FIELD((void *)D_005200E0, s128 *, 0), M2C_FIELD(node, s128 *, 0x110), M2C_FIELD(arg1, s32 *, 0x3CC), M2C_FIELD(child, s32 *, 4));
-                                result = 0;
-                                if (M2C_FIELD(arg1, s32 *, 0x2BC) & 1) result = one;
-                                M2C_FIELD(child, s32 *, 0xC) = result;
+                                if (M2C_FIELD(arg1, s32 *, 0x2BC) & 1) {
+                                    M2C_FIELD(child, s32 *, 0xC) = 1;
+                                } else {
+                                    M2C_FIELD(child, s32 *, 0xC) = 0;
+                                }
                             }
                             current = child;
                             child = nextChild;

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00223810(s32);
+void *func_00223810(s32);
 extern s32 D_003B20E4[];
 
 s32 func_00223630(s32 arg0) {

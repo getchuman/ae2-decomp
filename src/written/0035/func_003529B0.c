@@ -25,7 +25,10 @@ static inline void transform_box(void *matrix, s128 lo, s128 hi) {
                      "sqc2 $vf3,0x330(%0)\n\tsqc2 $vf4,0x340(%0)\n\t"
                      "sqc2 $vf5,0x350(%0)\n\tsqc2 $vf6,0x360(%0)\n\t"
                      "sqc2 $vf7,0x370(%0)\n\tsqc2 $vf8,0x380(%0)" : : "r"(SCRATCH) : "memory");
-    vu0_restore_8();
+    /* Matching device: a block that runs once; the original perhaps had a macro here. */
+    do {
+        vu0_restore_8();
+    } while (0);
 }
 
 s32 func_003529B0(void *matrix, s128 lo, s128 hi) {
@@ -35,8 +38,6 @@ s32 func_003529B0(void *matrix, s128 lo, s128 hi) {
 
     transform_box(matrix, lo, hi);
     region = D_00535F6C;
-    /* Matching device: load the region list before its count. */
-    __asm__ volatile("" : : "r"(region));
     for (i = 0; i < D_00535F68; i++, region++) {
         s32 count;
         s32 outside = 0;

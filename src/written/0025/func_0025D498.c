@@ -1,52 +1,40 @@
 #include "common.h"
 #include "m2c_macros.h"
-#include "pair64.h"
+#include "handle.h"
 
-void func_0024A150(s32);
+Handle func_0024A150(void);
 s32 func_0024B0B8(s32);
 s32 func_0024DC20(s32);
-s32 func_0025D780(s32, s32, s32, s32);
-Pair64 func_0025D858(s32, s32);
+Handle func_0025D780(s32, s32, s32);
+Handle func_0025D858(s32, s32);
 void func_0025E578(void *, s128);
 s32 func_002604C8(void);
 
 extern s128 D_0048E300[];
 
 void func_0025D498(s32 obj) {
-    Pair64 first, second, h, other;
+    Handle first, second, h, other;
     s32 i;
-    void *slot;
     s32 record;
     s32 enabled;
     s32 entry;
     s32 child;
     s128 *positions;
 
-    slot = (void *) obj + 0x3AD70;
-    for (i = 0; i < 32; i++) {
-        func_0024A150((s32) &first);
-        {
-            s64 low = first.a;
-            s64 high = first.b;
+    {
+        Handle *slots = (Handle *) (obj + 0x3AD70);
 
-            M2C_FIELD(slot, s64 *, 0) = low;
-            M2C_FIELD(slot, s64 *, 8) = high;
+        for (i = 0; i < 32; i++) {
+            first = func_0024A150();
+            slots[i] = first;
         }
-        slot += 16;
     }
     {
-        Pair64 *buf = &second;
-        slot = (void *) obj + 0x3AF70;
-        for (i = 0; i < 32; i++) {
-            func_0024A150((s32) buf);
-            {
-                s64 low = second.a;
-                s64 high = second.b;
+        Handle *slots = (Handle *) (obj + 0x3AF70);
 
-                M2C_FIELD(slot, s64 *, 0) = low;
-                M2C_FIELD(slot, s64 *, 8) = high;
-            }
-            slot += 16;
+        for (i = 0; i < 32; i++) {
+            second = func_0024A150();
+            slots[i] = second;
         }
     }
     {
@@ -66,7 +54,7 @@ void func_0025D498(s32 obj) {
                 enabled = 1;
             }
             if (enabled) {
-                func_0025D780((s32) &h, obj, 0x9A, i);
+                h = func_0025D780(obj, 0x9A, i);
                 func_0025E578(&h, *positions);
             }
         }

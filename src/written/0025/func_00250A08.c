@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-#include "pair64.h"
+#include "handle.h"
 
-s32 func_00224510(s32);
+void *func_00224510(s32);
 void func_002505F0(s32);
 s128 func_0026A560(s32, s128);
 void func_0026A5B0(s32, s128, s32);
 f32 func_0026A8B0(s32, s128);
 void func_0026A918(s32, s32, s128);
 typedef union { s64 l; f32 f[2]; } Half;
-Pair64 func_0026B108(s32);
+Handle func_0026B108(void *);
 void func_0026B508(s32);
 void func_0026B630(s32, f32);
 
@@ -22,7 +22,7 @@ void func_00250A08(s32 object) {
     /* Matching device: keep the object in s2, separate from the handle. */
     s32 arg0 = object;
     volatile s128 position;
-    Pair64 h;
+    Handle h;
     s32 handle;
     s32 current;
     s32 cursor;
@@ -43,8 +43,8 @@ void func_00250A08(s32 object) {
     } while (remaining >= 0);
     h = func_0026B108(func_00224510(0x58));
     {
-        s64 a = h.a;
-        s64 b = h.b;
+        s64 a = h.id;
+        s64 b = M2C_FIELD(&h, s64 *, 8);
         M2C_FIELD(arg0, Half *, 0x3A810).l = a;
         M2C_FIELD(arg0, Half *, 0x3A818).l = b;
     }

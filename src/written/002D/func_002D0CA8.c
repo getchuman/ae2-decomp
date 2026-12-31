@@ -12,7 +12,7 @@ void func_00194948(s128, s32);
 s128 func_0020BE98(s128, s128, s128);
 void func_00238590(void *);
 s32 func_00249F10(s32);
-s32 func_0024A150(s32);
+Handle func_0024A150(void);
 s32 func_002D1270(s32);
 void func_00301308(s32);
 f32 func_00301320(void *, s32);
@@ -33,7 +33,6 @@ extern M2C_UNK D_005201C0[];
 extern M2C_UNK D_005201D0[];
 
 s32 func_002D0CA8(s32 arg0) {
-    Handle c_0;
     f32 temp_f0;
     f32 temp_f20;
     f32 temp_f21;
@@ -60,8 +59,7 @@ s32 func_002D0CA8(s32 arg0) {
         M2C_FIELD(temp_s2, s32 *, 0x18) = 0;
         M2C_FIELD(temp_s2, s32 *, 0x20) = 1;
         var_f20 = temp_f20 + temp_f0;
-        func_0024A150((s32) &c_0);
-        M2C_FIELD(temp_s2, Handle *, 0x30) = c_0;
+        M2C_FIELD(temp_s2, Handle *, 0x30) = func_0024A150();
         func_001942D8(var_f20, temp_f21, func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s2, s32 *, 0x10)), 0, 7, 0, 9, 0);
         func_00194948(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s2, s32 *, 0x10)), 0x67);
         func_00194178(func_003022D0(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(temp_s2, s32 *, 0x10)), temp_f22);

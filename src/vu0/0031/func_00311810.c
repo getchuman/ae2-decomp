@@ -107,7 +107,7 @@ s128 func_00311810(s32 arg0, Work *self, s128 data) {
         }
         if (self->unk2E4 & 2) {
             length.v = vec_length(self->unk300);
-            D_003E01C0.buttons |= 0x800;
+            D_003E01C0[0].buttons |= 0x800;
             factor = self->unk3C4 * length.f[0];
             way.v = vec_scale(vec_axis_y(), factor);
             self->unk2E4 &= ~2;

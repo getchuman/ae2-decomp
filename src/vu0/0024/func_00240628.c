@@ -51,7 +51,7 @@ typedef struct {
 s32 WinPostMsg(Handle *, s128, s32, s128);
 void func_00198828(f32, f32);
 void func_001998B8(f32, f32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_001B79C0(s32);
 s128 func_0020BE98(s128, s128, s128);
 s64 func_00223290(void);

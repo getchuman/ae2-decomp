@@ -1,10 +1,24 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
-#include "pair64.h"
-typedef union { Pair64 pair; s128 q; } PackedValue;
+#include "script_stack.h"
+
+/* The names are guesses. */
+typedef struct {
+    s128 unk0;
+    s128 unk10;
+    u8 unk20[0x10];
+    s128 matrix[4];
+    u8 unk70[0x10];
+} First;
+
+typedef struct {
+    s128 unk0;
+    s128 unk10;
+    s128 unk20;
+    s128 matrix[4];
+    s128 unk70;
+} Second;
 
 s32 func_0019F030(s32);
 void func_0019F088(s32);
@@ -20,97 +34,57 @@ s32 func_00348110(s32);
 void func_00348130(void *, s32, s32);
 s32 func_00348150(s32);
 
-/* VU0 multiplies each component by the degree-to-radian factor held in a GPR. */
-static inline s128 radians(s128 angles, s32 factor) {
-    s128 out;
-    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(factor));
+extern ScriptValue D_00526690;
+extern ScriptValue D_005266D0;
+extern ScriptValue D_005266E0;
+extern s128 D_005266A0[];
+extern s128 D_005266B0[];
+extern s128 D_005266C0[];
+extern s128 D_005266F0[];
+extern s128 D_00526700[];
+extern s128 D_00526710[];
+extern s128 D_00526720[];
+extern s128 D_00526730[];
+extern s128 D_00526740[];
+extern s128 D_00526750[];
+extern s128 D_00526760[];
+extern s128 D_00526770[];
+extern s128 D_00526780[];
+extern s128 D_00526790[];
+extern s128 D_005267A0[];
+extern s128 D_005267B0[];
+extern s128 D_005267C0[];
+extern s128 D_005267D0[];
+extern u8 D_00535F08[];
+extern u8 D_00535F10[];
+
+static inline s128 radians(s128 angles) {
+    s128 result;
+
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(0.017453291f));
     __asm__ volatile("qmtc2 %0,$vf1" : : "r"(angles));
     __asm__ volatile("vmulx.xyzw $vf1,$vf1,$vf2x");
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(out));
-    return out;
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(result));
+    return result;
 }
 
-extern M2C_UNK D_00526690[];
-extern M2C_UNK D_005266A0[];
-extern M2C_UNK D_005266B0[];
-extern M2C_UNK D_005266C0[];
-extern M2C_UNK D_005266D0[];
-extern M2C_UNK D_005266E0[];
-extern M2C_UNK D_005266F0[];
-extern M2C_UNK D_00526700[];
-extern M2C_UNK D_00526710[];
-extern M2C_UNK D_00526720[];
-extern M2C_UNK D_00526730[];
-extern M2C_UNK D_00526740[];
-extern M2C_UNK D_00526750[];
-extern M2C_UNK D_00526760[];
-extern M2C_UNK D_00526770[];
-extern M2C_UNK D_00526780[];
-extern M2C_UNK D_00526790[];
-extern M2C_UNK D_005267A0[];
-extern M2C_UNK D_005267B0[];
-extern M2C_UNK D_005267C0[];
-extern M2C_UNK D_005267D0[];
-extern M2C_UNK D_00535F08[];
-extern M2C_UNK D_00535F10[];
+void func_00348170(s32 source, s32 owner) {
+    ScriptValue root = D_00526690;
+    s32 stream;
+    s32 firstCount = 0;
+    s32 count = 0;
+    s32 i;
 
-/* Matching device: keep the owner and stream on the stack, and preserve the
-   two-half copy of the initial key. Register pins and empty asm reproduce
-   the load order and keep the entry counts live for both loop tests. */
-void func_00348170(s32 source, s32 arg1) {
-    PackedValue rootKey;
-    PackedValue cornerA;
-    PackedValue cornerB;
-    volatile s32 owner;
-    volatile s32 stream;
-    s128 firstScale;
-    s128 secondScale;
-    s128 firstAngles;
-    s128 secondAngles;
-    s128 zero;
-    s32 secondCount;
-    register s32 firstLeft __asm__("$19");
-    s32 secondLeft;
-    s32 firstCount;
-    void *firstList;
-    void *secondList;
-    register void *firstEntry __asm__("$18");
-    void *secondEntry;
-    register void *firstMatrix __asm__("$20");
-    void *secondMatrix;
-
-    firstCount = 0;
-    secondCount = 0;
-    owner = arg1;
-    {
-        volatile Pair64 *start = (Pair64 *)D_00526690;
-        s64 tail = start->b;
-        s64 head = start->a;
-        rootKey.pair.b = tail;
-        rootKey.pair.a = head;
-    }
     stream = func_0019F030(source);
-    __asm__ volatile("" ::: "memory");
-    {
-        s128 *name = (s128 *)D_005266A0;
-        s128 key;
-        __asm__ volatile("" : "+r"(name));
-        key = rootKey.q;
-        __asm__ volatile("" : "+r"(name), "+r"(key) : : "memory");
-        {
-            s32 handle;
-            handle = stream;
-            __asm__("" : "+r"(handle), "+r"(name));
-            func_0019F300(handle, key, *name);
-        }
-    }
+    func_0019F300(stream, root.q, D_005266A0[0]);
     if (func_0019F340() == 0) {
-        s128 origin = func_0019F128(M2C_MEMBER((void *)D_005266B0, s128 *, 0));
-        s128 extent = func_0019F128(M2C_MEMBER((void *)D_005266C0, s128 *, 0));
-        s128 lo, hi;
-        cornerA.pair = M2C_FIELD(D_005266D0, Pair64 *, 0);
-        cornerB.pair = M2C_FIELD(D_005266E0, Pair64 *, 0);
-        /* Transform both corners by the extent and add the origin. */
+        s128 origin = func_0019F128(D_005266B0[0]);
+        s128 extent = func_0019F128(D_005266C0[0]);
+        ScriptValue cornerA = D_005266D0;
+        ScriptValue cornerB = D_005266E0;
+        s128 low, high;
+
+        /* Both corners times the extent, plus the origin */
         __asm__ volatile("qmtc2 %0,$vf1" : : "r"(cornerA.q));
         __asm__ volatile("qmtc2 %0,$vf2" : : "r"(cornerB.q));
         __asm__ volatile("qmtc2 %0,$vf3" : : "r"(origin));
@@ -119,88 +93,55 @@ void func_00348170(s32 source, s32 arg1) {
         __asm__ volatile("vmaddw.xyzw $vf1,$vf3,$vf0w");
         __asm__ volatile("vmula.xyzw ACC,$vf2,$vf4");
         __asm__ volatile("vmaddw.xyzw $vf2,$vf3,$vf0w");
-        __asm__ volatile("qmfc2 %0,$vf1" : "=r"(hi));
-        __asm__ volatile("qmfc2 %0,$vf2" : "=r"(lo));
-        func_00348050(owner, lo, hi);
+        __asm__ volatile("qmfc2 %0,$vf1" : "=r"(high));
+        __asm__ volatile("qmfc2 %0,$vf2" : "=r"(low));
+        func_00348050(owner, low, high);
     }
     func_0019F408();
     if (func_00348110(owner) == 0) {
-        {
-            register s128 key __asm__("$5") = rootKey.q;
-
-            func_0019F300(stream, key, M2C_MEMBER((void *)D_005266F0, s128 *, 0));
-        }
+        func_0019F300(stream, root.q, D_005266F0[0]);
         while (func_0019F340() == 0) firstCount++;
         func_0019F408();
         if (firstCount > 0) {
-            firstList = func_00347A68(firstCount << 7, (void *)D_00535F08);
-            {
-                register s128 key __asm__("$5") = rootKey.q;
+            First *list = func_00347A68(firstCount * sizeof(First), D_00535F08);
 
-                func_0019F300(stream, key, M2C_MEMBER((void *)D_00526700, s128 *, 0));
-            }
-            __asm__ volatile("" : "+r"(firstCount));
-            if (firstCount > 0) {
-                register s32 factor __asm__("$22") = 0x3C8EFA34;
-                __asm__("" : "+r"(factor), "+r"(firstList), "+r"(firstCount));
-                firstMatrix = firstList + 0x30;
-                firstEntry = firstList;
-                firstLeft = firstCount;
-                do {
-                    func_0019F340();
-                    M2C_MEMBER(firstEntry, s128 *, 0) = func_0019F128(M2C_MEMBER((void *)D_00526710, s128 *, 0));
-                    M2C_MEMBER(firstEntry, s128 *, 0x10) = func_0019F128(M2C_MEMBER((void *)D_00526720, s128 *, 0));
-                    firstAngles = radians(func_0019F128(M2C_MEMBER((void *)D_00526730, s128 *, 0)), factor);
-                    firstLeft -= 1;
-                    firstEntry += 0x80;
-                    firstScale = func_0019F128(M2C_MEMBER((void *)D_00526740, s128 *, 0));
-                    func_001C95C0(firstMatrix, firstAngles, firstScale, func_0019F128(M2C_MEMBER((void *)D_00526750, s128 *, 0)));
-                    firstMatrix += 0x80;
-                } while (firstLeft != 0);
+            func_0019F300(stream, root.q, D_00526700[0]);
+            for (i = 0; i < firstCount; i++) {
+                s128 angles, scale;
+
+                func_0019F340();
+                list[i].unk0 = func_0019F128(D_00526710[0]);
+                list[i].unk10 = func_0019F128(D_00526720[0]);
+                angles = radians(func_0019F128(D_00526730[0]));
+                scale = func_0019F128(D_00526740[0]);
+                func_001C95C0(list[i].matrix, angles, scale, func_0019F128(D_00526750[0]));
             }
             func_0019F408();
-            func_003480F0(firstList, owner, firstCount);
+            func_003480F0(list, owner, firstCount);
         }
     }
     if (func_00348150(owner) == 0) {
-        {
-            register s128 key __asm__("$5") = rootKey.q;
-
-            func_0019F300(stream, key, M2C_MEMBER((void *)D_00526760, s128 *, 0));
-        }
-        while (func_0019F340() == 0) secondCount++;
+        func_0019F300(stream, root.q, D_00526760[0]);
+        while (func_0019F340() == 0) count++;
         func_0019F408();
-        if (secondCount > 0) {
-            secondList = func_00347A68(secondCount << 7, (void *)D_00535F10);
-            {
-                register s128 key __asm__("$5") = rootKey.q;
+        if (count > 0) {
+            Second *list = func_00347A68(count * sizeof(Second), D_00535F10);
 
-                func_0019F300(stream, key, M2C_MEMBER((void *)D_00526770, s128 *, 0));
-            }
-            __asm__ volatile("" : "+r"(secondCount));
-            if (secondCount > 0) {
-                register s32 factor __asm__("$22") = 0x3C8EFA34;
-                __asm__("" : "+r"(factor));
-                secondMatrix = secondList + 0x30;
-                secondEntry = secondList;
-                secondLeft = secondCount;
-                do {
-                    func_0019F340();
-                    M2C_MEMBER(secondEntry, s128 *, 0) = func_0019F128(M2C_MEMBER((void *)D_00526780, s128 *, 0));
-                    M2C_MEMBER(secondEntry, s128 *, 0x10) = func_0019F128(M2C_MEMBER((void *)D_00526790, s128 *, 0));
-                    zero = (s128) 0;
-                    M2C_MEMBER(secondEntry, s128 *, 0x20) = func_0019F128(M2C_MEMBER((void *)D_005267A0, s128 *, 0));
-                    M2C_MEMBER(secondEntry, s128 *, 0x70) = zero;
-                    secondAngles = radians(func_0019F128(M2C_MEMBER((void *)D_005267B0, s128 *, 0)), factor);
-                    secondLeft -= 1;
-                    secondEntry += 0x80;
-                    secondScale = func_0019F128(M2C_MEMBER((void *)D_005267C0, s128 *, 0));
-                    func_001C95C0(secondMatrix, secondAngles, secondScale, func_0019F128(M2C_MEMBER((void *)D_005267D0, s128 *, 0)));
-                    secondMatrix += 0x80;
-                } while (secondLeft != 0);
+            func_0019F300(stream, root.q, D_00526770[0]);
+            for (i = 0; i < count; i++) {
+                s128 angles, scale;
+
+                func_0019F340();
+                list[i].unk0 = func_0019F128(D_00526780[0]);
+                list[i].unk10 = func_0019F128(D_00526790[0]);
+                list[i].unk20 = func_0019F128(D_005267A0[0]);
+                list[i].unk70 = 0;
+                angles = radians(func_0019F128(D_005267B0[0]));
+                scale = func_0019F128(D_005267C0[0]);
+                func_001C95C0(list[i].matrix, angles, scale, func_0019F128(D_005267D0[0]));
             }
             func_0019F408();
-            func_00348130(secondList, owner, secondCount);
+            func_00348130(list, owner, count);
         }
     }
     func_0019F088(stream);

@@ -5,15 +5,24 @@ Voice *func_00378A08(int) __attribute__((pure));
 int func_00378AA0(int);
 int func_0037AA28(int, Track *);
 
+/* What a sequence keeps for its 16 channels. The names are guesses. */
+typedef struct {
+    u8 unk0[14];
+    u8 volume;
+    u8 unkF;
+} Channel;
+
+typedef struct {
+    u8 volume;
+    u8 unk1[15];
+    Channel channels[16];
+} Sequence;
+
 int func_0037A010(Track *track)
 {
     int i, mode = 0;
-    u8 *sequence;
+    Sequence *sequence;
     Voice *v;
-    u8 *channels;
-    int kind3;
-    int kind1;
-
 
     if ((track->flags & 5) == 4) {
         int value = func_00378AA0(track->bank);
@@ -29,19 +38,19 @@ int func_0037A010(Track *track)
 
     switch (mode) {
     case 1:
-        sequence = func_00378A68(track->bank)->header->sequence;
-        sequence[0] = track->field34;
+        sequence = (Sequence *) func_00378A68(track->bank)->header->sequence;
+        sequence->volume = track->field34;
         break;
     case 2:
-        sequence = track->sequence;
+        sequence = (Sequence *) track->sequence;
         if (track->field30 == 0xffff)
-            sequence[0] = track->field34;
+            sequence->volume = track->field34;
         if (track->field38) {
             for (i = 0; i < 16; ++i) {
-                int bit = 1 << i;
-                __asm__("" : "+r"(bit));
-                if (track->field38 & bit)
-                    sequence[0x1e + i * 16] = track->field3C;
+                int mask = 1 << i;
+
+                if (track->field38 & mask)
+                    sequence->channels[i].volume = track->field3C;
             }
         }
         break;
@@ -49,19 +58,12 @@ int func_0037A010(Track *track)
         return -1;
     }
 
-    i = 0;
     v = func_00378A08(0);
-    __asm__("" : "+r"(sequence) : "r"(i));
-    kind3 = 3;
-    kind1 = 1;
-    channels = sequence + 0xe;
-    for (; i < 48; ++i, ++v) {
-        int kind = v->kind;
-        if (kind && kind != kind3 && v->track == track->index) {
-            v->field1E = sequence[0];
-            if (kind == kind1) {
-                v->field16 = (channels + v->channel * 16)[0x10];
-            }
+    for (i = 0; i < 48; ++i, ++v) {
+        if (v->kind && v->kind != 3 && v->track == track->index) {
+            v->field1E = sequence->volume;
+            if (v->kind == 1)
+                v->field16 = sequence->channels[v->channel].volume;
             func_0037AA28(i, track);
         }
     }

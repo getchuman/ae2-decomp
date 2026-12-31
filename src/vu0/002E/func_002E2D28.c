@@ -81,7 +81,7 @@ typedef struct {
     s32 unkC0;
 } Match;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 f32 func_001A2D50(f32); /* the arc tangent */
 s128 func_001B79C0(s32);
 s32 func_00281290(s128, s128);

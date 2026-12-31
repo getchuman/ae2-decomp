@@ -4,7 +4,7 @@
 #include "vu0.h"
 #include "messages.h"
 #include "float_minmax.h"
-s32 func_00223810(s32);
+void *func_00223810(s32);
 void func_00235D00(s32);
 void func_00236858(s32);
 void func_00236B48(s32);

@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
+#include "angles.h"
 #include "float_minmax.h"
 #include "vu0.h"
-f32 func_001A2D50(f32);
 s32 func_001E7200(s32);
 s32 func_001E7218(s32);
 s32 func_001E7328(s32);
@@ -20,16 +20,14 @@ f32 func_001E8F70(s32, f32, f32, f32);
 s128 func_001E9228(s32, s32);
 f32 func_001E9510(s32);
 void func_00201BD8(s32, s32, s32, f32 *, f32 *);
-s128 func_00207D60(s32);
+s128 func_00207D60(s32) __attribute__((pure));
 f32 func_00207D80(s32);
 s32 func_00208480(s32, s128);
 s128 func_002C3370(void);
 
 s32 func_001F2EA0(s32 actor) {
     f32 bounds[2] __attribute__((aligned(16)));
-    /* Match the angle accumulator used by angle_wrap. */
-    register f32 angle __asm__("$f1");
-    f32 z, x, distance, heading;
+    f32 angle, distance, heading;
     s128 pos, delta;
     f32 *target = (f32 *)func_001E7540(actor, 4);
     void *work = (void *)func_001E7200(actor);
@@ -48,8 +46,6 @@ s32 func_001F2EA0(s32 actor) {
         return func_001E7548(actor);
     }
     if (state == 1) {
-        /* Match the branch delay slot by ending the previous v0 lifetime. */
-        __asm__ volatile("" : : : "$2");
         pos = func_00207D60(obj);
         heading = func_00207D80(obj);
         distance = *target - low_float(prot3w(pos));
@@ -57,24 +53,7 @@ s32 func_001F2EA0(s32 actor) {
             return func_001E76C0(actor);
         }
         delta = vec_sub(func_002C3370(), pos);
-        z = low_float(pcpyud_a0(delta));
-        x = low_float(delta);
-        if (z == 0.0f) {
-            angle = 1.5707963f;
-            if (x < 0.0f) {
-                angle = -1.5707963f;
-            }
-        } else {
-            angle = func_001A2D50(x / z);
-            if (z < 0.0f) {
-                if (x < 0.0f) {
-                    angle += -3.1415926f;
-                } else {
-                    angle += 3.1415926f;
-                }
-            }
-        }
-        angle = angle_wrap(angle - heading);
+        angle = angle_wrap(angle_zx(low_float(pcpyud_a0(delta)), low_float(delta)) - heading);
         func_001E8F70(actor, angle, M2C_FIELD(work, f32 *, 0x128), M2C_FIELD(work, f32 *, 0x12C));
         func_001E8ED0(actor, distance, M2C_FIELD(work, f32 *, 0x124), M2C_FIELD(work, f32 *, 0x120));
         func_001E9228(actor, 0);

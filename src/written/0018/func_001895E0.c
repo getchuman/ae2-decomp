@@ -3,7 +3,7 @@
 
 void func_00188C88(void);
 s32 func_00187A00(s32);
-void func_00394A20(s32, s32, s32);
+s32 func_00394A20(s32, s32, s32);
 void func_00187B68(s32, s32);
 s32 func_003A3920(s32);
 s32 func_0036EC18(s32, s32, s32);
@@ -14,22 +14,12 @@ extern s32 D_0053445C;
 
 s32 func_001895E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s8 mode[3];
-    register s32 name __asm__("$4");
-    T00538170 *base;
 
     if (D_0053445C != 0) {
         if (arg3 == 0) return -1;
         func_00188C88();
     }
-    /* Matching device: move the name into a0 before loading the base,
-     * and store the result before setting up the copy. */
-    name = arg0;
-    __asm__("" : : "r"(name));
-    base = &D_00538170;
-    __asm__("" : "+r"(name) : "r"(base));
-
-    D_00538170.unk80 = func_00187A00(name);
-    __asm__("" : : "r"(base) : "memory");
+    D_00538170.unk80 = func_00187A00(arg0);
     func_00394A20((s32) &D_00538170, arg0, 0x80);
     func_00187B68((s32) &D_00538170.unk94, (s32) &D_00538170);
     if (D_00538170.unk80 == 0) {

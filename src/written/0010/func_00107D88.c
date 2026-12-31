@@ -24,8 +24,7 @@ extern s128 D_004E5E00[];
 extern s32 D_00534540;
 
 s32 func_00107D88(s32 arg0, s32 arg1) {
-    /* Matching device: keep the basis pointer in s2 across the matrix calls. */
-    register s128 *basis __asm__("$18");
+    s128 *basis;
     s32 limit;
     s32 owner;
     s32 sp0;
@@ -59,7 +58,7 @@ s32 func_00107D88(s32 arg0, s32 arg1) {
     if (M2C_FIELD(temp_s3, s32 *, 0) != 0) {
         if (M2C_FIELD(temp_s3, s32 *, 4) == 0) {
             basis = D_004E5E00;
-            temp_s1_2 = mat_apply(func_002087A8(M2C_FIELD(temp_s2, s32 *, 0x28)), vec_unit_w());
+            temp_s1_2 = mat_apply(func_002087A8(M2C_FIELD(temp_s2, s32 *, 0x28)), unit_w());
             temp_s0 = vec_axis_y();
             func_001DAC18(func_001F8B50(*basis, temp_s1_2, temp_s0, M2C_FIELD(temp_s6, s128 *, 0x2F0), 0x16, func_001E32F0(temp_s7), temp_fp));
         }

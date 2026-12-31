@@ -1,9 +1,16 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "float_minmax.h"
 #include "box_ray.h"
+
+/* A box in a list of boxes that touch each other: its limits along four axes, and what lies next to it. The names are guesses. */
+struct BoxNode {
+    VecUnion low, high;
+    u8 pad20[8];
+    s32 disabled;
+    struct Link *links;
+};
 
 typedef struct Link {
     s32 disabled;
@@ -27,9 +34,8 @@ f32 func_00202658(struct BoxNode *object, struct BoxNode **hit, s128 *point, s32
 
     for (i = 0; i < 4; i++) {
         f32 slope = ray->slopes.f[i];
-        /* Matching device: the same $f0 holds either plane limit. */
-        register f32 limit __asm__("$f0") = slope < 0.0f ? M2C_FIELD((u8 *)object + i * 4, f32 *, 0) : M2C_FIELD((u8 *)object + i * 4, f32 *, 16);
-        f32 d = (limit - ray->projections.f[i]) / slope;
+        f32 d = slope < 0.0f ? (object->low.f[i] - ray->projections.f[i]) / slope : (object->high.f[i] - ray->projections.f[i]) / slope;
+
         if (d < distance) {
             distance = float_max(d, 0.0f);
             side = i;
@@ -46,8 +52,8 @@ f32 func_00202658(struct BoxNode *object, struct BoxNode **hit, s128 *point, s32
     *hit = object;
     *point = vec_add(ray->start, vec_scale(ray->direction, distance));
     *axis = side;
-    for (link = M2C_FIELD(object, Link **, 0x2C); link && !ray->done; link = link->next) {
-        if (!link->disabled && !M2C_FIELD(link->object, s32 *, 0x28) && func_002020C8(link->object, *point, 0.0f)) {
+    for (link = object->links; link && !ray->done; link = link->next) {
+        if (!link->disabled && !link->object->disabled && func_002020C8(link->object, *point, 0.0f)) {
             f32 d = func_00202658(link->object, &other, &nextPoint, &nextAxis);
             if (distance < d) {
                 distance = d;

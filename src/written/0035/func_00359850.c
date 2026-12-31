@@ -8,25 +8,19 @@ f32 func_001A2C40(f32);
 void func_001B2B10(s128);
 
 void func_00359850(s32 arg0) {
-    /* Matching device: preserve both quaternion stores and the EE register allocation. */
+    /* Matching device: volatile preserves both quaternion stores. */
     volatile s128 q;
     s128 shift[4], tmp[4];
     f32 phase = M2C_FIELD(arg0, f32 *, 0xC) * 0.392699f;
     f32 x = func_001A2C40(phase - 1.5707963f);
-    register f32 z __asm__("$f20") = func_001A2C40(phase);
+    f32 z = func_001A2C40(phase);
     f32 r = func_001A2C40(M2C_FIELD(arg0, f32 *, 0x34) - 1.5707963f);
-    f32 w;
-    s128 v;
+    f32 w = func_001A2C40(M2C_FIELD(arg0, f32 *, 0x34));
     void *basis;
 
-    x *= r;
-    w = func_001A2C40(M2C_FIELD(arg0, f32 *, 0x34));
-    z *= r;
-    v = vec_set(x, 0.0f, z, w);
-    q = v;
-    v = quat_normalize(v);
-    q = v;
-    func_001B2B10(v);
+    q = vec_set(x * r, 0.0f, z * r, w);
+    q = quat_normalize(q);
+    func_001B2B10(q);
     basis = (void *)(arg0 + 0x40);
     /* Keep a separate base for the first matrix store. */
     __asm__("" : "+r"(basis));

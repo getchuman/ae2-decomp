@@ -18,24 +18,21 @@ s32 func_0017FF10(s128, s32);
 s32 func_002C3208(void);
 
 
+static inline f32 to_radians(f32 a) {
+    return a * 3.1415926f * 0.0055555553f;
+}
+
 void func_00178EA8(s32 state) {
     f32 side;
-    /* Matching devices: hold the conversion factors and step across calls,
-     * and keep the direction copy and signed turn in the argument registers. */
-    register f32 inv180 __asm__("$f21");
-    f32 pi;
-    register f32 turn __asm__("$f12");
     f32 angle;
     s128 target;
     s128 offset;
     s128 candidate;
     s128 heading;
-    s128 direction;
     s32 camera;
     s32 actor;
     s32 attempt;
     s32 sign;
-    f32 step;
     f32 distance;
 
     attempt = 0;
@@ -58,22 +55,14 @@ void func_00178EA8(s32 state) {
     offset = vec_scale(heading, distance);
     candidate = func_0017D058(vec_add(func_001383B8(actor), offset));
     angle = (random_unit() * 60.0f) + 30.0f;
-    pi = 3.1415926f;
-    inv180 = 0.0055555553f;
-    step = 8.0f;
 
     while (!func_0017FF10(candidate, 2) && attempt < 99) {
-        direction = heading;
         if (M2C_FIELD(state, s32 *, 0x564) <= 0) {
-            turn = angle * pi;
-            direction = por_0b(heading);
-            __asm__("" : "+f"(turn));
+            heading = func_0017CAC8(heading, to_radians(angle));
         } else {
-            turn = -angle * pi;
+            heading = func_0017CAC8(heading, to_radians(-angle));
         }
-        heading = func_0017CAC8(direction, turn * inv180);
-        __asm__ volatile("" : : "r"(heading));
-        angle += step;
+        angle += 8.0f;
         offset = vec_scale(heading, distance);
         candidate = vec_add(func_001383B8(actor), offset);
         attempt += 1;

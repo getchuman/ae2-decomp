@@ -13,13 +13,10 @@ extern void *D_004D9EC8[];
 void func_002E86E8(s32 arg0, s32 arg1) {
     void *var_s2;
     s32 index;
-    /* Named registers keep the control-state update and vector loads in retail order. */
     f32 temp_f1;
     f32 temp_f3;
-    f32 var_f0;
-    f32 yaw;
     f32 var_f1;
-    register f32 var_f21 __asm__("$f21");
+    f32 angle;
     s128 temp_a0, drift;
     s128 temp_a1_2;
     s128 temp_v0_3;
@@ -32,6 +29,7 @@ void func_002E86E8(s32 arg0, s32 arg1) {
     void *temp_a1;
     void *temp_v0;
     f32 heading;
+    f32 turn;
 
     var_s0 = arg0;
     temp_v0 = M2C_FIELD(var_s0, void **, 4);
@@ -51,28 +49,18 @@ void func_002E86E8(s32 arg0, s32 arg1) {
         var_s1 = M2C_FIELD(var_s2, s32 *, 0x88);
         if (func_002F9B38(var_s1) == 0) {
             temp_a1 = M2C_FIELD(var_s2, void **, 0x80);
-            var_f21 = M2C_FIELD(temp_a1, f32 *, 0x9C);
-            heading = M2C_FIELD(var_s2, f32 *, 0x254);
-            if (*(s32 *) ((void *)D_003E01C0 + (var_s1 * 0x90)) & 0x100) {
-                if (M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) != 3) {
-                    M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) = 2;
-                    yaw = -1.5707963f;
-                    goto update_heading;
-                }
-            }
-            if (M2C_FIELD(((var_s1 * 0x90) + (void *)D_003E01C0), s32 *, 0) & 0x200) {
-                if (M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) != 2) {
-                    yaw = 1.5707963f;
-                    M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) = 3;
-                update_heading:
-                    M2C_FIELD(temp_a1, f32 *, 0x9C) = yaw;
-                }
+            turn = M2C_FIELD(temp_a1, f32 *, 0x9C); heading = M2C_FIELD(var_s2, f32 *, 0x254);
+            if ((*(s32 *) ((void *)D_003E01C0 + (var_s1 * 0x90)) & 0x100) && M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) != 3) {
+                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) = 2;
+                M2C_FIELD(temp_a1, f32 *, 0x9C) = -1.5707963f;
+            } else if ((*(s32 *) ((void *)D_003E01C0 + (var_s1 * 0x90)) & 0x200) && M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) != 2) {
+                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), s32 *, 0xE8) = 3;
+                M2C_FIELD(temp_a1, f32 *, 0x9C) = 1.5707963f;
             }
             if (M2C_FIELD(((var_s1 * 0x90) + (void *)D_003E01C0), s32 *, 0) & 0x300) {
-                var_f21 = heading + var_f21;
-                M2C_FIELD(temp_a1, f32 *, 0x98) = (f32) (M2C_FIELD(temp_a1, f32 *, 0x98) + (M2C_FIELD(temp_a1, f32 *, 0x94) * 0.01f));
-                var_f0 = -func_001A2C40(var_f21 - 1.5707963f);
-                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), VecUnion *, 0xC0).v = vec_scale(vec_set(var_f0, 0.0f, func_001A2C40(var_f21), 1.0f), M2C_FIELD(M2C_FIELD(var_s2, void **, 0x80), f32 *, 0x98));
+                angle = heading + turn;
+                M2C_FIELD(temp_a1, f32 *, 0x98) += M2C_FIELD(temp_a1, f32 *, 0x94) * 0.01f;
+                M2C_FIELD(M2C_FIELD(var_s0, void **, 4), VecUnion *, 0xC0).v = vec_scale(vec_set(-func_001A2C40(angle - 1.5707963f), 0.0f, func_001A2C40(angle), 1.0f), M2C_FIELD(M2C_FIELD(var_s2, void **, 0x80), f32 *, 0x98));
             }
         }
     } else {

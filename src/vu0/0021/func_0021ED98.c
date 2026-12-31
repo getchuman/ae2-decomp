@@ -78,7 +78,7 @@ s32 func_00216888(s32) __attribute__((pure));
 void func_0021EB98(State *);
 void func_0021EBF8(State *, Handle);
 void func_0021EC60(State *);
-s32 func_00224510(u32);
+void *func_00224510(u32);
 Handle func_00238468(s128);
 void func_00238958(Handle, u16);
 void func_00238A90(Handle, s128);
@@ -91,13 +91,13 @@ void func_0026A918(Handle, s32, s128);
 void func_0026AA20(Handle, s128);
 void func_0026ABF8(Handle, s128);
 Handle func_0026AC68(const void *, u16, u16, u16, u16);
-Handle func_0026B108(s32);
+Handle func_0026B108(void *);
 Handle func_0026B148(void *, s128);
 void func_0026B3B8(Handle, s128);
 void func_0026B508(Handle);
 void func_0026B578(Handle, s128);
 void func_0026B630(Handle, f32);
-void func_0026B7B8(void *, s32, s32);
+void func_0026B7B8(Handle, s32, s32);
 void func_0026B918(Handle, s32);
 void func_0026BA18(Handle, s128);
 extern u16 D_005352F8;
@@ -193,7 +193,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
         row4 = func_0026AC68(D_00515F10, (digit * 40 + 40) & 0xFFF8, 0, 40, 48);
         self->row[4] = row4;
         lit[4] = digit != 0;
-        func_0026B7B8(&self->row[4], digit, 1);
+        func_0026B7B8(*(Handle *) &self->row[4], digit, 1);
         digit = hours / 10 % 10;
         row3 = func_0026AC68(D_00515F10, (digit * 40 + 40) & 0xFFF8, 0, 40, 48);
         self->row[3] = row3;
@@ -202,22 +202,22 @@ void func_0021ED98(s32 slot, s32 arg1) {
         } else {
             lit[3] = digit != 0;
         }
-        func_0026B7B8(&self->row[3], digit, 1);
+        func_0026B7B8(*(Handle *) &self->row[3], digit, 1);
         digit = hours % 10;
         row2 = func_0026AC68(D_00515F10, (digit * 40 + 40) & 0xFFF8, 0, 40, 48);
         self->row[2] = row2;
         lit[2] = 1;
-        func_0026B7B8(&self->row[2], digit, 1);
+        func_0026B7B8(*(Handle *) &self->row[2], digit, 1);
         digit = minutes / 10 % 10;
         row1 = func_0026AC68(D_00515F10, (digit * 40 + 40) & 0xFFF8, 0, 40, 48);
         self->row[1] = row1;
         lit[1] = 1;
-        func_0026B7B8(&self->row[1], digit, 1);
+        func_0026B7B8(*(Handle *) &self->row[1], digit, 1);
         digit = minutes % 10;
         row0 = func_0026AC68(D_00515F10, (digit * 40 + 40) & 0xFFF8, 0, 40, 48);
         self->row[0] = row0;
         lit[0] = 1;
-        func_0026B7B8(&self->row[0], digit, 1);
+        func_0026B7B8(*(Handle *) &self->row[0], digit, 1);
         for (i = 0; i < 5; i++) {
             func_0021EBF8(self, self->row[i]);
             func_0026B630(self->row[i], (4 - i) * 10);
@@ -301,7 +301,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
             }
             self->first[i] = func_0026AC68(D_00515F10, (digits[i] * 40 + 40) & 0xFFF8, 0, 40, 48);
             func_0021EBF8(self, self->first[i]);
-            func_0026B7B8(&self->first[i], digits[i], 2);
+            func_0026B7B8(*(Handle *) &self->first[i], digits[i], 2);
             func_0026B630(self->first[i], (3 - i) * 10 + 10);
             func_0026B508(self->first[i]);
             func_0026A918(self->first[i], 2, gray(0.0f));
@@ -337,7 +337,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
             }
             self->second[i] = func_0026AC68(D_00515F10, (digits[i] * 40 + 40) & 0xFFF8, 0, 40, 48);
             func_0021EBF8(self, self->second[i]);
-            func_0026B7B8(&self->second[i], digits[i], 1);
+            func_0026B7B8(*(Handle *) &self->second[i], digits[i], 1);
             func_0026B630(self->second[i], (3 - i) * 10 + 10);
             func_0026B508(self->second[i]);
             func_0026A918(self->second[i], 2, gray(0.0f));
@@ -366,7 +366,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
             }
             self->third[i] = func_0026AC68(D_00515F10, (digits[i] * 40 + 40) & 0xFFF8, 0, 40, 48);
             func_0021EBF8(self, self->third[i]);
-            func_0026B7B8(&self->third[i], digits[i], 1);
+            func_0026B7B8(*(Handle *) &self->third[i], digits[i], 1);
             func_0026B630(self->third[i], (3 - i) * 10 + 10);
             func_0026B508(self->third[i]);
             func_0026A918(self->third[i], 2, gray(0.0f));
@@ -397,7 +397,7 @@ void func_0021ED98(s32 slot, s32 arg1) {
             }
             self->fourth[i] = func_0026AC68(D_00515F10, (digits[i] * 40 + 40) & 0xFFF8, 0, 40, 48);
             func_0021EBF8(self, self->fourth[i]);
-            func_0026B7B8(&self->fourth[i], digits[i], 1);
+            func_0026B7B8(*(Handle *) &self->fourth[i], digits[i], 1);
             func_0026B630(self->fourth[i], (3 - i) * 10 + 10);
             func_0026B508(self->fourth[i]);
             func_0026A918(self->fourth[i], 2, gray(0.0f));

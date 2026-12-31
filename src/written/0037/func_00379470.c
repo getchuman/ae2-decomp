@@ -8,6 +8,24 @@ int func_0037ABC8(int, int);
 s16 func_0037A9D8(s32, u32, s32, s32, s32, s32, s32);
 int func_0037AA28(int, Track *);
 
+/* What a sequence keeps for its 16 channels. The names are guesses. */
+typedef struct {
+    u8 unk0[9];
+    u8 depth;
+    u8 pan;
+    u8 unkB;
+    u8 modulation;
+    u8 unkD;
+    u8 volume;
+    u8 unkF;
+} Channel;
+
+typedef struct {
+    u8 volume;
+    u8 unk1[15];
+    Channel channels[16];
+} Sequence;
+
 int func_00379470(Track *t)
 {
     int multi = 0;
@@ -17,8 +35,6 @@ int func_00379470(Track *t)
     int slot, index, start, end;
     Voice *v;
     u64 mask;
-    int offset;
-    u8 *depth;
 
     if (!ctx->event[2]) {
         func_0037A840(t);
@@ -87,20 +103,12 @@ int func_00379470(Track *t)
         v->field2A = ctx->program[2];
         v->field2E = ctx->program[10];
         v->field30 = ctx->channels[t->channel * 16 + 0x14];
-        /* matching device: preserve the channel offset and address as separate values. */
-        offset = (t->channel + 1) * 16;
-        __asm__("" : "+r"(offset));
-        {
-            register u8 *channel __asm__("$3") = ctx->channels + offset;
-            if (channel[11] == 127)
-                v->flags |= 8;
-        }
-        depth = ctx->channels + 9;
-
-        if ((ctx->program[15] & 0x20) && depth[offset]) {
+        if (((Sequence *) ctx->channels)->channels[t->channel].unkB == 127)
+            v->flags |= 8;
+        if ((ctx->program[15] & 0x20) && ((Sequence *) ctx->channels)->channels[t->channel].depth) {
             v->flags |= 0x10;
             v->field0E = ctx->program[14];
-            v->field12 = depth[t->channel * 16 + 16];
+            v->field12 = ((Sequence *) ctx->channels)->channels[t->channel].depth;
         } else {
             v->flags &= ~0x10;
             v->field12 = 0;

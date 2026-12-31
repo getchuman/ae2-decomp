@@ -16,7 +16,7 @@ s32 func_002C3218(void);
 extern M2C_UNK D_003B2E30[];
 extern M2C_UNK D_005343F0;
 s128 func_0017C778(void);
-s32 func_001395D8(s32, s128, f32);
+s32 func_001395D8(s32, f32, s128);
 
 void func_0015B8D8(s32 arg0, s32 arg1) {
     s32 who = M2C_FIELD(arg1, s32 *, 0);
@@ -42,7 +42,7 @@ void func_0015B8D8(s32 arg0, s32 arg1) {
         } else {
             func_00137CD0(who, M2C_FIELD(arg1, s128 *, 0x220), 1);
         }
-        func_001395D8(who, M2C_FIELD(arg1, s128 *, 0x770), M2C_FIELD(arg1, f32 *, 0x20) * M2C_FIELD(arg1, f32 *, 0x6FC));
+        func_001395D8(who, M2C_FIELD(arg1, f32 *, 0x20) * M2C_FIELD(arg1, f32 *, 0x6FC), M2C_FIELD(arg1, s128 *, 0x770));
         M2C_FIELD(arg1, s32 *, 8)++;
         break;
     case 2:
@@ -56,7 +56,7 @@ void func_0015B8D8(s32 arg0, s32 arg1) {
                 M2C_FIELD(arg1, s32 *, 8)++;
             }
         } else {
-            func_001395D8(who, M2C_FIELD(arg1, s128 *, 0x770), M2C_FIELD(arg1, f32 *, 0x20) * M2C_FIELD(arg1, f32 *, 0x6FC));
+            func_001395D8(who, M2C_FIELD(arg1, f32 *, 0x20) * M2C_FIELD(arg1, f32 *, 0x6FC), M2C_FIELD(arg1, s128 *, 0x770));
             if (func_0017FF10(func_001383B8(who), 2) == 0) {
                 M2C_FIELD(arg1, s32 *, 8)++;
             }

@@ -4,7 +4,7 @@
 #include "mmi.h"
 #include "float_minmax.h"
 
-s32 func_00223810(s32);
+void *func_00223810(s32);
 
 void func_00264DE0(s32 arg0) {
     s32 temp_v0;

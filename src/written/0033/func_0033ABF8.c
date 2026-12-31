@@ -67,10 +67,10 @@ s32 func_0033ABF8(s32 id, s32 actor) {
     func_0033B218(id, actor);
     if (mode == 0) {
         if (FIELD(0x2B8) & 0x1000000) {
-            /* Matching device: pin and barrier preserve the separate mask and zero test. */
-            u32 flag = FIELD(0x2B4) & 1;
-            __asm__("" : "+r"(flag));
-            return !flag;
+            if (FIELD(0x2B4) & 1) {
+                return 0;
+            }
+            return 1;
         }
         return 1;
     }

@@ -77,7 +77,7 @@ typedef struct {
     s32 unk148;
 } Show;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_001B79C0(s32);
 s32 func_00317E98(void);
 s32 func_0031EE88(void);

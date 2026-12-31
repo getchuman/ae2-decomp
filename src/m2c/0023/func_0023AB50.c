@@ -1,25 +1,30 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "handle.h"
 
-s128 func_00238590(u32);
-void *func_00249F10(u32);
-void func_0024A150(s64);
-u16 func_0026B328(s32);
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    u8 pad0[0x10];
+    u16 active;
+    u8 pad12[0xE];
+    Handle handle;
+    u32 unk30;
+    u8 pad34[0x102C];
+    Handle window;
+} Owner;
 
-void func_0023AB50(void *arg0) {
-    u8 sp[0x10];
+void func_00238590(Handle *);
+s32 func_00249F10(Handle *);
+Handle func_0024A150(void);
+void func_0026B328(Handle *);
 
-    if (!((1 == M2C_FIELD(arg0, u16 *, 0x10)) && (M2C_FIELD(arg0, u32 *, 0x30) != 0))) {
-        return;
+void func_0023AB50(Owner *self) {
+    if (self->active == 1 && self->unk30 != 0) {
+        func_0026B328(&self->window);
+        self->unk30 = 0;
+        self->active = 0;
+        if (func_00249F10(&self->handle) != 0) {
+            func_00238590(&self->handle);
+            self->handle = func_0024A150();
+        }
     }
-    func_0026B328(arg0 + 0x1060);
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s16 *, 0x10) = 0U;
-    if (((func_00249F10(((0x20 + arg0))))) == 0) {
-        return;
-    }
-    func_00238590(((arg0 + 0x20)));
-    func_0024A150(sp);
-    M2C_FIELD(arg0, u64 *, 0x20) = M2C_FIELD(sp, s128 *, 0x0);
-    M2C_FIELD(arg0, u64 *, 0x28) = ((M2C_FIELD(sp, s128 *, 0x8)));
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00223810(s32);
+void *func_00223810(s32);
 
 void func_00232990(s32 arg0) {
     f32 temp_f20;

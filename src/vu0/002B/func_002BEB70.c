@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_002B3D88(s32, s32);
+void func_002B3D88(s32, s32);
 
 s32 func_002BEB70(void *arg0) {
     s128 value1;

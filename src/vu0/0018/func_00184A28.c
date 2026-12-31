@@ -13,7 +13,7 @@ typedef struct {
     s32 unk3C, pad40, unk44, unk48, unk4C, pad50, unk54, pad58[2];
     s128 unk60;
     s128 pad70;
-    s128 matrix[4];
+    VecUnion matrix[4];
     s128 unkC0;
     s128 padD0;
     s128 unkE0;
@@ -55,7 +55,7 @@ s32 func_00184A28(Owner *self, s128 pos) {
     part->unk54 = 0;
     part->unk60 = vec_set(part->unk30.f, part->unk30.f, 1.0f, part->unk30.f);
     mat_identity(part->matrix);
-    part->matrix[3] = vec_with_w(self->unk140, 1.0f);
+    part->matrix[3].v = vec_with_w(self->unk140, 1.0f);
     part->unk4C = 0;
     part->unkE0 = 0;
     part->unkC0 = 0;

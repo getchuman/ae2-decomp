@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s32 func_00224510(s32);
+void *func_00224510(s32);
 void func_002364F0(s32);
 void func_002366F8(s32, s32);
 extern M2C_UNK D_00518EE0[];

@@ -53,7 +53,7 @@ typedef struct {
 } Order;
 
 void func_0019A758(char *, s32, f32, f32, f32, f32, f32, s128, s32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 Sprite *func_00224820(s128, s128, s32, s32, f32, s128, u16);
 void func_002434E8(s32, Sprite *, s128);
 void func_0026AA20(Handle *, s128);

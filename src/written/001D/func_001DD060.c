@@ -15,12 +15,12 @@ s128 func_001DD060(void *object, s32 command)
     s32 result = 0;
     s32 *actor = func_001DA910(object, 16);
     ScriptStack *stack;
-    /* Match the allocation for the two script argument lookups. */
     register ScriptStack *source;
     s128 zero;
     s128 *first;
     s128 *second;
     s32 index;
+    s32 slot;
 
     switch (command) {
     case 1:
@@ -40,13 +40,11 @@ s128 func_001DD060(void *object, s32 command)
         break;
     case 56:
         source = D_003B20A0.script;
-        index = source->saved[source->depth - 1];
-        first = &source->stack[index];
+        slot = source->saved[source->depth - 1];
+        first = &source->stack[slot];
         func_00208480(*actor, *first);
         stack = D_003B20A0.script;
         index = stack->saved[stack->depth - 1] + 1;
-        /* Increment the slot index before scaling it by 16. */
-        __asm__("" : "+r"(index));
         second = &stack->stack[index];
         func_00208588(*actor, (f32)(s32)low_word(*second));
         break;

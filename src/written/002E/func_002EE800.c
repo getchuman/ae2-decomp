@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-void func_001D3118(s32, s128, s32, s32, s32);
+void func_001D3118(s32, s128, s32, s32, s64);
 s32 func_002F92A8(void);
 
 extern void *D_00535A80;

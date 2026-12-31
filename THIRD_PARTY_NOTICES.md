@@ -13,7 +13,7 @@ The file retains the Free Software Foundation copyright notice and GCC runtime l
 
 ## GCC frame sorting
 
-On 2026-12-26, `src/lib/libc/eh_sort.c` was adapted from the frame partition and heap sort in
+On 2026-12-26, `src/lib/libc/eh_frame.c` was adapted from the frame partition and heap sort in
 [GCC 3.0.4, unwind-dw2-fde.c](https://github.com/gcc-mirror/gcc/blob/releases/gcc-3.0.4/gcc/unwind-dw2-fde.c)
 and the sort completion logic in
 [GCC 2.95.3, frame.c](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/frame.c).
@@ -26,7 +26,7 @@ On 2026-12-26, `e_acos.c` and `e_sqrt.c` in `src/lib/newlib-2002-04/libm` came f
 [`newlib/libm/math` in the Newlib 1.10.0 release](https://sourceware.org/pub/newlib/newlib-1.10.0.tar.gz).
 Only whitespace was adjusted. Each file retains the SunPro notice.
 
-On 2026-12-26, `src/lib/newlib-2002-04/libc/stdlib/mprec_multiply.c` was adapted from David M. Gay's `newlib/libc/stdlib/mprec.c` in [Newlib 1.10.0](https://sourceware.org/pub/newlib/newlib-1.10.0.tar.gz). It builds multadd and pow5mult with the retail powers-of-five table and register constraints for the call sites.
+On 2026-12-26, `src/lib/newlib-2002-04/libc/stdlib/mprec.c` was adapted from David M. Gay's `newlib/libc/stdlib/mprec.c` in [Newlib 1.10.0](https://sourceware.org/pub/newlib/newlib-1.10.0.tar.gz). It builds Balloc, Bfree, multadd, i2b and pow5mult with the retail powers-of-five table.
 
 ## Newlib 1.9.0
 
@@ -52,6 +52,10 @@ These files come from [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-deco
   `sceVu0InterVectorXYZ.c`, `src/lib/sdk/991111/vu_matrices.c` and `src/lib/sdk/991111-01/vu_projection_matrices.c`.
 - Unchanged, added on 2026-12-23: `include/libc/` (small headers of the C library), except `stdio.h`, which has the start of
   `FILE` and `feof` as a macro.
+- Added on 2026-12-30, for functions that were assembly in the original program: `include/asm.h` (unchanged) and `src/asm/setjmp.S`
+  (only a line about its origin added). Changed for the code of Ape Escape 2: `src/asm/cache.S` (order of two instructions),
+  `exception_handlers.S` (addresses), `crt0.S` (the older, shorter start-up code), `mpeg_motion.S` and `mpeg_reconstruct.S` (older
+  versions of the functions). `kernel_call_0.S` was written here.
 - `README.md`, `LEGAL.md`, `src/README.md`, `baserom/README.md`, `toolchain/README.md` and this file are adapted from the
   files of the same name. The configuration that `tools/describe_elf.py` writes follows `config/SCUS_975.01.yaml`.
 
@@ -90,6 +94,9 @@ revision of ae3-decomp (GPL-3.0). For this project, `InitThread.c`, `_sceFsSemIn
 game, `thread_helper.c` is its `topThread.c`, `kernel_calls.c` collects its files with kernel calls, and `interrupt_switches.c`, `cache_ranges.c`,
 `kernel_calls_local.c` and `func_003A0838.c` were written here. `include/ee_kernel_traps.h` has helpers for single instructions added. Small parts of
 `src/lib/libc/` repeat newlib and libgcc; their licenses above apply to those parts.
+
+Added on 2026-12-30 from the same revision: `src/lib/sdk/991111-01-no-gcse-align2/strcat.c` (unchanged) and
+`src/lib/sdk/040921-no-gcse-no-sched/strchr.c` and `strcmp.c` (a comment on the compiler added).
 
 On 2026-12-26, the following files in `src/lib/sdk/991111-01/` were adapted from the same revision of ae3-decomp's
 `src/lib/sdk/991111/` for this game's RPC fields, addresses, semaphore options and error handling:

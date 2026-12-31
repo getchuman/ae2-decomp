@@ -4,7 +4,7 @@
 #include "mmi.h"
 
 s128 func_0020BE98(s128, s128, s128);
-s32 func_00224510(s32);
+void *func_00224510(s32);
 s32 func_00249F10(Handle *);
 void func_0024D570(s32, s32, s32);
 void func_0026A3F8(Handle *, s32);
@@ -29,7 +29,7 @@ extern M2C_UNK D_0051B080[];
 extern M2C_UNK D_0051B090[];
 extern void *D_0053564C;
 
-Handle func_0026B108(s32);
+Handle func_0026B108(void *);
 Handle func_0026CC68(void);
 
 void func_00251170(void *arg0) {

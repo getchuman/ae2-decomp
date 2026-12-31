@@ -92,8 +92,7 @@ block_5:
 }
 
 void func_00197A88(State *s) {
-    /* Match the event pointer register. */
-    register Event *e __asm__("$16") = &s->event;
+    Event *e = &s->event;
     Pair64 *handle = &s->handle;
     s32 a = 0, b = 0;
     s32 skip;
@@ -106,8 +105,8 @@ void func_00197A88(State *s) {
         a = 1;
     }
     if (a == 1 || b == 1) {
-        e->limit = 1;
-        e->elapsed = 0;
+        s->event.limit = 1;
+        s->event.elapsed = 0;
     }
     s->frame++;
     if (e->flags & 0x10) {

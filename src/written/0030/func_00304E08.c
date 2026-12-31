@@ -19,32 +19,37 @@ extern M2C_UNK D_004D76D0[];
 extern M2C_UNK D_00522FD0[];
 extern M2C_UNK D_00535B58[];
 
+/* Matching device: a union member overlaps every type, so its load stays behind the stores of the matrix. */
+typedef union {
+    f32 f;
+    s32 w;
+} Word;
 
 typedef struct {
     u8 pad[0x3dc];
     int id[10];
     int state[10];
-    f32 angle;
+    Word angle;
     int object[10];
 } Object;
 
 void func_00304E08(Object *arg0) {
     u8 sp[0x20] __attribute__((aligned(16)));
-    /* Matching device: hold the transformed position in a1 until the stack store. */
-    register s128 pos __asm__("$5");
+    s128 pos;
     s32 handle;
     s32 token;
     s32 index;
     u32 state;
 
     index = 0;
-    arg0->angle = (f32) (arg0->angle + 0.2f);
+    arg0->angle.f += 0.2f;
     do {
         state = arg0->state[index];
         switch (state) {
         case 1:
             mat_copy((void *)0x70003210, (u8 *)arg0 + 0x130);
-            func_00281290(M2C_FIELD((void *)D_00522FD0, s128 *, 0), mat_apply((void *)0x70003210, M2C_FIELD(((void *)D_004D76D0 + (index * 0x10)), s128 *, 0)));
+            pos = mat_apply((void *)0x70003210, M2C_FIELD(((void *)D_004D76D0 + (index * 0x10)), s128 *, 0));
+            func_00281290(M2C_FIELD((void *)D_00522FD0, s128 *, 0), pos);
             arg0->state[index] = 2;
             func_001B7A08(0x13, 0x1000, 0x1000);
             break;
@@ -61,16 +66,9 @@ void func_00304E08(Object *arg0) {
         case 3:
             mat_copy((void *)0x70003210, (u8 *)arg0 + 0x130);
             pos = mat_apply((void *)0x70003210, M2C_FIELD(((void *)D_004D76D0 + (index * 0x10)), s128 *, 0));
-            __asm__("" : "+r"(pos));
             M2C_FIELD(sp, s128 *, 0x10) = pos;
             mat_translation((void *)0x70003210, (sp + 0x10));
-            /* Matching device: finish the translation and prepare the matrix address before the angle load. */
-            __asm__("" : : : "memory");
-            {
-                int m = 0x70003250;
-                __asm__("" : "+r"(m) : : "memory");
-                func_001C9178(m, arg0->angle);
-            }
+            func_001C9178(0x70003250, arg0->angle.f);
             mat_mul((void *)0x70003210, (void *)0x70003210, (void *)0x70003250);
             func_00345B88(arg0->id[index], 0x70003210);
             break;

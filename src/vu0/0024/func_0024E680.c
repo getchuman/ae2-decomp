@@ -4,7 +4,7 @@
 #include "matrix_store_rotation.h"
 #include "float_minmax.h"
 #include "screen_point.h"
-#include "pair64.h"
+#include "handle.h"
 #include "m2c_macros.h"
 
 /* The scene of the tug of war: the two sides on their ropes and the script that runs it. The names are guesses. */
@@ -173,7 +173,7 @@ Pressed *func_00223810(s32);
 s32 func_002240D8(s32);
 void func_00224138(s32, s32);
 void func_00224158(s32, s32, s32);
-s32 func_00224510(s32);
+void *func_00224510(s32);
 void func_00224F48(s32);
 void func_00228D20(s128);
 void func_0022CFA0(s32);
@@ -235,7 +235,7 @@ s128 func_0026A560(s32, s128);
 void func_0026A5B0(s32, s128, s32);
 f32 func_0026A8B0(s32, s128);
 void func_0026AA20(s32, s128);
-Pair64 func_0026B108(s32);
+Handle func_0026B108(void *);
 void func_0026B3B8(s32, s128);
 void func_0026B408(s32, s128);
 void func_0026B508(s32);
@@ -587,7 +587,7 @@ void func_00255610(World *self) {
                         var_a0 = ((struct { u8 h[0x3ac54]; struct { s32 b; } e[1]; } *) (arg0))->e[var_s1].b;
                         func_00222BC8(var_a0, 0);
                     }
-                    M2C_FIELD(arg0, Pair64 *, 0x3D330) = func_0026B108(func_00224510(0x85));
+                    M2C_FIELD(arg0, Handle *, 0x3D330) = func_0026B108(func_00224510(0x85));
                     func_0026B3B8((s32) (arg0 + 0x3D330), vec_set(0.5f, 0.3f, 0.0f, 0.0f));
                     func_0026B578((s32) (arg0 + 0x3D330), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                     func_0026B5F8((s32) (arg0 + 0x3D330), vec_set(1.0f, 1.0f, 0.0f, 0.0f));

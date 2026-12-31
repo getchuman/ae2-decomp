@@ -33,10 +33,6 @@ void func_00304868(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
-    s32 var_a0;
-    /* Matching device: retain the separate v0 and v1 flag and mask values in case 3. */
-    s32 mask;
-    register s32 var_v0 __asm__("$2");
 
     temp_v1 = M2C_FIELD(arg1, s32 *, 0x3CC);
     switch (temp_v1) {
@@ -104,15 +100,10 @@ void func_00304868(s32 arg0, s32 arg1) {
         break;
     case 3:
         if (func_00305208(M2C_FIELD(arg1, s128 *, 0)) == 0) {
-            mask = 0xFF807FFF;
-            var_v0 = M2C_FIELD(arg1, s32 *, 0x2B8) & mask;
-            var_a0 = 0x5F8000;
+            M2C_FIELD(arg1, s32 *, 0x2B8) = (M2C_FIELD(arg1, s32 *, 0x2B8) & 0xFF807FFF) | 0x5F8000;
         } else {
-            var_a0 = 0x450000;
-            mask = 0xFF807FFF;
-            var_v0 = M2C_FIELD(arg1, s32 *, 0x2B8) & mask;
+            M2C_FIELD(arg1, s32 *, 0x2B8) = (M2C_FIELD(arg1, s32 *, 0x2B8) & 0xFF807FFF) | 0x450000;
         }
-        M2C_FIELD(arg1, s32 *, 0x2B8) = (s32) (var_v0 | var_a0);
         if ((u32) (D_00535B60 - 3) < 2U) {
             M2C_FIELD(arg1, s32 *, 0x2CC) = (s32) (M2C_FIELD(arg1, s32 *, 0x2CC) | 1);
         }

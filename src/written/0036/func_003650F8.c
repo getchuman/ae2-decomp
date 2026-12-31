@@ -3,17 +3,21 @@
 typedef struct { s64 low, high; } Pair;
 extern Pair D_00528500, D_00528510;
 
+/* A shape in up to three versions, as in func_00365780. */
 typedef struct {
-    s32 count;
-    u8 pad[8];
-    s32 offset;
-    u8 tail[16];
-} Group;
+    s32 levels;
+    s32 unk4;
+    struct {
+        s32 distance;
+        s32 offset;
+    } level[3];
+} Shape; /* size 0x20 */
 
 typedef struct {
-    s32 unk, count;
-    u8 pad[8];
-    Group groups[1];
+    s32 unk0;
+    s32 count;
+    u8 pad8[8];
+    Shape shapes[1];
 } Model;
 
 typedef struct {
@@ -22,7 +26,7 @@ typedef struct {
     s128 min, max;
 } Instance;
 
-void func_003650A8(Group *);
+void func_003650A8(Shape *);
 void func_00365058(void *);
 
 static inline void extend_bounds(void *part)
@@ -31,42 +35,26 @@ static inline void extend_bounds(void *part)
     __asm__ volatile("vmini.xyzw $vf1,$vf1,$vf3\n\tvmax.xyzw $vf2,$vf2,$vf4");
 }
 
+static inline void *part_at(void *model, s32 offset)
+{
+    return (u8 *) model + offset * 16;
+}
+
 void func_003650F8(Instance *obj)
 {
     Model *model = obj->model;
-    /* Matching device: keep the table base and current group in separate registers. */
-    register Group *groups __asm__("$22") = model->groups;
+    Shape *shapes = model->shapes;
     Pair low = D_00528500, high = D_00528510;
     s32 i, j;
-    register Group *g __asm__("$17");
 
     __asm__ volatile("lqc2 $vf1,%0" : : "m"(low));
     __asm__ volatile("lqc2 $vf2,%0" : : "m"(high));
-    i = 0;
-    if (model->count > 0) {
-        g = groups;
-        do {
-            s32 offset = i * (s32)sizeof(Group);
-            func_003650A8(g);
-            j = 0;
-            if (g->count > 0) {
-                Group *current = g;
-                u8 *p = (u8 *)(offset + (s32)groups + 12);
-                do {
-                    s32 index = *(s32 *)p;
-                    p += 8;
-                    j++;
-                    func_00365058((u8 *)model + index * 16);
-                } while (j < current->count);
-            }
-            {
-                /* Retain the scaled offset in v0 before adding the model base. */
-                s32 off = g->offset * 16;
-                extend_bounds((void *)((s32)model + off));
-            }
-            i++;
-            g++;
-        } while (i < model->count);
+    for (i = 0; i < model->count; i++) {
+        func_003650A8(&shapes[i]);
+        for (j = 0; j < shapes[i].levels; j++) {
+            func_00365058(part_at(model, shapes[i].level[j].offset));
+        }
+        extend_bounds(part_at(model, shapes[i].level[0].offset));
     }
     __asm__ volatile("sqc2 $vf1,%0" : "=m"(obj->min));
     __asm__ volatile("sqc2 $vf2,%0" : "=m"(obj->max));

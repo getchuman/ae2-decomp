@@ -17,11 +17,9 @@ extern M2C_UNK D_004D0A70[];
 void func_00273E20(s32 arg0) {
     VecUnion hit;
     VecUnion normal;
-    /* Matching device: keep the damping factors and clamp bound in the
-     * registers used by the original floating-point calculations. */
-    register s32 limit __asm__("$4");
-    register f32 divisor __asm__("$f3");
-    register f32 mult __asm__("$f4");
+    s32 limit;
+    f32 divisor;
+    f32 mult;
     f32 base;
     s32 amount;
     f32 temp_f0;
@@ -33,14 +31,10 @@ void func_00273E20(s32 arg0) {
     f32 temp_f1_2;
     f32 temp_f20;
     f32 temp_f21;
-
-    f32 var_f0_2;
     f32 var_f0_3;
     f32 var_f1;
-    register f32 var_f1_2 __asm__("$f1");
     f32 var_f20;
     f32 var_f2;
-    f32 var_f2_2;
     s128 temp_v0;
     s32 temp_a1;
     s32 temp_a1_2;
@@ -117,44 +111,18 @@ block_19:
         goto block_41;
     }
     var_f2 = 0.75f;
-    if (temp_v1 != 1) {
-        goto block_22;
+    if (temp_v1 == 1) {
+        var_f2 = float_abs(M2C_MEMBER(arg0, f32 *, 0x68)) * 0.19998f + 0.8f;
+    } else if (temp_v1 == 3) {
+        var_f2 = float_abs(M2C_MEMBER(arg0, f32 *, 0x68)) * 0.01998f + 0.98f;
+    } else if (temp_v1 == 4) {
+        var_f2 = float_abs(M2C_MEMBER(arg0, f32 *, 0x68)) * 0.04998f + 0.95f;
+    } else if (temp_v1 == 2) {
+        var_f2 = 0.98f;
+        if (D_003E0230[0] > 0.0f) {
+            var_f2 = 0.85f;
+        }
     }
-    var_f0_2 = float_abs(M2C_MEMBER(arg0, f32 *, 0x68));
-    var_f1_2 = 0.19998f;
-    var_f2_2 = 0.8f;
-    goto block_26;
-block_22:
-    if (temp_v1 != 3) {
-        goto block_24;
-    }
-    var_f0_2 = float_abs(M2C_MEMBER(arg0, f32 *, 0x68));
-    var_f1_2 = 0.01998f;
-    var_f2_2 = 0.98f;
-    goto block_26;
-block_24:
-    if (temp_v1 != 4) {
-        goto block_28;
-    }
-    var_f0_2 = float_abs(M2C_MEMBER(arg0, f32 *, 0x68));
-    var_f1_2 = 0.04998f;
-    var_f2_2 = 0.95f;
-block_26:
-    var_f0_2 *= var_f1_2;
-    /* Keep the product separate from its offset. */
-
-    var_f2 = var_f0_2 + var_f2_2;
-    goto block_31;
-block_28:
-    if (temp_v1 != 2) {
-        goto block_32;
-    }
-    var_f2 = 0.98f;
-    if (!(D_003E0230[0] > 0.0f)) {
-        goto block_32;
-    }
-    var_f2 = 0.85f;
-block_31:
 block_32:
     temp_a1 = D_004D08F0.unk64;
     if (temp_a1 != 0) {
@@ -261,13 +229,12 @@ block_67:
     if (!(-0.898794f < M2C_MEMBER(arg0, f32 *, 0x68))) {
         goto block_70;
     }
-    /* Matching device: convert the integer bound at runtime and load the
-     * multiplier before converting the clamped count. */
+    /* matching device: the bound is in a variable, so that it is converted at run time as in the game. */
     limit = 27;
-    __asm__("" : "+r"(limit));
+
     amount = int_clamp(0x39 - temp_a2_2, temp_a1_2, limit);
     mult = 0.015000046f;
-    __asm__("" : "+r"(amount) : "f"(mult));
+
     temp_f0_4 = (f32) amount;
     base = 0.985f;
 

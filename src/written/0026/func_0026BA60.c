@@ -2,14 +2,14 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "handle.h"
-#include "pair64.h"
+#include "handle.h"
 
-s32 func_00224510(s32);
+void *func_00224510(s32);
 Handle func_0024A138(void);
 void func_0026A560(void *, s128);
 void func_0026A8B0(void *, s128);
 Handle func_0026AC68(void *, s32, s32, s32, s32);
-Handle func_0026B108(s32);
+Handle func_0026B108(void *);
 Handle func_0026B148(void *, s128);
 void func_0026B3B8(void *, s128);
 void func_0026B508(void *);
@@ -25,12 +25,12 @@ extern M2C_UNK D_0051D620[];
 extern M2C_UNK D_0051D630[];
 
 Handle func_0026BA60(s32 kind) {
-    union { Pair64 p; s128 v; } color;
+    union { Handle p; s128 v; } color;
     Handle handle;
 
     s128 rect;
 
-    color.p = M2C_FIELD((void *)D_0051D5C0, Pair64 *, 0);
+    color.p = M2C_FIELD((void *)D_0051D5C0, Handle *, 0);
     handle = func_0024A138();
     if (kind == 1) {
         handle = func_0026AC68(D_0051D5D0, 40, 0, 40, 48);

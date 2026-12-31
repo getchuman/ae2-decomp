@@ -1,45 +1,36 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    s32 actor;
+    s32 state;
+} Work;
+
 s128 func_001383B8(s32);
 void func_00138408(s32, s128);
 s128 func_00138B18(s32, s128);
 s32 func_0017E918(s128, s128);
-
 extern s128 D_004EE140;
 
-void func_00143B38(s32 arg0) {
-    s32 actor = M2C_FIELD(arg0, s32 *, 0);
-    /* Matching device: preserve the EE register allocation for packed vector lanes. */
-    register s128 hi __asm__("$17");
-    s32 state;
-    s128 start, end, delta;
-    register s128 pos __asm__("$2");
-    s128 pair;
-    s128 rotated;
-    register f32 height __asm__("$5");
-    register s128 xy __asm__("$4");
-    s128 zw;
-    s128 adjusted;
+/* Moves the actor away from the thing it touches, both seen at the height 105.0f. */
+void func_00143B38(Work *self) {
+    s32 actor = self->actor;
 
-    state = M2C_FIELD(arg0, s32 *, 4);
-    if (state != 10 && state != 8) goto out;
-    pos = func_001383B8(actor);
-    start = vec_with_y(pos, 105.0f);
-    pos = func_00138B18(actor, D_004EE140);
-    pair = pextlw(105.0f, pos);
-    hi = pcpyud(pos, pos);
-    end = pcpyld(hi, pair);
-    if (!func_0017E918(start, end)) goto out;
-    pos = func_001383B8(actor);
-    rotated = prot3w(pos);
-    height = low_float(rotated);
-    xy = pextlw(height, end);
-    zw = pcpyud(end, end);
-    adjusted = pcpyld(zw, xy);
-    delta = vec_sub(pos, adjusted);
-    func_00138408(actor, vec_add(pos, delta));
-out:
-    return;
+    if (!(self->state == 10 || self->state == 8)) {
+        return;
+    }
+    {
+        s128 start = vec_with_y(func_001383B8(actor), 105.0f);
+        s128 end = vec_with_y_in_high(func_00138B18(actor, D_004EE140), 105.0f);
+
+        if (func_0017E918(start, end)) {
+            s128 place = func_001383B8(actor);
+            s128 to = vec_with_y(end, low_float(prot3w(place)));
+
+            place = vec_add(place, vec_sub(place, to));
+            func_00138408(actor, place);
+        }
+    }
 }

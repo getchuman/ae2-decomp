@@ -22,6 +22,10 @@ extern s128 D_005122C0;
 extern s128 D_005122D0;
 extern s128 D_005122E0;
 
+static inline void effect(s128 name, s128 pos, f32 size) {
+    func_002812C0(name, pos, vec_axis_y(), size);
+}
+
 s32 func_001F14D8(s32 arg0) {
     s32 *frame = (s32 *) func_001E7540(arg0, 4);
     f32 amplitude;
@@ -32,20 +36,11 @@ s32 func_001F14D8(s32 arg0) {
         return func_001E7548(arg0);
     }
     if (!((f32) *frame < 150.0f)) {
-        s128 name;
         s128 pos = func_00207D60(func_001E7328(arg0));
+
         func_001E8C90(arg0, D_005122C0);
-        name = D_005122D0;
-        {
-            s128 up = vec_axis_y();
-            /* Matching device: reload the scale for each effect instead of keeping it in f20. */
-            register f32 scale __asm__("$f12") = 2.0f;
-            func_002812C0(name, pos, up, scale);
-        }
-        name = D_005122E0;
-        {
-            func_002812C0(name, pos, vec_axis_y(), 2.0f);
-        }
+        effect(D_005122D0, pos, 2.0f);
+        effect(D_005122E0, pos, 2.0f);
         return func_001E7610(arg0, M2C_FIELD(func_001E74A8(arg0), s32 *, 0x10));
     }
     amplitude = float_min((f32) *frame * 0.011249998f, 0.27f);

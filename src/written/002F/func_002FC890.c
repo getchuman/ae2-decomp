@@ -10,7 +10,7 @@ void func_003350C0(void *);
 s32 func_00342F38(s128);
 void *func_00343410(s32, s128);
 s32 func_003480D0(s128);
-void func_00348A68(void *);
+s32 func_00348A68(void *);
 extern M2C_UNK D_005226C0[];
 
 void func_002FC890(void *arg0) {
@@ -32,7 +32,7 @@ void func_002FC890(void *arg0) {
     void *temp_s2;
     void *temp_v0_4;
     void *dst;
-    register s32 check __asm__("$3");
+    s32 check;
     void *var_a0;
     register s128 temp_a0_2x __asm__("$4");
 

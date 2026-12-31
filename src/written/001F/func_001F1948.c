@@ -13,7 +13,7 @@ void func_001E74C0(s32, s32);
 void func_001E74F8(s32, f32);
 void func_001E7508(s32, f32);
 void func_001E7518(s32, f32);
-void *func_001E7540(s32, s32);
+void *func_001E7540(s32, s32) __attribute__((pure));
 s32 func_001E7548(s32);
 void func_001E7648(s32);
 s32 func_001E76C0(s32);
@@ -32,11 +32,13 @@ extern M2C_UNK D_00512310[];
 extern M2C_UNK D_00512320[];
 extern M2C_UNK D_00512330[];
 
+/* The name is a guess: starts the effect of that name with y as its direction. */
+static inline s32 spawn_upright(s128 name, s128 pos, f32 size) {
+    return func_002812C0(name, pos, vec_axis_y(), size);
+}
+
 s32 func_001F1948(s32 input) {
     s32 actor;
-    /* Matching device: reserve s0 over the first call for the save ordering.
-     * The reservation is consumed only by an empty asm. */
-    register s128 live __asm__("$16");
     s128 temp_a0;
     s128 position;
     s32 state;
@@ -48,9 +50,7 @@ s32 func_001F1948(s32 input) {
     void *config;
 
     actor = input;
-    __asm__("" : "=r"(live));
     timer = func_001E7540(actor, 4);
-    __asm__("" : "+r"(actor) : "r"(live));
     config = func_001E7200(actor);
     state = func_001E74B0(actor);
     model = func_001E7328(actor);
@@ -80,14 +80,7 @@ s32 func_001F1948(s32 input) {
         } else if (vec_equal(temp_a0, M2C_FIELD((void *)D_00512310, s128 *, 0)) != 0) {
             func_001E8C90(actor, M2C_FIELD((void *)D_00512320, s128 *, 0));
         }
-        {
-            s128 effect = M2C_FIELD((void *)D_00512330, s128 *, 0);
-            s128 unit;
-            /* Keep the effect load before the unit vector read. */
-            __asm__ volatile("" : "+r"(effect));
-            unit = pcpyud_a0(vec_unit_w());
-            func_002812C0(effect, position, unit, 0.5f);
-        }
+        spawn_upright(M2C_FIELD((void *)D_00512330, s128 *, 0), position, 0.5f);
         M2C_FIELD(timer, s32 *, 0) = func_00208480(model, M2C_FIELD(config, s128 *, 0x110));
         func_00208630(model, 2.0f);
         return func_001E7548(actor);

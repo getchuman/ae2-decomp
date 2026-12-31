@@ -7,13 +7,18 @@
 extern s128 D_004D7640, D_004D7650, D_004D7660;
 void func_00345B88(int, void *);
 
+/* Matching device: a union member overlaps every type, so its load stays behind the stores of the matrix. */
+typedef union {
+    f32 f;
+    s32 w;
+} Word;
+
 typedef struct {float weight; int handle; u8 gap[24];} Slot;
 #define S ((Slot *)((u8 *)obj + 0x410))[i]
 #define M ((void *)0x70003210)
 
 void func_00303A78(int id, void *obj) {
     int i;
-    s128 point, a, b, c;
 
     for (i = 0; i < 12; i++) {
         float scale;
@@ -27,8 +32,7 @@ void func_00303A78(int id, void *obj) {
             p = M2C_MEMBER(obj, s128 *, 0x5A0);
         if (i == 1)
             p = vec_set(-5.0f, 19.30005f, 100.0f, 1.0f);
-        point = p;
-        mat_translate_value(M, point);
+        mat_translate_value(M, p);
         if (i) {
             scale = S.weight * 0.2f + 1.0f;
             mat_scale(M, M, vec_set(scale, scale, scale, 1.0f));
@@ -36,46 +40,21 @@ void func_00303A78(int id, void *obj) {
         func_00345B88(S.handle, M);
     }
 
-    /* Matching device: keep position pointers in v1 and finish each translation before
-       passing the matrix address and loading the corresponding handle. */
-    {
-        s128 *ptr = &D_004D7640;
-        a = *ptr;
-        mat_translate_value(M, a);
-    }
-    {
-        void *m;
-        __asm__("" : : : "memory");
-        m = M;
-        __asm__("" : "+r"(m) : : "memory");
-        func_00345B88(M2C_MEMBER(obj, int *, 0x588), m);
-    }
+    mat_translate_value(M, D_004D7640);
+    func_00345B88(M2C_MEMBER(obj, Word *, 0x588).w, M);
+    /* Matching device: the next two addresses are held in v1. */
     {
         void *out = M;
         register s128 *ptr __asm__("$3") = &D_004D7650;
         __asm__("" : : "r"(ptr));
-        b = *ptr;
-        mat_translate_value(out, b);
+        mat_translate_value(out, *ptr);
     }
-    {
-        void *m;
-        __asm__("" : : : "memory");
-        m = M;
-        __asm__("" : "+r"(m) : : "memory");
-        func_00345B88(M2C_MEMBER(obj, int *, 0x58C), m);
-    }
+    func_00345B88(M2C_MEMBER(obj, Word *, 0x58C).w, M);
     {
         void *out = M;
         register s128 *ptr __asm__("$3") = &D_004D7660;
         __asm__("" : : "r"(ptr));
-        c = *ptr;
-        mat_translate_value(out, c);
+        mat_translate_value(out, *ptr);
     }
-    {
-        void *m;
-        __asm__("" : : : "memory");
-        m = M;
-        __asm__("" : "+r"(m) : : "memory");
-        func_00345B88(M2C_MEMBER(obj, int *, 0x590), m);
-    }
+    func_00345B88(M2C_MEMBER(obj, Word *, 0x590).w, M);
 }

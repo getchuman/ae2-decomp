@@ -46,16 +46,6 @@ static inline s32 start_sound(s128 name, s128 at) {
     return id;
 }
 
-/* Matching device: keep velocity in a0 and pass both vertical components
-   through a2 when moving them from the FPU into the packed vectors. */
-static inline s128 with_y(s128 x, f32 y) {
-    register s128 vec __asm__("$3") = x;
-    register s128 high __asm__("$4") = pcpyud(vec, vec);
-    register f32 lane __asm__("$6") = y;
-    s128 low = pextlw(lane, vec);
-    return pcpyld(high, low);
-}
-
 void func_001FA0E0(s32 arg0, s32 arg1) {
     u32 shape = arg1 + 0x80;
     s64 owner = low_long(script_arg(3));
@@ -68,10 +58,9 @@ void func_001FA0E0(s32 arg0, s32 arg1) {
     s32 number;
     f32 rise;
     f32 fall;
-    register s128 v __asm__("$4");
     f32 turn;
     f32 height;
-    s128 offset;
+    s128 axis;
     u32 flags;
 
     M2C_FIELD(arg1, s32 *, 0) = item;
@@ -87,20 +76,15 @@ void func_001FA0E0(s32 arg0, s32 arg1) {
     M2C_FIELD(arg1, s32 *, 0x24) = 0;
     rise = (height + height) / time;
     fall = (height * (-2.0f)) / (time * time);
-    offset = vec_sub(target, at);
-    M2C_FIELD(arg1, s128 *, 0x40) = offset;
-    offset = vec_scale(offset, 0.5f / time);
-    v = with_y(offset, rise);
-    {
-        register f32 lane __asm__("$6") = fall;
-        M2C_FIELD(arg1, s128 *, 0x50) = pcpyld_0b(pextlw_a0(lane));
-    }
-    M2C_FIELD(arg1, s128 *, 0x40) = v;
-    offset = vec_cross(v, vec_axis_y());
+    M2C_FIELD(arg1, s128 *, 0x40) = vec_sub(target, at);
+    M2C_FIELD(arg1, s128 *, 0x40) = vec_scale(M2C_FIELD(arg1, s128 *, 0x40), 0.5f / time);
+    M2C_FIELD(arg1, s128 *, 0x40) = vec_with_y_in_high(M2C_FIELD(arg1, s128 *, 0x40), rise);
+    M2C_FIELD(arg1, s128 *, 0x50) = vec_only_y(fall);
+    axis = vec_cross(M2C_FIELD(arg1, s128 *, 0x40), vec_axis_y());
     turn = 0.05f;
     turn += 0.15f * random_unit();
     M2C_FIELD(arg1, s128 *, 0x60) = vec_unit_w();
-    M2C_FIELD(arg1, s128 *, 0x70) = quat_axis_angle(vec_normalize(offset), turn);
+    M2C_FIELD(arg1, s128 *, 0x70) = quat_axis_angle(vec_normalize(axis), turn);
     M2C_FIELD(shape, s32 *, 0x44) = func_003480D0(M2C_FIELD(item, s128 *, 0x10));
     number = func_00342F38(M2C_FIELD(item, s128 *, 0x20));
     M2C_FIELD(shape, s32 *, 0x4C) = 7;

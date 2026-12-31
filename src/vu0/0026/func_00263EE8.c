@@ -28,7 +28,7 @@ typedef struct {
 } Pad;
 
 s128 func_0020BE98(s128, s128, s128);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 s32 func_00249F10(Handle);
 void func_00228838(Handle, s128);
 s32 func_002284D0(Handle);

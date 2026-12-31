@@ -5,7 +5,7 @@
 void *func_00392EC4(void *, s32, s32);
 void func_0022FC50(s32);
 s32 func_001B79C0(s32);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 extern s32 D_003B20E4[];
 extern s32 D_005354D4;
 

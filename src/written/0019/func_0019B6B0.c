@@ -17,41 +17,42 @@ extern s32 D_003E01C4[];
 extern s8 D_00536388;
 
 static inline s32 can_pause(void) {
-    s32 allowed, state;
-    state = func_002C3218();
-    allowed = 0;
-    if (D_00536388) return allowed;
-    allowed = 0;
-    if (func_0019BB00() != 3) return allowed;
-    if (D_003B20A0.flags) return allowed;
-    if (state == 0x2D || state == 0x31 || state == 0x30 || state == 0x2E) return allowed;
-    allowed = 1;
-    if (!func_001C9F90()) return allowed;
-    allowed = 0;
-    if (func_001C9FA0() != 1) return allowed;
-    /* Match the final branch instead of a conditional move. */
-    __asm__ volatile("");
-    return 1;
+    s32 state = func_002C3218();
+
+    if (D_00536388) {
+        return 0;
+    }
+    if (func_0019BB00() != 3) {
+        return 0;
+    }
+    if (D_003B20A0.flags) {
+        return 0;
+    }
+    if (state == 0x2D || state == 0x31 || state == 0x30 || state == 0x2E) {
+        return 0;
+    }
+    if (!func_001C9F90() || func_001C9FA0() == 1) {
+        return 1;
+    }
+    return 0;
 }
 
 s32 func_0019B6B0(void) {
-    s32 allowed, pressed;
+    s32 pressed;
 
     if (D_003B20A0.type == 0x1E) {
         pressed = D_003E01C4[0] & 8;
     } else {
         pressed = (D_003E01C0[0] & (0x9000LL << 20)) != 0;
     }
-    if (!pressed) goto out;
-    allowed = can_pause();
-    if (!allowed) goto out;
-    if (func_002711F0()) {
-        func_00270BE0(0, func_002C3208());
+    if (pressed && can_pause()) {
+        if (func_002711F0()) {
+            func_00270BE0(0, func_002C3208());
+        }
+        func_002C3DF8();
+        func_001DAE30(0x15, 0);
+        func_00243370();
+        return 1;
     }
-    func_002C3DF8();
-    func_001DAE30(0x15, 0);
-    func_00243370();
-    return 1;
-out:
     return 0;
 }

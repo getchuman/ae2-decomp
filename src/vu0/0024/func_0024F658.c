@@ -3,7 +3,7 @@
 #include "vu0.h"
 #include "mmi.h"
 void func_00221A20();             /* extern */
-void *func_00223810();                       /* extern */
+void *func_00223810(s32);                       /* extern */
 void func_0024B3D0(s128, s128, s32, s128);
 extern M2C_UNK D_0051AF50[];
 extern M2C_UNK D_0051AF60[];

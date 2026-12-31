@@ -1,6 +1,18 @@
 #include "common.h"
 #include "mmi.h"
 #include "vu0.h"
+/* vec_distance_xz with the subtraction as a statement of its own, as vec_distance has it.
+   matching device: only the number of statements differs; the helper of vu0.h gives another order at the comparison. */
+static inline s128 distance_xz(s128 a, s128 b) {
+    s128 r;
+
+    __asm__ volatile("qmtc2 %0,$vf13" : : "r"(a));
+    __asm__ volatile("qmtc2 %0,$vf14" : : "r"(b));
+    __asm__ volatile("vsub.xyzw $vf13,$vf14,$vf13");
+    __asm__ volatile("vmul.xyzw $vf13,$vf13,$vf13\n\tvaddz.x $vf13,$vf13,$vf13z\n\tvsqrt Q,$vf13x\n\tvwaitq\n\tvaddq.x $vf13,$vf0,Q");
+    __asm__ volatile("qmfc2 %0,$vf13" : "=r"(r));
+    return r;
+}
 
 typedef struct {
     s128 pos;
@@ -8,7 +20,7 @@ typedef struct {
 } State;
 
 extern s32 D_0053456C;
-State *func_001E7540(void *, s32);
+State *func_001E7540(void *, s32) __attribute__((pure));
 s128 *func_001E7200(void *);
 s32 func_001E74B0(void *);
 void *func_001E7328(void *);
@@ -23,22 +35,15 @@ void func_001E9510(void *);
 void func_001E9228(void *, s32);
 
 s32 func_001F2D40(void *obj) {
-    s32 size;
     State *s;
     s128 *data;
     s32 state;
     void *actor;
     s128 pos;
-    /* Match the distance register. */
     f32 distance;
 
-    /* Matching devices: reserve s0 when setting the size to order the saves,
-     * and keep obj and the distance bits live through argument setup. */
-    size = 4;
-    __asm__("" : "+r"(size) : : "$16");
-    s = func_001E7540(obj, size);
+    s = func_001E7540(obj, 4);
     data = func_001E7200(obj);
-    __asm__("" : "+r"(obj));
     state = func_001E74B0(obj);
     actor = func_001E7328(obj);
     if (!state) {
@@ -49,12 +54,7 @@ s32 func_001F2D40(void *obj) {
         return func_001E7548(obj);
     }
     pos = s->pos;
-    {
-        s128 v = vec_distance_xz(pos, func_00207D60(actor));
-        f32 bits = low_float(v);
-        __asm__ volatile("" : "+r"(bits));
-        distance = bits;
-    }
+    distance = low_float(distance_xz(pos, func_00207D60(actor)));
     if (distance < 2.0f ||
         s->ticks > D_0053456C) {
         return func_001E76C0(obj);

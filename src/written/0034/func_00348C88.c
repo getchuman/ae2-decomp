@@ -10,7 +10,7 @@ typedef struct {
 
 extern u8 D_00503330[], D_00503670[], D_00503CB0[];
 s32 func_00343410(s32, s128);
-void func_001D3118(void *, s128, void *, s32, s32);
+void func_001D3118(void *, s128, void *, s32, s64);
 
 static inline void scale_matrix(s128 *matrix, s128 scale)
 {

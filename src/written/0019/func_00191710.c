@@ -16,24 +16,24 @@ typedef struct {
 } Table;
 
 Record *func_00191710(Table *dst, Record *p) {
-    Header *src = (Header *)p;
+    Header *src = (Header *) p;
     s32 i = 0;
     s32 j;
-    /* Hold the boundary in a2 during the inner loop. */
-    register s32 end __asm__("$6");
-    /* Keep the record boundary in v1 for the initial test. */
-    register s32 last __asm__("$3");
+
     p++;
     dst->id = src->id;
     for (j = 0; j < src->count; j++) {
-        last = p->last;
+        s32 last = p->last;
+
         if (i <= last) {
-            end = last;
+            /* matching device: the wider type keeps the end in a variable of its own */
+            s64 end = last;
+
             do {
                 dst->records[i++] = p;
             } while (i <= end);
         }
-        p = (Record *)((u8 *)p + p->size * 32 + 16);
+        p = (Record *) ((u8 *) p + p->size * 32 + 16);
     }
     return p;
 }

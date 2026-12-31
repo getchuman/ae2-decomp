@@ -18,7 +18,7 @@ void func_001A6908(void);
 s32 func_001A87A0(s32, s32 *);
 void func_001A87E0(s32, s32);
 s32 func_001A8848(s32, s32 *);
-void func_001A88A8(s32, s32);
+s32 func_001A88A8(s32, s32);
 void func_001A8EC0(s32);
 s32 func_001A8ED0(s32);
 s32 func_001A8F78(s32);
@@ -43,9 +43,7 @@ s32 func_001A4D20(s32 stream, s32 buffer) {
     s32 unread = remaining;
 
     while (paused || (remaining >= 5 && func_001A8ED0(stream) != 3)) {
-        /* Match the playback threshold register. */
-        register s32 threshold __asm__("$2");
-        if (D_00534808 && (threshold = D_0053480C) < ((s32 *)stream)[2]) {
+        if (D_00534808 && ((s32 *)stream)[2] > D_0053480C) {
             if (D_00534808 & 1) {
                 if (paused) {
                     func_001A68C0(1);

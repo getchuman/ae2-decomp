@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-#include "pair64.h"
+#include "handle.h"
 
 s32 func_00195048(s128);
 void func_001952C0(s128);
 void func_00195380(s128);
 s32 func_00249F10(s32);
-void func_0024A048(s32);
-Pair64 func_0024A150(void);
+void func_0024A048(Handle);
+Handle func_0024A150(void);
 
 void func_001945A0(s128 arg0) {
     s32 var_s1;
@@ -22,8 +22,8 @@ void func_001945A0(s128 arg0) {
             func_00195380(loc_3);
             M2C_FIELD(var_s1, s32 *, 0xC) = 0;
             if (func_00249F10(var_s1 + 0xB0) != 0) {
-                func_0024A048(var_s1 + 0xB0);
-                M2C_FIELD(var_s1 + 0xB0, Pair64 *, 0) = func_0024A150();
+                func_0024A048(*(Handle *) (var_s1 + 0xB0));
+                M2C_FIELD(var_s1 + 0xB0, Handle *, 0) = func_0024A150();
             }
         }
     }

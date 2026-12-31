@@ -16,7 +16,7 @@ void func_002AE4A0(s32);
 s32 func_002AE690(s32, s32);
 void func_002B3700(s32, f32);
 void func_002B39A8(s32, f32, f32, f32);
-s128 func_002B3D88(s32, s32);
+void func_002B3D88(s32, s32);
 void func_002B3FC8(s32, s32);
 void func_002B69E0(s32);
 void func_002B80D8(void *);

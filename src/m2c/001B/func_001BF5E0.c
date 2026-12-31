@@ -66,7 +66,6 @@ void func_001BF678(void) {
     Coord rect;
     Pair64 c8, c9, ca, cb;
     s8 *temp_s0_2;
-    s32 var_a0;
     s32 temp_v0_4;
     s32 temp_v1;
     s32 temp_v1_3;
@@ -74,15 +73,11 @@ void func_001BF678(void) {
     void *temp_s0_7;
     s64 *temp_s1;
     s64 *temp_s1_2;
-    s64 var_v0;
-    s64 var_v1;
     void *temp_v0;
     void *temp_v1_2;
     void *temp_v1_4;
     void *temp_v1_5;
     void *temp_v1_6;
-    /* Match the retail menu base register across dialog copies. */
-    register void *var_a1 __asm__("$5");
 
     temp_v1 = D_0054A8D0.ticks + 1;
     D_0054A8D0.ticks = temp_v1;
@@ -136,14 +131,8 @@ close:
         return;
     case 0x6B:
         c2 = func_00218DB8(vec_words(0x1FC, 0, 0, 0));
-        var_a1 = (void *)&D_0054A8D0;
-        var_v1 = c2.a;
-        var_a0 = 0x6C;
-        var_v0 = c2.b;
-
-        M2C_FIELD(var_a1, s64 *, 0x60) = var_v1;
-        M2C_FIELD(var_a1, s64 *, 0x68) = var_v0;
-        func_001BF5E0(var_a0);
+        D_0054A8D0.dialog = c2;
+        func_001BF5E0(0x6C);
         return;
     case 0x6C:
         temp_v1_4 = func_00218E88((void *)&D_0054A8D0.dialog);
@@ -163,13 +152,8 @@ close:
         break;
     case 0x6D:
         c3 = func_00218DB8(vec_words(0x1FC, 0, 0, 0));
-        var_a1 = (void *)&D_0054A8D0;
-        var_v1 = c3.a;
-        var_a0 = 0x6E;
-        var_v0 = c3.b;
-        M2C_FIELD(var_a1, s64 *, 0x60) = var_v1;
-        M2C_FIELD(var_a1, s64 *, 0x68) = var_v0;
-        func_001BF5E0(var_a0);
+        D_0054A8D0.dialog = c3;
+        func_001BF5E0(0x6E);
         return;
     case 0x6E:
         temp_v1_5 = func_00218E88((void *)&D_0054A8D0.dialog);
@@ -190,13 +174,8 @@ close:
         break;
     case 0x6F:
         c4 = func_00218DB8(vec_words(0x1F6, 0, 0, 0));
-        var_a1 = (void *)&D_0054A8D0;
-        var_v1 = c4.a;
-        var_a0 = 0x74;
-        var_v0 = c4.b;
-        M2C_FIELD(var_a1, s64 *, 0x60) = var_v1;
-        M2C_FIELD(var_a1, s64 *, 0x68) = var_v0;
-        func_001BF5E0(var_a0);
+        D_0054A8D0.dialog = c4;
+        func_001BF5E0(0x74);
         return;
     case 0x74:
         temp_v0 = func_00218E88((void *)&D_0054A8D0.dialog);
@@ -311,15 +290,12 @@ void func_001C14B0(void) {
     void *temp_v1;
     void *temp_v1_2;
     s32 temp_v1_3;
-    /* Match the menu base register during the timeout test. */
-    register void *temp_a0 __asm__("$4");
     void *temp_s0_2;
     void *temp_s0_3;
     void *temp_s0_4;
     void *temp_s0_5;
     void *temp_s0_6;
     void *temp_s0_7;
-    void *temp_s0_8;
 
     D_0054A8D0.frame++;
     switch (D_0054A8D0.state) {
@@ -441,11 +417,9 @@ void func_001C14B0(void) {
         break;
     case 0x98:
     case 0xA2:
-        temp_a0 = (void *)&D_0054A8D0;
-        temp_s0_8 = temp_a0 + 0x70;
-        if ((M2C_FIELD(temp_a0, s32 *, 0x4C) == 0xB4) || (func_002385D0(temp_s0_8) != 0)) {
-            if (func_00249F10(temp_s0_8) != 0) {
-                func_00238590(temp_s0_8);
+        if (D_0054A8D0.frame == 0xB4 || func_002385D0(&D_0054A8D0.box) != 0) {
+            if (func_00249F10(&D_0054A8D0.box) != 0) {
+                func_00238590(&D_0054A8D0.box);
             }
             func_001BE2B8(2);
         }

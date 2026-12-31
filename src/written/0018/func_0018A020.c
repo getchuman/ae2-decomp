@@ -47,6 +47,7 @@ void func_0018A020(void) {
     s128 *dest;
     s32 active = 0;
     s32 id;
+    s32 texture;
     s32 i;
     Model *model;
     s128 *source;
@@ -73,24 +74,20 @@ void func_0018A020(void) {
     while (cmd->kind) {
         switch (cmd->kind) {
         case 1:
-            {
-                /* Keep the 64-bit payload and signed ID in the same register. */
-                register s64 value __asm__("$16") = cmd->value;
-                id = (s32)value;
-            }
+            id = cmd->value;
             func_0034D208(id);
             func_0034D6E8(id);
             D_0053633C = id;
             break;
         case 16:
-            id = cmd->texture;
-            if (id >= 0) {
-                if (D_0053633C != id) {
-                    func_0034D208(id);
-                    func_0034D6E8(id);
-                    D_0053633C = id;
+            texture = cmd->texture;
+            if (texture >= 0) {
+                if (D_0053633C != texture) {
+                    func_0034D208(texture);
+                    func_0034D6E8(texture);
+                    D_0053633C = texture;
                 }
-            } else if (id == -2) {
+            } else if (texture == -2) {
                 D_0053633C = -1;
             }
             func_001C85F8((s32)cmd->value);
@@ -119,9 +116,9 @@ void func_0018A020(void) {
             break;
         case 32:
             active = 1;
-            id = func_0034BE40(D_004F7D50[0]);
-            func_0034D208(id);
-            func_0034C780(id, 0x1006);
+            texture = func_0034BE40(D_004F7D50[0]);
+            func_0034D208(texture);
+            func_0034C780(texture, 0x1006);
             break;
         }
         cmd++;

@@ -13,9 +13,7 @@ void func_00348A68(s32);
 void func_00348FE8(s32);
 extern s32 D_003B2104[];
 
-s128 func_0032D6B0(s32 arg0, s32 arg, s128 unused) {
-    /* Matching device: keep the object in s1 and compute the second work area address separately. */
-    register s32 arg1 __asm__("$17") = arg;
+s128 func_0032D6B0(s32 arg0, s32 arg1, s128 unused) {
     s32 self = arg1 + 0x3C0;
     s32 mode = 0;
     s32 kind;
@@ -28,11 +26,10 @@ s128 func_0032D6B0(s32 arg0, s32 arg, s128 unused) {
     if (M2C_FIELD(arg1, s32 *, 0x2C4) & 2) {
         return 0;
     }
-    __asm__("" : "+r"(arg1));
     if (func_00339FC0() == 0 || !(M2C_FIELD(arg1, s32 *, 0x2BC) & 0x0B800000)) {
         mode = 0x38;
     }
-    mat_copy((void *)self, (void *)(arg1 + 0x130));
+    mat_copy((void *)(arg1 + 0x3C0), (void *)(arg1 + 0x130));
     M2C_FIELD(self, s32 *, 0x44) = M2C_FIELD(arg1, s32 *, 0x534);
     M2C_FIELD(self, f32 *, 0x48) = M2C_FIELD(arg1, f32 *, 0x520);
     M2C_FIELD(self, s32 *, 0x40) = M2C_FIELD(arg1, s32 *, 0x52C);

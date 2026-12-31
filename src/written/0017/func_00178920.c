@@ -10,22 +10,16 @@ extern s128 D_004F6890[];
 extern s128 D_004F68A0[];
 extern s128 D_004F68B0[];
 
-typedef struct { s32 actor; s128 value; } Params;
+typedef struct { void *actor; s128 value; } Params;
 
-void func_00178920(s32 actor) {
+void func_00178920(void *actor) {
     Params params;
-    s128 pos;
-    s32 owner;
-    /* Matching device: reserve s2 ahead of the parameter store. */
-    s32 keep;
+    s32 owner = M2C_FIELD(actor, s32 *, 0);
 
-    __asm__("" : "+r"(actor), "=r"(keep) : : "memory");
     params.actor = actor;
-    owner = M2C_FIELD(actor, s32 *, 0);
     params.value = func_0017D058(func_0017C778());
     script_begin();
-    script_push(script_int((s32)&params));
-    pos = func_00138B18(owner, D_004F68B0[0]);
-    func_001DABD0(D_004F6890[0], D_004F68A0[0], pos, func_00138468(owner));
+    script_push(script_int((s32) &params));
+    func_001DABD0(D_004F6890[0], D_004F68A0[0], func_00138B18(owner, D_004F68B0[0]), func_00138468(owner));
     script_end();
 }

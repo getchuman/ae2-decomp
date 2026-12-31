@@ -1,27 +1,27 @@
 #include "common.h"
-#include "m2c_macros.h"
 
 s32 func_001FEE58(s32) __attribute__((pure));
 s32 func_002001F0(s32, s32);
 
-typedef struct { s32 w[2]; } Params;
+/* What the caller leaves in the work area, and what the work area holds afterwards. The names are guesses. */
+typedef struct {
+    s32 owner;
+    s32 value;
+} Params;
+
+typedef struct {
+    s32 owner;
+    void *node; /* what func_002001F0 returns, a pointer there */
+    u8 pad8[0xC];
+    s32 value;
+} State;
 
 s32 func_00102830(s32 arg0) {
-    volatile union { Params words; s64 pair; } saved;
-    s32 tmp0;
-    /* Matching device: keep the call result in v0 until both words are ready. */
-    s32 tmp1;
-    s32 tmp2;
-    /* Volatile accesses preserve retail load and store order. */
-    s32 actor = func_001FEE58(arg0);
+    State *state = (State *) func_001FEE58(arg0);
+    Params params = *(Params *) func_001FEE58(arg0);
 
-    saved.words = *(Params *)func_001FEE58(arg0);
-    tmp0 = saved.words.w[0];
-    M2C_FIELD(actor, s32 *, 0) = tmp0;
-    tmp1 = func_002001F0(saved.words.w[0], 2);
-    tmp2 = saved.words.w[1];
-    __asm__("" : "+r"(tmp1) : "r"(tmp2));
-    M2C_FIELD(actor, s32 *, 4) = tmp1;
-    M2C_FIELD(actor, s32 *, 0x14) = tmp2;
+    state->owner = params.owner;
+    state->node = (void *) func_002001F0(params.owner, 2);
+    state->value = params.value;
     return 1;
 }

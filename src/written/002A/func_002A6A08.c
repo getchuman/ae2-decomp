@@ -24,13 +24,10 @@ void func_002A6A08(void *arg0) {
     VecUnion sp10;
     VecUnion sp20;
     f32 temp_f0;
-    f32 z;
-    /* Named FP registers reproduce the component load and store order. */
-    register f32 x __asm__("$f2");
     f32 temp_f20;
-    register f32 var_f0 __asm__("$f0");
+    f32 var_f0;
     f32 amplitude;
-    register f32 var_f1 __asm__("$f1");
+    f32 var_f1;
     s128 temp_v0;
     s128 temp_v0_2;
     s128 temp_v0_3;
@@ -49,10 +46,8 @@ void func_002A6A08(void *arg0) {
         if (M2C_MEMBER(arg0, f32 *, 0x524) < 4.0f) {
             M2C_MEMBER(arg0, s32 *, 0x8F4) = 0;
         }
-        var_f0 = M2C_MEMBER(arg0, f32 *, 0x9A0);
-        var_f1 = M2C_MEMBER(arg0, f32 *, 0x9A8);
-        M2C_MEMBER(arg0, f32 *, 0x8F0) = var_f0;
-        M2C_MEMBER(arg0, f32 *, 0x8F8) = var_f1;
+        M2C_MEMBER(arg0, f32 *, 0x8F0) = M2C_MEMBER(arg0, f32 *, 0x9A0);
+        M2C_MEMBER(arg0, f32 *, 0x8F8) = M2C_MEMBER(arg0, f32 *, 0x9A8);
         goto block_34;
     }
     if (temp_v1 == 0xCE) {
@@ -75,18 +70,14 @@ void func_002A6A08(void *arg0) {
                 func_002C3F00(0);
                 goto block_34;
             }
-            var_f0 = M2C_MEMBER(arg0, f32 *, 0x8F0) * 0.94f;
-            var_f1 = M2C_MEMBER(arg0, f32 *, 0x8F8) * 0.94f;
-            M2C_MEMBER(arg0, f32 *, 0x8F0) = var_f0;
-            M2C_MEMBER(arg0, f32 *, 0x8F8) = var_f1;
+            M2C_MEMBER(arg0, f32 *, 0x8F0) *= 0.94f;
+            M2C_MEMBER(arg0, f32 *, 0x8F8) *= 0.94f;
             goto block_34;
         }
         sp0.v = temp_v0;
-        z = M2C_MEMBER(arg0, f32 *, 0x848);
-        x = M2C_MEMBER(arg0, f32 *, 0x840);
-        sp0.f[2] = z;
-        sp0.f[0] = x;
+        sp0.f[0] = M2C_MEMBER(arg0, f32 *, 0x840);
         sp0.f[1] = -M2C_MEMBER(arg0, f32 *, 0x844);
+        sp0.f[2] = M2C_MEMBER(arg0, f32 *, 0x848);
         temp_v0_2 = M2C_MEMBER(arg0, s128 *, 0x840);
         temp_v1_2 = pcpyud(temp_v0_2, temp_v0_2);
         temp_v0_3 = pextlw(0.0f, temp_v0_2);

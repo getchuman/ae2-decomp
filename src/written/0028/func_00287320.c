@@ -49,7 +49,7 @@ typedef struct {
     f32 height;
 } Target;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_001D3428(s128, f32, s32, s64 *, s32);
 s32 func_001DA8B8(s32);
 s32 func_001DA8F8(s32);

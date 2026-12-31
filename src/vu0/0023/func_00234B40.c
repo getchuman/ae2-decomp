@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-#include "pair64.h"
+#include "handle.h"
 
 s32 func_001B7170(s32);
 void func_001B72D8(void *);
@@ -10,7 +10,7 @@ s32 func_001B83F8(s32);
 void func_001B8538(s32);
 s32 func_001B8670(s32);
 void func_00221FD8(s32);
-s32 func_00224510(s32);
+void *func_00224510(s32);
 s32 func_00224DB0(s128);
 void func_002349F0(s32, s32);
 void func_00234A20(s32);
@@ -27,7 +27,7 @@ void func_0026B5F8(s32, s128);
 void func_0026B978(s32, s32);
 extern s32 D_003E06B0[];
 extern s32 D_005354D0;
-Pair64 func_0026B108(s32);
+Handle func_0026B108(void *);
 
 void func_00234B40(void *arg0) {
     s32 temp_a1;
@@ -52,7 +52,7 @@ void func_00234B40(void *arg0) {
                     func_00221FD8(1);
                     func_001B8538(1);
                     func_00234A20((s32) arg0);
-                    M2C_FIELD(arg0, Pair64 *, 0x2780) = func_0026B108(func_00224510(0x85));
+                    M2C_FIELD(arg0, Handle *, 0x2780) = func_0026B108(func_00224510(0x85));
                     func_0026B3B8((s32) (arg0 + 0x2780), vec_set(0.5f, 0.2f, 0.0f, 0.0f));
                     func_0026B578((s32) (arg0 + 0x2780), vec_set(0.0f, 0.0f, 0.0f, 0.0f));
                     func_0026B5F8((s32) (arg0 + 0x2780), vec_set(1.0f, 1.0f, 0.0f, 0.0f));

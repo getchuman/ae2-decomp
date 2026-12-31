@@ -124,9 +124,6 @@ void func_0037CED8(u32 index, int mode)
                 if (t->flags & 2) {
                     t->flags &= ~2;
                     t->flags |= 0x20;
-                    /* matching device: defer mode adjustment until the flag writes. */
-                    __asm__ volatile("" : "+r"(mode) : : "memory");
-                    stop = mode - 2;
                 } else {
                     if (!(t->flags & 0x50)) {
                         t->flags |= 2;
@@ -134,6 +131,7 @@ void func_0037CED8(u32 index, int mode)
                     }
                     goto done;
                 }
+                stop = mode - 2;
                 break;
             default:
                 goto done;

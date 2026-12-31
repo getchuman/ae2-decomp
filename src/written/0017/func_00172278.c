@@ -1,10 +1,8 @@
-#include "packed_move.h"
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
 #include "vu0.h"
-#include "packed_copy.h"
 s128 func_00138B18(s32, s128);
 void func_0013E588(s32);
 s128 func_0013EFE0(s32, s128);
@@ -29,18 +27,6 @@ extern s128 D_004F5A60[];
 extern s128 D_004F5A70[];
 extern s128 D_004F5A80[];
 extern s128 D_004F5A90[];
-
-/* Matching device: retain the intermediate packed lanes in a2 and t0,
-   and keep a0 available for the point returned by func_0013EFE0. */
-static inline s128 front(u32 z) {
-    s128 zero = 0;
-    register s128 high __asm__("$6") = pcpyud(zero, zero);
-    register s128 tmp __asm__("$8") = por_0b(high);
-    tmp = pextlw(z, tmp);
-    packed_move(high, tmp);
-    high = prot3w(high);
-    return pcpyld(high, zero);
-}
 
 s128 func_00172278(s32 arg0) {
     s32 self = func_001DA910(arg0, 0);
@@ -81,15 +67,9 @@ s128 func_00172278(s32 arg0) {
 
     func_0013E588(self);
     if (M2C_FIELD(self, s32 *, 0x11A4) != 0) {
-        s128 to = func_0013EFE0(self, D_004F5A60[0]);
-        register s128 from __asm__("$4");
-        s128 direction = func_0017C378(to, func_0013EFE0(self, D_004F5A70[0]));
-        s128 y, axis;
+        s128 direction = func_0017C378(func_0013EFE0(self, D_004F5A60[0]), func_0013EFE0(self, D_004F5A70[0]));
 
-        from = func_0013EFE0(self, D_004F5A80[0]);
-        y = pextlw_a0(10.0f);
-        axis = front(0x3F800000); /* 1.0f */
-        func_0017FA80(from, pcpyld_0b(y), axis, direction, axis, M2C_FIELD(self, s128 *, 0x11B0));
+        func_0017FA80(func_0013EFE0(self, D_004F5A80[0]), vec_only_y(10.0f), vec_with_z_in_high(0, 1.0f), direction, vec_with_z_in_high(0, 1.0f), M2C_FIELD(self, s128 *, 0x11B0));
     }
     status = func_00170990(M2C_FIELD(self, s32 *, 0xA20), func_0017C778());
     for (i = 0; i < 0x18; i++) {

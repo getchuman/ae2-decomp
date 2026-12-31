@@ -27,14 +27,9 @@ extern M2C_UNK D_00527CC0[];
 extern M2C_UNK D_00527CD0[];
 
 s128 func_0035D418(s32 arg0, s32 arg1) {
-    /* Matching device: pins and empty asm retain the state and owner
-     * addresses and the order of packing response codes. */
-    register s32 code __asm__("$3");
     s128 delta;
     s32 matrix;
     s128 direction;
-    s128 high;
-    s128 zero;
     s32 action;
     s32 source;
     s32 actor;
@@ -68,11 +63,7 @@ s128 func_0035D418(s32 arg0, s32 arg1) {
                 action = func_001851A8(actor, func_002C3C28());
                 if (kind == 9) {
                     func_0028EC20(5);
-                    zero = (s128) 0;
-                    code = 1;
-                    __asm__("" : "+r"(zero) : "r"(code));
-                    high = pcpyud(zero, zero);
-                    goto pack_response;
+                    return vec_with_word_x((s128) 0, 1);
                 }
                 if ((action > 0) && (kind == 0xB)) {
                     temp_v0 = M2C_FIELD(actor, s32 *, 0x7154) - 0x14E;
@@ -83,11 +74,7 @@ s128 func_0035D418(s32 arg0, s32 arg1) {
                         func_0035AC50(actor, 8);
                     }
                     func_00185FD0(actor, 0x281);
-                    zero = (s128) 0;
-                    code = 2;
-                    __asm__("" : "+r"(zero) : "r"(code));
-                    high = pcpyud(zero, zero);
-                    goto pack_response;
+                    return vec_with_word_x((s128) 0, 2);
                 }
                 if ((kind == 1) && (sender != func_002C3208())) {
                     delta = vec_sub(M2C_FIELD(actor, s128 *, 0x140), script_arg(4));
@@ -95,37 +82,21 @@ s128 func_0035D418(s32 arg0, s32 arg1) {
                     M2C_FIELD(actor, s128 *, 0x150) = vec_sub((s128) 0, direction);
                     M2C_FIELD(actor, s128 *, 0x170) = vec_scale(vec_normalize(direction), 1.8f);
                     func_0035AC50(actor, 0xE);
-                    zero = (s128) 0;
-                    code = 1;
-                    __asm__("" : "+r"(zero) : "r"(code));
-                    high = pcpyud(zero, zero);
-                    goto pack_response;
+                    return vec_with_word_x((s128) 0, 1);
                 }
                 if (action < 0) {
                     if (func_00184838(actor, -action) != 0) {
                         func_001848A8(actor, script_arg(4));
                     }
-                    zero = (s128) 0;
-                    high = pcpyud(zero, zero);
-                    code = 3;
-                    goto pack_response;
+                    return vec_with_word_x((s128) 0, 3);
                 }
                 if (!action) return 0;
                 func_001B79C0(0x206);
-                zero = (s128) 0;
-                code = 1;
-                __asm__("" : "+r"(zero) : "r"(code));
-                high = pcpyud(zero, zero);
-                goto pack_response;
+                return vec_with_word_x((s128) 0, 1);
             }
         }
 
-        zero = (s128)0;
-
-        high = pcpyud(zero, zero);
-        code = 0;
-pack_response:
-        return pcpyld(high, prot3w(pextlw(code, zero)));
+        return vec_with_word_x((s128) 0, 0);
     }
     case 0xB: {
         data = (void *)(actor + 0x7260);
@@ -143,12 +114,9 @@ pack_response:
         break;
     }
     case 0x4: {
-        s32 object = actor;
-        s32 owner = arg0;
-        __asm__("" : "+r"(owner));
-        func_001857E8(object, owner);
+        func_001857E8(actor, arg0);
         func_0035D380(actor);
-        return 0;
+        break;
     }
     case 0xE:
         if (vec_equal(script_arg(0), M2C_FIELD((void *)D_00527CC0, s128 *, 0))) {

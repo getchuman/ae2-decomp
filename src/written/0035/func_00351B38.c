@@ -108,9 +108,7 @@ void func_00351B38(s32 arg0) {
         vector = func_0019F128(M2C_FIELD((void *)D_00526A00, s128 *, 0));
         {
             s128 prop = func_0019F128(M2C_FIELD((void *)D_00526A10, s128 *, 0));
-            register f32 one __asm__("$f0") = 1.0f;
-
-            func_003519E0(3, prop, vec_with_w(vector, one));
+            func_003519E0(3, prop, vec_with_w(vector, 1.0f));
         }
     }
     func_0019F408();

@@ -1,51 +1,31 @@
-#include "common.h"
-#include "m2c_macros.h"
-#include "gs_packet.h"
+#include "texture_upload.h"
 
-s32 func_0034C550(s32);
-void func_0034C900(s32, s32, s32, s32);
-void func_0034C960(s32, s32, s32, s32, s32);
-
-extern M2C_UNK D_005E7FB0[];
-extern s32 D_005FE7E8[];
-
-void func_0034CB60(s32 arg0) {
-    /* Matching device: pins keep the allocation state live across both
-       transfers and preserve the ordering of the GS register update. */
-    s32 size;
-    s32 offset;
-    u64 address;
-    s32 start;
-    u16 copy;
-    void *header;
-    void *texture;
+/* Gets memory of the graphics chip for a texture and sends its picture and its palette there. */
+void func_0034CB60(s32 index) {
     s32 state = 2;
+    UploadTexture *texture = &D_005E7FB0[index];
+    s32 size = (texture->size + texture->palette_size + 0x1F) >> 5;
+    s32 block = func_0034C550(size);
+    Picture *picture;
+    Tex0 tex0;
+    u64 address;
 
-    s32 index = arg0;
-    texture = (void *)D_005E7FB0 + (index * 0x90);
-    size = (s32) (M2C_FIELD(texture, u16 *, 0x64) + M2C_FIELD(texture, u16 *, 0x66) + 0x1F) >> 5;
-    offset = func_0034C550(size);
-    func_0034C900(index, offset, size, 0x40);
-    start = (D_005FE7E8[0] + offset) << 5;
-    M2C_FIELD(texture, u16 *, 0x80) = (u16) (M2C_FIELD(texture, u16 *, 0x80) + 1);
-    M2C_FIELD(texture, s16 *, 0x46) = (s16) offset;
-    header = M2C_FIELD(texture, void **, 0x40);
-    address = start;
-    func_0034C960((s32) ((s64) ((((u64) M2C_FIELD(texture, u64 *, 0x10) >> 0x14) & 0x3F) << 0x20) >> 0x20), (s32) M2C_FIELD(header, u16 *, 0x14), (s32) M2C_FIELD(header, u16 *, 0x16), (s32) ((s64) (address << 0x20) >> 0x20), (s32) (header + M2C_FIELD(header, u16 *, 0xC)));
-    M2C_FIELD(texture, s8 *, 0x78) = 1;
-    {
-        register u64 tex __asm__("$2") = M2C_FIELD(texture, u64 *, 0x10);
-        u64 base = address & 0x3FFF;
-        u64 mask = ~0x3FFF;
-        tex = (tex & mask) | base;
-        copy = address;
-        M2C_FIELD(texture, GsEntry *, 0x10).l[0] = tex;
-    }
-    address += M2C_FIELD(texture, u16 *, 0x64);
-    M2C_FIELD(texture, s16 *, 0x44) = state;
-    M2C_FIELD(texture, s16 *, 0x50) = copy;
-    if (M2C_FIELD(header, s32 *, 4) != 0) {
-        func_0034C960(0, 0x10, 0x10, (s32) ((s64) (address << 0x20) >> 0x20), (s32) (header + M2C_FIELD(header, u16 *, 0xC) + M2C_FIELD(header, s32 *, 8)));
-        M2C_FIELD(texture, u64 *, 0x10) = (u64) ((((M2C_FIELD(texture, u64 *, 0x10) & (~0ULL >> 3)) | (0x8000ULL << 0x2E)) & 0xFFF8001FFFFFFFFFULL) | ((address & 0x3FFF) << 0x25));
+    func_0034C900(index, block, size, 0x40);
+    address = (D_005FE7E8[0] + block) << 5;
+    texture->age++;
+    texture->block = block;
+    picture = texture->picture;
+    func_0034C960(texture->tex0.bits.format, picture->width, picture->height, address, (s32) picture + picture->pixels);
+    texture->loaded[0] = 1;
+    tex0 = texture->tex0.bits;
+    tex0.base = address;
+    texture->tex0.bits = tex0;
+    texture->state = state;
+    texture->address = address;
+    address += texture->size;
+    if (picture->palette_size != 0) {
+        func_0034C960(0, 0x10, 0x10, address, (s32) picture + picture->pixels + picture->palette);
+        texture->tex0.bits.palette_load = 1;
+        texture->tex0.bits.palette_base = address;
     }
 }

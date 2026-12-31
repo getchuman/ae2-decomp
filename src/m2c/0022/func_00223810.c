@@ -1,8 +1,12 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-extern M2C_UNK D_00556100[];
+/* The state of one pad; the callers know its fields. The name is a guess. */
+typedef struct {
+    u8 pad0[0x100];
+} Pad;
 
-s32 func_00223810(s32 arg0) {
-    return (s32) ((void *)D_00556100 + (arg0 << 8));
+extern Pad D_00556100[];
+
+void *func_00223810(s32 index) {
+    return &D_00556100[index];
 }

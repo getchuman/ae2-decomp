@@ -86,7 +86,7 @@ typedef struct {
     s32 unk4[35];
 } Pad;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 f32 func_001A2D50(f32); /* the arc tangent */
 s128 func_001B79C0(s32);
 f32 func_002D88B0(void);

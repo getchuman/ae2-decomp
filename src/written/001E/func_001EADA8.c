@@ -3,7 +3,6 @@
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_axis.h"
-
 void func_00191DB8(s128, s32);
 s32 func_00192278(s128, s128, s128, f32, s128);
 void func_00192320(s32, s32);
@@ -28,7 +27,7 @@ s32 func_001E7548(s32);
 s32 func_001E76C0(s32);
 s128 func_001E9010(s32, s128);
 void func_001E9568(s32);
-s128 func_00207D60(s32);
+s128 func_00207D60(s32) __attribute__((pure));
 s128 func_00207D78(s32);
 void func_00208588(s32, f32);
 void func_00208668(s32);
@@ -42,19 +41,36 @@ typedef struct {
     void *effect;
 } Work;
 
-Work *func_001E7540(s32, s32);
+Work *func_001E7540(s32, s32) __attribute__((pure));
+
+static inline void *make_effect(s128 *name, s32 body, f32 size) {
+    s128 at = func_00207D60(body);
+    s128 key = *name;
+    s128 up = vec_axis_y();
+
+    return (void *)func_00192278(key, at, up, size, 0);
+}
+
+/* matrix_translate with the transfer of the vector as a statement of its own. */
+static inline void matrix_move(s128 v) {
+    vu0_save_8();
+    __asm__ volatile("vmr32.xyzw $vf3,$vf0");
+    __asm__ volatile("qmtc2 %0,$vf4" : : "r"(v));
+    __asm__ volatile("vmr32.xyzw $vf2,$vf3\n\tvmove.w $vf4,$vf0\n\tvmr32.xyzw $vf1,$vf2");
+    matrix_load_top();
+    vu0_multiply_4();
+    matrix_store_top();
+    vu0_restore_8();
+}
 
 s32 func_001EADA8(s32 obj) {
-    /* Save s0 and s1 before copying the owner, as in the original prologue. */
-    s32 count = 4;
     Work *w;
     s32 data, state, body;
     s32 frame;
     s128 pos, dir;
     f32 t;
 
-    __asm__("" : "+r"(count) : : "$16", "$17");
-    w = func_001E7540(obj, count);
+    w = func_001E7540(obj, 4);
     data = func_001E7200(obj);
     state = func_001E74B0(obj);
     body = func_001E7328(obj);
@@ -74,18 +90,7 @@ s32 func_001EADA8(s32 obj) {
         if (func_001E74E8(obj) > 0) {
             w->effect = 0;
         } else {
-            /* Keep the effect address across the position query and pack
-               the up vector before loading the scale into f12. */
-            s128 *id = &D_00511BF0;
-            s128 p = func_00207D60(body);
-            s128 key;
-
-            key = *id;
-            {
-                s128 up = pcpyud_a0(vec_unit_w());
-                __asm__ volatile("" : "+r"(up) : : "$f12");
-                w->effect = (void *)func_00192278(key, p, up, 2.0f, 0);
-            }
+            w->effect = make_effect(&D_00511BF0, body, 2.0f);
         }
         func_001E74C0(obj, 0x100);
         func_001E7508(obj, 0.0f);
@@ -107,14 +112,9 @@ s32 func_001EADA8(s32 obj) {
             a = 1.0f - a * a;
             matrix_push();
             matrix_identity();
-            matrix_translate(center);
+            matrix_move(center);
             matrix_rotate_axis(w->axis, a * 0.75f);
-            {
-                /* Both translations transfer the vector through v0. */
-                register s128 inv __asm__("$2") = vec_negate(center);
-                __asm__("" : "+r"(inv));
-                matrix_translate(inv);
-            }
+            matrix_move(vec_negate(center));
             func_001E73E0(obj, NULL, matrix_top());
             matrix_pop();
             if (w->effect) {
@@ -132,8 +132,6 @@ s32 func_001EADA8(s32 obj) {
         }
         func_00208668(body);
         if (w->frame == 20) {
-            /* Allow the frame increment in the delay slot. */
-            __asm__ volatile("" : : : "$2");
             pos = func_00207D60(body);
             func_00281290(D_00511C00, pos);
             func_001B7A88(0x283, pos, 1.0f);
@@ -144,12 +142,7 @@ s32 func_001EADA8(s32 obj) {
         if (frame < 44) {
             matrix_push();
             matrix_identity();
-            {
-                /* Both translations transfer the vector through v0. */
-                register s128 delta __asm__("$2") = vec_scale(vec_random_xz(), 0.33f);
-                __asm__("" : "+r"(delta));
-                matrix_translate(delta);
-            }
+            matrix_move(vec_scale(vec_random_xz(), 0.33f));
             func_001E73E0(obj, matrix_top(), NULL);
             matrix_pop();
             func_00208668(body);

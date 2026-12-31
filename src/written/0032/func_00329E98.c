@@ -49,7 +49,7 @@ int func_00329E98(int index, void *obj, int side, int slot) {
     case 13:
         if (KIND == 5) {
             ok = func_00317DC0();
-            goto test;
+            if (ok) return 1;
         }
         break;
     case 14:
@@ -65,19 +65,15 @@ int func_00329E98(int index, void *obj, int side, int slot) {
         if (ACTIVE && !MODE && COUNT >= 4) return 1;
         break;
     case 18:
-        if (ACTIVE && MODE) goto check_count;
+        if (ACTIVE && MODE) {
+            ok = COUNT < 4;
+            if (ok) return 1;
+        }
         break;
     case 19:
         if (ACTIVE && !MODE) {
-check_count:
             ok = COUNT < 4;
-test:
-            if (ok) {
-                /* Matching device: keep this success path separate from
-                   the other return sites in the switch. */
-                __asm__("" : : : "memory");
-                return 1;
-            }
+            if (ok) return 1;
         }
         break;
     case 20:

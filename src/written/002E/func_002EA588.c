@@ -18,12 +18,20 @@ void func_00338C90(s32, s32, s32);
 void func_00338D78(s32, s32);
 s32 func_00338E88(s32, s32, s32);
 
+typedef struct {
+    s32 effect;
+    f32 unk4; /* not an s32: the order of the two stores in the loop below depends on it */
+} Slot;
+
+typedef struct {
+    u8 unk0[0x4D0];
+    Slot slots[10];
+} Object;
+
 s128 func_002EA588(s32 arg0, s32 arg1, s128 arg2) {
     s128 temp_a0_2;
     s32 temp_v0;
-    s32 offset;
-    s32 second;
-    s32 remaining;
+    s32 i;
     M2C_FIELD(arg1, s128 *, 0x520) = func_001DA888(arg0);
     func_00338300(arg0, arg1, 0);
     M2C_FIELD(arg1, s32 *, 0x2B8) = low_word(script_arg(13));
@@ -37,20 +45,9 @@ s128 func_002EA588(s32 arg0, s32 arg1, s128 arg2) {
     M2C_FIELD(arg1, s128 *, 0x470) = script_arg(1);
     M2C_FIELD(arg1, s32 *, 0x2A4) = low_word(script_arg(12));
     M2C_FIELD(arg1, s32 *, 0x2A8) = 0;
-    /* Matching device: schedule both addresses and the decrement before
-     * the stores, then advance the offset in the branch delay slot. */
-    second = arg1 + 4;
-    offset = 0x4D0;
-    for (remaining = 9; remaining >= 0;) {
-        s32 *p, *q;
-        p = (s32 *)(arg1 + offset);
-        q = (s32 *)(second + offset);
-        remaining--;
-        __asm__ volatile("" : : "r"(p), "r"(q), "r"(remaining));
-        *p = 0;
-        *q = 0;
-        __asm__ volatile("" : : "r"(offset));
-        offset += 8;
+    for (i = 0; i < 10; i++) {
+        ((Object *) arg1)->slots[i].effect = 0;
+        ((Object *) arg1)->slots[i].unk4 = 0;
     }
     func_00338640(arg0, arg1, 0xF);
     func_00338810(arg0, arg1, 0x10);

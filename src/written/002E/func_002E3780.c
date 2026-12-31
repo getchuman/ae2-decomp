@@ -11,20 +11,12 @@ f32 func_00336210(f32);
 extern void * D_004D9EC8[];
 
 void func_002E3780(void *arg0, void *arg1, void *arg2, void *arg3, f32 fparg0, f32 fparg1, f32 fparg2) {
-    /* Matching device: keep the updated flags in v0 and the two nodes in
-     * v1 and a0. The constant one and node0 use v1 on separate paths. */
-    register void *node0 __asm__("$3");
-    register s32 one __asm__("$3");
-    void *node1;
     f32 temp_f0;
     f32 temp_f20;
     f32 temp_f20_2;
     f32 temp_f20_3;
     f32 temp_f21;
-    f32 var_f0_2;
-    f32 var_f0_3;
     f32 var_f1;
-    s32 flags;
 
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) & ~0x20);
     func_00318468((s32)D_004D9EC8[M2C_FIELD(arg0, s32 *, 0x44)], 0x2710);
@@ -68,34 +60,13 @@ void func_002E3780(void *arg0, void *arg1, void *arg2, void *arg3, f32 fparg0, f
         M2C_FIELD(arg0, f32 *, 0x4C) = (f32) (-M2C_FIELD(arg0, f32 *, 0x48) * 0.02f);
         return;
     }
-    if (0.78539813f <= fparg2) {
-        var_f0_2 = 2.3561943f;
-        if (fparg2 < var_f0_2) {
-            one = 1;
-            node1 = M2C_FIELD(arg0, void **, 0);
-            M2C_FIELD(node1, s32 *, 0x68) = one;
-            flags = M2C_FIELD(arg2, s32 *, 8) | 0x100;
-            goto block_30;
-        }
-        goto block_22;
-    }
-    var_f0_2 = 2.3561943f;
-block_22:
-    if (var_f0_2 <= fparg2) {
-        var_f0_3 = 3.9269906f;
-        if (fparg2 < var_f0_3) {
-            flags = M2C_FIELD(arg2, s32 *, 8) | 0x400;
-            goto block_30;
-        }
-        goto block_27;
-    }
-    var_f0_3 = 3.9269906f;
-block_27:
-    if ((var_f0_3 <= fparg2) && (fparg2 < 5.4977866f)) {
-        node0 = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(node0, s32 *, 0x68) = 0;
-        flags = M2C_FIELD(arg2, s32 *, 8) | 0x80;
-block_30:
-        M2C_FIELD(arg2, s32 *, 8) = flags;
+    if (0.78539813f <= fparg2 && fparg2 < 2.3561943f) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x68) = 1;
+        M2C_FIELD(arg2, s32 *, 8) |= 0x100;
+    } else if (2.3561943f <= fparg2 && fparg2 < 3.9269906f) {
+        M2C_FIELD(arg2, s32 *, 8) |= 0x400;
+    } else if (3.9269906f <= fparg2 && fparg2 < 5.4977866f) {
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x68) = 0;
+        M2C_FIELD(arg2, s32 *, 8) |= 0x80;
     }
 }

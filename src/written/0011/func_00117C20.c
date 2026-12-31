@@ -37,13 +37,13 @@ extern s128 D_004E6AF0;
 extern s128 D_004E6B00;
 extern s128 D_004E6B10;
 
-/* script_begin with a fixed register for the saved stack index. */
-static inline void begin_message(void) {
-    register s32 top __asm__("$10");
-    ScriptStack *script = D_003B20A0.script;
-
-    top = script->top;
-    script->saved[script->depth++] = top;
+/* Sends a message with a name and a number. */
+static inline void send_motion(Work *work, s32 message, s128 name, s32 value) {
+    script_begin();
+    script_push(name);
+    script_push(script_int(value));
+    func_001DA980(work->actor, message, (s128) 0);
+    script_end();
 }
 
 s32 func_00117C20(s32 arg0, s32 arg1) {
@@ -110,7 +110,6 @@ next_state:
     check_flags:
         if (var_v0_2 & 8) {
             func_001E32C8(temp_s6, 8);
-            return 1;
         }
         goto done;
     }
@@ -138,11 +137,7 @@ next_state:
         temp_v0_4 = func_001FEEA8(arg0);
         if (temp_v0_4 == 0) {
             func_00100210(arg0, D_004E6AE0, 0, 0);
-            begin_message();
-            script_push(D_004E6AF0);
-            script_push(script_int(temp_v0_4));
-            func_001DA980(work->actor, 0x38, 0);
-            script_end();
+            send_motion(work, 0x38, D_004E6AF0, temp_v0_4);
         }
         func_001FEFB8(arg0, arg1);
         if (func_001FEEA8(arg0) != 0) {
@@ -155,11 +150,7 @@ next_state:
         temp_v0_8 = func_001FEEA8(arg0);
         if (temp_v0_8 == 0) {
             func_00100210(arg0, D_004E6B00, 0, 0);
-            begin_message();
-            script_push(D_004E6B10);
-            script_push(script_int(temp_v0_8));
-            func_001DA980(work->actor, 0x39, 0);
-            script_end();
+            send_motion(work, 0x39, D_004E6B10, temp_v0_8);
             func_001DAC18(work->actor);
             work->actor = 0;
         }
@@ -168,14 +159,11 @@ next_state:
             func_001FEE68(arg0, 5);
             goto next_state;
         }
-        goto finish;
+    finish:
+        func_001E32E0(temp_s6, 7);
+    } else {
+        return 3;
     }
-    return 3;
-finish:
-    func_001E32E0(temp_s6, 7);
-    return 1;
 done:
-    /* Keep the two exit paths distinct for branch matching. */
-    __asm__ volatile("");
     return 1;
 }

@@ -39,18 +39,15 @@ typedef struct {
 } T0046AF00;
 extern T0046AF00 D_0046AF00;
 extern s128 D_0051D770;
-extern M2C_UNK D_0051D780[];
-extern M2C_UNK D_0051D790[];
-extern M2C_UNK D_0051D7B0[];
+extern s128 D_0051D780;
+extern s128 D_0051D790;
+extern s128 D_0051D7B0;
 extern s128 D_0051D7E0;
 extern s128 D_0051D7F0;
 
 void func_0026D718(void) {
-    /* Matching device: copy the selected vector through v1 to the stack. */
-    volatile s128 sp0;
-    s8 *source;
+    VecUnion name;
     s32 id;
-    register s128 value __asm__("$3");
 
     /* Retail only writes the stack slot for IDs 0x74, 0x76 and 0x77.
      * Model its incoming contents for the remaining path. */
@@ -58,18 +55,11 @@ void func_0026D718(void) {
     id = func_0019BB78();
     func_0019C480(D_0051D770);
     if (id == 0x74) {
-        source = (void *)D_0051D780;
-        goto copy_vector;
-    }
-    if (id == 0x76) {
-        source = (void *)D_0051D790;
-        goto copy_vector;
-    }
-    if (id == 0x77) {
-        source = (void *)D_0051D7B0;
-    copy_vector:
-        value = M2C_FIELD(source, s128 *, 0);
-        sp0 = value;
+        name.v = D_0051D780;
+    } else if (id == 0x76) {
+        name.v = D_0051D790;
+    } else if (id == 0x77) {
+        name.v = D_0051D7B0;
     }
     D_0046AF00.f2918 = 0;
     D_0046AF00.f8 = 0;
@@ -82,10 +72,10 @@ void func_0026D718(void) {
     func_00352430();
     func_0019EA20(id, 0);
     func_001D3BC0();
-    func_001D29B8(func_00192D80(sp0, D_0051D7E0));
+    func_001D29B8(func_00192D80(name.v, D_0051D7E0));
     func_0022D118();
     func_001DA080();
-    func_001DA1B8(func_00192D80(sp0, D_0051D7F0), 0);
+    func_001DA1B8(func_00192D80(name.v, D_0051D7F0), 0);
     func_001DA9A0();
     func_001DA580();
     func_001DAF68();

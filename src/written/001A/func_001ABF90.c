@@ -22,13 +22,18 @@ static inline void set_uv(Sprite *s, u16 u, u16 v, u16 u2, u16 v2) {
     s->unk86 = v2;
 }
 
+/* Puts x and y below a pair that is packed already. The name is a guess. */
+static inline s128 below(s128 high, f32 x, f32 y) {
+    s128 low = sprite_xy(x, y);
+
+    return ppacwn(high, low);
+}
+
 void func_001ABF90(s32 index) {
-    /* Keep the zero pair live through all three vectors. */
-    register s128 high __asm__("$4");
-    s128 low;
-    register s32 zero __asm__("$3");
     Item *item = &D_003DFA10[index];
     Sprite *sprite;
+    s128 high;
+
     if (!item->active) {
         return;
     }
@@ -40,15 +45,11 @@ void func_001ABF90(s32 index) {
     item->field20 = 0;
     item->field24 = 0;
     sprite->unkC = func_0034BE40(item->name);
-    zero = 0;
-    high = ppacw(zero, zero);
+    high = sprite_xy(0.0f, 0.0f);
     sprite->unk4 = -1;
-    low = sprite_xy(item->x, item->y);
-    ((VecUnion *)&sprite->unk10)->v = ppacwn(high, low);
-    low = sprite_xy(item->width * (1.0f / 512.0f), item->height * 0.0022321428f);
-    ((VecUnion *)&sprite->unk30)->v = ppacwn(high, low);
-    low = sprite_xy(0.5f, 0.5f);
+    ((VecUnion *) &sprite->unk10)->v = below(high, item->x, item->y);
+    ((VecUnion *) &sprite->unk30)->v = below(high, item->width * (1.0f / 512.0f), item->height * 0.0022321428f);
     set_uv(sprite, item->u, item->v, item->u2, item->v2);
-    ((VecUnion *)&sprite->unk50)->v = ppacwn(high, low);
+    ((VecUnion *) &sprite->unk50)->v = below(high, 0.5f, 0.5f);
     sprite->unk8 = item->layer;
 }

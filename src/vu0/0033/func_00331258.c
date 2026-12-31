@@ -25,7 +25,7 @@ typedef struct {
 } Row;
 
 Sprite *func_0018A3F8(s32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_001BB1D8(s32);
 s32 func_001BB2A8(s32);
 void func_0026CAD8(void *, s128);
