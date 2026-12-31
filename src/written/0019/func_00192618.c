@@ -1,8 +1,9 @@
 #include "common.h"
+#include "mmi.h"
 
 typedef struct {
-    s128 name;
-    union { s32 word; void (*fn)(void *); } callback;
+    VecUnion name;
+    void (*callback)(void *);
     u8 pad[12];
 } Handler;
 
@@ -28,46 +29,19 @@ extern void *func_001A28D8(char *);
 extern void *func_001A3868(s32, char *, void *);
 extern void *func_001A31F8(s32, char *);
 
+/* Empties the handler of each name in the list, then makes room for the list's own work. */
 void func_00192618(void) {
-    /* Match the header register across handler initialization. */
-    register Header *h __asm__("$6");
-    /* Match the name cursor register. */
-    s128 *names;
     s32 i;
-    /* Match the initial handler count register. */
-    s32 n;
-    /* Preserve a separate header cursor in a3. */
-    Header *source;
-    /* Match the section boundary calculation in v0. */
-    s128 *end;
 
     D_00536364 = func_001A28D8(D_004F9750);
-    h = D_00536364;
-    D_00536368 = h;
-    names = (s128 *)(h + 1);
-    D_0053636C = names;
-    n = h->count;
-    end = names + n;
-    D_00536370 = end;
-    i = 0;
-    /* Keep the header live in a2 at loop entry. */
-    __asm__("" : "+r"(h));
-    if (n > 0) {
-        Handler *p = D_0053B840;
-        source = h;
-        do {
-            s128 name = *names;
-
-            names++;
-            i++;
-            /* Match the increment before the handler stores. */
-            __asm__ volatile("" : : "r"(i));
-            p->name = name;
-            p->callback.word = 0;
-            p++;
-        } while (i < source->count);
+    D_00536368 = D_00536364;
+    D_0053636C = (s128 *) (D_00536368 + 1);
+    D_00536370 = D_0053636C + D_00536368->count;
+    for (i = 0; i < D_00536368->count; i++) {
+        D_0053B840[i].name.v = D_0053636C[i];
+        D_0053B840[i].callback = 0;
     }
-    D_00536374 = func_001A3868(h->size, D_004F9760, D_0053479C);
+    D_00536374 = func_001A3868(D_00536368->size, D_004F9760, D_0053479C);
     for (i = 0; i < D_00536368->size; i++) {
         D_00536374[i] = 0;
     }

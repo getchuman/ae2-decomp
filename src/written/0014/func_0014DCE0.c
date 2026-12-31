@@ -11,10 +11,7 @@ extern ScriptValue D_004EF6F0;
 extern ScriptValue D_004EF700;
 
 s32 func_0014DCE0(s32 arg0, s32 arg1, s32 arg2) {
-    s128 packed;
-    s128 upper;
-    /* Matching device: keep the zero vector in v1 while pushing arguments. */
-    register s128 zero __asm__("$3");
+    s128 zero;
     s128 position;
     s32 actor;
     s32 result;
@@ -28,15 +25,12 @@ s32 func_0014DCE0(s32 arg0, s32 arg1, s32 arg2) {
         }
         position = func_001DA888(actor);
     }
-    zero = (s128) 0;
-    packed = pextlw(1.0f, pcpyud(zero, zero));
-    upper = prot3w(packed);
     script_begin();
     script_push(script_int(arg0));
     script_push(script_int(actor));
     script_push(script_int(arg2));
     script_push(script_int(arg1));
-    result = func_001DABD0(D_004EF6F0.q, D_004EF700.q, position, pcpyld(upper, zero));
+    result = func_001DABD0(D_004EF6F0.q, D_004EF700.q, position, vec_with_z_in_high(0, 1.0f));
     script_end();
     return result;
 }

@@ -33,14 +33,17 @@ void func_002756C0(s32 arg0) {
     v.f[2] = float_min(v.f[2] + v.f[2], M2C_FIELD(arg0, f32 *, 0x25C) * 1.5f);
     v.v = mat_apply(D_003DD380, v.v);
     {
-        /* Matching device to reproduce the register allocation for two independent scales. */
-        register f32 scale __asm__("$f0") = 0.75f;
-        register s32 node __asm__("$3") = M2C_FIELD(arg0, s32 *, 0x64);
-        register f32 offset __asm__("$f1") = M2C_FIELD(arg0, f32 *, 0x134);
+        /* Matching device: without the two tied registers the compiler gives $f0 to stretch. */
+        register f32 part __asm__("$f0") = 0.75f;
         f32 stretch = 1.5f;
-        f32 height = M2C_FIELD(node, f32 *, 0x4C);
-        up = height * scale;
-        down = float_max(offset * stretch, 0.0f);
+        register f32 drop __asm__("$f1");
+        f32 height;
+
+        kind = M2C_FIELD(arg0, s32 *, 0x64);
+        drop = M2C_FIELD(arg0, f32 *, 0x134);
+        height = M2C_FIELD(kind, f32 *, 0x4C);
+        up = height * part;
+        down = float_max(drop * stretch, 0.0f);
     }
     at = vec_add_xyz(M2C_FIELD(arg0, s128 *, 0x90), vec_only_y(up));
     to = vec_add_xyz(vec_add(at, vec_only_y(down)), v.v);

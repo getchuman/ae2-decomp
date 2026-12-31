@@ -15,20 +15,19 @@ void func_001CDD60(s32 *out, s32 depth, s32 pc, s32 *stack) {
     s32 *sp = stack;
     s32 stop = ((s32)func_00136E88 >> 2) | 0x0C000000;
 
-    /* Register bindings reproduce the cache lookup and decoder allocation. */
     while (pc && depth) {
         s32 byteOffset = ((pc >> 2) & 255) * sizeof(Frame);
         Frame *f = (Frame *)(byteOffset + (u32)D_00552B20);
 
         if (f->pc != pc) {
+            s32 gotOffset = 0;
             s32 gotHigh = 0;
-            register s32 gotOffset __asm__("$11") = 0;
             s32 gotSize = 0;
             s32 gotLow = 0;
             s32 high = 0;
             s32 low = 0;
             u32 limit = 0x10000000;
-            register s32 offset __asm__("$12") = 0;
+            s32 offset = 0;
             s32 size = -1;
 
             f->pc = pc;
@@ -37,7 +36,13 @@ void func_001CDD60(s32 *out, s32 depth, s32 pc, s32 *stack) {
             while ((!gotOffset || !gotSize) && (u32)pc < limit) {
                 u32 word = *(u32 *)pc;
                 u32 op = word & 0xffff0000;
-                if (op == 0x8fbf0000 || op == 0xdfbf0000 || op == 0x7bbf0000) {
+                if (op == 0x8fbf0000) {
+                    offset = word & 0xffff;
+                    gotOffset = 1;
+                } else if (op == 0xdfbf0000) {
+                    offset = word & 0xffff;
+                    gotOffset = 1;
+                } else if (op == 0x7bbf0000) {
                     offset = word & 0xffff;
                     gotOffset = 1;
                 } else if (op == 0x27bd0000) {
@@ -63,8 +68,7 @@ void func_001CDD60(s32 *out, s32 depth, s32 pc, s32 *stack) {
                 pc += 4;
             }
             if (size == 0 && (gotHigh || gotLow)) {
-                s32 upper = (u32)high << 16;
-                size = upper | low;
+                size = (high << 16) | low;
             }
             f->offset = offset;
             f->size = size;

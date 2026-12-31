@@ -155,7 +155,7 @@ s32 func_002C3208(void);
 /* v with another z, as vec_with_z in mmi.h.
    matching device: the upper half is changed in place, step by step. With the same argument given twice, the game copies it from
    one register to the other before each step. */
-static inline s128 vec_with_z_in_place(s128 v, f32 z) {
+static inline s128 vec_with_z_stepwise(s128 v, f32 z) {
     s128 high;
 
     packed_upper_to(high, v);
@@ -361,7 +361,7 @@ void func_0015F028(s32 self, Work *work) {
         s128 at = vec_with_y(func_0017C778(), 0.0f);
         s128 hero = ((Hero *) func_002C3208())->unk20;
 
-        func_0017F760(at, hero, vec_with_z_in_place((s128) 0, 1.0f), vec_with_z_in_place((s128) 0, 1.0f), (s128) 0);
+        func_0017F760(at, hero, vec_with_z_stepwise((s128) 0, 1.0f), vec_with_z_stepwise((s128) 0, 1.0f), (s128) 0);
     }
     if (work->step < 10) {
         place = vec_add(func_001383B8(who), vec_set(0.0f, 10.0f, 0.0f, 1.0f));

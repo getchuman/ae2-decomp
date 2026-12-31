@@ -1,17 +1,30 @@
 #include "common.h"
-#include "m2c_macros.h"
-#include "mmi.h"
 #include "matrix_stack.h"
 #include "sprite.h"
+
+typedef struct {
+    u8 unk0[0x3F0];
+    s32 unk3F0;      /* 0x3F0 */
+    u8 unk3F4[0x360];
+    s32 selected;    /* 0x754 */
+    s32 unk758;
+    s32 state;       /* 0x75C */
+    u8 unk760[0xC];
+    f32 unk76C;      /* 0x76C */
+    f32 unk770;      /* 0x770 */
+    u8 unk774[0x1EC];
+    s128 name;       /* 0x960 */
+} Menu;
+
 Sprite *func_0018A3F8(s32);
 s128 func_0020BE98(s128, s128, s128);
 s32 func_00302020(s32, s32);
 s32 func_003020A8(s32, s32);
-s128 func_00302498(s32);
-s128 func_00302660(s32);
-s32 func_00302828(s32);
-s32 func_00302890(s32);
-void func_00302FE8(s32, s32, f32, f32);
+s128 func_00302498(Menu *);
+s128 func_00302660(Menu *);
+s32 func_00302828(Menu *);
+s32 func_00302890(Menu *);
+void func_00302FE8(Menu *, s32, f32, f32);
 void func_00303680(f32, f32, f32, f32, f32, char *, s128, s32);
 s32 func_0034BE40(s128);
 s32 func_00394048(char *, const char *, ...);
@@ -22,96 +35,86 @@ extern s128 D_00522DD0[];
 extern s128 D_00522DE0[];
 extern s128 D_00522DF0[];
 extern char D_00535B50[];
-#define WHITE vec_set(128.0f, 128.0f, 128.0f, 128.0f)
-#define F(type, field) M2C_FIELD(arg0, type *, field)
 
-void func_00303198(int arg0, int layer) {
+/* Draws the numbers of a list with their marks. The names are guesses. */
+void func_00303198(Menu *menu, s32 layer) {
     char text[16];
-    /* Matching device: keep the shared zero in f20 during vector construction,
-       then f27 during drawing. Pin the row offset and column index as well. */
-    register float nil __asm__("$f20") = 0.0f;
-    register float zero __asm__("$f27");
-    float x, y, w, h, gx, gy, dx, dy, px, py, sx, sy;
-    float offset, shift, col;
-    register float row __asm__("$f22");
-    int j;
-    int id, i, next, columns, count, selected;
+    s128 place, size, cell, mark;
+    f32 x, y, w, h;
+    f32 cellX, cellY, cellW, cellH;
+    f32 markX, markY, markW, markH;
+    f32 scroll, top;
+    f32 shift;
+    f32 column, row;
+    s32 columns, count;
+    s32 id;
+    s32 i, j;
     Sprite *sprite;
-    s128 a, b, c, d, hi, one;
 
-    /* Matching device: pack each vector in halves to share the high pair. */
-    s128 half = ppacw(0.5f, 0.5f);
-    __asm__("" : "+f"(nil));
-    hi = ppacw(nil, nil);
-
-    a = func_0020BE98(D_00522DC0[0], D_00522DD0[0], ppacwn(hi, half));
-    one = ppacw(1.0f, 1.0f);
-    b = func_0020BE98(D_00522DE0[0], D_00522DF0[0], ppacwn(hi, one));
-    x = low_float(a);
-    y = low_float(prot3w(a));
-    w = low_float(b);
-    h = low_float(prot3w(b));
-    c = func_00302498(arg0);
-    gx = low_float(c);
-    gy = low_float(prot3w(c));
-    dx = low_float(pcpyud_a0(c));
-    dy = low_float(prot3w(pcpyud_a0(c)));
-    d = func_00302660(arg0);
-    px = low_float(d);
-    py = low_float(prot3w(d));
-    sx = low_float(pcpyud_a0(d));
-    sy = low_float(prot3w(pcpyud_a0(d)));
-    columns = func_00302828(arg0);
-    count = func_00302890(arg0);
+    place = func_0020BE98(D_00522DC0[0], D_00522DD0[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+    size = func_0020BE98(D_00522DE0[0], D_00522DF0[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f));
+    x = low_float(place);
+    y = low_float(prot3w(place));
+    w = low_float(size);
+    h = low_float(prot3w(size));
+    cell = func_00302498(menu);
+    cellX = low_float(cell);
+    cellY = low_float(prot3w(cell));
+    cellW = low_float(pcpyud_a0(cell));
+    cellH = low_float(prot3w(pcpyud_a0(cell)));
+    mark = func_00302660(menu);
+    markX = low_float(mark);
+    markY = low_float(prot3w(mark));
+    markW = low_float(pcpyud_a0(mark));
+    markH = low_float(prot3w(pcpyud_a0(mark)));
+    columns = func_00302828(menu);
+    count = func_00302890(menu);
     id = layer + 1;
-    if (F(int, 0x75C) >= 9) return;
-    if (F(int, 0x75C) < 3) return;
-    selected = F(int, 0x754);
-    zero = nil;
-    __asm__("" : "+f"(zero));
-    offset = F(float, 0x76C) - F(float, 0x770);
-    shift = 0.033203125f;
-    if (selected >= 9) shift = zero;
-    func_00394048(text, D_00535B50, selected + 1);
-    func_00303680(x + shift + offset, y + zero, w * 20.0f * 0.001953125f, h * 24.0f * 0.0022321428f, -0.005859375f, text, WHITE, 101);
-    col = row = 0.0f;
+    if (menu->state >= 9) {
+        return;
+    }
+    if (menu->state < 3) {
+        return;
+    }
+    scroll = menu->unk76C - menu->unk770;
+    top = 0.0f;
+    shift = menu->selected < 9 ? 0.033203125f : 0.0f;
+    func_00394048(text, D_00535B50, menu->selected + 1);
+    func_00303680(x + shift + scroll, y + top, w * 20.0f * 0.001953125f, h * 24.0f * 0.0022321428f, -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), 101);
+    column = row = 0.0f;
     j = 0;
-    for (i = 0; i < count; i = next) {
-        next = i + 1;
-        if (func_00302020(F(int, 0x3F0), i)) {
-            shift = 0.033203125f;
-            if (i >= 9) shift = 0.0f;
-            /* Matching device: recompute the displayed number for formatting. */
-            __asm__("" : "+r"(i));
-            next = i + 1;
-            func_00394048(text, D_00535B50, next);
-            func_00303680(gx + shift + offset + col, gy + zero + row, 0.0390625f, 0.053571426f, -0.005859375f, text, WHITE, layer + 2);
+    for (i = 0; i < count; i++) {
+        if (func_00302020(menu->unk3F0, i)) {
+            shift = i < 9 ? 0.033203125f : 0.0f;
+            func_00394048(text, D_00535B50, i + 1);
+            func_00303680(cellX + shift + scroll + column, cellY + top + row, 0.0390625f, 0.053571426f, -0.005859375f, text, vec_set(128.0f, 128.0f, 128.0f, 128.0f), layer + 2);
         }
-        col += dx;
+        column += cellW;
         if (++j >= columns) {
-            row += dy;
-            col = 0.0f;
+            column = 0.0f;
+            row += cellH;
             j = 0;
         }
     }
-    col = row = 0.0f;
+    column = row = 0.0f;
     j = 0;
     for (i = 0; i < count; i++, id++) {
-        if (!func_003020A8(F(int, 0x3F0), i))
-            func_00302FE8(arg0, id, gx + offset + col - px, gy + zero + row - py);
-        col += sx;
+        if (!func_003020A8(menu->unk3F0, i)) {
+            func_00302FE8(menu, id, cellX + scroll + column - markX, cellY + top + row - markY);
+        }
+        column += markW;
         if (++j >= columns) {
-            row += sy;
-            col = 0.0f;
+            column = 0.0f;
+            row += markH;
             j = 0;
         }
     }
     sprite = func_0018A3F8(0);
     sprite->unk4 = 1;
     sprite->unk8 = layer;
-    sprite->unkC = func_0034BE40(M2C_FIELD(arg0, s128 *, 0x960));
+    sprite->unkC = func_0034BE40(menu->name);
     set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
-    ((VecUnion *) &sprite->unk10)->v = vec_set(offset + 0.5f, 0.5f, 0.0f, 0.0f);
+    ((VecUnion *) &sprite->unk10)->v = vec_set(scroll + 0.5f, 0.5f, 0.0f, 0.0f);
     ((VecUnion *) &sprite->unk30)->v = vec_set(1.0f / D_003B2164[0], 1.0f, 0.0f, 0.0f);
     sprite->unk80 = 8;
     sprite->unk82 = 8;

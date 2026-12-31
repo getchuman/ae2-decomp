@@ -65,18 +65,17 @@ void func_00260790(Menu *m) {
     switch (m->state) {
     case 100: {
         Handle h, a, k, b;
-        /* Match the address register used during handle setup. */
-        register Handle *global __asm__("$16");
+        Handle *first, *second;
         if (m->frame == 1) {
             m->initial = D_003E0F44[0];
         }
         if (m->frame < 31) break;
         m->selected[0] = -1;
         m->selected[1] = -1;
-        global = D_005D6090;
+        first = D_005D6090;
         h = func_00248AC0(D_0051BED0);
         copy_handle(&m->first, &h);
-        global[0] = m->first;
+        *first = m->first;
         func_00248EA0(&m->first);
         func_00249418(&m->first, 34);
         func_00249470(&m->first, D_0051BEE0, 0, 0, 128, 48);
@@ -102,10 +101,10 @@ void func_00260790(Menu *m) {
         D_00535724 = 0;
         D_00535728 = 0;
         func_002499A8(&m->first, D_0051BF00.v);
-        global = D_005D60A0;
+        second = D_005D60A0;
         k = func_00248AC0(D_0051BF10);
         copy_handle(&m->second, &k);
-        global[0] = m->second;
+        *second = m->second;
         func_00248EA0(&m->second);
         b = func_00249260(m->second);
         func_0024C158(&b, 0, 0);

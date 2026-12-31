@@ -1,10 +1,39 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "direction.h"
 #include "mmi.h"
 #include "vu0.h"
 
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x180];
+    VecUnion speed;
+} Ball;
+typedef struct {
+    s128 pos;
+    u8 unk10[0x50];
+    s128 ahead;
+    u8 unk70[0x10];
+    s128 unk80;
+    u8 unk90[0x2C];
+    s32 model;
+    u8 unkC0[0x1FC];
+    s32 mode;
+    u8 unk2C0[0x100];
+    f32 unk3C0;
+    u8 unk3C4[0xC];
+    f32 aimHeight, unk3D4, eyeHeight, unk3DC;
+    s32 unk3E0, camera, flags;
+    u8 unk3EC[4];
+    s128 center, target, aim;
+    u8 unk420[0x10];
+    s128 view;
+    u8 unk440[0x24];
+    f32 angle, unk468, radius;
+    u8 unk470[4];
+    f32 unk474;
+} Self;
+
 f32 func_001A2C40(f32);
-f32 func_001A2D50(f32);
 s128 func_001C9500(s128);
 s32 func_001DA650(s128);
 s128 func_001DA888(s32);
@@ -15,132 +44,67 @@ s128 func_0026FD40(s32, s128);
 s32 func_00270608(s32, f32, s32);
 f32 func_00336210(f32);
 s32 func_0033B780(s32);
+extern Ball *D_004D9EC8[];
+extern s32 D_005366EC, D_005366F0;
 
-extern void *D_004D9EC8[];
-extern s32 D_005366EC;
-extern s32 D_005366F0;
+static inline f32 sine(f32 angle) {
+    return func_001A2C40(angle);
+}
+static inline f32 cosine(f32 angle) {
+    return func_001A2C40(angle - 1.5707963f);
+}
 
-void func_002D8230(s32 arg0, s32 arg1) {
-    f32 temp_f0;
-    f32 x;
-    f32 offsetX;
-    f32 z;
-    f32 var_f0;
-    /* Matching device: keep the quadrant correction in the float argument register. */
-    register f32 angle __asm__("$f12");
-    s128 temp_a0_2;
+/* Moves the camera: in a circle around a point, or at the place of the thing itself. */
+void func_002D8230(s32 unused, Self *self) {
+    s128 at;
 
-    s128 point;
-
-    s32 temp_a0;
-    s32 temp_a0_3;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_v1_2;
-
-    if (M2C_FIELD(arg1, s32 *, 0x2BC) & 1) {
-        goto block_2;
-    }
-    temp_a0 = M2C_FIELD(arg1, s32 *, 0xBC);
-    goto block_16;
-block_2:
-    M2C_FIELD(arg1, f32 *, 0x46C) = (f32) M2C_FIELD(arg1, f32 *, 0x3DC);
-    M2C_FIELD(arg1, f32 *, 0x3D8) = (f32) M2C_FIELD(arg1, f32 *, 0x3D4);
-    if (!(M2C_FIELD(arg1, s32 *, 0x3E8) & 0x800)) {
-        goto block_14;
-    }
-    x = M2C_FIELD(D_004D9EC8[0], f32 *, 0x180);
-    z = M2C_FIELD(D_004D9EC8[0], f32 *, 0x188);
-    if (x != 0.0f) {
-        goto block_7;
-    }
-    angle = -1.5707963f;
-    if (z < 0.0f) {
-        goto block_12;
-    }
-    angle = 1.5707963f;
-    goto block_12;
-block_7:
-    angle = func_001A2D50(z / x);
-    if (!(x < 0.0f)) {
-        goto block_12;
-    }
-    if (!(z < 0.0f)) {
-        goto block_10;
-    }
-    var_f0 = -3.1415926f;
-    angle += var_f0;
-    temp_f0 = func_00336210(angle);
-    M2C_FIELD(arg1, f32 *, 0x474) = temp_f0;
-    M2C_FIELD(arg1, f32 *, 0x464) = temp_f0;
-    goto block_15;
-block_10:
-    var_f0 = 3.1415926f;
-
-    angle += var_f0;
-block_12:
-    temp_f0 = func_00336210(angle);
-    M2C_FIELD(arg1, f32 *, 0x474) = temp_f0;
-    M2C_FIELD(arg1, f32 *, 0x464) = temp_f0;
-    goto block_15;
-block_14:
-    M2C_FIELD(arg1, f32 *, 0x464) = (f32) M2C_FIELD(arg1, f32 *, 0x468);
-block_15:
-    offsetX = M2C_FIELD(arg1, f32 *, 0x46C) * func_001A2C40(M2C_FIELD(arg1, f32 *, 0x464));
-    point = vec_add(M2C_FIELD(arg1, s128 *, 0x3F0), vec_set(offsetX, 0.0f, -M2C_FIELD(arg1, f32 *, 0x46C) * func_001A2C40(M2C_FIELD(arg1, f32 *, 0x464) - 1.5707963f), 1.0f));
-    func_0026FCD8(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(point, vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D8), 0.0f, 1.0f)));
-    func_0026FD40(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(M2C_FIELD(arg1, s128 *, 0x3F0), vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D0), 0.0f, 1.0f)));
-    func_00270608(M2C_FIELD(arg1, s32 *, 0x3E4), M2C_FIELD(arg1, f32 *, 0x3C0), 0);
-    goto block_33;
-block_16:
-    if (temp_a0 != 0) {
-        M2C_FIELD(arg1, s128 *, 0x430) = func_001C9500(func_002005E8(temp_a0));
+    if (self->mode & 1) {
+        self->radius = self->unk3DC;
+        self->eyeHeight = self->unk3D4;
+        if (self->flags & 0x800) {
+            self->angle = self->unk474 = func_00336210(direction(D_004D9EC8[0]->speed.f[0], D_004D9EC8[0]->speed.f[2]));
+        } else {
+            self->angle = self->unk468;
+        }
+        at = vec_add(self->center, vec_set(self->radius * sine(self->angle), 0.0f, -self->radius * cosine(self->angle), 1.0f));
+        func_0026FCD8(self->camera, vec_add(at, vec_set(0.0f, self->eyeHeight, 0.0f, 1.0f)));
+        func_0026FD40(self->camera, vec_add(self->center, vec_set(0.0f, self->aimHeight, 0.0f, 1.0f)));
+        func_00270608(self->camera, self->unk3C0, 0);
     } else {
-        M2C_FIELD(arg1, s128 *, 0x430) = M2C_FIELD(arg1, s128 *, 0x80);
-    }
-    temp_a0_2 = M2C_FIELD(arg1, s128 *, 0x400);
-    M2C_FIELD(arg1, s32 *, 0x3E0) = 0;
-    if (vec_is_nonzero(temp_a0_2) == 0) {
-        goto block_23;
-    }
-    temp_v0 = func_0033B780(func_001DA650(temp_a0_2));
-    if (temp_v0 == 0) {
-        goto block_34;
-    }
-    point = func_001DA888(temp_v0);
-    goto block_31;
-block_23:
-    temp_v1 = M2C_FIELD(arg1, s32 *, 0x2BC);
-    if (!(temp_v1 & 0x18)) {
-        goto block_30;
-    }
-    if (temp_v1 & 0x10) {
-        goto block_26;
-    }
-    goto block_28;
-block_26:
-    point = vec_add_xyz(M2C_FIELD(arg1, s128 *, 0), vec_scale(M2C_FIELD(arg1, s128 *, 0x430), 30.0f));
-    goto block_31;
-block_28:
-    point = vec_add_xyz(M2C_FIELD(arg1, s128 *, 0), vec_scale(M2C_FIELD(arg1, s128 *, 0x60), 30.0f));
-    goto block_31;
-block_30:
-    point = M2C_FIELD(arg1, s128 *, 0x3F0);
-block_31:
+        if (self->model != 0) {
+            self->view = func_001C9500(func_002005E8(self->model));
+        } else {
+            self->view = self->unk80;
+        }
+        self->unk3E0 = 0;
+        if (vec_is_nonzero(self->target)) {
+            s32 thing = func_0033B780(func_001DA650(self->target));
 
-    M2C_FIELD(arg1, s128 *, 0x410) = point;
-    func_0026FCD8(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(M2C_FIELD(arg1, s128 *, 0), vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D8), 0.0f, 1.0f)));
-    func_0026FD40(M2C_FIELD(arg1, s32 *, 0x3E4), vec_add(point, vec_set(0.0f, M2C_FIELD(arg1, f32 *, 0x3D0), 0.0f, 1.0f)));
-    func_00270608(M2C_FIELD(arg1, s32 *, 0x3E4), M2C_FIELD(arg1, f32 *, 0x3C0), 0);
-    temp_a0_3 = M2C_FIELD(arg1, s32 *, 0xBC);
-    if (temp_a0_3 == 0) {
-        goto block_33;
+            if (thing == 0) {
+                return;
+            }
+            at = func_001DA888(thing);
+        } else if (self->mode & 0x18) {
+            if (self->mode & 0x10) {
+                at = vec_add_xyz(self->pos, vec_scale(self->view, 30.0f));
+            } else {
+                at = vec_add_xyz(self->pos, vec_scale(self->ahead, 30.0f));
+            }
+        } else {
+            at = self->center;
+        }
+        self->aim = at;
+        func_0026FCD8(self->camera, vec_add(self->pos, vec_set(0.0f, self->eyeHeight, 0.0f, 1.0f)));
+        func_0026FD40(self->camera, vec_add(at, vec_set(0.0f, self->aimHeight, 0.0f, 1.0f)));
+        func_00270608(self->camera, self->unk3C0, 0);
+        if (self->model != 0) {
+            func_00200470(self->model, 0.0f);
+        }
     }
-    func_00200470(temp_a0_3, 0.0f);
-block_33:
-    temp_v1_2 = D_005366EC;
-    D_005366EC = M2C_FIELD(arg1, s32 *, 0x3E4);
-    D_005366F0 = temp_v1_2;
-block_34:
-    return;
+    {
+        s32 last = D_005366EC;
+
+        D_005366EC = self->camera;
+        D_005366F0 = last;
+    }
 }

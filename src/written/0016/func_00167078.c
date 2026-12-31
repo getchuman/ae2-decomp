@@ -48,16 +48,10 @@ extern s128 D_004F3C90[];
 extern s128 D_004F3CA0[];
 extern s128 D_004F3CB0[];
 
-/* Matching device: keep the target in the third argument register during the random draw. */
-static inline void throw_at(s32 self, s128 from) {
-    register s128 target __asm__("$6") = func_0017EF88(from);
-    func_00168050(self, random_below(2), target);
-}
-
 void func_00167078(s32 arg0, s32 arg1) {
     s32 who = M2C_FIELD(arg1, s32 *, 0);
     s32 area = func_002C3218();
-    s128 a, b;
+    s128 a, b, target;
 
     if (func_0013D1E0(who) != 0 && M2C_FIELD(arg1, s32 *, 0xBB8) != 0) {
         func_0017CA68(arg1 + 4, 3);
@@ -105,8 +99,10 @@ void func_00167078(s32 arg0, s32 arg1) {
     case 3:
         func_00167DD0(arg1, (u32) (area - 7) < 3 ? M2C_FIELD(arg1, f32 *, 0x98) : M2C_FIELD(arg1, f32 *, 0x94));
         if (--M2C_FIELD(arg1, s32 *, 0xC) > 0 && D_003B20A0.unk44 % M2C_FIELD(arg1, u32 *, 0xB8) == 0) {
-            throw_at(arg1, D_004F3C50[0]);
-            throw_at(arg1, D_004F3C60[0]);
+            target = func_0017EF88(D_004F3C50[0]);
+            func_00168050(arg1, random_below(2), target);
+            target = func_0017EF88(D_004F3C60[0]);
+            func_00168050(arg1, random_below(2), target);
         }
         if (func_002C3218() == 0x2D) {
             func_00169058(arg1);

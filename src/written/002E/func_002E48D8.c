@@ -1,136 +1,162 @@
-#include "any_field.h"
 #include "common.h"
-#include "m2c_macros.h"
 
-void func_002EA278(s32, s32);
-void func_002EA358(s32);
-void func_002EA360(s32, s32);
-void func_002EA3B0(s32);
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[8];
+    f32 slow, fast;
+} Speeds;
+typedef struct {
+    Speeds *speeds;
+    u8 unk4[0x10];
+    f32 angle;
+    u8 unk18[0x1C];
+    s32 flags;
+    u8 unk38[0xC];
+    s32 id;
+} Player;
+typedef struct {
+    u8 unk0[0x88];
+    s32 flags;
+} Body;
+typedef struct {
+    u8 unk0[0x84];
+    Body *body;
+    u8 unk88[0x12C];
+    union {
+        f32 f;
+        s32 i;
+    } height;
+} Ball;
+typedef struct {
+    u8 unk0[0xD8];
+    s32 buttons;
+    u8 unkDC[0x5C];
+    f32 speed;
+} Input;
+typedef struct {
+    s32 held;
+    s32 unk4[0x23];
+} Pad;
+typedef struct {
+    u8 unk0[8];
+    s32 moves, unkC, flags;
+    u8 unk14[0x10];
+    f32 time;
+    s32 unk28;
+    f32 end;
+} Motion;
+typedef struct {
+    u8 unk0[0x28];
+    s32 player;
+    u8 unk2C[8];
+    s32 step;
+} State;
+typedef struct {
+    s32 kind;
+    u8 unk4[0x1578C];
+} Side;
+typedef struct {
+    u8 unk0[0xC0];
+    s32 unkC0;
+    u8 unkC4[0x151BC];
+    Side sides[2];
+} Match;
+
+void func_002EA278(Player *, State *);
+void func_002EA358(Input *);
+void func_002EA360(Player *, Input *);
+void func_002EA3B0(Input *);
 void func_002F9FF0(s32);
 f32 func_0031B9D8(s32, s32);
 s32 func_0031EE88(void);
 f32 func_00336210(f32);
+extern Pad D_003E01C0[];
+extern Ball *D_004D9EC8[];
+extern Match *D_00535A80;
 
-extern M2C_UNK D_003E01C0[];
-extern void *D_004D9EC8[];
-extern void *D_00535A80;
-
-s32 func_002E48D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    f32 angle;
-    s32 buttons;
-    s32 phase;
-    s32 direction;
-    u32 player;
-    s32 index;
-    void *obj;
-    void *state;
-    void *data;
-
-    if (M2C_FIELD(D_00535A80, s32 *, 0xC0) != 0 || func_0031EE88() != 0) {
-        func_002EA278(arg0, arg3);
+/* Hits the ball: picks the move by the height and the direction of the ball, then reads the pad for the pass. */
+s32 func_002E48D8(Player *player, Input *input, Motion *motion, State *state) {
+    if (D_00535A80->unkC0 != 0 || func_0031EE88() != 0) {
+        func_002EA278(player, state);
         return 0;
     }
-    phase = M2C_FIELD(arg3, s32 *, 0x34);
-    switch (phase) {
-    case 0:
-        angle = func_00336210(M2C_FIELD(arg0, f32 *, 0x14) - func_0031B9D8(0, M2C_FIELD(arg0, s32 *, 0x44)));
-        if (!(M2C_FIELD(M2C_FIELD(D_004D9EC8, AnyField *, 0).p, f32 *, 0x1B4) < 0x1.bffffep+2f)) {
-            goto high;
+    switch (state->step) {
+    case 0: {
+        f32 angle = func_00336210(player->angle - func_0031B9D8(0, player->id));
+        s32 move;
+
+        if (D_004D9EC8[0]->height.f < 6.9999996f) {
+            if (angle < 0.392699063f || angle > 5.890486f) {
+                move = 0x40000000;
+            } else if (angle > 3.14159253f) {
+                move = 0x8000000;
+            } else {
+                move = 0x4000000;
+            }
+            motion->moves |= move;
+        } else {
+            if (angle < 0.392699063f || angle > 5.890486f) {
+                D_004D9EC8[0]->body->flags |= 0x10;
+                move = 0x80000000;
+            } else if (angle > 3.14159253f) {
+                move = 0x20000000;
+            } else {
+                move = 0x10000000;
+            }
+            motion->moves |= move;
         }
-        direction = 0x40000000;
-        if (angle < 0x1.921fb4p-2f) {
-            goto set_direction;
-        }
-        if (0x1.78fdb8p+2f < angle) {
-            goto set_direction;
-        }
-        direction = 0x08000000;
-        if (0x1.921fb4p+1f < angle) {
-            goto set_direction;
-        }
-        direction = 0x04000000;
-        goto set_direction;
-    high:
-        if (angle < 0x1.921fb4p-2f) {
-            goto forward;
-        }
-        if (!(0x1.78fdb8p+2f < angle)) {
-            goto side;
-        }
-    forward:
-        data = M2C_FIELD(M2C_FIELD(D_004D9EC8, AnyField *, 0).p, void **, 0x84);
-        direction = 0x80000000;
-        M2C_FIELD(data, s32 *, 0x88) = (s32) (M2C_FIELD(data, s32 *, 0x88) | 0x10);
-        goto set_direction;
-    side:
-        direction = 0x20000000;
-        if (0x1.921fb4p+1f < angle) {
-            goto set_direction;
-        }
-        direction = 0x10000000;
-    set_direction:
-        M2C_FIELD(arg2, s32 *, 8) = (s32) (M2C_FIELD(arg2, s32 *, 8) | direction);
-        /* Matching device: finish setting the direction bits before loading the next flag word. */
-        __asm__ volatile("");
-        state = M2C_FIELD(D_004D9EC8, AnyField *, 0).p;
-        M2C_FIELD(arg2, s32 *, 0x10) |= 8;
-        /* Retail tests the height but calls the same routine on both paths. */
-        if (M2C_FIELD(state, AnyField *, 0x1B4).f < 0x1.bffffep+2f) {
+        motion->flags |= 8;
+        /* The game does the same in both cases. */
+        if (D_004D9EC8[0]->height.f < 6.9999996f) {
             func_002F9FF0(0);
         } else {
             func_002F9FF0(0);
         }
-        func_002EA358(arg1);
-        M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) & 0xFFF9FFFF);
-        M2C_FIELD(arg3, s32 *, 0x34) = 1;
-        /* fall through */
-    case 1:
-        player = M2C_FIELD(arg3, s32 *, 0x28) - 1;
-        if (player >= 2U) {
-            goto check_end;
-        }
-        index = player;
-        buttons = *(s32 *)((u8 *)D_003E01C0 + index * 0x90);
-        if (buttons & 0x1000) {
-            M2C_FIELD(arg1, s32 *, 0xD8) |= 0x200000;
-        } else if (buttons & 0x4000) {
-            M2C_FIELD(arg1, s32 *, 0xD8) |= 0x400000;
-        } else if (buttons & 0x8000) {
-            M2C_FIELD(arg1, s32 *, 0xD8) |= 0x800000;
-        } else if (buttons & 0x2000) {
-            M2C_FIELD(arg1, s32 *, 0xD8) |= 0x1000000;
-        }
-        if (!(M2C_FIELD(arg1, s32 *, 0xD8) & 0x01E00000)) {
-            goto check_player;
-        }
-        if (!(M2C_MEMBER(D_003E01C0, s32 *, player * 0x90) & 0x400)) {
-            goto normal;
-        }
-        obj = M2C_FIELD(M2C_FIELD(D_004D9EC8, AnyField *, 0).p, void **, 0x84);
-        M2C_FIELD(arg1, f32 *, 0x138) = (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0), f32 *, 0xC);
-        M2C_FIELD(obj, s32 *, 0x88) = (s32) (M2C_FIELD(obj, s32 *, 0x88) | 0x40);
-        goto set_flag;
-    normal:
-        M2C_FIELD(arg1, f32 *, 0x138) = (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0), f32 *, 8);
-    set_flag:
-        M2C_FIELD(arg1, s32 *, 0xD8) = (s32) (M2C_FIELD(arg1, s32 *, 0xD8) | 4);
-    check_player:
-        if (M2C_FIELD(((index * 0x15790) + D_00535A80), s32 *, 0x15280) != 1) {
-            goto check_end;
-        }
-        M2C_FIELD(arg1, s32 *, 0xD8) = (s32) (M2C_FIELD(arg1, s32 *, 0xD8) | 8);
-    check_end:
-        if (M2C_FIELD(arg2, f32 *, 0x24) != M2C_FIELD(arg2, f32 *, 0x2C)) {
-            goto update;
-        }
-        M2C_FIELD(arg0, s32 *, 0x34) &= 0xDFFFFFFF;
+        func_002EA358(input);
+        player->flags &= ~0x60000;
+        state->step = 1;
+    }
+    /* fall through */
+    case 1: {
+        u32 id = state->player - 1;
 
-        M2C_FIELD(arg0, s32 *, 0x34) &= ~0xC;
-        M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) & ~8);
-        func_002EA278(arg0, arg3);
-    update:
-        func_002EA360(arg0, arg1);
-        func_002EA3B0(arg1);
+        if (id < 2) {
+            s32 index = id;
+            s32 held = D_003E01C0[index].held;
+
+            if (held & 0x1000) {
+                input->buttons |= 0x200000;
+            } else if (held & 0x4000) {
+                input->buttons |= 0x400000;
+            } else if (held & 0x8000) {
+                input->buttons |= 0x800000;
+            } else if (held & 0x2000) {
+                input->buttons |= 0x1000000;
+            }
+            if (input->buttons & 0x1E00000) {
+                if (D_003E01C0[id].held & 0x400) {
+                    Body *body = D_004D9EC8[0]->body;
+
+                    input->speed = player->speeds->fast;
+                    body->flags |= 0x40;
+                } else {
+                    input->speed = player->speeds->slow;
+                }
+                input->buttons |= 4;
+            }
+            if (D_00535A80->sides[index].kind == 1) {
+                input->buttons |= 8;
+            }
+        }
+        if (motion->time == motion->end) {
+            player->flags &= ~0x20000000;
+            player->flags &= ~0xC;
+            motion->flags &= ~8;
+            func_002EA278(player, state);
+        }
+        func_002EA360(player, input);
+        func_002EA3B0(input);
+    }
     }
     return 0;
 }

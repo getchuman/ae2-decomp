@@ -30,9 +30,7 @@ typedef struct Group {
     Node entries[16];
 } Group;
 
-s128 func_0031FA28(s32 arg0, s32 owner, s128 arg2) {
-    /* matching device: keep the owner in s7 across the list walks. */
-    register s32 arg1 __asm__("$23") = owner;
+s128 func_0031FA28(s32 arg0, s32 arg1, s128 arg2) {
     Group *group, *next_group;
     Node *node, *next;
     int i, obj, flags;
@@ -72,7 +70,10 @@ s128 func_0031FA28(s32 arg0, s32 owner, s128 arg2) {
                     continue;
                 node->age = node->limit;
             }
-            if (node->count <= 0 || node->handle < 0) {
+            if (node->count <= 0) {
+                func_0031FF00(arg1, group, node);
+                node->age = 0;
+            } else if (node->handle < 0) {
                 func_0031FF00(arg1, group, node);
                 node->age = 0;
             } else if (M2C_FIELD(arg1, s32 *, 0x2BC) & 1) {

@@ -4,35 +4,39 @@
 
 void func_001A5F40(void *, u8 **, s32 *, u8 **, s32 *);
 void func_001A5FE8(void *, s32);
-s32 func_001A8BE8(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_001A8BE8(u8 *, s32, u8 *, s32, u8 *, s32, u8 *, s32);
 
 extern M2C_UNK D_003DF698[];
 
-s32 func_001A8AF0(s32 arg0, s32 arg1, s32 arg2) {
-    struct { u8 *data; s32 size; } parts[2];
-    s32 first;
-    s32 remaining;
-    s32 copied;
+/* The names are guesses. */
+typedef struct {
+    s32 unk0, unk4;
+    u8 *data;
+    s32 size;
+} Stream;
+typedef struct {
+    u8 data[0x50000];
+    s32 put, count, size;
+} Ring;
 
-    u32 size;
-    u32 start;
-    /* Matching device: keep the buffer end in s1 for the span calculation. */
-    register u32 end __asm__("$17");
-    size = M2C_FIELD(arg2, s32 *, 0x50008);
-    end = arg2 + size;
-    start = M2C_FIELD(arg1, s32 *, 8) + 4;
-    start = (start >= end) ? (start - size) : start;
-    remaining = M2C_FIELD(arg1, s32 *, 0xC) - 4;
-    first = end - start;
-    if (remaining < first) {
-        first = remaining;
+#define TO_UNCACHED(p) ((u8 *) ((((u32) (p) << 4) >> 4) | 0x20000000))
+#define MIN(a, b) ((a) > (b) ? (b) : (a))
+
+s32 func_001A8AF0(s32 unused, Stream *stream, Ring *ring) {
+    u8 *out0, *out1;
+    s32 size0, size1;
+    u8 *in0 = stream->data + 4;
+    s32 rest = stream->size - 4;
+    s32 first, second, copied;
+
+    if (in0 >= ring->data + ring->size) {
+        in0 -= ring->size;
     }
-    remaining -= first;
-    func_001A5F40(D_003DF698, &parts[0].data, &parts[0].size, &parts[1].data, &parts[1].size);
-    copied = func_001A8BE8(
-        (((u32) parts[0].data << 4) >> 4) | 0x20000000, parts[0].size,
-        (((u32) parts[1].data << 4) >> 4) | 0x20000000, parts[1].size,
-        (s32) start, first, arg2, remaining);
+    first = MIN(ring->data + ring->size - in0, rest);
+    second = rest - first;
+    func_001A5F40(D_003DF698, &out0, &size0, &out1, &size1);
+    copied = func_001A8BE8(TO_UNCACHED(out0), size0, TO_UNCACHED(out1), size1,
+                           in0, first, ring->data, second);
     func_001A5FE8(D_003DF698, copied);
     return copied > 0;
 }

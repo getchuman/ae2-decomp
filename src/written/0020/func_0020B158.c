@@ -17,117 +17,81 @@ extern M2C_UNK D_00513170[];
 extern M2C_UNK D_00513180[];
 extern M2C_UNK D_00513190[];
 
+/* The names are guesses. */
+typedef struct {
+    VecUnion name;
+    u16 first;     /* the first of its pairs */
+    s16 count;
+    u8 unk14[0xC];
+} Group;
+
+typedef struct {
+    VecUnion point, start, end;
+} Pair;
+
+typedef struct {
+    u8 unk0[0x14];
+    s32 file;      /* 0x14 */
+    s32 groups;    /* 0x18 */
+    s32 pairs;     /* 0x1C */
+    Group group[0x100]; /* 0x20 */
+    Pair pair[1];  /* 0x2020 */
+} Table;
+
+/* Reads a file of vectors into the table: each record has three words that are read over, a name, and then pairs of points. */
 void func_0020B158(void *arg0) {
-    u8 sp[0x1030] __attribute__((aligned(16)));
-    s128 temp_a1;
-    s16 var_s4;
-    s32 temp_s5;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-    register s32 var_s2 __asm__("$18");
-    s32 var_v0;
-    void *temp_s1;
-    void *temp_v1_2;
-    register void *copy __asm__("$2");
-    void *var_a2;
-    void *var_s3;
-    s128 first, second;
-    s32 index;
-    s128 point;
-    s32 next;
-    register s32 offset __asm__("$2");
-    first = M2C_FIELD((void *)D_00513160, VecUnion *, 0).v;
-    second = M2C_FIELD((void *)D_00513170, VecUnion *, 0).v;
-    temp_v0 = func_00192D80(first, second);
-    M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
-    M2C_FIELD(sp, volatile s32 *, 0x1020) = func_0019F030(temp_v0);
-    {
-        VecUnion *p;
-        VecUnion *q;
-        q = (VecUnion *)D_00513190;
-        p = (VecUnion *)D_00513180;
-        /* Keep both resource addresses available before loading either value. */
-        __asm__("" : "+r"(q) : "r"(p));
-        first = p->v;
-        second = q->v;
-    }
-    func_0019F300(M2C_FIELD(sp, s32 *, 0x1020), first, second);
-    goto loop_19;
-    do {
-        var_a2 = NULL;
-        temp_s5 = func_0019F148((s32) sp, 0x80) * 2;
-        var_s4 = 0;
-        var_s2 = 0;
-        /* Keep the loop counter separate from the status returned by the poll. */
-        __asm__("" : "+r"(var_s2));
-        if (temp_v0_2 < temp_s5) {
-            s32 one = 1;
-            temp_s1 = arg0 + 0x18;
-            var_s3 = sp;
-            do {
-                temp_a1 = M2C_FIELD(var_s3, VecUnion *, 0).v;
-                M2C_FIELD(sp, VecUnion *, 0x1010).v = temp_a1;
-                if (var_s2 == one) {
-                    goto block_17;
+    Table *table = arg0;
+    VecUnion words[0x100];
+    VecUnion last, word;
+    s32 reader, done;
+
+    table->file = func_00192D80(*(s128 *) D_00513160, *(s128 *) D_00513170);
+    reader = func_0019F030(table->file);
+    func_0019F300(reader, *(s128 *) D_00513180, *(s128 *) D_00513190);
+    while ((done = func_0019F340()) == 0) {
+        Group *group = NULL;
+        s32 count = func_0019F148((s32) words, 0x80) * 2;
+        s32 i = 0;
+        s16 pairs = 0;
+        s128 a, b, c;
+
+        for (; i < count; i++) {
+            s32 one;
+
+            word.v = words[i].v;
+            switch (i) {
+            /* Three cases of their own in the game; what they did with the word is not in it any more. */
+            case 0:
+                a = word.v;
+                break;
+            case 1:
+                b = word.v;
+                break;
+            case 2:
+                c = word.v;
+                break;
+            case 3:
+                func_0020AEE0((s32) table, word.v);
+                group = &table->group[table->groups++];
+                group->name.v = word.v;
+                group->first = table->pairs;
+                break;
+            default:
+                one = 1; /* matching device: a variable for the 1 gives the order of the constants before the loop */
+                if (!(i & one)) {
+                    pairs++;
+                    last.v = word.v;
+                    table->pair[table->pairs].point.v = word.v;
+                } else {
+                    table->pair[table->pairs].start.v = table->pair[table->pairs].end.v = word.v;
+                    table->pairs++;
                 }
-                if (var_s2 >= 2) {
-                    goto block_8;
-                }
-                var_v0 = var_s2 & one;
-                if (var_s2 != 0) {
-                    goto block_12;
-        block_8:
-                    if (var_s2 == 2) {
-                        goto block_17;
-                    }
-                    var_v0 = var_s2 & one;
-                    if (var_s2 != 3) {
-                        goto block_12;
-                    }
-                    func_0020AEE0((s32)arg0, temp_a1);
-                    temp_v1 = M2C_FIELD(temp_s1, s32 *, 0);
-                    M2C_FIELD(temp_s1, s32 *, 0) = (s32) (temp_v1 + 1);
-                    var_a2 = arg0 + (temp_v1 << 5) + 0x20;
-                    M2C_FIELD(var_a2, VecUnion *, 0).v = M2C_FIELD(sp, VecUnion *, 0x1010).v;
-                    M2C_FIELD(var_a2, u16 *, 0x10) = (u16) M2C_FIELD(arg0, s32 *, 0x1c);
-                    goto block_17;
-        block_12:
-                    if (var_v0 == 0) {
-                        goto block_14;
-                    }
-                    goto block_16;
-        block_14:
-                    var_s4 += 1;
-                    M2C_FIELD(sp, s128 *, 0x1000) = M2C_FIELD(sp, VecUnion *, 0x1010).v;
-                    M2C_FIELD((((s32) M2C_FIELD(arg0, s32 *, 0x1c) * 0x30) + arg0), VecUnion *, 0x2020).v = M2C_FIELD(sp, VecUnion *, 0x1010).v;
-                    goto block_17;
-        block_16:
-                    index = M2C_FIELD(arg0, s32 *, 0x1c);
-                    offset = index * 0x30;
-                    temp_v1_2 = (void *)(offset + (s32)arg0);
-                    point = M2C_FIELD(sp, VecUnion *, 0x1010).v;
-                    copy = temp_v1_2;
-                    /* Keep distinct address registers for the two copies. */
-                    __asm__("" : "+r"(copy));
-                    M2C_FIELD(temp_v1_2, VecUnion *, 0x2040).v = point;
-                    M2C_FIELD(copy, VecUnion *, 0x2030).v = point;
-                    /* Release the copy address register before updating the count. */
-                    __asm__("" : : : "$2");
-                    next = M2C_FIELD(arg0, s32 *, 0x1c) + 1;
-                    M2C_FIELD(arg0, s32 *, 0x1c) = next;
-                }
-    block_17:
-                var_s3 += 0x10;
-                var_s2++;
-            } while (var_s2 < temp_s5);
+                break;
+            }
         }
-        M2C_FIELD(var_a2, s16 *, 0x12) = var_s4;
-loop_19:
-        temp_v0_2 = func_0019F340();
-    } while (temp_v0_2 == 0);
+        group->count = pairs;
+    }
     func_0019F408();
-    func_0019F088(M2C_FIELD(sp, volatile s32 *, 0x1020));
-    func_0020AE48((s32)arg0);
-    return;
+    func_0019F088(reader);
+    func_0020AE48((s32) table);
 }

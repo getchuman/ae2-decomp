@@ -2,53 +2,32 @@
 #include "mmi.h"
 
 s32 snprintf(char *, u32, const char *, ...);
-extern const char D_00534F80[];
-extern const char D_00503160[];
-extern const char D_00503170[];
-extern const char D_00503180[];
-extern const char D_00503190[];
-extern const char D_005031A0[];
-extern const char D_005031B0[];
-extern const char D_005031C0[];
+extern const char D_00534F80[], D_00503160[], D_00503170[], D_00503180[], D_00503190[], D_005031A0[], D_005031B0[], D_005031C0[];
 
+/* A name of up to 16 characters from a format and the number i. */
+#define PUT_NAME(to, format) { \
+    VecUnion name; \
+    name.v = 0; \
+    snprintf((char *) &name, sizeof(name), format, i); \
+    to = name.v; \
+}
+
+/* Eight names for each of the 16 numbers. */
 void func_001D1508(s128 *dst) {
-    VecUnion v0;
-    VecUnion v1;
-    VecUnion v2;
-    VecUnion v3;
-    VecUnion v4;
-    VecUnion v5;
-    VecUnion v6;
-    VecUnion v7;
     s32 i;
-    /* matching device: keep the second buffer address in a0. */
-    register char *second __asm__("$4");
 
     for (i = 0; i < 16; i++, dst += 8) {
-        v0.v = 0;
-        snprintf((char *) &v0, 16, D_00534F80, i);
-        second = (char *) &v1;
-        dst[0] = v0.v;
-        v1.v = 0;
-        snprintf(second, 16, D_00503160, i);
-        dst[1] = v1.v;
-        v2.v = 0;
-        snprintf((char *) &v2, 16, D_00503170, i);
-        dst[2] = v2.v;
-        v3.v = 0;
-        snprintf((char *) &v3, 16, D_00503180, i);
-        dst[3] = v3.v;
-        v4.v = 0;
-        snprintf((char *) &v4, 16, D_00503190, i);
-        dst[4] = v4.v;
-        v5.v = 0;
-        snprintf((char *) &v5, 16, D_005031A0, i);
-        dst[5] = v5.v;
-        v6.v = 0;
-        snprintf((char *) &v6, 16, D_005031B0, i);
-        dst[6] = v6.v;
-        v7.v = 0;
-        snprintf((char *) &v7, 16, D_005031C0, i);
-        dst[7] = v7.v;
+        /* With an initialiser, unlike the others: that gives the order of the game. */
+        VecUnion first = {0};
+
+        snprintf((char *) &first, sizeof(first), D_00534F80, i);
+        dst[0] = first.v;
+        PUT_NAME(dst[1], D_00503160);
+        PUT_NAME(dst[2], D_00503170);
+        PUT_NAME(dst[3], D_00503180);
+        PUT_NAME(dst[4], D_00503190);
+        PUT_NAME(dst[5], D_005031A0);
+        PUT_NAME(dst[6], D_005031B0);
+        PUT_NAME(dst[7], D_005031C0);
     }
 }

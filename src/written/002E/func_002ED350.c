@@ -1,10 +1,46 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 
-/* Keep the cleared words distinct from the control flags for alias analysis. */
-typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x40];
+    s128 dir;
+    s128 dir2;
+    s128 at;
+    s128 last;
+    s128 center;
+    s32 state;
+    u8 unk94[8];
+    f32 unk9C;
+    f32 size;
+    f32 unkA4;
+    f32 unkA8;
+    f32 unkAC;
+    f32 radius;
+    u8 unkB4[12];
+    s128 push;
+} Point; /* size 0xD0 */
+
+typedef struct {
+    u8 unk0[0x20];
+    s128 pos;
+    u8 unk30[0x390];
+    s32 parts[4];
+    s32 part; /* index into parts, below 0 for none */
+    u8 unk3D4[0x2C];
+    s128 offset;
+    s32 model;
+    Point *points;
+    s32 across;
+    s32 down;
+    u8 unk420[8];
+    f32 noise;
+    f32 radius;
+    u8 unk430[0x30];
+    s32 flags;
+} Self;
+
 f32 func_001A2C40(f32);
 s128 func_001DA888(s32);
 s128 func_001DA898(s32);
@@ -12,130 +48,82 @@ s32 func_003357A8(s32, s128);
 s128 func_00338108(s32, s32);
 s32 func_0033B780(s32);
 
-void func_002ED350(s32 arg0, s32 arg1, f32 fparg0) {
-    f32 sp0;
+static inline f32 sine(f32 angle) {
+    return func_001A2C40(angle);
+}
 
-    f32 var_f0;
-    f32 var_f1;
-    f32 var_f20;
-    f32 var_f21;
-    f32 var_f22;
-    f32 elevation;
+static inline f32 cosine(f32 angle) {
+    return func_001A2C40(angle - 1.5707963f);
+}
 
-    f32 angle;
-    f32 var_f26;
-    f32 var_f27;
-    f32 step;
-    f32 var_f29;
-    f32 var_f30;
-    f32 initialElevation;
-    s128 direction;
-    s128 origin;
-    /* Matching device: keep matrix and loop temporaries in v0 and v1 on
-     * disjoint paths. Empty constraints fix the live ranges of the vectors. */
-    register s128 position __asm__("$3");
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void *mat;
-    s32 item;
-    s32 state;
-    s32 var_s3;
+/* Puts the points on a sphere, or on a part of it with flag 0x80, around a place or a part of the model. */
+void func_002ED350(s32 unused, Self *self, f32 size) {
+    s128 center, v, dir;
+    s32 i, j;
+    f32 step, start, a, b;
+    Point *p;
+    s32 across = self->across;
+    s32 down = self->down;
 
-    s32 remaining;
-    s32 var_s7;
-    s128 result;
+    if (self->part < 0) {
+        center = self->pos;
+    } else {
+        s32 part = func_0033B780(self->parts[self->part]);
 
-    s128 offset;
-
-    state = arg1;
-    var_f30 = fparg0;
-    temp_v0 = M2C_FIELD(state, s32 *, 0x3D0);
-    var_s3 = M2C_FIELD(state, s32 *, 0x418);
-    var_s7 = M2C_FIELD(state, s32 *, 0x41C);
-    if (temp_v0 < 0) {
-        origin = M2C_FIELD(state, s128 *, 0x20);
-        goto block_8;
-    }
-    item = func_0033B780(M2C_FIELD(((temp_v0 * 4) + state), s32 *, 0x3C0));
-    if (item != 0) {
-        origin = func_001DA888(item);
-        if (vec_is_nonzero(M2C_FIELD(state, s128 *, 0x400)) != 0) {
-            if (func_003357A8(0x70003210, func_001DA898(item)) != 0) {
-                mat = (void *)0x70003210;
-                result = mat_apply(mat, M2C_FIELD(state, s128 *, 0x400));
-
-                origin = vec_add_xyz(origin, result);
+        if (part == 0) {
+            return;
+        }
+        center = func_001DA888(part);
+        if (vec_is_nonzero(self->offset)) {
+            if (func_003357A8(0x70003210, func_001DA898(part)) != 0) {
+                v = mat_apply((void *) 0x70003210, self->offset);
+                center = vec_add_xyz(center, v);
             } else {
-                origin = vec_add_xyz(origin, M2C_FIELD(state, s128 *, 0x400));
+                center = vec_add_xyz(center, self->offset);
             }
+        }
+    }
+    if (self->flags & 0x80) {
+        start = -0.62831843f;
+        step = 1.5707963f / (down - 1);
+    } else {
+        start = 0.0f;
+        step = 3.1415926f / (down - 1);
+    }
+    a = 0.0f;
+    p = self->points;
+    for (i = 0; i < across; i++) {
+        f32 s = sine(a);
+        f32 c = cosine(a);
 
-        }
-    block_8:
-        if (M2C_FIELD(state, s32 *, 0x460) & 0x80) {
-            temp_v0_2 = var_s7 - 1;
-            var_f1 = 1.5707963f;
-            var_f0 = (f32) temp_v0_2;
-            initialElevation = -0.62831843f;
-        } else {
-            temp_v0_2 = var_s7 - 1;
-            var_f1 = 3.1415926f;
-            var_f0 = (f32) temp_v0_2;
-            initialElevation = 0.0f;
-        }
-        step = var_f1 / var_f0;
-        angle = 0.0f;
-        item = M2C_FIELD(state, s32 *, 0x414);
-        if (var_s3 > 0) {
-            var_f29 = 1.5707963f;
-            sp0 = (f32) var_s3;
-            remaining = var_s3;
-            do {
-                elevation = initialElevation;
-                var_f27 = func_001A2C40(angle);
-                var_f26 = func_001A2C40(angle - var_f29);
-                if (var_s7 > 0) {
-                    var_s3 = var_s7;
-                    do {
-                        var_f22 = elevation - var_f29;
-                        var_f21 = func_001A2C40(var_f22) * var_f27;
-                        var_f20 = func_001A2C40(elevation);
-                        M2C_FIELD(item, s128 *, 0x40) = vec_set(var_f21, var_f20, func_001A2C40(var_f22) * var_f26, 1.0f);
-                        direction = vec_add_xyz(M2C_FIELD(item, s128 *, 0x40), vec_scale(vec_random(), M2C_FIELD(state, f32 *, 0x428)));
-                        M2C_FIELD(item, f32 *, 0x9C) = 1.0f;
-                        M2C_FIELD(item, s128 *, 0x40) = direction;
-                        M2C_FIELD(item, s128 *, 0x50) = direction;
-                        position = vec_add_xyz(origin, vec_scale(direction, M2C_FIELD(state, f32 *, 0x42C)));
-                        __asm__("" : "+r"(position));
-                        M2C_FIELD(item, s32 *, 0x90) = 1;
-                        /* Matching device: preserve the order of the vector and scalar stores. */
-                        M2C_FIELD(item, volatile s128 *, 0x70) = position;
-                        M2C_FIELD(item, f32 *, 0xB0) = (f32) M2C_FIELD(state, f32 *, 0x42C);
-                        M2C_FIELD(item, volatile s128 *, 0x80) = origin;
-                        M2C_FIELD(item, volatile s128 *, 0x60) = position;
-                        M2C_FIELD(item, volatile f32 *, 0xA0) = var_f30;
-                        M2C_FIELD(item, volatile E32 *, 0xA4) = 0;
-                        M2C_FIELD(item, volatile E32 *, 0xA8) = 0;
-                        M2C_FIELD(item, volatile E32 *, 0xAC) = 0;
-                        if (M2C_FIELD(state, s32 *, 0x460) & 1) {
-                            temp_a0 = M2C_FIELD(state, s32 *, 0x410);
-                            if (temp_a0 != 0) {
-                                offset = func_00338108(temp_a0, 2);
-                                result = vec_with_y(offset, 0.0f);
-                                __asm__("" : "+r"(result) : "r"(offset));
-                                M2C_FIELD(item, s128 *, 0xC0) = result;
-                            }
-                        } else {
-                            M2C_FIELD(item, s128 *, 0xC0) = vec_unit_w();
-                        }
-                        var_s3 -= 1;
-                        elevation += step;
-                        item += 0xD0;
-                    } while (var_s3 != 0);
+        b = start;
+        for (j = 0; j < down; j++) {
+            p->dir = vec_set(cosine(b) * s, sine(b), cosine(b) * c, 1.0f);
+            dir = vec_add_xyz(p->dir, vec_scale(vec_random(), self->noise));
+            p->unk9C = 1.0f;
+            p->dir = dir;
+            p->dir2 = dir;
+            v = vec_add_xyz(center, vec_scale(dir, self->radius));
+            p->state = 1;
+            p->center = center;
+            p->at = v;
+            p->last = v;
+            p->radius = self->radius;
+            p->size = size;
+            p->unkA4 = 0.0f;
+            p->unkA8 = 0.0f;
+            p->unkAC = 0.0f;
+            if (self->flags & 1) {
+                if (self->model != 0) {
+                    p->push = func_00338108(self->model, 2);
+                    p->push = vec_with_y(p->push, 0.0f);
                 }
-                remaining -= 1;
-                angle += 6.2831851f / sp0;
-            } while (remaining != 0);
+            } else {
+                p->push = vec_unit_w();
+            }
+            b += step;
+            p++;
         }
+        a += 6.2831851f / across;
     }
 }

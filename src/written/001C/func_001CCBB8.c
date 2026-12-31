@@ -2,17 +2,31 @@
 
 f32 func_001A2C40(f32);
 
-/* Draw the fan from its center along a spiral, fading the last few vertices.
- * Register bindings and empty constraints match the scheduling of GS writes. */
+/* One corner in the middle of the 4096 x 4096 drawing area, in front of everything. The names are guesses. */
+static inline void fan_corner(GsEntry *p, f32 x, f32 y, s64 kind) {
+    s16 place;
+
+    place = (u32) ((x + 2048.0f) * 16.0f);
+    p->h[0] = place;
+    place = (u32) ((y + 2048.0f) * 16.0f);
+    p->h[1] = place;
+    p->w[1] = -1;
+    p->l[1] = kind;
+}
+
+/* A corner on the spiral. */
+static inline void fan_point(GsEntry *p, f32 at) {
+    f32 angle = at * 0x1.1d0158p+4f;
+    f32 radius = at * 0x1.204188p+0f;
+    f32 x = func_001A2C40(angle) * 512.0f * radius;
+    f32 y = func_001A2C40(angle - 0x1.921fb4p+0f) * 448.0f * radius;
+
+    fan_corner(p, x, y, 5);
+}
+
+/* Draws a fan from its center along a spiral, fading the last few corners. */
 GsEntry *func_001CCBB8(GsEntry *p, f32 end) {
-    register s32 mid __asm__("$3");
-    s32 z;
-    register s32 reg __asm__("$4");
-    f32 step;
-    f32 finalAngle;
-    f32 finalX;
-    f32 finalRadius;
-    f32 finalY;
+    f32 at;
 
     if (end <= 0.01f) {
         return p;
@@ -23,61 +37,20 @@ GsEntry *func_001CCBB8(GsEntry *p, f32 end) {
     p->l[0] = 0x80000000U;
     p->l[1] = 1;
     p++;
-    mid = -32768;
-    reg = 13;
-    __asm__("" : "+r"(reg));
-    z = -1;
-    p->h[0] = mid;
-    p->h[1] = mid;
-    p->w[1] = z;
-    p->l[1] = reg;
+    fan_corner(p, 0.0f, 0.0f, 13);
     p++;
-
-    step = 0.0f;
-    if (step < end) {
-        do {
-            f32 angle;
-            f32 x;
-            f32 radius;
-            f32 y;
-
-            if (end - 0x1.333332p-4f < step) {
-                p->l[0] = (u32)((end - step) * 127.0f * 0x1.aaaaacp+3f) << 24;
-                p->l[1] = 1;
-                p++;
-            }
-            angle = step * 0x1.1d0158p+4f;
-            radius = step * 0x1.204188p+0f;
-            x = func_001A2C40(angle) * 512.0f * radius;
-            y = func_001A2C40(angle - 0x1.921fb4p+0f) * 448.0f * radius;
-            p->h[0] = (u32)((x + 2048.0f) * 16.0f);
-            p->h[1] = (u32)((y + 2048.0f) * 16.0f);
-            p->w[1] = -1;
-            p->l[1] = 5;
+    for (at = 0.0f; at < end; at += 0.01f) {
+        if (end - 0x1.333332p-4f < at) {
+            p->l[0] = (u32) ((end - at) * 127.0f * 0x1.aaaaacp+3f) << 24;
+            p->l[1] = 1;
             p++;
-            step += 0.01f;
-        } while (step < end);
+        }
+        fan_point(p, at);
+        p++;
     }
-
     p->l[0] = 0;
     p->l[1] = 1;
     p++;
-    finalAngle = end * 0x1.1d0158p+4f;
-    finalRadius = end * 0x1.204188p+0f;
-    finalX = func_001A2C40(finalAngle) * 512.0f * finalRadius;
-    finalY = func_001A2C40(finalAngle - 0x1.921fb4p+0f) * 448.0f * finalRadius;
-    {
-        u32 pos = (u32)((finalX + 2048.0f) * 16.0f);
-        p->h[0] = pos;
-        pos = (u32)((finalY + 2048.0f) * 16.0f);
-        p->h[1] = pos;
-    }
-    {
-        s32 val = -1;
-        p->w[1] = val;
-        val = 5;
-        __asm__("" : "+r"(val));
-        p->l[1] = val;
-    }
+    fan_point(p, end);
     return p + 1;
 }

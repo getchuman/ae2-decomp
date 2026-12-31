@@ -15,28 +15,27 @@ void func_0033BE60(s32, s32);
 void func_00345D00(s32);
 
 void func_00338F00(s32 arg0, s32 arg1) {
-    /* Matching device: retain f0 for the extracted component and v1 for the final vector. */
-    register f32 temp_f0 __asm__("$f0");
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 var_f12;
-    s128 temp_a0;
-    s128 temp_v0_2;
-    register s128 vector __asm__("$3");
-    s128 temp_v1;
-    s32 temp_a0_2;
-    s32 temp_a1;
+    f32 angle;
+    f32 direction;
+    f32 limit;
+    f32 time;
+    s128 zero;
+    s128 turn;
+    s128 forward;
+    s128 heading;
+    s32 path;
+    s32 sound;
 
-    temp_a0 = (s128) 0;
-    M2C_FIELD(arg1, s128 *, 0x90) = temp_a0;
-    temp_v1 = M2C_FIELD(arg1, s128 *, 0x40);
-    temp_f0 = low_float(prot3w(temp_v1));
+    zero = (s128) 0;
+    M2C_FIELD(arg1, s128 *, 0x90) = zero;
+    heading = M2C_FIELD(arg1, s128 *, 0x40);
+    angle = low_float(prot3w(heading));
     M2C_FIELD(arg1, s128 *, 0) = (s128) M2C_FIELD(arg1, s128 *, 0x20);
-    M2C_FIELD(arg1, s128 *, 0xA0) = temp_a0;
+    M2C_FIELD(arg1, s128 *, 0xA0) = zero;
     M2C_FIELD(arg1, s128 *, 0x80) = (s128) M2C_FIELD(arg1, s128 *, 0x60);
-    M2C_FIELD(arg1, f32 *, 0x70) = temp_f0;
+    M2C_FIELD(arg1, f32 *, 0x70) = angle;
     M2C_FIELD(arg1, f32 *, 0xC4) = 1.0f;
-    M2C_FIELD(arg1, s128 *, 0x10) = temp_v1;
+    M2C_FIELD(arg1, s128 *, 0x10) = heading;
     M2C_FIELD(arg1, s32 *, 0xB0) = 0;
     M2C_FIELD(arg1, s32 *, 0xB4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2A8) = 0;
@@ -48,7 +47,7 @@ void func_00338F00(s32 arg0, s32 arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x2A4) != 0) {
         M2C_FIELD(arg1, s32 *, 0x2B4) = (s32) (M2C_FIELD(arg1, s32 *, 0x2B4) | 0x10);
     }
-    temp_a1 = M2C_FIELD(arg1, s32 *, 0x260);
+    sound = M2C_FIELD(arg1, s32 *, 0x260);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2CC) = (s32) ((M2C_FIELD(arg1, s32 *, 0x2CC) & 0x60000000) | 0x01000400);
     M2C_FIELD(arg1, s32 *, 0x2E8) = 0;
@@ -62,32 +61,29 @@ void func_00338F00(s32 arg0, s32 arg1) {
     M2C_FIELD(arg1, s32 *, 0x360) = 0;
     M2C_FIELD(arg1, s32 *, 0x364) = 0;
     M2C_FIELD(arg1, s32 *, 0x36C) = 0;
-    if ((temp_a1 >= 0) && (M2C_FIELD(arg1, s32 *, 0x2E0) == 0)) {
-        func_00345D00(temp_a1);
+    if ((sound >= 0) && (M2C_FIELD(arg1, s32 *, 0x2E0) == 0)) {
+        func_00345D00(sound);
     }
     M2C_FIELD(arg1, s128 *, 0x230) = vec_unit_w();
     mat_identity((void *)(arg1 + 0x1B0));
-    temp_a0_2 = M2C_FIELD(arg1, s32 *, 0xBC);
-    if (temp_a0_2 != 0) {
-        var_f12 = M2C_FIELD(arg1, volatile f32 *, 0xC8);
-        temp_f1 = M2C_FIELD(arg1, volatile f32 *, 0xD4);
-        temp_f0_2 = 2.0f * temp_f1;
-        if ((temp_f1 < var_f12) && (var_f12 < temp_f0_2)) {
-            var_f12 -= temp_f1;
+    path = M2C_FIELD(arg1, s32 *, 0xBC);
+    if (path != 0) {
+        time = M2C_FIELD(arg1, f32 *, 0xC8);
+        limit = M2C_FIELD(arg1, f32 *, 0xD4);
+        if (time > limit && time < 2.0f * limit) {
+            time -= limit;
             M2C_FIELD(arg1, f32 *, 0xC4) = -1.0f;
-        } else if (temp_f0_2 <= var_f12) {
-            var_f12 = 0.0f;
+        } else if (time >= 2.0f * limit) {
+            time = 0.0f;
         }
-        func_00200470(temp_a0_2, var_f12);
+        func_00200470(path, time);
         M2C_FIELD(arg1, s128 *, 0) = func_00200518(M2C_FIELD(arg1, s32 *, 0xBC));
-        temp_a0 = func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC));
-        temp_f0 = low_float(prot3w(temp_a0));
-        M2C_FIELD(arg1, s128 *, 0x10) = temp_a0;
-        M2C_FIELD(arg1, f32 *, 0x70) = temp_f0;
-        temp_v0_2 = func_001C9500(func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC)));
-        vector = vec_with_w(temp_v0_2, 1.0f);
-        __asm__("" : "+r"(vector));
-        M2C_FIELD(arg1, s128 *, 0x80) = vector;
+        turn = func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC));
+        direction = low_float(prot3w(turn));
+        M2C_FIELD(arg1, s128 *, 0x10) = turn;
+        M2C_FIELD(arg1, f32 *, 0x70) = direction;
+        forward = func_001C9500(func_002005E8(M2C_FIELD(arg1, s32 *, 0xBC)));
+        M2C_FIELD(arg1, s128 *, 0x80) = pcpyld(prot3w(ppacw(1.0f, forward)), forward);
     }
     func_0033BE60(arg0, arg1);
     func_00338140(arg0, arg1, M2C_FIELD(arg1, s32 *, 0x3B4));

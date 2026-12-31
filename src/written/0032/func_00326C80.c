@@ -1,100 +1,77 @@
 #include "common.h"
 #include "mmi.h"
 
-void func_00326E68(s8 *, s128, s32, f32, f32, f32, f32, f32);
+typedef struct {
+    u8 unk0[0x14];
+    s32 count; /* 0x14 */
+    s32 unk18;
+    f32 unk1C; /* 0x1C */
+    u8 unk20[0x10];
+    s128 position; /* 0x30 */
+    f32 alpha; /* 0x40 */
+} Counter;
+
 int sprintf(char *, const char *, ...);
-typedef struct { u8 p0[0x14]; s32 count; u8 p1[0x4]; f32 yOffset; u8 p2[0x10]; s128 pos; f32 alpha; } T004DB160;
-extern T004DB160 D_004DB160;
-typedef struct { u8 p0[0x14]; s32 count; u8 p1[0x4]; f32 yOffset; u8 p2[0x10]; s128 pos; } T004DB1B0;
-extern T004DB1B0 D_004DB1B0;
-extern char D_00535E50[];
-extern char D_00535E58[];
+void func_00326E68(s8 *, s128, s32, f32, f32, f32, f32, f32);
 
-/* Draw the pair of counts with a dash between them.
- * Matching devices: pin the color lanes and use ppacwn for the original
- * packing delay. The empty barriers keep the float arguments and the
- * digit-count test in their original evaluation order. */
-void func_00326C80(s32 arg0) {
-    char sp[0x10];
-    f32 leftY;
-    f32 dashX;
-    f32 rightY;
-    register f32 digitHeight __asm__("$f22");
-    f32 half;
-    register f32 quarter __asm__("$f23");
-    f32 zero;
-    f32 leftOffset;
-    f32 rightOffset;
-    register f32 leftScale __asm__("$f3");
-    f32 rightScale;
+extern Counter D_004DB160, D_004DB1B0;
+extern char D_00535E50[], D_00535E58[];
+
+/* Draws the two counts with a dash between them. The names are guesses.
+ * Matching devices: the tied registers and the three empty asm statements below. Without them the constants of the first
+ * count are loaded later, and the second count takes its 0.0f from `zero`. */
+void func_00326C80(s32 layer) {
+    char text[16];
     s128 color;
+    f32 zero, half;
+    register f32 height __asm__("$f22");
+    register f32 quarter __asm__("$f23");
+    f32 scale;
+    f32 offset, x, y;
 
-    register s128 high __asm__("$6");
-    register s128 low __asm__("$3");
     {
-        f32 gray = 128.0f;
-        register f32 raw __asm__("$f0") = D_004DB160.alpha;
-        register f32 alpha __asm__("$3");
-        __asm__("" : "+f"(raw) : "r"(gray));
-        alpha = raw;
-        __asm__("" : "+r"(alpha));
-        high = ppacw(alpha, gray);
-        __asm__("" : "+r"(high));
-        low = ppacw(gray, gray);
+        s128 low = ppacw(128.0f, 128.0f);
+        register s128 high __asm__("$6") = ppacw(D_004DB160.alpha, 128.0f);
+
+        color = ppacwn(high, low);
     }
-    color = ppacwn(high, low);
+    zero = 0.0f;
     {
-        register const char *fmt __asm__("$5") = D_00535E50;
-        sprintf(sp, fmt, D_004DB160.count);
+        register const char *format __asm__("$5") = D_00535E50;
+
+        sprintf(text, format, D_004DB160.count);
     }
     {
         register f32 spacing __asm__("$f16");
-        f32 height;
-        char *buf = sp;
-        s32 count = D_004DB160.count;
-        register s32 small __asm__("$2");
-        zero = 0.0f;
-        spacing = zero;
+        f32 letter_height;
+        register s32 one_digit __asm__("$2");
 
-        digitHeight = 0.28571428f;
-        small = count < 10;
+        one_digit = D_004DB160.count < 10;
+        spacing = zero;
+        height = 0.28571428f;
         half = 0.5f;
         quarter = 0.25f;
-        __asm__("" : "+f"(spacing), "+r"(small), "+f"(digitHeight), "+f"(half), "+f"(quarter));
-        height = digitHeight;
-
-        __asm__("" : "+f"(height), "+f"(quarter), "+f"(half) : "r"(buf));
-        leftScale = 1.0f;
-        leftOffset = spacing;
-        if (!small) {
-            leftScale = 0.6f;
-            leftOffset = 0.07f;
+        __asm__("" : "+f"(spacing), "+r"(one_digit), "+f"(height), "+f"(half), "+f"(quarter));
+        letter_height = height;
+        __asm__("" : "+f"(letter_height));
+        scale = 1.0f;
+        offset = spacing;
+        if (!one_digit) {
+            scale = 0.6f;
+            offset = 0.07f;
         }
-        leftY = low_float(prot3w(D_004DB160.pos));
-        func_00326E68((s8 *) buf, color, arg0,
-            (0.2f - leftOffset) + low_float(D_004DB160.pos), D_004DB160.yOffset + leftY + half,
-            leftScale * quarter, height, spacing);
+        func_00326E68((s8 *) text, color, layer, 0.2f - offset + low_float(D_004DB160.position), D_004DB160.unk1C + low_float(prot3w(D_004DB160.position)) + half, scale * quarter, letter_height, spacing);
     }
-    dashX = low_float(D_004DB160.pos);
-    func_00326E68((s8 *) D_00535E58, color, arg0,
-        dashX + half, low_float(prot3w(D_004DB160.pos)) + half, quarter, digitHeight, zero);
+    x = low_float(D_004DB160.position);
+    func_00326E68((s8 *) D_00535E58, color, layer, x + half, low_float(prot3w(D_004DB160.position)) + half, quarter, height, zero);
 
-    {
-        T004DB1B0 *other = &D_004DB1B0;
-        const char *fmt = D_00535E50;
-
-        sprintf(sp, fmt, other->count);
-
-        __asm__("" : "+f"(digitHeight), "+f"(zero));
-        rightScale = 1.0f;
-        rightOffset = zero;
-        if (other->count >= 0xA) {
-            rightScale = 0.6f;
-            rightOffset = 0.07f;
-        }
-        rightY = low_float(prot3w(other->pos));
-        func_00326E68((s8 *) sp, color, arg0,
-            (0.8f - rightOffset) + low_float(other->pos), other->yOffset + rightY + 0.5f,
-            rightScale * 0.25f, 0.28571428f, 0.0f);
+    sprintf(text, D_00535E50, D_004DB1B0.count);
+    __asm__("" : "+f"(height), "+f"(zero));
+    scale = 1.0f;
+    offset = zero;
+    if (D_004DB1B0.count >= 10) {
+        scale = 0.6f;
+        offset = 0.07f;
     }
+    func_00326E68((s8 *) text, color, layer, 0.8f - offset + low_float(D_004DB1B0.position), D_004DB1B0.unk1C + low_float(prot3w(D_004DB1B0.position)) + 0.5f, scale * 0.25f, 0.28571428f, 0.0f);
 }

@@ -4,41 +4,45 @@
 #include "vu0.h"
 #include "handle.h"
 
-/* Matching devices: reload both stack keys per iteration and hold the
- * inner limit in a2. Keeping the lookup with its dispatcher also avoids
- * the assembler jump table bug described in matching-notes.md. */
-void func_0020B778(s32 obj, s128 arg) {
-    union { s128 v; s128 *p; } param;
-    volatile s128 first, second;
-    s128 *args;
-    s32 count;
-    s32 i;
-    s16 j;
-    register s32 limit __asm__("$6");
-    s32 entry, item;
-    param.v = arg;
-    args = param.p;
-    first = args[0];
-    second = args[1];
-    count = M2C_FIELD(obj, s32 *, 0x18);
-    for (i = 0; i < count; i++) {
-        entry = obj + 0x20 + i * 0x20;
+/* The names are guesses. */
+typedef struct { s128 name; s16 first, count; s32 unk14[3]; } Group;
+typedef struct { s128 name; s32 unk10[8]; } Item;
+typedef struct { s32 unk0[6], count; s32 unk1C; Group groups[0x100]; Item items[1]; } Items;
+typedef struct { VecUnion group, item; s32 result; } Query;
 
-        if (vec_equal(first, M2C_FIELD(entry, s128 *, 0))) {
-            item = obj + M2C_FIELD(entry, s16 *, 0x10) * 0x30 + 0x2020;
-            limit = M2C_FIELD(entry, s16 *, 0x12);
-            for (j = 0; j < limit; j++) {
-                s128 key = M2C_FIELD(item, s128 *, 0);
-                if (vec_equal(second, key)) {
-                    M2C_FIELD(args, s32 *, 0x20) = item + 0x10;
+void func_0020B778(s32 obj, s128 arg) {
+    union {
+        s128 v;
+        Query *p;
+    } param;
+    VecUnion group, name;
+    Query *query;
+    s32 i, count;
+
+    param.v = arg;
+    query = param.p;
+    count = ((Items *) obj)->count;
+    group.v = query->group.v;
+    name.v = query->item.v;
+
+    for (i = 0; i < count; i++) {
+        Group *group_i = &((Items *) obj)->groups[i];
+
+        if (vec_equal(group.v, group_i->name)) {
+            Item *item = &((Items *) obj)->items[group_i->first];
+            s16 j;
+
+            for (j = 0; j < group_i->count; j++) {
+                s128 key = item->name;
+
+                if (vec_equal(name.v, key)) {
+                    query->result = (s32) item->unk10;
                 }
-                __asm__ volatile("" : : : "memory");
-                item += 0x30;
+                item++;
             }
         }
     }
 }
-
 typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
 s32 func_00249FA0(s32, s32, s32, s32);
@@ -58,7 +62,6 @@ void func_0020B6C0(s32, s128);
 s32 func_0020B720(s32, s128);
 void func_0020AD68(s32, Handle);
 typedef struct { s32 n; s32 p[3]; VecUnion e[1]; } Names;
-typedef struct { VecUnion v; s128 q; } Two;
 void func_0020B360(s32);
 void func_0020B4C0(s32);
 void func_0020B4B8(s32);
@@ -69,16 +72,17 @@ s32 func_0020ADF8(s32,s32);
 
 s32 func_0020B850(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     Handle h;
+
     switch (func_0024B140((s32) &a, (s32) D_003ED980, arg1, arg2, 13)) {
     case 2: {
-        s32 n;
-        h = func_0024AFB8(a, 0x11940);
-        n = func_00249FA0((s32) &h, (s32) D_00535210, 0x3DA, (s32) D_00513220);
-        func_00221A20(n, 0x11940);
-        M2C_FIELD(n, Handle *, 0) = a;
-        func_0020B360(n);
-        break;
-    }
+            s32 n;
+            h = func_0024AFB8(a, 0x11940);
+            n = func_00249FA0((s32) &h, (s32) D_00535210, 0x3DA, (s32) D_00513220);
+            func_00221A20(n, 0x11940);
+            M2C_FIELD(n, Handle *, 0) = a;
+            func_0020B360(n);
+            break;
+        }
     case 0:
         func_0020B4C0(func_0024B0B8((s32) &a));
         break;
@@ -103,85 +107,64 @@ s32 func_0020B850(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         func_0020B038(func_0024B0B8((s32) &a));
         break;
     case 8: {
-        s32 n = func_0024B0B8((s32) &a);
-        s32 p;
-        if (M2C_FIELD(n, E32 *, 0x11070) == 0) {
-            /* Matching device: retain the single idle cycle before the flag reset. */
-            __asm__ volatile("nop");
-            M2C_FIELD(n, E32 *, 0x11070) = 0;
-            h = func_00249DA0(0x40, (s32) D_00535230);
-            M2C_FIELD(n, Handle *, 0x11080) = h;
-            p = n + 0x11080;
-            func_00249FA0(p, (s32) D_00535210, 0x410, (s32) D_00513220);
-            func_0020AD68(func_00249FA0(p, (s32) D_00535210, 0x412, (s32) D_00513220), a);
-        }
-        break;
-    }
-    case 9: {
-        s32 n = func_0024B0B8((s32) &a);
-        s32 p;
-        if (M2C_FIELD(n, E32 *, 0x11070) != 0) {
-            p = n + 0x11080;
-            func_00249F10(p);
-            func_0024A048(*(Handle *) p);
-            h = func_0024A150();
-            M2C_FIELD(n, Handle *, 0x11080) = h;
-            M2C_FIELD(n, E32 *, 0x11070) = 0;
-        }
-        break;
-    }
-    case 10: {
-        Names *l = (Names *) (func_0024B0B8((s32) &a) + 0x11090);
-        s32 i;
-        for (i = 0; i < l->n; i++) {
-            if (vec_equal(l->e[i].v, arg3)) {
-                return func_0024B670((s32) &a, arg1, arg2, arg3);
+            s32 n = func_0024B0B8((s32) &a);
+            s32 p;
+            if (M2C_FIELD(n, E32 *, 0x11070) == 0) {
+                /* Matching device: one idle instruction stands here. An unused vec_set (mmi.h) would leave exactly this. */
+                __asm__ volatile("nop");
+                M2C_FIELD(n, E32 *, 0x11070) = 0;
+                h = func_00249DA0(0x40, (s32) D_00535230);
+                M2C_FIELD(n, Handle *, 0x11080) = h;
+                p = n + 0x11080;
+                func_00249FA0(p, (s32) D_00535210, 0x410, (s32) D_00513220);
+                func_0020AD68(func_00249FA0(p, (s32) D_00535210, 0x412, (s32) D_00513220), a);
             }
+            break;
         }
-        l->e[l->n].v = arg3;
-        l->n++;
-        break;
-    }
+    case 9: {
+            s32 n = func_0024B0B8((s32) &a);
+            s32 p;
+            if (M2C_FIELD(n, E32 *, 0x11070) != 0) {
+                p = n + 0x11080;
+                func_00249F10(p);
+                func_0024A048(*(Handle *) p);
+                h = func_0024A150();
+                M2C_FIELD(n, Handle *, 0x11080) = h;
+                M2C_FIELD(n, E32 *, 0x11070) = 0;
+            }
+            break;
+        }
+    case 10: {
+            Names *l = (Names *) (func_0024B0B8((s32) &a) + 0x11090);
+            s32 i;
+            for (i = 0; i < l->n; i++) {
+                if (vec_equal(l->e[i].v, arg3)) {
+                    return func_0024B670((s32) &a, arg1, arg2, arg3);
+                }
+            }
+            l->e[l->n].v = arg3;
+            l->n++;
+            break;
+        }
     case 11: {
         s32 n = func_0024B0B8((s32) &a);
-        /* Matching devices: separate the first comparison from the scan,
-         * keeping its stack copy and the handoff on a miss. */
-        s32 idx;
-        s32 i;
-        register s32 count __asm__("$4");
-        Two *start;
-        VecUnion v;
-        if (M2C_FIELD(n, s32 *, 0x18) < 0) {
+        s32 i, found;
+        VecUnion name;
+
+        if (((Items *) n)->count < 0) {
             return func_0024B670((s32) &a, arg1, arg2, arg3);
         } else {
-            v.v = arg3;
-
-            idx = 0;
-            count = M2C_FIELD(n, s32 *, 0x18);
-            if (count > 0) {
-                start = (Two *)(n+0x20);
-                if (vec_equal(start->v.v,arg3)) goto found;
-                {
-                    Two *entry;
-                    register s32 end __asm__("$7") = count;
-
-                    register s128 name __asm__("$3");
-                    entry = start;
-                    name = arg3;
-                    while (++idx, ++entry, idx < end) {
-                        if (vec_equal(entry->v.v, name)) break;
-                    }
-                }
+            name.v = arg3;
+            for (found = 0; found < ((Items *) n)->count && !vec_equal(((Group *) (n + 0x20))[found].name, name.v); found++) {
             }
-found:
             for (i = 0; i < 4; i++) {
                 if (((s32 *) (n + 0x11020))[i] != 0) {
-                    func_0020ADF8(0, ((s32 *)(n + 0x11020))[i]);
+                    func_0020ADF8(0, ((s32 *) (n + 0x11020))[i]);
                 }
             }
         }
-        break;
-    }
+            break;
+        }
     }
     return func_0024B670((s32) &a, arg1, arg2, arg3);
 }

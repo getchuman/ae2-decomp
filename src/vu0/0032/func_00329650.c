@@ -34,7 +34,7 @@ s128 func_0032F220(s32);
 void func_0032F4A8(s32);
 s32 func_0032F680(s32);
 s128 func_0032F758(void);
-void func_0032FBD8(s32);
+void func_0032FBD8(void);
 void func_003308A0(void);
 void func_00334C50(s32, s128);
 s32 func_00334D80(s32);
@@ -75,10 +75,7 @@ s128 func_003296D0(s32 arg0, s32 arg1, s128 unused) {
     s128 temp_v0_3;
     s128 var_v0;
     s32 temp_a0_2;
-    /* Matching device: retain the rotated script result in v0 and extract its low word into a0. */
-    register s128 rotated __asm__("$2");
-    register s32 temp_a0_3 __asm__("$4");
-    register s32 invalid __asm__("$3");
+    s32 choice;
     s32 temp_a0_4;
     s32 temp_s1;
     s32 temp_s2;
@@ -147,13 +144,11 @@ block_5:
         if (func_00335098(temp_s1) != 0) {
             var_v0 = (s128) 0;
             if (func_00334EA8(temp_s1) == 0) {
-                rotated = prot3w(temp_v0_3);
-                invalid = -1;
-                __asm__("sll %0,%1,0" : "=r"(temp_a0_3) : "r"(rotated));
-                if (temp_a0_3 != invalid) {
-                    D_003B2124[0] = temp_a0_3;
+                choice = low_word(prot3w(temp_v0_3));
+                if (choice != -1) {
+                    D_003B2124[0] = choice;
                     M2C_MEMBER(arg1, s32 *, 0x484) = 0;
-                    func_0032FBD8(temp_a0_3);
+                    func_0032FBD8();
                     func_001B79C0(2);
                     M2C_MEMBER(arg1, u32 *, 0x2E4) = 4U;
                 } else if (temp_s2 & 2) {

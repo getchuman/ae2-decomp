@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
-#include "texture_digit.h"
+#include "float_minmax.h"
 
 void func_001A3BC0(s32, s32);
 extern s32 D_005D6AA0[];
@@ -23,6 +23,25 @@ void func_00277D80(s32 index) {
         func_001A3BC0(obj, D_00535850);
         D_005D6AA0[index] = 0;
     }
+}
+
+/* The names are guesses. */
+typedef struct {
+    s128 name;
+    s32 number;
+    s16 u, v;
+} Slot;
+#define SLOT(handle) ((Slot *) ((handle) + 32))
+
+/* The two digits in the name of a texture, 0 to 9. int_min with a 64-bit variable for the packed result. */
+static inline s32 texture_digit(s32 digit) {
+    s32 low = int_max(digit, 0);
+    s32 nine = 9;
+    s32 r;
+    s64 wide;
+
+    __asm__ volatile("pminw %1,%2,%3\n\tsll %0,%1,0" : "=&r"(r), "=&r"(wide) : "r"(low), "r"(nine));
+    return r;
 }
 
 u32 func_00277D28(s128);
@@ -57,7 +76,6 @@ s32 func_00277E00(s128 name) {
     char path[128];
     char label[64];
     char table[64];
-    s32 index;
     s32 data;
     s32 dest;
     s32 size;
@@ -124,15 +142,13 @@ s32 func_00277E00(s128 name) {
             s32 u = uv ? uv[3] - '0' : 0;
             s32 v = uv ? uv[4] - '0' : 0;
 
-            /* Match the load of the texture name into v0 across both UV paths. */
-            register s128 key __asm__("$2");
+            /* Matching device: the name goes through v0. */
+            register s128 key __asm__("$2") = M2C_FIELD(entry, s128 *, 16);
 
-            key = M2C_FIELD(entry, s128 *, 16);
-            index = handle + 32 + i * 32;
-            M2C_FIELD(index, s32 *, 16) = i;
-            M2C_FIELD(index, s128 *, 0) = key;
-            M2C_FIELD(index, s16 *, 20) = texture_digit(u);
-            M2C_FIELD(index, s16 *, 22) = texture_digit(v);
+            SLOT(handle)[i].number = i;
+            SLOT(handle)[i].name = key;
+            SLOT(handle)[i].u = texture_digit(u);
+            SLOT(handle)[i].v = texture_digit(v);
         }
     }
     M2C_FIELD(handle, s32 *, 16) = data;

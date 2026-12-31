@@ -1,8 +1,7 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
+
 s32 func_0019F030(s32);
 void func_0019F088(s32);
 s128 func_0019F128(s128);
@@ -14,104 +13,61 @@ void func_00351848(s32, u32, s128);
 s32 func_003518C8(s32, s128, s128, s128);
 s128 func_003519C8(s32, s128, s128, s128);
 s32 func_003519E0(s32, s128, s128);
+extern s128 D_00526930[], D_00526940[], D_00526950[], D_00526960[], D_00526970[], D_00526980[], D_00526990[], D_005269A0[];
+extern s128 D_005269B0[], D_005269C0[], D_005269D0[], D_005269E0[], D_005269F0[], D_00526A00[], D_00526A10[];
 
-extern M2C_UNK D_00526930[];
-extern M2C_UNK D_00526940[];
-extern M2C_UNK D_00526950[];
-extern M2C_UNK D_00526960[];
-extern M2C_UNK D_00526970[];
-extern M2C_UNK D_00526980[];
-extern M2C_UNK D_00526990[];
-extern M2C_UNK D_005269A0[];
-extern M2C_UNK D_005269B0[];
-extern M2C_UNK D_005269C0[];
-extern M2C_UNK D_005269D0[];
-extern M2C_UNK D_005269E0[];
-extern M2C_UNK D_005269F0[];
-extern M2C_UNK D_00526A00[];
-extern M2C_UNK D_00526A10[];
+/* The names are guesses. 1 if the name begins with the given text */
+static inline u8 matches(s128 text, s128 prefix) {
+    s128 mask = pceqb_a0(prefix);
 
-/* Matching device: keep the handle on the stack. Pinned operands, temporary
-pointers and empty asm preserve the order of the lookup loads, vector
-comparison and selection of the first call argument. */
-void func_00351B38(s32 arg0) {
+    mask = pceqb_a0(mask);
+    return vec_equal(prefix, pand(mask, text));
+}
+
+/* The name comes by address: only then does the compiler keep the addresses of the names in registers in the order of the game */
+static inline s32 is_name(s128 a, s128 *b) {
+    return vec_equal(a, *b);
+}
+
+static inline s128 value_of(s128 name) {
+    return func_0019F128(name);
+}
+
+void func_00351B38(s32 id) {
     VecUnion position;
     VecUnion attributes;
-    volatile s32 handle;
-    s128 temp_a1;
-    s128 temp_a2;
-    s128 forward;
-    s128 direction;
-    s128 vector;
-    s128 target;
-    s128 key;
-    s128 name;
-    s32 stream;
+    s32 handle;
+    s128 key, name;
     s32 index;
 
     func_003516C8();
-    stream = func_0019F030(arg0);
-    temp_a1 = (s128) 0;
-    temp_a2 = (s128) 0;
-    handle = stream;
-    func_0019F300(stream, temp_a1, temp_a2);
+    handle = func_0019F030(id);
+    func_0019F300(handle, (s128) 0, (s128) 0);
     while (func_0019F340() == 0) {
-        key = func_0019F128(M2C_FIELD((void *)D_00526930, s128 *, 0));
-        if (vec_equal(key, M2C_FIELD((void *)D_00526940, s128 *, 0)) != 0) {
-            position.v = func_0019F128(M2C_FIELD((void *)D_00526950, s128 *, 0));
-            attributes.v = func_0019F128(M2C_FIELD((void *)D_00526960, s128 *, 0));
+        key = value_of(D_00526930[0]);
+        if (is_name(key, D_00526940)) {
+            position.v = value_of(D_00526950[0]);
+            attributes.v = value_of(D_00526960[0]);
             position.f[3] = 10.0f;
-            name = func_0019F128(M2C_FIELD((void *)D_00526970, s128 *, 0));
-            {
-                s128 pos = position.v;
-                s32 candidate = 2;
-                s128 tag;
-                register s128 data __asm__("$7");
-                register s32 alt __asm__("$4");
-                s128 cmp;
-                register s128 value __asm__("$5");
-                __asm__("" : "+r"(pos), "+r"(candidate) : : "memory");
-                tag = M2C_FIELD((void *)D_00526980, s128 *, 0);
-                cmp = pceqb_a0(tag);
-                __asm__("" : "+r"(cmp) : : "$4", "$7");
-                alt = 5;
-                data = attributes.v;
-                __asm__("" : "+r"(alt), "+r"(data), "+r"(cmp));
-                cmp = pceqb_a0(cmp);
-                cmp = pand(cmp, name);
-                tag = pceqw(tag, cmp);
-                {
-                    s64 mask = ~ppach_0b(tag);
-                    __asm__("" : "+r"(mask) : : "$5");
-                    value = name;
-                    __asm__("" : "+r"(value), "+r"(mask));
-                    index = func_003518C8((mask == 0) ? alt : candidate, value, pos, data);
-                }
+            name = value_of(D_00526970[0]);
+            index = func_003518C8(matches(name, D_00526980[0]) ? 5 : 2, name, position.v, attributes.v);
+            if (index >= 0) {
+                func_00351848(index, 3, value_of(D_00526990[0]));
+                func_00351848(index, 4, value_of(D_005269A0[0]));
             }
-            if (index < 0) {
-                continue;
-            }
-            func_00351848(index, 3, func_0019F128(M2C_FIELD((void *)D_00526990, s128 *, 0)));
-            func_00351848(index, 4, func_0019F128(M2C_FIELD((void *)D_005269A0, s128 *, 0)));
-            continue;
-        }
-        if (vec_equal(key, ({ s128 *ptr = (s128 *)D_005269B0; *ptr; })) != 0) {
-            forward = func_0019F128(M2C_FIELD((void *)D_005269C0, s128 *, 0));
-            target = func_0019F128(M2C_FIELD((void *)D_005269D0, s128 *, 0));
-            direction = vec_normalize(vec_sub((s128) 0, forward));
-            func_003519C8(1, func_0019F128(M2C_FIELD((void *)D_005269E0, s128 *, 0)), direction, target);
-            continue;
-        }
-        if (vec_equal(key, ({ s128 *ptr = (s128 *)D_005269F0; *ptr; })) == 0) {
-            continue;
-        }
-        vector = func_0019F128(M2C_FIELD((void *)D_00526A00, s128 *, 0));
-        {
-            s128 prop = func_0019F128(M2C_FIELD((void *)D_00526A10, s128 *, 0));
-            func_003519E0(3, prop, vec_with_w(vector, 1.0f));
+        } else if (is_name(key, D_005269B0)) {
+            s128 forward = value_of(D_005269C0[0]);
+            s128 target = value_of(D_005269D0[0]);
+            s128 direction = vec_normalize(vec_sub((s128) 0, forward));
+
+            func_003519C8(1, value_of(D_005269E0[0]), direction, target);
+        } else if (is_name(key, D_005269F0)) {
+            s128 at = value_of(D_00526A00[0]);
+            s128 way = value_of(D_00526A10[0]);
+
+            func_003519E0(3, way, vec_with_w(at, 1.0f));
         }
     }
     func_0019F408();
     func_0019F088(handle);
-    return;
 }

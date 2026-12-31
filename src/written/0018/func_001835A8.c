@@ -3,7 +3,6 @@
 #include "mmi.h"
 
 #include "vu0.h"
-#include "shape_matrix.h"
 #include "float_minmax.h"
 #include "globals/D_005368D0.h"
 
@@ -51,7 +50,7 @@ void func_001835A8(void) {
     mat_mul((void *) 0x70003210, (void *) 0x70003250, (void *) 0x70003210);
     mat_set_scale((void *) 0x70003250, D_005368D0.center.f[3]);
     SPAD(0x280).v = vec_with_w(vec_add(D_005368D0.pos, vec_with_y((s128) 0, 2.0f * func_001A2C40((f32) (D_00534430 * 4 % 360) * 3.1415926f * 0.0055555553f - 1.5707963f))), 1.0f);
-    shape_multiply(shape.m, (void *) 0x70003250, (void *) 0x70003210);
+    mat_mul(shape.m, (void *) 0x70003250, (void *) 0x70003210);
     shape.model = func_003480D0(D_005368D0.name);
     shape.texture = func_00342F38(D_005368D0.texture);
     shape.unk4C = 7;

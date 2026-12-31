@@ -21,31 +21,24 @@ u32 func_0034A5C8(void);
 GsEntry *func_0034A510(void);
 void func_0034A520(GsEntry *);
 
-#define EMIT_VERTEX(i, slot) { \
-    p[(slot)/2].l[(slot)%2] = q->color[i]; \
-    p[((slot)+1)/2].l[((slot)+1)%2] = ((u64)q->uv[i][1] << 16) | q->uv[i][0]; \
-    top = q->xy[i][1]; \
-    left = q->xy[i][0]; \
-    yy = (u32)(top + 0x7200) << 16; \
-    xx = (u32)(left + 0x7000); \
-    p[((slot)+2)/2].l[((slot)+2)%2] = ((u64)(u16)depth << 32) | yy | xx; \
-}
+/* The colour, the texture place and the place on the screen of one corner. */
+#define VERTEX(i, a, b, c) \
+    a = q->color[i]; \
+    b = ((u64) q->uv[i][1] << 16) | q->uv[i][0]; \
+    y = q->xy[i][1] + 0x7200; \
+    x = q->xy[i][0] + 0x7000; \
+    c = ((u64) (u16) depth << 32) | (y << 16) | x;
 
 void func_00189BE8(Quad *q, u16 z) {
-    /* Matching devices. The vertex and draw cursors reuse v1. The empty
-     * asms retain the second depth mask and schedule the address conversion. */
     GsEntry *p;
     Draw *draw;
     s32 offset;
-    s32 index;
     u64 addr;
-    u32 xx;
-    register u32 yy __asm__("$2");
-    register s32 left __asm__("$5");
-    register s32 top __asm__("$3");
+    u32 x, y, space;
     u32 depth = z;
-    u32 space = func_0034A5C8();
 
+    space = func_0034A5C8();
+    /* Matching device: the depth is masked again at each use. */
     __asm__ volatile("" : "+r"(depth));
     if (space < 0x200) {
         return;
@@ -65,26 +58,23 @@ void func_00189BE8(Quad *q, u16 z) {
     p[4].l[0] = 0xD400000000008001ULL;
     p[4].l[1] = 0x5315315315310ULL;
     p[5].l[0] = q->flags | 0x104;
-    EMIT_VERTEX(0, 11);
-    EMIT_VERTEX(1, 14);
-    EMIT_VERTEX(2, 17);
-    EMIT_VERTEX(3, 20);
+    VERTEX(0, p[5].l[1], p[6].l[0], p[6].l[1])
+    VERTEX(1, p[7].l[0], p[7].l[1], p[8].l[0])
+    VERTEX(2, p[8].l[1], p[9].l[0], p[9].l[1])
+    VERTEX(3, p[10].l[0], p[10].l[1], p[11].l[0])
     p[11].l[1] = 0;
     func_0034A520(p + 12);
 
-    /* Extract the low 28 address bits and reproduce the split zero extension. */
-    index = D_00536338;
-    addr = (u64)(((u32)p << 4) >> 4) << 32;
-    offset = index * 16;
+    addr = (u64) (((u32) p << 4) >> 4) << 32;
+    offset = D_00536338 * 16;
     draw = D_005344E0;
+    /* Matching devices: these two only move the order of the last instructions. */
     __asm__("" : "+r"(offset));
-    draw = (Draw *)((s32)draw + offset);
+    draw = (Draw *) ((s32) draw + offset);
     __asm__("" : "+r"(addr));
     draw->kind = 16;
     draw->depth = depth;
     draw->texture = q->texture;
     draw->addr = addr >> 32;
-    D_00536338 = index + 1;
+    D_00536338++;
 }
-
-#undef EMIT_VERTEX

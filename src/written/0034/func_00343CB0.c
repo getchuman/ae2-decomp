@@ -57,7 +57,7 @@ void func_00343CB0(Player *player) {
             a.f[2] = track->rotation[2];
             b.f[2] = track->rotation[2];
         }
-        radians(&a, &b);
+        radians(a.v, b.v);
         a.v = func_001B2928(a.v);
         b.v = func_001B2928(b.v);
         a.v = func_001B2A78(a.v, b.v, t);

@@ -46,18 +46,17 @@ extern Animation *D_00536720;
 s128 func_001B2928(s128);
 s128 func_001B2A78(s128, s128, f32);
 
-static inline void radians(VecUnion *a, VecUnion *b) {
-    /* Matching device: forward the first result to func_001B2928 in a0. */
-    register s128 first __asm__("$4");
-    __asm__ volatile("qmtc2 %0,$vf3" : : "r"(0.017453291f));
-    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a->v));
-    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b->v));
-    __asm__ volatile("vmulx.xyzw $vf1,$vf1,$vf3x");
-    __asm__ volatile("vmulx.xyzw $vf2,$vf2,$vf3x");
-    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(first));
-    a->v = first;
-    __asm__ volatile("qmfc2 %0,$vf2" : "=r"(b->v));
-}
+/* Degrees to radians, for two vectors at once. A macro on the vectors themselves: through pointers to them the compiler reads the first
+   result back from memory. */
+#define radians(a, b) do { \
+    __asm__ volatile("qmtc2 %0,$vf3" : : "r"(0.017453291f)); \
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a)); \
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b)); \
+    __asm__ volatile("vmulx.xyzw $vf1,$vf1,$vf3x"); \
+    __asm__ volatile("vmulx.xyzw $vf2,$vf2,$vf3x"); \
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(a)); \
+    __asm__ volatile("qmfc2 %0,$vf2" : "=r"(b)); \
+} while (0)
 
 static inline void blend_translation(VecUnion *a, VecUnion *b, f32 u, f32 t) {
     __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a->v));

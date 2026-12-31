@@ -9,36 +9,31 @@ s32 func_003422F8(s32, s32);
 
 extern f32 D_00535EE0[];
 
+/* Runs the animation in steps of 0.1 and keeps the time at which the point func_00200518 returns is
+   nearest to the mark; at the end that time is also stored as a part of the whole length. */
 void func_00341D78(s32 arg0, s32 arg1) {
-    /* Keep the step and nearest sample in f21 and f22. The unclamped ratio
-       is written before the final clamped value in the original. */
-    f32 sp0_x;
-    register f32 temp_f0 __asm__("$f21");
-    f32 var_f20;
-    register f32 var_f22 __asm__("$f22");
-    f32 var_f23;
-    s32 temp_v0;
-    s32 loc_7;
-    var_f20 = 0.0f;
-    var_f23 = D_00535EE0[0];
-    var_f22 = 0.0f;
-    temp_v0 = func_003422F8(arg1, M2C_FIELD(arg1, s32 *, 0x4A8));
-    if (temp_v0 != 0) {
-        temp_f0 = 0.1f;
+    /* Matching device: without the tied register the compiler gives $f21 to this variable, not to the step. */
+    register f32 nearest __asm__("$f23");
+    f32 distance, time, best;
+    s32 mark;
+
+    time = 0.0f;
+    nearest = D_00535EE0[0];
+    best = 0.0f;
+    mark = func_003422F8(arg1, M2C_FIELD(arg1, s32 *, 0x4A8));
+    if (mark != 0) {
         func_00200470(M2C_FIELD(arg1, s32 *, 0xBC), 0.0f);
         do {
-            sp0_x = vec_x(vec_distance(func_00200518(M2C_FIELD(arg1, s32 *, 0xBC)), M2C_FIELD(temp_v0, s128 *, 0x10)));
-            if (sp0_x < var_f23) {
-                var_f23 = sp0_x;
-                var_f22 = var_f20;
+            distance = vec_x(vec_distance(func_00200518(M2C_FIELD(arg1, s32 *, 0xBC)), M2C_FIELD(mark, s128 *, 0x10)));
+            if (distance < nearest) {
+                nearest = distance;
+                best = time;
             }
-            var_f20 += temp_f0;
-            loc_7 = M2C_FIELD(arg1, s32 *, 0xBC);
-        } while (func_00200330(loc_7, temp_f0) == 0);
-        M2C_FIELD(arg1, f32 *, 0x3D0) = var_f20;
-        M2C_FIELD(arg1, f32 *, 0x3D8) = var_f22;
-        temp_f0 = var_f22 / var_f20;
-        M2C_FIELD(arg1, volatile f32 *, 0x3E0) = temp_f0;
-        M2C_FIELD(arg1, f32 *, 0x3E0) = float_clamp(temp_f0, 0.0f, 1.0f);
+            time += 0.1f;
+        } while (func_00200330(M2C_FIELD(arg1, s32 *, 0xBC), 0.1f) == 0);
+        M2C_FIELD(arg1, f32 *, 0x3D0) = time;
+        M2C_FIELD(arg1, f32 *, 0x3D8) = best;
+        M2C_FIELD(arg1, f32 *, 0x3E0) = best / time;
+        M2C_FIELD(arg1, f32 *, 0x3E0) = float_clamp(M2C_FIELD(arg1, f32 *, 0x3E0), 0.0f, 1.0f);
     }
 }

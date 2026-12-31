@@ -4,7 +4,7 @@
 s32 func_001BD358(s32, f32);
 extern M2C_UNK D_003E0BC0[];
 
-s32 func_001BD3D0(s32 arg0, s32 arg1, f32 fparg0) {
+s32 func_001BD3D0(s32 arg0, f32 fparg0, s32 arg1) {
     f32 temp_f20;
     s32 temp_v0;
     s32 temp_v1;

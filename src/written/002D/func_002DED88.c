@@ -1,103 +1,55 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "direction.h"
 #include "mmi.h"
 #include "vu0.h"
 
 f32 func_001A2C40(f32);
-f32 func_001A2D50(f32);
 s128 func_001C9B90(s128, s128, s128);
 
-s32 func_002DED88(s128 arg0, s128 arg1, s128 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 fparg1) {
-    f32 dots[2];
-    /* Matching device: pin scalar and vector temporaries to the retail registers. */
-    f32 zero;
-    register s128 d __asm__("$4");
-    VecUnion dot_end;
-    VecUnion dot_start;
-    VecUnion magnitude;
-    VecUnion side;
-    register f32 length __asm__("$f0");
-    f32 offset_x;
-    f32 angle;
-    f32 pos_x;
-    f32 delta_z;
-    f32 opposite;
-    f32 distance;
-    f32 half_pi;
-    f32 next_x;
-    register f32 delta_x __asm__("$f21");
-    f32 pos_z;
-    f32 heading;
-    f32 turn;
-    s128 delta;
-    s128 segment;
-    s128 to_start;
+/* Finds two points on the way around the line from..to for something at pos that is closer to it than radius. Returns whether there
+   are any. The names are guesses. */
+s32 func_002DED88(s128 pos, s128 from, s128 to, VecUnion *first, VecUnion *second, f32 radius, f32 margin) {
+    f32 ends[2];
+    f32 length, t;
+    s128 v, a, b;
 
-    segment = vec_sub(arg2, arg1);
-    d = vec_sub(arg2, arg0);
-    to_start = vec_sub(arg1, arg0);
-    dot_end.v = vec_dot(d, segment);
-    dots[0] = dot_end.f[0];
-    dot_start.v = vec_dot(to_start, segment);
-    zero = 0.0f;
+    v = vec_sub(to, from);
+    a = vec_sub(to, pos);
+    b = vec_sub(from, pos);
+    ends[0] = vec_x(vec_dot(a, v));
+    ends[1] = vec_x(vec_dot(b, v));
+    if ((ends[0] <= 0.0f && ends[1] > 0.0f) || (ends[0] > 0.0f && ends[1] <= 0.0f)) {
+        v = func_001C9B90(from, to, pos);
+        a = vec_sub(pos, v);
+        length = vec_x(vec_length(a));
+        if (length < radius) {
+            f32 distance, turn, angle, back, x, z;
 
-    dots[1] = dot_start.f[0];
-    if (!(dots[0] <= zero) || !(dot_start.f[0] > zero)) {
-        if ((dots[0] > zero) && (dot_start.f[0] <= zero)) {
-            goto project;
-        }
-        return 0;
-    } else {
-    project:
-        segment = func_001C9B90(arg1, arg2, arg0);
-        delta = vec_sub(arg0, segment);
-        magnitude.v = vec_length(delta);
-        length = magnitude.f[0];
-
-        if (length < fparg0) {
-            register s128 cross __asm__("$3");
-            cross = vec_sub(arg0, arg1);
-            cross = vec_cross(cross, vec_axis_y());
-            /* Preserve the cross product and length registers across the VU dot product. */
-            __asm__ volatile("" : "+r"(cross));
-            __asm__ volatile("" : : "f"(length));
-            side.v = vec_dot(delta, cross);
-            heading = 1.5707963f;
-            dots[0] = side.f[0];
-            turn = heading - ((length / fparg0) * heading);
-            if (side.f[0] > 0.0f) {
+            b = vec_sub(pos, from);
+            b = vec_cross(b, vec_axis_y());
+            t = vec_x(vec_dot(a, b));
+            ends[0] = t;
+            turn = 1.5707963f - length / radius * 1.5707963f;
+            if (t > 0.0f) {
                 turn = -turn;
             }
-            delta_x = low_float(delta);
-            delta_z = low_float(pcpyud_a0(delta));
-            if (delta_x == 0.0f) {
-                if (delta_z < 0.0f) {
-                    heading = -1.5707963f;
-                }
-            } else {
-                heading = func_001A2D50(delta_z / delta_x);
-                if (delta_x < 0.0f) {
-                    if (delta_z < 0.0f) {
-                        heading += -3.1415926f;
-                    } else {
-                        heading += 3.1415926f;
-                    }
-                }
-            }
-            distance = fparg0 + fparg1;
-            half_pi = 1.5707963f;
-            pos_x = low_float(arg0);
-            angle = heading + 3.1415926f + turn;
-            opposite = angle + 3.1415926f;
-            offset_x = distance * func_001A2C40(angle);
-            M2C_FIELD(arg3, f32 *, 4) = low_float(prot3w(segment));
-            pos_z = low_float(pcpyud_a0(arg0));
-            M2C_FIELD(arg3, f32 *, 0) = (f32) (pos_x + offset_x);
-            M2C_FIELD(arg3, f32 *, 8) = (f32) (pos_z + (distance * func_001A2C40(angle - half_pi)));
-            next_x = M2C_FIELD(arg3, f32 *, 0) + (distance * func_001A2C40(opposite));
-            M2C_FIELD(arg4, f32 *, 4) = low_float(prot3w(arg0));
-            M2C_FIELD(arg4, f32 *, 0) = next_x;
-            M2C_FIELD(arg4, f32 *, 8) = (f32) (M2C_FIELD(arg3, f32 *, 8) + (distance * func_001A2C40(opposite - half_pi)));
+            angle = direction(low_float(a), low_float(pcpyud_a0(a)));
+            distance = radius + margin;
+            angle = angle + 3.1415926f + turn;
+            back = angle + 3.1415926f;
+
+            x = low_float(pos);
+            x += distance * func_001A2C40(angle);
+            t = low_float(prot3w(v));
+            first->f[1] = t;
+            z = low_float(pcpyud_a0(pos));
+            first->f[0] = x;
+            z += distance * func_001A2C40(angle - 1.5707963f);
+            first->f[2] = z;
+
+            second->f[0] = first->f[0] + distance * func_001A2C40(back);
+            second->f[1] = low_float(prot3w(pos));
+            second->f[2] = first->f[2] + distance * func_001A2C40(back - 1.5707963f);
             return 1;
         }
     }

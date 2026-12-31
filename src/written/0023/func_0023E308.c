@@ -36,7 +36,7 @@ void func_0023B150(s32);
 void func_0023D960(s32);
 
 s32 func_0023E308(Handle a, s128 arg1, s32 arg2, s128 arg3) {
-    /* The state tests use v0. In case 9 the empty constraints reserve a0
+    /* Matching devices: the state tests use v0. In case 9 the empty constraints reserve a0
        across the test for the branch-likely delay slot and keep the call
        arguments in order. The reserved value never enters game logic. */
     switch (func_0024B140((s32) &a, (s32) D_0048C620, arg1, arg2, 6)) {

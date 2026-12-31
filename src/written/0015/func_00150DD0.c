@@ -5,10 +5,19 @@
 
 s128 func_0013E678(s32);
 s128 func_0013E6B0(s32);
-void func_0013E748(s32, s128);
+s32 func_0013E748(s32, s128);
 void func_0013E848(s32, s128);
 s128 func_0017CB68(s128, s128, s128, f32);
-#include "mirror_velocity.h"
+
+/* v with another x */
+static inline s128 with_x2(s128 v, f32 x) {
+    s128 low, high;
+    __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
+    low = prot3w(low);
+    high = pcpyud(v, v);
+    __asm__("pcpyld %0,%1,%2" : "=r"(low) : "r"(high), "r"(low));
+    return low;
+}
 
 void func_00150DD0(s32 arg0) {
     f32 x = low_float(func_0013E678(arg0));
@@ -19,7 +28,7 @@ void func_00150DD0(s32 arg0) {
     }
     func_0013E748(arg0, vec_scale(M2C_FIELD(arg0, s128 *, 0x830), M2C_FIELD(arg0, f32 *, 0x73C)));
     {
-        s128 dir = vec_normalize(vec_with_y(scale_velocity(M2C_FIELD(arg0, s128 *, 0x830)), 3.0f));
+        s128 dir = vec_normalize(vec_with_y(vec_scale(M2C_FIELD(arg0, s128 *, 0x830), -1.0f), 3.0f));
 
         func_0013E848(arg0, func_0017CB68(func_0013E6B0(arg0), vec_with_y((s128) 0, 1.0f), dir, 6.2831851f));
     }

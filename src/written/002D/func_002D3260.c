@@ -28,7 +28,7 @@ extern M2C_UNK D_005204F0[];
 extern M2C_UNK D_00520500[];
 
 s32 func_002D3260(s32 arg0) {
-    /* Named registers, ordered lookup and split vector packing preserve retail scheduling. */
+    /* Matching device: x in f20 and origin_x in f21, not the other way round. */
     register f32 x __asm__("$f20");
     f32 origin_x;
     f32 y;
@@ -41,7 +41,6 @@ s32 func_002D3260(s32 arg0) {
     void *menu;
     s32 selected;
     s32 first, second;
-    register s32 cancel __asm__("$3");
 
     object = arg0;
     half = ppacw(0.5f, 0.5f);
@@ -56,7 +55,7 @@ s32 func_002D3260(s32 arg0) {
     temp_v1 = M2C_FIELD(object, u32 *, 0x73C);
     switch (temp_v1) {
     case 0:
-        first = M2C_FIELD(object, volatile s32 *, 0x3F0);
+        first = M2C_FIELD(object, s32 *, 0x3F0);
         second = M2C_FIELD(menu, s32 *, 0x10);
         func_001942D8((x = origin_x + x), y, func_003022D0(first, second), 0, 7, 0, 9, 0);
         func_00194948(func_003022D0(M2C_FIELD(object, s32 *, 0x3F0), M2C_FIELD(menu, s32 *, 0x10)), 0x67);
@@ -91,42 +90,38 @@ s32 func_002D3260(s32 arg0) {
             M2C_FIELD(object, u32 *, 0x73C) = 2U;
             M2C_FIELD(menu, s32 *, 0x14) = 1;
         }
-    pending:
-    default:
-        goto out;
+        break;
     case 2:
         func_00302F18(object);
         if (func_00249F10((s32) menu) != 0) {
             func_00238590(menu);
         }
         M2C_FIELD(object, u32 *, 0x73C) = 3U;
-        goto pending;
+        break;
     case 3:
         func_003028E8(object);
-        if (func_00302F38(object) != 0) {
-            cancel = M2C_FIELD(menu, s32 *, 0x14);
-            if (cancel == 0) {
-                M2C_FIELD(object, u32 *, 0x73C) = 4U;
-                goto pending;
-            }
+        if (func_00302F38(object) == 0) {
+            break;
+        }
+        if (M2C_FIELD(menu, s32 *, 0x14) != 0) {
             return 1;
         }
-        goto out;
+        M2C_FIELD(object, u32 *, 0x73C) = 4U;
+        break;
     case 4:
         func_001C9D38(0xA, 0x46, (s128) 0);
         M2C_FIELD(object, s32 *, 0x980) = 1;
         func_0032F078((void *) (object + 0x3C0));
         M2C_FIELD(object, u32 *, 0x73C) = 5U;
-        goto pending;
+        break;
     case 5:
         if (func_001C9FC0() != 0) {
             M2C_FIELD(object, u32 *, 0x73C) = 6U;
         }
-        goto pending;
+        break;
     case 6:
         M2C_FIELD(object, s32 *, 0x984) = (s32) M2C_FIELD(menu, s32 *, 0x10);
         return 1;
     }
-out:
     return 0;
 }

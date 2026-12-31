@@ -80,35 +80,25 @@ extern s128 D_004F5A30;
 extern s128 D_004F5A40;
 extern s128 D_004F5A50;
 
-/* Like vec_with_word_z, with a separate upper-half read for each vector.
- * The scalar word stays in a general-purpose register. */
-static inline s128 with_unit_z(s128 v, s32 z) {
-    s128 high;
-    __asm__ volatile("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
-    __asm__("pextlw %0,%2,%1" : "=r"(high) : "r"(high), "r"(z));
-    high = prot3w(high);
-    return pcpyld(high, v);
-}
-
 typedef struct {
     s64 data[8];
 } Params;
 
+/* Three of the four tables are cleared here. */
+typedef struct {
+    u8 p0[0x11D8];
+    s32 a[24];
+    s32 b[24];
+    s32 c[24];
+    s32 d[24];
+} Slots;
+
 s128 func_00171BC0(s32 arg, s128 unused) {
     s128 pair[2];
-    s128 entry;
-    /* Matching devices. Keep the two packed arguments and the array cursor
-     * in their original registers. The empty constraints and volatile stores
-     * preserve the order of the IDs, call setup and counter initialization. */
-    register s32 task __asm__("$5");
-    s128 asset;
     s32 state = func_001DA910(arg, 0x1700);
     Params *params = (Params *)low_word(script_arg_of(D_003B2140[0], 0));
-    register s32 *owner __asm__("$12");
-    s32 handle, i, p, q;
-    s128 *second;
+    s32 handle, i;
     s128 model;
-    s128 zero;
 
     if (params) {
         M2C_FIELD(state, Params *, 0xA20) = *params;
@@ -181,61 +171,38 @@ s128 func_00171BC0(s32 arg, s128 unused) {
         M2C_FIELD(state, s128 *, 0x8E0) = D_004F5A40;
     }
 
-    owner = M2C_FIELD(state, s32 **, 0xA20);
-    __asm__ volatile("" : : "r"(owner));
-    {
-        register s32 id9C8 __asm__("$4");
-        register s32 id9CC __asm__("$7");
-        register s32 id9D0 __asm__("$8");
-        id9C8 = 0x2644;
-        id9CC = 0x27E9;
-        id9D0 = 0x63;
-        M2C_FIELD(state, volatile s32 *, 0x9BC) = 0x27F3;
-        __asm__("" : "+r"(model) : : "$5");
-        M2C_FIELD(state, volatile s32 *, 0x9C4) = 0x61;
-        M2C_FIELD(state, volatile s32 *, 0x97C) = 0x27A1;
-        M2C_FIELD(state, volatile s32 *, 0xA04) = 0x2645;
-        M2C_FIELD(state, volatile s32 *, 0x9E4) = 0x2647;
-        M2C_FIELD(state, s32 *, 0x9C8) = id9C8;
-        M2C_FIELD(state, s32 *, 0x9CC) = id9CC;
-        M2C_FIELD(state, volatile s32 *, 0x9D0) = id9D0;
-        asset = model;
-        task = arg;
-    }
-    entry = M2C_FIELD(state, s128 *, 0x7B0);
-
-    __asm__("" : "+r"(task));
-    i = 23;
-    zero = 0;
-    __asm__("" : "+r"(zero) : "r"(i));
-    func_0013E238(state, task, asset, entry, *owner);
-    func_0013E850(state, with_unit_z(zero, 0x3F800000));
-    func_0013E848(state, with_unit_z(zero, 0x3F800000));
+    M2C_FIELD(state, s32 *, 0x9BC) = 0x27F3;
+    M2C_FIELD(state, s32 *, 0x9C4) = 0x61;
+    M2C_FIELD(state, s32 *, 0x9C8) = 0x2644;
+    M2C_FIELD(state, s32 *, 0x9CC) = 0x27E9;
+    M2C_FIELD(state, s32 *, 0x9D0) = 0x63;
+    M2C_FIELD(state, s32 *, 0x97C) = 0x27A1;
+    M2C_FIELD(state, s32 *, 0xA04) = 0x2645;
+    M2C_FIELD(state, s32 *, 0x9E4) = 0x2647;
+    func_0013E238(state, arg, model, M2C_FIELD(state, s128 *, 0x7B0), (s32) *M2C_FIELD(state, void ***, 0xA20));
+    func_0013E850(state, vec_with_z_in_high((s128) 0, 1.0f));
+    func_0013E848(state, vec_with_z_in_high((s128) 0, 1.0f));
     func_0013E860(state, 30.0f);
     func_0013E858(state, 1.5f);
     func_0013EF50(state, D_004F5A50);
     M2C_FIELD(state, s32 *, 0xA60) = 0;
-    M2C_FIELD(state, volatile s32 *, 0x11A0) = 0;
+    M2C_FIELD(state, s32 *, 0x11A0) = 0;
     M2C_FIELD(state, s32 *, 0x11A4) = 0;
-    M2C_FIELD(state, volatile s128 *, 0x11B0) = zero;
+    M2C_FIELD(state, s128 *, 0x11B0) = (s128) 0;
     M2C_FIELD(state, s32 *, 0x11D4) = 0;
-    for (; i >= 0; i--) {
-        p = state + 0x12F8 + (23 - i) * 4;
-        M2C_FIELD(p, s32 *, -0x120) = 0;
-        M2C_FIELD(p, s32 *, -0xC0) = 0;
-        M2C_FIELD(p, s32 *, 0) = 0;
+    for (i = 0; i < 24; i++) {
+        ((Slots *) state)->a[i] = 0;
+        ((Slots *) state)->b[i] = 0;
+        ((Slots *) state)->d[i] = 0;
     }
     func_0017CA68(state + 0x730, 0);
-    func_0013E238(state + 0xA70, 0, 0, 0, *M2C_FIELD(state, s32 **, 0xA20));
-    q = state + 0x1480;
-    p = state + 0x1360;
-    second = pair + 1;
-    for (i = 1; i >= 0; i--, p += 0x90, q += 0x140) {
+    func_0013E238(state + 0xA70, 0, 0, 0, (s32) *M2C_FIELD(state, void ***, 0xA20));
+    for (i = 0; i < 2; i++) {
         s128 pos = func_0013E678(state);
         pair[0] = M2C_FIELD(state, s128 *, 0x780);
         pair[1] = M2C_FIELD(state, s128 *, 0x790);
-        func_00180080(p, pos, pair, second, 20, q);
-        func_00180120(p, 0, 0, -1, 0, 1.0f, 0.0f, M2C_FIELD(state, f32 *, 0x7A0));
+        func_00180080(state + 0x1360 + i * 0x90, pos, &pair[0], &pair[1], 20, state + 0x1480 + i * 0x140);
+        func_00180120(state + 0x1360 + i * 0x90, 0, 0, -1, 0, 1.0f, 0.0f, M2C_FIELD(state, f32 *, 0x7A0));
     }
     return 0;
 }

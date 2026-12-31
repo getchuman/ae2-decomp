@@ -6,7 +6,7 @@ s128 func_0017C378(s128, s128);
 s128 func_001383B8(s32);
 s128 func_00142B30(s32);
 s128 func_00142B48(s32, s32);
-void func_00139938(s32, s128, s128, s32, f32);
+void func_00139938(s32, s128, s128, f32, s32);
 s32 func_00139998(s32);
 f32 func_00138500(s32, s128);
 
@@ -25,7 +25,7 @@ s32 func_00142EB8(s32 arg0) {
             to = func_00142B30(M2C_FIELD(arg0, s32 *, 0x3F0));
             from = func_00142B48(M2C_FIELD(arg0, s32 *, 0x3F0), M2C_FIELD(arg0, s32 *, 0x3D0));
         }
-        func_00139938(o, to, from, 1, M2C_FIELD(arg0, f32 *, 0x3F4));
+        func_00139938(o, to, from, M2C_FIELD(arg0, f32 *, 0x3F4), 1);
         M2C_FIELD(arg0, s32 *, 0x3C8)++;
         func_00142EB8(arg0);
         break;

@@ -1,117 +1,112 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 
-typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x44];
+    f32 unk44, unk48, unk4C;
+    u8 unk50[4];
+    s32 unk54;
+    u8 unk58[4];
+    f32 unk5C, unk60;
+    u8 unk64[0x18];
+    s32 unk7C;
+    u8 unk80[8];
+    s32 flags;
+    u8 unk8C[0x5C];
+    s32 unkE8;
+} Body;
+typedef struct {
+    u8 unk0[0x84];
+    Body *body;
+    u8 unk88[0x10];
+    f32 unk98;
+    u8 unk9C[0x10];
+    f32 radius;
+    u8 unkB0[8];
+    s32 flags;
+    u8 unkBC[0xC4];
+    s128 ahead;
+    s128 speed;
+    VecUnion pos;
+    s128 goal;
+    u8 unk1C0[0x20];
+    f32 length;
+    f32 unk1E4;
+} Ball;
+typedef struct {
+    u8 unk0[0x34];
+    s32 unk34;
+    u8 unk38[8];
+    s32 unk40;
+} Stage;
 
 s128 func_001C9B90(s128, s128, s128);
-s32 func_001D38E8(s128, s128, s32, s32, s32, s32);
+s32 func_001D38E8(s128, s128, s128 *, s128 *, s32, s32);
 s32 func_00281290(s128, s128);
-void func_002DE148(s32, s32, s32, s32, s32);
+void func_002DE148(Ball *, s32, s32, s128 *, s128 *);
 void func_002F9FF0(s32);
 
-extern void *D_004D9EC8[];
-extern M2C_UNK D_005209F0[];
-extern M2C_UNK D_00520A00[];
-extern void *D_00535C38;
+extern Ball *D_004D9EC8[];
+extern s128 D_005209F0[];
+extern s128 D_00520A00[];
+extern Stage *D_00535C38;
 
-void func_002DC670(s32 arg0) {
-    VecUnion sp0;
-    VecUnion sp10;
-    VecUnion sp20;
-    VecUnion sp30;
-    VecUnion sp40;
-    s128 sp50;
-    s128 sp60;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 var_f1;
-    s128 temp_v0;
-    s128 temp_v0_2;
-    s128 temp_v0_5;
-    /* Matching device: preserve the scaled normal, length, and segment index registers. */
-    register s128 scaledNormal __asm__("$3");
-    s128 pos;
-    s128 delta;
-    f32 speed;
-    s32 segment;
-    void *body;
-    void *target;
-    temp_f20 = 0.01f;
-    for (segment = 0; segment < 0xA; segment++) {
-        func_002DE148(arg0, segment, 0xA, (s32) &sp10.v, (s32) &sp20.v);
-        if (func_001D38E8(sp10.v, sp20.v, (s32) &sp50, (s32) &sp60, 0x9200, 0) != 2) {
-            goto block_16;
+/* Looks for a hit on the way of the ball in ten steps, and lets it bounce. */
+void func_002DC670(Ball *ball) {
+    VecUnion way, from, to;
+    VecUnion length;
+    VecUnion size;
+    s128 hit;
+    s128 normal;
+    s32 i;
+
+    for (i = 0; i < 10; i++) {
+        func_002DE148(ball, i, 10, &from.v, &to.v);
+        if (func_001D38E8(from.v, to.v, &hit, &normal, 0x9200, 0) == 2) {
+            f32 limit;
+
+            ball->body->unk54 = -1;
+            ball->body->unk7C = 0;
+            ball->body->unkE8 = 0;
+            limit = ball->radius + 0.05f;
+            if (D_00535C38->unk40 == 4) {
+                limit = ball->radius + 0.1f;
+            }
+            if (limit < ball->pos.f[1] && D_00535C38->unk34 < 0) {
+                func_00281290(D_005209F0[0], ball->pos.v);
+                if (ball->length >= 2.0f) {
+                    func_00281290(D_00520A00[0], ball->pos.v);
+                }
+                func_002F9FF0(3);
+            }
+            if (ball->flags & 0x80) {
+                ball->length = 0.0f;
+            }
+            ball->body->unk5C = ball->length * ball->body->unk44 * 0.01f;
+            ball->unk98 = ball->unk98 - (ball->body->unk48 + ball->body->unk4C * ball->body->unk60 * 0.01f);
+            if (ball->unk98 < 0.0f) {
+                ball->unk98 = 0.0f;
+            }
+            ball->body->unk60 = 0.0f;
+            way.v = vec_scale(normal, ball->radius);
+            to.v = vec_add(hit, way.v);
+            ball->speed = vec_sub(to.v, ball->pos.v);
+            length.v = vec_length(ball->speed);
+            ball->length = length.f[0];
+            ball->goal = vec_add(ball->pos.v, ball->speed);
+            way.v = vec_add(hit, normal);
+            way.v = func_001C9B90(hit, way.v, from.v);
+            way.v = vec_add(way.v, vec_sub(way.v, from.v));
+            way.v = vec_sub(way.v, hit);
+            size.v = vec_length(way.v);
+            if (size.f[0] != 0.0f) {
+                ball->ahead = vec_normalize(way.v);
+            }
+            ball->unk1E4 = 0.0f;
+            D_004D9EC8[0]->body->flags &= ~0x10;
+            return;
         }
-        body = M2C_MEMBER(arg0, void **, 0x84);
-        M2C_MEMBER(body, s32 *, 0x54) = -1;
-        M2C_MEMBER(body, s32 *, 0x7C) = 0;
-        M2C_MEMBER(body, s32 *, 0xE8) = 0;
-        temp_f2 = M2C_MEMBER(arg0, f32 *, 0xAC);
-        var_f1 = temp_f2 + 0.05f;
-        if (M2C_MEMBER(D_00535C38, s32 *, 0x40) != 4) {
-            goto block_4;
-        }
-        var_f1 = temp_f2 + 0.1f;
-    block_4:
-        if (!(var_f1 < M2C_MEMBER(arg0, f32 *, 0x1A4))) {
-            goto block_9;
-        }
-        if (M2C_MEMBER(D_00535C38, s32 *, 0x34) >= 0) {
-            goto block_9;
-        }
-        func_00281290(M2C_MEMBER((void *)D_005209F0, s128 *, 0), M2C_MEMBER(arg0, s128 *, 0x1A0));
-        if (!(M2C_MEMBER(arg0, f32 *, 0x1E0) >= 2.0f)) {
-            goto block_8;
-        }
-        func_00281290(M2C_MEMBER((void *)D_00520A00, s128 *, 0), M2C_MEMBER(arg0, s128 *, 0x1A0));
-    block_8:
-        func_002F9FF0(3);
-    block_9:
-        if (!(M2C_MEMBER(arg0, s32 *, 0xB8) & 0x80)) {
-            goto block_11;
-        }
-        M2C_MEMBER(arg0, f32 *, 0x1E0) = 0.0f;
-    block_11:
-        M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x84), f32 *, 0x5C) = (f32) (M2C_MEMBER(arg0, f32 *, 0x1E0) * M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x84), f32 *, 0x44) * temp_f20);
-        temp_f0 = M2C_MEMBER(arg0, f32 *, 0x98) - (M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x84), f32 *, 0x48) + (M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x84), f32 *, 0x4C) * M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x84), f32 *, 0x60) * temp_f20));
-        M2C_MEMBER(arg0, f32 *, 0x98) = temp_f0;
-        if (!(temp_f0 < 0.0f)) {
-            goto block_13;
-        }
-        M2C_MEMBER(arg0, f32 *, 0x98) = 0.0f;
-    block_13:
-        M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x84), f32 *, 0x60) = 0.0f;
-        scaledNormal = vec_scale(sp60, M2C_MEMBER(arg0, f32 *, 0xAC));
-        sp0.v = scaledNormal;
-        temp_v0 = vec_add(sp50, scaledNormal);
-        sp20.v = temp_v0;
-        temp_v0_2 = vec_sub(temp_v0, M2C_FIELD(arg0, s128 *, 0x1A0));
-        M2C_FIELD(arg0, s128 *, 0x190) = temp_v0_2;
-        sp30.v = vec_length(temp_v0_2);
-        speed = sp30.f[0];
-        pos = M2C_FIELD(arg0, s128 *, 0x1A0);
-        delta = M2C_FIELD(arg0, s128 *, 0x190);
-        /* Preserve the vector reload before the length store. */
-        __asm__ volatile("" : : "r"(delta));
-        M2C_FIELD(arg0, f32 *, 0x1E0) = speed;
-        M2C_FIELD(arg0, s128 *, 0x1B0) = vec_add(pos, delta);
-        sp0.v = vec_add(sp50, sp60);
-        sp0.v = func_001C9B90(sp50, sp0.v, sp10.v);
-        temp_v0_5 = vec_add(sp0.v, vec_sub(sp0.v, sp10.v));
-        sp0.v = temp_v0_5;
-        sp0.v = vec_sub(temp_v0_5, sp50);
-        sp40.v = vec_length(sp0.v);
-        if (sp40.f[0] != 0.0f) {
-            M2C_FIELD(arg0, s128 *, 0x180) = vec_normalize(sp0.v);
-        }
-        M2C_MEMBER(arg0, E32 *, 0x1E4) = 0;
-        target = M2C_MEMBER(D_004D9EC8[0], void **, 0x84);
-        M2C_MEMBER(target, s32 *, 0x88) = (s32) (M2C_MEMBER(target, s32 *, 0x88) & ~0x10);
-        return;
-    block_16:
     }
-    return;
 }

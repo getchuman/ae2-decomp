@@ -7,7 +7,7 @@
 s128 func_001383B8(s32);
 f32 func_00138500(s32, s128);
 f32 func_00138518(s32);
-void func_00139938(s32, s128, s128, s32, f32);
+void func_00139938(s32, s128, s128, f32, s32);
 s32 func_00139998(s32);
 s128 func_0017C3B0(s128, s128);
 f32 func_0017C5F8(s128, s128);
@@ -68,7 +68,7 @@ void func_00178EA8(s32 state) {
         attempt += 1;
     }
     if (!func_00139998(actor) && func_00138500(actor, candidate) >= 5.0f) {
-        func_00139938(actor, candidate, heading, 1, M2C_FIELD(state, f32 *, 0xCC));
+        func_00139938(actor, candidate, heading, M2C_FIELD(state, f32 *, 0xCC), 1);
         M2C_FIELD(state, s128 *, 0x550) = func_001383B8(actor);
     }
     if (func_00138518(actor) < 40.0f) {

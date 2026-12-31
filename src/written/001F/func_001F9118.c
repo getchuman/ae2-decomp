@@ -1,14 +1,38 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-#include "vu0_step.h"
+#include "vu0.h"
 
-void func_001923B0(s32, s128);
-void func_001923C0(s32, s128);
+/* The names are guesses. */
+typedef struct Trail Trail;
+typedef struct {
+    u8 unk0[0x60];
+    f32 bounce;
+    u8 unk64[0x4C];
+    s128 effect;
+    u8 unkC0[0x30];
+    s128 sound;
+} Params;
+typedef struct {
+    Params *params;
+    u8 unk4[0x1C];
+    s32 life, unk24;
+    u8 unk28[8];
+    s128 pos, old, speed, dir, gain;
+    s128 turn[4];
+    s128 spin[4];
+    u8 unk100[0x48];
+    f32 frame;
+    u8 unk14C[0xF4];
+    s32 frames;
+    Trail *trail;
+} Shot;
+
+void func_001923B0(Trail *, s128);
+void func_001923C0(Trail *, s128);
 s32 func_001B7A88(s32, s128, f32);
 s32 func_001B7E98(s128);
 s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
-void func_001F8C58(s32);
+void func_001F8C58(Shot *);
 s32 func_002812C0(s128, s128, s128, f32);
 
 static inline void effect(s128 dir, s128 at, s128 name) {
@@ -17,53 +41,54 @@ static inline void effect(s128 dir, s128 at, s128 name) {
     }
 }
 
-s32 func_001F9118(s32 arg0, s32 obj) {
-    s128 point;
-    s128 normal;
-    s128 at;
-    s32 result;
-    s32 id;
-    s32 kind = M2C_FIELD(obj, s32 *, 0);
+static inline void sound(s128 at, s128 name) {
+    s32 id = func_001B7E98(name);
 
-    if (--M2C_FIELD(obj, s32 *, 0x20) < 0) {
+    if (id >= 0) {
+        func_001B7A88(id, at, 1.0f);
+    }
+}
+
+static inline void show_hit(Shot *shot, Params *params, s128 dir) {
+    effect(dir, shot->pos, params->effect);
+    sound(shot->pos, params->sound);
+}
+
+s32 func_001F9118(void *unused, Shot *shot) {
+    s128 point, normal;
+    s32 result;
+    Params *params = shot->params;
+
+    if (--shot->life < 0) {
         return 1;
     }
-    M2C_FIELD(obj, s128 *, 0x40) = M2C_FIELD(obj, s128 *, 0x30);
-    M2C_FIELD(obj, s128 *, 0x30) = vec_add(M2C_FIELD(obj, s128 *, 0x30), M2C_FIELD(obj, s128 *, 0x50));
-    M2C_FIELD(obj, s128 *, 0x50) = vec_add(M2C_FIELD(obj, s128 *, 0x50), M2C_FIELD(obj, s128 *, 0x70));
-    M2C_FIELD(obj, s128 *, 0x60) = vec_normalize(M2C_FIELD(obj, s128 *, 0x50));
-    result = func_001D3CE0(M2C_FIELD(obj, s128 *, 0x40), M2C_FIELD(obj, s128 *, 0x30), &point, &normal, 3, 0);
+    shot->old = shot->pos;
+    shot->pos = vec_add(shot->pos, shot->speed);
+    shot->speed = vec_add(shot->speed, shot->gain);
+    shot->dir = vec_normalize(shot->speed);
+    result = func_001D3CE0(shot->old, shot->pos, &point, &normal, 3, 0);
     if (result == 2) {
-        f32 scale = -2.0f * vec_x(vec_dot(normal, M2C_FIELD(obj, s128 *, 0x50)));
-        s128 direction = normal;
-        M2C_FIELD(obj, s128 *, 0x50) = vec_add(M2C_FIELD(obj, s128 *, 0x50), vec_scale(direction, scale));
-        M2C_FIELD(obj, s128 *, 0x50) = vec_scale(M2C_FIELD(obj, s128 *, 0x50), M2C_FIELD(kind, f32 *, 0x60));
-        M2C_FIELD(obj, s32 *, 0x24) = 0;
-        if (vec_x(vec_length(M2C_FIELD(obj, s128 *, 0x50))) < 0.5f) {
-            M2C_FIELD(obj, s32 *, 0x20) = 0;
-            /* Matching device: reload the hit point separately on the resting path. */
-            M2C_FIELD(obj, s128 *, 0x30) = *(volatile s128 *)&point;
+        shot->speed = vec_add(shot->speed, vec_scale(normal, -2.0f * vec_x(vec_dot(normal, shot->speed))));
+        shot->speed = vec_scale(shot->speed, params->bounce);
+        shot->unk24 = 0;
+        if (vec_x(vec_length(shot->speed)) < 0.5f) {
+            shot->life = 0;
+            shot->pos = point;
         } else {
-            M2C_FIELD(obj, s128 *, 0x30) = vec_add_step(point, M2C_FIELD(obj, s128 *, 0x50));
-            func_001F8C58(obj);
-            direction = normal;
+            shot->pos = vec_add(point, shot->speed);
+            func_001F8C58(shot);
         }
-        effect(direction, M2C_FIELD(obj, s128 *, 0x30), M2C_FIELD(kind, s128 *, 0xB0));
-        at = M2C_FIELD(obj, s128 *, 0x30);
-        id = func_001B7E98(M2C_FIELD(kind, s128 *, 0xF0));
-        if (id >= 0) {
-            func_001B7A88(id, at, 1.0f);
-        }
+        show_hit(shot, params, normal);
     } else if (result == 1) {
-        M2C_FIELD(obj, s32 *, 0x20) = 0;
-        M2C_FIELD(obj, s128 *, 0x30) = M2C_FIELD(obj, s128 *, 0x40);
+        shot->life = 0;
+        shot->pos = shot->old;
     }
-    func_001923B0(M2C_FIELD(obj, s32 *, 0x244), M2C_FIELD(obj, s128 *, 0x30));
-    func_001923C0(M2C_FIELD(obj, s32 *, 0x244), vec_negate(M2C_FIELD(obj, s128 *, 0x60)));
-    mat_mul((void *)(obj + 0x80), (void *)(obj + 0x80), (void *)(obj + 0xC0));
-    M2C_FIELD(obj, f32 *, 0x148) += 1.0f;
-    if (M2C_FIELD(obj, f32 *, 0x148) >= M2C_FIELD(obj, s32 *, 0x240)) {
-        M2C_FIELD(obj, f32 *, 0x148) = 0.0f;
+    func_001923B0(shot->trail, shot->pos);
+    func_001923C0(shot->trail, vec_negate(shot->dir));
+    mat_mul(shot->turn, shot->turn, shot->spin);
+    shot->frame += 1.0f;
+    if (shot->frame >= shot->frames) {
+        shot->frame = 0.0f;
     }
     return 0;
 }

@@ -1,68 +1,42 @@
+#include "mmi.h"
 #include "group_tracks.h"
 
 typedef struct {
     s128 name;
-    s32 offset;
+    s32 offset; /* from the start of the source, in units of 16 bytes */
     u8 pad[12];
 } SourceTrack;
 
 typedef struct {
-    s32 unk, count;
+    s32 unk0;
+    s32 count;
     u8 pad[8];
-    SourceTrack tracks[0];
+    SourceTrack tracks[1];
 } Source;
 
 GroupTrack *func_001A3108(void);
 void func_00347208(GroupTrack *, void *, s128);
 
-void func_00346BD8(Source *source, s128 name)
-{
-    /* Matching device: keep separate traversal and group pointers, then
-     * reuse the source registers for the track loop. Empty constraints
-     * preserve setup before the call and the count load after the stores. */
-    Slot *base = D_005E7D90;
-    Group *slot = &base->group;
-    register Group *group __asm__("$19") = slot;
-    register Source *data __asm__("$17") = source;
+/* Starts the tracks of a source in the first free slot. The names are guesses. */
+void func_00346BD8(Source *source, s128 name) {
     s32 i;
-    register s32 j __asm__("$20");
-    register SourceTrack *start __asm__("$22");
-    register SourceTrack *track __asm__("$16");
-    GroupTrack *tracks;
-    register s32 more __asm__("$2");
-    s32 offset;
+    s32 j;
 
     for (i = 0; i < 16; i++) {
-        if (!slot->active) {
-            slot->active = 1;
-            start = data->tracks;
-            j = 0;
-            slot->count = data->count;
-            __asm__("" : : "r"(start), "r"(j));
-            /* The retail stub returns zero. Keep the call and the original
-             * track loop, even though it has no backing storage here. */
-            tracks = func_001A3108();
-            ((Slot *)((u8 *)slot - sizeof(s128)))->name = name;
-            slot->tracks = tracks;
-            __asm__("" ::: "memory");
-            {
-                s32 count = data->count;
-                slot->unk = (s32)data;
-                if (count <= 0) return;
+        if (!D_005E7D90[i].group.active) {
+            Source *data = source;
+            SourceTrack *tracks = data->tracks;
+
+            D_005E7D90[i].group.active = 1;
+            D_005E7D90[i].group.count = data->count;
+            D_005E7D90[i].group.tracks = func_001A3108();
+            ((VecUnion *) &D_005E7D90[i].name)->v = name;
+            /* A pointer: with the s32 of the header the compiler keeps the store apart from the count. */
+            *(Source **) &D_005E7D90[i].group.unk = data;
+            for (j = 0; j < data->count; j++) {
+                func_00347208(&D_005E7D90[i].group.tracks[j], (s128 *) data + tracks[j].offset, tracks[j].name);
             }
-            track = start;
-            offset = 0;
-            do {
-                func_00347208((GroupTrack *)((u8 *)group->tracks + offset),
-                              (s128 *)source + track->offset, track->name);
-                offset += sizeof(GroupTrack);
-                j++;
-                track++;
-                more = j < source->count;
-            } while (more);
             return;
         }
-        slot = (Group *)((u8 *)slot + sizeof(Slot));
-        group = (Group *)((u8 *)group + sizeof(Slot));
     }
 }

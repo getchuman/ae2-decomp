@@ -67,8 +67,14 @@ static inline s128 join(s128 low, s128 high) {
     return low;
 }
 
-/* matching device: float_min of float_minmax.h as a macro, so that x is not copied. */
-#define LIMIT_TO(x, high) __asm__ volatile("min.s %0,%1,%0" : "=f"(x) : "f"(high), "0"(x))
+/* matching device: float_min of float_minmax.h with the result in a register of its own. It has to be volatile like that one:
+   otherwise it moves in front of the call before it. */
+static inline f32 float_min_apart(f32 a, f32 b) {
+    f32 r;
+
+    __asm__ volatile("min.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b));
+    return r;
+}
 
 /* matching device: 1.0f goes through a whole number. Nothing of it is left in the code, but it changes the order of the
    instructions after it. */
@@ -86,27 +92,24 @@ void func_0020DC78(Dance *self, u8 left, u8 right, s32 keep, f32 place, f32 size
     if (self->unk22A8 == 1) {
         return;
     }
-    /* matching device: the two loops that run once keep the instructions of the statements in them together */
-    do {
-        bright = place * 320.0f;
-        func_00223480(D_00513530, place);
-        limit = 128.0f;
-    } while (0);
-    low = pair(size, size);
-    bright = float_min(bright, limit);
-    bright *= size;
-    high = pair(0.0f, 0.0f);
-    scale.v = join(low, high);
-    scale.v = vec_mul(scale.v, func_0020BE98(D_00513540[0], D_00513550[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f)));
-    moved = func_0020BE98(D_00513560[0], D_00513570[0], vec_set(0.1f, 0.0f, 0.0f, 0.0f));
-    small = 1.92f;
+    func_00223480(D_00513530, place);
+    bright = place * 320.0f;
+    /* matching device: a loop that runs once. Its ends keep the instructions before and after it apart. */
     do {
         limit = 128.0f;
-        LIMIT_TO(small, size);
+        low = pair(size, size);
+        bright = float_min(bright, limit);
+        bright *= size;
+        high = pair(0.0f, 0.0f);
+        scale.v = join(low, high);
+        scale.v = vec_mul(scale.v, func_0020BE98(D_00513540[0], D_00513550[0], vec_set(1.0f, 1.0f, 0.0f, 0.0f)));
+        moved = func_0020BE98(D_00513560[0], D_00513570[0], vec_set(0.1f, 0.0f, 0.0f, 0.0f));
+        limit = 128.0f;
+        small = float_min_apart(size, 1.92f);
         offset.v = moved;
     } while (0);
     small *= limit;
-    base.v = func_0020BE98(D_00513580[0], D_00513590[0], vec_set(1.4f, whole(1.0f), whole(1.0f), whole(1.0f)));
+    base.v = func_0020BE98(D_00513580[0], D_00513590[0], vec_set(1.4f, 1.0f, 1.0f, whole(1.0f)));
     turn = D_003EDB80[left] * 6.2831851f * 0.125f;
     turn2 = D_003EDB80[right] * 6.2831851f * 0.125f;
     color.v = vec_mul(vec_set(small, small, small, bright), base.v);

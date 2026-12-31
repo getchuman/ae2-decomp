@@ -19,8 +19,7 @@ typedef struct { s32 mode, id, to, size; } Card;
 
 s32 func_001A5BC8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Card p;
-    /* Matching device: hold the result in s4 and the card flag in s5. */
-    register s32 r __asm__("$20") = 1;
+    s32 r = 1;
     s32 buf;
 
     M2C_MEMBER(arg0, s32 *, 0x30) = arg1;
@@ -47,7 +46,7 @@ s32 func_001A5BC8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_001A3BC0(buf, D_0053479C);
     func_001B70E8();
 
-    do {
+    for (;;) {
         func_0037DF30();
         M2C_MEMBER(arg0, s8 *, 0x64) = 1;
         p.mode = 0;
@@ -55,6 +54,7 @@ s32 func_001A5BC8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p.id = 0x10400;
         p.size = arg3;
         if (!(M2C_MEMBER(arg0, s8 *, 0x65) = func_0037DF80((s32) &p) == 0)) {
+            r = -1;
             break;
         }
         p.mode = 1;
@@ -62,13 +62,12 @@ s32 func_001A5BC8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p.to = M2C_MEMBER(arg0, s32 *, 0x44) + 0x200;
         p.size = arg3;
         if (!(M2C_MEMBER(arg0, s8 *, 0x66) = func_0037DF80((s32) &p) == 0)) {
+            r = -1;
             break;
         }
         func_0037E030(8);
-        goto out;
-    } while (0);
-    r = -1;
-out:
+        break;
+    }
     func_001B7100();
     return r;
 }

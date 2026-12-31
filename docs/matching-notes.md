@@ -739,5 +739,105 @@ read at every use, plain `for` loops over arrays. What decided single cases:
   that. `func_0028C7F8`
 - **An argument of an empty struct type** (`(Nothing) {}`) writes no code, but its temporary takes one place in the first scheduling pass.
   It is a device, not a finding: use it where exactly one place is missing and nothing natural explains it. `func_001CAC20`
+- **A field that holds a pointer** must be declared as a pointer. The load of an `s32` field may not pass a store of another `s32` (the depth of
+  the matrix stack), the load of a pointer may. If a load stands earlier in the game than in your version, look at its type first.
+  `func_00206220`
+- **A load that comes later in the game than in your version** waits for a store. If an `s32` field waits for the 128-bit stores of a matrix,
+  it is part of a union with an `s128` (four numbers that are also written at once). `func_002EE168`
+- **An inner loop with the counter of the outer one.** If the counter is set to 0 again inside the loop and stays in the same register, the
+  source used one variable for both, even if that ends the outer loop early. `func_002EE168`
+- **An inline function with a parameter for the direction, the place or the name** for what follows after both branches: the copy of the
+  argument decides which register the value gets. `func_001F9118`
+- **A macro on the vectors instead of an inline function with pointers.** If the game passes a result on in its register and your version reads
+  it back from the stack, the helper worked on the variables themselves. `func_00343CB0`
+- **One variable for the steps of a calculation** (`size = ...; size = (1.0f - size) * 1.5f + 0.4f;`) gives the result the register of the
+  first step. `func_0028FF80`
+- **A load that waits for a store of another type** (or the other way round) reads a part of a vector union: the compiler lets a plain
+  `f32` load pass a store of 128 bits, but not a part of the union. `func_002D05F8` (`state->turn.f[0]`)
+- **The address of a local variable as the first argument right after another call** is grouped with that call. Then the same argument of the
+  call before comes after the other constants instead of before them. `func_002D05F8`
+- **Two scheduled stores or loads in the wrong order at the end of a function**: try the field as a float instead of a whole number
+  (`x = 0.0f`). `func_002DC670`
+- **The same odd register at two places far apart** (a vector in `$a0` where `$v0` would do) means one variable for both values. A value that
+  is only used in one block takes the first free register, a variable that lives in several blocks does not. In `func_002DED88` three vector
+  variables and one float used again removed all four forced registers.
+- **A place in straight code that no instruction crosses** can be the end of two branches: both end with the same statement and the compiler
+  joins the copies later. Write the statement at the end of both branches (`motion->moves |= move;` in `func_002E48D8`). That is better than
+  a block that runs once.
+- **A copy of a value in a second register that nothing seems to need** (`$a3 = $a2`, later one use of each) comes from a field that is read
+  again: the compiler removes the second load and keeps the value in a register of its own. Write `player->flags |= 0x400;` and
+  `if (player->flags & 0x400)` instead of a variable, and the same for vectors. `func_002E6638`
+- **An asm helper in a loop that is moved out of it, or not.** The compiler moves an instruction out of a loop only if its result is set
+  once in the loop. If the game computes the upper half of a constant vector anew in every round, the helper writes both halves into
+  variables that it sets twice (`vec_with_word_x`: the lower half in one variable, the upper half in the parameter). `func_002FF4A8`
+- **A 64-bit load that tests two bits of a 32-bit field** (`ld`, two `dsll` constants) is `x.bit2 && !x.bit0` on bit fields of a structure
+  that is aligned for a vector. The compiler joins the two tests with the widest load the alignment allows. `func_002B6CE8`
+- **The first value of a loop as a variable of its own** (`for (i = first; ...)`) where the start value is still needed in another
+  register. `func_002E9F38`
+- **Plain floats or a vector union.** Loads of plain `f32` fields move in front of stores to other fields; members of a union with an
+  `s128` stay where they are written. `func_002BE2D0`
 - **Look at the relatives together.** `func_001CB0C8`, `func_001CCB48` and `func_001CAC20` draw the same corners. The conversion from pixels was
   visible in a fourth function that does it while the game runs, and it was the key to all three.
+- **Start again from a clean page.** Most functions that needed fixed registers were drafts close to the machine code. Real structures, plain
+  `if`, `switch` and `for`, and only then a search over the few places left, solved more of them than changes to the old text.
+- **The order of plain assignments can be searched.** In a block that only sets fields, write the shortest statements and let a script try
+  other orders. Twelve statements took about 4,000 tries. `func_0029EC18`
+- **Two additions for one address** (`a + b`, then `b + a`) of a table entry. Either the field is wider than its use (an `s32` of which one
+  byte is stored, `func_0029B370`), or one access goes through `item = &list->items[i]` and the other through `list->items[i]`
+  (`func_00234618`).
+- **A zero in a register of its own inside a loop** is a variable of a narrower type: `u32 to_vram = 0;` and `dir = to_vram;` with a `u64 dir`.
+  `func_001A64D0`
+- **One variable or two.** A variable that holds two values far from each other gets the wrong register: use two (`func_00272460`). Two calls in
+  a row that put their result in the same register use one (`func_00167078`).
+- **Constants in front of a block, and its code turned around:** `for (;;) { ...; if (failed) { r = -1; break; } ...; break; }`. `func_001A5BC8`
+- **Which register a parameter gets** also depends on the form of a condition: `if (a && b) e = X; else e = Y;` differs from three
+  assignments. The dump of the compiler with `-dlg` shows the priorities. `func_002A9BA8`
+- **A chain of assignments** `A.v = B.v = f();` gives the order of the two stores. `func_002A9BA8`
+- **Three branches with the same body** in place of `a || b || c` with one body: the copies are joined later, but they count for the order in
+  which registers are given out. `func_001CDD60`
+- **`pure` on a real getter** can put the saved registers at the start into the order of the game. `func_001EA678`
+- **A search loop with the test in the header** (`for (i = 0; i < n && !equal(...); i++);`) is written once more in front of the loop. A `break`
+  in the body is not. `func_0020B850`
+
+### Branches written out, and small blocks
+
+The compiler gives out registers by priority: the number of uses times the logarithm of that number, divided by the length of the life of
+the variable. It joins equal code only afterwards. So the same machine code can come from texts with other registers.
+
+- **The same body in several places.** Write it in every `case`, or `if (c) x = f(a); else x = f(b);` instead of `f(c ? a : b)`. The copies
+  are joined, but they count as uses. A small macro that returns in every `case` did it in `func_002F4788`, separate cases in number order
+  in `func_00308750`, two calls in `func_00303830`, full copies of the end of the function in `func_0010A250`.
+- **One end for all bad cases of a loop:** `continue;` in the good case and the common rest at the end of the loop. `func_00127320`
+- **One `return 1;` for several exits** after `if (x != 0) { ... }`. With an `if (x == 0) return 1;` in front, the result is set before the
+  branch and the tested value goes to another register. `func_0010A250`
+- **`bnez` instead of `bnezl`:** the slot of an ordinary branch is filled from in front of the branch. Write the statement whose instruction
+  stands in the slot as the first one of both branches. `func_00286500` (`done++;`)
+- **`do { } while (0)` around one statement** (a macro of the original may look like that) counts its variables as used more often, keeps a
+  constant from being moved in front of the call before it, and is a border for the scheduler. Around a last call it prevents the jump in
+  place of the call. `func_0020AB80`, `func_002893A8`
+- **An earlier assignment** makes a life longer and the priority lower. `func_002D3260`
+- **A new variable for the second value** of a variable. `func_0020AB80`
+- **A counter that goes up where nothing reads it.** The compiler turns `for (i = 0; i < 32; i++)` round and counts down. It does not with an
+  endless loop and `i++; if (i >= 32) break;` at its end. `func_00330CC0`
+- **Addresses in a loop.** `d->drops[i].age` everywhere gives one pointer that starts at the field used first and further ones for places that
+  are seldom reached. With `Drop *p = &d->drops[i];` there is only one pointer to the start of the entry. `func_00330CC0`
+- **Real structures instead of offsets.** The compiler knows then that a store to a field does not change a plain global.
+  `func_00161F58`. A store through `VecUnion.v` stays in front of all later loads. `func_0017EB70`
+- **One asm statement for each VU0 instruction** makes the lives of the ordinary variables around them longer than one block does.
+  `func_00351E20`
+- **A comparison without any effect** in the game is a `switch` or `if` that sets a value nobody uses. `func_0034DF18`
+- **Search a random part of all combinations.** List choices that do not depend on each other (order of the statements, with or without a
+  variable, form of the loop, form of the address), and test a random sample of the whole product. That finds pairs of changes that do
+  nothing alone. `func_00330CC0`
+- **An inline function whose arguments are constants** sets all of them first, in front of the instructions of its body. With one function
+  for each step the constants stand between the steps. `func_001791D8`
+- **A variable that gets its value in two steps** (`index = depth >> 12; index = 4094 - index;`) has a lower priority than two variables.
+  `func_00353660`
+- **How the statements of a matrix block are grouped** (one asm statement for each row, two halves, one block) can change the order of
+  instructions behind it. `func_003434E0`
+- **A path written out in full** (`limit = clip->count; goto next;`) keeps its own load. An inline function joins the two loads.
+  `func_003434E0`
+- **Loading a value inside `do { } while (0)`** keeps it in front of the stores that follow, without `volatile`. A constant that is needed
+  earlier goes into a variable in front of the block. `func_002A6890`
+- **When only a few registers of a group are wrong**, tie the one that the others give way to. In `func_001A1000` four tied constants
+  replace nine and two `volatile`.

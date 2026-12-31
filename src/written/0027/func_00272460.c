@@ -1,6 +1,5 @@
 #include "common.h"
 #include "m2c_macros.h"
-#include "packed_move.h"
 
 #include "float_minmax.h"
 #include "vu0.h"
@@ -33,9 +32,7 @@ static inline s32 query_matrix(s32 who, s128 name, void *m) {
 }
 
 void func_00272460(void *arg0) {
-    /* Matching devices: keep the two position operands in v0 and v1.
-     * packed_move preserves the copy after the point is assembled, and
-     * volatile retains both reads of the secondary direction. */
+    /* The names are guesses. */
     u8 sp[0x40] __attribute__((aligned(16)));
     VecUnion sp40;
     VecUnion sp50;
@@ -46,12 +43,10 @@ void func_00272460(void *arg0) {
     f32 temp_f2;
     f32 angle;
     f32 var_f4;
-    s128 look;
     s128 temp_a0;
     s128 temp_a1;
     s128 position;
-    register s128 temp_v0_4 __asm__("$2");
-    s128 temp_v0_8;
+    s128 way;
     s128 var_v1_2;
     s32 player;
     s32 temp_v0;
@@ -60,19 +55,13 @@ void func_00272460(void *arg0) {
     s8 var_v0;
     s8 var_v1;
     void *object;
-    void *target;
     void *temp_v0_2;
     void *focus;
     f32 ratio;
 
     useMotion = 0;
     player = func_002C3258(0);
-    if (M2C_FIELD(arg0, void **, 0x64) != NULL) {
-        temp_v0_2 = func_002C3208();
-        target = M2C_FIELD(arg0, void **, 0x64);
-        if (target != temp_v0_2) goto other;
-    }
-    {
+    if (M2C_FIELD(arg0, void **, 0x64) == NULL || M2C_FIELD(arg0, void **, 0x64) == func_002C3208()) {
         M2C_FIELD(arg0, void **, 0x64) = func_002C3208();
         M2C_FIELD(arg0, s32 *, 0x70) = (s32) M2C_FIELD(player, s32 *, 0x364);
         M2C_FIELD(arg0, f32 *, 0x78) = 0;
@@ -84,17 +73,14 @@ void func_00272460(void *arg0) {
         if (temp_v0 >= 0) {
             temp_v0_2 = func_002C6738();
             M2C_FIELD(arg0, VecUnion *, 0x90).v = (s128) M2C_FIELD(temp_v0_2, VecUnion *, 0x10).v;
-            M2C_FIELD(arg0, VecUnion *, 0xB0).v = (s128) M2C_FIELD(temp_v0_2, volatile VecUnion *, 0x20).v;
-            M2C_FIELD(arg0, VecUnion *, 0xA0).v = (s128) M2C_FIELD(temp_v0_2, volatile VecUnion *, 0x20).v;
+            M2C_FIELD(arg0, VecUnion *, 0xB0).v = (s128) M2C_FIELD(temp_v0_2, VecUnion *, 0x20).v;
+            M2C_FIELD(arg0, VecUnion *, 0xA0).v = (s128) M2C_FIELD(temp_v0_2, VecUnion *, 0x20).v;
             M2C_FIELD(arg0, s32 *, 0x70) = -1;
             M2C_FIELD(arg0, s32 *, 0x74) = -1;
         } else {
             useMotion = 1;
         }
-    }
-    goto done;
-other:
-    {
+    } else {
         M2C_FIELD(arg0, s32 *, 0x70) = -1;
         M2C_FIELD(arg0, s32 *, 0x74) = -1;
         D_004D08F0.f64 = 0x28;
@@ -102,7 +88,7 @@ other:
         M2C_FIELD(arg0, s32 *, 0x7C) = -1;
         M2C_FIELD(arg0, f32 *, 0x78) = (f32) -7.9999996f;
         useMotion = 1;
-        found = query_matrix((s32)target, D_0051D970, sp);
+        found = query_matrix((s32) M2C_FIELD(arg0, void **, 0x64), D_0051D970, sp);
         if (found != 0) {
             M2C_FIELD(arg0, VecUnion *, 0x90).v = mat_apply(sp, vec_unit_w());
             M2C_FIELD(arg0, VecUnion *, 0xA0).v = mat_apply(sp, vec_axis_z());
@@ -112,12 +98,11 @@ other:
             M2C_FIELD(arg0, VecUnion *, 0xA0).v = (s128) M2C_FIELD(object, VecUnion *, 0x20).v;
         }
     }
-done:
     object = M2C_FIELD(arg0, void **, 0x64);
     position = M2C_FIELD(arg0, VecUnion *, 0x90).v;
-    temp_v0_4 = vec_sub_xyz(position, M2C_FIELD(arg0, VecUnion *, 0xE0).v);
-    M2C_FIELD(arg0, VecUnion *, 0xB0).v = temp_v0_4;
-    sp40.v = vec_length(vec_with_y(temp_v0_4, 0.0f));
+    way = vec_sub_xyz(position, M2C_FIELD(arg0, VecUnion *, 0xE0).v);
+    M2C_FIELD(arg0, VecUnion *, 0xB0).v = way;
+    sp40.v = vec_length(vec_with_y(way, 0.0f));
     var_v1 = 1;
     if (!(0.1f <= sp40.f[0])) {
         var_v1 = 0;
@@ -148,13 +133,12 @@ done:
     if (M2C_FIELD(arg0, s32 *, 0x60) == 0) {
         focus = M2C_FIELD(arg0, void **, 0x140);
         if (focus != NULL) {
-            temp_v0_4 = vec_add(M2C_FIELD(focus, VecUnion *, 0x10).v, vec_only_y(9.9999991f));
+            
 
-            look = position;
 
-            M2C_FIELD(arg0, VecUnion *, 0xA0).v = vec_normalize(vec_with_y(vec_sub(temp_v0_4, look), 0.0f));
+            M2C_FIELD(arg0, VecUnion *, 0xA0).v = vec_normalize(vec_with_y(vec_sub(vec_add(M2C_FIELD(focus, VecUnion *, 0x10).v, vec_only_y(9.9999991f)), M2C_FIELD(arg0, VecUnion *, 0x90).v), 0.0f));
             if (M2C_FIELD(arg0, s32 *, 0x13C) == 3) {
-                temp_a1 = vec_with_y(vec_sub(vec_set(D_004D08F0.f170, 0.0f, D_004D08F0.f174, 1.0f), ({ packed_move(look, position); look; })), 0.0f);
+                temp_a1 = vec_with_y(vec_sub(vec_set(D_004D08F0.f170, 0.0f, D_004D08F0.f174, 1.0f), M2C_FIELD(arg0, VecUnion *, 0x90).v), 0.0f);
                 sp80.v = vec_length(temp_a1);
                 ratio = sp80.f[0] / D_004D08F0.f178;
                 angle = 1.3962632f;
@@ -174,11 +158,9 @@ done:
             }
         }
     }
-    temp_v0_8 = vec_sub(M2C_FIELD(arg0, VecUnion *, 0x160).v, M2C_FIELD(arg0, VecUnion *, 0x150).v);
-    point.v = temp_v0_8;
-    look = vec_normalize(temp_v0_8);
-    point.v = look;
-    M2C_FIELD(arg0, f32 *, 0x68) = vec_x(vec_dot(M2C_FIELD(arg0, VecUnion *, 0xA0).v, look));
+    point.v = vec_sub(M2C_FIELD(arg0, VecUnion *, 0x160).v, M2C_FIELD(arg0, VecUnion *, 0x150).v);
+    point.v = vec_normalize(point.v);
+    M2C_FIELD(arg0, f32 *, 0x68) = vec_x(vec_dot(M2C_FIELD(arg0, VecUnion *, 0xA0).v, point.v));
     M2C_FIELD(arg0, f32 *, 0x6C) = vec_x(vec_dot(M2C_FIELD(arg0, VecUnion *, 0xA0).v, vec_set(-point.f[2], point.f[1], point.f[0], 0.0f)));
     point.v = vec_add_xyz(M2C_FIELD(arg0, VecUnion *, 0x90).v, vec_scale(M2C_FIELD(arg0, VecUnion *, 0xB0).v, 2.0f));
     if ((M2C_FIELD(arg0, void **, 0x64) == func_002C3208()) && (M2C_FIELD(arg0, s32 *, 0x70) == 3)) {

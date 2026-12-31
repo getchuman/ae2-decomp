@@ -105,15 +105,9 @@ void func_0018CA50(void) {
     func_00392EC4(g, 0, 0xE0);
     g->random = vec_with_word_x(0, *(volatile s32 *)0x10001000);
     g->scale = 1.0f;
+    g->sound = 1;
+    g->current = -1;
     g->next = -2;
-    {
-        /* Match the initial flag registers. */
-        register s32 enabled __asm__("$6") = 1;
-        register s32 current __asm__("$7") = -1;
-
-        g->sound = enabled;
-        g->current = current;
-    }
     g->previous = -3;
     g->frame = 0;
     g->flags = 0;

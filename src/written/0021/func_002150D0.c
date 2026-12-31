@@ -13,12 +13,18 @@ s32 func_00342F38(s128);
 extern M2C_UNK D_00513FD0[];
 extern M2C_UNK D_00513FE0[];
 
+/* Counts the time up to 28 and hands it to the item. */
+static inline void advance(s32 arg0) {
+    s32 item = func_00222010(M2C_FIELD(arg0, s32 *, 0x40));
+
+    M2C_FIELD(arg0, f32 *, 0x50) += 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x50) = float_clamp(M2C_FIELD(arg0, f32 *, 0x50), 0.0f, 28.0f);
+    M2C_FIELD(item, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x50);
+}
+
 void func_002150D0(s32 arg0) {
-    /* Matching device: clamp in f0 and retain the pointer returned in v0. */
-    register f32 temp_f0 __asm__("$f0");
     s32 temp_s0;
     s32 temp_v0;
-    register s32 temp_v0_2 __asm__("$2");
     s32 temp_v0_3;
     s32 temp_v1_2;
 
@@ -50,12 +56,7 @@ void func_002150D0(s32 arg0) {
         func_002153B8(arg0, 0x67);
         return;
     case 0x67:
-        temp_v0_2 = func_00222010(M2C_FIELD(arg0, s32 *, 0x40));
-        temp_f0 = M2C_FIELD(arg0, f32 *, 0x50) + 1.0f;
-        M2C_FIELD(arg0, f32 *, 0x50) = temp_f0;
-        temp_f0 = float_clamp(temp_f0, 0.0f, 28.0f);
-        M2C_FIELD(arg0, f32 *, 0x50) = temp_f0;
-        M2C_FIELD(temp_v0_2, f32 *, 0x48) = temp_f0;
+        advance(arg0);
         if (M2C_FIELD(arg0, s32 *, 0x4C) == 1) {
             func_00214D78(arg0);
         }
@@ -64,12 +65,7 @@ void func_002150D0(s32 arg0) {
         }
         return;
     case 0x69:
-        temp_v0_2 = func_00222010(M2C_FIELD(arg0, s32 *, 0x40));
-        temp_f0 = M2C_FIELD(arg0, f32 *, 0x50) + 1.0f;
-        M2C_FIELD(arg0, f32 *, 0x50) = temp_f0;
-        temp_f0 = float_clamp(temp_f0, 0.0f, 28.0f);
-        M2C_FIELD(arg0, f32 *, 0x50) = temp_f0;
-        M2C_FIELD(temp_v0_2, f32 *, 0x48) = temp_f0;
+        advance(arg0);
         func_00223480((s32) (void *)D_00513FE0);
         if (M2C_FIELD(arg0, s32 *, 0x4C) >= 6) {
             M2C_FIELD(arg0, s32 *, 0x54) = 1;

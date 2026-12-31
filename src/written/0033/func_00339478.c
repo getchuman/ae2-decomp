@@ -14,27 +14,19 @@ s32 func_003357A8(void *, s128);
 #define TURN ((s128 *)0x700032D0)
 #define TRANS(m) M2C_MEMBER(0x70003000, s128 *, m)
 
-/* Matching device: keep the translation on the stack and reuse the same
-   address register for the scratchpad stores and matrix copies. */
 void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 actor, s128 *matrix) {
-    volatile s128 origin;
+    VecUnion origin;
     s128 translation;
     s128 delta;
-    s128 result;
-    register s128 *scratch __asm__("$2");
     int flags = M2C_FIELD(actor, int *, 0x2DC);
+
     if (!matrix) {
         mat_identity(PARENT);
-        origin = vec_unit_w();
+        origin.v = vec_unit_w();
     } else {
-        origin = matrix[3];
+        origin.v = matrix[3];
         mat_copy(PARENT, matrix);
-        {
-            s128 unit = vec_unit_w();
-            __asm__("" : "+r"(unit) : : "$2");
-            scratch = (s128 *)0x70003000;
-            scratch[36] = unit;
-        }
+        TRANS(0x240) = unit_w();
     }
     if (M2C_FIELD(actor, int *, 0x260) < 0 && !M2C_FIELD(actor, int *, 0x2E0)) return;
     mat_identity(ROTATION);
@@ -54,7 +46,7 @@ void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 act
         } else {
             mat_mul(LOCAL, LOCAL, PARENT);
         }
-        result = vec_add_xyz(position, origin);
+        TRANS(0x280) = vec_add_xyz(position, origin.v);
     } else {
         f32 turn;
         translation = position;
@@ -73,14 +65,9 @@ void func_00339478(s32 owner, s128 position, s128 velocity, s128 angles, s32 act
         } else {
             mat_mul(LOCAL, LOCAL, PARENT);
         }
-        result = vec_add_xyz(delta, origin);
+        TRANS(0x280) = vec_add_xyz(delta, origin.v);
     }
 
-    scratch = (s128 *)0x70003000;
-    scratch[40] = result;
-    __asm__ volatile("" ::: "$2");
-    scratch = LOCAL;
-    __asm__("" : "+r"(scratch));
-    mat_copy((void *)(actor + 0x130), scratch);
+    mat_copy((void *)(actor + 0x130), LOCAL);
     mat_copy((void *)(actor + 0x170), ROTATION);
 }

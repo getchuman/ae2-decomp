@@ -20,14 +20,22 @@ s32 func_002711C0(void);
 s32 func_002C3208(void);
 
 
+static inline f32 to_radians(f32 degrees) {
+    return degrees * 3.1415926f * 0.0055555553f;
+}
+
+/* v with a new third component. The turn in place is a guess: vec_with_z_in_high needs one copy less. */
+static inline s128 vec_with_turned_z(s128 v, f32 z) {
+    s128 high;
+
+    __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
+    __asm__("pextlw %0,%2,%1" : "=r"(high) : "r"(high), "r"(z));
+    __asm__("prot3w %0,%0" : "+r"(high));
+    return pcpyld(high, v);
+}
+
 void func_0014EDB0(s32 state) {
-    /* Matching devices: retain conversion factors across calls and schedule
-     * the initial multiply and direction copies around the loop branches. */
-    register f32 angle __asm__("$f12");
     f32 side;
-    register f32 inv180 __asm__("$f21");
-    f32 pi;
-    f32 step;
     s128 direction;
     f32 degrees;
     s128 target;
@@ -65,26 +73,14 @@ void func_0014EDB0(s32 state) {
     heading = func_0017C3B0(M2C_FIELD(state, s128 *, 0x5E0), func_001383B8(actor));
     offset = vec_scale(heading, distance);
     candidate = vec_add(func_001383B8(actor), offset);
-    {
-        f32 rand = random_unit();
-        f32 max = 90.0f;
-        pi = 3.1415926f;
-        inv180 = 0.0055555553f;
-        step = 8.0f;
-        degrees = rand * max;
-    }
+    degrees = random_unit() * 90.0f;
     while (!func_0014DE70(candidate) && attempt < 99) {
-        direction = heading;
         if (M2C_FIELD(state, s32 *, 0x5F0) <= 0) {
-            angle = degrees * pi;
-            direction = por_0b(heading);
-            __asm__("" : "+f"(angle));
+            heading = func_0017CAC8(heading, to_radians(degrees));
         } else {
-            angle = -degrees * pi;
+            heading = func_0017CAC8(heading, to_radians(-degrees));
         }
-        heading = func_0017CAC8(direction, angle * inv180);
-        __asm__ volatile("" : : "r"(heading));
-        degrees += step;
+        degrees += 8.0f;
         vector = vec_scale(heading, distance);
         candidate = vec_add(func_001383B8(actor), vector);
         attempt++;
@@ -97,35 +93,10 @@ void func_0014EDB0(s32 state) {
     }
 
     position = func_001383B8(actor);
-    {
-        /* Matching devices: preserve the packed unit axis construction
-         * and its register reuse around the delta and tilt loads. */
-        register s128 delta __asm__("$5");
-        register s128 ret __asm__("$2") = func_0017C3B0(position, func_0017C778());
-        s128 zero = 0;
-        f32 tilt;
-        register s128 hi __asm__("$6");
-        register s128 upper __asm__("$4") = pcpyud(zero, zero);
-
-        __asm__ volatile("" : "+r"(ret) : "r"(upper));
-        delta = ret;
-        hi = por_0b(upper);
-
-        __asm__ volatile("" : : "r"(delta) : "memory");
-        {
-            s32 one = 0x3F800000;
-            hi = pextlw(one, hi);
-        }
-        __asm__ volatile("" : : "r"(hi) : "memory");
-        tilt = 0.78539801f;
-        {
-            s128 axis = por_0b(hi);
-            axis = pcpyld(prot3w(axis), zero);
-            vector = func_0017CB68(axis, delta, axis, tilt);
-        }
-        candidate = vec_add(func_001383B8(actor), vec_scale(vector, 10.0f));
-        func_001397C8(actor, candidate, 10.0f);
-    }
+    direction = func_0017C3B0(position, func_0017C778());
+    vector = func_0017CB68(vec_with_turned_z(0, 1.0f), direction, vec_with_turned_z(0, 1.0f), 0.78539801f);
+    candidate = vec_add(func_001383B8(actor), vec_scale(vector, 10.0f));
+    func_001397C8(actor, candidate, 10.0f);
     if (func_00138518(actor) < 15.0f) {
         M2C_FIELD(state, s128 *, 0x5E0) = func_0017C778();
     }
