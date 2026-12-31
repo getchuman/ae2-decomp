@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "matrix_stack.h"
 
-void func_001D3118(s32, s128, s32, s32, s32);
+void func_001D3118(s32, s128, s32, s32, s64);
 void func_001DA8A8(s32, s128, s128);
 s32 func_001DA8B8(s32);
 void func_001DA8C0(s32, s32);

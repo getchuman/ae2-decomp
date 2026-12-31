@@ -14,10 +14,9 @@ void func_001C2B20(State *s) {
     if (!s->ticks) {
         s->offset = 0;
     } else {
-        /* Match the angle and displacement registers. */
-        register f32 angle __asm__("$f0") = float_abs((f32)s->ticks) * 0.022222221f;
-        register f32 x __asm__("$f0") = (1.0f - func_001A2C40(angle * 6.2831851f)) * 2.25f;
+        f32 x = float_abs((f32) s->ticks) * 0.022222221f;
 
+        x = (1.0f - func_001A2C40(x * 6.2831851f)) * 2.25f;
         if (s->ticks > 0) {
             s->ticks--;
         } else {

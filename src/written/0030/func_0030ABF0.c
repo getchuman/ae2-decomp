@@ -16,7 +16,7 @@ int func_00347EA0(int, void *);
 void func_00348A68(void *);
 int func_001B9B30(s128, float, float);
 int func_001DA978(int);
-int func_001D3118(void *, s128, void *, int, u64);
+void func_001D3118(void *, s128, void *, int, u64);
 void func_001DA890(int, s128);
 extern u8 D_00503330[];
 

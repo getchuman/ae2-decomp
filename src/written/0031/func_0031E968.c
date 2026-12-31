@@ -18,7 +18,7 @@ Pair64 func_00249260(void *);
 void func_0024C1D0(void *, s128);
 void func_0024C240(void *, s128);
 void func_0024C828(void *, s128);
-void func_0024B318(void *, s128, s128);
+s32 func_0024B318(void *, s128, s128);
 int func_002491A0(void *);
 void func_002F9218(int);
 
@@ -70,8 +70,6 @@ int func_0031E968(void *obj) {
             if (CHOICE) {
                 union { Pair64 pair; s128 v; } data;
                 s128 setup;
-                /* Matching device: materialize the next step in v1. */
-                register int step __asm__("$3");
                 Pair64 menu;
                 data.pair = D_00524960[0];
                 setup = D_004DAA80[1];
@@ -84,8 +82,7 @@ int func_0031E968(void *obj) {
                 func_0024C240(&menu, vec_set(0.91f, 0.35f, 1.0f, 1.0f));
                 func_0024C828(&menu, vec_set(0.13f, 0.08f, 0.0f, 0.0f));
                 func_0024B318(&menu, D_00524970[0], D_00524980[0]);
-                step = 8;
-                STEP = step;
+                STEP = 8;
             } else STEP = 12;
             break;
         case 8:

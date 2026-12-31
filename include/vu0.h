@@ -206,7 +206,9 @@ static inline s128 vec_random_xz(void) {
 
 /* A random whole number below n: the upper half of the product of n and 32 random bits; 179 functions show the multiplication.
    Plain C (an unsigned 64-bit product shifted right by 32) was tried first: it was the best form in only 3 of 136 functions,
-   while these two statements give the game code exactly. */
+   while these two statements give the game code exactly.
+   matching device: the shift is an instruction of the block too, although C could write it. With r <<= 9 the order of the
+   instructions differs in func_00285880; the other 157 functions match both ways. That the original did so is a guess. */
 static inline s32 random_below(s32 n) {
     s32 r;
 
@@ -215,7 +217,7 @@ static inline s32 random_below(s32 n) {
     __asm__ volatile("vrnext.x $vf1,R");
     __asm__ volatile("vrnext.x $vf1,R");
     __asm__ volatile("cfc2 %0,$vi20" : "=r"(r));
-    r <<= 9;
+    __asm__ volatile("sll %0,%0,9" : "+r"(r));
     __asm__ volatile("multu %0,%1" : : "r"(r), "r"(n));
     __asm__ volatile("mfhi %0" : "=r"(r));
     __asm__ volatile("vrget.x $vf13,R\n\tsqc2 $vf13,%0" : "=m"(((RandomState *) &D_003B20A0)->seed));

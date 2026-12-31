@@ -101,13 +101,13 @@ void func_0037B770(Track *t)
 
 void func_0037BE98(Track *t)
 {
-    /* matching device: use a1 for the stream cursor while accumulating the delay. */
-    register int *position __asm__("$5") = &t->position;
     int delay = 0;
     u8 byte;
+
     do {
-        byte = t->sequence[(*position)++];
-        delay = (delay << 7) | (byte & 127);
+        byte = t->sequence[t->position++];
+        delay <<= 7;
+        delay |= byte & 127;
     } while (byte & 128);
     if (t->tempo)
         t->delay += delay << 12;

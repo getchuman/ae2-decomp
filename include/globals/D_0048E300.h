@@ -2,6 +2,7 @@
 #define D_0048E300_H
 
 #include "common.h"
+#include "handle.h"
 
 /* What the functions that use D_0048E300 show of it. The names and types are guesses. */
 typedef struct {
@@ -21,8 +22,7 @@ typedef struct {
     s32 unk3D170;
     s32 unk3D174;
     u8 pad3D178[0x8];
-    s64 unk3D180;
-    s64 unk3D188;
+    Handle unk3D180;
     s32 unk3D190;
     u8 pad3D194[0x4];
     s32 unk3D198;

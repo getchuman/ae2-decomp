@@ -28,7 +28,7 @@ s32 func_002812C0(s128, s128, s128, f32);
 f32 func_0028A348(void);
 s128 func_0017C3B0(s128, s128);
 s128 func_0028A338(void);
-void func_001395D8(s32, s128, f32);
+void func_001395D8(s32, f32, s128);
 void func_001398D0(s32, s128, f32, s32);
 
 extern s128 D_004EDF00[];
@@ -72,12 +72,8 @@ void func_00141930(s32 arg0, s32 arg1) {
         }
         break;
     case 3:
-        {
-            /* Matching device: load the second argument before moving the actor pointer. */
-            register s32 mode __asm__("$5") = 0;
-            func_00138FA8(who, mode);
-        }
-        func_001395D8(who, func_0028A338(), -4.0f);
+        func_00138FA8(who, 0);
+        func_001395D8(who, -4.0f, func_0028A338());
         if ((D_003B20A0.unk44 & 7) == 0) {
             func_002812C0(D_004EDF00[0], func_00138B18(who, D_004EDF10[0]), vec_with_y((s128) 0, 1.0f), 1.6f);
         }

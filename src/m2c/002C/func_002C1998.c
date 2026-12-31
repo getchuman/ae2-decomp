@@ -4,7 +4,8 @@ void func_00280FD8(s32);
 extern s32 D_005366E0;
 extern s32 D_005DFCF0[];
 
-void func_002C1998(void) {
+/* The callers pass the player; it is not used here. */
+void func_002C1998(s32 player) {
     s32 *var_s0;
     s32 temp_a0;
     s32 var_s1;

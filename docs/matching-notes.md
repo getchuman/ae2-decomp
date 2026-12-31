@@ -204,7 +204,7 @@ functions that match, unless it says otherwise. What is marked as a guess fits t
 - **The sides of an `if`**: the game's first block is the one written first. `!= 0` first or `== 0` first is visible in
   `beqz`/`bnez` and in which block jumps away. `func_0014B020`, `func_00150950`
 - **The `return` in one case**: where the game jumps straight to the end of the function without reading the state again, that case has `return;`
-  and not `break;`. Seen in `func_00167078`, which does not match yet
+  and not `break;`. `func_00167078`
 - **Reading a field that may have changed**: the game's load stands after a store of another type if the field is reached through a union, and may
   move in front of it if not. `AnyField` keeps the order until the real type is known. `func_00289680`
 
@@ -628,3 +628,116 @@ result are one variable that the instructions set themselves, so the compiler ca
   does not see that loop. This is a matching device. func_0024DFE0
 - **Ties in the scheduler** go to the instruction that adds fewer registers (one of its operands ends there), then to the one that more others wait
   for, then to the first in the source.
+
+## Lessons of the last twenty functions and of the clean-up
+
+**Loops and variables**
+
+- **A loop with a counter of its own**, not the `i` or `j` of the loops before it, changes the order of the comparison and the address at its
+  end. Cheap to try when the last instructions of a loop are exchanged. `func_002788E8`
+- **`li`, `sll`, `addu` in front of a loop** for a start index: `s32 first = 0, second = 5;` at the top of the function and
+  `for (i = 0; i < 4; i++, first++)`. `func_0031CAD0`
+- **`do { x = ...; } while (0)`** is a border for the scheduler. `i++` in both branches instead of once behind them also moves code.
+- **`if (first != -1) return first; if (second != -1) return second; return -1;`** in place of nested conditions. `func_0037A4E8`
+- **`if (!(a & 4)) x; else if (a & 8) x;`** for a condition with `||` whose two bodies were joined late. `func_0037A840`
+- **`break` instead of `return 0`** in the handler of a message changes the order in which the arguments of the call before it are loaded.
+  `func_0035D418`, `func_00355260`
+- **State machines** are a `switch (state)` with the bodies as cases and `default: return 0;`. `func_003057F0`
+
+**Types**
+
+- **The type of a field decides which loads and stores may pass each other.** Two fields of the same type keep their order. `func_0011DF68`
+- **A 128-bit global that stays behind a float store** is a `VecUnion`; a plain `s128` is loaded in front of it. `func_0014E040`
+- **A union as the type of a compound literal**, `(Work) { { kind, copy } }`, makes the compiler load the copy from the stack again.
+  `func_0011FFF0`
+- **An `s64` parameter** for a whole number that is put into a vector does not share its zero with others. `func_00336DA0`
+- **A structure as the result of a small function** avoids `movn` and gives `bnel`.
+
+**Vectors and inline assembly**
+
+- **The compiler has vector types and the multimedia instructions built in**: `typedef int v16qi __attribute__((mode(V16QI)));` and
+  `__builtin_mips5900_pextub(a, b)`. A cast between such types is a copy that stays until the registers are given out, so
+  `(v16qi) zero_wide()` gives the row `por v0,$0,$0`, `por a2,$0,v0`, `por a1,$0,v0`. `func_00349D88`
+- **The number of assembly statements in a block matters.** Each takes one place in the order, so two joined or divided statements move
+  everything behind them. `func_001853E8`, `func_0014E040`
+- **`por a2,$0,a3` in front of a call** comes from two equal inline calls in the argument list, not from a shared variable. `func_0014E040`
+- **An operand of an assembly statement counts twice** when registers are given out: an extra or joined statement decides between two values.
+- **A row of ordinary instructions between VU0 instructions** can be part of one hand-written block, with its registers in the clobber list.
+  `func_001C8ED8`
+
+**Registers**
+
+- **A `void` function whose last block keeps an address in `$v0`** may return that address, even if its callers do not use it. `func_002039B8`
+- Values that live only inside one block are ordered by references times the logarithm of the references times the size, divided by the length
+  of life; the first gets the lowest register. For values that live across blocks the result is cut to a whole number, and equal ones go by
+  the number of the variable. Constants count with twice their life there. The dump of the pass (`-dg`, `-dl`) shows the numbers.
+- **An unused result of a pure function** adds a use of its argument and so changes who gets `s0`. `func_00109658`
+- **A pinned register often hides a wrong argument or a missing helper.** Look at the real definition of the called function first.
+  `func_00206720`
+- **A shared helper of the original, once found, makes many pins unnecessary** (`include/float_exponent.h`).
+
+**Before a function counts as finished**: `tools/check_one.sh`. Quick scores leave out the addresses of constants, so a constant that is one bit
+off does not show there.
+
+### Lessons of the last clean-up
+
+- `x <<= 7; x |= y;` as two statements counts more uses of `x` than one expression, and that can decide who gets a register.
+  `func_0037BE98`
+- `int mask = 1 << i;` keeps `li 1; sllv; and`. The test `flags & (1 << i)` written in one expression becomes `srav; andi 1`.
+  `func_0037A010`
+- A variable or a small inline function for a pointer decides the operand order of the `addu` that makes it. `func_003650F8`
+- `if (a) { ... } else { ...; goto done; }` with the value set after it, instead of the value set in both arms, replaced an empty `asm`
+  that held back a subtraction. `func_0037C8B8`
+- A short `return 4;` behind a comparison is moved in front of it, and then the compared constant cannot have `$2`. This happens in the
+  pass before register allocation, when the branch holds a single instruction.
+- When only two address registers are exchanged in front of a call, try a block that runs once (`do { } while (0)`) around the stores and
+  the call. It is a matching device and gets the note, although a macro may have stood there. `func_00123690`
+- **A store that stays in front of a load of another type** (`sh` before `lw`) can come from a union: the compiler lets a union member overlap
+  everything, but moves a `u16` store of a plain structure behind an `s32` load. `GsEntry` of `gs_packet.h` replaced a pin, an empty `asm`
+  and two `volatile`. `func_00365B88`, `func_00365D78`
+- `return 0;` right behind a comparison in a function with a result is moved in front of the comparison, which takes `$2` from the compared
+  constant. Leaving a `switch` with `break`, or one condition for both returns, keeps it behind. `func_003644C0`, `func_00361748`
+- **A call that both ways of an `if` end with** may have been written twice. The compiler joins the two copies, but only after the registers
+  are given out, so the shared part keeps the registers it had inside the branch. `func_003673D8`
+- **A second copy of a value in front of a loop** (`move t2,a0`) comes from a field that is read directly inside the loop: the load is moved
+  out of the loop and then replaced by the value that is already there. Reading the field where it is used, without a local variable,
+  replaced three pins. `func_0037DBB0`
+- **A callee wrongly declared `void`** changes the order in which the arguments are loaded, because a call with a result is another kind of
+  instruction to the scheduler. If only the order in front of a call is wrong, try the callee with a result. `func_00378B08`
+- **`x = (Union) { value };`** instead of `x.member = value;` changes the registers and the order around it a little. `func_002264A8`
+- **A loop that begins with a register copy where a zero is expected**, or a first test that the compiler folds away: set the counter in its
+  declaration and again in front of the loop. `func_002264A8`
+
+### Whole functions written again
+
+Most of the last fixed registers did not go away one at a time. Writing the whole function again did it: real structures, a `switch`, fields
+read at every use, plain `for` loops over arrays. What decided single cases:
+
+- **Count the arguments of every callee against its definition.** One superfluous argument, or an address where the function takes 16 bytes
+  by value, is enough to keep a function from matching.
+- **A structure by value.** A function that copies two 64-bit halves of `*arg` to the stack and then uses the copy takes the 16 bytes by
+  value: `void f(Handle key)`. `func_0024A048`, `func_0026B7B8`
+- **A function inside a function.** If the caller passes its own frame in `$2`, the callee was nested (an extension of GCC). `func_001E2AC8`
+- **A function that calls itself** at the end (`return f(self, 1);`) becomes a jump back to its start. `func_002060C8`
+- **Long `else if` chains** with the full body in every branch: the compiler joins the equal tails itself. `func_002D9900`, `func_002E56B8`
+- **Early returns**: each on its own, joined with `||`, or nested. The grouping decides where a shared `li v0,k` stands. `func_002DF588`
+- **An `s128` local whose address is passed** gets its place on the stack late, a union or an array gets it at once. That decides the order of
+  the locals in the frame.
+- **An asm helper in a loop** whose result variable is set twice is not moved out of the loop. `func_00200D38`
+- **A block that runs once** (`do { } while (0)`, as in many macros) is a barrier for the scheduler, before and after register allocation, and
+  leaves no instruction. `func_001D8688`
+- **A helper with a result type but no `return`** marks `$2` or `$f0` as used in the first scheduling pass and leaves no instruction either.
+- **Equal endings written out.** If a block is reached from two different tests (`a || (b && c)`, an exit shared by several cases), the source
+  may have had an `if` / `else if` / `else` with the complete ending in every branch. The compiler joins equal endings only after it has given
+  out the registers. The code shows nothing of it, but the counts that decide who gets which register are different. Worth a try when all
+  instructions are right and only registers are exchanged. `func_0031CCA8`
+- **Constants in the units of the source.** `0x7000` as a corner is `(u32) ((-256.0f + 2048.0f) * 16.0f)`: pixels from the middle of the
+  screen, converted by an inline function and cut to 16 bits. The result is the same number, but the folded conversion to an unsigned integer
+  leaves steps in the first scheduling pass that vanish later, so the instructions around it come in another order. A signed conversion does
+  not do this. The neighbour `func_001CCBB8` converts the same way while the game runs. `func_001CB0C8`, `func_001CCB48`
+- **A constant in a variable that is used once, much later**, stands where it was set in the first scheduling pass and moves to its use after
+  that. `func_0028C7F8`
+- **An argument of an empty struct type** (`(Nothing) {}`) writes no code, but its temporary takes one place in the first scheduling pass.
+  It is a device, not a finding: use it where exactly one place is missing and nothing natural explains it. `func_001CAC20`
+- **Look at the relatives together.** `func_001CB0C8`, `func_001CCB48` and `func_001CAC20` draw the same corners. The conversion from pixels was
+  visible in a fourth function that does it while the game runs, and it was the key to all three.

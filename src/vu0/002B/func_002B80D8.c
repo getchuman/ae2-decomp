@@ -4,7 +4,7 @@
 
 u8 func_0029BDD8(s32, u32, s32, s32, f32);
 u16 func_002AE690(s32, s32);
-s128 func_002B3D88(s32, s32);
+void func_002B3D88(s32, s32);
 
 void func_002B80D8(void *arg0) {
     s32 value6;

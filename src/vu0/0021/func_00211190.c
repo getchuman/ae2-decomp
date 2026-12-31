@@ -44,7 +44,7 @@ s64 func_00223290(void);
 f32 func_002232C0(void);
 f32 func_00223368(void);
 void func_00223480(const char *, ...);
-s32 func_00224510(u32);
+void *func_00224510(u32);
 Handle func_0026B108(void *);
 s32 func_002812C0(s128, s128, s128, f32);
 extern VecUnion D_003EE0F0[], D_003EE150[], D_003EE190[], D_003EE220[], D_003EE230[], D_003EE240[], D_00554D30[];

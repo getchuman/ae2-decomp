@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-u16 func_00223810(s8);
+void *func_00223810(s32);
 /* An inline function between the two is a guess; its real name is unknown. See docs/matching-notes.md. */
-static inline s32 func_00223810_inline(s32 a0) { return func_00223810(a0); }
+static inline void *func_00223810_inline(s32 a0) { return func_00223810(a0); }
 u8 func_00259578(s32, f32, f32);
 static inline void func_00259578_inline(s32 a0, f32 a1, f32 a2) { func_00259578(a0, a1, a2); }
 

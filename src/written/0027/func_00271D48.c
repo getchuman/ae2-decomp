@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "float_minmax.h"
+#include "int_min_in_place.h"
 #include "vu0.h"
 #include "globals/D_003DD270.h"
 
@@ -21,6 +22,10 @@ void func_00271178(s128);
 
 typedef struct { u8 p0[0xE0]; s32 fE0; s32 fE4; s32 fE8; s32 fEC; s32 fF0; s32 fF4; s32 fF8; s32 fFC; s32 f100; s32 f104; f32 f108; f32 f10C; } T004D08F0;
 extern T004D08F0 D_004D08F0;
+
+static inline s32 int_limit(s32 x, s32 low, s32 high) {
+    return int_min(int_max_in_place(x, low), high);
+}
 
 void func_00271D48(void *arg0, s32 unused) {
     s64 sp[32];
@@ -80,23 +85,9 @@ update_colors:
     scale = 1.0f - float_clamp(direction.f[1], 0.0f, 1.0f);
     func_00198078((s32)(red * scale) | ((s32)(green * scale) << 8) | ((s32)(blue * scale) << 16));
     {
-        /* Matching device: retain the register sequence for the packed 0..255 clamp. */
-        register s32 narrowed __asm__("$2");
-        register s32 high __asm__("$3");
-        register s32 low __asm__("$4");
-        register s128 lower __asm__("$5");
-        register s128 upper __asm__("$6");
+        s32 opacity = ((s32) ((1.0f - scale) * 12.0f) + 90) * (255.0f - alpha) * 0x1.42850ap-7f;
 
-        f32 strength, delta;
-        strength = (1.0f - scale) * 12.0f;
-        delta = 255.0f - alpha;
-        high = 255;
-        low = 0;
-        narrowed = (s32)(((s32)strength + 90) * delta * 0x1.42850ap-7f);
-        lower = pmaxw(narrowed, low);
-        narrowed = low_word(lower);
-        upper = pminw(narrowed, high);
-        func_00198068(low_word(upper));
+        func_00198068(int_limit(opacity, 0, 255));
     }
 mark_active:
     D_004D08F0.fF0 = 1;

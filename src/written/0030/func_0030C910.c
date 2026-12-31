@@ -3,7 +3,7 @@
 #include "mmi.h"
 #include "vu0.h"
 
-int func_001D3118(void *, s128, void *, int, u64);
+void func_001D3118(void *, s128, void *, int, u64);
 int func_001DA978(int);
 void func_00339AB0(int, void *, int, int);
 void func_00345B88(int, void *);

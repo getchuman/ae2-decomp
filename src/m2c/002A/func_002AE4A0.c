@@ -5,7 +5,7 @@ s128 func_001B79C0(s32);
 void func_00272058(f32, f32, f32, s32);
 void func_0029BC90(s32, s32, f32, s32);
 void func_002B3700(s32, f32);
-s128 func_002B3D88(s32, s32);
+void func_002B3D88(s32, s32);
 
 void func_002AE4A0(s32 arg0) {
     s32 temp_v1;

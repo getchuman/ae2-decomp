@@ -1,21 +1,23 @@
 #include "common.h"
-#include "mmi.h"
 #include "float_minmax.h"
+#include "mmi.h"
 #include "vu0.h"
 
-void func_00359E08(VecUnion *a, VecUnion *b) {
-    /* Matching device: the original spills the starting vector once and
-       keeps a register copy for the VU0 blend. */
-    s128 saved;
-    f32 amount = a[1].f[0];
-    f32 one = 1.0f;
-    register f32 zero __asm__("$f2") = 0.0f;
-    s128 start = b[7].v;
-    register s128 end __asm__("$3");
-    __asm__("" : "+r"(start) : "f"(amount), "f"(one), "f"(zero));
+/* The vector 7 of `to` a part of the way towards the vector of `from`; the old one stays on the stack, but nothing reads it.
+   Matching device: the block that runs once keeps the two limits together, perhaps a macro in the original. */
+void func_00359E08(VecUnion *from, VecUnion *to) {
+    VecUnion saved;
+    f32 amount = from[1].f[0];
+    f32 one, zero;
+    s128 start, end;
+
+    do {
+        one = 1.0f;
+        zero = 0.0f;
+    } while (0);
+    start = to[7].v;
     amount = float_max(float_min(amount, one), zero);
-    end = a[1].v;
-    saved = start;
-    __asm__("" : "+r"(start) : "m"(saved));
-    b[7].v = vec_lerp(start, end, amount);
+    end = from[1].v;
+    saved.v = start;
+    to[7].v = vec_lerp(start, end, amount);
 }

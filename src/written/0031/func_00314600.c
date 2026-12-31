@@ -4,7 +4,7 @@
 #include "vu0.h"
 
 void func_001C9178(s32, f32);
-int func_001D3118(void *, s128, void *, int, u64);
+void func_001D3118(void *, s128, void *, int, u64);
 extern u8 D_00503330[];
 
 #define M ((void *)0x70003210)
@@ -12,25 +12,21 @@ extern u8 D_00503330[];
 #define B ((void *)0x70003290)
 #define TRANSLATION M2C_MEMBER((void *)0x70003000, VecUnion *, 0x240).v
 
+/* Matching device: a union member overlaps every type, so its load stays behind the stores of the matrix. */
+typedef union {
+    f32 f;
+    s32 w;
+} Word;
+
 void func_00314600(void *obj) {
     if (M2C_MEMBER(obj, int *, 0xC0) == 5) {
-        s128 pos = vec_with_y(M2C_MEMBER(obj, s128 *, 0x1A0), 15.0f);
+        s128 pos;
         int table[2][2] = {{0x10000, 0x20000}, {0x40000, 0x80000}};
         int index = M2C_MEMBER(obj, int *, 0x88);
 
-        /* Matching device: finish the table copy before translation and prepare the
-           rotation matrix address before loading the angle. */
-        {
-            void *out = M;
-            __asm__("" : "+r"(out));
-            mat_translation(out, &pos);
-        }
-        __asm__("" : : : "memory");
-        {
-            int m = 0x70003250;
-            __asm__("" : "+r"(m) : : "memory");
-            func_001C9178(m, -M2C_MEMBER(obj, f32 *, 0x94));
-        }
+        pos = vec_with_y(M2C_MEMBER(obj, s128 *, 0x1A0), 15.0f);
+        mat_translation(M, &pos);
+        func_001C9178(0x70003250, -M2C_MEMBER(obj, Word *, 0x94).f);
         mat_mul(M, M, R);
         mat_scale(M, M, vec_set(35.0f, 30.0f, 10.0f, 0.0f));
         mat_copy(B, M);

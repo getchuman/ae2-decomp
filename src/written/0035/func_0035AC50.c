@@ -87,7 +87,7 @@ void func_001847A0(Robot *);
 void func_00185518(Robot *, s32);
 void func_00191DE0(s128, s128, s32, s32);
 void func_001B6C00(s32, s128, s128);
-void func_001C8260(s128, s32);
+s32 func_001C8260(s128, s32);
 void func_00359570(void *, s32);
 void func_0035AB98(Robot *);
 void func_0035ABD8(Robot *);
@@ -97,7 +97,7 @@ extern s128 D_005279E0[], D_005279F0[], D_00527A00[], D_00527A10[], D_00527A20[]
 void func_00185E70(void *, void *, void *);
 s32 func_00185FD0(Robot *, s32);
 void func_001861A8(void *, void *, void *);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_001B79C0(s32);
 void func_001C9178(Turn *, f32);
 void func_00272058(f32, f32, f32, s32);

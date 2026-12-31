@@ -19,7 +19,6 @@ s32 func_00114378(s32 arg0) {
     struct Word { u8 value[4]; };
     volatile union { struct Word bytes; s32 value; } param;
     s128 resource;
-    s128 result;
     s32 target;
     s32 context;
     s32 state;
@@ -37,22 +36,11 @@ s32 func_00114378(s32 arg0) {
     target = func_00128458(func_001FE5B8(), M2C_FIELD(actor, s128 *, 0x10));
     func_001FE5C8(context, actor);
     func_001FE5F0(context, target);
-    {
-        /* Matching device: share v0 and keep the comparison live into the
-         * true arm to put the zero vector in the beql delay slot. */
-        s64 equal = vec_equal(M2C_FIELD(actor, s128 *, 0x20), D_004E6870);
-        s32 test = (s32)equal;
-        s128 selected;
-        __asm__("" : : "r"(test));
-        if (test) {
-            __asm__ volatile("" : : "r"(test));
-            selected = M2C_FIELD(actor, s128 *, 0x30);
-        } else {
-            selected = (s128) 0;
-        }
-        result = selected;
+    if (vec_equal(M2C_FIELD(actor, s128 *, 0x20), D_004E6870)) {
+        M2C_FIELD(state, s128 *, 0x20) = M2C_FIELD(actor, s128 *, 0x30);
+    } else {
+        M2C_FIELD(state, s128 *, 0x20) = (s128) 0;
     }
-    M2C_FIELD(state, s128 *, 0x20) = result;
     handle = func_001E1AB8(param.value);
     M2C_FIELD(state, s32 *, 0x30) = 0;
     M2C_FIELD(state, s32 *, 0) = handle;

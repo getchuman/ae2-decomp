@@ -1,105 +1,148 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
-void func_001C9178(s32, f32);
-void func_001C93B8(s32, s128);
+
+/* The names are guesses. */
+/* Matching device: a union member overlaps every type, so its load stays behind the stores of the matrix. */
+typedef union {
+    f32 f;
+    s32 w;
+} Word;
+
+typedef struct {
+    u8 unk0[0x10];
+    VecUnion position; /* 0x10 */
+    u8 unk20[0x2C];
+    f32 height;        /* 0x4C */
+} Target;
+
+typedef struct {
+    u8 unk0[0x70];
+    f32 unk70;
+    u8 unk74[0x48];
+    s32 track;         /* 0xBC */
+    u8 unkC0[4];
+    f32 speed;         /* 0xC4 */
+    u8 unkC8[0x1F0];
+    s32 flags;         /* 0x2B8 */
+    s32 flags2;        /* 0x2BC */
+    u8 unk2C0[4];
+    s32 flags3;        /* 0x2C4 */
+    u8 unk2C8[0x1C];
+    s32 unk2E4;
+    u8 unk2E8[0xDC];
+    f32 radius;        /* 0x3C4 */
+    f32 narrowing;     /* 0x3C8 */
+    f32 rise;          /* 0x3CC */
+    u8 unk3D0[4];
+    f32 length;        /* 0x3D4 */
+    f32 time;          /* 0x3D8 */
+    Word nearest;      /* 0x3DC */
+    f32 progress;      /* 0x3E0 */
+    f32 share;         /* 0x3E4 */
+    u8 unk3E8[8];
+    s128 unk3F0;
+    s128 position;     /* 0x400 */
+    s128 rotation;     /* 0x410 */
+    s128 direction;    /* 0x420 */
+    s128 matrix[4];    /* 0x430 */
+    u8 unk470[0x38];
+    s32 target;        /* 0x4A8 */
+} Camera;
+
+/* Scratchpad: the matrices used below. */
+typedef struct {
+    u8 unk0[0x210];
+    s128 matrix[4];    /* 0x210 */
+    s128 rotation[4];  /* 0x250 */
+    s128 turn[4];      /* 0x290 */
+    s128 saved[4];     /* 0x2D0 */
+} Scratch;
+
+#define SCRATCH ((Scratch *) 0x70003000)
+
+void func_001C9178(s128 *, f32);
+void func_001C93B8(s128 *, s128);
 s128 func_001C9500(s128);
 void func_00200470(s32, f32);
 s32 func_00200508(s32);
 s128 func_00200518(s32);
 s128 func_00200588(s32);
 s128 func_002005E8(s32);
-void func_0033AEC8(s32, s32);
-s32 func_003422F8(s32, s32);
+void func_0033AEC8(s32, Camera *);
+Target *func_003422F8(Camera *, s32);
 
+void func_003412D8(s32 arg0, Camera *camera) {
+    s128 origin, rotation, direction, position;
+    Target *target;
+    s32 state;
+    f32 radius;
 
-void func_003412D8(s32 arg0, s32 arg1) {
-    s128 positions[3];
-    /* Matching device: preserve the scalar product in f0 and the two packed vectors in a0 and v1. */
-    register f32 ratio __asm__("$f0");
-    f32 componentY, distance;
-    register f32 angle __asm__("$f0");
-    s32 dest;
-    register s128 side __asm__("$4");
-    s128 origin;
-    s128 direction;
-    s128 orientation;
-    s128 translation;
-    register s128 basePosition __asm__("$3");
-    s128 transformed;
-    s128 position;
-    s32 status;
-    s32 target;
-
-    func_0033AEC8(arg0, arg1);
-    if ((!(M2C_MEMBER(arg1, s32 *, 0x2C4) & 8) || !(M2C_MEMBER(arg1, s32 *, 0x2B8) & 1)) && (M2C_MEMBER(arg1, s32 *, 0x2E4) != 0)) {
-        target = func_003422F8(arg1, M2C_MEMBER(arg1, s32 *, 0x4A8));
-        if (target != 0) {
-            M2C_MEMBER(arg1, s32 *, 0x2E4) = 2;
-            func_00200470(M2C_MEMBER(arg1, s32 *, 0xBC), M2C_MEMBER(arg1, f32 *, 0x3D8));
-            status = func_00200508(M2C_MEMBER(arg1, s32 *, 0xBC));
-            M2C_MEMBER(arg1, s128 *, 0x3F0) = func_00200588(M2C_MEMBER(arg1, s32 *, 0xBC));
-            if (status == -1) {
-                if (M2C_MEMBER(arg1, f32 *, 0xC4) < 0.0f) {
-                    M2C_MEMBER(arg1, s32 *, 0x2C4) |= 0x10;
+    func_0033AEC8(arg0, camera);
+    if ((!(camera->flags3 & 8) || !(camera->flags & 1)) && camera->unk2E4 != 0) {
+        target = func_003422F8(camera, camera->target);
+        if (target != NULL) {
+            camera->unk2E4 = 2;
+            func_00200470(camera->track, camera->time);
+            state = func_00200508(camera->track);
+            camera->unk3F0 = func_00200588(camera->track);
+            if (state == -1) {
+                if (camera->speed < 0.0f) {
+                    camera->flags3 |= 0x10;
                 } else {
-                    M2C_MEMBER(arg1, s32 *, 0x2C4) |= 0x80;
+                    camera->flags3 |= 0x80;
                 }
-                M2C_MEMBER(arg1, s32 *, 0x2C4) |= 8;
+                camera->flags3 |= 8;
             }
-            origin = func_00200518(M2C_MEMBER(arg1, s32 *, 0xBC));
-            orientation = func_002005E8(M2C_MEMBER(arg1, s32 *, 0xBC));
-            direction = func_001C9500(orientation);
-            if (M2C_MEMBER(arg1, s32 *, 0x2BC) & 2) {
+            origin = func_00200518(camera->track);
+            rotation = func_002005E8(camera->track);
+            direction = func_001C9500(rotation);
+            if (camera->flags2 & 2) {
+                s128 side, from;
+                s128 at;
+
                 side = vec_normalize(vec_cross(direction, pcpyud_a0(vec_unit_w())));
-                ratio = M2C_MEMBER(arg1, f32 *, 0x3E0);
-                ratio *= M2C_MEMBER(arg1, f32 *, 0x3C8);
-                distance = M2C_MEMBER(arg1, f32 *, 0x3C4) * (1.0f - ratio);
-                position = vec_add(vec_add(origin, vec_scale(side, -distance)), vec_scale(side, M2C_MEMBER(arg1, f32 *, 0x3DC)));
-                positions[0] = position;
-                mat_translation((void *)0x70003210, &positions[0]);
-                func_001C93B8(0x70003250, orientation);
-                mat_mul((void *)0x70003210, (void *)0x70003210, (void *)0x70003250);
-                basePosition = M2C_MEMBER((void *)0x70003000, s128 *, 0x240);
-                M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = vec_with_y(basePosition, (low_float(prot3w(basePosition)) - M2C_MEMBER(target, f32 *, 0x4C)) + M2C_MEMBER(arg1, f32 *, 0x3CC));
-                mat_copy((void *)(arg1 + 0x430), (void *)0x70003210);
+                radius = camera->radius * (1.0f - camera->progress * camera->narrowing);
+                from = vec_add(origin, vec_scale(side, -radius));
+                at = position = vec_add(from, vec_scale(side, camera->nearest.f));
+                mat_translation(SCRATCH->matrix, &at);
+                func_001C93B8(SCRATCH->rotation, rotation);
+                mat_mul(SCRATCH->matrix, SCRATCH->matrix, SCRATCH->rotation);
+                {
+                    s128 place = SCRATCH->matrix[3];
+
+                    SCRATCH->matrix[3] = vec_with_y_in_high(place, low_float(prot3w(place)) - target->height + camera->rise);
+                }
+                mat_copy(camera->matrix, SCRATCH->matrix);
             } else {
-                positions[1] = origin;
-                mat_translation((void *)0x70003210, &positions[1]);
-                func_001C93B8(0x70003250, orientation);
-                mat_copy((void *)0x700032D0, (void *)0x70003250);
-                func_001C9178(0x70003290, M2C_MEMBER(arg1, f32 *, 0x3DC));
-                mat_mul((void *)0x70003250, (void *)0x70003250, (void *)0x70003290);
-                mat_mul((void *)0x70003210, (void *)0x70003210, (void *)0x70003250);
-                ratio = M2C_MEMBER(arg1, f32 *, 0x3E0);
-                ratio *= M2C_MEMBER(arg1, f32 *, 0x3C8);
-                distance = M2C_MEMBER(arg1, f32 *, 0x3C4) * (1.0f - ratio);
-                transformed = mat_apply((void *)0x70003210, vec_set(0.0f, 0.0f, distance, 1.0f));
-                M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = transformed;
-                position = transformed;
-                positions[2] = position;
-                mat_translation((void *)0x70003210, &positions[2]);
-                /* Matching device: interleave scratchpad address generation and rotation loads. */
-                dest = 0x70000000;
-                angle = 3.1415926f;
-                __asm__("" : "+r"(dest) : "f"(angle) : "memory");
-                dest |= 0x3290;
-                __asm__("" : : "r"(dest) : "memory");
-                func_001C9178(dest, M2C_MEMBER(arg1, f32 *, 0x3DC) + angle);
-                mat_mul((void *)0x700032D0, (void *)0x700032D0, (void *)0x70003290);
-                mat_mul((void *)0x70003210, (void *)0x70003210, (void *)0x700032D0);
-                translation = M2C_MEMBER((void *)0x70003000, s128 *, 0x240);
-                M2C_MEMBER((void *)0x70003000, s128 *, 0x240) = vec_with_y(translation, low_float(prot3w(translation)) + M2C_MEMBER(arg1, f32 *, 0x3CC));
-                mat_copy((void *)(arg1 + 0x430), (void *)0x70003210);
+                s128 at = origin;
+                s128 at2;
+
+                mat_translation(SCRATCH->matrix, &at);
+                func_001C93B8(SCRATCH->rotation, rotation);
+                mat_copy(SCRATCH->saved, SCRATCH->rotation);
+                func_001C9178(SCRATCH->turn, camera->nearest.f);
+                mat_mul(SCRATCH->rotation, SCRATCH->rotation, SCRATCH->turn);
+                mat_mul(SCRATCH->matrix, SCRATCH->matrix, SCRATCH->rotation);
+                radius = camera->radius * (1.0f - camera->progress * camera->narrowing);
+                position = SCRATCH->matrix[3] = mat_apply(SCRATCH->matrix, vec_set(0.0f, 0.0f, radius, 1.0f));
+                at2 = position;
+                mat_translation(SCRATCH->matrix, &at2);
+                func_001C9178(SCRATCH->turn, camera->nearest.f + 3.1415926f);
+                mat_mul(SCRATCH->saved, SCRATCH->saved, SCRATCH->turn);
+                mat_mul(SCRATCH->matrix, SCRATCH->matrix, SCRATCH->saved);
+                {
+                    s128 place = SCRATCH->matrix[3];
+
+                    SCRATCH->matrix[3] = vec_with_y_in_high(place, low_float(prot3w(place)) + camera->rise);
+                }
+                mat_copy(camera->matrix, SCRATCH->matrix);
             }
-            componentY = low_float(prot3w(orientation));
-            M2C_MEMBER(arg1, s32 *, 0x2C4) = (s32) (M2C_MEMBER(arg1, s32 *, 0x2C4) & ~0x98);
-            M2C_MEMBER(arg1, s128 *, 0x420) = direction;
-            M2C_MEMBER(arg1, f32 *, 0x70) = componentY;
-            M2C_MEMBER(arg1, s128 *, 0x410) = orientation;
-            M2C_MEMBER(arg1, s128 *, 0x400) = position;
+            camera->flags3 &= ~0x98;
+            camera->direction = direction;
+            camera->unk70 = low_float(prot3w(rotation));
+            camera->rotation = rotation;
+            camera->position = position;
         }
     }
 }

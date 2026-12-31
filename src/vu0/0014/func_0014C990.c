@@ -15,7 +15,7 @@ s128 func_001383B8(s32);
 void func_00138470(s32, s128);
 f32 func_00138500(s32, s128);
 void func_00138FA8(s32, s32);
-void func_001395D8(s32, s128, f32);
+void func_001395D8(s32, f32, s128);
 void func_00139768(s32);
 void func_001398A8(s32, s128, f32, s32);
 void func_00139980(s32);
@@ -107,11 +107,11 @@ void func_0014C990(s32 arg0) {
         if (!(low_float(func_0017C778()) >= 0.0f)) {
             var_v0 = func_0017C778();
             var_f12 = -2.0f;
-            func_001395D8(temp_s2, var_v0, var_f12);
+            func_001395D8(temp_s2, var_f12, var_v0);
         } else {
             temp_s0 = func_0017C778();
             var_f12 = 2.0f;
-            func_001395D8(temp_s2, temp_s0, var_f12);
+            func_001395D8(temp_s2, var_f12, temp_s0);
         }
         break;
     case 5:

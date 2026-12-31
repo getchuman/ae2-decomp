@@ -32,9 +32,6 @@ void func_00361690(s32);
 extern M2C_UNK D_00528020[];
 
 s128 func_00361748(s32 arg0, s32 arg1) {
-    /* Matching device: pins preserve the action check and response registers.
-       Empty asm keeps the direction and first message argument live across the position load. */
-    register s128 temp_a1 __asm__("$5");
     s32 actor = func_001DA910(arg0, 0x7660);
 
     switch (arg1) {
@@ -59,14 +56,7 @@ s128 func_00361748(s32 arg0, s32 arg1) {
         s32 action = M2C_MEMBER(actor, s32 *, 0x7150);
         s32 effect, damage, mask;
         void *state, *settings;
-        register s128 zero __asm__("$2");
-        s128 high;
-        register s32 code __asm__("$3");
-        if (!action) break;
-        {
-            register s32 disabled __asm__("$2") = 0xFF;
-            if (action == disabled) return 0;
-        }
+        if (!action || action == 0xFF) return 0;
         if (M2C_MEMBER(actor, s32 *, 0x7154) <= 0) return 0;
         state = (void *)(actor + 0x7260);
         effect = func_002C3C28();
@@ -84,9 +74,8 @@ s128 func_00361748(s32 arg0, s32 arg1) {
                 func_00359570(actor + 0x1D30, 1);
                 func_0035F178(actor, 0xB);
             } else {
-                temp_a1 = script_arg(5);
-                if (!vec_equal(temp_a1, (s128)0)) {
-                    M2C_MEMBER(actor, s128 *, 0x180) = vec_add(M2C_MEMBER(actor, s128 *, 0x180), vec_scale(vec_normalize(temp_a1), 3.0f));
+                if (!vec_equal(script_arg(5), (s128) 0)) {
+                    M2C_MEMBER(actor, s128 *, 0x180) = vec_add(M2C_MEMBER(actor, s128 *, 0x180), vec_scale(vec_normalize(script_arg(5)), 3.0f));
                 }
                 func_00359620(actor + 0xEC0);
                 func_00359620(actor + 0x1CB0);
@@ -101,10 +90,7 @@ s128 func_00361748(s32 arg0, s32 arg1) {
             if (damage >= 0) return 0;
             if (func_00184838(actor, -damage)) func_001848A8(actor, script_arg(4));
         }
-        zero = (s128)0;
-        high = pcpyud(zero, zero);
-        code = 3;
-        return pcpyld(high, prot3w(pextlw(code, zero)));
+        return vec_with_word_x((s128) 0, 3);
     }
     case 4:
         func_001857E8(actor, arg0);
@@ -117,21 +103,10 @@ s128 func_00361748(s32 arg0, s32 arg1) {
         ScriptStack *stack = D_003B20A0.script;
         s32 receiver = low_word(script_arg_of(stack, 1));
         s32 source;
-        register s128 dir __asm__("$24");
-        s128 position;
-        register s32 first __asm__("$2");
+
         if (low_word(script_arg_of(stack, 0)) != 0x1E) break;
         source = func_001DA978(M2C_MEMBER(actor, s32 *, 0x7214));
-        {
-            register s128 zero __asm__("$2") = (s128)0;
-            dir = pcpyud(zero, zero);
-            dir = pcpyld(dir, pextlw(1.0f, zero));
-        }
-        first = 0;
-        __asm__("" : "+r"(first));
-        position = M2C_MEMBER(state, s128 *, 0x90);
-        __asm__("" : "+r"(dir));
-        send_message_8(receiver, first, source, 0x16, 0xA, position, dir);
+        send_message_8(receiver, 0, source, 0x16, 0xA, M2C_MEMBER(state, s128 *, 0x90), vec_with_y_in_high((s128) 0, 1.0f));
         break;
     }
     case 0x38:

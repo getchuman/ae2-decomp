@@ -21,46 +21,65 @@ extern s32 D_0053479C;
 extern Skier *D_00536578;
 extern s32 D_0053657C;
 
-void func_001E15E8(void)
-{
-    s128 name[6];
+/* An entry of the script by a name that is made from a number. The names are guesses. */
+static inline s32 find_id(char *format, s32 i) {
+    VecUnion name;
+
+    name.v = 0;
+    func_00393F20(&name, 16, format, i);
+    return func_00200150(name.v);
+}
+
+static inline s32 find_id_two(char *format, s32 i, s32 j) {
+    VecUnion name;
+
+    name.v = 0;
+    func_00393F20(&name, 16, format, i, j);
+    return func_00200150(name.v);
+}
+
+static inline s32 find_place(char *format, s32 i) {
+    VecUnion name;
+
+    name.v = 0;
+    func_00393F20(&name, 16, format, i);
+    return func_001DA650(name.v);
+}
+
+static inline s32 find_place_two(char *format, s32 i, s32 j) {
+    VecUnion name;
+
+    name.v = 0;
+    func_00393F20(&name, 16, format, i, j);
+    return func_001DA650(name.v);
+}
+
+void func_001E15E8(void) {
     s32 i;
     s32 j;
     Lift *lift;
     Line *line;
-    register Entry *entry __asm__("$16");
-    s32 *id;
 
-    if (++D_0053657C != 1) return;
+    if (++D_0053657C != 1) {
+        return;
+    }
     D_00536578 = func_001A3868(sizeof(Skier), D_00511510, D_0053479C);
     D_00536578->liftCount = 0;
     for (i = 0; i < 8; i++) {
         lift = &D_00536578->lifts[i];
-        name[0] = 0;
-        func_00393F20(&name[0], 16, D_00535138, i);
-        lift->id = func_00200150(name[0]);
-        if (!lift->id) break;
-        {
-            /* Matching device: reserve s4 until the lift and globals are in place. */
-            Globals *table;
-            register s32 held __asm__("$20");
-            j = 0;
-            table = &D_003B20A0;
-            __asm__("" : : "r"(j));
-            __asm__("" : "=r"(held));
-            __asm__("" : : "r"(held), "r"(lift));
-            __asm__("" : : "r"(table));
-            lift->count = 0;
-            entry = lift->entries;
-            for (; j < 16; j++, entry++) {
-                name[1] = 0;
-                func_00393F20(&name[1], 16, D_00511520, i, j);
-                entry->handle = func_001DA650(name[1]);
-                if (!entry->handle) break;
-                entry->index = func_00202290((s32) table->unkA8[0], func_001DA710(entry->handle));
-                entry->lift = lift;
-                lift->count++;
+        lift->id = find_id(D_00535138, i);
+        if (lift->id == 0) {
+            break;
+        }
+        lift->count = 0;
+        for (j = 0; j < 16; j++) {
+            lift->entries[j].handle = find_place_two(D_00511520, i, j);
+            if (lift->entries[j].handle == 0) {
+                break;
             }
+            lift->entries[j].index = func_00202290((s32) D_003B20A0.unkA8[0], func_001DA710(lift->entries[j].handle));
+            lift->entries[j].lift = lift;
+            lift->count++;
         }
         D_00536578->liftCount++;
     }
@@ -69,27 +88,23 @@ void func_001E15E8(void)
     for (i = 0; i < 16; i++) {
         line = &D_00536578->lines[i];
         line->count = 0;
-        id = line->ids;
         for (j = 0; j < 8; j++) {
-            name[2] = 0;
-            func_00393F20(&name[2], 16, D_00511530, i, j);
-            if (!(*id++ = func_00200150(name[2]))) break;
+            line->ids[j] = find_id_two(D_00511530, i, j);
+            if (line->ids[j] == 0) {
+                break;
+            }
             line->count++;
         }
-        if (!j) break;
-        name[3] = 0;
-        func_00393F20(&name[3], 16, D_00511540, i);
-        line->init = func_001DA650(name[3]);
-        line->alt = !line->init;
+        if (j == 0) {
+            break;
+        }
+        line->init = find_place(D_00511540, i);
+        line->alt = line->init == 0;
         if (line->alt) {
-            name[4] = 0;
-            func_00393F20(&name[4], 16, D_00511550, i);
-            line->init = func_001DA650(name[4]);
+            line->init = find_place(D_00511550, i);
             D_00536578->altCount++;
         }
-        name[5] = 0;
-        func_00393F20(&name[5], 16, D_00511560, i);
-        line->jump = func_001DA650(name[5]);
+        line->jump = find_place(D_00511560, i);
         D_00536578->lineCount++;
     }
 }

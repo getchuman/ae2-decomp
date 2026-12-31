@@ -23,12 +23,14 @@ extern ScriptValue D_004F4890;
 extern ScriptValue D_004F48A0;
 extern ScriptValue D_004F48B0;
 
+static inline void send(s32 object, s32 message, s128 value) {
+    script_begin();
+    script_push(value);
+    SCRIPT_RECEIVER(object)(object, message, value);
+    script_end();
+}
+
 void func_0016BA30(s32 arg0, s32 arg1) {
-    ScriptReceiver receiver;
-    s128 zero;
-    s128 value;
-    /* Matching device: reserve a1 for the message while setting up the script stack. */
-    register s32 msg __asm__("$5");
     s32 actor;
     s32 object;
     s32 delay;
@@ -36,7 +38,6 @@ void func_0016BA30(s32 arg0, s32 arg1) {
     s32 work;
     s32 timer;
     u32 state;
-    s32 recipient;
 
     work = 0;
     actor = M2C_MEMBER(arg1, s32 *, 0);
@@ -77,15 +78,7 @@ void func_0016BA30(s32 arg0, s32 arg1) {
         }
         func_00138F90(actor);
         func_0017FE78(D_004F48B0.q);
-        recipient = func_001DA978(object);
-        msg = 0x36;
-        script_begin();
-        zero = (s128) 0;
-        value = vec_with_word_x(zero, 1);
-        receiver = SCRIPT_RECEIVER(recipient);
-        script_push(value);
-        receiver(recipient, msg, value);
-        script_end();
+        send(func_001DA978(object), 0x36, vec_with_word_x(0, 1));
         func_00137CF8(actor, M2C_MEMBER(arg1, s128 *, 0x90), -1, 0xA);
         M2C_MEMBER(arg1, s32 *, 0x14B0) = 1;
         timer = 0x3C;

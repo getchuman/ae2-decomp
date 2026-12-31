@@ -1,10 +1,15 @@
 #include "common.h"
 #include "mmi.h"
 
+typedef struct {
+    VecUnion key;
+    s128 unk10;
+} NodeEntry;
+
 typedef struct Node {
     struct Node *next;
     void *flags;
-    s128 *entry;
+    NodeEntry *entry;
     s32 state;
     u8 pad[0x1C];
     s32 index;
@@ -38,22 +43,20 @@ s32 func_0034BE98(s32);
 
 void func_00193A08(s32 index, s32 id) {
     Group *g = &D_003DCEE0[index];
-    /* Preserve the initial key on the stack. */
-    volatile s128 key;
-    /* Preserve the data cursor register. */
+    VecUnion key;
     u8 *data;
     u8 *cursor;
     s128 *name;
     Node *node;
+    NodeEntry *entry;
     u32 i;
-    s128 *iter;
 
     g->data = 0;
     g->map = 0;
     g->ids = 0;
     g->table = 0;
     g->flags = 0;
-    key = func_0019E8B0(id);
+    key.v = func_0019E8B0(id);
     if (index == 0) {
         data = func_00192D80(*D_004F97C0, *D_004F97D0);
     } else if (index == 2) {
@@ -71,16 +74,10 @@ void func_00193A08(s32 index, s32 id) {
     g->ids = func_001A3868(g->names * 4, D_004F9810, D_0053479C);
     name = (s128 *)(cursor + 32);
     for (i = 0; i < g->names; i++) {
-        s32 id = func_0034BE98((s32)name++);
-        /* Match the ID table address register. */
-        register s32 *ids __asm__("$3") = g->ids;
-        ids[i] = id;
+        g->ids[i] = func_0034BE98((s32) name);
+        name++;
     }
-    {
-        /* Match the name table size register. */
-        u32 bytes = g->names * 16;
-        g->table = cursor + bytes + 32;
-    }
+    g->table = cursor + g->names * 16 + 32;
     g->map = func_001B24E0();
     g->capacity = 12;
     g->nodes = func_001A3868(g->count * sizeof(Node), D_004F9820, D_00534618);
@@ -93,18 +90,11 @@ void func_00193A08(s32 index, s32 id) {
     g->nodes[i].next = 0;
     g->nodes[i].flags = 0;
     node = g->nodes;
-    iter = (s128 *)(cursor + g->offset);
-    for (i = 0; i < g->count; i++) {
-        node->entry = iter;
+    entry = (NodeEntry *) (cursor + g->offset);
+    for (i = 0; i < g->count; i++, node++) {
+        node->entry = entry;
         node->state = 0;
         node->index = index;
-        {
-            /* Preserve the lookup argument order. */
-            register void *map __asm__("$4") = ((volatile Group *)g)->map;
-            register s128 value __asm__("$5") = *(volatile s128 *)iter;
-            func_001B2608(map, value, node);
-        }
-        iter += 2;
-        node++;
+        func_001B2608(g->map, (entry++)->key.v, node);
     }
 }

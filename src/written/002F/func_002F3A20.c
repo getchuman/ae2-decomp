@@ -35,7 +35,7 @@ typedef struct {
 void func_00194508(s128, f32, f32);
 void func_00194860(s128, s32, s32);
 void func_001948F8(s128, u32, s32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_002F34C8(Menu *, s32, s32, s32);
 s32 func_002F3518(Menu *, s32, s32, s32);
 void func_002F3620(f32, f32, s128, f32, f32, f32, s32);

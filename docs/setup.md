@@ -47,7 +47,7 @@ python3 tools/progress.py
 ```
 
 The split writes the disassembly to `asm/`, which Git ignores. For the American version,
-`progress.py` then counts 9,430 functions; the matched ones appear after a build. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
+`progress.py` then counts 9,431 functions; the matched ones appear after a build. Functions that splat did not find, or whose borders are wrong, get a line in `config/symbol_addrs.txt`.
 
 ## 5. The compiler
 
@@ -62,6 +62,7 @@ get() {
 }
 get ee-gcc2.96
 get ee-gcc2.9-991111-01
+get ee-gcc3.2-040921      # only for strchr and strcmp, see src/lib/sdk/040921-no-gcse-no-sched
 ```
 
 **Evidence.** On 2026-12-23 all 9,426 functions were drafted with m2c and compared. Functions that came out byte for byte

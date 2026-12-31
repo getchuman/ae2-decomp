@@ -2,21 +2,21 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-#include "pair64.h"
+#include "handle.h"
 
 void func_00214458(s32);
 void func_00214938(s32, s32);
 void func_00214948(s32, s32);
-s32 func_00224510(s32);
+void *func_00224510(s32);
 s32 func_00224DB0(s128);
 void func_0026A3F8(s32, s32);
-Pair64 func_0026B108(s32);
+Handle func_0026B108(void *);
 void func_0026B3B8(s32, s128);
 void func_0026B630(s32, f32);
 
 void func_00215960(s32 arg0) {
   s32 t0;
-  Pair64 c_0;
+  Handle c_0;
   VecUnion v_10;
   s128 temp_v0_2;
   s128 temp_v0_3;
@@ -29,12 +29,7 @@ void func_00215960(s32 arg0) {
       M2C_FIELD(arg0, VecUnion *, 0x30).v = vec_set(294.694f, -13.0f, -315.32276f, 0.0f);
       if (M2C_FIELD(arg0, s32 *, 0xC) == 0x14) {
       c_0 = func_0026B108(func_00224510((M2C_FIELD(arg0, s32 *, 0x2B4) == 0) ? (0x7F) : (0x80)));
-      {
-        s64 a_ = M2C_FIELD(&c_0, s64 *, 0);
-        s64 b_ = M2C_FIELD(&c_0, s64 *, 8);
-        M2C_FIELD(arg0, s64 *, 0x2c0) = a_;
-        M2C_FIELD(arg0, s64 *, 0x2c8) = b_;
-      }
+      copy_handle(arg0 + 0x2c0, &c_0);
       func_00214458(arg0 + 0x2C0);
       func_0026B3B8(arg0 + 0x2C0, vec_set(0.1f, 0.2f, 0.0f, 0.0f));
       t0 = 0x2C0;

@@ -40,7 +40,7 @@ s32 sceSifResetIop(const char *arg, s32 mode)
     sceSifStopDma();
     {
         /* matching device: stage the register number in a0 before the call. */
-        register s32 reg __asm__("$4") = (s32)0x80000000;
+        s32 reg = (s32)0x80000000;
         __asm__ volatile("" : "+r"(reg));
         addr = sceSifGetReg(reg);
     }

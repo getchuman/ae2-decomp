@@ -27,24 +27,16 @@ typedef struct {
 
 s32 func_001A8638(State *s) {
     u32 flags, command;
-    /* Preserve the busy flag register. */
-    register s32 busy __asm__("$2");
+
     if (!s->ready) {
         return 0;
     }
-    busy = s->busy;
-    if (busy) {
-        return 1;
-    }
-    {
-        /* Match the device setup block. */
-        do {
-            flags = func_001A85C8();
-            *(volatile u32 *)0x10002010 = (flags & ~4) << 16;
-            command = (((flags >> 2) & 1) << 24) | 0x10010000;
-            *(volatile u32 *)0x10002000 = command;
-            s->busy = 1;
-        } while (0);
+    if (!s->busy) {
+        flags = func_001A85C8();
+        *(volatile u32 *) 0x10002010 = (flags & ~4) << 16;
+        command = (((flags >> 2) & 1) << 24) | 0x10010000;
+        *(volatile u32 *) 0x10002000 = command;
+        s->busy = 1;
     }
     return 1;
 }

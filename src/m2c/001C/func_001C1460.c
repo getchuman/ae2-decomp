@@ -1,19 +1,22 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "handle.h"
 
-void func_0024A150(s32);
-extern M2C_UNK D_0054A8D0[];
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    u8 pad0[0x48];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x1C];
+    Handle handle;
+} State;
+
+Handle func_0024A150(void);
+extern State D_0054A8D0;
 
 void func_001C1460(void) {
-    u8 sp[0x10];
-    s8 *var_s0;
-
-    var_s0 = (void *)D_0054A8D0;
-    var_s0 = (void *)D_0054A8D0;
-    M2C_FIELD((void *)D_0054A8D0, s32 *, 0x48) = 0x64;
-    M2C_FIELD((void *)D_0054A8D0, s32 *, 0x4C) = 0;
-    M2C_FIELD((void *)D_0054A8D0, s32 *, 0x50) = 0;
-    func_0024A150((s32) sp);
-    M2C_FIELD((void *)D_0054A8D0, s64 *, 0x70) = M2C_FIELD(sp, s64 *, 0x0);
-    M2C_FIELD((void *)D_0054A8D0, s64 *, 0x78) = M2C_FIELD(sp, s64 *, 0x8);
+    D_0054A8D0.unk48 = 100;
+    D_0054A8D0.unk4C = 0;
+    D_0054A8D0.unk50 = 0;
+    D_0054A8D0.handle = func_0024A150();
 }

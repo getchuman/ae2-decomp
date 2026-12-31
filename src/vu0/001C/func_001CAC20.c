@@ -1,0 +1,111 @@
+#include "common.h"
+#include "mmi.h"
+#include "vu0.h"
+#include "matrix_stack.h"
+#include "gs_packet.h"
+
+/* The names in this file are guesses. */
+typedef struct {
+    u8 name[8]; /* of the picture */
+    s8 kind;
+} StageInfo;
+
+typedef struct {
+    StageInfo *info;
+    s8 unk4[0x2C];
+} StageRow;
+
+/* An empty struct, a GNU extension. */
+typedef struct {
+} Nothing;
+
+s128 func_001A41B0(const u8 *);
+void func_001C8658(s32, s32);
+s32 func_001C87E8(s32);
+s32 func_0034BE40(s128);
+void func_0034D3E0(s32);
+extern StageRow D_003AF9FC[];
+extern s32 D_003B2118[];
+extern s128 D_00503080[];
+
+static inline s128 vec_scale_add(s128 v, f32 scale, s128 offset) {
+    return vec_add(vec_scale(v, scale), offset);
+}
+
+/* The place in the picture (0 to 1) for a point of the square, turned by the top matrix. */
+static inline s128 texture_at(s128 v) {
+    return vec_scale_add(mat_apply(matrix_top(), v), 0.5f, vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+}
+
+/* Pixels from the middle of the screen to the units of the graphics chip: sixteenths, the middle at 2048. */
+static inline s16 to_fixed(f32 pixels) {
+    return (u32) ((pixels + 2048.0f) * 16.0f);
+}
+
+/* The place in the picture for the next corner; returns the entry after it.
+   matching device: the last argument is empty and does nothing. It leaves a mark in the compiler that takes a place in the first scheduling
+   and writes no code; without it, the last corner gets other registers. */
+static inline GsEntry *put_texture(GsEntry *entry, s128 at, Nothing nothing) {
+    s64 place = low_long(at);
+
+    entry->q = pcpyld(2, place);
+    return entry + 1;
+}
+
+/* One corner; returns the entry after it. */
+static inline GsEntry *put_corner(GsEntry *entry, f32 x, f32 y, s64 reg) {
+    entry->h[0] = to_fixed(x);
+    entry->h[1] = to_fixed(y);
+    entry->w[1] = -1;
+    entry->l[1] = reg;
+    return entry + 1;
+}
+
+/* Draws the stage's picture over the middle 512 x 448 pixels of the screen, turned by the top matrix. */
+void func_001CAC20(void) {
+    s32 stage = D_003B2118[0];
+    s128 name;
+    s128 at;
+    GsEntry *packet;
+    GsEntry *entry;
+
+    if ((u32) (stage - 1) < 30) {
+        name = func_001A41B0(D_003AF9FC[stage].info->name);
+    } else {
+        name = D_00503080[0];
+    }
+    func_0034D3E0(func_0034BE40(name));
+
+    packet = (GsEntry *) func_001C87E8(0x13);
+    entry = &packet[1];
+    entry->l[0] = 0;
+    entry->l[1] = 0x47;
+    entry = &packet[2];
+    entry->l[0] = 0x44;
+    entry->l[1] = 0x42;
+    entry = &packet[3];
+    entry->w[0] = 0x80000000;
+    entry->f[1] = 1.0f;
+    entry->l[1] = 1;
+    entry = &packet[4];
+    entry->l[0] = 0x54;
+    entry->l[1] = 0;
+    entry = &packet[5];
+
+    at = vec_set(-1.2f, -1.0f, 0.0f, 1.0f);
+    entry = put_texture(entry, texture_at(at), (Nothing) {});
+    entry = put_corner(entry, -256.0f, -224.0f, 0xD);
+    at = vec_set(1.2f, -1.0f, 0.0f, 1.0f);
+    entry = put_texture(entry, texture_at(at), (Nothing) {});
+    entry = put_corner(entry, 256.0f, -224.0f, 0xD);
+    at = vec_set(-1.2f, 1.0f, 0.0f, 1.0f);
+    entry = put_texture(entry, texture_at(at), (Nothing) {});
+    entry = put_corner(entry, -256.0f, 224.0f, 5);
+    at = vec_set(1.2f, 1.0f, 0.0f, 1.0f);
+    entry = put_texture(entry, texture_at(at), (Nothing) {});
+    entry = put_corner(entry, 256.0f, 224.0f, 5);
+
+    packet->l[0] = (entry - packet - 1) | 0x1000000000008000LL;
+    packet->l[1] = 0xE;
+    func_001C8658((s32) entry, 1);
+}

@@ -13,7 +13,7 @@ void func_0026CAD8(s32, s128);
 extern f32 D_003B2164[];
 
 /* The game writes the second half of a handle first. */
-Handle func_001BD4C0(Handle arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 unused) {
+Handle func_001BD4C0(Handle arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
     func_0026CC68((s32) &arg0);
     func_0026CB58((s32) &arg0, fparg2);
     func_0026CA10((s32) &arg0, vec_set(fparg0, fparg1, 0.0f, 0.0f));

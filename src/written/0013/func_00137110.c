@@ -6,9 +6,8 @@ void func_001DA890(s32, s128);
 void func_001DA8A0(s32, s128);
 
 void func_00137110(s32 arg0) {
-  /* Match register allocation of the vectors before the two setters. */
   s128 temp_a1;
-  register s128 temp_a1_2 __asm__("$5");
+  s128 temp_a1_2;
   s128 temp_v1;
   s128 temp_v1_2;
   temp_a1 = M2C_FIELD(arg0, s128 *, 0x10);

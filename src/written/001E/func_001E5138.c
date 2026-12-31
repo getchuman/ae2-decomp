@@ -13,13 +13,9 @@ void func_002081F8(s32, s32);
 extern M2C_UNK D_00553730[];
 
 void func_001E5138(s32 arg0, s32 arg1) {
-    /* Matching device: keep the angle increment, tick and phase in their original registers. */
-    register f32 step __asm__("$f0");
-    register f32 tick __asm__("$f1");
     f32 elapsed;
     f32 factor;
     f32 scale;
-    register f32 phase __asm__("$f21");
     f32 angle;
     s128 jitterB, jitterA;
     s128 offset;
@@ -58,11 +54,8 @@ void func_001E5138(s32 arg0, s32 arg1) {
         }
     }
     counter = (void *)arg1 + 0x30;
-    step = 6.2831851f;
-    step /= (f32) M2C_MEMBER((void *)D_00553730, s32 *, 0x24);
-    tick = (f32) M2C_MEMBER(counter, s32 *, 0)++;
-    phase = step * tick;
-    offset = pcpyld_0b(pextlw_a0(M2C_MEMBER((void *)D_00553730, f32 *, 0x20) * func_001A2C40(phase - 1.5707963f)));
+    scale = 6.2831851f / (f32) M2C_MEMBER((void *)D_00553730, s32 *, 0x24) * (f32) M2C_MEMBER(counter, s32 *, 0)++;
+    offset = pcpyld_0b(pextlw_a0(M2C_MEMBER((void *)D_00553730, f32 *, 0x20) * func_001A2C40(scale - 1.5707963f)));
     model = M2C_MEMBER(arg1, s32 *, 0x40);
     origin = func_00207D60(model);
     extent = func_00207D78(model);
@@ -92,5 +85,4 @@ void func_001E5138(s32 arg0, s32 arg1) {
         M2C_MEMBER(arg1, s128 *, 0x100) = vec_add(M2C_MEMBER(arg1, s128 *, 0x100), jitterB);
     }
     func_00192518(M2C_MEMBER(arg1, s32 *, 0x54), origin);
-    return;
 }

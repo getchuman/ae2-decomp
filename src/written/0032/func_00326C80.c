@@ -1,7 +1,7 @@
 #include "common.h"
 #include "mmi.h"
 
-void func_00326E68(s32, s128, s32, f32, f32, f32, f32, f32);
+void func_00326E68(s8 *, s128, s32, f32, f32, f32, f32, f32);
 int sprintf(char *, const char *, ...);
 typedef struct { u8 p0[0x14]; s32 count; u8 p1[0x4]; f32 yOffset; u8 p2[0x10]; s128 pos; f32 alpha; } T004DB160;
 extern T004DB160 D_004DB160;
@@ -71,12 +71,12 @@ void func_00326C80(s32 arg0) {
             leftOffset = 0.07f;
         }
         leftY = low_float(prot3w(D_004DB160.pos));
-        func_00326E68((s32)buf, color, arg0,
+        func_00326E68((s8 *) buf, color, arg0,
             (0.2f - leftOffset) + low_float(D_004DB160.pos), D_004DB160.yOffset + leftY + half,
             leftScale * quarter, height, spacing);
     }
     dashX = low_float(D_004DB160.pos);
-    func_00326E68((s32)D_00535E58, color, arg0,
+    func_00326E68((s8 *) D_00535E58, color, arg0,
         dashX + half, low_float(prot3w(D_004DB160.pos)) + half, quarter, digitHeight, zero);
 
     {
@@ -93,7 +93,7 @@ void func_00326C80(s32 arg0) {
             rightOffset = 0.07f;
         }
         rightY = low_float(prot3w(other->pos));
-        func_00326E68((s32)sp, color, arg0,
+        func_00326E68((s8 *) sp, color, arg0,
             (0.8f - rightOffset) + low_float(other->pos), other->yOffset + rightY + 0.5f,
             rightScale * 0.25f, 0.28571428f, 0.0f);
     }

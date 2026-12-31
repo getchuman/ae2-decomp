@@ -11,7 +11,7 @@ typedef struct {
 } Icon;
 
 Sprite *func_0018A3F8(s32);
-s32 func_00224510(u32);
+void *func_00224510(u32);
 s128 func_00228CB8(s32, s32);
 s32 func_0034BE98(s32);
 extern Icon D_003EFA60[], D_003EFA84[], D_003EFA90[], D_003EFAA8[], D_003EFACC[], D_003EFAF0[], D_003EFAFC[], D_003EFB08[], D_003EFB14[], D_003EFB20[], D_003EFB2C[];

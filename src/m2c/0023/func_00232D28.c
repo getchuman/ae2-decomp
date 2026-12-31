@@ -1,5 +1,5 @@
 #include "common.h"
 
-void func_00232D28(void) {
+void func_00232D28(void *self) {
 
 }

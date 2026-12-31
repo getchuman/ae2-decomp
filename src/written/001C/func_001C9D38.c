@@ -26,11 +26,19 @@ void func_001C9F70(void);
 f32 func_001A2C40(f32);
 s32 func_001B79C0(s32);
 
+/* Choices 1 to 4 as 0 to 3; any other value picks one of the last three at random. */
+static inline s32 pick(s32 choice) {
+    choice--;
+    if ((u32) choice < 4) {
+        return choice;
+    }
+    return random_below(3) + 1;
+}
+
 void func_001C9D38(s32 type, s32 duration, s128 option) {
     s32 i;
     Vertex *p;
     u32 choice;
-    register s32 scratch __asm__("$4");
 
     func_001C9F70();
     if (D_003ED470.state) {
@@ -70,13 +78,7 @@ void func_001C9D38(s32 type, s32 duration, s128 option) {
         func_001B79C0(16);
         break;
     case 9:
-        choice = D_003ED470.option.words[1] - 1;
-        if (choice < 4) {
-            /* Matching device: reserve a0 on this path to keep bnez and its shared delay slot. */
-            __asm__("" : "=r"(scratch));
-        } else {
-            choice = random_below(3) + 1;
-        }
+        choice = pick(D_003ED470.option.words[1]);
         D_003ED470.option.words[1] = choice;
         break;
     case 11:

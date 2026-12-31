@@ -25,21 +25,11 @@ extern void func_001A3BC0(void *, void *);
 extern void func_001B2520(void *);
 
 void func_00193E90(s32 index) {
-    /* Matching device: form the byte offset in a0 before adding the table base. */
-    register u32 off __asm__("$4");
-    Node *p;
     Entry *e;
-    /* Match the initial entry address calculation. */
-    Entry *base = D_003DCEE0;
-    register Entry *current __asm__("$3");
-    __asm__("" : "+r"(base));
-    off = (u32)index * sizeof(Entry);
+    Node *p;
 
-    current = (Entry *)(off + (u32)base);
-    __asm__("" : "+r"(current) : "r"(base));
-    p = current->head;
-    /* Preserve the entry in s1 across callbacks. */
-    e = current;
+    p = D_003DCEE0[index].head;
+    e = &D_003DCEE0[index];
     while (p) {
         s128 *name = p->name;
         p = p->next;

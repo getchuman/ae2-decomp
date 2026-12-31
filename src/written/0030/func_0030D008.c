@@ -31,14 +31,12 @@ s128 func_0030D008(int id, int obj, s128 arg2) {
     other = func_002C3208();
     INT(0x494) = 1;
     if (other) {
-        /* Matching device: keep the first start point in v1. */
-        register s128 origin __asm__("$3") = OTHER;
-        from[0] = origin;
+        from[0] = OTHER;
         to[0] = VEC(0);
         from[1] = vec_with_y(OTHER, low_float(prot3w(VEC(0))));
         to[1] = VEC(0);
         from[2] = OTHER;
-        to[2] = vec_with_y(VEC(0), low_float(prot3w(OTHER)));
+        to[2] = vec_with_y_in_high(VEC(0), low_float(prot3w(OTHER)));
         for (i = 0; i < 3; ++i) {
             if (func_001D38E8(from[i], to[i], &hit, &normal, 0x100, 0)) {
                 if (low_float(normal) != 0.0f || low_float(pcpyud_a0(normal)) != 0.0f) {

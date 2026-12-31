@@ -101,7 +101,7 @@ s32 func_002AC478(Player *, s32);
 s32 func_002AD9A8(Player *);
 void func_002B3700(Player *, f32);
 void func_002B39A8(Player *, f32, f32, f32);
-s128 func_002B3D88(Player *, s32);
+void func_002B3D88(Player *, s32);
 
 /* The jump of the player: its start, the second jump, the way through the air and the dive. */
 void func_002AC748(Player *self) {

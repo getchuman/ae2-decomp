@@ -7,7 +7,7 @@ void func_001B9038(s32, f32);
 void func_001C7720(s128);
 s32 func_001C7748(void);
 void func_00223480(s32, ...);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 void func_00228838(void *, s128);
 s32 func_0022CFB0(void);
 s32 func_00249F10(s32);

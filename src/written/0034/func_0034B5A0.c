@@ -1,25 +1,34 @@
 #include "texture_block.h"
 
 extern s32 D_005FE7E0[];
+
 void func_0034B560(void);
 
+/* A corner of a rectangle in the coordinates of the graphics chip. */
 typedef union {
-    struct { s32 x, y, z, w; };
-    s128 value;
+    struct {
+        s32 x, y, z, w;
+    };
+    s128 v;
 } Point;
 
-/* Retail constructs four fixed-point corners per block but never passes
-   the points to a drawing routine. Matching device: volatile keeps those
-   stack writes, and pins and empty asm keep the second pass calculations
-   and stores in retail order. */
+static inline void point_set(Point *p, s32 x, s32 y, s32 z, s32 w) {
+    p->x = x;
+    p->y = y;
+    p->z = z;
+    p->w = w;
+}
+
+/* A map of the texture memory: a square for every block, and a larger one for every block that was used. The corners are
+   computed, but nothing draws them. */
 void func_0034B5A0(void) {
-    volatile Point p[4];
-    int i, j;
+    Point corners[4];
+    s32 i, j;
+
     for (i = 0; i < D_005FE7E0[1]; i += D_00536750[i].size) {
-        for (j = i; j < i + D_00536750[i].size; ++j) {
-            int x;
-            int y;
-            int height;
+        for (j = i; j < i + D_00536750[i].size; j++) {
+            s32 x, y, height, x0, y0;
+
             if (i == j) {
                 x = i % 16 * 8 + 16;
                 y = i / 16 * 8 + 128;
@@ -29,80 +38,29 @@ void func_0034B5A0(void) {
                 y = j / 16 * 8 + 134;
                 height = 2;
             }
-            {
-                int x0 = (x + 0x700) << 4;
-                int y0 = (y + 0x730) << 4;
-                int y1 = y0 + (height << 4) - 16;
-                int x1 = x0 + 112;
-                p[2].x = x0;
-                p[3].x = x1;
-                p[3].y = y1;
-                p[0].x = x0;
-                p[0].y = y0;
-                p[0].z = -1;
-                p[0].w = 0;
-                p[1].x = x1;
-                p[1].y = y0;
-                p[1].z = -1;
-                p[1].w = 0;
-                p[2].y = y1;
-                p[2].z = -1;
-                p[2].w = 0;
-                p[3].z = -1;
-                p[3].w = 0;
-            }
+            x0 = (x + 0x700) << 4;
+            y0 = (y + 0x730) << 4;
+            point_set(&corners[0], x0, y0, -1, 0);
+            point_set(&corners[1], x0 + 112, y0, -1, 0);
+            point_set(&corners[2], x0, y0 + (height << 4) - 16, -1, 0);
+            point_set(&corners[3], x0 + 112, y0 + (height << 4) - 16, -1, 0);
         }
     }
-    i = 0;
-    if (i < D_005FE7E0[1]) {
-        register int more __asm__("$9");
-        do {
-            register int y __asm__("$2") = i / 16 * 8 + 0x7B0;
-            register int x __asm__("$3") = i % 16 * 8;
-            int y0;
-            register int y1 __asm__("$6");
-            __asm__("" : "+r"(y), "+r"(x));
-            y <<= 4;
-            __asm__("" : "+r"(y) : : "$9");
+    for (i = 0; i < D_005FE7E0[1]; i++) {
+        s32 x = i % 16 * 8 + 16;
+        s32 y = i / 16 * 8 + 128;
 
-            {
-                int count = D_00536750[i].count;
-                i++;
-                more = i < D_005FE7E0[1];
-                __asm__("" : "+r"(more), "+r"(y));
-                y1 = y + 144;
-                __asm__("" : "+r"(y1), "+r"(y));
-                y0 = y - 16;
-                if (count) {
-                    int x0;
-                    int x1;
-                    register int left __asm__("$2") = x + 0x710;
-                    __asm__("" : "+r"(left));
-                    left <<= 4;
-                    __asm__ volatile("" : "+r"(left));
-                    p[1].y = y0;
-                    __asm__ volatile("" : "+r"(left) : "m"(p[1].y));
-                    x1 = left + 144;
-                    __asm__("" : "+r"(x1), "+r"(left));
-                    x0 = left - 16;
-                    p[3].y = y1;
-                    p[0].y = y0;
-                    p[0].z = -1;
-                    p[0].w = 0;
-                    p[1].z = -1;
-                    p[1].w = 0;
-                    p[2].y = y1;
-                    p[2].x = x0;
-                    p[3].x = x1;
-                    p[0].x = x0;
-                    p[1].x = x1;
-                    p[2].z = -1;
-                    p[2].w = 0;
-                    p[3].z = -1;
-                    p[3].w = 0;
-                }
-            }
-        } while (more);
+        if (D_00536750[i].count) {
+            s32 x0 = ((x + 0x700) << 4) - 16;
+            s32 y0 = ((y + 0x730) << 4) - 16;
+            s32 x1 = ((x + 0x700) << 4) + 144;
+            s32 y1 = ((y + 0x730) << 4) + 144;
+
+            point_set(&corners[0], x0, y0, -1, 0);
+            point_set(&corners[1], x1, y0, -1, 0);
+            point_set(&corners[2], x0, y1, -1, 0);
+            point_set(&corners[3], x1, y1, -1, 0);
+        }
     }
     func_0034B560();
 }

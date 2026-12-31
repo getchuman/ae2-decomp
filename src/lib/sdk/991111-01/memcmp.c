@@ -31,7 +31,6 @@ int memcmp(const void *m1, const void *m2, size_t n)
             __asm__("pxor %0,%1,%2" : "=r"(x) : "r"(second), "r"(first));
             next = s2 + 16;
             __asm__("pcpyud %0,%1,%2" : "=r"(hi) : "r"(x), "r"(last), "r"(next));
-            __asm__("" : "=r"(lo) : "0"(x));
             diff = hi | lo;
 
             /* matching device: keep the conditional move ahead of the branch.

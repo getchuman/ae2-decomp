@@ -56,9 +56,7 @@ s32 func_003096D8(s32 arg0) {
     s32 i;
     s32 result;
     u32 state;
-    /* Matching device: keep the first sprite pointer in s0. */
-    register Sprite *shadow __asm__("$16");
-    Sprite *image;
+    Sprite *sprite;
     result = 0;
     position = func_0020BE98(M2C_FIELD((void *)D_005237B0, s128 *, 0), M2C_FIELD((void *)D_005237C0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
     size = func_0020BE98(M2C_FIELD((void *)D_005237D0, s128 *, 0), M2C_FIELD((void *)D_005237E0, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
@@ -121,30 +119,30 @@ s32 func_003096D8(s32 arg0) {
         break;
     case 7:
         M2C_FIELD(arg0, f32 *, 0xEA0) = (f32) (M2C_FIELD(arg0, f32 *, 0xEA0) * 0.6f);
-        shadow = func_0018A3F8(0);
-        shadow->unk4 = 1;
-        shadow->unk8 = 0x64;
-        shadow->unkC = -1;
-        set_colors(shadow, color_set(0.0f, 35.0f, 81.0f, 128.0f));
-        ((VecUnion *) &shadow->unk10)->v = vec_set(x + 0.5f, y + 0.5f, 0.0f, 0.0f);
-        ((VecUnion *) &shadow->unk30)->v = vec_set(((width * 0.6125f) + 0.015625f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), ((height * 0.7f) + 0.017857142f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
-        ((VecUnion *) &shadow->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-        shadow->unk88 = (f32) (M2C_FIELD(arg0, f32 *, 0xEA0) * 12.566369f);
-        shadow->unk8C = 0.0f;
-        image = func_0018A3F8(0);
-        image->unk4 = 1;
-        image->unk8 = 0x6E;
-        image->unkC = func_0034BE40(M2C_FIELD(arg0, s128 *, 0xE80));
-        set_colors(image, color_set(128.0f, 128.0f, 128.0f, 128.0f));
-        ((VecUnion *) &image->unk10)->v = vec_set(x + 0.5f, y + 0.5f, 0.0f, 0.0f);
-        ((VecUnion *) &image->unk30)->v = vec_set(width * 0.6125f * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), height * 0.7f * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
-        image->unk80 = 8;
-        image->unk82 = 8;
-        image->unk84 = 0x2000;
-        image->unk86 = 0x1C00;
-        ((VecUnion *) &image->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
-        image->unk88 = (f32) (M2C_FIELD(arg0, f32 *, 0xEA0) * 12.566369f);
-        image->unk8C = 0.0f;
+        sprite = func_0018A3F8(0);
+        sprite->unk4 = 1;
+        sprite->unk8 = 0x64;
+        sprite->unkC = -1;
+        set_colors(sprite, color_set(0.0f, 35.0f, 81.0f, 128.0f));
+        ((VecUnion *) &sprite->unk10)->v = vec_set(x + 0.5f, y + 0.5f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(((width * 0.6125f) + 0.015625f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), ((height * 0.7f) + 0.017857142f) * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
+        sprite->unk88 = (f32) (M2C_FIELD(arg0, f32 *, 0xEA0) * 12.566369f);
+        sprite->unk8C = 0.0f;
+        sprite = func_0018A3F8(0);
+        sprite->unk4 = 1;
+        sprite->unk8 = 0x6E;
+        sprite->unkC = func_0034BE40(M2C_FIELD(arg0, s128 *, 0xE80));
+        set_colors(sprite, color_set(128.0f, 128.0f, 128.0f, 128.0f));
+        ((VecUnion *) &sprite->unk10)->v = vec_set(x + 0.5f, y + 0.5f, 0.0f, 0.0f);
+        ((VecUnion *) &sprite->unk30)->v = vec_set(width * 0.6125f * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), height * 0.7f * ((2.0f * M2C_FIELD(arg0, f32 *, 0xEA0)) + 1.0f), 0.0f, 0.0f);
+        sprite->unk80 = 8;
+        sprite->unk82 = 8;
+        sprite->unk84 = 0x2000;
+        sprite->unk86 = 0x1C00;
+        ((VecUnion *) &sprite->unk50)->v = vec_set(0.5f, 0.5f, 0.0f, 0.0f);
+        sprite->unk88 = (f32) (M2C_FIELD(arg0, f32 *, 0xEA0) * 12.566369f);
+        sprite->unk8C = 0.0f;
         if (func_002385D0((s32) (void *)D_005E0D90) == 1) {
             M2C_FIELD(arg0, u32 *, 0xA9C) = 9U;
         }

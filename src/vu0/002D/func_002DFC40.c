@@ -13,7 +13,7 @@ void func_002DFDE8(s32, s32, s32);
 s32 func_002F9FB8(s32, s32);
 void func_002F9FE8(s32);
 s32 func_00394048(s32, s32, s32, ...);
-s32 func_00394188(s32, s32);
+s32 strcat(s32, s32);
 s32 func_0039459C(s32, s32);
 
 extern M2C_UNK D_00520AE8[];
@@ -65,7 +65,7 @@ void func_002DFC40(s32 arg0) {
         do {
             func_0039459C((s32) sp, (s32) var_s1);
             var_s2 += 1;
-            func_00394188((s32) sp, (s32) D_00535A30);
+            strcat((s32) sp, (s32) D_00535A30);
             func_002DFDE8(var_s6, (s32) sp, (s32) var_s1);
             var_s1 += 0x2A0;
         } while (var_s2 < M2C_MEMBER(D_00535A28, s32 *, 0x3E1C0));

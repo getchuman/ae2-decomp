@@ -36,7 +36,7 @@ typedef struct {
     s128 direction;    /* 0x400 */
 } Ball;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 void func_001C9108(void *, f32);
 s128 func_001C9B90(s128, s128, s128);
 s32 func_001D2D68(s128, s128, s128 *, s128 *);

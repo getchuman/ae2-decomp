@@ -1,10 +1,11 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 
 void func_0020AE50(s32);
 void func_0020B158(s32);
-void func_0024A150(s32);
+Handle func_0024A150(void);
 s32 func_00394048(s32, s32, s32, ...);
 
 extern M2C_UNK D_005131D0[];
@@ -14,7 +15,6 @@ extern M2C_UNK D_00535220[];
 
 void func_0020B360(void *arg0) {
     s32 n;
-    u8 sp[0x20];
     s32 var_a1;
     s32 var_s3;
     void *var_a0;
@@ -32,17 +32,13 @@ void func_0020B360(void *arg0) {
     for (var_s3 = 0; var_s3 < 4; var_s3++) {
         M2C_MEMBER(var_s1, s32 *, 0) = 0;
         var_s1 += 4;
-        func_0024A150((s32) sp);
-        M2C_MEMBER(var_s0, s64 *, 0) = M2C_MEMBER(sp, s64 *, 0x0);
-        M2C_MEMBER(var_s0, s64 *, 8) = M2C_MEMBER(sp, s64 *, 0x8);
+        *(Handle *) var_s0 = func_0024A150();
         var_s0 += 0x10;
     }
     M2C_MEMBER(arg0, s32 *, 0x11070) = 0;
-    func_0024A150((s32) (sp + 0x10));
+    M2C_MEMBER(arg0, Handle *, 0x11080) = func_0024A150();
     n = 0;
-    M2C_MEMBER(arg0, s64 *, 0x11080) = M2C_MEMBER(sp, s64 *, 0x10);
     var_a2 = arg0 + 0x11090;
-    M2C_MEMBER(arg0, s64 *, 0x11088) = M2C_MEMBER(sp, s64 *, 0x18);
     for (; n < 2; n++) {
         M2C_MEMBER(var_a2, s32 *, 0) = 0;
         var_a0 = var_a2 + 0x10;

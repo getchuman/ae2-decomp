@@ -14,22 +14,14 @@ s32 func_001E2510(List *list, s128 *out)
             value = entry->value;
         }
     }
-    if (best) {
-        Entry *next = best->next;
+    if (best && best->next) {
         Entry *cur;
-        if (next) {
-            cur = best;
-            if (next->next) {
-                register Entry *link __asm__("$2") = next;
-                /* Matching device: retain the two pointers as the loop advances. */
-                do {
-                    cur = link;
-                    link = cur->next;
-                } while (link->next);
-            }
-            result = cur->result;
-            if (out)
-                *out = cur->point;
+
+        for (cur = best; cur->next->next; cur = cur->next) {
+        }
+        result = cur->result;
+        if (out) {
+            *out = cur->point;
         }
     }
     return result;

@@ -21,8 +21,6 @@ void func_002832B0(void) {
     s32 temp_v0;
     s32 temp_v1;
     s32 id;
-    /* Matching device: retain the selected value and slot base in v0 and a1. */
-    register s32 value __asm__("$2");
     s32 base;
     s32 var_a3;
     s32 i;
@@ -57,15 +55,12 @@ void func_002832B0(void) {
         i -= 1;
         slot += 4;
     } while (i >= 0);
-    if (M2C_FIELD(((M2C_FIELD(state, s32 *, 0xB0C) * 4) + base), s32 *, 0xAF0) != 0) {
-        selected = D_003E0660.unk3E;
-        M2C_FIELD(state, s32 *, 0xB0C) = selected;
-        value = M2C_FIELD(((selected * 4) + base), s32 *, 0xAF0);
-        M2C_FIELD(state, s32 *, 0xB14) = value;
+    if (M2C_FIELD(base + (M2C_FIELD(state, s32 *, 0xB0C)) * 4, s32 *, 0xAF0) != 0) {
+        M2C_FIELD(state, s32 *, 0xB0C) = D_003E0660.unk3E;
+        M2C_FIELD(state, s32 *, 0xB14) = M2C_FIELD(base + (M2C_FIELD(state, s32 *, 0xB0C)) * 4, s32 *, 0xAF0);
     } else {
-        value = M2C_FIELD(state, s32 *, 0xAFC);
         M2C_FIELD(state, s32 *, 0xB0C) = 0;
-        M2C_FIELD(state, s32 *, 0xB14) = value;
+        M2C_FIELD(state, s32 *, 0xB14) = ((s32 *) (state + 0xAFC))[0];
     }
     if (D_003B20A0.type == 0x1E) {
         id = (s32)1;
@@ -90,11 +85,8 @@ void func_002832B0(void) {
         M2C_FIELD(state, s32 *, 0xB0C) = 2;
         M2C_FIELD(state, s32 *, 0xAFC) = 0;
         M2C_FIELD(state, s32 *, 0xB00) = 0;
-        M2C_FIELD(state, s32 *, 0xB04) = id;
         M2C_FIELD(state, s32 *, 0xB08) = 0;
-        /* Keep all four slot writes before publishing the selection. */
-        __asm__ volatile("" ::: "memory");
-        M2C_FIELD(state, s32 *, 0xB14) = id;
+        M2C_FIELD(state, s32 *, 0xB04) = M2C_FIELD(state, s32 *, 0xB14) = id;
     }
     temp_a0 = M2C_FIELD(state, s32 *, 0xB14);
     i = 0;
@@ -107,7 +99,6 @@ void func_002832B0(void) {
     } while (i < 0xD);
     table = D_004D1290;
     func_00286E10();
-    /* Preserve the unadjusted table base across the callback lookup. */
 
     temp_v0 = M2C_FIELD(state, s32 *, 0xB14);
     if (table[temp_v0].callback) {

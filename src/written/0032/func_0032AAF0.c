@@ -1,486 +1,400 @@
 #include "common.h"
-#include "m2c_macros.h"
+
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x44];
+    s32 speed;         /* 0x44 */
+    u8 unk48[0x44];
+    s32 pass;          /* 0x8C */
+    s32 shot;          /* 0x90 */
+} Shape;
+
+typedef struct {
+    Shape *shape;
+    s32 unk4;
+    s32 side;
+    u8 unkC[8];
+    f32 angle;         /* 0x14 */
+    u8 unk18[0x1C];
+    s32 flags;         /* 0x34 */
+    u8 unk38[0xC];
+    s32 index;         /* 0x44 */
+} Player;
+
+typedef struct {
+    u8 unk0[0x38];
+    s32 cell;          /* 0x38 */
+    s32 unk3C;
+    s32 seen;          /* 0x40 */
+} Target;
+
+typedef struct {
+    u8 unk0[0x80];
+    Player player;     /* 0x080 */
+    u8 unkC8[0x398];
+    Target target;     /* 0x460 */
+} Runner;
+
+/* What a player has to fulfil: each test has a switch, followed by its limits. */
+typedef struct {
+    s32 needs3C;       /* 0x00 */
+    s32 needsSeen;     /* 0x04 */
+    s32 withFive;      /* 0x08 */
+    s32 withCurrent;   /* 0x0C */
+    s32 needsNear;     /* 0x10 */
+    s32 testSpeed, minSpeed, maxSpeed;             /* 0x14 */
+    s32 testShot, minShot, maxShot;                /* 0x20 */
+    s32 testPass, minPass, maxPass;                /* 0x2C */
+    s32 testCell, minX, maxX, minY, maxY;          /* 0x38 */
+    s32 testBall;                                  /* 0x4C */
+    f32 minBall, maxBall;
+    s32 freeBall;                                  /* 0x58 */
+    s32 testOther;                                 /* 0x5C */
+    f32 minOther, maxOther;
+    s32 freeOther;                                 /* 0x68 */
+    s32 testMate;                                  /* 0x6C */
+    f32 minMate, maxMate;
+    s32 freeMate;                                  /* 0x78 */
+    s32 testRank, rankFrom, rank;                  /* 0x7C */
+} Condition;
+
+typedef struct {
+    u8 unk0[0x30];
+    Condition holder;  /* 0x30 */
+    Condition receiver; /* 0xB8 */
+    s32 testAngle;     /* 0x140 */
+    s32 sectors;       /* 0x144 */
+    u8 unk148[0x158];
+} Rule;
+
+typedef union {
+    Rule rules[1];
+    struct {
+        u8 unk0[0x3E1CC];
+        s32 between[55];   /* 0x3E1CC */
+        s32 before[11][6]; /* 0x3E2A8 */
+        s32 ahead[2];      /* 0x3E3B0 */
+        s32 cells[60];     /* 0x3E3B8 */
+        s32 near[2];       /* 0x3E4A8 */
+    } s;
+} Rules;
+
+typedef struct {
+    s32 unk0[3];
+    s32 current;
+    s32 unk10[12];
+} Side;
+
+typedef struct {
+    u8 unk0[0x3710];
+    Side sides[2];
+} Game;
 
 f32 func_0031B928(s32, s32);
 f32 func_0031B9D8(s32, s32);
 s32 func_0031BB20(s32, s32);
-s32 func_0032CC88(s32, s32);
+s32 func_0032CC88(Player *, s32);
 s32 func_0032CCB8(s32);
 s32 func_0032CE78(s32, s32);
 s32 func_0032CEB0(s32, s32);
 s32 func_0032CEE8(s32, s32, s32, s32, s32, s32);
 f32 func_00336210(f32);
-extern M2C_UNK D_004D9EC8[];
-extern void *D_00535A28;
-extern void *D_00535C38;
 
-s32 func_0032AAF0(s32 arg0, s32 arg1) {
-    /* Matching device: pins retain the team, player and cursor registers.
-    The empty asm constraints preserve the loop start, the rejection
-    branch in the selector switch and the final boolean conversion. */
+extern Runner *D_004D9EC8[];
+extern Rules *D_00535A28;
+extern Game *D_00535C38;
+
+s32 func_0032AAF0(s32 id, Player *passer) {
     s8 eligible[11];
-    s32 first;
-    s32 last;
-    s32 found;
-    u32 clear;
-    u32 clear2;
-    f32 angle;
-    f32 temp_f1;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_a1_3;
-    s32 temp_s0;
-    void *temp_s0_2;
-    void *temp_s0_3;
-    s32 temp_s3_2;
-    register s32 team __asm__("$22");
-    s32 teamOffset;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 temp_v1_6;
-    s32 temp_v1_7;
-    s32 target;
-    s32 selector;
-    s32 var_a2;
-    s32 mask;
-    register s32 i __asm__("$17");
-    s32 any;
-    s32 candidate;
-    s32 sector;
-    void *entry;
-    void *rule;
-    void *details;
-    register void *player __asm__("$20");
-    void *var_a1;
-    void *var_s0_2;
-    void *var_s0_3;
-    void *var_s3;
-    void *var_s3_2;
+    s32 side = passer->side;
+    Rule *rule = &D_00535A28->rules[id];
+    s32 first = side * 5 + 1;
+    s32 last = side * 5 + 6;
+    s32 found = 0;
+    s32 n;
+    s32 i;
 
-    team = M2C_FIELD(arg1, s32 *, 8);
-    rule = D_00535A28 + (arg0 * 0x2A0);
-    found = 0;
-    teamOffset = team * 5;
-    first = teamOffset + 1;
-    last = teamOffset + 6;
-    candidate = first;
-    if (candidate >= last) {
-        goto done;
-    }
-    do {
-        if (candidate == M2C_FIELD(arg1, s32 *, 0x44)) {
-            goto skip;
+    for (n = first; n < last; n++) {
+        Player *player;
+        Target *target;
+
+        if (n == passer->index) {
+            continue;
         }
-        if (func_0032CE78(M2C_FIELD(rule, s32 *, 0xC0), candidate) != 0) {
-            goto skip;
+        if (func_0032CE78(rule->receiver.withFive, n)) {
+            continue;
         }
-        if (func_0032CEB0(M2C_FIELD(rule, s32 *, 0xC4), candidate) != 0) {
-            goto skip;
+        if (func_0032CEB0(rule->receiver.withCurrent, n)) {
+            continue;
         }
-        entry = M2C_FIELD(((candidate * 4) + (void *)D_004D9EC8), void **, 0);
-        {
-            s32 flags = M2C_FIELD(entry, s32 *, 0xB4);
-            if (flags & 0x8000) goto skip;
+        if (D_004D9EC8[n]->player.flags & 0x8000) {
+            continue;
         }
-        details = entry + 0x460;
-        player = entry + 0x80;
-        if (M2C_FIELD(rule, s32 *, 0xB8) && !M2C_FIELD(details, s32 *, 0x3C)) goto skip;
-        if (M2C_FIELD(rule, s32 *, 0xBC)) {
-            temp_a1 = M2C_FIELD(details, s32 *, 0x40);
-            if (!temp_a1) goto skip;
-            if (!M2C_FIELD(rule, s32 *, 0xC0) && !(temp_a1 & 0x420)) goto skip;
-            if (!M2C_FIELD(rule, s32 *, 0xC4) && !(temp_a1 & ((1U << M2C_FIELD(D_00535C38, s32 *, 0x371C)) | (1U << M2C_FIELD(D_00535C38, s32 *, 0x375C))))) goto skip;
+        target = &D_004D9EC8[n]->target;
+        player = &D_004D9EC8[n]->player;
+        if (rule->receiver.needs3C && !target->unk3C) {
+            continue;
         }
-        if (M2C_FIELD(rule, s32 *, 0xC8)) {
-            var_a2 = 0;
-            var_a1 = D_00535A28 + 0x3E4A8;
-            i = 1;
-            do {
-                var_a2 |= M2C_FIELD(var_a1, s32 *, 0) & (1U << M2C_FIELD(player, s32 *, 0x44));
-                var_a1 += 4;
-                i -= 1;
-            } while (i >= 0);
-            if (!var_a2) goto skip;
-        }
-        if (M2C_FIELD(rule, s32 *, 0xCC) == 0) {
-            goto block_34;
-        }
-        temp_v1_3 = M2C_FIELD(M2C_FIELD(player, void **, 0), s32 *, 0x44);
-        if (temp_v1_3 >= M2C_FIELD(rule, s32 *, 0xD0)) {
-            goto block_30;
-        }
-        goto skip;
-    block_30:
-        if (M2C_FIELD(rule, s32 *, 0xD4) >= temp_v1_3) {
-            goto block_33;
-        }
-        goto skip;
-    block_33:
-    block_34:
-        if (M2C_FIELD(rule, s32 *, 0xD8) == 0) {
-            goto block_41;
-        }
-        temp_v1_4 = M2C_FIELD(M2C_FIELD(player, void **, 0), s32 *, 0x90);
-        if (temp_v1_4 >= M2C_FIELD(rule, s32 *, 0xDC)) {
-            goto block_37;
-        }
-        goto skip;
-    block_37:
-        if (M2C_FIELD(rule, s32 *, 0xE0) >= temp_v1_4) {
-            goto block_40;
-        }
-        goto skip;
-    block_40:
-    block_41:
-        if (M2C_FIELD(rule, s32 *, 0xE4) == 0) {
-            goto block_48;
-        }
-        temp_v1_5 = M2C_FIELD(M2C_FIELD(player, void **, 0), s32 *, 0x8C);
-        if (temp_v1_5 >= M2C_FIELD(rule, s32 *, 0xE8)) {
-            goto block_44;
-        }
-        goto skip;
-    block_44:
-        if (M2C_FIELD(rule, s32 *, 0xEC) >= temp_v1_5) {
-            goto block_47;
-        }
-        goto skip;
-    block_47:
-    block_48:
-        if (M2C_FIELD(rule, s32 *, 0xF0) == 0) {
-            goto block_53;
-        }
-        temp_s0 = func_0032CC88(arg1, M2C_FIELD(details, s32 *, 0x38));
-        temp_v1_6 = func_0032CCB8(M2C_FIELD(details, s32 *, 0x38));
-        if (temp_s0 < M2C_FIELD(rule, s32 *, 0xF4)) {
-            goto skip;
-        }
-        if (M2C_FIELD(rule, s32 *, 0xF8) < temp_s0) {
-            goto skip;
-        }
-        if (temp_v1_6 < M2C_FIELD(rule, s32 *, 0xFC)) {
-            goto skip;
-        }
-        if (M2C_FIELD(rule, s32 *, 0x100) < temp_v1_6) {
-            goto skip;
-        }
-    block_53:
-        if (M2C_FIELD(rule, s32 *, 0x104) == 0) {
-            goto block_64;
-        }
-        temp_f1 = func_0031B928(0, M2C_FIELD(player, s32 *, 0x44)) * 0.1f;
-        if (!(temp_f1 < M2C_FIELD(rule, f32 *, 0x108))) {
-            goto block_56;
-        }
-        goto skip;
-    block_56:
-        if (!(M2C_FIELD(rule, f32 *, 0x10C) < temp_f1)) {
-            goto block_59;
-        }
-        goto skip;
-    block_59:
-        if (M2C_FIELD(rule, s32 *, 0x110) == 0) {
-            goto block_64;
-        }
-        mask = -1;
-        if (M2C_FIELD(rule, s32 *, 0xC0) == 0) {
-            mask = -0x421;
-        }
-        if (M2C_FIELD(rule, s32 *, 0xC4) != 0) {
-            goto block_63;
-        }
-        mask &= ~((1U << M2C_FIELD(D_00535C38, s32 *, 0x371C)) | (1U << M2C_FIELD(D_00535C38, s32 *, 0x375C)));
-    block_63:
-        if (!(M2C_FIELD(((func_0031BB20(0, M2C_FIELD(player, s32 *, 0x44)) * 4) + D_00535A28), s32 *, 0x3E1CC) & mask)) {
-            goto skip;
-        }
-    block_64:
-        any = 0;
-        if (M2C_FIELD(rule, s32 *, 0x114) == 0) {
-            goto block_90;
-        }
-        i = 0xA;
-        clear = (u32)(eligible + 10);
-        do {
-            i -= 1;
-            M2C_FIELD(clear, s8 *, 0) = 0;
-            clear--;
-        } while (i >= 0);
-        temp_v1_7 = (team ^ 1) * 5;
-        i = temp_v1_7 + 1;
-        __asm__("" : : "r"(i));
-        temp_s3_2 = temp_v1_7 + 6;
-        if (i >= temp_s3_2) {
-            goto block_76;
-        }
-        temp_f20 = 0.1f;
-        var_s0_2 = (i * 4) + (void *)D_004D9EC8;
-        do {
-            if (func_0032CE78(M2C_FIELD(rule, s32 *, 0xC0), i) != 0) {
-                goto block_75;
+        if (rule->receiver.needsSeen) {
+            s32 seen = target->seen;
+
+            if (!seen) {
+                continue;
             }
-            if (func_0032CEB0(M2C_FIELD(rule, s32 *, 0xC4), i) != 0) {
-                goto block_75;
+            if (!rule->receiver.withFive && !(seen & 0x420)) {
+                continue;
             }
-            if (M2C_FIELD(M2C_FIELD(var_s0_2, void **, 0), s32 *, 0xB4) & 0x8000) {
-                goto block_75;
-            }
-            temp_f2 = func_0031B928(i, M2C_FIELD(player, s32 *, 0x44)) * temp_f20;
-            if (!(M2C_FIELD(rule, f32 *, 0x118) <= temp_f2)) {
-                goto block_75;
-            }
-            if (!(temp_f2 <= M2C_FIELD(rule, f32 *, 0x11C))) {
-                goto block_75;
-            }
-            any = 1;
-            eligible[i] = 1;
-        block_75:
-            i += 1;
-            var_s0_2 += 4;
-        } while (i < temp_s3_2);
-    block_76:
-        if (any != 0) {
-            goto block_78;
-        }
-        goto skip;
-    block_78:
-        if (M2C_FIELD(rule, s32 *, 0x120) == 0) {
-            goto block_90;
-        }
-        any = 0;
-        i = 1;
-        {
-            void *base = D_004D9EC8;
-            var_s3 = base + 4;
-        }
-        do {
-            if (eligible[i] == 0) {
-                goto block_88;
-            }
-            if (func_0032CE78(M2C_FIELD(rule, s32 *, 0xC0), i) != 0) {
-                goto block_88;
-            }
-            if (func_0032CEB0(M2C_FIELD(rule, s32 *, 0xC4), i) != 0) {
-                goto block_88;
-            }
-            if (M2C_FIELD(M2C_FIELD(var_s3, void **, 0), s32 *, 0xB4) & 0x8000) {
-                goto block_88;
-            }
-            temp_s0_2 = D_00535A28;
-            if (M2C_FIELD(((func_0031BB20(i, M2C_FIELD(player, s32 *, 0x44)) * 4) + temp_s0_2), s32 *, 0x3E1CC) != 0) {
-                goto block_87;
-            }
-            any = 1;
-            goto block_89;
-        block_87:
-        block_88:
-            i += 1;
-            var_s3 += 4;
-        } while (i < 0xB);
-    block_89:
-        if (any == 0) {
-            goto skip;
-        }
-    block_90:
-        any = 0;
-        if (M2C_FIELD(rule, s32 *, 0x124) == 0) {
-            goto checkTarget;
-        }
-        i = 0xA;
-        clear2 = (u32)(eligible + 10);
-        do {
-            i -= 1;
-            M2C_FIELD(clear2, s8 *, 0) = 0;
-            clear2--;
-        } while (i >= 0);
-        i = first;
-        if (i >= last) {
-            goto block_104;
-        }
-        temp_f20_2 = 0.1f;
-        var_s0_3 = (i * 4) + (void *)D_004D9EC8;
-        do {
-            if (func_0032CE78(M2C_FIELD(rule, s32 *, 0xC0), i) != 0) {
-                goto block_102;
-            }
-            if (func_0032CEB0(M2C_FIELD(rule, s32 *, 0xC4), i) != 0) {
-                goto block_103;
-            }
-            temp_a1_2 = M2C_FIELD(arg1, s32 *, 0x44);
-            if (i == temp_a1_2) {
-                goto block_103;
-            }
-            if (M2C_FIELD(M2C_FIELD(var_s0_3, void **, 0), s32 *, 0xB4) & 0x8000) {
-                goto block_102;
-            }
-            temp_f2_2 = func_0031B928(i, temp_a1_2) * temp_f20_2;
-            if (!(M2C_FIELD(rule, f32 *, 0x128) <= temp_f2_2)) {
-                goto block_103;
-            }
-            if (!(temp_f2_2 <= M2C_FIELD(rule, f32 *, 0x12C))) {
-                goto block_103;
-            }
-            any = 1;
-            eligible[i] = 1;
-        block_102:
-        block_103:
-            i += 1;
-            var_s0_3 += 4;
-        } while (i < last);
-    block_104:
-        if (any != 0) {
-            goto block_106;
-        }
-        goto skip;
-    block_106:
-        if (M2C_FIELD(rule, s32 *, 0x130) == 0) {
-            goto checkTarget;
-        }
-        any = 0;
-        i = 1;
-        {
-            void *base = D_004D9EC8;
-            var_s3_2 = base + 4;
-        }
-        do {
-            if (eligible[i] == 0) {
-                goto block_117;
-            }
-            if (func_0032CE78(M2C_FIELD(rule, s32 *, 0xC0), i) != 0) {
-                goto block_117;
-            }
-            if (func_0032CEB0(M2C_FIELD(rule, s32 *, 0xC4), i) != 0) {
-                goto block_117;
-            }
-            temp_a1_3 = M2C_FIELD(player, s32 *, 0x44);
-            if (i == temp_a1_3) {
-                goto block_117;
-            }
-            if (M2C_FIELD(M2C_FIELD(var_s3_2, void **, 0), s32 *, 0xB4) & 0x8000) {
-                goto block_117;
-            }
-            temp_s0_3 = D_00535A28;
-            if (M2C_FIELD(((func_0031BB20(i, temp_a1_3) * 4) + temp_s0_3), s32 *, 0x3E1CC) != 0) {
-                goto block_116;
-            }
-            any = 1;
-            goto block_118;
-        block_116:
-        block_117:
-            i += 1;
-            var_s3_2 += 4;
-        } while (i < 0xB);
-    block_118:
-        if (any == 0) {
-            goto skip;
-        }
-    checkTarget:
-        if (M2C_FIELD(rule, s32 *, 0x134) == 0) {
-            goto angleCheck;
-        }
-        switch (M2C_FIELD(rule, s32 *, 0x138)) {
-        case 0:
-            target = M2C_FIELD(player, s32 *, 0x44);
-            selector = 0;
-            goto check;
-        case 1:
-            target = M2C_FIELD(player, s32 *, 0x44);
-            selector = -1;
-            goto check;
-        case 2:
-            target = M2C_FIELD(player, s32 *, 0x44);
-            selector = -2;
-            goto check;
-        check:
-            {
-                s32 result = func_0032CEE8(selector, target, team, team, M2C_FIELD(rule, s32 *, 0xC0), M2C_FIELD(rule, s32 *, 0xC4));
-                if (result == M2C_FIELD(rule, s32 *, 0x13C)) goto angleCheck;
-                __asm__("" : "+r"(result));
-                goto skip;
-            }
-        case 3:
-            if (func_0032CEE8(M2C_FIELD(arg1, s32 *, 0x44), M2C_FIELD(player, s32 *, 0x44), team, team, M2C_FIELD(rule, s32 *, 0xC0), M2C_FIELD(rule, s32 *, 0xC4)) != M2C_FIELD(rule, s32 *, 0x13C)) {
-                goto skip;
+            if (!rule->receiver.withCurrent && !(seen & ((1 << D_00535C38->sides[0].current) | (1 << D_00535C38->sides[1].current)))) {
+                continue;
             }
         }
-    angleCheck:
-        if (M2C_FIELD(rule, s32 *, 0x140) == 0) {
-            goto accept;
+        if (rule->receiver.needsNear) {
+            s32 near = 0;
+
+            for (i = 0; i < 2; i++) {
+                near |= D_00535A28->s.near[i] & (1 << player->index);
+            }
+            if (!near) {
+                continue;
+            }
         }
-        angle = func_00336210((func_0031B9D8(M2C_FIELD(arg1, s32 *, 0x44), M2C_FIELD(player, s32 *, 0x44)) - M2C_FIELD(arg1, f32 *, 0x14)) + 3.1415926f);
-        if (!(0.39269907f < angle)) {
-            goto block_142;
+        if (rule->receiver.testSpeed) {
+            s32 speed = player->shape->speed;
+
+            if (speed < rule->receiver.minSpeed) {
+                continue;
+            }
+            if (rule->receiver.maxSpeed < speed) {
+                continue;
+            }
         }
-        sector = 1;
-        if (angle <= 1.1780972f) {
-            goto testSector;
+        if (rule->receiver.testShot) {
+            s32 shot = player->shape->shot;
+
+            if (shot < rule->receiver.minShot) {
+                continue;
+            }
+            if (rule->receiver.maxShot < shot) {
+                continue;
+            }
         }
-    block_142:
-        if (!(1.1780972f < angle)) {
-            goto block_144;
+        if (rule->receiver.testPass) {
+            s32 pass = player->shape->pass;
+
+            if (pass < rule->receiver.minPass) {
+                continue;
+            }
+            if (rule->receiver.maxPass < pass) {
+                continue;
+            }
         }
-        sector = 2;
-        if (angle <= 1.9634953f) {
-            goto testSector;
+        if (rule->receiver.testCell) {
+            s32 x = func_0032CC88(passer, target->cell);
+            s32 y = func_0032CCB8(target->cell);
+
+            if (x < rule->receiver.minX) {
+                continue;
+            }
+            if (rule->receiver.maxX < x) {
+                continue;
+            }
+            if (y < rule->receiver.minY) {
+                continue;
+            }
+            if (rule->receiver.maxY < y) {
+                continue;
+            }
         }
-    block_144:
-        if (!(1.9634953f < angle)) {
-            goto block_146;
+        if (rule->receiver.testBall) {
+            f32 distance = func_0031B928(0, player->index) * 0.1f;
+
+            if (distance < rule->receiver.minBall) {
+                continue;
+            }
+            if (rule->receiver.maxBall < distance) {
+                continue;
+            }
+            if (rule->receiver.freeBall) {
+                s32 mask = -1;
+
+                if (!rule->receiver.withFive) {
+                    mask &= ~0x420;
+                }
+                if (!rule->receiver.withCurrent) {
+                    mask &= ~((1 << D_00535C38->sides[0].current) | (1 << D_00535C38->sides[1].current));
+                }
+                if (!(D_00535A28->s.between[func_0031BB20(0, player->index)] & mask)) {
+                    continue;
+                }
+            }
         }
-        sector = 4;
-        if (angle <= 2.7488933f) {
-            goto testSector;
+        if (rule->receiver.testOther) {
+            s32 any = 0;
+            s32 from, end;
+
+            for (i = 0; i < 11; i++) {
+                eligible[i] = 0;
+            }
+            from = (side ^ 1) * 5 + 1;
+            end = (side ^ 1) * 5 + 6;
+            for (i = from; i < end; i++) {
+                f32 distance;
+
+                if (func_0032CE78(rule->receiver.withFive, i)) {
+                    continue;
+                }
+                if (func_0032CEB0(rule->receiver.withCurrent, i)) {
+                    continue;
+                }
+                if (D_004D9EC8[i]->player.flags & 0x8000) {
+                    continue;
+                }
+                distance = func_0031B928(i, player->index) * 0.1f;
+                if (distance >= rule->receiver.minOther && distance <= rule->receiver.maxOther) {
+                    any = 1;
+                    eligible[i] = 1;
+                }
+            }
+            if (!any) {
+                continue;
+            }
+            if (rule->receiver.freeOther) {
+                any = 0;
+                for (i = 1; i < 11; i++) {
+                    if (!eligible[i]) {
+                        continue;
+                    }
+                    if (func_0032CE78(rule->receiver.withFive, i)) {
+                        continue;
+                    }
+                    if (func_0032CEB0(rule->receiver.withCurrent, i)) {
+                        continue;
+                    }
+                    if (D_004D9EC8[i]->player.flags & 0x8000) {
+                        continue;
+                    }
+                    if (!D_00535A28->s.between[func_0031BB20(i, player->index)]) {
+                        any = 1;
+                        break;
+                    }
+                }
+                if (!any) {
+                    continue;
+                }
+            }
         }
-    block_146:
-        if (!(2.7488933f < angle)) {
-            goto block_148;
+        if (rule->receiver.testMate) {
+            s32 any = 0;
+
+            for (i = 0; i < 11; i++) {
+                eligible[i] = 0;
+            }
+            for (i = first; i < last; i++) {
+                f32 distance;
+
+                if (func_0032CE78(rule->receiver.withFive, i)) {
+                    continue;
+                }
+                if (func_0032CEB0(rule->receiver.withCurrent, i)) {
+                    continue;
+                }
+                if (i == passer->index) {
+                    continue;
+                }
+                if (D_004D9EC8[i]->player.flags & 0x8000) {
+                    continue;
+                }
+                distance = func_0031B928(i, passer->index) * 0.1f;
+                if (distance >= rule->receiver.minMate && distance <= rule->receiver.maxMate) {
+                    any = 1;
+                    eligible[i] = 1;
+                }
+            }
+            if (!any) {
+                continue;
+            }
+            if (rule->receiver.freeMate) {
+                any = 0;
+                for (i = 1; i < 11; i++) {
+                    if (!eligible[i]) {
+                        continue;
+                    }
+                    if (func_0032CE78(rule->receiver.withFive, i)) {
+                        continue;
+                    }
+                    if (func_0032CEB0(rule->receiver.withCurrent, i)) {
+                        continue;
+                    }
+                    if (i == player->index) {
+                        continue;
+                    }
+                    if (D_004D9EC8[i]->player.flags & 0x8000) {
+                        continue;
+                    }
+                    if (!D_00535A28->s.between[func_0031BB20(i, player->index)]) {
+                        any = 1;
+                        break;
+                    }
+                }
+                if (!any) {
+                    continue;
+                }
+            }
         }
-        sector = 8;
-        if (angle <= 3.5342916f) {
-            goto testSector;
+        if (rule->receiver.testRank) {
+            switch (rule->receiver.rankFrom) {
+            case 0:
+                if (func_0032CEE8(0, player->index, side, side, rule->receiver.withFive, rule->receiver.withCurrent) != rule->receiver.rank) {
+                    continue;
+                }
+                break;
+            case 1:
+                if (func_0032CEE8(-1, player->index, side, side, rule->receiver.withFive, rule->receiver.withCurrent) != rule->receiver.rank) {
+                    continue;
+                }
+                break;
+            case 2:
+                if (func_0032CEE8(-2, player->index, side, side, rule->receiver.withFive, rule->receiver.withCurrent) != rule->receiver.rank) {
+                    continue;
+                }
+                break;
+            case 3:
+                if (func_0032CEE8(passer->index, player->index, side, side, rule->receiver.withFive, rule->receiver.withCurrent) != rule->receiver.rank) {
+                    continue;
+                }
+                break;
+            }
         }
-    block_148:
-        if (!(3.5342916f < angle)) {
-            goto block_150;
+        if (rule->testAngle) {
+            f32 angle = func_00336210(func_0031B9D8(passer->index, player->index) - passer->angle + 3.1415926f);
+            s32 sector;
+
+            if (angle > 0.39269907f && angle <= 1.1780972f) {
+                sector = 1;
+            } else if (angle > 1.1780972f && angle <= 1.9634953f) {
+                sector = 2;
+            } else if (angle > 1.9634953f && angle <= 2.7488933f) {
+                sector = 4;
+            } else if (angle > 2.7488933f && angle <= 3.5342916f) {
+                sector = 8;
+            } else if (angle > 3.5342916f && angle <= 4.3196893f) {
+                sector = 0x10;
+            } else if (angle > 4.3196893f && angle <= 5.105088f) {
+                sector = 0x20;
+            } else if (angle > 5.105088f && angle <= 5.890486f) {
+                sector = 0x40;
+            } else {
+                sector = -0x80;
+            }
+            if (!(sector & rule->sectors)) {
+                continue;
+            }
         }
-        sector = 0x10;
-        if (angle <= 4.3196893f) {
-            goto testSector;
-        }
-    block_150:
-        if (!(4.3196893f < angle)) {
-            goto block_152;
-        }
-        sector = 0x20;
-        if (angle <= 5.105088f) {
-            goto testSector;
-        }
-    block_152:
-        sector = -0x80;
-        if (!(5.105088f < angle)) {
-            goto testSector;
-        }
-        sector = 0x40;
-        if (angle <= 5.890486f) {
-            goto testSector;
-        }
-        sector = -0x80;
-    testSector:
-        if (!(sector & M2C_FIELD(rule, s32 *, 0x144))) {
-            goto skip;
-        }
-    accept:
         found = 1;
-        __asm__("" : "+r"(found));
-        goto done;
-    skip:
-        candidate += 1;
-    } while (candidate < last);
-done:
-    return found != 0;
+        break;
+    }
+    if (found) {
+        return 1;
+    }
+    return 0;
 }

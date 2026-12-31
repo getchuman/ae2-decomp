@@ -1,24 +1,78 @@
 #include "common.h"
+#include "angles.h"
 #include "float_minmax.h"
-#include "m2c_macros.h"
+#include "handle.h"
 #include "mmi.h"
 #include "vu0.h"
-#include "pair64.h"
-f32 func_001A2D50(f32);
+
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x2CC];
+    s32 unk2CC;
+    u8 unk2D0[0x14];
+    s32 unk2E4;
+    u8 unk2E8[0x78];
+    u32 step;              /* 0x360 */
+} Actor;
+
+typedef struct {
+    s128 position;         /* 0x000 */
+    s128 angles;           /* 0x010 */
+    u8 unk20[0x20];
+    s128 start_angles;     /* 0x040 */
+    u8 unk50[0x26C];
+    s32 unk2BC;
+    u8 unk2C0[0x240];
+    s128 unk500;
+    s32 sound;             /* 0x510 */
+    s32 waiting;           /* 0x514 */
+    s32 index;             /* 0x518 */
+    s32 timer;             /* 0x51C */
+    f32 unk520;
+    u8 unk524[8];
+    s32 unk52C;
+    u8 unk530[0x10];
+    s128 unk540;
+    u8 unk550[0x10];
+    Handle unk560;
+    s32 effect;            /* 0x570 */
+    s32 camera;            /* 0x574 */
+    s32 previous_camera;   /* 0x578 */
+    f32 unk57C;
+} State;
+
+typedef struct {
+    s128 unk0;
+    s128 position;         /* 0x10 */
+} Player;
+
+typedef struct {
+    s128 opening;
+    s128 open;
+} Names;
+
+/* Scratchpad: a matrix. */
+typedef struct {
+    u8 unk0[0x210];
+    s128 matrix[4];        /* 0x210 */
+} Scratch;
+
+#define SCRATCH ((Scratch *) 0x70003000)
+
 s128 func_001AD390(s128, s128, s128, s128);
 s32 func_001B7A08(s32, s32, s32);
 void func_001B7AF0(s32);
 s32 func_001C6CF0(s128);
 s32 func_001C72A8(void);
-void func_001C9178(s32, f32);
+void func_001C9178(s128 *, f32);
 s128 func_001DA898(s32);
 s32 func_001DA8B8(s32);
 void func_001DA8C0(s32, s32);
-s32 func_001DA978(s32);
-void func_00238590(void *);
-s32 func_002385D0(s32);
-void func_00238A28(s32);
-s32 func_00249F10(s32);
+s128 *func_001DA978(s32);
+void func_00238590(Handle *);
+s32 func_002385D0(Handle);
+void func_00238A28(Handle);
+s32 func_00249F10(Handle);
 s32 func_0026F598(s32);
 s32 func_0026F938(void);
 s128 func_0026FB20(s32);
@@ -29,370 +83,225 @@ void func_00270E38(s32, s32);
 void func_00280FD8(s32);
 s32 func_00281290(s128, s128);
 s32 func_002812C0(s128, s128, s128, f32);
-s32 func_002816E0(s32, s32, s32, s32, s128);
-s32 func_002C3208(void);
+s32 func_002816E0(s32, u8 *, s32, s32, s128);
+Player *func_002C3208(void);
 s32 func_002C3218(void);
 s32 func_002C3760(void);
 void func_002C3A20(s32);
 void func_0032D830(s32);
-s32 func_0032D8B0(s32, s128);
-void func_0032E9F8(s32);
-void func_0032EA88(s32, s32);
+Handle func_0032D8B0(s128);
+void func_0032E9F8(State *);
+void func_0032EA88(State *, s32);
 s32 func_00342F38(s128);
 
 extern s32 D_003B2104[];
 extern s8 D_003E0A54[];
-typedef struct { s128 f0; s128 f10; } T004DD830;
-extern T004DD830 D_004DD830;
+extern Names D_004DD830;
 extern s128 D_004DD850;
 extern s128 D_005255E0;
 extern s128 D_005255F0;
 extern s128 D_00525600;
 extern s128 D_00525610;
 
-s32 func_0032DDF8(s32 arg0, s32 arg1, s32 arg2) {
-    Pair64 sp;
-    /* Matching device: keep the vectors in s0 and v1 and the rotation
-       intermediates in their FPU registers. Empty constraints preserve
-       the copies at the matrix and vector operations. */
-    f32 temp_a1_2;
-    register f32 yaw __asm__("$f5");
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 weight;
-    f32 temp_f21;
-    f32 temp_f21_2;
-    f32 temp_f21_3;
-    f32 damping;
-    f32 turn;
-    f32 currentYaw;
-    f32 temp_v1_3;
-    f32 temp_v1_4;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f0_3;
-    register f32 targetHeading __asm__("$f1");
-    f32 var_f1_2;
-    f32 var_f1_3;
-    f32 wrappedYaw;
-    f32 delta;
-    register f32 yawStep __asm__("$f0");
-    f32 wrappedTurn;
-    f32 var_f20;
-    f32 heading;
-    s128 temp_a0_5;
-    s128 rotation;
-    s128 temp_a1;
-    register s128 direction __asm__("$16");
-    s128 temp_v1_5;
-    register s128 offset __asm__("$3");
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_6;
-    s32 temp_s0_6;
-    s32 temp_v0_2;
-    s32 temp_v0_5;
-    s32 record;
-    u32 temp_v1;
+/* The angle of a direction around the y axis. */
+static inline f32 direction_yaw(s128 way) {
+    return angle_zx(low_float(pcpyud_a0(way)), low_float(way));
+}
+
+/* angle_wrap with one variable for the result. */
+static inline f32 angle_near(f32 x) {
+    f32 r;
+
+    if (x < 0.0f) {
+        r = float_mod(x - 3.1415926f, 6.2831851f) + 3.1415926f;
+    } else {
+        r = float_mod(x + 3.1415926f, 6.2831851f) - 3.1415926f;
+    }
+    return r;
+}
+
+s32 func_0032DDF8(s32 object, Actor *actor, State *state) {
+    s128 way;
+    f32 turn, y;
 
     if (func_002C3218() == 0x31) {
-        M2C_MEMBER(arg1, u32 *, 0x360) = 6U;
+        actor->step = 6;
     }
-    temp_v1 = M2C_MEMBER(arg1, u32 *, 0x360);
-    switch (temp_v1) {
-    case 0x0:
-        if (M2C_MEMBER(arg2, s32 *, 0x2BC) & 0x81) {
-            goto initialize;
-        }
-        if (D_003E0A54[M2C_MEMBER(arg2, s32 *, 0x518)] != 0) {
-            if (!(M2C_MEMBER(arg1, s32 *, 0x2E4) & 1)) {
-                M2C_MEMBER(arg1, u32 *, 0x360) = 99;
+    switch (actor->step) {
+    case 0:
+        if (!(state->unk2BC & 0x81) && D_003E0A54[state->index] != 0) {
+            if (!(actor->unk2E4 & 1)) {
+                actor->step = 99;
                 break;
             }
-            goto advance;
-        }
-initialize:
-        if (!(M2C_MEMBER(arg1, s32 *, 0x2E4) & 1)) {
-            if (M2C_MEMBER(arg2, s32 *, 0x570) == 0) {
-                temp_v0_2 = func_00281290(D_005255E0, vec_add(M2C_MEMBER(arg2, s128 *, 0), vec_with_y((s128) 0, 9.9999991f)));
-                M2C_MEMBER(arg2, s32 *, 0x570) = temp_v0_2;
-                func_002816E0(temp_v0_2, arg2 + 0x550, 0, 0, (s128) 0);
+        } else if (!(actor->unk2E4 & 1)) {
+            if (state->effect == 0) {
+                state->effect = func_00281290(D_005255E0, vec_add(state->position, vec_with_y((s128) 0, 9.9999991f)));
+                func_002816E0(state->effect, state->unk550, 0, 0, 0);
             }
-            M2C_MEMBER(arg2, s32 *, 0x52C) = func_00342F38(D_004DD830.f0);
+            state->unk52C = func_00342F38(D_004DD830.opening);
         }
-advance:
-        M2C_MEMBER(arg2, s32 *, 0x51C) = 0;
-        M2C_MEMBER(arg1, u32 *, 0x360) = 1U;
+        state->timer = 0;
+        actor->step = 1;
         /* fallthrough */
-    case 0x1:
-        func_0032EA88(arg2, 2);
-        if (!(M2C_MEMBER(arg1, s32 *, 0x2E4) & 1)) {
-            if (M2C_MEMBER(arg1, s32 *, 0x2CC) & 1) {
-                if (M2C_MEMBER(arg2, s32 *, 0x51C) < 60) {
-                    if (!(M2C_MEMBER(arg2, s32 *, 0x51C) & 8)) {
-                        if (M2C_MEMBER(arg2, s32 *, 0x510) < 0) {
-                            M2C_MEMBER(arg2, s32 *, 0x510) = func_001B7A08(0x15, 0x1000, 0x1000);
+    case 1:
+        func_0032EA88(state, 2);
+        if (!(actor->unk2E4 & 1)) {
+            if (actor->unk2CC & 1) {
+                if (state->timer < 60) {
+                    if (!(state->timer & 8)) {
+                        if (state->sound < 0) {
+                            state->sound = func_001B7A08(0x15, 0x1000, 0x1000);
                         }
-                    } else if (M2C_MEMBER(arg2, s32 *, 0x510) >= 0) {
-                        func_001B7AF0(M2C_MEMBER(arg2, s32 *, 0x510));
-                        M2C_MEMBER(arg2, s32 *, 0x510) = -1;
+                    } else if (state->sound >= 0) {
+                        func_001B7AF0(state->sound);
+                        state->sound = -1;
                     }
                 } else {
-                    M2C_MEMBER(arg2, s32 *, 0x51C) %= 90;
+                    state->timer %= 90;
                 }
-                M2C_MEMBER(arg2, s32 *, 0x51C)++;
-                if ((func_002C3760() != 0) && (D_003B2104[0] == 0)) {
-                    M2C_MEMBER(arg2, s32 *, 0x514) = (s32) (M2C_MEMBER(arg2, s32 *, 0x514) + 1);
-                } else {
-                    temp_a0_2 = M2C_MEMBER(arg2, s32 *, 0x510);
-                    if (temp_a0_2 >= 0) {
-                        func_001B7AF0(temp_a0_2);
-                        M2C_MEMBER(arg2, s32 *, 0x510) = -1;
-                    }
+                state->timer++;
+                if (func_002C3760() && D_003B2104[0] == 0) {
+                    state->waiting++;
+                } else if (state->sound >= 0) {
+                    func_001B7AF0(state->sound);
+                    state->sound = -1;
                 }
-                if (M2C_MEMBER(arg2, s32 *, 0x514) >= 0x79) {
-                    if (vec_is_zero(D_004DD850) != 0) {
-                        D_004DD850 = (s128) M2C_MEMBER(func_001DA978(arg0), s128 *, 0);
-                        func_0032D830(0);
-                        M2C_MEMBER(arg1, u32 *, 0x360) = 2U;
-                    }
+                if (state->waiting > 120 && vec_is_zero(D_004DD850)) {
+                    D_004DD850 = *func_001DA978(object);
+                    func_0032D830(0);
+                    actor->step = 2;
                 }
             } else {
-                M2C_MEMBER(arg1, u32 *, 0x360) = 0x63U;
+                actor->step = 99;
             }
         } else {
             func_0032D830(0);
-            M2C_MEMBER(arg1, u32 *, 0x360) = 2U;
+            actor->step = 2;
         }
         break;
-    case 0x2:
-        temp_a0_3 = M2C_MEMBER(arg2, s32 *, 0x510);
-        if (temp_a0_3 >= 0) {
-            func_001B7AF0(temp_a0_3);
-            M2C_MEMBER(arg2, s32 *, 0x510) = -1;
-        }
-        temp_a0_4 = M2C_MEMBER(arg2, s32 *, 0x570);
-        if (temp_a0_4 != 0) {
-            func_00280FD8(temp_a0_4);
-            M2C_MEMBER(arg2, s32 *, 0x570) = 0;
-        }
-        M2C_MEMBER(arg2, s32 *, 0x52C) = func_00342F38(D_004DD830.f10);
-        if (!(M2C_MEMBER(arg2, s32 *, 0x2BC) & 1)) {
-            func_002812C0(D_005255F0, vec_add(M2C_MEMBER(arg2, s128 *, 0), vec_with_y((s128) 0, 11.4999991f)), (s128) 0, 1.0f);
-        } else {
-            func_002812C0(D_00525600, vec_add(M2C_MEMBER(arg2, s128 *, 0), vec_with_y((s128) 0, 11.4999991f)), (s128) 0, 1.0f);
-        }
-        M2C_MEMBER(arg2, s32 *, 0x578) = func_0026F938();
-        temp_v0_5 = low_word(func_001AD390(D_00525610, (s128) 0, (s128) 0, vec_words(5, 0, 0, 0)));
-        temp_a1 = M2C_MEMBER(arg2, s128 *, 0);
-        M2C_MEMBER(arg2, s32 *, 0x574) = temp_v0_5;
-        func_0026FD40(temp_v0_5, vec_with_y(temp_a1, low_float(prot3w(temp_a1)) + 3.9999998f));
-        direction = vec_sub_xyz(M2C_MEMBER(func_002C3208(), s128 *, 0x10), M2C_MEMBER(arg2, s128 *, 0));
-        temp_v1_3 = low_float(pcpyud_a0(direction));
-        temp_f21 = low_float(direction);
-        if (temp_v1_3 == 0.0f) {
-            heading = 1.5707963f;
-            if (temp_f21 < 0.0f) {
-                heading = -1.5707963f;
-            }
-        } else {
-            heading = func_001A2D50(temp_f21 / temp_v1_3);
-            if (temp_v1_3 < 0.0f) {
-                if (temp_f21 < 0.0f) {
-                    var_f0 = -3.1415926f;
-                    heading += var_f0;
-                } else {
-                    var_f0 = 3.1415926f;
-                    heading += var_f0;
-                }
-            }
-        }
-        direction = vec_sub_xyz(func_0026FB20(M2C_MEMBER(arg2, s32 *, 0x578)), M2C_MEMBER(arg2, s128 *, 0));
-        temp_a1_2 = low_float(pcpyud_a0(direction));
-        temp_f21_2 = low_float(direction);
-        if (temp_a1_2 == 0.0f) {
-            targetHeading = 1.5707963f;
-            if (temp_f21_2 < 0.0f) {
-                targetHeading = -1.5707963f;
-            }
-        } else {
-            targetHeading = func_001A2D50(temp_f21_2 / temp_a1_2);
-            if (temp_a1_2 < 0.0f) {
-                if (temp_f21_2 < 0.0f) {
-                    var_f0_2 = -3.1415926f;
-                    targetHeading += var_f0_2;
-                } else {
-                    var_f0_2 = 3.1415926f;
-                    targetHeading += var_f0_2;
-                }
-            }
-        }
-        temp_f1 = heading - targetHeading;
-        if (temp_f1 < 0.0f) {
-            temp_f0 = temp_f1 - 3.1415926f;
-            var_f1_2 = float_mod(temp_f0, 6.2831851f) + 3.1415926f;
-        } else {
-            temp_f0_2 = temp_f1 + 3.1415926f;
-            var_f1_2 = float_mod(temp_f0_2, 6.2831851f) - 3.1415926f;
-        }
-        var_f20 = 1.0f;
-        if (!(var_f1_2 < 0.0f)) {
-            var_f20 = -1.0f;
-        }
-        if (!(M2C_MEMBER(arg2, s32 *, 0x2BC) & 2)) {
-            direction = vec_with_length(vec_sub(M2C_MEMBER(func_002C3208(), s128 *, 0x10), M2C_MEMBER(arg2, s128 *, 0)), 50.0f);
-            func_001C9178(0x70003210, var_f20 * 0.39269907f);
-            {
-                void *m = (void *)0x70003210;
-                offset = direction;
-                __asm__("" : "+r"(offset));
-                direction = mat_apply(m, offset);
-            }
-            __asm__("" : "+r"(direction));
-            offset = direction;
-        } else {
-            direction = vec_with_length(func_001DA898(arg0), 50.0f);
-            __asm__("" : "+r"(direction));
-            offset = direction;
-        }
-        direction = vec_add(M2C_MEMBER(arg2, s128 *, 0), offset);
-        __asm__("" : : "r"(direction));
-        func_0026FCD8(M2C_MEMBER(arg2, s32 *, 0x574), pcpyld(pcpyud(direction, direction), pextlw(low_float(prot3w(M2C_MEMBER(arg2, s128 *, 0))) + 15.9999991f, direction)));
-        func_00270608(M2C_MEMBER(arg2, s32 *, 0x574), 0.9f, 0);
-        temp_a0_5 = M2C_MEMBER(arg2, s128 *, 0x540);
-        if (vec_is_nonzero(temp_a0_5) != 0) {
-            func_001C6CF0(temp_a0_5);
-        }
-        M2C_MEMBER(arg1, u32 *, 0x360) = 3U;
-        /* fallthrough */
-    case 0x3:
-        func_0032EA88(arg2, 0);
-        direction = vec_sub_xyz(M2C_MEMBER(func_002C3208(), s128 *, 0x10), M2C_MEMBER(arg2, s128 *, 0));
-        temp_v1_4 = low_float(pcpyud_a0(direction));
-        temp_f21_3 = low_float(direction);
-        if (temp_v1_4 == 0.0f) {
-            var_f1_3 = 1.5707963f;
-            if (temp_f21_3 < 0.0f) {
-                var_f1_3 = -1.5707963f;
-            }
-        } else {
-            var_f1_3 = func_001A2D50(temp_f21_3 / temp_v1_4);
-            if (temp_v1_4 < 0.0f) {
-                if (temp_f21_3 < 0.0f) {
-                    var_f0_3 = -3.1415926f;
-                    var_f1_3 += var_f0_3;
-                } else {
-                    var_f0_3 = 3.1415926f;
-                    var_f1_3 += var_f0_3;
-                }
-            }
-        }
-        yaw = low_float(prot3w(M2C_MEMBER(arg2, s128 *, 0x10)));
-        temp_f1_2 = var_f1_3 - yaw;
-        if (temp_f1_2 < 0.0f) {
-            temp_f0_3 = temp_f1_2 - 3.1415926f;
-            wrappedYaw = float_mod(temp_f0_3, 6.2831851f) + 3.1415926f;
-        } else {
-            temp_f0_4 = temp_f1_2 + 3.1415926f;
-            wrappedYaw = float_mod(temp_f0_4, 6.2831851f) - 3.1415926f;
-        }
-        delta = wrappedYaw;
+    case 2: {
+        s128 position;
+        f32 heading, side;
 
-        yawStep = delta * 0.1f;
-        temp_v1_5 = pcpyud(M2C_MEMBER(arg2, s128 *, 0x10), M2C_MEMBER(arg2, s128 *, 0x10));
-        damping = M2C_MEMBER(arg2, f32 *, 0x57C) * 0.85f;
-        M2C_MEMBER(arg2, f32 *, 0x57C) = damping;
-        M2C_MEMBER(arg2, s128 *, 0x10) = pcpyld(temp_v1_5, pextlw(yaw + yawStep, M2C_MEMBER(arg2, s128 *, 0x10)));
-        if ((float_abs(delta) < 0.08f) && (damping < 0.0005f)) {
-            M2C_MEMBER(arg1, u32 *, 0x360) = 4U;
+        if (state->sound >= 0) {
+            func_001B7AF0(state->sound);
+            state->sound = -1;
+        }
+        if (state->effect != 0) {
+            func_00280FD8(state->effect);
+            state->effect = 0;
+        }
+        state->unk52C = func_00342F38(D_004DD830.open);
+        if (!(state->unk2BC & 1)) {
+            func_002812C0(D_005255F0, vec_add(state->position, vec_with_y((s128) 0, 11.4999991f)), 0, 1.0f);
         } else {
-            func_002C3A20(1);
+            func_002812C0(D_00525600, vec_add(state->position, vec_with_y((s128) 0, 11.4999991f)), 0, 1.0f);
         }
-        break;
-    case 0x4:
-        func_0032EA88(arg2, 0);
-        M2C_MEMBER(&D_003B20A0, s32 *, 0x64) = (s32) (M2C_MEMBER(&D_003B20A0, s32 *, 0x64) | 0x10);
-        func_001DA8C0(arg0, func_001DA8B8(arg0) | 0x20);
-        if (!(M2C_MEMBER(arg2, s32 *, 0x2BC) & 0x81)) {
-            D_003E0A54[M2C_MEMBER(arg2, s32 *, 0x518)] = 1;
+        state->previous_camera = func_0026F938();
+        state->camera = low_word(func_001AD390(D_00525610, 0, 0, vec_words(5, 0, 0, 0)));
+        position = state->position;
+        func_0026FD40(state->camera, vec_with_y(position, low_float(prot3w(position)) + 3.9999998f));
+        way = vec_sub_xyz(func_002C3208()->position, state->position);
+        heading = direction_yaw(way);
+        way = vec_sub_xyz(func_0026FB20(state->previous_camera), state->position);
+        turn = angle_near(heading - direction_yaw(way));
+        side = turn < 0.0f ? 1.0f : -1.0f;
+        if (!(state->unk2BC & 2)) {
+            way = vec_with_length(vec_sub(func_002C3208()->position, state->position), 50.0f);
+            func_001C9178(SCRATCH->matrix, side * 0.39269907f);
+            way = mat_apply(SCRATCH->matrix, way);
+        } else {
+            way = vec_with_length(func_001DA898(object), 50.0f);
         }
-        func_0032D8B0((s32) &sp, M2C_MEMBER(arg2, s128 *, 0x500));
-        M2C_MEMBER(arg2, Pair64 *, 0x560) = sp;
-        func_00238A28(arg2 + 0x560);
-        M2C_MEMBER(arg1, u32 *, 0x360) = 5U;
+        way = vec_add(state->position, way);
+        func_0026FCD8(state->camera, vec_with_y(way, low_float(prot3w(state->position)) + 15.9999991f));
+        func_00270608(state->camera, 0.9f, 0);
+        if (vec_is_nonzero(state->unk540)) {
+            func_001C6CF0(state->unk540);
+        }
+        actor->step = 3;
+    }
         /* fallthrough */
-    case 0x5:
-        record = arg2 + 0x560;
-        func_0032EA88(arg2, 0);
-        if (func_002385D0(record) == 1) {
-            M2C_MEMBER(arg1, u32 *, 0x360) = 6U;
+    case 3: {
+        f32 yaw;
+
+        func_0032EA88(state, 0);
+        way = vec_sub_xyz(func_002C3208()->position, state->position);
+        yaw = direction_yaw(way);
+        y = low_float(prot3w(state->angles));
+        turn = angle_near(yaw - y);
+        state->angles = vec_with_y(state->angles, y + turn * 0.1f);
+        state->unk57C *= 0.85f;
+        if (float_abs(turn) < 0.08f && state->unk57C < 0.0005f) {
+            actor->step = 4;
         } else {
             func_002C3A20(1);
-            break;
         }
         break;
-    case 0x6:
-        temp_s0_6 = arg2 + 0x560;
-        M2C_MEMBER(&D_003B20A0, s32 *, 0x64) = (s32) (M2C_MEMBER(&D_003B20A0, s32 *, 0x64) & ~0x10);
-        func_001DA8C0(arg0, func_001DA8B8(arg0) & ~0x20);
-        func_0032D830(1);
-        if (func_00249F10(temp_s0_6) != 0) {
-            func_00238590((void *)temp_s0_6);
+    }
+    case 4:
+        func_0032EA88(state, 0);
+        D_003B20A0.unk64 |= 0x10;
+        func_001DA8C0(object, func_001DA8B8(object) | 0x20);
+        if (!(state->unk2BC & 0x81)) {
+            D_003E0A54[state->index] = 1;
         }
-        temp_a0_6 = M2C_MEMBER(arg2, s32 *, 0x574);
-        if (temp_a0_6 >= 0) {
-            func_00270E38(temp_a0_6, -2);
-            func_0026F598(M2C_MEMBER(arg2, s32 *, 0x574));
-            M2C_MEMBER(arg2, s32 *, 0x574) = -1;
+        state->unk560 = func_0032D8B0(state->unk500);
+        func_00238A28(state->unk560);
+        actor->step = 5;
+        /* fallthrough */
+    case 5: {
+        func_0032EA88(state, 0);
+        if (func_002385D0(state->unk560) == 1) {
+            actor->step = 6;
+        } else {
+            func_002C3A20(1);
+        }
+        break;
+    }
+    case 6: {
+        D_003B20A0.unk64 &= ~0x10;
+        func_001DA8C0(object, func_001DA8B8(object) & ~0x20);
+        func_0032D830(1);
+        if (func_00249F10(state->unk560)) {
+            func_00238590(&state->unk560);
+        }
+        if (state->camera >= 0) {
+            func_00270E38(state->camera, -2);
+            func_0026F598(state->camera);
+            state->camera = -1;
             func_00270608(-2, 0.9f, 0);
         }
-        M2C_MEMBER(arg1, u32 *, 0x360) = 7U;
+        actor->step = 7;
         break;
-    case 0x7:
-        func_0032EA88(arg2, 1);
-        weight = M2C_MEMBER(arg2, f32 *, 0x57C);
-        {
-            f32 y;
-            s128 a = prot3w(M2C_MEMBER(arg2, s128 *, 0x40));
-            rotation = M2C_MEMBER(arg2, s128 *, 0x10);
-            y = low_float(a);
-            currentYaw = low_float(prot3w(rotation));
-            turn = y - currentYaw;
-        }
-        M2C_MEMBER(arg2, f32 *, 0x57C) = (f32) (weight + ((1.0f - weight) * 0.15000004f));
-        if (turn < 0.0f) {
-            temp_f0_5 = turn - 3.1415926f;
-            wrappedTurn = float_mod(temp_f0_5, 6.2831851f) + 3.1415926f;
-        } else {
-            temp_f0_6 = turn + 3.1415926f;
-            wrappedTurn = float_mod(temp_f0_6, 6.2831851f) - 3.1415926f;
-        }
-        delta = wrappedTurn;
+    }
+    case 7: {
+        f32 yaw;
 
-        M2C_MEMBER(arg2, s128 *, 0x10) = vec_with_y(rotation, currentYaw + (delta * 0.1f));
-        if ((float_abs(delta) < 0.08f) && (M2C_MEMBER(arg2, f32 *, 0x520) == 0.0f) && (0.9995f < M2C_MEMBER(arg2, f32 *, 0x57C))) {
-            D_004DD850 = (s128) 0;
-            M2C_MEMBER(arg1, u32 *, 0x360) = 8U;
+        func_0032EA88(state, 1);
+        state->unk57C += (1.0f - state->unk57C) * 0.15000004f;
+        yaw = low_float(prot3w(state->start_angles));
+        y = low_float(prot3w(state->angles));
+        turn = angle_near(yaw - y);
+        state->angles = vec_with_y(state->angles, y + turn * 0.1f);
+        if (float_abs(turn) < 0.08f && state->unk520 == 0.0f && 0.9995f < state->unk57C) {
+            D_004DD850 = 0;
+            actor->step = 8;
         }
-        if (vec_is_nonzero(M2C_MEMBER(arg2, s128 *, 0x540)) != 0) {
+        if (vec_is_nonzero(state->unk540)) {
             func_001C72A8();
         }
         break;
-    case 0x8:
-        if (!(M2C_MEMBER(arg1, s32 *, 0x2CC) & 1)) {
-            M2C_MEMBER(arg1, u32 *, 0x360) = 99;
+    }
+    case 8:
+        if (!(actor->unk2CC & 1)) {
+            actor->step = 99;
         }
         break;
-    case 0x63:
-        func_0032E9F8(arg2);
-        M2C_MEMBER(arg1, s32 *, 0x2E4) = (s32) (M2C_MEMBER(arg1, s32 *, 0x2E4) & ~1);
+    case 99:
+        func_0032E9F8(state);
+        actor->unk2E4 &= ~1;
         return 1;
     }
     return 0;

@@ -30,14 +30,9 @@ s32 func_0018C860(s32 cmd, s32 param, s128 arg) {
     switch (cmd) {
     case 22:
         return func_0018B458();
-    case 23: {
-        /* Match the packed zero register. */
-        register s32 zero __asm__("$2") = 0;
-        s128 hi = ppacw(zero, zero);
-        register s128 lo __asm__("$4") = ppacw(-0.42f, zero);
-        func_0018B508(ppacwn(hi, lo));
+    case 23:
+        func_0018B508(vec_set(0.0f, -0.42f, 0.0f, 0.0f));
         break;
-    }
     case 24:
         func_0018B680();
         break;

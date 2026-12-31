@@ -21,7 +21,7 @@ void cmd_sem_init(void)
     SemaParam sp;
     int first;
     /* matching device: prepare a0 before storing the first semaphore ID. */
-    register SemaParam *param __asm__("$4");
+    SemaParam *param;
 
     if (D_004E0EE8 == -1 || D_004E0EEC == -1) {
         sp.initCount = 1;

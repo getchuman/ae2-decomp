@@ -16,10 +16,7 @@ extern f32 D_00535674;
 extern f32 D_00535678;
 
 void func_0024FD60(s32 arg0, s32 arg1) {
-    /* Matching device: the comparison and clamp share f2. */
-    register f32 temp_f2 __asm__("$f2");
     s128 temp_v0_2;
-    f32 left;
     s32 temp_a0;
 
     M2C_FIELD(arg0, VecUnion *, 0x10).v = vec_add(M2C_FIELD(arg0, VecUnion *, 0x10).v, M2C_FIELD(arg0, VecUnion *, 0x40).v);
@@ -33,14 +30,19 @@ void func_0024FD60(s32 arg0, s32 arg1) {
     if (M2C_FIELD(D_0053564C, s32 *, 0x434) == 0) {
         temp_a0 = M2C_FIELD(arg0, s32 *, 0);
         if ((temp_a0 == 0x72) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), s32 *, 0) == temp_a0)) {
-            left = D_00535674;
-            temp_f2 = M2C_FIELD(arg0, f32 *, 0x10);
-            if (temp_f2 < left) {
-                D_00535674 = temp_f2;
-            } else if (D_00535678 < temp_f2) {
-                D_00535678 = temp_f2;
+            f32 low = D_00535674;
+            f32 x = M2C_FIELD(arg0, f32 *, 0x10);
+
+            if (x < low) {
+                D_00535674 = x;
+            } else if (D_00535678 < x) {
+                D_00535678 = x;
             }
-            M2C_FIELD(arg0, f32 *, 0x10) = float_clamp(temp_f2, -90.0f, 250.0f);
+            {
+                f32 low_limit = -90.0f, high_limit = 250.0f;
+
+                M2C_FIELD(arg0, f32 *, 0x10) = float_min(float_max(x, low_limit), high_limit);
+            }
         }
     }
 }

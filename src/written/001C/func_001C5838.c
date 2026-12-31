@@ -6,7 +6,7 @@ typedef union {
     char c[16];
 } Text;
 
-char *func_003942B4(char *, s32);
+char *strchr(char *, s32);
 
 /* Matching device: the same pmaxw low-word extraction as int_max, with
  * the scalar result reusing the input register. */
@@ -25,7 +25,7 @@ s128 func_001C5838(s128 name) {
     s32 i;
 
     text.q = name;
-    at = func_003942B4(text.c, '#');
+    at = strchr(text.c, '#');
     if (at == 0) {
         return 0;
     }

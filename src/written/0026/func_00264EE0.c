@@ -37,8 +37,6 @@ void func_00264EE0(void *arg0) {
     VecUnion point;
     VecUnion storage[18];
     s128 left;
-    /* Matching devices: the quad pointer stays in a2 and the command
-       in s0. Preserve the midpoint spill before setting up the quad. */
     VecUnion *quad;
     VecUnion other;
     s128 center;
@@ -46,7 +44,7 @@ void func_00264EE0(void *arg0) {
     s128 color;
     s128 tint;
     s32 key;
-    register s32 command __asm__("$16");
+    s32 command;
     s32 temp_v0;
     s32 record;
     s32 pending;
@@ -79,10 +77,8 @@ void func_00264EE0(void *arg0) {
         func_00249F10(key);
         func_0024A038(key);
         record = func_00249FA0(key, (s32) (void *)D_0051CAB0, 0x3EA, (s32) (void *)D_0051CAC0);
-        if (M2C_FIELD(temp_v0, s32 *, 0) > 0) {
-            do {
-                command = M2C_FIELD(record, s32 *, 0);
-                switch (command) {
+        for (index = 0; index < M2C_FIELD(temp_v0, s32 *, 0); index++, record += 0x38) {
+                switch (M2C_FIELD(record, s32 *, 0)) {
                 case 0x38:
                 case 0x39:
                 case 0x3A:
@@ -90,7 +86,7 @@ void func_00264EE0(void *arg0) {
                 case 0x3C:
                 case 0x3D:
                 case 0x3E:
-                    pending = command;
+                    pending = M2C_FIELD(record, s32 *, 0);
                     break;
                 case 0x2A:
                     c_0 = func_00263988((s32) arg0, 0x2A37A, 1, 0);
@@ -105,9 +101,8 @@ void func_00264EE0(void *arg0) {
                 case 0x3F:
                     left = func_002289A8((s32) (arg0 + 0x450));
                     center = vec_add(vec_scale(vec_add(left, func_002289A8((s32) (arg0 + 0x460))), 0.5f), vec_set(0.0f, 10.0f, 0.0f, 0.0f));
-                    point.v = center;
-
                     quad = storage;
+                    point.v = center;
 
                     color = vec_set(128.0f, 128.0f, 128.0f, 128.0f);
                     storage[1].w[0] = M2C_FIELD(record, s32 *, 0x10);
@@ -144,7 +139,8 @@ void func_00264EE0(void *arg0) {
                 case 0x35:
                 case 0x36:
                 case 0x37:
-                    command = (command - 0x2E) << 16;
+                    /* matching device: the shifts. The game sign-extends one half before and one half after the first call. */
+                    command = (M2C_FIELD(record, s32 *, 0) - 0x2E) << 16;
                     func_00249F10((s32) (arg0 + 0x3490));
                     func_00228550((s32) (arg0 + 0x3490), command >> 16);
                     break;
@@ -152,9 +148,6 @@ void func_00264EE0(void *arg0) {
                     M2C_FIELD(arg0, u32 *, 0x3560) = 0x150U;
                     break;
                 }
-                index += 1;
-                record += 0x38;
-            } while (index < M2C_FIELD(temp_v0, s32 *, 0));
         }
         break;
     case 0x150:

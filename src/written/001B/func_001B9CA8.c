@@ -47,37 +47,10 @@ void func_001B9CA8(Object *obj, s32 flag) {
         mat_mul(&m, &rotation, &obj->m);
         m.row[3] = vec_with_w(hit.v, 1.0f);
     } else {
-        f32 one = 1.0f;
-        Matrix *dest;
-        register s128 upper __asm__("$4");
-        s128 norm;
-        register s128 first __asm__("$2");
-        s128 tmp;
-        f32 zero = 0.0f;
-        s128 empty = 0;
-
-        /* Build the X unit vector and clear the normal's W lane. Register
-         * pins and empty constraints preserve the interleaved packed-word
-         * operations. Reserve a1 until the second vector is complete. */
-
-        upper = pcpyud(empty, empty);
-        first = pextlw(one, empty);
-        first = prot3w(first);
-        norm = normal.v;
-        tmp = ppacw(zero, norm);
-
-        __asm__("" : "+r"(first) : "r"(norm), "r"(&m));
-        first = pcpyld(upper, first);
-
-        dest = &m;
-        __asm__ volatile("" : "+r"(dest));
-        tmp = prot3w(tmp);
-        __asm__("pcpyld %0,%1,%2" : "=r"(norm) : "r"(tmp), "r"(norm) : "$5");
-
-        m.row[0] = first;
-        m.row[1] = norm;
-        func_001C9C38(dest, 0);
-        m.row[3] = vec_with_w(hit.v, one);
+        m.row[0] = vec_with_x(0, 1.0f);
+        m.row[1] = vec_with_w(normal.v, 0.0f);
+        func_001C9C38(&m, 0);
+        m.row[3] = vec_with_w(hit.v, 1.0f);
     }
     mat_scale(&m, &m, vec_set(scale, 1.0f, scale, 1.0f));
     if (flag) func_001BA000(&m, amount, obj->id, 1);

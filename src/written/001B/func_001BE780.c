@@ -28,24 +28,18 @@ extern Cursor D_0054A8D0;
 s32 func_001B79C0(s32);
 
 void func_001BE780(s32 *index, Item *items, s32 count, f32 unused0, f32 unused1) {
-    s32 old, done;
-    /* Preserve the step register. */
-    register s32 step __asm__("$17");
-
     if (D_003E01C0.repeat || (D_003E01C0.pressed & 0xF0)) {
-        old = *index;
-        step = -1;
-        if (!(D_003E01C0.held & 0x10)) {
+        s32 old = *index;
+        s32 step, done;
+
+        if (D_003E01C0.held & 0x10) {
+            step = -1;
+        } else if (D_003E01C0.held & 0x40) {
             step = 1;
-            if (!(D_003E01C0.held & 0x40)) {
-                if (-0.8f < D_003E01C0.axis) {
-                    if (!(0.8f <= D_003E01C0.axis)) {
-                        step = 0;
-                    }
-                } else {
-                    step = -1;
-                }
-            }
+        } else if (-0.8f < D_003E01C0.axis) {
+            step = 0.8f <= D_003E01C0.axis;
+        } else {
+            step = -1;
         }
         if (step) {
             do {

@@ -35,20 +35,16 @@ static inline void set_point(Item *item, s128 point, s32 index)
 Item *func_00200830(Group *group, s128 point, s32 index)
 {
     Item *item = group->first;
-    Item *prev, *next;
+    Item *prev;
 
     if (item) {
         if (index == -1) {
-            while ((next = item->next))
-                item = next;
+            while (item->next) {
+                item = item->next;
+            }
         } else {
-            for (;;) {
-                /* Matching device: retain a copy of next in v1 for the back edge. */
-                register Item *candidate __asm__("$3");
-                next = item->next;
-                candidate = next;
-                if (!next || index < next->index) break;
-                item = candidate;
+            while (item->next && item->next->index <= index) {
+                item = item->next;
             }
             if (item->index == index) {
                 item->point = point;
@@ -56,7 +52,7 @@ Item *func_00200830(Group *group, s128 point, s32 index)
             }
         }
         prev = item;
-        item = take_item(group, prev, next);
+        item = take_item(group, prev, prev->next);
         prev->next = item;
         set_point(item, point, index);
         if (item->next)

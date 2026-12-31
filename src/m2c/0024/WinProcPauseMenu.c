@@ -17,7 +17,7 @@ extern s32 D_00519E30[];
 extern s128 D_00519E50[];
 extern s32 D_00519E60[];
 extern s32 D_00519E70[];
-s32 func_00223810(s32);
+void *func_00223810(s32);
 s32 func_002C66B0(void);
 static inline s32 sysp(void) { return (s32) &D_003B20A0; }
 s128 func_001B79C0(s32);

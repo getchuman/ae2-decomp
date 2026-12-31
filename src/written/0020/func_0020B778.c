@@ -64,7 +64,7 @@ void func_0020B4C0(s32);
 void func_0020B4B8(s32);
 void func_0020B528(s32);
 void func_0020B038(s32);
-void func_0024A048(s32);
+void func_0024A048(Handle);
 s32 func_0020ADF8(s32,s32);
 
 s32 func_0020B850(Handle a, s128 arg1, s32 arg2, s128 arg3) {
@@ -123,7 +123,7 @@ s32 func_0020B850(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         if (M2C_FIELD(n, E32 *, 0x11070) != 0) {
             p = n + 0x11080;
             func_00249F10(p);
-            func_0024A048(p);
+            func_0024A048(*(Handle *) p);
             h = func_0024A150();
             M2C_FIELD(n, Handle *, 0x11080) = h;
             M2C_FIELD(n, E32 *, 0x11070) = 0;

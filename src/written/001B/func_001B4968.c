@@ -58,8 +58,6 @@ void func_001B4968(void) {
     for (index = 0; index < D_0053EE00.fC; index++) {
         temp_v0 = random_below(3);
         selection = 0x1141;
-        /* Keep the default selection ahead of the conditional move. */
-        __asm__ volatile("" : "+r"(selection));
         if (temp_v0 != 0) {
             selection = ((temp_v0 ^ 1) == 0) ? 0x1142 : 0x1143;
         }

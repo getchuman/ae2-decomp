@@ -3,7 +3,7 @@
 
 s32 func_001A2128(s32);
 void func_00221A20(s32, s32);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 s32 func_0024DC20(s32);
 void func_00259750(s32, s32);
 void func_00259760(s32, s32);

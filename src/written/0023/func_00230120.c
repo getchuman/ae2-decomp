@@ -18,8 +18,7 @@ extern M2C_UNK D_00488020[];
 void func_00230120(void *arg0) {
     union { Words words; Block block; } sp;
     VecUnion sp80;
-    s128 tmp;
-    s8 *var_v0_2;
+    s128 table;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f1;
@@ -36,15 +35,12 @@ void func_00230120(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x184) = 0.0f;
     }
     if (M2C_FIELD(arg0, u16 *, 0x30) == 0) {
-        var_v0_2 = (void *)D_00487F80;
+        table = *(s128 *) D_00487F80;
     } else {
-        var_v0_2 = (void *)D_00487F90;
+        table = *(s128 *) D_00487F90;
     }
-    tmp = M2C_FIELD(var_v0_2, s128 *, 0);
-    /* Matching device: load the selected vector before reading the blend factor. */
-    __asm__ volatile("" ::: "memory");
     temp_f2 = M2C_FIELD(arg0, f32 *, 0x180);
-    sp80.v = tmp;
+    sp80.v = table;
     temp_f0 = sp80.f[0] * (1.0f - temp_f2);
     M2C_FIELD(arg0, f32 *, 0x18C) = temp_f0;
     temp_f1 = (M2C_FIELD(arg0, f32 *, 0x188) + temp_f0) * sp80.f[1];

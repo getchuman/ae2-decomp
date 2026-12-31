@@ -1,43 +1,57 @@
 #include "common.h"
-#include "m2c_macros.h"
+
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    s128 place;
+    u8 pad10[0x2BC];
+    s32 flags;      /* 0x2CC */
+    u8 pad2D0[0x4];
+    s32 state;      /* 0x2D4 */
+    u8 pad2D8[0xC];
+    s32 unk2E4;
+    u8 pad2E8[0xE8];
+    s128 owner;     /* 0x3D0 */
+    u8 pad3E0[0x10];
+    f32 unk3F0;
+} Actor;
+
 s32 func_001DA650(s128);
 s32 func_001DA8C8(s32);
 s32 func_002812C0(s128, s128, s128, f32);
-void func_0033A390(s32, s32);
-s32 func_0033ABF8(s32, s32);
+void func_0033A390(s32, Actor *);
+s32 func_0033ABF8(s32, Actor *);
 s32 func_0033B780(s32);
-
 extern s128 D_005230E0[];
 
-
-s128 func_00305870(s32 arg0, s32 arg1, s128 arg2) {
-    /* Matching device: put the early zero return in v0 before checking the handle. */
-    register s128 r __asm__("$2");
-    s128 pos;
-    s32 state;
+s128 func_00305870(s32 id, Actor *self, s128 name) {
+    s128 place;
     s32 handle;
 
-    func_0033A390(arg0, arg1);
-    if (!(func_0033ABF8(arg0, arg1) & 1)) return 0;
-    {
-        state = M2C_FIELD(arg1, s32 *, 0x2D4);
-        if (state == 1) goto done;
-        if (state < 2) {
-            if (state != 0) goto done;
-            M2C_FIELD(arg1, s32 *, 0x2E4) = 1;
-            M2C_FIELD(arg1, s32 *, 0x2CC) = (s32) (M2C_FIELD(arg1, s32 *, 0x2CC) | 1);
-            handle = func_0033B780(func_001DA650(M2C_FIELD(arg1, s128 *, 0x3D0)));
-            r = 0;
-            if (handle != 0) {
-                if (func_001DA8C8(handle) & 0x20) {
-                    pos = M2C_FIELD(arg1, s128 *, 0);
-                    M2C_FIELD(arg1, f32 *, 0x3F0) = 1.0f;
-                    func_002812C0(D_005230E0[0], pos, 0, 0.8f);
-                }
-                M2C_FIELD(arg1, s32 *, 0x2D4) = 1;
-            } else return r;
-        }
-done:
-        return 3;
+    func_0033A390(id, self);
+    if (!(func_0033ABF8(id, self) & 1)) {
+        return 0;
     }
+    switch (self->state) {
+    case 0:
+        self->unk2E4 = 1;
+        self->flags |= 1;
+        handle = func_0033B780(func_001DA650(self->owner));
+        if (handle == 0) {
+            return 0;
+        }
+        if (func_001DA8C8(handle) & 0x20) {
+            place = self->place;
+            self->unk3F0 = 1.0f;
+            func_002812C0(D_005230E0[0], place, 0, 0.8f);
+        }
+        self->state = 1;
+    case 1:
+        /* matching device: the game asks for state 1 although nothing is left of what it did there. */
+        if (0) {
+        }
+        break;
+    case 2:
+        break;
+    }
+    return 3;
 }

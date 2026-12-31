@@ -74,7 +74,7 @@ s32 func_0039472C(char *);
 void func_0039C800(s32, void *, s32);
 s32 func_0039C920(Thread *);
 void func_0039C940(s32, s32);
-void func_0039C9B0(s32, s32);
+s32 func_0039C9B0(s32, s32);
 s32 func_0039CA10(void);
 s32 func_0039CB20(Semaphore *);
 void func_0039D600(s32);
@@ -82,17 +82,10 @@ void func_0039D668(s32);
 
 void func_001B6E10(void) {
     Thread thread;
-    /* Match the thread argument and sound table allocation. */
-    register Thread *arg;
     Semaphore sema;
-    Sound *s;
-    Sound *source;
-    u8 *bytes;
-    s32 *values;
     Group *g;
     File *file;
     s32 index, n, count;
-    s32 first;
 
     func_001B7118();
     if (D_00534E74 == 0) {
@@ -101,21 +94,12 @@ void func_001B6E10(void) {
         D_00534E70 = func_0039CB20(&sema);
         func_0039D600(3);
         func_0039C9B0(func_0039CA10(), 10);
-        arg = &thread;
         thread.entry = func_001B7678;
-        {
-            /* Preserve the stack register. */
-            register void *stack __asm__("$2") = D_0053F5C0;
-            thread.stack = stack;
-        }
+        thread.stack = D_0053F5C0;
         thread.size = 0x1000;
         thread.priority = 2;
-        {
-            /* Match the for the thread GP value. */
-            register void *gp = D_00534BF0;
-            thread.gp = gp;
-        }
-        D_00536450 = func_0039C920(arg);
+        thread.gp = D_00534BF0;
+        D_00536450 = func_0039C920(&thread);
         func_0039C940(D_00536450, 0);
         func_0039C800(3, func_001B76D0, -1);
         func_0039D668(3);
@@ -133,32 +117,15 @@ void func_001B6E10(void) {
         func_0037CAF0(1, 0x1999, 0x1999);
         D_00534E74 = 1;
 
-        {
-            register Sound *start __asm__("$2") = D_003E9E58;
-            first = start->group;
-            source = start;
-        }
         for (index = 0, g = D_003EA600; index < 8; index++, g++) {
             count = 0;
-            n = 0;
-            if (first != -1) {
-                s8 end = -1;
-                s = source;
-                bytes = g->data + 128;
-                values = g->values;
-                do {
-                    if (s->group == index) {
-                        u8 a = s->a;
-                        s32 value = s->value;
-                        u8 b = s->b;
-                        bytes[-128] = a;
-                        *values++ = value;
-                        *bytes++ = b;
-                        count++;
-                    }
-                    s++;
-                    n++;
-                } while (n < 2048 && s->group != end);
+            for (n = 0; n < 2048 && D_003E9E58[n].group != -1; n++) {
+                if (D_003E9E58[n].group == index) {
+                    g->data[count] = D_003E9E58[n].a;
+                    g->values[count] = D_003E9E58[n].value;
+                    g->data[count + 128] = D_003E9E58[n].b;
+                    count++;
+                }
             }
             g->count = count;
             g->flags = 0;

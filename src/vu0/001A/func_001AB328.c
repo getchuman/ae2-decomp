@@ -57,7 +57,7 @@ void func_00193238(s64);
 void func_00193DB0(void);
 void func_0019B9B0(s32);
 void func_0019BB68(s32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 void func_001A4300(s32);
 void func_001A4340(s32, s32);
 void func_001A5918(s32);

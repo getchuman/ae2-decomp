@@ -1,139 +1,97 @@
 #include "common.h"
+#include "mmi.h"
+
+/* The names are guesses. The vectors are unions: the game reads the counts anew after every vector it writes. */
+typedef struct {
+    VecUnion unk0;
+    VecUnion value;
+} Key;
 
 typedef struct {
-    int key;
-    s128 *data;
+    s32 time;
+    Key *keys;
 } Frame;
 
 typedef struct {
-    u8 reserved[0x18];
-    int countA, pad1C, countB;
-    u8 pad24[0xC];
-    int countC;
-    s128 *fallback;
-    u8 pad38[0x10];
+    u8 unk0[0x18];
+    s32 countA;
+    s32 unk1C;
+    s32 countB;
+    u8 unk24[0xC];
+    s32 countC;
+    VecUnion *fallback;
+    u8 unk38[0x10];
     Frame *a;
-    u8 pad4C[8];
+    u8 unk4C[8];
     Frame *b;
-    int blendC, pad5C;
+    s32 blendC;
+    s32 unk5C;
     Frame *c;
-    int pad64;
-    s128 *outA;
-    int pad6C;
-    s128 *outB;
-    int pad74;
-    s128 *outC;
+    s32 unk64;
+    VecUnion *outA;
+    s32 unk6C;
+    VecUnion *outB;
+    s32 unk74;
+    VecUnion *outC;
 } Track;
 
-#define interpolate(dst, left, right, fixed) do { \
-    __asm__ volatile("lqc2 $vf3,%0" : : "m"(*left)); \
-    __asm__ volatile("lqc2 $vf4,%0" : : "m"(*right)); \
-    if (fixed) { \
-        __asm__ volatile("vitof0.xyzw $vf3,$vf3"); \
-        __asm__ volatile("vitof0.xyzw $vf4,$vf4"); \
-    } \
-    __asm__ volatile("vmulaw.xyzw ACC,$vf3,$vf1w"); \
-    __asm__ volatile("vmaddx.xyzw $vf2,$vf4,$vf1x"); \
-    if (fixed) __asm__ volatile("vftoi0.xyzw $vf2,$vf2"); \
-    __asm__ volatile("sqc2 $vf2,%0" : "=m"(*dst) : : "memory"); \
-} while (0)
+/* The value between two keys, by the weights in vf1. */
+static inline void blend(VecUnion *to, VecUnion *left, VecUnion *right) {
+    __asm__ volatile("lqc2 $vf3,%0" : : "m"(*left));
+    __asm__ volatile("lqc2 $vf4,%0" : : "m"(*right));
+    __asm__ volatile("vmulaw.xyzw ACC,$vf3,$vf1w");
+    __asm__ volatile("vmaddx.xyzw $vf2,$vf4,$vf1x");
+    __asm__ volatile("sqc2 $vf2,%0" : "=m"(*to));
+}
 
-/* Matching device: fixed registers preserve the frame addresses across all
- * three streams. Empty constraints keep comparisons after the pointer steps
- * and force a fresh count after each fallback copy. */
-void func_00347470(Track *arg, float time) {
-    register int frame __asm__("$2") = (int)time;
-    register Track *track __asm__("$7") = arg;
-    register Frame *a __asm__("$3") = track->a;
-    register s128 *out __asm__("$5") = track->outA;
+/* The same for keys of whole numbers. */
+static inline void blend_fixed(VecUnion *to, VecUnion *left, VecUnion *right) {
+    __asm__ volatile("lqc2 $vf3,%0" : : "m"(*left));
+    __asm__ volatile("lqc2 $vf4,%0" : : "m"(*right));
+    __asm__ volatile("vitof0.xyzw $vf3,$vf3");
+    __asm__ volatile("vitof0.xyzw $vf4,$vf4");
+    __asm__ volatile("vmulaw.xyzw ACC,$vf3,$vf1w");
+    __asm__ volatile("vmaddx.xyzw $vf2,$vf4,$vf1x");
+    __asm__ volatile("vftoi0.xyzw $vf2,$vf2");
+    __asm__ volatile("sqc2 $vf2,%0" : "=m"(*to));
+}
+
+void func_00347470(Track *track, f32 time) {
+    s32 frame = (s32) time;
+    s32 next = frame + 1;
+    Frame *a = track->a;
+    VecUnion *out = track->outA;
     Frame *b = track->b;
     Frame *c = track->c;
-    int next = frame + 1;
-    register int u __asm__("$11") = frame << 3;
-    int v = next << 3;
-    int i;
-    register s128 *left __asm__("$9") = ((Frame *)(u + (int)a))->data;
-    s128 *right = ((Frame *)(v + (int)a))->data;
+    Key *left, *right;
+    s32 i;
 
-    time -= (float)frame;
+    time -= (f32) frame;
+    left = a[frame].keys;
+    right = a[next].keys;
     __asm__ volatile("qmtc2 %0,$vf1" : : "r"(time));
     __asm__ volatile("vsubx.w $vf1,$vf0,$vf1x");
-    i = 0;
-    if (i < track->countA) {
-        register s128 *dest __asm__("$6") = out;
-        s128 *r = right + 1;
-        register s128 *l __asm__("$3") = left + 1;
-        int limit;
-        do {
-            interpolate(dest, l, r, 0);
-            limit = track->countA;
-            i++;
-            dest++;
-            r += 2;
-            __asm__("" : "+r"(limit) : "r"(i), "r"(dest), "r"(r));
-            l += 2;
-        } while (i < limit);
+    for (i = 0; i < track->countA; i++) {
+        blend(&out[i], &left[i].value, &right[i].value);
     }
-    {
-        register Frame *l __asm__("$4") = (Frame *)(u + (int)b);
-        register Frame *r __asm__("$3") = (Frame *)(v + (int)b);
-        right = r->data;
-        left = l->data;
-    }
+    left = b[frame].keys;
+    right = b[next].keys;
     out = track->outB;
-    i = 0;
-    if (i < track->countB) {
-        register s128 *dest __asm__("$6") = out;
-        register s128 *r __asm__("$5") = right + 1;
-        register s128 *l __asm__("$3") = left + 1;
-        int limit;
-        do {
-            interpolate(dest, l, r, 0);
-            limit = track->countB;
-            i++;
-            dest++;
-            r += 2;
-            __asm__("" : "+r"(limit) : "r"(i), "r"(dest), "r"(r));
-            l += 2;
-        } while (i < limit);
+    for (i = 0; i < track->countB; i++) {
+        blend(&out[i], &left[i].value, &right[i].value);
     }
     out = track->outC;
     if (track->blendC > 0) {
-        {
-            register Frame *l __asm__("$4") = (Frame *)(u + (int)c);
-            register Frame *r __asm__("$3") = (Frame *)(v + (int)c);
-            right = r->data;
-            left = l->data;
-        }
-        i = 0;
-        if (i < track->countC) {
-            s128 *r = right + 1;
-            register s128 *l __asm__("$3") = left + 1;
-            int limit;
-            do {
-                interpolate(out, l, r, 1);
-                limit = track->countC;
-                i++;
-                out++;
-                r += 2;
-                __asm__("" : "+r"(limit) : "r"(i), "r"(out), "r"(r));
-                l += 2;
-            } while (i < limit);
+        left = c[frame].keys;
+        right = c[next].keys;
+        for (i = 0; i < track->countC; i++) {
+            blend_fixed(&out[i], &left[i].value, &right[i].value);
         }
     } else {
-        s128 *src = track->fallback;
-        int limit;
-        i = 0;
-        if (i < track->countC) {
-            do {
-                register int off __asm__("$4") = i * 16;
-                s128 data;
-                i++;
-                data = *(s128 *)(off + (int)src);
-                *(s128 *)(off + (int)out) = data;
-                __asm__("" : : "r"(data) : "memory");
-                limit = track->countC;
-            } while (i < limit);
+        VecUnion *from = track->fallback;
+
+        for (i = 0; i < track->countC; i++) {
+            out[i].v = from[i].v;
         }
     }
 }

@@ -1,24 +1,26 @@
 #include "common.h"
-#include "m2c_macros.h"
 
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    u8 pad0[0x24];
+    s32 count;
+} List;
 
-extern void *D_00535EC0;
+extern List *D_00535EC0;
 
+/* The number of the entry that is step entries further on, or -1 if there is none. */
+s32 func_0032F458(s32 index, s32 step) {
+    s32 next = index + step;
+    s32 count = D_00535EC0->count;
 
-s32 func_0032F458(s32 arg0, s32 arg1) {
-    s32 temp_a0;
-    s32 temp_a3;
-    /* Matching device: keep the original index in the return register when the delta is zero. */
-    register s32 var_v0 __asm__("$2");
-
-    var_v0 = arg0;
-    temp_a3 = arg0 + arg1;
-    temp_a0 = M2C_FIELD(D_00535EC0, s32 *, 0x24);
-    if (arg1 != 0) {
-        var_v0 = -1;
-        if ((temp_a3 >= 0) && ((temp_a0 - 1) >= temp_a3)) {
-            var_v0 = (s32) (temp_a0 + arg0 + arg1) % temp_a0;
-        }
+    if (step == 0) {
+        return index;
     }
-    return var_v0;
+    if (next < 0) {
+        return -1;
+    }
+    if (next > count - 1) {
+        return -1;
+    }
+    return (count + index + step) % count;
 }

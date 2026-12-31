@@ -1,33 +1,22 @@
 #include "common.h"
+#include "handle.h"
 #include "mmi.h"
 
-typedef union { s64 halves[2]; s128 v; } Key;
-void func_0024A150(Key *);
-void func_0025E538(Key *);
+Handle func_0024A150(void);
+void func_0025E538(HandleBits *);
 
-void func_0025D9A0(void *obj, Key *source) {
-    Key key;
-    Key blank;
-    Key *slot;
+/* Takes a handle out of the list. */
+void func_0025D9A0(u8 *self, Handle *handle) {
+    HandleBits *slots = (HandleBits *) (self + 0x3AD70);
+    HandleBits key;
     s32 i;
 
-    slot = obj + 0x3AD70;
-    key.halves[0] = source->halves[0];
-    key.halves[1] = source->halves[1];
-    i = 0;
-    do {
-        if (vec_equal(slot->v, key.v)) {
-            s64 first;
-            s64 second;
-            func_0025E538(slot);
-            func_0024A150(&blank);
-            first = blank.halves[0];
-            slot->halves[0] = first;
-            second = blank.halves[1];
-            slot->halves[1] = second;
+    key.h = *handle;
+    for (i = 0; i < 32; i++) {
+        if (vec_equal(slots[i].v, key.v)) {
+            func_0025E538(&slots[i]);
+            slots[i].h = func_0024A150();
             break;
         }
-        slot++;
-        i++;
-    } while (i < 32);
+    }
 }

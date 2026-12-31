@@ -10,9 +10,6 @@ extern M2C_UNK D_005D6690[];
 
 void func_00276E30(void *arg0) {
     u8 sp[0x60] __attribute__((aligned(16)));
-    /* Matching device: the empty constraints keep the segment endpoints in s1 and s0 before the calls. */
-    register s128 from __asm__("$17");
-    register s128 to __asm__("$16");
     void *input;
     s128 temp_s0;
     s128 sideStep;
@@ -45,19 +42,19 @@ void func_00276E30(void *arg0) {
     M2C_MEMBER(sp, VecUnion *, 0x20).v = vec_scale(temp_s0, M2C_MEMBER(arg0, f32 *, 0xA8) * 0.7f);
     temp_s2 = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, -0.49999998f, 0.0f, 0.0f));
     M2C_MEMBER((void *)D_005D6690, VecUnion *, 0).v = (s128) 0;
-    from = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x80) + (2.0f * M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x14), f32 *, 4)), 0.0f, 0.0f));
-    to = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x84) + M2C_MEMBER(arg0, f32 *, 0xB0), 0.0f, 0.0f));
-    __asm__ volatile("" : "+r"(to));
-    hit = func_001D3CE0(from, to, sp, (sp + 0x10), M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, s64 *, 0xA0));
+    temp_s1 = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x80) + (2.0f * M2C_MEMBER(M2C_MEMBER(arg0, void **, 0x14), f32 *, 4)), 0.0f, 0.0f));
+    temp_s0 = vec_add(M2C_MEMBER(position, VecUnion *, 0).v, vec_set(0.0f, M2C_MEMBER(arg0, f32 *, 0x84) + M2C_MEMBER(arg0, f32 *, 0xB0), 0.0f, 0.0f));
+
+    hit = func_001D3CE0(temp_s1, temp_s0, sp, (sp + 0x10), M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, s64 *, 0xA0));
     if (hit == 2) {
         M2C_MEMBER((void *)D_005D6690, VecUnion *, 0).v = M2C_MEMBER(sp, VecUnion *, 0x10).v;
     }
     temp_s0 = vec_add_xyz(temp_s2, M2C_MEMBER(sp, VecUnion *, 0x20).v);
     forwardHit = func_001D3CE0(temp_s2, temp_s0, (void *)D_005D6670, (void *)D_005D6680, M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, s64 *, 0xA0));
     if (forwardHit == 2) {
-        from = vec_add_xyz(temp_s0, vec_set(0.0f, 0.8f, 0.0f, 0.0f));
-        __asm__ volatile("" : "+r"(from));
-        forwardHit = (func_001D3CE0(from, temp_s0, (sp + 0x40), (sp + 0x50), M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, s64 *, 0xA0)) != 2) ? 0 : forwardHit;
+        temp_s1 = vec_add_xyz(temp_s0, vec_set(0.0f, 0.8f, 0.0f, 0.0f));
+
+        forwardHit = (func_001D3CE0(temp_s1, temp_s0, (sp + 0x40), (sp + 0x50), M2C_MEMBER(arg0, s32 *, 0x98), M2C_MEMBER(arg0, s64 *, 0xA0)) != 2) ? 0 : forwardHit;
     }
     temp_s1 = vec_set(-M2C_MEMBER(sp, VecUnion *, 0x20).f[2], 0.0f, M2C_MEMBER(sp, VecUnion *, 0x20).f[0], 0.0f);
     sideStep = vec_scale(temp_s1, 0.2f);

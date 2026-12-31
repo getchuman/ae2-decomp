@@ -8,7 +8,7 @@ s32 WinAllocLocalMem(s32, s32, s32);
 s32 WinGetLocalMem(s32);
 s32 func_0024B140(s32, s32, s128, s32, s32);
 s32 WinProcDef(s32, s128, s32, s128);
-void func_0026C060(s32, s32);
+void func_0026C060(s32, Handle);
 void func_0026C2D8(s32);
 void func_0026C348(s32);
 extern M2C_UNK D_004CBA10[];
@@ -27,7 +27,7 @@ void WinProcTimer(HandleWide arg0, s128 arg1, s32 arg2, s128 arg3) {
         WinAllocLocalMem((s32) (sp + 0x0), (s32) &arg0, 0x310);
         temp_v0_2 = func_00249FA0((s32) (sp + 0x0), (s32) (void *)D_0051D640, 0x1F3, (s32) (void *)D_0051D650);
         func_00221A20(temp_v0_2, 0x310);
-        func_0026C060(temp_v0_2, (s32) &arg0);
+        func_0026C060(temp_v0_2, *(Handle *) &arg0);
         break;
     case 0:
         temp_v0_3 = WinGetLocalMem((s32) &arg0);

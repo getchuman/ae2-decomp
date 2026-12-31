@@ -7,7 +7,7 @@ s128 func_001DA888(s32);
 s128 func_001DA898(s32);
 s128 func_001DA880(s32);
 s32 func_001D2D68(s128, s128, s128 *, s128 *);
-s32 func_001A2BE0(s128, s32);
+s32 func_001A2BE0(s128);
 void func_001DA8C0(s32, s32);
 s32 func_001DA978(s32);
 s32 func_00202290(s32, s128);
@@ -35,32 +35,21 @@ s32 func_00206720(s32 object, s32 self) {
     s128 dir, test;
     s32 handle;
     f32 scale;
-    /* Matching device: keep mode live in a1 across the branch. */
-    register s32 mode __asm__("$5");
 
     if (func_001D2D68(vec_add(pos, vec_only_y(25.0f)), vec_sub(pos, vec_only_y(25.0f)), &hit, &normal) == 2) {
         pos = hit;
     }
     dir = func_001DA898(object);
     test = func_001DA880(object);
-    mode = 2;
-    if (vec_is_nonzero(test)) {
-        if (func_001A2BE0(test, mode)) return -1;
-        mode = 2;
+    if (vec_is_nonzero(test) && func_001A2BE0(test)) {
+        return -1;
     }
-    func_001DA8C0(object, mode);
+    func_001DA8C0(object, 2);
     M2C_FIELD(func_001DA978(object), f32 *, 0x48) = D_00554C20[7];
     M2C_MEMBER(self, s32 *, 0) = (s32) D_003B20A0.unkA8[index];
     M2C_MEMBER(self, s32 *, 4) = func_00202290(M2C_MEMBER(self, s32 *, 0), pos);
     M2C_MEMBER(self, u64 *, 8) = (u32)func_001DA978(object);
-    if (!vec_is_zero(other)) {
-        M2C_MEMBER(self, s32 *, 0x10) = func_001DA650(other);
-    } else {
-        /* Preserve the separate zero assignment for an absent script value. */
-        s32 unused = 0;
-        __asm__("" : "+r"(unused));
-        M2C_MEMBER(self, s32 *, 0x10) = unused;
-    }
+    M2C_MEMBER(self, s32 *, 0x10) = vec_is_zero(other) ? 0 : func_001DA650(other);
     M2C_MEMBER(self, E32 *, 0x14) = func_00209468(name, pos, dir, model);
     M2C_MEMBER(self, s32 *, 0x18) = func_00208750(M2C_MEMBER(self, E32 *, 0x14), D_00512A00);
     M2C_MEMBER(self, E32 *, 0x1C) = func_00208750(M2C_MEMBER(self, E32 *, 0x14), 0);

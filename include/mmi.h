@@ -3,7 +3,8 @@
 #include "common.h"
 
 /* The 128-bit "multimedia" instructions, one macro each; in _0b, _a0 and _00 the first, second or both operands are $zero.
-   The compiler cannot produce them from C. */
+   The compiler also has most of them built in (__builtin_mips5900_pextub and so on, on its own vector types v16qi, v8hi, v4si and
+   v2di); func_00349D88 uses those. A built-in puts a zero into a register, so the forms with $zero stay as they are here. */
 
 #define pextlw(a, b) ({ s128 r_; __asm__("pextlw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define pextuw(a, b) ({ s128 r_; __asm__("pextuw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
@@ -153,25 +154,25 @@
    The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference. The conditional
    move belongs to it: written as an if, the compiler moves other instructions in between. */
 static inline s32 vec_is_nonzero(s128 v) {
-    s32 r, p;
+    s32 r;
     s128 e;
     __asm__("pceqw %0,$0,%1" : "=r"(e) : "r"(v));
     __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
-    __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
-    __asm__("movz %0,$0,%1" : "+r"(r) : "r"(p));
+    __asm__("ppach %0,$0,%1" : "=r"(e) : "r"(e));
+    __asm__("movz %0,$0,%1" : "+r"(r) : "r"(e));
     return r;
 }
 /* all ones if the vector is zero, else 0. 298 functions show this sequence.
    The compiler loads -1 with li and has no 128-bit compare, so inline assembly in the original is an inference */
 static inline s32 vec_is_zero(s128 v) {
-    s32 r, p;
+    s32 r;
     s128 e;
     __asm__("pceqw %0,$0,%1" : "=r"(e) : "r"(v));
     __asm__("not %0,$0" : "=r"(r));
     __asm__("pnor %0,$0,%1" : "=r"(e) : "r"(e));
-    __asm__("ppach %0,$0,%1" : "=r"(p) : "r"(e));
-    __asm__("movn %0,$0,%1" : "+r"(r) : "r"(p));
+    __asm__("ppach %0,$0,%1" : "=r"(e) : "r"(e));
+    __asm__("movn %0,$0,%1" : "+r"(r) : "r"(e));
     return r;
 }
 /* v, or d if v is zero: both halves are exchanged under the test of vec_is_zero, and the test stands between them. The compiler has
@@ -265,16 +266,18 @@ static inline s128 vec_words(s32 x, s32 y, s32 z, s32 w) {
 static inline s128 vec_with_x(s128 v, f32 x) {
     s128 low, high;
     __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
-    low = prot3w(low);
+    __asm__("prot3w %0,%1" : "=r"(low) : "r"(low));
     high = pcpyud(v, v);
-    return pcpyld(high, low);
+    __asm__("pcpyld %0,%1,%2" : "=r"(low) : "r"(high), "r"(low));
+    return low;
 }
 
 static inline s128 vec_with_y(s128 v, f32 y) {
     s128 low, high;
     __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(y));
     high = pcpyud(v, v);
-    return pcpyld(high, low);
+    __asm__("pcpyld %0,%1,%2" : "=r"(high) : "r"(high), "r"(low));
+    return high;
 }
 
 /* matching device: vec_with_y with the upper half and the result in one variable, set by the instructions themselves. The game then
@@ -295,8 +298,23 @@ static inline s128 vec_with_z(s128 v, f32 z) {
     return v;
 }
 
+/* matching device: vec_with_z with the upper half and the result in one variable, set by the instructions themselves.
+   func_00138410, func_0016F380, func_0014E040 */
+static inline s128 vec_with_z_in_high(s128 v, f32 z) {
+    s128 high;
+
+    __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
+    __asm__("pextlw %0,%2,%1" : "=r"(high) : "r"(high), "r"(z));
+    __asm__("prot3w %0,%1" : "=r"(high) : "r"(high));
+    __asm__("pcpyld %0,%1,%2" : "=r"(high) : "r"(high), "r"(v));
+    return high;
+}
+
 static inline s128 vec_with_w(s128 v, f32 w) {
-    s128 high = prot3w(ppacw(w, v));
+    s128 high;
+
+    __asm__("ppacw %0,%2,%1" : "=r"(high) : "r"(v), "r"(w));
+    __asm__("prot3w %0,%1" : "=r"(high) : "r"(high));
     __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
     return v;
 }

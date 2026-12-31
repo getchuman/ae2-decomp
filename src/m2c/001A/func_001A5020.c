@@ -19,7 +19,7 @@ s32 func_001A8638(s32);
 s32 func_001A87A0(s32, s32);
 void func_001A87E0(s32, s32);
 s32 func_001A8848(s32, s32);
-void func_001A88A8(s32, s32);
+s32 func_001A88A8(s32, s32);
 s32 func_001AA4F0(s32);
 s32 func_0036F380(s32, s32, s32, s32, s32);
 

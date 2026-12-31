@@ -52,14 +52,6 @@ static inline void play_sound(s128 name, s128 at) {
     }
 }
 
-/* Matching device: retain the packed input in v1 and its upper half in v0. */
-static inline s128 with_y(s128 x, f32 y) {
-    register s128 vec __asm__("$3") = x;
-    register s128 high __asm__("$2") = pcpyud(vec, vec);
-    s128 low = pextlw(y, vec);
-    return pcpyld(high, low);
-}
-
 void func_001F8D20(s32 arg0, s32 arg1) {
     u32 number;
     f32 rise;
@@ -91,7 +83,8 @@ void func_001F8D20(s32 arg0, s32 arg1) {
     M2C_FIELD(arg1, s128 *, 0x40) = eye;
     direction = vec_normalize_xz(direction);
     M2C_FIELD(arg1, s128 *, 0x60) = direction;
-    velocity = with_y(vec_scale(direction, M2C_FIELD(item, f32 *, 0x58)), rise);
+    M2C_FIELD(arg1, s128 *, 0x50) = vec_scale(M2C_FIELD(arg1, s128 *, 0x60), M2C_FIELD(item, f32 *, 0x58));
+    velocity = vec_with_y_in_high(M2C_FIELD(arg1, s128 *, 0x50), rise);
     M2C_FIELD(arg1, s128 *, 0x50) = velocity;
     M2C_FIELD(arg1, s128 *, 0x60) = vec_normalize(velocity);
     M2C_FIELD(arg1, s128 *, 0x70) = vec_only_y(-M2C_FIELD(item, f32 *, 0x5C));

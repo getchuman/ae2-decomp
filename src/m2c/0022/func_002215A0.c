@@ -4,7 +4,7 @@
 void func_00221310(s32);
 void func_002218F8(void);
 void func_00223480(s32, ...);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 extern M2C_UNK D_00516658[];
 
 void func_002215A0(s32 arg0) {

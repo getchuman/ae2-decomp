@@ -27,7 +27,7 @@ void *memset(void *m, int c, size_t n)
         /* matching device: this compiler has no C form for the instruction that repeats a halfword. */
         __asm__("pcpyh %0,%1" : "=r"(word) : "r"(pair));
         if (!small) {
-            register block pattern asm("$8");
+            block pattern;
 
             /* matching device: likewise for doubling a 64-bit value into 128 bits. */
             __asm__("pcpyld %0,%1,%1" : "=r"(pattern) : "r"(word));

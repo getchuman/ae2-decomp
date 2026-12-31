@@ -29,10 +29,11 @@ void func_002785A0(s32 arg0, s32 arg1) {
         handles = (void *)((slots * 4) + arg0 + 0x30);
         slots = end - slots;
         do {
-            if (M2C_FIELD(handles, s32 *, 0) >= 0) {
+            s64 handle = M2C_FIELD(handles, s32 *, 0); /* matching device: 64 bits wide, the game loads the handle again for the call */
+
+            if (handle >= 0) {
                 release = 1;
                 if (state->unk12 == 0) {
-
                     key = list[0];
                     if (vec_is_zero(key) == 0) {
                         cursor = list;
@@ -48,8 +49,6 @@ void func_002785A0(s32 arg0, s32 arg1) {
                     }
                 }
                 if (release != 0) {
-                    /* Matching device: reload the handle after checking the retained keys. */
-                    __asm__ volatile("" : "+m"(M2C_FIELD(handles, s32 *, 0)));
                     func_00277D80(M2C_FIELD(handles, s32 *, 0));
                     M2C_FIELD(keys, s128 *, 0) = (s128) 0;
                     M2C_FIELD(handles, s32 *, 0) = -1;

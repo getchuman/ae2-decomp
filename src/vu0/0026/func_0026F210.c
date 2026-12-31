@@ -45,8 +45,8 @@ s128 func_0026F210(s128 name, s32 kind, s128 from, s128 to) {
     View *view = D_004CBAF0;
     s32 i;
 
-    from = vec_with_w(from, 1.0f);
     to = vec_with_w(to, 1.0f);
+    from = vec_with_w(from, 1.0f);
     for (i = 0; i < 32; i++, view++) {
         if (view->unk50 == 0) {
             s128 way;

@@ -1,35 +1,43 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "handle.h"
 #include "vu0.h"
 
-s32 func_0024A150(s32);
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    u8 pad0[0x250];
+    s128 unk250;
+    s32 unk260;
+    u8 pad264[0xC];
+    Handle handles[1000];
+    s8 states[1000];
+    s32 counts[1000];
+    s32 unk5478;
+    s32 unk547C;
+    s32 unk5480;
+    u8 pad5484[4];
+    s32 unk5488;
+} Owner;
 
-void func_00239550(s32 arg0) {
-    u8 sp[0x10];
-    s32 var_s4;
-    void *var_s0;
-    void *var_s2;
-    void *var_s3;
+Handle func_0024A150(void);
 
-    var_s0 = arg0 + 0x270;
-    var_s3 = arg0 + 0x40F0;
-    var_s2 = arg0 + 0x44D8;
-    var_s4 = 0x3E7;
-    M2C_FIELD(arg0, s32 *, 0x5488) = 0;
-    M2C_FIELD(arg0, s32 *, 0x260) = 0;
-    do {
-        var_s4 -= 1;
-        func_0024A150((s32) sp);
-        M2C_FIELD(var_s2, s32 *, 0) = 0;
-        var_s2 += 4;
-        M2C_FIELD(var_s0, s64 *, 0) = M2C_FIELD(sp, s64 *, 0x0);
-        M2C_FIELD(var_s0, s64 *, 8) = M2C_FIELD(sp, s64 *, 0x8);
-        var_s0 += 0x10;
-        M2C_FIELD(var_s3, s8 *, 0) = 0x61;
-        var_s3 += 1;
-    } while (var_s4 >= 0);
-    M2C_FIELD(arg0, s128 *, 0x250) = vec_unit_w();
-    M2C_FIELD(arg0, s32 *, 0x5478) = 0;
-    M2C_FIELD(arg0, s32 *, 0x547C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5480) = 0;
+void func_00239550(Owner *self) {
+    Handle *handles = self->handles;
+    s8 *states = self->states;
+    s32 *counts = self->counts;
+    s32 i;
+
+    self->unk5488 = 0;
+    self->unk260 = 0;
+    for (i = 0; i < 1000; i++) {
+        Handle handle = func_0024A150();
+
+        *counts++ = 0;
+        copy_handle(handles, &handle);
+        handles++;
+        *states++ = 'a';
+    }
+    self->unk250 = vec_unit_w();
+    self->unk5478 = 0;
+    self->unk547C = 0;
+    self->unk5480 = 0;
 }

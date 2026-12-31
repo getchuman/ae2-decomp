@@ -36,7 +36,7 @@ Sprite *func_0018A3F8(s32);
 s32 func_0019BB00(void);
 s128 func_0020BE98(s128, s128, s128);
 u64 func_00223290(void);
-s32 func_00224510(u32);
+void *func_00224510(u32);
 Handle func_00244D30(s32, Handle, s32);
 s32 func_00249F10(Handle *);
 void func_0026A4C0(Handle *, u16, u16, u16, u16);

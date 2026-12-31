@@ -31,9 +31,6 @@ extern s32 D_003B2104[];
 extern s128 D_00528490[];
 extern s128 D_005284A0[];
 
-/* Matching device: pin the event constants, response and stack operands.
-   Empty asm keeps the damage result live through the branch, orders the effect
-   arguments, and separates construction of the response from its packing. */
 s128 func_003644C0(s32 id, s32 message) {
     s32 actor = func_001DA910(id, 0x7660);
     switch (message) {
@@ -75,10 +72,7 @@ s128 func_003644C0(s32 id, s32 message) {
             if (!FIELD(actor, 0x7150)) func_00361E48(actor, 4);
             return 0;
         }
-        {
-            register s32 end __asm__("$2") = 0x401;
-            if (kind != end) return 0;
-        }
+        if (kind != 0x401) break;
         FIELD(state, 0x18) = 1;
         break;
     }
@@ -91,42 +85,23 @@ s128 func_003644C0(s32 id, s32 message) {
         s32 tick = func_002C3C28();
         s32 action = FIELD(actor, 0x7150);
         s32 amount;
-        register s128 zero __asm__("$2");
-        register s128 high __asm__("$4");
-        s32 code;
-        if (action == 0xFF || action == 0x17 || action == 0x16 ||
-            FIELD(state, 0x70) > 0 || !FIELD(state, 0x78)) {
+
+        if (action == 0xFF || action == 0x17 || action == 0x16 || FIELD(state, 0x70) > 0 || !FIELD(state, 0x78)) {
             if (type == 9) {
                 func_0028EC20(5);
-                zero = (s128)0;
-                code = 1;
-                __asm__("" : "+r"(code));
-                high = pcpyud(zero, zero);
-                goto pack;
+                return vec_with_word_x((s128) 0, 1);
             }
             if (func_001851A8(actor, tick) <= 0) return 0;
             func_001B79C0(0x206);
-            zero = (s128)0;
-            code = 1;
-            __asm__("" : "+r"(code));
-            high = pcpyud(zero, zero);
-            goto pack;
+            return vec_with_word_x((s128) 0, 1);
         }
         if (kind & 0x100) {
-            register s32 result __asm__("$2") = func_001851A8(actor, tick);
-            s32 damage = result;
+            s32 damage = func_001851A8(actor, tick);
             s32 settings;
-            if (damage <= 0) return 0;
-            {
-                s32 owner;
-                s32 effect;
-                __asm__("" : : "r"(result));
-                owner = actor;
-                __asm__("" : "+r"(owner) : : "$5");
-                effect = 0x24B9;
-                settings = FIELD(actor, 0x7210);
-                func_00185FD0(owner, effect);
-            }
+
+            if (damage <= 0) break;
+            settings = FIELD(actor, 0x7210);
+            func_00185FD0(actor, 0x24B9);
             if (func_00184810(actor, damage) <= 0) {
                 func_00361E48(actor, 0x17);
             } else {
@@ -134,52 +109,30 @@ s128 func_003644C0(s32 id, s32 message) {
                 FIELD(state, 0x70) = FIELD(settings, 0x50);
             }
             func_00359570(actor + 0xF40, 1);
-            zero = (s128)0;
-            code = 2;
-            __asm__("" : "+r"(code));
-            high = pcpyud(zero, zero);
-            goto pack;
+            return vec_with_word_x((s128) 0, 2);
         }
         amount = func_001851A8(actor, tick);
         if (type == 9) {
             func_0028EC20(5);
-            zero = (s128)0;
-            code = 1;
-            __asm__("" : "+r"(code));
-            high = pcpyud(zero, zero);
-            goto pack;
+            return vec_with_word_x((s128) 0, 1);
         }
         if (amount > 0) {
             func_001B79C0(0x206);
-            zero = (s128)0;
-            code = 1;
-            __asm__("" : "+r"(code));
-            high = pcpyud(zero, zero);
-            goto pack;
+            return vec_with_word_x((s128) 0, 1);
         }
         if (amount < 0) {
             if (func_00184838(actor, -amount)) func_001848A8(actor, script_arg(4));
-            zero = (s128)0;
-            high = pcpyud(zero, zero);
-            code = 3;
-            goto pack;
+            return vec_with_word_x((s128) 0, 3);
         }
-        {
-            register s32 test __asm__("$2") = low_word(script_arg(2));
-            if (test != 5) return 0;
-        }
-        zero = (s128)0;
-        high = pcpyud(zero, zero);
-        code = 2;
-    pack:
-
-        return pcpyld(high, prot3w(pextlw(code, zero)));
+        if (low_word(script_arg(2)) == 5) return vec_with_word_x((s128) 0, 2);
+        break;
     }
     case 4:
         func_00364360(actor);
         func_001857E8(actor, id);
         return 0;
     case 14: {
+        /* matching device: the stack and the two addresses in fixed registers */
         register ScriptStack *stack __asm__("$5") = D_003B2140[0];
         s32 index = stack->saved[stack->depth - 1];
         s128 key = D_00528490[0];

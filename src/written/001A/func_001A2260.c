@@ -3,7 +3,7 @@
 char *func_001871D0(void);
 char *func_001A2128(char *);
 char *func_001A21F0(char *);
-char *func_00394188(char *, char *);
+char *strcat(char *, char *);
 char *func_0039459C(char *, char *);
 s32 func_003A0AF8(char *, s32, ...);
 s32 func_003A0D80(s32);
@@ -21,9 +21,9 @@ void func_001A2260(char *path) {
 
     func_0039459C(src, func_001A2128(path));
     __builtin_memcpy(dst, D_004FA6C0, 23);
-    func_00394188(dst, func_001A21F0(path));
-    func_00394188(dst, D_00534778);
-    func_00394188(dst, func_001871D0());
+    strcat(dst, func_001A21F0(path));
+    strcat(dst, D_00534778);
+    strcat(dst, func_001871D0());
     func_0039459C(dst, func_001A2128(dst));
     input = func_003A0AF8(src, 1);
     output = func_003A0AF8(dst, 0x602);

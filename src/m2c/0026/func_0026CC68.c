@@ -11,7 +11,7 @@ extern s128 D_0051D6B0;
 extern Handle D_0051D690[];
 extern Handle D_0051D6A0[];
 
-Handle func_0026CC68(s32 unused) {
+Handle func_0026CC68(void) {
     Handle t;
     HandleBits x, y;
     x.h = D_0051D690[0];

@@ -54,7 +54,8 @@ void func_0032F4A8(s32 flags) {
         }
     }
     M2C_FIELD(D_00535EC0, s32 *, 0x24) = int_max(count, 1);
-    func_001BD4C0((s32)D_005E0E50, (s32)D_005E0E50, 0.09375f, 0.5535714f, 0.0f);
-    /* Matching device: keep the shared epilogue after the call. */
-    __asm__ volatile("" : : : "memory");
+    /* matching device: the test leaves no code, but without it the call becomes a jump. */
+    if (func_001BD4C0((s32)D_005E0E50, (s32)D_005E0E50, 0.09375f, 0.5535714f, 0.0f)) {
+        return;
+    }
 }

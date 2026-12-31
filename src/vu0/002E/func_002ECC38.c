@@ -33,7 +33,7 @@ typedef struct {
     s32 unk46C;
 } Object;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 void func_001C9108(void *, f32);
 s128 func_001C9B90(s128, s128, s128);
 s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);

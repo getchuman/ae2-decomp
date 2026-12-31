@@ -45,18 +45,6 @@ void func_00170B10(void *, s32);
 extern VecUnion D_004F52A0[], D_004F52B0[], D_004F52C0[], D_004F52D0[], D_004F52E0[], D_004F52F0[], D_004F5300[], D_004F5310[];
 extern VecUnion D_004F5320[], D_004F5330[], D_004F5340[], D_004F5350[], D_004F5360[], D_004F5370[], D_004F5380[], D_004F5390[];
 
-/* matching device: vec_with_z with the upper half and the result in one variable, set by the instructions themselves; the game
-   builds the same vector twice here. */
-static inline s128 vec_with_z_in_high(s128 v, f32 z) {
-    s128 high;
-
-    __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
-    __asm__("pextlw %0,%2,%1" : "=r"(high) : "0"(high), "r"(z));
-    __asm__("prot3w %0,%1" : "=r"(high) : "0"(high));
-    __asm__("pcpyld %0,%1,%2" : "=r"(high) : "0"(high), "r"(v));
-    return high;
-}
-
 /* Sets the object up with its bodies, its two script answers and its followers. */
 void func_0016F380(s32 arg0, State *self) {
     s32 object = self->unk0;
@@ -88,6 +76,6 @@ void func_0016F380(s32 arg0, State *self) {
     self->unk5CC = -1;
     self->unk147C = 0;
     func_00170B10(self, 4);
-    func_0013B2E8(object, 3, vec_with_y_in_high(zero, 10.0f), 0.0f, self->unk10, self->unk14);
+    func_0013B2E8(object, 3, vec_with_y(zero, 10.0f), 0.0f, self->unk10, self->unk14);
     func_0013B3F8(object);
 }

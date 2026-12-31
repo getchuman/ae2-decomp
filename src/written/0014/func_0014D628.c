@@ -23,8 +23,9 @@ extern ScriptValue D_004EF640, D_004EF650;
 
 void func_0014D628(Effect *e, s32 type, s32 arg) {
     s32 id = e->id;
+    s128 v;
+    s128 dir;
     s32 i;
-    s128 dir, v;
 
     func_001B79C0(e->sound);
     switch (type) {
@@ -43,14 +44,8 @@ void func_0014D628(Effect *e, s32 type, s32 arg) {
         script_end();
         break;
     case 2:
-        {
-            /* Match the lifetime of the first rotation argument in a0. */
-            register s128 axis __asm__("$4");
-            axis = vec_set(0.0f, 0.0f, 1.0f, 0.0f);
-            i = 0;
-            dir = func_0017CAC8(axis, -0.78539801f);
-        }
-        for (; i < 3; i++) {
+        dir = func_0017CAC8(vec_set(0.0f, 0.0f, 1.0f, 0.0f), -0.78539801f);
+        for (i = 0; i < 3; i++) {
             script_begin();
             script_push(vec_only_x(e->a));
             script_push(vec_only_x(e->b));

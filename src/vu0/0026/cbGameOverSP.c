@@ -26,7 +26,7 @@ Handle func_00249DA0(s32, s32);
 extern f32 D_00535798;
 extern s32 D_0053579C;
 void func_00267938(s32, s32);
-void func_0024A048(s32);
+void func_0024A048(Handle);
 
 void cbGameOverSP(Handle a, s128 arg1, s32 arg2, s128 arg3) {
     switch (func_0024B140((s32) &a, (s32) D_004CB880, arg1, arg2, 4)) {
@@ -49,7 +49,7 @@ void cbGameOverSP(Handle a, s128 arg1, s32 arg2, s128 arg3) {
         break;
     }
     case 1:
-        func_0024A048(WinGetLocalMem(a) + 0x1D0);
+        func_0024A048(*(Handle *) (WinGetLocalMem(a) + 0x1D0));
         WinProcDef((s32) &a, arg1, arg2, arg3);
         return;
     case 3: {

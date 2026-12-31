@@ -23,7 +23,7 @@ extern VecUnion D_004E6BB0;
 
 void func_001003A0(s32);
 void func_0010AD48(s32, s128, s128, s128, s32);
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_001B7A08(s32, s32, s32);
 s32 func_001C6480(s128);
 s32 func_001E0BA8(void);

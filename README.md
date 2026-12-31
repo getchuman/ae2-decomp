@@ -3,15 +3,15 @@
 <h1 align="center">ae2-decomp</h1>
 
 <p align="center">
-<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-96.54%25-007ec6" alt="NTSC-U: 96.54 % of the code matched"></a>
+<a href="#status"><img src="https://img.shields.io/badge/NTSC--U-100%25-007ec6" alt="NTSC-U: 100 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/PAL-0.00%25-007ec6" alt="PAL (English): 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/NTSC--J-0.00%25-007ec6" alt="NTSC-J: 0.00 % of the code matched"></a>
 <a href="#status"><img src="https://img.shields.io/badge/named_functions-11.5_%25-2f81f7" alt="Named functions: 11.5 %"></a>
 <a href="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml"><img src="https://github.com/getchuman/ae2-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 </p>
 
-A matching decompilation of **Ape Escape 2** for PlayStation 2, in progress. The goal is C source code
-that compiles to the same machine code as the game's executable. The tools and the way of working come from Open-Ape's
+A matching decompilation of **Ape Escape 2** for PlayStation 2: C source code that compiles, function
+by function, to the same machine code as the game's executable. The American version is matched; work on the sources goes on. The tools and the way of working come from Open-Ape's
 [ae3-decomp](https://github.com/Open-Ape/ae3-decomp), which has done this for Ape Escape 3.
 
 > **Warning.** This repository contains no game data, executables, disc images or proprietary toolchains. You need your
@@ -19,9 +19,9 @@ that compiles to the same machine code as the game's executable. The tools and t
 
 ## Status
 
-9,320 of the 9,430 functions match, covering 96.54 % of the code. That includes the libraries in the game, in
+All 9,431 functions match, and with them all 2,762,944 bytes of code. That includes the libraries in the game, in
 [src/lib](src/lib): the core of Lua 4.0, the decompression code of zlib 1.1.3, and parts of Sony's SDK and of the C library.
-157 of the functions are kernel calls of a few instructions each. 1,089 functions have a real name, nearly all of
+158 of the functions are kernel calls of a few instructions each. 1,086 functions have a real name, nearly all of
 them library code.
 
 The game's own functions are mostly tidied drafts by m2c: their names are addresses, and many types are guesses. Its
@@ -35,9 +35,18 @@ of functions with a real name. PAL means the English release, `SCES_508.85`. Wor
 |---|---|
 | Base version | `SLUS_206.85` (NTSC-U) |
 | Layout of the executable | known, `config/SLUS_206.85.yaml` |
-| Functions | 9,430, with 2,762,992 bytes of code |
+| Functions | 9,431, with 2,762,944 bytes of code |
 | Compiler | EE GCC 2.96; `-O2 -fno-math-errno` is settled and `-G8` likely; EE GCC 2.9 for two library blocks ([docs/setup.md](docs/setup.md#5-the-compiler)) |
-| Functions matched | 9,320 of 9,430 (98.83 %), 2,667,276 of 2,762,992 bytes of code (96.54 %) |
+| Functions matched | 9,431 of 9,431, 2,762,944 of 2,762,944 bytes of code |
+
+What the 100 % does not say:
+
+- **Help for the compiler.** About 400 of the 8,480 source files contain something that probably was not in the original and only steers
+  the compiler: a variable tied to a register, an empty `asm` statement, or another construct marked `matching device:`. A few of these are
+  invented and say so. They are replaced by ordinary C where someone finds it.
+- **Names and types.** Most functions are still called by their address, and many types and names are guesses.
+- **No finished executable.** The functions are compared one by one. The game's tables, texts and other data are used by address and are
+  not part of the repository, so the sources cannot be linked into a running game yet.
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length,
 including the addresses, strings, constants and jump tables it uses.

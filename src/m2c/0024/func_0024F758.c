@@ -24,7 +24,7 @@ static inline void vec_zero(Vec *v) {
 }
 
 void func_00221A20(s32, s32);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 s32 func_00223828(s32);
 extern M2C_UNK D_003EE4F0[];
 extern s32 D_004C4580[];

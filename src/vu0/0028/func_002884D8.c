@@ -24,7 +24,7 @@ typedef struct {
     VecUnion speed;
 } Shot;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
 s32 func_00281290(s128, s128);
 void func_002871C0(Shot *);

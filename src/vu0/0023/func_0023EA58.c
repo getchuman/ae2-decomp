@@ -55,7 +55,7 @@ typedef struct {
     s32 unk64;
 } Pad;
 
-s32 func_00223810(s32);
+void *func_00223810(s32);
 void func_00223480(const char *, ...);
 void func_00224F48(s32);
 void func_002414A8(s32, u32, s128);

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "handle.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
@@ -60,56 +61,17 @@ void func_001C9D38(s32, s32, s128);
 s32 func_001C9FC0(void);
 s32 func_00223660(s32);
 s32 func_00223738(s32);
-s32 func_00223810(s32);
+void *func_00223810(s32);
 void func_0023F268(s32);
 void func_002414A8(s32, s32, s128);
 void func_00241D68(s32);
 void func_00243428(void);
 void func_002464C0(s32, f32);
-typedef union { s64 d[2]; s32 w[4]; s8 b[16]; } Handle;
-void func_0024A150(Handle *);
+Handle func_0024A150(void);
 void func_0026A918(s32, s32, s128);
 void func_0026AA20(Handle *, s128);
 void func_0026D628(void);
 extern s32 D_003E0688[];
-
-static inline void part_to(Handle *to, s32 self, s32 i) {
-    if (i == 0) {
-        {
-            s64 a = M2C_FIELD(self, s64 *, 0xC0);
-            s64 b = M2C_FIELD(self, s64 *, 0xC8);
-
-            to->d[0] = a;
-            to->d[1] = b;
-        }
-    } else if (i == 1) {
-        {
-            s64 a = M2C_FIELD(self, s64 *, 0xD0);
-            s64 b = M2C_FIELD(self, s64 *, 0xD8);
-
-            to->d[0] = a;
-            to->d[1] = b;
-        }
-    } else if (i == 2) {
-        {
-            s64 a = M2C_FIELD(self, s64 *, 0xE0);
-            s64 b = M2C_FIELD(self, s64 *, 0xE8);
-
-            to->d[0] = a;
-            to->d[1] = b;
-        }
-    } else if (i == 3) {
-        {
-            s64 a = M2C_FIELD(self, s64 *, 0xF0);
-            s64 b = M2C_FIELD(self, s64 *, 0xF8);
-
-            to->d[0] = a;
-            to->d[1] = b;
-        }
-    } else {
-        func_0024A150(to);
-    }
-}
 
 void func_0023F258(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x98C) = arg1;
@@ -158,7 +120,17 @@ void func_0023F4B0(s32 arg0) {
         for (i = 0; i < 4; i++) {
             Handle item;
 
-            part_to(&item, arg0, i);
+            if (i == 0) {
+                copy_handle(&item, arg0 + 0xC0);
+            } else if (i == 1) {
+                copy_handle(&item, arg0 + 0xD0);
+            } else if (i == 2) {
+                copy_handle(&item, arg0 + 0xE0);
+            } else if (i == 3) {
+                copy_handle(&item, arg0 + 0xF0);
+            } else {
+                item = func_0024A150();
+            }
 
             func_0026AA20(&item, vec_set(128.0f, 128.0f, 128.0f, 0.0f));
         }

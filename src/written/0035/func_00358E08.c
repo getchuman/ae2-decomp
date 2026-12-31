@@ -20,159 +20,121 @@ void func_00358C88(s32, s32);
 void func_00358D90(s32);
 void func_00359570(s32, s32);
 
-s128 func_00358E08(s32 arg0, s32 arg1) {
-    /* Matching device: pins and empty asm keep the response packing and
-     * script argument registers. Volatile stores and barriers preserve the
-     * update order in messages 0x37 and 0x39. */
-    register s32 code __asm__("$3");
-    s128 zero;
-    f32 scale;
-    s128 temp_a0_2;
-    s128 position;
-    s128 direction;
-    s128 temp_v0_2;
-    s128 unit;
-    s128 high;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_s0;
-    s32 actor;
-    s32 temp_v0;
-    s32 temp_v0_4;
-    s32 temp_v1;
-    s32 temp_v1_7;
-    void *temp_a0_3;
-    void *state;
-    void *temp_s3;
-    s32 receiver;
-    void *temp_v0_5;
+/* A type of its own for the number of the object, as in func_00358570. The name is a guess. */
+typedef enum { E32_LOW = -0x7FFFFFFF, E32_HIGH = 0x7FFFFFFF } E32;
 
-    actor = func_001DA910(arg0, 0x7660);
-    state = (void *)(actor + 0x7260);
+s128 func_00358E08(s32 arg0, s32 arg1) {
+    s32 actor = func_001DA910(arg0, 0x7660);
+    void *state = (void *) (actor + 0x7260);
+
     switch (arg1) {
-    case 0x1:
+    case 1:
         func_00358C88(actor, arg0);
         return 0;
-    case 0x5:
+    case 5:
         M2C_MEMBER(state, s32 *, 0x68) = 0;
         func_00185330(actor);
         return 0;
-    case 0x7:
+    case 7:
         func_00358D90(actor);
         return 0;
-    case 0x8:
-        temp_v1 = M2C_MEMBER(actor, s32 *, 0x7150);
-        if (temp_v1 != 0) {
-            if (M2C_MEMBER(actor, s32 *, 0x7154) > 0) {
-                if (temp_v1 != 0x17) {
-                    temp_a1 = func_002C3C28();
-                    temp_s3 = M2C_MEMBER(actor, void **, 0x7210);
-                    if (low_word(script_arg(0)) & 0x100) {
-                        temp_v0 = func_001851A8(actor, temp_a1);
-                        if (temp_v0 > 0) {
-                            if (M2C_MEMBER(state, s32 *, 0x64) > 0) {
-                                func_001B79C0(0x206);
-                                zero = (s128)0;
-                                code = 1;
-                                __asm__("" : "+r"(zero) : "r"(code));
-                                high = pcpyud(zero, zero);
-                                goto pack_response;
-                            }
-                            M2C_MEMBER(actor, s32 *, 0x7154) = (s32) (M2C_MEMBER(actor, s32 *, 0x7154) - temp_v0);
-                            temp_v0_2 = script_arg(5);
-                            unit = vec_normalize(vec_with_y(temp_v0_2, 0.0f));
-                            if (0.9f < vec_x(vec_length(unit))) {
-                                M2C_MEMBER(actor, VecUnion *, 0x150).v = unit;
-                            }
-                            M2C_MEMBER(state, f32 *, 0x60) = (f32) (M2C_MEMBER(state, f32 *, 0x60) + 4.0f);
-                            if (M2C_MEMBER(actor, s32 *, 0x7154) > 0) {
-                                func_00359570(actor + 0xF40, 2);
-                                func_00358280(actor, 0x16);
-                                M2C_MEMBER(state, s32 *, 0x64) = (s32) M2C_MEMBER(temp_s3, s32 *, 0x48);
-                            } else {
-                                func_00358280(actor, 0xFF);
-                            }
-                            return 2;
-                        }
-                        if (temp_v0 < 0) {
-                            if (func_00184838(actor, -temp_v0) != 0) {
-                                func_001848A8(actor, script_arg(4));
-                            }
-                            zero = (s128)0;
-                            high = pcpyud(zero, zero);
-                            code = 3;
-                        pack_response:
-                            return pcpyld(high, prot3w(pextlw(code, zero)));
-                        }
-                        return 0;
-                    }
+    case 8: {
+        s32 action = M2C_MEMBER(actor, s32 *, 0x7150);
+        s32 effect, damage;
+        void *settings;
+
+        if (action && M2C_MEMBER(actor, s32 *, 0x7154) > 0) {
+            if (action == 0x17) break;
+            effect = func_002C3C28();
+            settings = M2C_MEMBER(actor, void **, 0x7210);
+            if (!(low_word(script_arg(0)) & 0x100)) break;
+            damage = func_001851A8(actor, effect);
+            if (damage > 0) {
+                s128 unit;
+
+                if (M2C_MEMBER(state, s32 *, 0x64) > 0) {
+                    func_001B79C0(0x206);
+                    return vec_with_word_x((s128) 0, 1);
                 }
-                break;
+                M2C_MEMBER(actor, s32 *, 0x7154) -= damage;
+                unit = vec_normalize(vec_with_y(script_arg(5), 0.0f));
+                if (0.9f < vec_x(vec_length(unit))) {
+                    M2C_MEMBER(actor, VecUnion *, 0x150).v = unit;
+                }
+                M2C_MEMBER(state, f32 *, 0x60) += 4.0f;
+                if (M2C_MEMBER(actor, s32 *, 0x7154) > 0) {
+                    func_00359570(actor + 0xF40, 2);
+                    func_00358280(actor, 0x16);
+                    M2C_MEMBER(state, s32 *, 0x64) = M2C_MEMBER(settings, s32 *, 0x48);
+                } else {
+                    func_00358280(actor, 0xFF);
+                }
+                return 2;
             }
+            if (damage < 0) {
+                if (func_00184838(actor, -damage)) func_001848A8(actor, script_arg(4));
+                return vec_with_word_x((s128) 0, 3);
+            }
+            return 0;
         }
         return 0;
-    case 0xB:
-        if (M2C_MEMBER(actor, s32 *, 0x7150) != 0x14) {
-            register s32 ready __asm__("$2") = M2C_MEMBER(state, s32 *, 0x68);
-            if (!ready) return 0;
-        }
-        {
+    }
+    case 11:
+        if (M2C_MEMBER(actor, s32 *, 0x7150) == 0x14 || M2C_MEMBER(state, s32 *, 0x68)) {
             ScriptStack *stack = D_003B20A0.script;
-            s128 second = script_arg_of(stack, 1);
-            s128 first = script_arg_of(stack, 0);
-            temp_s0 = low_word(first) & 0x200;
-            receiver = low_word(second);
-            position = M2C_MEMBER(func_002C3208(), s128 *, 0x10);
-            if (temp_s0 != 0) {
-                temp_a1_2 = func_001DA978(M2C_MEMBER(actor, s32 *, 0x7214));
-                direction = vec_normalize(vec_sub(position, M2C_MEMBER(actor, s128 *, 0x140)));
-                send_message_8(receiver, 0, temp_a1_2, 0x16, 0x10005, M2C_MEMBER(actor, s128 *, 0x140), direction);
+            s32 receiver = low_word(script_arg_of(stack, 1));
+            s32 hits = low_word(script_arg_of(stack, 0)) & 0x200;
+            s128 position = M2C_MEMBER(func_002C3208(), s128 *, 0x10);
+
+            if (hits) {
+                s32 source = func_001DA978(M2C_MEMBER(actor, s32 *, 0x7214));
+                s128 direction = vec_normalize(vec_sub(position, M2C_MEMBER(actor, s128 *, 0x140)));
+
+                send_message_8(receiver, 0, source, 0x16, 0x10005, M2C_MEMBER(actor, s128 *, 0x140), direction);
             }
-            break;
         }
-    case 0x4:
+        break;
+    case 4:
         func_001857E8(actor, arg0);
         return 0;
     case 0x37: {
         ScriptStack *stack = D_003B2140[0];
-        register s128 first __asm__("$2") = script_arg_of(stack, 0);
-        register s32 index __asm__("$7") = stack->saved[stack->depth - 1] + 1;
-        s128 second;
-        index *= 16;
-        second = M2C_FIELD(stack, s128 *, index);
-        temp_a0_2 = script_arg_of(stack, 2);
-        temp_v1_7 = low_word(second);
-        temp_v0_4 = low_word(first);
-        M2C_FIELD(state, volatile s32 *, 0x54) = temp_v1_7;
-        M2C_FIELD(state, volatile s128 *, 0x40) = temp_a0_2;
-        M2C_FIELD(state, volatile s32 *, 0x50) = temp_v0_4;
-        M2C_MEMBER(actor, s32 *, 0x721C) = temp_v1_7;
-        M2C_MEMBER(actor, s32 *, 0x7210) = func_001842F0(temp_a0_2);
+        s32 kind = low_word(script_arg_of(stack, 0));
+        s32 room = low_word(script_arg_of(stack, 1));
+        s128 name = script_arg_of(stack, 2);
+
+        M2C_MEMBER(state, E32 *, 0x50) = kind;
+        M2C_MEMBER(state, s32 *, 0x54) = room;
+        M2C_MEMBER(state, s128 *, 0x40) = name;
+        M2C_MEMBER(actor, s32 *, 0x721C) = room;
+        M2C_MEMBER(actor, s32 *, 0x7210) = func_001842F0(name);
         break;
     }
     case 0x38:
         if (M2C_MEMBER(actor, s32 *, 0x7150) < 0x14) {
-            temp_a0_3 = (void *)low_word(script_arg_of(D_003B2140[0], 0));
-            temp_v0_5 = (void *)low_word(script_arg_of(D_003B2140[0], 1));
-            M2C_MEMBER(actor, VecUnion *, 0x140).v = (s128) M2C_MEMBER(temp_a0_3, s128 *, 0x140);
-            M2C_MEMBER(actor, VecUnion *, 0x150).v = (s128) M2C_MEMBER(temp_a0_3, s128 *, 0x150);
-            M2C_MEMBER(actor, s32 *, 0x1F4) = (s32) M2C_MEMBER(temp_v0_5, s32 *, 0x24);
-            M2C_MEMBER(actor, f32 *, 0x200) = (f32) M2C_MEMBER(temp_v0_5, f32 *, 0x30);
-            M2C_MEMBER(actor, s32 *, 0x204) = (s32) M2C_MEMBER(temp_v0_5, s32 *, 0x34);
-            M2C_MEMBER(actor, f32 *, 0x208) = (f32) M2C_MEMBER(temp_v0_5, f32 *, 0x38);
-            M2C_MEMBER(actor, f32 *, 0x20C) = (f32) M2C_MEMBER(temp_v0_5, f32 *, 0x3C);
-            M2C_MEMBER(actor, f32 *, 0x210) = (f32) M2C_MEMBER(temp_v0_5, f32 *, 0x40);
+            void *from = (void *) low_word(script_arg_of(D_003B2140[0], 0));
+            void *track = (void *) low_word(script_arg_of(D_003B2140[0], 1));
+
+            M2C_MEMBER(actor, VecUnion *, 0x140).v = M2C_MEMBER(from, s128 *, 0x140);
+            M2C_MEMBER(actor, VecUnion *, 0x150).v = M2C_MEMBER(from, s128 *, 0x150);
+            M2C_MEMBER(actor, s32 *, 0x1F4) = M2C_MEMBER(track, s32 *, 0x24);
+            M2C_MEMBER(actor, f32 *, 0x200) = M2C_MEMBER(track, f32 *, 0x30);
+            M2C_MEMBER(actor, s32 *, 0x204) = M2C_MEMBER(track, s32 *, 0x34);
+            M2C_MEMBER(actor, f32 *, 0x208) = M2C_MEMBER(track, f32 *, 0x38);
+            M2C_MEMBER(actor, f32 *, 0x20C) = M2C_MEMBER(track, f32 *, 0x3C);
+            M2C_MEMBER(actor, f32 *, 0x210) = M2C_MEMBER(track, f32 *, 0x40);
             break;
         }
         return 0;
     case 0x39:
-        scale = low_float(script_arg_of(D_003B2140[0], 0));
-        __asm__ volatile("" : : "f"(scale) : "memory");
-        M2C_MEMBER(actor, s32 *, 0x16C) = 0;
-        __asm__ volatile("" ::: "memory");
-        M2C_MEMBER(actor, f32 *, 0x160) = scale;
-        M2C_MEMBER(actor, f32 *, 0x164) = scale;
-        M2C_MEMBER(actor, f32 *, 0x168) = scale;
+        {
+            f32 scale = low_float(script_arg_of(D_003B2140[0], 0));
+
+            M2C_MEMBER(actor, VecUnion *, 0x160).w[3] = 0;
+            M2C_MEMBER(actor, VecUnion *, 0x160).f[0] = scale;
+            M2C_MEMBER(actor, VecUnion *, 0x160).f[1] = scale;
+            M2C_MEMBER(actor, VecUnion *, 0x160).f[2] = scale;
+        }
         break;
     case 0x3A:
         M2C_MEMBER(actor, VecUnion *, 0x140).v = script_arg(0);

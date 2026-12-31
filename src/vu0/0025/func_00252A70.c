@@ -27,7 +27,7 @@ typedef struct {
     s32 first[4];
 } Pairs4;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s128 func_0020BE98(s128, s128, s128);
 void func_0024DBA8(Rope *, f32);
 s32 func_0024DC20(Rope *);

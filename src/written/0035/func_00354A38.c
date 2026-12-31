@@ -1,116 +1,74 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
+
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x20];
+    s32 count;         /* 0x20 */
+    s32 interval;      /* 0x24 */
+} Settings;
+
+typedef struct {
+    u8 unk0[0x18];
+    s32 mode;          /* 0x18 */
+    s32 unk1C;
+    s32 frame;         /* 0x20 */
+    u8 unk24[0x4EC];
+    struct {
+        s128 unk0;
+        VecUnion position;
+        s128 unk20;
+        s128 unk30;
+    } parts[3];        /* 0x510 */
+    u8 unk5D0[0x720];
+    s128 unkCF0[1];
+} State;
+
+typedef struct {
+    u8 unk0[0x58];
+    s64 unk58;
+    u8 unk60[0x71B0];
+    Settings *settings; /* 0x7210 */
+} Object;
 
 void func_001DAC18(s32);
 s32 func_001F8B50(s128, s128, s128, s128, s32, s32, s64);
 s32 func_002C3208(void);
-void func_003594B8(s32, s128, s128);
+void func_003594B8(s128 *, s128, s128);
 
 extern s128 D_00526BF0;
-extern volatile s128 D_00526C00;
+extern s128 D_00526C00;
 
-/* Matching devices: keep the object and step in stack slots. Pins and
- * empty constraints preserve the float-to-GPR transfers for the two MMI
- * vectors and the order of argument loads at the effect creation call. */
-void func_00354A38(s32 object, s32 input) {
-    volatile s32 savedObject;
-    volatile s32 savedStep;
-    register s128 zero __asm__("$2");
-    register s128 low __asm__("$3");
+/* Matching device: vec_with_z with every step in one variable, set by the instructions themselves, as in
+   vec_with_z_in_high, but with the result in the parameter. */
+static inline s128 with_z(s128 v, f32 z) {
     s128 high;
-    f32 lane;
-    s128 end;
-    register s128 start __asm__("$19");
-    s32 frame;
-    s32 count;
-    s32 slot;
-    s32 state;
+    __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
+    __asm__("pextlw %0,%2,%1" : "=r"(high) : "r"(high), "r"(z));
+    __asm__("prot3w %0,%1" : "=r"(high) : "r"(high));
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
+}
+
+void func_00354A38(Object *self, State *state) {
+    Settings *settings = self->settings;
     s32 i;
-    s32 slots;
-    s32 at;
-    void *params;
 
-    s32 mode;
-    register s32 active __asm__("$2") = 5;
-    state = input;
-    savedObject = object;
-    params = M2C_FIELD(object, void **, 0x7210);
-    mode = M2C_FIELD(state, s32 *, 0x18);
-    if (mode == active) {
-        s32 interval = M2C_FIELD(params, s32 *, 0x24);
-        savedStep = interval;
-        count = M2C_FIELD(params, volatile s32 *, 0x20);
-        frame = M2C_FIELD(state, volatile s32 *, 0x20);
-        if (frame < (count * interval)) {
-            i = 0;
-            if (count > 0) {
-                f32 left;
-                register f32 right __asm__("$5");
-                lane = -0.4f;
+    if (state->mode == 5) {
+        s32 frame = state->frame;
+        s32 count = settings->count;
+        s32 interval = settings->interval;
 
-                zero = (s128) 0;
-                low = pcpyud(zero, zero);
-                start = (s128) 0;
+        if (frame < count * interval) {
+            for (i = 0; i < count; i++) {
+                if (frame == i * interval) {
+                    s32 part = i % 3;
 
-                left = lane;
-                __asm__("" : "+r"(left), "+r"(low));
-                __asm__("por %0,$0,%1" : "=r"(high) : "r"(low));
-                __asm__("" : "+r"(high), "+r"(low), "+f"(lane));
-                lane = 0.1f;
-                __asm__("" : "+f"(lane), "+r"(low));
-                start = pcpyld(prot3w(pextlw(left, low)), start);
-
-                __asm__("" : "+f"(lane) : "r"(start));
-                right = lane;
-                end = (s128) 0;
-                slots = 3;
-                at = 0;
-
-                high = prot3w(pextlw(right, high));
-
-                end = pcpyld(high, end);
-                do {
-                    if (frame == at) {
-                        slot = i % slots;
-                        slot <<= 6;
-                        func_003594B8(state + 0xCF0, start, end);
-                        slot += state;
-                        {
-                            s32 result = func_002C3208();
-                            s32 target;
-                            register s128 first __asm__("$4");
-                            s32 owner;
-                            s128 second;
-                            s128 pos;
-                            register s32 kind __asm__("$8");
-                            __asm__("" : "+r"(result) : "r"(slot));
-                            target = result;
-                            __asm__("" : "+r"(target) :: "$4");
-                            first = D_00526BF0;
-                            __asm__("" : "+r"(first) :: "memory");
-                            owner = savedObject;
-                            __asm__("" : "+r"(owner), "+r"(first) : "r"(target), "r"(result));
-
-                            __asm__("" : "+r"(state) : "r"(owner));
-                            pos = M2C_FIELD(state, volatile s128 *, 0x520);
-                            kind = 0x16;
-                            second = D_00526C00;
-                            __asm__("" : "+r"(slot), "+r"(second) : "r"(kind));
-                            func_001DAC18(func_001F8B50(first, pos,
-                                M2C_FIELD(slot, s128 *, 0x510), second, kind, target,
-                                M2C_FIELD(owner, volatile s64 *, 0x58)));
-                        }
-                    }
-                    i += 1;
-                    {
-                        register s32 step __asm__("$4") = savedStep;
-
-                        at += step;
-                    }
-                } while (i < count);
+                    func_003594B8(state->unkCF0, with_z((s128) 0, -0.4f), with_z((s128) 0, 0.1f));
+                    func_001DAC18(func_001F8B50(D_00526BF0, state->parts[0].position.v, state->parts[part].unk0, D_00526C00, 0x16, func_002C3208(), self->unk58));
+                }
             }
         }
-        M2C_FIELD(state, s32 *, 0x20) = frame + 1;
+        state->frame = frame + 1;
     }
 }

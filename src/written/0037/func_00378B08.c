@@ -23,7 +23,7 @@ int func_00379058(Track *);
 int func_00379470(Track *);
 void func_00379908(void);
 void *func_00378AE8(int, int);
-void func_0037C268(int, int, void *, void *, int, int);
+int func_0037C268(int, int, void *, void *, int, int);
 
 void func_00378B08(void)
 {
@@ -32,10 +32,6 @@ void func_00378B08(void)
     Context *ctx = func_00378AC8();
     SoundReply *reply = func_00378AD8();
     int i;
-    void *commands;
-    /* matching device: stage the reply argument in a3 before setting up the command pointer. */
-    register void *out __asm__("$7");
-    int size;
     u32 next;
     func_0037BEF0(t);
     for (i = 0; i < 48; ++i, ++t) {
@@ -128,10 +124,7 @@ next:
         func_00378FC0(11, 0, state->stop & 0xffffff, (state->stop >> 24) & 0xffffff);
         state->stop = 0;
     }
-    commands = func_00378AE8(state->commandBuffer, 0);
-    size = state->count;
-    out = reply;
-    func_0037C268(100, 1, commands, out, size * 16, 0x200);
+    func_0037C268(100, 1, func_00378AE8(state->commandBuffer, 0), reply, state->count * 16, 0x200);
     ((volatile SoundState *)state)->count = 0;
     next = ((volatile SoundState *)state)->commandBuffer;
     state->commandBuffer = (next + 1) & 1;

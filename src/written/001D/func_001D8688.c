@@ -1,63 +1,92 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
 #include "matrix_stack.h"
-void func_001B2B10(s128);
-s32 func_001D3CE0(s128, s128, s32, s32, s32, s32);
 
-s128 func_001D8688(s32 arg0) {
-    VecUnion dot;
-    s128 rotation[4];
-    /* Matching device: reserve the zero return value and keep the first matrix row address live. */
-    register s128 result __asm__("$2") = 0;
-    s128 *first;
-    s128 point, normal;
-    s128 orientation;
-    /* Matching device: the first quaternion operand is in a0. */
-    register s128 spin __asm__("$4");
-    s128 reflected;
-    s128 falling;
-    s128 rebound;
-    s32 collision;
-
+/* The names are guesses. */
+typedef struct {
+    s128 position;
+    s128 rotation;
+    s128 speed;
+    s128 spin;
     s32 frames;
-    frames = M2C_FIELD(arg0, s32 *, 0x40) - 1;
-    M2C_FIELD(arg0, s32 *, 0x40) = frames;
-    if (frames >= 0) {
-        collision = func_001D3CE0(M2C_FIELD(arg0, s128 *, 0), vec_add(M2C_FIELD(arg0, s128 *, 0), M2C_FIELD(arg0, s128 *, 0x20)), (s32)&point, (s32)&normal, 7, 0);
-        if (collision == 2) {
-            dot.v = vec_dot(normal, M2C_FIELD(arg0, s128 *, 0x20));
-            reflected = vec_add(M2C_FIELD(arg0, s128 *, 0x20), vec_scale(normal, dot.f[0] * -2.0f));
-            M2C_FIELD(arg0, s128 *, 0x20) = reflected;
-            rebound = vec_scale(reflected, 0.6f);
-            M2C_FIELD(arg0, s128 *, 0x20) = rebound;
-            M2C_FIELD(arg0, s128 *, 0) = vec_add(point, rebound);
-            goto integrate;
-        }
-        result = 0;
-        if (collision != 1) {
-            M2C_FIELD(arg0, s128 *, 0) = vec_add(M2C_FIELD(arg0, s128 *, 0), M2C_FIELD(arg0, s128 *, 0x20));
-        integrate:
-            falling = vec_sub(M2C_FIELD(arg0, s128 *, 0x20), vec_only_y((0.08f)));
-            M2C_FIELD(arg0, s128 *, 0x20) = falling;
-            M2C_FIELD(arg0, s128 *, 0x20) = vec_scale(falling, 0.97f);
-            __asm__("" ::: "$3");
-            spin = M2C_FIELD(arg0, s128 *, 0x30);
-            __asm__("" : "+r"(spin));
-            orientation = quat_mul(spin, M2C_FIELD(arg0, s128 *, 0x10));
-            M2C_FIELD(arg0, s128 *, 0x10) = orientation;
-            first = rotation;
-            __asm__("" : "+r"(first));
-            func_001B2B10(orientation);
-            __asm__ volatile("sqc2 $vf6,0(%0)" : : "r"(first) : "memory");
-            __asm__ volatile("sqc2 $vf7,%0" : "=m"(rotation[1]));
-            __asm__ volatile("sqc2 $vf8,%0" : "=m"(rotation[2]));
-            __asm__ volatile("sqc2 $vf0,%0" : "=m"(rotation[3]));
-            matrix_multiply((void *)rotation);
-            result = M2C_FIELD(arg0, s128 *, 0);
-        }
+} Piece;
+
+void func_001B2B10(s128);
+s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s32);
+
+/* quat_mul with the result in its own first argument. */
+static inline s128 quat_mul_in_place(s128 a, s128 b) {
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf3,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf4,(--$vi14)");
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b));
+    __asm__ volatile("vopmula.xyz ACC,$vf1,$vf2");
+    __asm__ volatile("vopmsub.xyz $vf3,$vf2,$vf1");
+    __asm__ volatile("vmul.xyzw $vf4,$vf1,$vf2");
+    __asm__ volatile("vmulaw.xyz ACC,$vf1,$vf2w");
+    __asm__ volatile("vmaddaw.xyz ACC,$vf2,$vf1w");
+    __asm__ volatile("vmaddw.xyz $vf1,$vf3,$vf0w");
+    __asm__ volatile("vsubaz.w ACC,$vf4,$vf4z");
+    __asm__ volatile("vmsubay.w ACC,$vf0,$vf4y");
+    __asm__ volatile("vmsubx.w $vf1,$vf0,$vf4x");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(a));
+    __asm__ volatile("vlqi.xyzw $vf4,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf3,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return a;
+}
+
+/* The matrix of a quaternion. A macro, as the one below: the game takes the address of the array only for the first row, and stores and
+   loads the others by their places in the frame. */
+#define quat_to_matrix(to, q) do { \
+    s128 *first_ = (to); \
+    func_001B2B10(q); \
+    __asm__ volatile("sqc2 $vf6,0(%0)" : : "r"(first_) : "memory"); \
+    __asm__ volatile("sqc2 $vf7,%0" : "=m"((to)[1])); \
+    __asm__ volatile("sqc2 $vf8,%0" : "=m"((to)[2])); \
+    __asm__ volatile("sqc2 $vf0,%0" : "=m"((to)[3])); \
+} while (0)
+
+/* matrix_multiply of matrix_stack.h */
+#define multiply_by(m) do { \
+    vu0_save_8(); \
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" \
+                     : : "m"((m)[0]), "m"((m)[1]), "m"((m)[2]), "m"((m)[3])); \
+    matrix_load_top(); \
+    vu0_multiply_4(); \
+    matrix_store_top(); \
+    vu0_restore_8(); \
+} while (0)
+
+s128 func_001D8688(Piece *self) {
+    VecUnion dot;
+    s128 turn[4];
+    s128 point;
+    s128 normal;
+    s32 hit;
+
+    if (--self->frames < 0) {
+        return 0;
     }
-    return result;
+    hit = func_001D3CE0(self->position, vec_add(self->position, self->speed), &point, &normal, 7, 0);
+    if (hit == 2) {
+        dot.v = vec_dot(normal, self->speed);
+        self->speed = vec_add(self->speed, vec_scale(normal, dot.f[0] * -2.0f));
+        self->speed = vec_scale(self->speed, 0.6f);
+        self->position = vec_add(point, self->speed);
+    } else if (hit == 1) {
+        return 0;
+    } else {
+        self->position = vec_add(self->position, self->speed);
+    }
+    self->speed = vec_sub(self->speed, vec_only_y(0.08f));
+    self->speed = vec_scale(self->speed, 0.97f);
+    self->rotation = quat_mul_in_place(self->spin, self->rotation);
+    quat_to_matrix(turn, self->rotation);
+    multiply_by(turn);
+    return self->position;
 }

@@ -9,8 +9,8 @@ typedef union {
 extern Name D_0053C100;
 extern s128 D_003B02A0[][4], D_004FA500, D_004FA510, D_004FA520;
 extern char D_00534700[];
-char *func_003942B4(char *, s32);
-char *func_00394188(char *, char *);
+char *strchr(char *, s32);
+char *strcat(char *, char *);
 
 static inline s32 matches(s128 text, s128 prefix) {
     s128 mask = pceqb_a0(prefix);
@@ -26,9 +26,9 @@ s128 func_0019E8B0(s32 index) {
     if (matches(name, D_004FA500) || matches(name, D_004FA510) || matches(name, D_004FA520)) {
         __builtin_memcpy(D_0053C100.text + 5, D_00534700, 5);
     } else {
-        sep = func_003942B4(D_0053C100.text, '_');
+        sep = strchr(D_0053C100.text, '_');
         if (!sep) {
-            func_00394188(D_0053C100.text, D_00534700);
+            strcat(D_0053C100.text, D_00534700);
         } else {
             __builtin_memcpy(sep, D_00534700, 5);
         }

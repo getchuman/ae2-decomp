@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_001D3118(s32, s128, s32, s32, s32);
+void func_001D3118(s32, s128, s32, s32, s64);
 void func_001DB1E8(s32, s32);
 extern M2C_UNK D_00503330[];
 extern M2C_UNK D_00503670[];

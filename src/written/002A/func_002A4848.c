@@ -76,7 +76,6 @@ void func_002A4848(s32 arg0) {
             M2C_MEMBER(arg0, f32 *, 0x524) = (f32) (M2C_MEMBER(arg0, f32 *, 0x524) + 0.6f);
         }
         next = timer - 1;
-        __asm__ volatile("" : : "r"(next));
         M2C_MEMBER(arg0, s32 *, 0x10C8) = next;
         if (next != 0) {
             return;

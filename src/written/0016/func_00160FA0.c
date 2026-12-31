@@ -18,16 +18,17 @@ typedef struct {
     f32 base;
 } State;
 
+static inline f32 to_radians(f32 degrees) {
+    return degrees * 3.1415926f * 0.0055555553f;
+}
+
 void func_00160FA0(State *s) {
     void *obj = s->obj;
     f32 wave = func_00367A48(D_003B20E4[0] / (20.0f / s->rate));
-    /* Match the amplitude register. */
-    register f32 amp __asm__("$f1") = s->amplitude;
-    f32 base = s->base;
-    f32 angle = wave * amp * 0.017453291f + base * 3.1415926f * 0.0055555553f + 0.1745329f;
-    s128 rotation = func_0017CA78(vec_with_y(0, 1.0f), angle);
+    f32 amplitude = s->amplitude;
+    f32 angle = wave * amplitude * (3.1415926f / 180.0f) + to_radians(s->base) + 0.1745329f;
 
-    func_0013C700(obj, D_004F2CB0[0], rotation);
+    func_0013C700(obj, D_004F2CB0[0], func_0017CA78(vec_with_y(0, 1.0f), angle));
     s->history[3] = s->history[2];
     s->history[2] = s->history[1];
     s->history[1] = s->history[0];

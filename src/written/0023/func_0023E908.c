@@ -4,54 +4,46 @@
 #include "menu_input.h"
 #include "float_minmax.h"
 
-void func_00241D68(s32);
+/* What the function shows of the structure. The names are guesses. */
+typedef struct {
+    u8 pad0[0x60];
+    s32 selected;
+    u8 pad64[0x2C];
+    s32 unk90;
+    u8 pad94[0x8F4];
+    u16 unk988;
+    u8 pad98A[0xA];
+    s32 unk994;
+} Menu;
 
-void func_0023E908(s32 arg0) {
-    f32 var_f1;
-    f32 var_f2;
-    s32 temp_a2;
-    /* Keep the selected entry in a0. */
-    register s32 var_a0 __asm__("$4");
-    s32 var_s0;
-    s32 var_v0;
+void func_00241D68(Menu *);
 
-    var_s0 = arg0;
-    func_00241D68(arg0);
-    if (((M2C_FIELD(var_s0, u16 *, 0x988) != 1) || (M2C_FIELD(var_s0, s32 *, 0x994) != 0)) && ((D_003E01C0.f35 != 0) || (D_003E01C0.mask.word & 0xF0))) {
-        temp_a2 = M2C_FIELD(var_s0, s32 *, 0x60);
-        var_a0 = temp_a2;
-        var_f1 = M2C_FIELD(&D_003E01C0.stick, f32 *, 4);
-        var_f2 = -M2C_FIELD(&D_003E01C0.stick, f32 *, 0);
-        if (D_003E01C0.buttons & 0xF0) {
-            var_f2 = 1.0f;
-            if (!(D_003E01C0.buttons & 0x80)) {
-                var_f2 = -1.0f;
-                if (!(D_003E01C0.buttons & 0x20)) {
-                    var_f2 = 0.0f;
-                }
-            }
-            var_f1 = 1.0f;
-            if (!(D_003E01C0.buttons & 0x40)) {
-                var_f1 = -1.0f;
-                if (!(D_003E01C0.buttons & 0x10)) {
-                    var_f1 = 0.0f;
-                }
+void func_0023E908(Menu *self) {
+    func_00241D68(self);
+    if ((self->unk988 != 1 || self->unk994 != 0) && (D_003E01C0[0].f35 != 0 || (D_003E01C0[0].mask & 0xF0))) {
+        s32 old = self->selected;
+        f32 y = M2C_FIELD(&D_003E01C0[0].stick, f32 *, 4);
+        f32 x = -M2C_FIELD(&D_003E01C0[0].stick, f32 *, 0);
+
+        if (D_003E01C0[0].buttons & 0xF0) {
+            x = (D_003E01C0[0].buttons & 0x80) ? 1.0f : (D_003E01C0[0].buttons & 0x20) ? -1.0f : 0.0f;
+            y = (D_003E01C0[0].buttons & 0x40) ? 1.0f : (D_003E01C0[0].buttons & 0x10) ? -1.0f : 0.0f;
+        }
+        if (!(float_abs(y) > float_abs(x))) {
+            if (x < 0.0f) {
+                self->selected++;
+            } else if (x > 0.0f) {
+                self->selected--;
             }
         }
-        if (!(float_abs(var_f1) > float_abs(var_f2)) && ((var_v0 = temp_a2 + 1, (var_f2 < 0.0f)) || (var_v0 = temp_a2 - 1, (var_f2 > 0.0f)))) {
-            M2C_FIELD(var_s0, s32 *, 0x60) = var_v0;
-            var_a0 = var_v0;
+        if (self->selected < 0) {
+            self->selected = 3;
+        } else if (self->selected >= 4) {
+            self->selected = 0;
         }
-        if (var_a0 < 0) {
-            M2C_FIELD(var_s0, s32 *, 0x60) = 3;
-            var_a0 = 3;
-        } else if (var_a0 >= 4) {
-            M2C_FIELD(var_s0, s32 *, 0x60) = 0;
-            var_a0 = 0;
-        }
-        if (temp_a2 != var_a0) {
+        if (old != self->selected) {
             func_001B79C0(0);
-            M2C_FIELD(var_s0, s32 *, 0x90) = 0;
+            self->unk90 = 0;
         }
     }
 }

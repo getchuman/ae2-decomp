@@ -52,21 +52,14 @@ s128 func_003673D8(s32 arg0, s32 arg1, s128 arg2) {
         M2C_FIELD(state, s8 *, 0xC) = low_word(arg2);
         break;
     case 0x38: {
-        Globals *globals = &D_003B20A0;
-        s128 mode = script_arg_of(globals->script, 0);
+        s128 mode = script_arg(0);
 
         if (low_word(mode) != 1) {
-            func_003668A8(state, script_arg_of(globals->script, 1), low_float(prot3w(mode)));
+            func_003668A8(state, script_arg(1), low_float(prot3w(mode)));
+            func_003668A0(state, script_arg(2));
         } else {
-            func_003668F8(state, script_arg_of(globals->script, 1), low_float(prot3w(mode)));
-        }
-        {
-            /* Matching device: keep the reloaded stack pointer in a2. */
-            register ScriptStack *script __asm__("$6") = globals->script;
-
-            register void *obj __asm__("$4") = state;
-            __asm__("" : "+r"(script) : "r"(obj));
-            func_003668A0(obj, script_arg_of(script, 2));
+            func_003668F8(state, script_arg(1), low_float(prot3w(mode)));
+            func_003668A0(state, script_arg(2));
         }
         break;
     }

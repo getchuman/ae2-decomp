@@ -1,66 +1,39 @@
 #include "common.h"
-#include "m2c_macros.h"
-#include "mmi.h"
 
-void func_00339AB0(s32, s32, s32, s32);
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x2B8];
+    union {
+        s64 all;
+        s32 words[2];
+    } flags;           /* 0x2B8 */
+    s32 unk2C0;
+    s32 unk2C4;
+} Actor;
+
+void func_00339AB0(s32, Actor *, s32, s32);
 s32 func_00339FC0(void);
 
-s128 func_00311C00(s32 arg0, s32 arg1, s128 arg2) {
-    /* Matching device: pins and empty asm keep the two mask tests in order.
-     * The retail flag test includes xori with zero, as in func_003336B8. */
-    register s32 flags __asm__("$3");
-    s32 yes;
-    register s32 check __asm__("$4");
-    s32 other;
-    s32 var_a2;
-    s32 var_a3;
-    s32 actor;
-    register s32 mode __asm__("$17");
+s128 func_00311C00(s32 object, Actor *actor, s128 unused) {
+    s32 mode = 0;
     s32 intensity;
-    s32 round_down;
-    s32 next;
-    s64 mask;
-    register s32 flag __asm__("$3");
-    register s32 a0 __asm__("$4");
-    register s32 a1 __asm__("$5");
 
-    actor = arg1;
-    mode = 0;
-    a0 = arg0;
-    a1 = arg1;
-    if (M2C_FIELD(actor, s32 *, 0x2C4) & 2) {
-        var_a2 = 0;
-        var_a3 = 0;
-    } else {
-        mask = 0x0B80000000000080LL;
-        next = 0x30;
-        intensity = (M2C_FIELD(actor, s64 *, 0x2B8) & mask) ? next : 0x80;
-        if (!func_00339FC0() || !(M2C_FIELD(actor, s32 *, 0x2BC) & 0x0B800000) ||
-                (M2C_FIELD(actor, s32 *, 0x2C0) & 0x400)) {
-            flags = M2C_FIELD(actor, s32 *, 0x2B8);
-            other = 0x8000000;
-            __asm__("" : "+r"(other) : : "$4");
-            check = 0x800000;
-            mode = 0x31;
-            __asm__("" : "+r"(mode), "+r"(other), "+r"(check));
-            check = flags & check;
-            yes = 0x12;
-            flag = flags & other;
-            __asm__("xori %0,%0,0" : "+r"(flag) : "r"(check) : "$2");
-            if (check) mode = yes;
-            if (flag != 0) {
-                mode = 0x14;
-            }
-        }
-        round_down = M2C_FIELD(actor, s32 *, 0x2BC) & 0x20;
-        if (round_down != 0) {
-            mode &= ~7;
-        }
-        a0 = arg0;
-        a1 = arg1;
-        var_a2 = mode;
-        var_a3 = intensity;
+    if (actor->unk2C4 & 2) {
+        func_00339AB0(object, actor, 0, 0);
+        return 0;
     }
-    func_00339AB0(a0, a1, var_a2, var_a3);
+    intensity = !(actor->flags.all & 0x0B80000000000080LL) ? 0x80 : 0x30;
+    if (!func_00339FC0() || !(actor->flags.words[1] & 0x0B800000) || (actor->unk2C0 & 0x400)) {
+        mode = 0x31;
+        if (actor->flags.words[0] & 0x8000000) {
+            mode = 0x14;
+        } else if (actor->flags.words[0] & 0x800000) {
+            mode = 0x12;
+        }
+    }
+    if (actor->flags.words[1] & 0x20) {
+        mode &= ~7;
+    }
+    func_00339AB0(object, actor, mode, intensity);
     return 0;
 }

@@ -21,9 +21,8 @@ void func_001B2B10(s128);
 
 s32 func_001F7B10(s32 arg0, s32 arg1) {
     s32 a = M2C_FIELD(arg1, s32 *, 0);
-    /* Matching device: keep the starting position in s3 through the collision test. */
-    register s128 start __asm__("$19") = M2C_FIELD(arg1, s128 *, 0x40);
-    s128 at;
+    s128 start = M2C_FIELD(arg1, s128 *, 0x40);
+    s128 at, hit;
     s128 d;
     s32 r;
     s32 id;
@@ -33,9 +32,14 @@ s32 func_001F7B10(s32 arg0, s32 arg1) {
     at = start;
     if (n < 0) {
         if (vec_is_nonzero(M2C_FIELD(a, s128 *, 0xB0))) {
-            func_00281290(M2C_FIELD(a, s128 *, 0xB0), por_0b(start));
+            func_00281290(M2C_FIELD(a, s128 *, 0xB0), at);
             at = M2C_FIELD(arg1, s128 *, 0x40);
         }
+        id = func_001B7E98(M2C_FIELD(a, s128 *, 0xF0));
+        if (id >= 0) {
+            func_001B7A88(id, at, 1.0f);
+        }
+        return 1;
     } else {
         s32 t = M2C_FIELD(arg1, s32 *, 0x18);
 
@@ -88,10 +92,10 @@ s32 func_001F7B10(s32 arg0, s32 arg1) {
                     out[0] = start;
                     out[1] = vec_axis_y();
                 }
-                at = out[0];
+                hit = out[0];
                 if (vec_is_nonzero(M2C_FIELD(a, s128 *, 0xB0))) {
-                    func_00281290(M2C_FIELD(a, s128 *, 0xB0), at);
-                    at = out[0];
+                    func_00281290(M2C_FIELD(a, s128 *, 0xB0), hit);
+                    hit = out[0];
                 }
             } else {
                 goto miss;
@@ -100,7 +104,7 @@ s32 func_001F7B10(s32 arg0, s32 arg1) {
     }
     id = func_001B7E98(M2C_FIELD(a, s128 *, 0xF0));
     if (id >= 0) {
-        func_001B7A88(id, at, 1.0f);
+        func_001B7A88(id, hit, 1.0f);
     }
     return 1;
 miss:

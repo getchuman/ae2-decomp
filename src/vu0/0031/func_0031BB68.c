@@ -58,7 +58,7 @@ typedef struct {
     Side sides[2];
 } Game;
 
-f32 func_001A2C40(f32); /* the sine */
+f32 func_001A2C40(f32); /* the cosine */
 s32 func_002DF0B8(s128, s128, s128, f32);
 f32 func_0031B928(s32, s32);
 f32 func_0031B9D8(s32, s32);
