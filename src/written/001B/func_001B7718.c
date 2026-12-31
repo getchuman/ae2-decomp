@@ -3,7 +3,7 @@
 
 extern s128 D_003DD300[];
 
-/* Register bindings reproduce the original COP1 allocation for stereo attenuation. */
+/* Matching devices: the four tied registers give the float registers of the game. */
 s32 func_001B7718(s128 pos, s32 *levels, f32 volume) {
     register f32 value __asm__("$f1") = volume * 100.0f;
     f32 base = 200.0f;

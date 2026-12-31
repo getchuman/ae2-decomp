@@ -1,56 +1,62 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "matrix_stack.h"
 
-#include "grid_translation.h"
+/* The names are guesses. A field of 5 by 9 models around the camera, each 510 units wide and long. */
+#define COLUMNS 5
+#define ROWS 9
+#define SIZE 510.0f
+
+typedef struct {
+    s128 name;
+    f32 height;
+    s32 cells[ROWS][COLUMNS];
+} Grid;
+
+/* The same cells as seen from the second word of the grid: the game adds 4 to the address first and 16 at the store. */
+typedef struct {
+    u8 unk0[0x10];
+    s32 cells[ROWS][COLUMNS];
+} Cells;
 
 s32 func_003458C8(s128, Matrix *);
 
-void func_001C3598(s32 arg0, f32 height) {
-    f32 halfHeight = 2040.0f;
-    f32 halfWidth = 1020.0f;
-    /* Matching device: keep the row counter in s5 across all five cell calls. */
-    register s32 row __asm__("$21");
-    s32 col;
-    s32 base;
-    s32 *cell;
-    f32 offset;
-    union { f32 f; u32 bits; } step;
-    s128 left;
-    s128 right;
-    s128 forward;
+static inline s128 along_x(f32 x) {
+    s128 r;
 
-    M2C_FIELD(arg0, f32 *, 0x10) = height;
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(x));
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(r));
+    return r;
+}
+
+static inline s128 along_z(f32 z) {
+    s128 r;
+
+    __asm__("ppacw %0,$0,%1" : "=r"(r) : "r"(z));
+    __asm__("ppacw %0,%1,$0" : "=r"(r) : "r"(r));
+    return r;
+}
+
+void func_001C3598(Grid *grid, f32 height) {
+    f32 half_length = SIZE * (ROWS - 1) / 2;
+    f32 half_width = SIZE * (COLUMNS - 1) / 2;
+    s32 row, col;
+    Cells *view;
+
+    grid->height = height;
     matrix_push();
     matrix_identity();
-    offset = height - halfHeight;
-    matrix_translate(grid_offset(offset));
-
-    base = arg0 + 4;
-    row = 0;
-    step.f = 510.0f;
-    left = ppacw_0b(-halfWidth);
-    right = ppacw_0b(step.bits);
-    forward = grid_spacing(step.bits);
-    forward = ppacw_a0(forward);
-    left = ppacw_0b(left);
-    right = ppacw_0b(right);
-
-    do {
+    matrix_translate(along_z(height - half_length));
+    view = (Cells *) ((s32 *) grid + 1);
+    for (row = 0; row < ROWS; row++) {
         matrix_push();
-        matrix_translate(left);
-        col = 4;
-        cell = (s32 *)(row * 0x14 + base + 0x10);
-        do {
-            *cell = func_003458C8(M2C_FIELD(arg0, s128 *, 0), matrix_top());
-            matrix_translate(right);
-            col--;
-            cell++;
-        } while (col >= 0);
+        matrix_translate(along_x(-half_width));
+        for (col = 0; col < COLUMNS; col++) {
+            view->cells[row][col] = func_003458C8(grid->name, matrix_top());
+            matrix_translate(along_x(SIZE));
+        }
         matrix_pop();
-        matrix_translate(forward);
-        row++;
-    } while (row < 9);
+        matrix_translate(along_z(SIZE));
+    }
     matrix_pop();
 }

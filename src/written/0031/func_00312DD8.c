@@ -1,165 +1,287 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
+
+typedef struct {
+    VecUnion matrix[4]; /* 0x00 */
+    s32 unk40[5];
+    s32 unk54; /* 0x54 */
+    s32 unk58; /* 0x58 */
+    s32 unk5C; /* 0x5C */
+    f32 unk60; /* 0x60 */
+    s32 unk64; /* 0x64 */
+    s32 unk68; /* 0x68 */
+    s32 unk6C; /* 0x6C */
+    s32 unk70; /* 0x70 */
+    s32 unk74; /* 0x74 */
+    s32 unk78;
+    s32 unk7C; /* 0x7C */
+    s32 unk80; /* 0x80 */
+    s32 unk84; /* 0x84 */
+    s32 unk88; /* 0x88 */
+    s32 unk8C; /* 0x8C */
+    s32 unk90[2];
+    s32 unk98; /* 0x98 */
+    s32 unk9C[9];
+    VecUnion unkC0; /* 0xC0 */
+    s32 unkD0[4];
+    f32 unkE0; /* 0xE0 */
+    s32 unkE4; /* 0xE4 */
+    s32 unkE8; /* 0xE8 */
+} Model;
+
+typedef struct {
+    Model *first; /* 0x00 */
+    Model *second; /* 0x04 */
+    s32 unk8;
+    f32 unkC; /* 0x0C */
+    s32 unk10;
+    f32 unk14; /* 0x14 */
+    s32 unk18;
+    s32 unk1C; /* 0x1C */
+    s32 unk20[5];
+    f32 unk34; /* 0x34 */
+    f32 unk38; /* 0x38 */
+    s32 unk3C;
+    s32 unk40; /* 0x40 */
+    s32 unk44[7];
+    s32 unk60; /* 0x60 */
+    s32 unk64; /* 0x64 */
+    s32 unk68; /* 0x68 */
+    s32 unk6C; /* 0x6C */
+    s32 unk70; /* 0x70 */
+    f32 unk74; /* 0x74 */
+    s32 unk78; /* 0x78 */
+} Motion;
+
+typedef struct {
+    VecUnion unk0; /* 0x00 */
+    s32 unk10[20];
+    VecUnion unk60; /* 0x60 */
+    s32 unk70[4];
+    VecUnion unk80; /* 0x80 */
+    VecUnion unk90; /* 0x90 */
+    s32 unkA0[9];
+    s32 unkC4; /* 0xC4 */
+    s32 unkC8; /* 0xC8 */
+    s32 unkCC[3];
+    s32 unkD8; /* 0xD8 */
+    s32 unkDC[13];
+    s32 unk110; /* 0x110 */
+    s32 unk114[7];
+    s32 unk130; /* 0x130 */
+    s32 unk134; /* 0x134 */
+    s32 unk138;
+    s32 unk13C; /* 0x13C */
+    s32 unk140;
+    s32 unk144; /* 0x144 */
+    s32 unk148[14];
+    VecUnion unk180; /* 0x180 */
+    VecUnion unk190; /* 0x190 */
+    s32 unk1A0[56];
+    s32 unk280; /* 0x280 */
+    s32 unk284; /* 0x284 */
+    s32 unk288; /* 0x288 */
+    s32 unk28C; /* 0x28C */
+    s32 unk290; /* 0x290 */
+    s32 unk294; /* 0x294 */
+} Body;
+
+typedef struct {
+    VecUnion unk0;  /* 0x00 */
+    VecUnion unk10; /* 0x10 */
+    VecUnion unk20; /* 0x20 */
+    s32 unk30;
+    s32 unk34; /* 0x34 */
+    s32 unk38[3];
+    s32 unk44; /* 0x44 */
+    s32 unk48; /* 0x48 */
+    s32 unk4C;
+} Brain;
+
+typedef struct {
+    s32 unk0; /* 0x00 */
+    s32 unk4; /* 0x04 */
+    s32 unk8; /* 0x08 */
+    s32 unkC; /* 0x0C */
+    s32 unk10; /* 0x10 */
+    s32 unk14; /* 0x14 */
+    s32 unk18; /* 0x18 */
+    s32 unk1C; /* 0x1C */
+    s32 unk20;
+    f32 unk24; /* 0x24 */
+    f32 unk28; /* 0x28 */
+    f32 unk2C; /* 0x2C */
+    f32 unk30; /* 0x30 */
+    s32 unk34[19];
+    Motion motion; /* 0x80 */
+    s32 unkFC[2];
+    Model *parts[6]; /* 0x104 */
+    s32 unk11C;
+    Body body; /* 0x120 */
+    s32 unk3C0[40];
+    Brain brain; /* 0x460 */
+    s32 unk4B0[108];
+    s32 index; /* 0x660 */
+    s32 unk664[7];
+} Player; /* size 0x680 */
+
+typedef struct {
+    s32 unk0[8];
+    s32 count; /* 0x20 */
+} Manager;
+
+typedef struct {
+    s32 unk0[40];
+    u32 mode; /* 0xA0 */
+} Game;
+
 s32 func_001A39B8(s32, s32, s32);
 
 extern s32 D_00534618;
-extern void *D_00535A80;
-extern s32 D_00535BF8;
-extern M2C_UNK D_00535C00[];
-extern M2C_UNK D_00535C08[];
-extern M2C_UNK D_00535C10[];
-extern void *D_00535C38;
+extern Game *D_00535A80;
+extern Player *D_00535BF8;
+extern s8 D_00535C00[], D_00535C08[], D_00535C10[];
+extern Manager *D_00535C38;
 
-/* Matching device: preserve the pointer reload after mat_identity and the order of initialization stores.
- * The empty barriers keep these stores separate. The v1 clobber leaves a0 for the matrix temporary. */
-void func_00312DD8(s128 arg0, s32 unused0, s128 unused1) {
-    s128 w;
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_4;
-    s32 temp_v1;
-    s32 var_s2;
-    u32 temp_v1_2;
-    void *temp_s0;
-    void *temp_s1;
-    void *temp_s3;
-    void *temp_s4;
-    void *temp_v0_5;
+/* mat_identity of vu0.h for a matrix whose rows are unions: the game reads the pointer to it again afterwards. */
+static inline void identity_rows(VecUnion *row) {
+    s128 t;
 
-    temp_a0 = M2C_MEMBER(D_00535C38, s32 *, 0x20);
-    ((struct { u8 a[1632]; s32 f; u8 z[28]; } *) D_00535BF8)[temp_a0].f = temp_a0;
-    temp_s0 = (void *)D_00535BF8 + (M2C_MEMBER(D_00535C38, s32 *, 0x20) * 0x680);
-    temp_s1 = temp_s0 + 0x80;
-    M2C_MEMBER(temp_s0, s32 *, 0) = 3;
-    M2C_MEMBER(temp_s0, s32 *, 4) = 3;
-    temp_s4 = temp_s0 + 0x460;
-    temp_s3 = temp_s0 + 0x120;
+    __asm__ volatile("qmfc2 %0,$vf0\n\tprot3w %0,%0\n\tpcpyud %0,$0,%0\n\tsq %0,%1\n\tpcpyud %0,%0,$0\n\tsq %0,%2\n\t"
+                     "prot3w %0,%0\n\tsq %0,%3\n\tprot3w %0,%0\n\tsq %0,%4"
+                     : "=&r"(t), "=m"(row[3].v), "=m"(row[1].v), "=m"(row[0].v), "=m"(row[2].v));
+}
 
-    M2C_MEMBER(temp_s0, s32 *, 8) = 0;
-    M2C_MEMBER(temp_s0, s32 *, 0xC) = 0;
-    M2C_MEMBER(temp_s0, s32 *, 0x10) = 0;
-    M2C_MEMBER(temp_s0, s32 *, 0x18) = 0;
-    M2C_MEMBER(temp_s0, s32 *, 0x1C) = 0;
-    M2C_MEMBER(temp_s0, s32 *, 0x14) = 0;
-    M2C_MEMBER(temp_s1, s32 *, 0x40) = 0;
-    M2C_MEMBER(temp_s0, f32 *, 0x30) = 0;
-    M2C_MEMBER(temp_s0, f32 *, 0x24) = 0;
-    M2C_MEMBER(temp_s0, f32 *, 0x2C) = 0;
-    M2C_MEMBER(temp_s0, f32 *, 0x28) = 0;
-    M2C_MEMBER(temp_s1, void **, 4) = NULL;
-    M2C_MEMBER(temp_s1, void **, 0) = NULL;
-    if (M2C_MEMBER(D_00535C38, s32 *, 0x20) == 0) {
-        temp_v0 = func_001A39B8(0xF0, (s32) (void *)D_00535C00, D_00534618);
-        M2C_MEMBER(temp_s1, void **, 0) = NULL;
-        M2C_MEMBER(temp_s1, s32 *, 4) = temp_v0;
-        for (var_s2 = 0; var_s2 < 6; var_s2++) {
-            temp_v0_2 = func_001A39B8(0x110, (s32) (void *)D_00535C08, D_00534618);
-            M2C_MEMBER(((s32) (temp_s0) + 0x104 + var_s2 * 0x4), s32 *, 0) = temp_v0_2;
-            M2C_MEMBER(temp_v0_2, s32 *, 0x60) = 0;
-            M2C_MEMBER(temp_v0_2, s32 *, 0x84) = 0;
+/* Prepares the next player. The names are guesses. */
+void func_00312DD8(s128 position, s32 unused0, s128 unused1) {
+    Player *player;
+    Motion *motion;
+    Body *body;
+    Brain *brain;
+    Model *model;
+    s32 i;
+
+    D_00535BF8[D_00535C38->count].index = D_00535C38->count;
+    player = &D_00535BF8[D_00535C38->count];
+    motion = &player->motion;
+    brain = &player->brain;
+    body = &player->body;
+    player->unk0 = 3;
+    player->unk4 = 3;
+    player->unk8 = 0;
+    player->unkC = 0;
+    player->unk10 = 0;
+    player->unk18 = 0;
+    player->unk1C = 0;
+    player->unk14 = 0;
+    motion->unk40 = 0;
+    player->unk30 = 0;
+    player->unk24 = 0;
+    player->unk2C = 0;
+    player->unk28 = 0;
+    motion->second = NULL;
+    motion->first = NULL;
+    if (D_00535C38->count == 0) {
+        motion->second = (Model *) func_001A39B8(0xF0, (s32) D_00535C00, D_00534618);
+        motion->first = NULL;
+        for (i = 0; i < 6; i++) {
+            model = (Model *) func_001A39B8(0x110, (s32) D_00535C08, D_00534618);
+            player->parts[i] = model;
+            model->unk60 = 0;
+            model->unk84 = 0;
         }
-        temp_v0 = M2C_MEMBER(temp_s1, s32 *, 4);
-        mat_identity((void *)temp_v0);
-        __asm__ volatile("" : : : "$3");
-        __asm__ volatile("" : : : "memory");
-        temp_v1 = M2C_MEMBER(temp_s1, s32 *, 4);
-        M2C_MEMBER(temp_v1, s32 *, 0x54) = -1;
-        M2C_MEMBER(temp_v1, f32 *, 0x60) = 100.0f;
-        M2C_MEMBER(temp_v1, s32 *, 0x5C) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x64) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x68) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x70) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x74) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x6C) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x7C) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0xE8) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x58) = 0;
-        M2C_MEMBER(temp_v1, s32 *, 0x80) = 0;
-        M2C_MEMBER(temp_v1, VecUnion *, 0xC0).v = vec_unit_w();
-        temp_v0_4 = M2C_MEMBER(temp_s1, s32 *, 4);
-        M2C_MEMBER(temp_v0_4, s32 *, 0x84) = 0;
-        M2C_MEMBER(temp_v0_4, s32 *, 0x88) = 0;
-        M2C_MEMBER(temp_v0_4, s32 *, 0x98) = 0;
-        M2C_MEMBER(temp_v0_4, s32 *, 0xE4) = 0;
-        M2C_MEMBER(temp_v0_4, s32 *, 0x8C) = 0;
-        M2C_MEMBER(temp_v0_4, f32 *, 0xE0) = 0;
-        M2C_MEMBER(temp_s1, f32 *, 0x74) = 0;
-        M2C_MEMBER(temp_s1, f32 *, 0x14) = (f32) 3.1415926f;
-        __asm__ volatile("" : : : "memory");
-        M2C_MEMBER(temp_s1, f32 *, 0xC) = (f32) 3.1415926f;
-        M2C_MEMBER(temp_s1, s32 *, 0x34) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x60) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x78) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x64) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x6C) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x70) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x68) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x1C) = 0;
+        identity_rows(motion->second->matrix);
+        motion->second->unk54 = -1;
+        motion->second->unk60 = 100.0f;
+        motion->second->unk5C = 0;
+        motion->second->unk64 = 0;
+        motion->second->unk68 = 0;
+        motion->second->unk70 = 0;
+        motion->second->unk74 = 0;
+        motion->second->unk6C = 0;
+        motion->second->unk7C = 0;
+        motion->second->unkE8 = 0;
+        motion->second->unk58 = 0;
+        motion->second->unk80 = 0;
+        motion->second->unkC0.v = vec_unit_w();
+        motion->second->unk84 = 0;
+        motion->second->unk88 = 0;
+        motion->second->unk98 = 0;
+        motion->second->unkE4 = 0;
+        motion->second->unk8C = 0;
+        motion->second->unkE0 = 0;
+        motion->unk74 = 0;
+        motion->unk14 = 3.1415926f;
+        /* Matching device: a block that runs once (a guess, it may have been a macro). It keeps the order of the stores. */
+        do {
+            motion->unkC = 3.1415926f;
+            motion->unk1C = 0;
+            motion->unk34 = 0;
+            motion->unk60 = 0;
+            motion->unk78 = 0;
+            motion->unk64 = 0;
+            motion->unk6C = 0;
+        } while (0);
+        motion->unk70 = 0;
+        motion->unk68 = 0;
     } else {
-        M2C_MEMBER(temp_s1, void **, 4) = NULL;
-        temp_v0_5 = (void *) func_001A39B8(0xD0, (s32) (void *)D_00535C10, D_00534618);
-        M2C_MEMBER(temp_v0_5, s32 *, 0x68) = 0;
-        M2C_MEMBER(temp_v0_5, s32 *, 0x58) = 0;
-        M2C_MEMBER(temp_s1, f32 *, 0x14) = (f32) 3.1415926f;
-
-        M2C_MEMBER(temp_s1, s32 *, 0x68) = 0;
-        __asm__ volatile("" : : : "memory");
-        M2C_MEMBER(temp_s1, void **, 0) = temp_v0_5;
-        M2C_MEMBER(temp_s1, f32 *, 0xC) = (f32) 3.1415926f;
-        M2C_MEMBER(temp_s1, s32 *, 0x38) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x60) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x78) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x64) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x6C) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x70) = 0;
-        M2C_MEMBER(temp_s1, f32 *, 0x74) = 0;
-        M2C_MEMBER(temp_s1, s32 *, 0x34) = 0;
+        motion->second = NULL;
+        model = (Model *) func_001A39B8(0xD0, (s32) D_00535C10, D_00534618);
+        motion->first = model;
+        motion->unkC = 3.1415926f;
+        motion->unk34 = 0;
+        model->unk58 = 0;
+        model->unk68 = 0;
+        motion->unk38 = 0;
+        motion->unk60 = 0;
+        motion->unk78 = 0;
+        motion->unk14 = 3.1415926f;
+        motion->unk64 = 0;
+        motion->unk6C = 0;
+        motion->unk70 = 0;
+        motion->unk74 = 0;
+        motion->unk68 = 0;
     }
-    M2C_MEMBER(temp_s4, f32 *, 0) = random_unit();
-    M2C_MEMBER(temp_s4, f32 *, 8) = random_unit();
-    M2C_MEMBER(temp_s4, s32 *, 0x24) = 0x2B;
-    __asm__ volatile("" : : : "memory");
-    if (M2C_MEMBER(D_00535C38, s32 *, 0x20) == 0) {
-        M2C_MEMBER(temp_s4, s32 *, 0x24) = 0;
+    brain->unk0.f[0] = random_unit();
+    brain->unk0.f[2] = random_unit();
+    brain->unk20.w[1] = 0x2B;
+    if (D_00535C38->count == 0) {
+        brain->unk20.w[1] = 0;
     }
-    if (((u32) M2C_MEMBER(D_00535A80, u32 *, 0xA0) < 2U) && (M2C_MEMBER(D_00535C38, s32 *, 0x20) == 4)) {
-        M2C_MEMBER(temp_s4, s32 *, 0x24) = 1;
+    if (D_00535A80->mode < 2 && D_00535C38->count == 4) {
+        brain->unk20.w[1] = 1;
     }
-    temp_v1_2 = M2C_MEMBER(D_00535A80, u32 *, 0xA0);
-    if (((temp_v1_2 == 0) || (temp_v1_2 == 2)) && (M2C_MEMBER(D_00535C38, s32 *, 0x20) == 7)) {
-        M2C_MEMBER(temp_s4, s32 *, 0x24) = 2;
+    if ((D_00535A80->mode == 0 || D_00535A80->mode == 2) && D_00535C38->count == 7) {
+        brain->unk20.w[1] = 2;
     }
-    M2C_MEMBER(temp_s4, s32 *, 0x2C) = 0;
-    M2C_MEMBER(temp_s4, s32 *, 0x34) = 0;
-    M2C_MEMBER(temp_s4, s32 *, 0x44) = 0;
-    M2C_MEMBER(temp_s4, s32 *, 0x48) = (s32) (M2C_MEMBER(D_00535C38, s32 *, 0x20) * 5);
-    M2C_MEMBER(temp_s4, VecUnion *, 0x10).v = vec_unit_w();
-    M2C_MEMBER(temp_s3, VecUnion *, 0x60).v = vec_unit_w();
-    if (M2C_MEMBER(D_00535C38, s32 *, 0x20) == 0) {
-        M2C_MEMBER(temp_s3, VecUnion *, 0x60).v = vec_axis_y();
+    brain->unk20.w[3] = 0;
+    brain->unk34 = 0;
+    brain->unk44 = 0;
+    brain->unk48 = D_00535C38->count * 5;
+    brain->unk10.v = vec_unit_w();
+    body->unk60.v = vec_unit_w();
+    if (D_00535C38->count == 0) {
+        body->unk60.v = vec_axis_y();
     }
-    M2C_MEMBER(temp_s3, VecUnion *, 0x80).v = vec_unit_w();
-    M2C_MEMBER(temp_s3, VecUnion *, 0x90).v = vec_unit_w();
-    M2C_MEMBER(temp_s3, s32 *, 0x13C) = 1;
-    M2C_MEMBER(temp_s3, s32 *, 0xC4) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0xC8) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0xD8) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x134) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x110) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x130) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x144) = 0;
-    M2C_MEMBER(temp_s3, VecUnion *, 0x180).v = vec_unit_w();
-    w = vec_unit_w();
-    M2C_MEMBER(temp_s3, VecUnion *, 0).v = arg0;
-    M2C_MEMBER(temp_s3, s32 *, 0x284) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x288) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x28C) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x290) = 0;
-    M2C_MEMBER(temp_s3, s32 *, 0x294) = 0;
-    M2C_MEMBER(temp_s3, VecUnion *, 0x190).v = w;
-    M2C_MEMBER(temp_s3, s32 *, 0x280) = 0;
-    M2C_MEMBER(D_00535C38, s32 *, 0x20) = (s32) (M2C_MEMBER(D_00535C38, s32 *, 0x20) + 1);
+    body->unk80.v = vec_unit_w();
+    body->unk90.v = vec_unit_w();
+    body->unk13C = 1;
+    body->unkC4 = 0;
+    body->unkC8 = 0;
+    body->unkD8 = 0;
+    body->unk134 = 0;
+    body->unk110 = 0;
+    body->unk130 = 0;
+    body->unk144 = 0;
+    body->unk180.v = vec_unit_w();
+    body->unk190.v = vec_unit_w();
+    body->unk280 = 0;
+    body->unk284 = 0;
+    body->unk288 = 0;
+    body->unk28C = 0;
+    body->unk290 = 0;
+    body->unk294 = 0;
+    body->unk0.v = position;
+    D_00535C38->count++;
 }

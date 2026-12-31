@@ -20,18 +20,22 @@ extern M2C_UNK D_005356C8[];
 
 typedef struct { s64 data[32]; } Block;
 
+/* The start of the save file. The names are guesses. */
+typedef struct {
+    s128 name;
+    s32 unk10, unk14;
+    u8 unk18[8];
+} Entry;
+
+typedef struct {
+    u8 unk0[0x10];
+    Entry entries[32];
+} Save;
+
 void func_00259BC0(s32 arg0) {
     u8 sp[0x80];
     s32 phase, frame, path, buffer, fd;
-    /* Matching device: keep both updates to the selected index in v0. */
-    register s32 selection __asm__("$2");
     s32 i;
-    void *dst;
-    /* Matching device: separate the moving record pointer in s4 from
-     * the base in v1 used to find the preceding array of names. */
-    register u8 *src __asm__("$20");
-    register u8 *raw __asm__("$3");
-    s128 *names;
 
     phase = M2C_FIELD(arg0, s32 *, 8);
     frame = M2C_FIELD(arg0, s32 *, 0xC) + 1;
@@ -39,21 +43,10 @@ void func_00259BC0(s32 arg0) {
     switch (phase) {
     case 0x64:
         if (frame >= 0xB) {
-            if ((M2C_FIELD(func_00223810(0), s32 *, 0) == 1)) {
-                selection = M2C_FIELD(arg0, s32 *, 0xB8);
-                selection -= (selection > 0);
-                goto block_16;
-            }
-            if ((M2C_FIELD(func_00223810(0), s32 *, 0) >= 0xB)) {
-                selection = M2C_FIELD(arg0, s32 *, 0xB8);
-                selection -= (selection > 0);
-                goto block_16;
-            }
-            if ((M2C_FIELD(func_00223810(0), s32 *, 4) == 1) || (M2C_FIELD(func_00223810(0), s32 *, 4) >= 0xB)) {
-                selection = M2C_FIELD(arg0, s32 *, 0xB8);
-                selection += (selection < 0x63);
-            block_16:
-                M2C_FIELD(arg0, s32 *, 0xB8) = selection;
+            if (M2C_FIELD(func_00223810(0), s32 *, 0) == 1 || M2C_FIELD(func_00223810(0), s32 *, 0) >= 0xB) {
+                M2C_FIELD(arg0, s32 *, 0xB8) -= M2C_FIELD(arg0, s32 *, 0xB8) > 0;
+            } else if (M2C_FIELD(func_00223810(0), s32 *, 4) == 1 || M2C_FIELD(func_00223810(0), s32 *, 4) >= 0xB) {
+                M2C_FIELD(arg0, s32 *, 0xB8) += M2C_FIELD(arg0, s32 *, 0xB8) < 0x63;
             }
         }
         if (M2C_FIELD(arg0, s32 *, 0xC) >= 0xB) {
@@ -70,17 +63,17 @@ void func_00259BC0(s32 arg0) {
         M2C_FIELD(buffer, s32 *, 0) = 0x18399914;
         M2C_FIELD(buffer, s32 *, 8) = 0xA;
         M2C_FIELD(buffer, s32 *, 4) = 0;
-        dst = (void *)(arg0 + 0xE0);
-        raw = (u8 *)D_0048E580;
-        src = raw;
-        __asm__("" : "+r"(src));
-        names = (s128 *)((s32)raw - 0x270);
-        for (i = 31; i >= 0; i--) {
-            M2C_FIELD(dst, s32 *, 0) = 0;
-            M2C_FIELD(dst, s128 *, -0x10) = *names++;
-            M2C_FIELD(dst, s32 *, 4) = func_0024DC20((s32)src);
-            src += 0x1B00;
-            dst += 0x20;
+        {
+            s128 *name = (s128 *) ((u8 *) D_0048E580 - 0x270);
+            u8 *part = (u8 *) D_0048E580;
+            Save *save = (Save *) buffer;
+
+            for (i = 0; i < 32; i++) {
+                save->entries[i].unk10 = 0;
+                save->entries[i].name = *name++;
+                save->entries[i].unk14 = func_0024DC20((s32) part);
+                part += 0x1B00;
+            }
         }
         for (i = 0; i < 5; i++) {
             ((s128 *)(buffer + 0x410))[i] = ((struct { u8 p[0x3AC70]; s128 e[5]; } *)D_0048E300)->e[i];

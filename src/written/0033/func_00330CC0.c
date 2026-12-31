@@ -1,64 +1,60 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 
-void func_00330CC0(s32 arg0, s128 origin, f32 speed, f32 acceleration, f32 decay) {
+/* Something that is thrown up and falls, such as a drop. The names are guesses. */
+typedef struct {
+    s128 position; /* 0x00 */
+    s128 velocity; /* 0x10 */
+    s128 last;     /* 0x20 */
+    f32 weight;    /* 0x30 */
+    f32 scale;
+    s32 delay;
     f32 age;
-    f32 variation;
-    f32 y;
-    f32 weight;
-    s128 upper;
-    s128 position;
-    s128 linear;
-    s32 offset;
-    typedef struct { f32 weight, scale; s32 delay; f32 age; } Timer;
-    /* Matching devices: keep the index in t3, the rate in f8, and the
-       old delay available while decrementing the value in v0. */
-    register s32 index __asm__("$11");
-    s32 bound;
-    void *timer;
-    void *current;
+} Drop; /* size 0x40 */
 
-    f32 rate = 0.02f;
-    index = 0;
-    bound = 0x10;
-    timer = (void *)arg0 + 0x30;
-    current = (void *)arg0 + 0x20;
-    offset = 0;
-    do {
-        s32 delay = ((Timer *)timer)->delay;
-        s32 previous = delay;
-        __asm__("" : "+r"(delay));
-        ((Timer *)timer)->delay = delay - 1;
-        if (previous > 0) {
-            M2C_FIELD(timer, s128 *, -0x10) = origin;
-            M2C_FIELD(timer, s128 *, -0x30) = origin;
+typedef struct {
+    Drop drops[32];
+    s32 stopped;   /* 0x800 */
+} Drops;
+
+/* Moves the drops. One that has reached y = 1 or has no weight left starts again from the origin, after a random delay. */
+void func_00330CC0(Drops *d, s128 origin, f32 speed, f32 acceleration, f32 decay) {
+    s32 i = 0;
+
+    for (;;) {
+        if (d->drops[i].delay-- > 0) {
+            d->drops[i].last = origin;
+            d->drops[i].position = origin;
         } else {
-            s128 delta = vec_scale(M2C_FIELD(timer, s128 *, -0x20), speed * M2C_FIELD(timer, f32 *, 0xC));
-            linear = vec_add(M2C_FIELD(timer, s128 *, -0x30), delta);
-            age = M2C_FIELD(timer, f32 *, 0xC);
-            y = low_float(prot3w(linear));
-            upper = pcpyud(linear, linear);
-            weight = M2C_FIELD(timer, f32 *, 0) * decay;
-            M2C_FIELD(timer, f32 *, 0xC) = (f32) (age + 1.0f);
-            M2C_FIELD(timer, f32 *, 0) = weight;
-            position = pcpyld(upper, pextlw(y + (acceleration * rate * (age * age)), linear));
-            M2C_FIELD(timer, s128 *, -0x10) = position;
-            if (((low_float(prot3w(position)) >= 1.0f) || (weight == 0.0f)) && (M2C_FIELD(arg0, s32 *, 0x800) == 0)) {
-                M2C_FIELD(current, s128 *, 0) = origin;
-                M2C_FIELD((arg0 + offset), s128 *, 0) = origin;
-                M2C_FIELD(timer, s128 *, -0x20) = vec_random();
-                variation = random_unit() * 0.5f;
-                M2C_FIELD(timer, f32 *, 0) = 1.0f;
-                M2C_FIELD(timer, f32 *, 4) = (f32) (variation + 0.5f);
-                M2C_FIELD(timer, s32 *, 8) = random_below(bound);
-                M2C_FIELD(timer, f32 *, 0xC) = 0.0f;
+            s128 step = vec_scale(d->drops[i].velocity, speed * d->drops[i].age);
+            s128 position = vec_add(d->drops[i].position, step);
+            f32 age = d->drops[i].age;
+            f32 fall = acceleration * 0.02f * (age * age);
+
+            d->drops[i].age = d->drops[i].age + 1.0f;
+            d->drops[i].weight *= decay;
+            position = vec_with_y(position, low_float(prot3w(position)) + fall);
+            d->drops[i].last = position;
+            if ((low_float(prot3w(position)) >= 1.0f || d->drops[i].weight == 0.0f) && d->stopped == 0) {
+                Drop *first = d->drops;
+                f32 more;
+
+                d->drops[i].last = origin;
+                first += i;
+                first->position = origin;
+                d->drops[i].velocity = vec_random();
+                more = random_unit() * 0.5f;
+                d->drops[i].weight = 1.0f;
+                d->drops[i].scale = more + 0.5f;
+                d->drops[i].delay = random_below(16);
+                d->drops[i].age = 0.0f;
             }
         }
-        index += 1;
-        timer += 0x40;
-        current += 0x40;
-        offset += 0x40;
-    } while (index < 0x20);
+        /* With "for (i = 0; i < 32; i++)" the compiler counts down. */
+        i++;
+        if (i >= 32) {
+            break;
+        }
+    }
 }

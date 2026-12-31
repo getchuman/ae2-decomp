@@ -1,8 +1,15 @@
 #include "common.h"
 
+/* A display register: written whole here, the parts are a guess. The union makes the load of the standard wait for the store. */
+typedef union {
+    u64 value;
+    u32 word[2];
+} GsReg;
+
 typedef struct {
-    u64 pmode, smode, buffer1, buffer2;
-    u64 display1, display2;
+    u64 pmode, smode;
+    GsReg buffer1, buffer2;
+    GsReg display1, display2;
     u64 color;
 } GsMode;
 
@@ -13,11 +20,7 @@ typedef struct {
 s32 func_0036A2E8(void);
 
 void func_001A0830(GsMode *mode, s32 base, s32 format, s32 width, s32 height, s32 x, s32 y) {
-    /* Matching devices: keep the CRT parameters and standard in the argument
-     * registers and test the standard after writing the buffer configuration. */
     Crt *crt = (Crt *)func_0036A2E8();
-    u64 display;
-    s32 ntsc;
 
     mode->pmode = 0x8063;
     if (crt->interlace) {
@@ -29,49 +32,35 @@ void func_001A0830(GsMode *mode, s32 base, s32 format, s32 width, s32 height, s3
     } else {
         mode->smode = 2;
     }
-    mode->buffer1 = base | (((u64)(format & 15) << 15) | ((u64)((width >> 6) & 63) << 9));
-
-    ntsc = 2;
-    __asm__ volatile("" : : "m"(mode->buffer1) : "$2", "memory");
-    if (crt->standard == ntsc) {
+    mode->buffer1.value = base | (((u64)(format & 15) << 15) | ((u64)((width >> 6) & 63) << 9));
+    if (crt->standard == 2) {
         if (crt->frame == 1) {
-            display = ((u64)((width + 2559) / width - 1) << 23) |
-                      (((u64)(x * (2560 / width)) + 652) & 0xFFF) |
-                      ((u64)((y + 50) & 0xFFF) << 12) |
-                      ((u64)(height * 2 - 1) << 44) |
-                      (2559ULL << 32);
-            /* Keep this mode calculation separate from the PAL path. */
-            __asm__ volatile("" : : "r"(display));
+            mode->display1.value = ((u64)((width + 2559) / width - 1) << 23) |
+                    (((u64)(x * (2560 / width)) + 652) & 0xFFF) |
+                    ((u64)((y + 50) & 0xFFF) << 12) |
+                    ((u64)(height * 2 - 1) << 44) |
+                    (2559ULL << 32);
         } else {
-            display = (((u64)((width + 2559) / width - 1) << 23) |
-                      (((u64)(x * (2560 / width)) + 652) & 0xFFF)) |
-                      (((u64)((y + 50) & 0xFFF) << 12) |
-                      ((u64)(height - 1) << 44)) |
-                      (2559ULL << 32);
+            mode->display1.value = (((u64)((width + 2559) / width - 1) << 23) |
+                    (((u64)(x * (2560 / width)) + 652) & 0xFFF)) |
+                    (((u64)((y + 50) & 0xFFF) << 12) |
+                    ((u64)(height - 1) << 44)) |
+                    (2559ULL << 32);
         }
     } else if (crt->standard == 3) {
         if (crt->frame == 1) {
-            display = ((u64)((width + 2559) / width - 1) << 23) |
-                      (((u64)(x * (2560 / width)) + 684) & 0xFFF) |
-                      ((u64)((y + 66) & 0xFFF) << 12) |
-                      ((u64)(height * 2 - 1) << 44) |
-                      (2559ULL << 32);
+            mode->display1.value = ((u64)((width + 2559) / width - 1) << 23) |
+                    (((u64)(x * (2560 / width)) + 684) & 0xFFF) |
+                    ((u64)((y + 66) & 0xFFF) << 12) |
+                    ((u64)(height * 2 - 1) << 44) |
+                    (2559ULL << 32);
         } else {
-            display = (((u64)((width + 2559) / width - 1) << 23) |
-                      (((u64)(x * (2560 / width)) + 684) & 0xFFF)) |
-                      (((u64)((y + 66) & 0xFFF) << 12) |
-                      ((u64)(height - 1) << 44)) |
-                      (2559ULL << 32);
+            mode->display1.value = (((u64)((width + 2559) / width - 1) << 23) |
+                    (((u64)(x * (2560 / width)) + 684) & 0xFFF)) |
+                    (((u64)((y + 66) & 0xFFF) << 12) |
+                    ((u64)(height - 1) << 44)) |
+                    (2559ULL << 32);
         }
-    } else {
-        goto done;
     }
-    {
-        /* Matching device: keep the shared store in v1. */
-        u64 result = display;
-        __asm__("" : "+r"(result));
-        mode->display1 = result;
-    }
-done:
     mode->color = 0;
 }

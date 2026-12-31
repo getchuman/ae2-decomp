@@ -16,55 +16,43 @@ extern s128 D_0051BA60;
 extern s128 D_0051BA70;
 extern s128 D_0051BA80;
 
-void func_0025CF60(s32 arg0) {
-    u32 base;
-    /* Matching device: preserve the comparison registers for the two state words. */
-    register s32 second __asm__("$3");
-    VecUnion sp;
-    s128 temp_a1;
-    register s32 first __asm__("$4");
-    s32 object;
-    s32 offset;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_v0_2;
-    s32 temp_v1;
+/* The names are guesses. */
+typedef struct { s32 state; u8 unk4[0x80]; f32 speed; u8 unk88[0x28]; } Part; /* size 0xB0 */
+typedef struct { Part part[2]; u8 unk160[0x10]; VecUnion place; u8 unk180[0x2080]; } Player; /* size 0x2200 */
+typedef struct { u8 unk0[0x37E80]; Player player[1]; u8 unk3A080[0x680]; s32 frame; } World;
 
-    base = (u32)&D_0048E300;
-    offset = arg0 * 0x2200;
-    temp_s0 = offset + 0x37FF0 + base;
-    object = func_0025D1C0(func_0024F5C8(M2C_FIELD(temp_s0, VecUnion *, 0).v), 3.0f);
-    temp_a1 = M2C_FIELD(temp_s0, VecUnion *, 0).v;
-    sp.v = temp_a1;
-    if (object != 0) {
-        first = M2C_FIELD(offset + base, s32 *, 0x37E80);
-        if (first != 0x72) {
-            goto check_other_state;
+/* The address is counted from the start of the block, as the game's code does it. */
+#define SPEED_OFFSET(index, k) ((u32) &((World *) 0)->player[index].part[k].speed)
+static inline void reverse(World *world, s32 index, s32 k) {
+    f32 *speed = (f32 *) (SPEED_OFFSET(index, k) + (u32) world);
+
+    *speed *= -0.999f;
+}
+
+void func_0025CF60(s32 index) {
+    World *world = (World *) &D_0048E300;
+    VecUnion place;
+    s32 object;
+
+    object = func_0025D1C0(func_0024F5C8(world->player[index].place.v), 3.0f);
+    place.v = world->player[index].place.v;
+    if (object == 0) {
+        return;
+    }
+    if (world->player[index].part[0].state == 0x72 && world->player[index].part[1].state == 0x72) {
+        if (M2C_FIELD(object, s32 *, 0) == 4 && (u32) (D_003B20A0.frame - world->frame) >= 6) {
+            func_002812C0(D_0051BA50, place.v, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
+            world->frame = D_003B20A0.frame;
+            func_0024B240(object + 0x30, D_0051BA60, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
+            reverse(world, index, 0);
+            reverse(world, index, 1);
         }
-        second = M2C_FIELD(offset + base, s32 *, 0x37F30);
-        if (second == first) {
-            if (M2C_FIELD(object, s32 *, 0) == 4) {
-                if ((u32) (D_003B20A0.frame - M2C_FIELD(base, s32 *, 0x3A700)) >= 6U) {
-                    func_002812C0(D_0051BA50, temp_a1, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
-                    M2C_FIELD(base, s32 *, 0x3A700) = (s32) D_003B20A0.frame;
-                    func_0024B240(object + 0x30, D_0051BA60, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
-                    temp_v1 = offset + 0x37F04 + base;
-                    temp_v0_2 = offset + 0x37FB4 + base;
-                    M2C_FIELD(temp_v1, f32 *, 0) = (f32) (M2C_FIELD(temp_v1, f32 *, 0) * -0.999f);
-                    M2C_FIELD(temp_v0_2, f32 *, 0) = (f32) (M2C_FIELD(temp_v0_2, f32 *, 0) * -0.999f);
-                }
-            }
-        } else {
-        check_other_state:
-            if ((M2C_FIELD(object, s32 *, 0) == 2) && ((u32) (D_003B20A0.frame - M2C_FIELD(base, s32 *, 0x3A700)) >= 0xBU)) {
-                temp_s0_2 = base + (arg0 * 0x2200);
-                func_0024F0A0((s32) (temp_s0_2 + 0x37E80), 0x72, 0);
-                func_0024F0A0((s32) (temp_s0_2 + 0x37F30), 0x72, 0);
-                func_002812C0(D_0051BA70, sp.v, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
-                func_001B79C0(0x1142);
-                func_0024B240(object + 0x30, D_0051BA80, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
-                M2C_FIELD(base, s32 *, 0x3A700) = (s32) D_003B20A0.frame;
-            }
-        }
+    } else if (M2C_FIELD(object, s32 *, 0) == 2 && (u32) (D_003B20A0.frame - world->frame) >= 0xB) {
+        func_0024F0A0((s32) &world->player[index].part[0], 0x72, 0);
+        func_0024F0A0((s32) &world->player[index].part[1], 0x72, 0);
+        func_002812C0(D_0051BA70, place.v, vec_set(0.0f, 0.0f, 0.0f, 0.0f), 1.0f);
+        func_001B79C0(0x1142);
+        func_0024B240(object + 0x30, D_0051BA80, 6, M2C_FIELD(object, VecUnion *, 0x40).v);
+        world->frame = D_003B20A0.frame;
     }
 }

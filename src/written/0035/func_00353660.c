@@ -16,19 +16,25 @@ typedef struct {
 extern DrawList D_00601330[];
 extern s32 D_00536754;
 
-void func_00353660(Packet *packet)
-{
-    /* Matching device: reuse a1 for the bucket index and traversal pointer. */
-    register s32 frame __asm__("$3") = D_00536754;
-    DrawList *list = D_00601330 + frame;
-    u32 depth = packet->depth;
-    register s32 index __asm__("$5") = 4094 - (depth >> 12);
-    register Packet *p __asm__("$5");
+/* Puts the packet into the list of its depth, behind the ones that are farther away. */
+void func_00353660(Packet *packet) {
+    u32 depth;
+    DrawList *list;
+    s32 index;
+    Packet *p;
     Packet *next;
 
-    if (index <= 0) index = 1;
-    else if (index > 4094) index = 4094;
-    p = &list->tables[list->current][index];
+    list = &D_00601330[D_00536754];
+    depth = packet->depth;
+    index = depth >> 12;
+    index = 4094 - index;
+    if (index <= 0) {
+        index = 1;
+    } else if (index > 4094) {
+        index = 4094;
+    }
+    p = list->tables[list->current];
+    p += index;
     for (;;) {
         next = p->next;
         if (!next->depth || next->depth < depth) {

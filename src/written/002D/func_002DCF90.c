@@ -1,109 +1,59 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-void func_003183D0(s32, s32, s32);
-void func_00318620(s32, s32, s32);
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x80];
+    u8 part[0x34];
+    s32 flags, unkB8;
+    u8 unkBC[0x38];
+    s32 timer;
+    u8 unkF8[0x28];
+    u8 unk120[0xD8];
+    s32 unk1F8;
+} Thing;
 
-s32 func_002DCF90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Matching device: pin the selector and reuse v0 for disjoint lifetimes. */
-    s32 flags;
-    s32 time;
-    s32 flip;
-    s32 dest;
-    s32 updatedFlags;
-    register s32 modeFlags __asm__("$2");
-    s32 source;
-    register s32 selector __asm__("$18");
-    register s32 two __asm__("$4");
-    register s32 result __asm__("$2");
-    register s32 one __asm__("$2");
+void func_003183D0(Thing *, s32, s32);
+void func_00318620(void *, void *, s32);
 
-    result = 0;
-    flags = M2C_FIELD(arg0, s32 *, 0xB4);
-    selector = arg3;
-    if (!(flags & 1)) {
-        goto block_19;
+static inline void mark(Thing *t, s32 kind) {
+    if (kind == 1) {
+        t->unk1F8 |= 0x8000;
+    } else {
+        t->unk1F8 |= 0x10000;
     }
-    if (flags & 0xA0000) {
-        goto block_19;
-    }
-    if (arg2 == 0) {
-        goto block_4;
-    }
-    goto block_12;
-block_4:
-    if (M2C_FIELD(arg1, s32 *, 0xB8) & 1) {
-        goto block_19;
-    }
-    func_003183D0(arg1, 2, 0x2710);
-    updatedFlags = M2C_FIELD(arg1, s32 *, 0xB4) | 0x20000;
-    M2C_FIELD(arg1, s32 *, 0xB4) = updatedFlags;
-    if (updatedFlags & 1) {
-        goto block_8;
-    }
-    one = 1;
-    two = 2;
-    /* Keep the selector inversion as XOR and a conditional move. */
-    __asm__ volatile("" : "+r"(one), "+r"(two));
-    flip = selector ^ one;
-    selector = two;
-    __asm__ volatile("" : "+r"(selector));
-    if (flip) selector = one;
-block_8:
-    one = 1;
-    if (selector != one) {
-        goto block_10;
-    }
-    modeFlags = M2C_FIELD(arg1, s32 *, 0x1F8) | 0x8000;
-    goto block_11;
-block_10:
-    modeFlags = M2C_FIELD(arg1, s32 *, 0x1F8);
-    modeFlags = modeFlags | 0x10000;
-block_11:
-    M2C_FIELD(arg1, s32 *, 0x1F8) = modeFlags;
-    /* Keep both flag loads after the mode update. */
-    __asm__ volatile("" : "+m"(M2C_FIELD(arg1, s32 *, 0xB4)), "+m"(M2C_FIELD(arg1, s32 *, 0xB8)));
-    M2C_FIELD(arg1, s32 *, 0xB4) = (s32) (M2C_FIELD(arg1, s32 *, 0xB4) & 0xFFFBFFFF);
-    M2C_FIELD(arg1, s32 *, 0xB4) &= ~3;
-    M2C_FIELD(arg1, s32 *, 0xB8) = (s32) (M2C_FIELD(arg1, s32 *, 0xB8) | 1);
-    dest = arg1 + 0x80;
-    source = arg1 + 0x120;
-    M2C_FIELD(arg1, s32 *, 0xF4) = 0x3C;
-    goto block_18;
-block_12:
-    /* Matching device: end the old v0 lifetime so the branch delay slot clears it again. */
-    result = arg2;
-    result = 0;
-    if (M2C_FIELD(arg0, s32 *, 0xB8) & 1) {
-        goto block_19;
-    }
-    func_003183D0(arg0, 2, 0x2710);
-    M2C_FIELD(arg0, s32 *, 0xB4) = (s32) (M2C_FIELD(arg0, s32 *, 0xB4) | 0x20000);
-    if (selector != 1) {
-        goto block_16;
-    }
-    modeFlags = M2C_FIELD(arg0, s32 *, 0x1F8) | 0x8000;
-    goto block_17;
-block_16:
-    modeFlags = M2C_FIELD(arg0, s32 *, 0x1F8);
-    modeFlags |= 0x10000;
-block_17:
-    M2C_FIELD(arg0, s32 *, 0x1F8) = modeFlags;
-    /* Keep both flag loads after the mode update. */
-    __asm__ volatile("" : "+m"(M2C_FIELD(arg0, s32 *, 0xB4)), "+m"(M2C_FIELD(arg0, s32 *, 0xB8)));
-    M2C_FIELD(arg0, s32 *, 0xB4) = (s32) (M2C_FIELD(arg0, s32 *, 0xB4) & 0xFFFBFFFF);
-    M2C_FIELD(arg0, s32 *, 0xB4) &= ~3;
-    M2C_FIELD(arg0, s32 *, 0xB8) = (s32) (M2C_FIELD(arg0, s32 *, 0xB8) | 1);
+    t->flags &= ~0x40000;
+    t->flags &= ~3;
+    t->unkB8 |= 1;
+    t->timer = 60;
+    func_00318620(t->part, t->unk120, 7);
+}
 
-    dest = arg0 + 0x80;
-    time = 60;
-    /* Keep the countdown available before computing the second address. */
-    __asm__ volatile("" : : "r"(time));
-    source = arg0 + 0x120;
-    M2C_FIELD(arg0, s32 *, 0xF4) = time;
-block_18:
-    func_00318620(dest, source, 7);
-    result = 1;
-block_19:
-    return result;
+/* Marks one of the two: a if `own` is set, otherwise b. */
+s32 func_002DCF90(Thing *a, Thing *b, s32 own, s32 kind) {
+    if (!(a->flags & 1)) {
+        return 0;
+    }
+    if (a->flags & 0xA0000) {
+        return 0;
+    }
+    if (own == 0) {
+        if (b->unkB8 & 1) {
+            return 0;
+        }
+        func_003183D0(b, 2, 0x2710);
+        b->flags |= 0x20000;
+        if (!(b->flags & 1)) {
+            kind = kind == 1 ? 2 : 1;
+        }
+        mark(b, kind);
+        return 1;
+    } else {
+        if (a->unkB8 & 1) {
+            return 0;
+        }
+        func_003183D0(a, 2, 0x2710);
+        a->flags |= 0x20000;
+        mark(a, kind);
+        return 1;
+    }
 }

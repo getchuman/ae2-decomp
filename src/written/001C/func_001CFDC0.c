@@ -16,170 +16,115 @@ void func_00208198(s32, s32);
 
 extern M2C_UNK D_00503090[];
 
-s32 func_001CFDC0(s32 arg0, s32 obj) {
-    u8 sp[0x180] __attribute__((aligned(16)));
-    /* Matching device: preserve endpoint copies, the hit cursor and the
-     * counter lifetimes across calls. Empty constraints emit no code. */
-    register u8 *cursor __asm__("$17");
-    s128 oldA;
-    s128 deltaB;
-    s128 oldB;
-    register s128 pointA __asm__("$6");
-    s128 span;
-    s128 nextA;
-    s128 fromB;
-    s128 center;
-    s128 midpoint;
-    s128 fromA;
-    s128 nextB;
-    s128 halfSpan;
-    s128 orientation;
-    s128 middle;
-    s128 pointB;
-    s128 resolvedA;
-    s128 endpoint;
-    s32 hitA;
-    s32 hitB;
-    s32 count;
-    s32 flags;
-    s32 mask;
-    s32 i;
-    s32 blocked;
-    s64 entry;
-    s128 delta, before, after;
-    s128 first;
-    s128 second;
+/* The names are guesses. */
+typedef struct {
+    s128 old[2], end[2], speed[2], turn;
+    s64 mask;
+    s32 model;
+} Stick;
 
-    oldA = M2C_FIELD(obj, s128 *, 0x20);
-    oldB = M2C_FIELD(obj, s128 *, 0x30);
-    M2C_FIELD(obj, VecUnion *, 0).v = oldA;
-    M2C_FIELD(obj, VecUnion *, 0x10).v = oldB;
-    if (func_001D3CE0(oldA, oldB, 0, 0, 0xF, M2C_FIELD(obj, s64 *, 0x70)) != 0) {
-        M2C_FIELD(obj, VecUnion *, 0x40).v = vec_normalize(vec_add(vec_random(), pcpyld_0b(pextlw_a0(1.5f))));
-        M2C_FIELD(obj, VecUnion *, 0x50).v = vec_normalize(vec_add(vec_random(), pcpyld_0b(pextlw_a0(1.5f))));
+static inline s128 slide(s128 from, s128 to) {
+    s128 hit;
+    s32 kind = func_001D3CE0(from, to, (s32) &hit, 0, 7, 0);
+
+    if (kind == 2) {
+        return *(s128 *) &hit;
     }
-    if (func_001CFAD8(obj, 0) != 0) return -1;
+    if (kind == 1) {
+        return from;
+    }
+    return to;
+}
+static inline s32 is_blocked(s128 at, s64 *hits) {
+    s32 i, count;
+    s32 blocked = 0;
+
+    count = func_001D3428(at, 0.0f, 0x80, (s32) hits, 0x20);
+    for (i = 0; i < count; i++) {
+        s64 hit = hits[i];
+        s32 flags = func_001DB9E0((s32) hit);
+
+        if (flags & 2) {
+            return 0;
+        }
+        blocked |= flags & 1;
+    }
+    return blocked;
+}
+s32 func_001CFDC0(s32 arg0, s32 obj) {
+    s32 subject;
+    VecUnion length, gap;
+    s64 hits[0x20];
+    Matrix rot;
+
+#define STICK ((Stick *) obj)
+    STICK->old[0] = STICK->end[0];
+    STICK->old[1] = STICK->end[1];
+    if (func_001D3CE0(STICK->end[0], STICK->end[1], 0, 0, 0xF, STICK->mask) != 0) {
+        STICK->speed[0] = vec_normalize(vec_add(vec_random(), vec_only_y(1.5f)));
+        STICK->speed[1] = vec_normalize(vec_add(vec_random(), vec_only_y(1.5f)));
+    }
+    if (func_001CFAD8(obj, 0) != 0) {
+        return -1;
+    }
+    subject = obj;
+    /* Matching device: v0 counts as used up here, and the object gets its register. */
+    __asm__("" : "+r"(subject) : "r"(obj) : "$2");
+    if (func_001CFAD8(subject, 1) != 0) {
+        return -1;
+    }
     {
-        s32 subject = obj;
-        __asm__("" : "+r"(subject) : : "$2");
-        if (func_001CFAD8(subject, 1) != 0) return -1;
-        {
-            pointB = M2C_FIELD(obj, s128 *, 0x30);
-            pointA = M2C_FIELD(obj, s128 *, 0x20);
-            __asm__("" : "+r"(pointA));
-            second = pointB;
-            first = pointA;
-            __asm__("" : "+r"(second), "+r"(first));
-            span = vec_sub(second, first);
-            M2C_FIELD(sp, VecUnion *, 0x0).v = vec_length(span);
-            /* Correct both ends symmetrically toward a length of five. */
-            if (0.2f < float_abs((*(f32 *)(sp + 0x0)) - 5.0f)) {
-                register s128 copy __asm__("$2") = second;
-                __asm__("" : "+r"(copy));
-                middle = vec_scale(vec_add(first, copy), 0.5f);
-                halfSpan = vec_scale(span, 2.5f / (*(f32 *)(sp + 0x0)));
-                nextA = vec_sub(middle, halfSpan);
-                nextB = vec_add(middle, halfSpan);
-                delta = vec_sub(nextA, M2C_FIELD(obj, s128 *, 0x20));
-                deltaB = vec_sub(nextB, M2C_FIELD(obj, s128 *, 0x30));
-                M2C_FIELD(obj, VecUnion *, 0x40).v = vec_add(M2C_FIELD(obj, s128 *, 0x40), delta);
-                M2C_FIELD(obj, VecUnion *, 0x50).v = vec_add(M2C_FIELD(obj, s128 *, 0x50), deltaB);
-                fromA = M2C_FIELD(obj, s128 *, 0x20);
-                hitA = func_001D3CE0(fromA, nextA, (s32) (sp + 0x160), 0, 7, 0);
-                if (hitA == 2) {
-                    resolvedA = M2C_FIELD(sp, s128 *, 0x160);
-                } else {
-                    resolvedA = fromA;
-                    if (hitA != 1) {
-                        resolvedA = nextA;
-                    }
-                }
-                fromB = M2C_FIELD(obj, s128 *, 0x30);
-                M2C_FIELD(obj, VecUnion *, 0x20).v = resolvedA;
-                hitB = func_001D3CE0(fromB, nextB, (s32) (sp + 0x170), 0, 7, 0);
-                if (hitB == 2) {
-                    pointB = M2C_FIELD(sp, s128 *, 0x170);
-                } else {
-                    pointB = fromB;
-                    if (hitB != 1) {
-                        pointB = nextB;
-                    }
-                }
-                M2C_FIELD(obj, VecUnion *, 0x30).v = pointB;
-                pointA = M2C_FIELD(obj, s128 *, 0x20);
-            }
-            endpoint = pointB;
+        s128 way = vec_sub(STICK->end[1], STICK->end[0]);
 
-            M2C_FIELD(sp, VecUnion *, 0x10).v = vec_distance(pointA, endpoint);
-            __asm__ volatile("" : : "m"(M2C_FIELD(sp, VecUnion *, 0x10).v));
-            __asm__ volatile("" : : : "memory");
-            if ((*(f32 *)(sp + 0x10)) > 7.5f) return -1;
-            {
-                s128 end = pointB;
+        length.v = vec_length(way);
+        if (0.2f < float_abs(length.f[0] - 5.0f)) {
+            s128 middle = vec_scale(vec_add(STICK->end[0], STICK->end[1]), 0.5f);
+            s128 half = vec_scale(way, 2.5f / length.f[0]);
+            s128 next_a = vec_sub(middle, half);
+            s128 next_b = vec_add(middle, half);
 
-                center = vec_scale(vec_add(pointA, end), 0.5f);
-                {
-                    f32 one = 1.0f;
-                    s32 model = M2C_FIELD(obj, s32 *, 0x78);
-                    i = 0;
-
-                    midpoint = vec_with_w(center, one);
-                    {
-                        register s128 position __asm__("$5") = midpoint;
-
-                        __asm__("" : : : "$19");
-                        mask = 0;
-                        func_00207D68(model, position);
-                    }
-                }
-                cursor = (sp + 0x20);
-                count = func_001D3428(midpoint, 0.0f, 0x80, (s32) cursor, 0x20);
-                if (count > 0) do {
-                    entry = *(s64 *)cursor;
-                    cursor += 8;
-                    flags = func_001DB9E0((s32)entry);
-                    if (flags & 2) {
-                        blocked = 0;
-                        goto checked;
-                    }
-                    mask |= flags & 1;
-                } while (++i < count);
-                blocked = mask;
-checked:
-
-                if (blocked) return 1;
-                {
-                    before = vec_sub(M2C_FIELD(obj, s128 *, 0x10), M2C_FIELD(obj, s128 *, 0));
-                    after = vec_sub(M2C_FIELD(obj, s128 *, 0x30), M2C_FIELD(obj, s128 *, 0x20));
-                    orientation = quat_mul(func_001B28A8(vec_normalize(before), vec_normalize(after)), M2C_FIELD(obj, s128 *, 0x60));
-                    M2C_FIELD(obj, VecUnion *, 0x60).v = orientation;
-                    M2C_FIELD(obj, s128 *, 0x60) = quat_normalize(orientation);
-                    matrix_push();
-                    matrix_identity();
-                    {
-                        register s128 up __asm__("$2") = vec_only_y(1.8f);
-                        __asm__("" : "+r"(up));
-                        matrix_translate(up);
-                    }
-                    {
-                        /* Store the three VU0 rotation rows. Only the first uses
-                         * a separate base register in this sequence. */
-                        s128 *rotation = (s128 *)(sp + 0x120);
-                        func_001B2B10(M2C_FIELD(obj, s128 *, 0x60));
-                        __asm__("" : "+r"(rotation));
-                        __asm__ volatile("sqc2 $vf6,0(%0)" : : "r"(rotation) : "memory");
-                        __asm__ volatile("sqc2 $vf7,%0" : "=m"(M2C_FIELD(sp, s128 *, 0x130)));
-                        __asm__ volatile("sqc2 $vf8,%0" : "=m"(M2C_FIELD(sp, s128 *, 0x140)));
-                        vec_store_unit_w(sp + 0x150);
-                    }
-                    matrix_multiply((Matrix *)(sp + 0x120));
-                    matrix_scale(0.75f);
-                    matrix_translate(M2C_FIELD((void *)D_00503090, s128 *, 0));
-                    func_00208198(M2C_FIELD(obj, s32 *, 0x78), (s32) matrix_top());
-                    matrix_pop();
-                    return 0;
-                }
-            }
+            s128 step_a = vec_sub(next_a, STICK->end[0]);
+            s128 step_b = vec_sub(next_b, STICK->end[1]);
+            STICK->speed[0] = vec_add(STICK->speed[0], step_a);
+            STICK->speed[1] = vec_add(STICK->speed[1], step_b);
+            STICK->end[0] = slide(STICK->end[0], next_a);
+            STICK->end[1] = slide(STICK->end[1], next_b);
         }
     }
+    {
+        gap.v = vec_distance(STICK->end[0], STICK->end[1]);
+        if (gap.f[0] > 7.5f) {
+            return -1;
+        }
+    }
+    {
+        s128 middle = vec_with_w(vec_scale(vec_add(STICK->end[0], STICK->end[1]), 0.5f), 1.0f);
+
+        func_00207D68(STICK->model, middle);
+        if (is_blocked(middle, hits)) {
+            return 1;
+        }
+    }
+    {
+        s128 before = vec_sub(STICK->old[1], STICK->old[0]);
+        s128 after = vec_sub(STICK->end[1], STICK->end[0]);
+        STICK->turn = quat_mul(func_001B28A8(vec_normalize(before), vec_normalize(after)), STICK->turn);
+    }
+    STICK->turn = quat_normalize(STICK->turn);
+    matrix_push();
+    matrix_identity();
+    matrix_translate(vec_only_y(1.8f));
+    {
+        Matrix *m = &rot;
+        func_001B2B10(STICK->turn);
+        mat_store_rotation(m);
+        /* Matching device: the address is written out again below. */
+        __asm__("" : "+r"(m));
+        matrix_multiply(&rot);
+    }
+    matrix_scale(0.75f);
+    matrix_translate(*(s128 *) D_00503090);
+    func_00208198(STICK->model, (s32) matrix_top());
+    matrix_pop();
+    return 0;
 }

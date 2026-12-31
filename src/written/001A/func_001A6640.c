@@ -2,21 +2,18 @@
 #include "m2c_macros.h"
 
 void func_001A6640(u32 packet, u32 data, s32 format, s32 width, s32 height) {
-    /* Matching devices: keep loop bounds and packet constants in the
-     * registers used across the 16-by-16 tile transfers. */
+    /* Sends a picture in tiles of 16 by 16. The names are guesses. */
     s32 columns = width >> 4;
     s32 rows = height >> 4;
     u32 p = ((packet << 4) >> 4) | 0x20000000;
     s32 i, j, inner;
     s32 outer;
-    register u64 dir __asm__("$12");
+    u32 to_vram = 0;
+    u64 dir;
 
     if (format == 0) {
-        u64 gifTag = 0x1000000000000002ULL;
-        register u64 dmaTag __asm__("$7") = 0x10000003;
-
-        M2C_FIELD(p, u64 *, 0) = dmaTag;
-        M2C_FIELD(p, u64 *, 0x10) = gifTag;
+        M2C_FIELD(p, u64 *, 0) = 0x10000003;
+        M2C_FIELD(p, u64 *, 0x10) = 0x1000000000000002ULL;
         M2C_FIELD(p, u64 *, 0x18) = 0xE;
         M2C_FIELD(p, u64 *, 0x20) = (u64)((width + 63) / 64) << 48;
         M2C_FIELD(p, u64 *, 0x28) = 0x50;
@@ -44,7 +41,7 @@ void func_001A6640(u32 packet, u32 data, s32 format, s32 width, s32 height) {
                     ad = 0xE;
                     outer64 = ((u64)outer << 48);
                     xy = 0x51;
-                    dir = 0;
+                    dir = to_vram;
                     trx = 0x53;
                     image = 0x0800000000008040ULL;
                     dataTag = 0x30000040;

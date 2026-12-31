@@ -1,160 +1,130 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "messages.h"
 #include "mmi.h"
 #include "script_stack.h"
+
+/* The names are guesses. */
+typedef struct {
+    s128 name;
+    u8 unk10[8];
+    s32 unk18;
+    u8 unk1C[4];
+} Slot;
+typedef struct {
+    s128 place;
+    u8 unk10[8];
+    s32 open;
+    u8 unk1C[4];
+} SlotState;
+typedef struct {
+    u8 unk0[0x3F4];
+    s32 unk3F4;
+    u8 unk3F8[8];
+    Slot slots[13];
+    SlotState states[12];
+    u8 unk720[0x268];
+    f32 share;
+    s32 values[11];
+    s32 sum;
+    u8 unk9BC[0x10];
+    s32 any;
+} Self;
 
 s32 func_001BB1D8(s32);
 s32 func_001BB2A8(s32);
 s32 func_001DA650(s128);
 s32 func_001DA6F8(s32);
 s128 func_001DA888(s32);
-void *func_001DA978(s32);
-s32 func_002FEFC8(void *, s32);
-void func_00301030(void *);
+s32 func_001DA978(s32);
+s32 func_002FEFC8(Self *, s32);
+s32 func_002FFD90(s32, s32, void *);
+void func_00301030(Self *);
 s32 func_00301DE0(s32);
-void func_00303830(s32, void *);
-void func_00303A78(s32, void *);
+void func_00303830(s32, Self *);
+void func_00303A78(s32, Self *);
 s32 func_0032F1A8(s32);
 s32 func_0032F1C0(s32);
 void func_00337C70(s128, s32);
-void func_00339388(s32, void *, s32);
-void func_0033B558(s32, void *);
-s32 func_0033BA90(s32, void *);
-void func_0033C378(void *, s32 (*)(s32, s32, void *), void *);
-s32 func_002FFD90(s32, s32, void *);
+void func_00339388(s32, Self *, s32);
+void func_0033B558(s32, Self *);
+s32 func_0033BA90(s32, Self *);
+void func_0033C378(Self *, s32 (*)(s32, s32, void *), Self *);
 
-s128 func_002FF4A8(s32 arg0, void *arg1, s128 unused) {
-    /* Matching device: retain the retail loop registers and 128-bit result register. */
-    ScriptReceiver temp_v0_2;
-    ScriptReceiver temp_v0_4;
-    f32 limitTotal;
-    f32 valueTotal;
-    s128 temp_a2;
-    s128 temp_a2_2;
-    s128 temp_a3;
-    s128 temp_a3_2;
-    s128 zero;
-    register s128 result __asm__("$2");
-    s32 temp_a1;
-    s32 active;
-    s32 wasActive;
-    s32 temp_v0;
-    s32 i;
-    s32 slot;
-    s32 valueSum;
-    register s32 index __asm__("$20");
-    s32 limitSum;
-    s32 countdown;
-    s32 anyActive;
+/* Tells twelve objects whether they are open and works out how much of everything there is to collect has been collected. */
+s128 func_002FF4A8(s32 id, Self *self, s128 unused) {
+    s32 i, k;
+    s32 any, found, open;
+    s32 limits, values;
+    f32 limit, value;
 
-    void *temp_a0;
-    void *temp_a0_2;
-    void *entry;
-    register void *state __asm__("$17");
-
-    state = arg1 + 0x5B0;
-    zero = (s128) 0;
-    index = 0;
-    anyActive = 0;
-    do {
-        /* Keep the high half of the zero vector inside each script message. */
-        __asm__ volatile("" : "+r"(zero));
-        temp_a1 = index;
-        index += 1;
-        temp_v0 = func_002FEFC8(arg1, temp_a1);
-        if (temp_v0 != 0) {
-            active = M2C_FIELD(state, s32 *, 8);
-            anyActive = 1;
-            M2C_FIELD(state, s32 *, -0x198) = temp_v0;
-            if (active == 0) {
-                temp_a0 = func_001DA978(func_001DA6F8(func_001DA650(M2C_FIELD(state, s128 *, -0x1B0))));
-                temp_a3 = vec_with_word_x(zero, active);
-                temp_v0_2 = SCRIPT_RECEIVER(temp_a0);
-                temp_a2 = temp_a3;
-                script_begin();
-                script_push(temp_a3);
-                temp_v0_2(temp_a0, 0x36, temp_a2);
-                script_end();
-                M2C_FIELD(state, s32 *, 8) = anyActive;
+    any = 0;
+    for (i = 0; i < 12; i++) {
+        found = func_002FEFC8(self, i);
+        if (found != 0) {
+            open = self->states[i].open;
+            any = 1;
+            self->slots[i].unk18 = found;
+            if (open == 0) {
+                send_message(func_001DA978(func_001DA6F8(func_001DA650(self->slots[i].name))), 0x36,
+                             vec_with_word_x(0, open));
+                self->states[i].open = 1;
             }
         } else {
-            wasActive = M2C_FIELD(state, s32 *, 8);
-            if (wasActive == 1) {
-                temp_a0_2 = func_001DA978(func_001DA6F8(func_001DA650(M2C_FIELD(state, s128 *, -0x1B0))));
-                temp_a3_2 = vec_with_word_x(zero, wasActive);
-                temp_v0_4 = SCRIPT_RECEIVER(temp_a0_2);
-                temp_a2_2 = temp_a3_2;
-                script_begin();
-                script_push(temp_a3_2);
-                temp_v0_4(temp_a0_2, 0x36, temp_a2_2);
-                script_end();
-                M2C_FIELD(state, s32 *, 8) = 0;
+            open = self->states[i].open;
+            if (open == 1) {
+                send_message(func_001DA978(func_001DA6F8(func_001DA650(self->slots[i].name))), 0x36,
+                             vec_with_word_x(0, open));
+                self->states[i].open = 0;
             }
         }
-        state += 0x20;
-    } while (index < 12);
-    limitTotal = 0.0f;
-    limitSum = 0;
-    M2C_FIELD(arg1, s32 *, 0x9CC) = anyActive;
-    valueSum = 0;
-    valueTotal = 0.0f;
-    i = 0;
-    do {
-        if (func_0032F1A8(i) == 0) {
-            limitSum += func_001BB1D8(func_0032F1C0(i));
-            valueSum += func_001BB2A8(func_0032F1C0(i));
+    }
+    limits = 0;
+    limit = 0.0f;
+    values = 0;
+    value = 0.0f;
+    self->any = any;
+    for (k = 0; k < 28; k++) {
+        if (func_0032F1A8(k) == 0) {
+            limits += func_001BB1D8(func_0032F1C0(k));
+            values += func_001BB2A8(func_0032F1C0(k));
         }
-        i += 1;
-    } while (i < 0x1C);
-    M2C_FIELD(arg1, s32 *, 0x9B8) = valueSum;
-    slot = 0;
-
-    do {
-        if (slot == 9) {
-            /* Skip slot 9. */
-        } else if (slot == 10) {
-            /* Skip slot 10. */
-        } else if (slot == 11) {
-            limitTotal += (f32) limitSum;
-            valueTotal += (f32) valueSum;
+    }
+    self->sum = values;
+    for (k = 0; k < 12; k++) {
+        if (k == 9) {
+            continue;
+        }
+        if (k == 10) {
+            continue;
+        }
+        if (k == 11) {
+            limit += (f32)limits;
+            value += (f32)values;
         } else {
-            s32 limit = func_00301DE0(slot);
-            valueTotal += (f32) M2C_FIELD(arg1 + slot * 4, s32 *, 0x98C);
-            limitTotal += (f32) limit;
-        }
-        slot += 1;
+            s32 most = func_00301DE0(k);
 
-    } while (slot < 0xC);
-    M2C_FIELD(arg1, f32 *, 0x988) = (f32) (valueTotal / limitTotal);
-    if (M2C_FIELD(arg1, s32 *, 0x3F4) == 0) {
-        entry = arg1 + 0x400;
-        countdown = 0xB;
-        do {
-            if (M2C_FIELD(entry, s32 *, 0x1B8) >= 0) {
-                func_00337C70(M2C_FIELD(entry, s128 *, 0), 1);
-                M2C_FIELD(entry, s128 *, 0x1A0) = func_001DA888(func_001DA6F8(func_001DA650(M2C_FIELD(entry, s128 *, 0))));
-            }
-            countdown -= 1;
-            {
-                /* Matching device: reuse s4 for the descending counter. */
-                register s32 remaining __asm__("$20") = countdown;
-                __asm__ volatile("" : "+r"(remaining));
-                countdown = remaining;
-            }
-            entry += 0x20;
-        } while (countdown >= 0);
-        M2C_FIELD(arg1, s32 *, 0x3F4) = (s32) (M2C_FIELD(arg1, s32 *, 0x3F4) + 1);
+            value += (f32)self->values[k];
+            limit += (f32)most;
+        }
     }
-    func_00303830(arg0, arg1);
-    func_00303A78(arg0, arg1);
-    func_00301030(arg1);
-    func_00339388(arg0, arg1, 0);
-    func_0033B558(arg0, arg1);
-    if (func_0033BA90(arg0, arg1) & 0x1E) {
-        result = 0;
-    } else {
-        func_0033C378(arg1, &func_002FFD90, arg1);
-        result = (s128) 0;
+    self->share = value / limit;
+    if (self->unk3F4 == 0) {
+        for (i = 0; i < 12; i++) {
+            if (self->states[i].open >= 0) {
+                func_00337C70(self->slots[i].name, 1);
+                self->states[i].place = func_001DA888(func_001DA6F8(func_001DA650(self->slots[i].name)));
+            }
+        }
+        self->unk3F4++;
     }
-    return result;
+    func_00303830(id, self);
+    func_00303A78(id, self);
+    func_00301030(self);
+    func_00339388(id, self, 0);
+    func_0033B558(id, self);
+    if (func_0033BA90(id, self) & 0x1E) {
+        return 0;
+    }
+    func_0033C378(self, func_002FFD90, self);
+    return 0;
 }

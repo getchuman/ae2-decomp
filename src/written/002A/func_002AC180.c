@@ -16,16 +16,13 @@ extern f32 D_005366B0;
 extern f32 D_005366B4;
 
 void func_002AC180(s32 arg0) {
-    /* Matching device: keep the decay factor and the resulting value in f3 and f2. */
-    register f32 decay __asm__("$f3");
-    f32 scale;
-    f32 product;
-    f32 start;
     f32 value;
+    f32 decay;
+    f32 scale;
+    f32 start;
     f32 timer;
     f32 remaining;
     f32 offset;
-    f32 next;
     f32 size;
     s32 obj;
     s32 phase;
@@ -49,14 +46,13 @@ void func_002AC180(s32 arg0) {
                 decay = 0.6f;
                 scale = 0.33f;
                 start = 0.145f;
-                /* Load the starting offset before multiplying by the scale. */
-                __asm__ volatile("" : "+f"(scale) : "f"(start));
-                next = value * decay;
-                product = scale * value;
+                /* Matching device: the four values are loaded before the first of them is used. */
+                __asm__("" : "+f"(scale), "+f"(start) : "f"(value), "f"(decay));
                 D_005366B4 = 1.0f;
-                D_005366B0 = start - product;
-                M2C_MEMBER(obj, f32 *, 0xA7C) = next;
-                if (next < 0.01f) {
+                D_005366B0 = start - scale * value;
+                value *= decay;
+                M2C_MEMBER(obj, f32 *, 0xA7C) = value;
+                if (value < 0.01f) {
                     M2C_MEMBER(obj, f32 *, 0xA7C) = 1.5f;
                     phase += 1;
                     func_00194860(M2C_FIELD(obj, s128 *, 0xA80), 1, 1);

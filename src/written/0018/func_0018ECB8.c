@@ -24,34 +24,26 @@ void func_002C3A70(s32);
 void func_002C3450(void);
 void func_001B6668(s32, s32);
 
+/* Set once the entry with this id has been started. */
+#define STARTED(i) D_003E066E[(i) + 0x530]
+
 s32 func_0018ECB8(s128 key) {
     Entry *e;
 
     for (e = D_003DC5E0; vec_is_nonzero(e->key); e++) {
         if (vec_equal(e->key, key)) {
-            /* Preserve the id and the flag address registers. */
-            register s32 id __asm__("$3") = e->id;
-            register s8 *flag __asm__("$4");
-
             D_005345B0 = e;
-            D_005345A4 = id;
-            {
-                s32 offset = id + 0x530;
-                flag = D_003E066E + offset;
+            D_005345A4 = e->id;
+            if (STARTED(e->id)) {
+                return 1;
             }
-            /* Matching device: retain id in v1 through the flag address calculation. */
-            __asm__("" : : "r"(id));
-            id = *flag;
-            if (!id) {
-                s32 state = e->flags;
-                *flag = 1;
-                D_00536340 = state;
-                if (D_00536340 & 2) {
-                    func_002C3A70(0);
-                }
-                func_002C3450();
-                func_001B6668(D_003B20A0[0xC0 / 4], e->sound);
+            STARTED(e->id) = 1;
+            D_00536340 = e->flags;
+            if (D_00536340 & 2) {
+                func_002C3A70(0);
             }
+            func_002C3450();
+            func_001B6668(D_003B20A0[0xC0 / 4], e->sound);
             return 1;
         }
     }

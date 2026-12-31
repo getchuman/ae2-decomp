@@ -1,6 +1,5 @@
 #include "common.h"
 #include "mmi.h"
-#include "mmi_pair.h"
 #include "pair64.h"
 
 void func_00182DE8(s32);
@@ -51,15 +50,11 @@ extern T005368D0 D_005368D0;
 s32 func_00182E98(Event *arg0) {
     Pair64 textBox;
     Pair64 choice;
-    /* Preserve the low handle word in v0 during the copy. */
-    register s64 low __asm__("$2");
     Pair64 menu;
     s128 name;
     s32 sound;
     s32 mode;
-    /* Match the actor index register. */
     s32 actor;
-    void *handle;
 
     D_005368D0.event = arg0;
     if (D_005368D0.skip && arg0->skippable) {
@@ -73,24 +68,16 @@ s32 func_00182E98(Event *arg0) {
             D_005368D0.pair = textBox;
             break;
         case 3:
-            handle = &D_005368D0;
             choice = func_00248AC0(func_001A41B0(arg0->name));
-            low = choice.a;
-            ((T005368D0 *)handle)->pair.a = low;
-            ((T005368D0 *)handle)->pair.b = choice.b;
-            {
-                /* Preserve the component packing order and registers. */
-                register s128 xy __asm__("$2") = ppacw(0.58f, 0.1f);
-                s128 zw = pack_pair(0.8f, 0.35f);
-                func_00249030((s32) (handle = &((T005368D0 *)handle)->pair), ppacwn(zw, xy));
-            }
-            func_0024B318(handle, D_004F7920, vec_set(0.55f, 0.0f, 0.0f, 0.0f));
-            func_00249260(&menu, handle);
+            D_005368D0.pair = choice;
+            func_00249030((s32) &D_005368D0.pair, vec_set(0.1f, 0.58f, 0.8f, 0.35f));
+            func_0024B318(&D_005368D0.pair, D_004F7920, vec_set(0.55f, 0.0f, 0.0f, 0.0f));
+            func_00249260(&menu, &D_005368D0.pair);
             func_002389C0((s32) &menu, 0);
             func_0024C1D0((s32) &menu, vec_set(0.1f, 0.59f, 0.0f, 0.0f));
             func_0024C240((s32) &menu, vec_set(0.799839f, 0.378935f, 0.0f, 0.0f));
             func_0024C828((s32) &menu, vec_set(0.07f, 0.065f, 0.0f, 0.0f));
-            func_002499A8((s32) handle, D_004F7930);
+            func_002499A8((s32) &D_005368D0.pair, D_004F7930);
             break;
         case 4:
             func_00182DE8(arg0->side);

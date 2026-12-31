@@ -1,75 +1,52 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "vu0.h"
+
+/* The names are guesses. */
+typedef struct {
+    s128 centre;
+    u8 unk10[0x10];
+    f32 speed;
+    u8 unk24[0x1C];
+    s128 inner;
+    s128 points[10];
+    f32 scales[10];
+} Orbit;
+
 s128 func_0016A658(s32, s32);
 s128 func_0017C378(s128, s128);
 f32 func_0017C480(s128, s128);
 s128 func_0017CB18(s128, f32);
 s32 func_001DA910(s32, s32);
 
-extern f32 D_0052D2D4;
-extern f32 D_0052D2D8;
-extern f32 D_0052D2DC;
-extern f32 D_0052D2E0;
-extern f32 D_0052D2E4;
+static inline f32 to_radians(f32 degrees) {
+    return degrees * 3.1415926f * 0.0055555553f;
+}
 
-typedef struct {
-    u8 pad[0x50];
-    s128 points[10];
-    f32 scales[10];
-} Orbit;
-
+/* Ten points that move towards an inner point and turn around it, which itself turns around a centre.
+   A point that is too near is placed again. */
 s128 func_0016A3D0(s32 arg0) {
-    /* Matching devices: pin angle and vector temporaries and use empty
-     * barriers to retain the original FP and VU instruction order. */
-    f32 radius;
+    Orbit *orbit = (Orbit *) func_001DA910(arg0, 0);
+    f32 radius = 20.0f;
+    f32 angle;
     s128 pos;
-    s32 state;
+    s128 v; /* the point, its step and its offset, one after the other */
     s32 i;
 
-    state = func_001DA910(arg0, 0);
-    radius = 20.0f;
-
-    for (i = 0; i < 0xA; i++) {
-        pos = ((Orbit *)state)->points[i];
-        if (func_0017C480(pos, M2C_FIELD(state, s128 *, 0x40)) <= radius) {
-            pos = func_0016A658(state, i);
+    for (i = 0; i < 10; i++) {
+        v = orbit->points[i];
+        pos = v;
+        if (func_0017C480(v, orbit->inner) <= radius) {
+            pos = func_0016A658((s32) orbit, i);
         }
-        {
-            register s128 step __asm__("$4") = vec_scale(func_0017C378(pos, M2C_FIELD(state, s128 *, 0x40)), M2C_FIELD(state, f32 *, 0x20));
-            register f32 angle __asm__("$f2");
-            s128 diff;
-            register f32 sample __asm__("$f0");
-            register f32 rad __asm__("$f12");
-            __asm__ volatile("" : "+r"(step));
-            pos = vec_add(pos, step);
-            sample = random_unit();
-            __asm__("" : "+f"(sample));
-            angle = sample * 3.5f + 0.5f;
-            diff = vec_sub(pos, M2C_FIELD(state, s128 *, 0x40));
-            __asm__ volatile("" : "+r"(diff), "+f"(angle));
-            {
-                f32 factor = D_0052D2D8;
-                f32 pi = D_0052D2D4;
-                rad = angle * pi;
-
-                pos = vec_add(func_0017CB18(diff, rad * factor), M2C_FIELD(state, s128 *, 0x40));
-            }
-        }
-        ((Orbit *)state)->points[i] = pos;
-        ((Orbit *)state)->scales[i] = (f32) (((Orbit *)state)->scales[i] * D_0052D2DC);
+        v = vec_scale(func_0017C378(pos, orbit->inner), orbit->speed);
+        pos = vec_add(pos, v);
+        angle = random_unit() * 3.5f + 0.5f;
+        v = vec_sub(pos, orbit->inner);
+        pos = vec_add(func_0017CB18(v, to_radians(angle)), orbit->inner);
+        orbit->points[i] = pos;
+        orbit->scales[i] *= 0.98999995f;
     }
-    {
-        register f32 rot __asm__("$f2") = 6.0f;
-
-        {
-            s128 dist = vec_sub(M2C_FIELD(state, s128 *, 0x40), M2C_FIELD(state, s128 *, 0));
-            f32 pi = D_0052D2E0;
-            f32 factor = D_0052D2E4;
-            register f32 negative __asm__("$f12") = -rot;
-            f32 result = negative * pi;
-            M2C_FIELD(state, s128 *, 0x40) = vec_add(func_0017CB18(dist, result * factor), M2C_FIELD(state, s128 *, 0));
-        }
-    }
+    angle = 6.0f;
+    orbit->inner = vec_add(func_0017CB18(vec_sub(orbit->inner, orbit->centre), to_radians(-angle)), orbit->centre);
     return 0;
 }

@@ -1,214 +1,194 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "mmi.h"
 #include "vu0.h"
-void func_0018CE20(s32);
-f32 func_0018CF68(s32, f32);
+
+typedef struct {
+    f32 time;
+    f32 value;
+    f32 slope;
+} CurveKey;
+
+typedef struct {
+    s32 smooth;     /* 0x00 */
+    s32 count;      /* 0x04 */
+    s32 unk8;       /* 0x08 */
+    f32 low;        /* 0x0C */
+    f32 high;       /* 0x10 */
+    CurveKey *keys; /* 0x14 */
+    u8 unk18[0x14];
+} Curve; /* size 0x2C */
+
+typedef struct {
+    f32 x;    /* 0x00 */
+    f32 y;    /* 0x04 */
+    f32 time; /* 0x08 */
+    f32 kind; /* 0x0C */
+} Stop;
+
+typedef struct {
+    Curve x;            /* 0x000 */
+    Curve y;            /* 0x02C */
+    CurveKey xKeys[32]; /* 0x058 */
+    CurveKey yKeys[32]; /* 0x1D8 */
+    VecUnion position;  /* 0x360 */
+    Stop *stops;        /* 0x370 */
+    VecUnion step;      /* 0x380 */
+    VecUnion range;     /* 0x390 */
+    f32 time;           /* 0x3A0 */
+    f32 duration;       /* 0x3A4 */
+    s32 state;          /* 0x3A8 */
+    s32 unk3AC;
+    s32 count;          /* 0x3B0 */
+    s32 current;        /* 0x3B4 */
+    s32 unk3B8;
+    s32 skip;           /* 0x3BC: how many stops the curve goes over */
+} Mover; /* size 0x3C0 */
+
+void func_0018CE20(Curve *);
+f32 func_0018CF68(Curve *, f32);
 f32 func_001A2C40(f32);
 
-extern M2C_UNK D_004DB200[];
+extern Mover D_004DB200[];
 
+static inline void set_curve(Curve *curve, s32 count, CurveKey *keys) {
+    curve->smooth = 1;
+    curve->count = count;
+    curve->unk8 = 0;
+    curve->low = 0.0f;
+    curve->high = 1000.0f;
+    curve->keys = keys;
+}
 
-s32 func_00327200(s32 arg0) {
-    register s32 result __asm__("$2") = 1;
-    /* Matching device: pin the table traversal registers and keep the two
-       spline initializations ordered with volatile stores. */
+/* Moves a point from one stop to the next. Returns 1 when there is no stop left. The names are guesses. */
+s32 func_00327200(u32 index) {
+    Mover *mover = &D_004DB200[index];
+    Stop *stop;
     f32 x, y;
-    f32 temp_f0;
-    register f32 temp_f0_2 __asm__("$f0");
-    f32 temp_f0_3;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 var_f0;
-    f32 var_f12;
+    f32 dx, dy;
     f32 duration;
-    f32 var_f2;
-    s32 temp_a0;
-    register s32 current __asm__("$7");
-    s32 count;
-    void *points;
-    s32 temp_v1;
-    s32 segments;
-    s32 temp_v1_3;
-    register s32 var_a1 __asm__("$5");
-    register s32 var_a1_2 __asm__("$5");
-    s32 var_a1_3;
-    s32 run;
-    register s32 stride __asm__("$2");
-    s32 var_v0_4;
     u32 kind;
-    void *yKeys;
-    register void *xKeys __asm__("$8");
-    void *yCurve;
-    void *track;
-    void *temp_v0;
-    void *var_a0;
-    register void *var_a0_2 __asm__("$4");
-    void *var_a0_3;
-    void *var_v0_3;
-    register void *var_v1 __asm__("$3");
-    track = (void *)D_004DB200 + (arg0 * 0x3C0);
-    if ((u32) arg0 < 0xAU) {
-        current = M2C_FIELD(track, s32 *, 0x3B4);
-        count = M2C_FIELD(track, s32 *, 0x3B0);
-        if (current < count) {
-            points = M2C_FIELD(track, void **, 0x370);
-            temp_a0 = M2C_FIELD(track, s32 *, 0x3BC);
-            temp_v0 = points + (current * 0x10);
-            x = M2C_FIELD(temp_v0, f32 *, 0);
-            y = M2C_FIELD(temp_v0, f32 *, 4);
-            duration = M2C_FIELD(temp_v0, f32 *, 8);
-            if (temp_a0 != 0) {
-                duration = M2C_FIELD(track, f32 *, 0x3A4);
-            }
-            temp_v1 = M2C_FIELD(track, s32 *, 0x3A8);
-            kind = (s32) M2C_FIELD(temp_v0, f32 *, 0xC);
-            switch (temp_v1) {
-            case 0:
-                temp_f2 = x - M2C_FIELD(track, f32 *, 0x360);
-                temp_f1 = y - M2C_FIELD(track, f32 *, 0x364);
-                M2C_FIELD(track, s32 *, 0x3A8) = 1;
-                M2C_FIELD(track, f32 *, 0x3A0) = 0.0f;
-                if (temp_a0 == 0) {
-                    switch (kind) {
-                    case 0:
-                        M2C_FIELD(track, f32 *, 0x380) = (f32) (temp_f2 / duration);
-                        M2C_FIELD(track, f32 *, 0x384) = (f32) (temp_f1 / duration);
-                        break;
-                    case 1:
-                        var_a1 = current;
-                        stride = current * 16;
-                        var_a0 = points + stride;
-                        run = 0;
-                        if (var_a1 < count && (s32) M2C_FIELD(var_a0, f32 *, 0xC) == 1) {
-                            register s32 limit __asm__("$3") = count;
-                            s32 mode = 1;
-                            run = 1;
-                            do {
-                                var_a1++;
-                                var_a0 += 16;
-                                if (var_a1 >= limit) break;
-                                if ((s32) M2C_FIELD(var_a0, f32 *, 0xC) != mode) break;
-                                run++;
-                            } while (1);
-                        }
-                        stride = current * 16;
-                        segments = run - 1;
-                        M2C_FIELD(track, f32 *, 0x3A4) = 0.0f;
-                        var_a0_2 = points + stride;
-                        if (segments > 0) {
-                            var_a1_2 = segments;
-                            do {
-                                temp_f1_2 = M2C_FIELD(var_a0_2, f32 *, 8);
-                                var_a0_2 += 0x10;
-                                var_a1_2 -= 1;
-                                M2C_FIELD(track, f32 *, 0x3A4) = (f32) (M2C_FIELD(track, f32 *, 0x3A4) + temp_f1_2);
-                            } while (var_a1_2 != 0);
-                        }
-                        stride = current * 16;
-                        yKeys = track + 0x1D8;
-                        xKeys = track + 0x58;
-                        M2C_FIELD(track, s32 *, 0x3BC) = segments;
-                        var_a0_3 = points + stride;
-                        var_v0_3 = yKeys;
-                        var_f2 = 0.0f;
-                        var_v1 = xKeys;
-                        if (run > 0) {
-                            var_a1_3 = run;
-                            do {
-                                var_a1_3 -= 1;
-                                temp_f1_3 = var_f2 / M2C_FIELD(track, f32 *, 0x3A4);
-                                M2C_FIELD(var_v1, f32 *, 0) = temp_f1_3;
-                                M2C_FIELD(var_v0_3, f32 *, 0) = temp_f1_3;
-                                M2C_FIELD(var_v1, f32 *, 4) = (f32) M2C_FIELD(var_a0_3, f32 *, 0);
-                                var_v1 += 0xC;
-                                M2C_FIELD(var_v0_3, f32 *, 4) = (f32) M2C_FIELD(var_a0_3, f32 *, 4);
-                                var_v0_3 += 0xC;
-                                temp_f0 = M2C_FIELD(var_a0_3, f32 *, 8);
-                                var_a0_3 += 0x10;
-                                var_f2 += temp_f0;
-                            } while (var_a1_3 != 0);
-                        }
-                        yCurve = track + 0x2C;
-                        M2C_FIELD(track, s32 *, 0) = 1;
-                        M2C_FIELD(track, s32 *, 4) = run;
-                        M2C_FIELD(track, s32 *, 8) = 0;
-                        M2C_FIELD(track, void **, 0x14) = xKeys;
-                        M2C_FIELD(track, volatile f32 *, 0x10) = 1000.0f;
-                        M2C_FIELD(track, volatile s32 *, 0xC) = 0;
-                        M2C_FIELD(yCurve, void **, 0x14) = yKeys;
-                        M2C_FIELD(yCurve, s32 *, 0) = 1;
-                        M2C_FIELD(yCurve, s32 *, 4) = run;
-                        M2C_FIELD(yCurve, volatile f32 *, 0x10) = 1000.0f;
-                        M2C_FIELD(yCurve, s32 *, 8) = 0;
-                        M2C_FIELD(yCurve, s32 *, 0xC) = 0;
-                        func_0018CE20((s32) track);
-                        func_0018CE20((s32) yCurve);
-                        duration = M2C_FIELD(track, f32 *, 0x3A4);
-                        break;
-                    case 2:
-                    case 3:
-                        var_f0 = 1.5707963f;
+    s32 skip;
+    s32 next;
 
-                        M2C_FIELD(track, f32 *, 0x390) = temp_f2;
-                        M2C_FIELD(track, f32 *, 0x394) = temp_f1;
-                        temp_f0_2 = var_f0 / duration;
-                        M2C_FIELD(track, f32 *, 0x380) = temp_f0_2;
-                        M2C_FIELD(track, f32 *, 0x384) = temp_f0_2;
-                        break;
-                    case 4:
-                        var_f0 = 3.1415926f;
-                        M2C_FIELD(track, f32 *, 0x390) = temp_f2;
-                        M2C_FIELD(track, f32 *, 0x394) = temp_f1;
-                        temp_f0_2 = var_f0 / duration;
-                        M2C_FIELD(track, f32 *, 0x380) = temp_f0_2;
-                        M2C_FIELD(track, f32 *, 0x384) = temp_f0_2;
+    if (index >= 10) {
+        return 1;
+    }
+    if (mover->current >= mover->count) {
+        return 1;
+    }
+    stop = &mover->stops[mover->current];
+    x = stop->x;
+    y = stop->y;
+    duration = stop->time;
+    if (mover->skip) {
+        duration = mover->duration;
+    }
+    kind = (s32) stop->kind;
+    switch (mover->state) {
+    case 0:
+        dx = x - mover->position.f[0];
+        dy = y - mover->position.f[1];
+        mover->state = 1;
+        mover->time = 0.0f;
+        if (!mover->skip) {
+            switch (kind) {
+            case 0:
+                mover->step.f[0] = dx / duration;
+                mover->step.f[1] = dy / duration;
+                break;
+            case 1: {
+                Stop *from;
+                CurveKey *yKeys;
+                CurveKey *xKeys;
+                CurveKey *yKey;
+                CurveKey *xKey;
+                f32 time;
+                s32 last;
+                s32 run;
+                s32 i;
+
+                from = &mover->stops[mover->current];
+                run = 0;
+                for (i = mover->current; i < mover->count; i++, from++) {
+                    if ((s32) from->kind == 1) {
+                        run++;
+                    } else {
                         break;
                     }
                 }
-                /* fall through */
-            case 1:
-                switch (kind) {
-                case 0:
-                    M2C_FIELD(track, s128 *, 0x360) = vec_add_xyz(M2C_FIELD(track, s128 *, 0x360), M2C_FIELD(track, s128 *, 0x380));
-                    break;
-                case 1:
-                    M2C_FIELD(track, f32 *, 0x360) = func_0018CF68((s32) track, M2C_FIELD(track, f32 *, 0x3A0) / M2C_FIELD(track, f32 *, 0x3A4));
-                    M2C_FIELD(track, f32 *, 0x364) = func_0018CF68((s32) (track + 0x2C), M2C_FIELD(track, f32 *, 0x3A0) / M2C_FIELD(track, f32 *, 0x3A4));
-                    break;
-                case 2:
-                case 4:
-                    temp_f20 = 1.5707963f;
-                    M2C_FIELD(track, f32 *, 0x360) = (f32) (M2C_FIELD(track, f32 *, 0x390) * func_001A2C40((M2C_FIELD(track, f32 *, 0x380) * M2C_FIELD(track, f32 *, 0x3A0)) - temp_f20));
-                    var_f12 = (M2C_FIELD(track, f32 *, 0x384) * M2C_FIELD(track, f32 *, 0x3A0)) - temp_f20;
+                last = run - 1;
+                mover->duration = 0.0f;
+                for (i = 0, from = &mover->stops[mover->current]; i < last; i++, from++) {
+                    mover->duration += from->time;
+                }
+                mover->skip = last;
+                time = 0.0f;
+                xKey = xKeys = mover->xKeys;
+                yKey = yKeys = mover->yKeys;
+                for (i = 0, from = &mover->stops[mover->current]; i < run; i++, from++, xKey++, yKey++) {
+                    f32 t = time / mover->duration;
 
-                    M2C_FIELD(track, f32 *, 0x364) = (f32) (M2C_FIELD(track, f32 *, 0x394) * func_001A2C40(var_f12));
-                    break;
-                case 3:
-                    M2C_FIELD(track, f32 *, 0x360) = (f32) (M2C_FIELD(track, f32 *, 0x390) * func_001A2C40(M2C_FIELD(track, f32 *, 0x380) * M2C_FIELD(track, f32 *, 0x3A0)));
-                    var_f12 = M2C_FIELD(track, f32 *, 0x384) * M2C_FIELD(track, f32 *, 0x3A0);
-                    M2C_FIELD(track, f32 *, 0x364) = (f32) (M2C_FIELD(track, f32 *, 0x394) * func_001A2C40(var_f12));
-                    break;
+                    xKey->time = t;
+                    yKey->time = t;
+                    xKey->value = from->x;
+                    yKey->value = from->y;
+                    time += from->time;
                 }
-            break;
+                set_curve(&mover->x, run, xKeys);
+                set_curve(&mover->y, run, yKeys);
+                func_0018CE20(&mover->x);
+                func_0018CE20(&mover->y);
+                duration = mover->duration;
+                break;
             }
-            temp_f0_3 = M2C_FIELD(track, f32 *, 0x3A0) + 1.0f;
-            M2C_FIELD(track, f32 *, 0x3A0) = temp_f0_3;
-            if (duration < temp_f0_3) {
-                temp_v1_3 = M2C_FIELD(track, s32 *, 0x3BC);
-                M2C_FIELD(track, s32 *, 0x3A8) = 0;
-                if (temp_v1_3 != 0) {
-                    M2C_FIELD(track, s32 *, 0x3BC) = 0;
-                    var_v0_4 = M2C_FIELD(track, s32 *, 0x3B4) + temp_v1_3;
-                } else {
-                    var_v0_4 = M2C_FIELD(track, s32 *, 0x3B4);
-                }
-                M2C_FIELD(track, s32 *, 0x3B4) = (s32) (var_v0_4 + 1);
+            case 2:
+            case 3:
+                mover->range.f[0] = dx;
+                mover->range.f[1] = dy;
+                mover->step.f[0] = 1.5707963f / duration;
+                mover->step.f[1] = 1.5707963f / duration;
+                break;
+            case 4:
+                mover->range.f[0] = dx;
+                mover->range.f[1] = dy;
+                mover->step.f[0] = 3.1415926f / duration;
+                mover->step.f[1] = 3.1415926f / duration;
+                break;
             }
-            result = 0;
         }
+        /* fall through */
+    case 1:
+        switch (kind) {
+        case 0:
+            mover->position.v = vec_add_xyz(mover->position.v, mover->step.v);
+            break;
+        case 1:
+            mover->position.f[0] = func_0018CF68(&mover->x, mover->time / mover->duration);
+            mover->position.f[1] = func_0018CF68(&mover->y, mover->time / mover->duration);
+            break;
+        case 2:
+        case 4:
+            mover->position.f[0] = mover->range.f[0] * func_001A2C40(mover->step.f[0] * mover->time - 1.5707963f);
+            mover->position.f[1] = mover->range.f[1] * func_001A2C40(mover->step.f[1] * mover->time - 1.5707963f);
+            break;
+        case 3:
+            mover->position.f[0] = mover->range.f[0] * func_001A2C40(mover->step.f[0] * mover->time);
+            mover->position.f[1] = mover->range.f[1] * func_001A2C40(mover->step.f[1] * mover->time);
+            break;
+        }
+        break;
     }
-    return result;
+    mover->time += 1.0f;
+    if (mover->time > duration) {
+        mover->state = 0;
+        skip = mover->skip;
+        if (skip) {
+            mover->skip = 0;
+            next = mover->current + skip;
+        } else {
+            next = mover->current;
+        }
+        mover->current = next + 1;
+    }
+    return 0;
 }

@@ -1,62 +1,87 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-#include "vu0_planar.h"
+#include "vu0.h"
 
-s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, s64);
-s32 func_002C3208(void);
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x140];
+    s128 pos;
+} Boss;
+typedef struct {
+    s128 eye, at, eye_goal, at_goal;
+} View;
+typedef struct {
+    u8 unk0[0x10];
+    s128 pos;
+} Player;
 
-static inline s128 vec_limit(s128 v, f32 max, VecUnion *sample) {
-    f32 length;
-    sample->v = vec_length(v);
-    length = sample->f[0];
+s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
+Player *func_002C3208(void);
+
+static inline s128 limit(s128 v, f32 max) {
+    f32 length = vec_x(vec_length(v));
 
     if (length > max) {
         v = vec_scale(v, max / length);
     }
     return v;
 }
-static inline s128 approach(s128 to, s128 from, f32 most, VecUnion *sample) {
-    return vec_add(from, vec_limit(vec_sub(to, from), most, sample));
+
+static inline s128 approach(s128 to, s128 from, f32 most) {
+    return vec_add(from, limit(vec_sub(to, from), most));
 }
 
-void func_001864D0(s32 arg0, s32 arg1) {
-    /* Matching device: group the four vector samples ahead of the hit outputs on the stack. */
-    struct { VecUnion sample[4]; s128 hit, normal; } r;
-    s128 to = M2C_FIELD(func_002C3208(), s128 *, 0x10);
-    s128 dir = vec_normalize(vec_with_y(vec_sub(M2C_FIELD(arg0, s128 *, 0x140), to), 0.0f));
-    f32 far = low_float(vec_distance_xz(to, M2C_FIELD(arg0, s128 *, 0x140)));
-    f32 a = low_float(distance_from_xz((s128 *)(arg0 + 0x140), to));
-    s128 now = M2C_FIELD(arg1, s128 *, 0);
-    f32 b;
+/* vec_distance_xz with the result in the variable of the first place. */
+static inline s128 distance_xz(s128 a, s128 b) {
+    __asm__ volatile("qmtc2 %0,$vf13" : : "r"(a));
+    __asm__ volatile("qmtc2 %0,$vf14" : : "r"(b));
+    __asm__ volatile("vsub.xyzw $vf13,$vf14,$vf13\n\tvmul.xyzw $vf13,$vf13,$vf13\n\tvaddz.x $vf13,$vf13,$vf13z\n\tvsqrt Q,$vf13x\n\tvwaitq\n\tvaddq.x $vf13,$vf0,Q");
+    __asm__ volatile("qmfc2 %0,$vf13" : "=r"(a));
+    return a;
+}
 
-    r.sample[0].v = vec_distance(to, now);
-    b = r.sample[0].f[0];
+/* *pos moved by x and z of a vector */
+static inline s128 moved_xz(s128 *pos, s128 by) {
+    __asm__ volatile("qmtc2 %0,$vf13" : : "r"(by));
+    by = *pos;
+    __asm__ volatile("qmtc2 %0,$vf14" : : "r"(by));
+    __asm__ volatile("vadd.xz $vf14,$vf14,$vf13");
+    __asm__ volatile("qmfc2 %0,$vf14" : "=r"(by));
+    return by;
+}
 
-    M2C_FIELD(arg1, s128 *, 0x30) = vec_lerp(to, M2C_FIELD(arg0, s128 *, 0x140), a / (a + b));
-    if (far < 50.0f) {
-        M2C_FIELD(arg1, s128 *, 0x20) = vec_add_to_y(vec_sub(to, vec_scale(vec_normalize(vec_sub(vec_with_y(to, 0), vec_with_y(now, 0))), 80.0f)), 40.0f);
+/* The camera behind the player, looking at the boss. */
+void func_001864D0(Boss *boss, View *view) {
+    s128 player = func_002C3208()->pos;
+    s128 dir = vec_normalize(vec_with_y(vec_sub(boss->pos, player), 0.0f));
+    f32 flat = low_float(vec_distance_xz(player, boss->pos));
+    f32 to_boss = low_float(distance_xz(boss->pos, player));
+    f32 to_eye = vec_x(vec_distance(player, view->eye));
+    /* matching device: the distance stays in $4 until the comparison. */
+    register f32 gap __asm__("$4");
+
+    view->at_goal = vec_lerp(player, boss->pos, to_boss / (to_boss + to_eye));
+    if (flat < 50.0f) {
+        s128 back = vec_normalize(vec_sub(vec_with_y(player, 0), vec_with_y(view->eye, 0)));
+
+        view->eye_goal = vec_add_to_y(vec_sub(player, vec_scale(back, 80.0f)), 40.0f);
     } else {
-        s128 from = vec_add_to_y(M2C_FIELD(arg0, s128 *, 0x140), 20.0f);
+        s128 hit, normal;
+        s128 from = vec_add_to_y(boss->pos, 20.0f);
+        s128 to = vec_with_y(vec_sub(player, vec_scale(dir, 60.0f)), low_float(prot3w(from)));
 
-        if (func_001D3CE0(from, vec_with_y(vec_sub(to, vec_scale(dir, 60.0f)), low_float(prot3w(from))), &r.hit, &r.normal, 1, 0) == 2) {
-            M2C_FIELD(arg1, s128 *, 0x20) = vec_add(r.hit, vec_scale(dir, 2.0f));
+        if (func_001D3CE0(from, to, &hit, &normal, 1, 0) == 2) {
+            view->eye_goal = vec_add(hit, vec_scale(dir, 2.0f));
         } else {
-            M2C_FIELD(arg1, s128 *, 0x20) = vec_add_to_y(vec_sub(to, vec_scale(dir, 60.0f)), 20.0f);
+            view->eye_goal = vec_add_to_y(vec_sub(player, vec_scale(dir, 60.0f)), 20.0f);
         }
     }
-    M2C_FIELD(arg1, s128 *, 0x10) = approach(M2C_FIELD(arg1, s128 *, 0x30), M2C_FIELD(arg1, s128 *, 0x10), 2.0f, &r.sample[1]);
-    M2C_FIELD(arg1, s128 *, 0) = approach(M2C_FIELD(arg1, s128 *, 0x20), M2C_FIELD(arg1, s128 *, 0), 2.0f, &r.sample[2]);
-    {
-        s128 gap;
-        /* Matching device: keep the low float bits in a0 until the comparison. */
-        register f32 value __asm__("$4");
-        f32 limit;
-        gap = vec_distance_xz(M2C_FIELD(arg1, s128 *, 0), M2C_FIELD(arg1, s128 *, 0x10));
-        value = low_float(gap);
-        limit = 20.0f;
-        if (value < limit) {
-            M2C_FIELD(arg1, s128 *, 0) = approach(vec_add_flat((s128 *) arg1, vec_scale(vec_normalize(vec_with_y(vec_sub(M2C_FIELD(arg1, s128 *, 0), M2C_FIELD(arg1, s128 *, 0x10)), 0.0f)), 20.0f)), M2C_FIELD(arg1, s128 *, 0), 2.0f, &r.sample[3]);
-        }
+    view->at = approach(view->at_goal, view->at, 2.0f);
+    view->eye = approach(view->eye_goal, view->eye, 2.0f);
+    gap = low_float(vec_distance_xz(view->eye, view->at));
+    if (gap < 20.0f) {
+        s128 back = vec_scale(vec_normalize(vec_with_y(vec_sub(view->eye, view->at), 0.0f)), 20.0f);
+
+        view->eye = approach(moved_xz(&view->eye, back), view->eye, 2.0f);
     }
 }

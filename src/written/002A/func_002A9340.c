@@ -32,8 +32,6 @@ extern f32 D_005366A8;
 extern M2C_UNK D_005DFB50[];
 
 void func_002A9340(s32 arg0) {
-    /* Matching devices: pin the height offset to f5 and preserve the order
-       of the two speed loads relative to the flag update. */
     VecUnion focus;
     VecUnion eye;
     VecUnion hitDistance, distance;
@@ -41,12 +39,10 @@ void func_002A9340(s32 arg0) {
     VecUnion desiredFocus;
     f32 height;
     f32 temp_f0;
-    f32 minHeight;
+    f32 ground;
     f32 temp_f1;
     f32 fraction;
     f32 temp_f2;
-    f32 var_f0;
-    f32 var_f0_2;
     f32 var_f1;
     s128 temp_a0_2;
     s128 temp_s0;
@@ -143,16 +139,13 @@ check_mode:
         focus.v = func_0026FB60(-1);
         temp_a0_2 = vec_add(M2C_MEMBER(arg0, VecUnion *, 0xA90).v, vec_set(0.0f, 8.9999991f, 0.0f, 0.0f));
         desiredEye.v = M2C_MEMBER((void *)D_005DFB50, VecUnion *, 0).v;
-        {
-            register f32 offset __asm__("$f5") = 4.9999996f;
-            minHeight = M2C_MEMBER(arg0, f32 *, 0x8A4) + offset;
-        }
+        ground = M2C_MEMBER(arg0, f32 *, 0x8A4);
         desiredFocus.v = temp_a0_2;
         eye.f[0] = desiredEye.f[0] * 0.08f + eye.f[0] * 0.92f;
         eye.f[1] = desiredEye.f[1] * 0.08f + eye.f[1] * 0.92f;
         eye.f[2] = desiredEye.f[2] * 0.08f + eye.f[2] * 0.92f;
         eye.f[3] = 1.0f;
-        eye.f[1] = float_max(eye.f[1], minHeight);
+        eye.f[1] = float_max(eye.f[1], ground + 4.9999996f);
         focus.f[0] = desiredFocus.f[0] * 0.05f + focus.f[0] * 0.95f;
         focus.f[1] = desiredFocus.f[1] * 0.05f + focus.f[1] * 0.95f;
         focus.f[2] = desiredFocus.f[2] * 0.05f + focus.f[2] * 0.95f;
@@ -163,22 +156,14 @@ check_mode:
     }
     temp_f1 = M2C_MEMBER(arg0, f32 *, 0x524);
     if ((M2C_MEMBER(params, f32 *, 0x14) <= temp_f1) && (temp_f1 < M2C_MEMBER(params, f32 *, 0x18))) {
-        var_f0 = D_00536694;
-        goto store_speed;
+        M2C_MEMBER(arg0, f32 *, 0x534) = D_00536694;
     } else if (M2C_MEMBER(params, f32 *, 0x18) < temp_f1) {
         if (M2C_MEMBER(arg0, s8 *, 0xA4C) != 0) {
-            var_f0_2 = 1.0f;
-            if (M2C_MEMBER(arg0, s32 *, 0xA48) != 1) {
-                var_f0_2 = 1.4f;
-            }
-            M2C_MEMBER(arg0, f32 *, 0x534) = var_f0_2;
+            M2C_MEMBER(arg0, f32 *, 0x534) = M2C_MEMBER(arg0, s32 *, 0xA48) == 1 ? 1.0f : 1.4f;
             M2C_MEMBER(arg0, s8 *, 0x56A) = 0;
         } else {
-            var_f0 = 1.1f;
-            __asm__("" : : "f"(var_f0));
             M2C_MEMBER(arg0, s8 *, 0x56A) = 1;
-store_speed:
-            M2C_MEMBER(arg0, f32 *, 0x534) = var_f0;
+            M2C_MEMBER(arg0, f32 *, 0x534) = 1.1f;
         }
     }
     if ((M2C_MEMBER(arg0, s8 *, 0x10C0) == 0) && (M2C_MEMBER(params, f32 *, 0x18) <= temp_f1)) {

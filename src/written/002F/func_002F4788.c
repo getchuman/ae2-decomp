@@ -2,39 +2,35 @@
 #include "m2c_macros.h"
 #include "mmi.h"
 
-s128 func_002F4788(s32 arg0, s32 arg1, s32 arg2) {
-    s128 result;
-    s128 red;
-    s128 gray;
-    s128 yellow;
+/* Red for much, yellow for some, gray for little. */
+#define RETURN_COLOR(field)          \
+    {                                \
+        s32 value = field;           \
+                                     \
+        if (value < 6) return gray;  \
+        if (value < 8) return yellow;\
+        return red;                  \
+    }
 
-    s32 value;
-    void *record;
-    yellow = vec_set(255.0f, 255.0f, 0.0f, 128.0f);
-    gray = vec_set(64.0f, 64.0f, 64.0f, 128.0f);
-    red = vec_set(255.0f, 64.0f, 64.0f, 128.0f);
-    /* Matching device: keep red in a1 and gray in a3 for the shared return paths. */
-    __asm__ volatile("" : : "r"(red));
-    record = (void *)(arg0 + 0x990);
+s128 func_002F4788(s32 arg0, s32 arg1, s32 arg2) {
+    s128 yellow = vec_set(255.0f, 255.0f, 0.0f, 128.0f);
+    s128 gray = vec_set(64.0f, 64.0f, 64.0f, 128.0f);
+    s128 red = vec_set(255.0f, 64.0f, 64.0f, 128.0f);
+    s32 record = arg0 + 0x990;
+
     if (arg2 != 0) {
-        record = (void *)(arg0 + 0xAC0);
+        record = arg0 + 0xAC0;
         if (M2C_FIELD(record, s32 *, 0xE4) < 0) return yellow;
     }
-    result = yellow;
     switch (arg1) {
-    case 0: value = M2C_FIELD(record, s32 *, 0xEC); break;
-    case 1: value = M2C_FIELD(record, s32 *, 0xF0); break;
-    case 2: value = M2C_FIELD(record, s32 *, 0xF4); break;
-    case 3: value = M2C_FIELD(record, s32 *, 0xF8); break;
-    case 4: value = M2C_FIELD(record, s32 *, 0xFC); break;
-    case 5: value = M2C_FIELD(record, s32 *, 0x10C); break;
-    case 6: value = M2C_FIELD(record, s32 *, 0x100); break;
-    case 7: value = M2C_FIELD(record, s32 *, 0x104); break;
-    default: goto finish;
+    case 0: RETURN_COLOR(M2C_FIELD(record, s32 *, 0xEC))
+    case 1: RETURN_COLOR(M2C_FIELD(record, s32 *, 0xF0))
+    case 2: RETURN_COLOR(M2C_FIELD(record, s32 *, 0xF4))
+    case 3: RETURN_COLOR(M2C_FIELD(record, s32 *, 0xF8))
+    case 4: RETURN_COLOR(M2C_FIELD(record, s32 *, 0xFC))
+    case 5: RETURN_COLOR(M2C_FIELD(record, s32 *, 0x10C))
+    case 6: RETURN_COLOR(M2C_FIELD(record, s32 *, 0x100))
+    case 7: RETURN_COLOR(M2C_FIELD(record, s32 *, 0x104))
     }
-    if (value < 6) return gray;
-    if (value < 8) return yellow;
-    return red;
-finish:
-    return result;
+    return yellow;
 }

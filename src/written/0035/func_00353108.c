@@ -12,13 +12,11 @@ u64 func_0034BF18(s32);
 u64 func_0034BF38(s32);
 u64 func_0034BF58(s32);
 
-static inline u64 texture(u64 bits) {
-    /* Matching device: keep the masks in temporary registers inside the loop. */
-    register u64 mask __asm__("$3") = 0x1FFFFFFFFFFFFFFFULL;
-    register u64 high __asm__("$4") = 0x8000000000000000ULL;
-    bits &= mask;
-    return bits | high;
-}
+/* The register TEX0 of the GS */
+typedef struct {
+    u64 low : 61;
+    u64 load : 3;
+} Tex0;
 
 void func_00353108(Queue *queue) {
     s32 i;
@@ -40,13 +38,16 @@ void func_00353108(Queue *queue) {
         s32 id = queue->ids[i];
         if (id < 0) continue;
         if (id < 4096) {
-            /* Matching device: load the A+D register code into v0 per packet. */
-            register s32 ad __asm__("$2") = 14;
             packet->q[0].q = 0x60000007;
             packet->q[0].w[3] = 0x50000007;
             packet->q[1].d[0] = 0x1000000000008006ULL;
-            packet->q[1].d[1] = ad;
-            packet->q[2].d[0] = texture(func_0034BEB8(id));
+            packet->q[1].d[1] = 14;
+            {
+                u64 bits = func_0034BEB8(id);
+
+                ((Tex0 *) &bits)->load = 4;
+                packet->q[2].d[0] = bits;
+            }
             packet->q[2].d[1] = 6;
             packet->q[3].d[0] = func_0034BED8(id);
             packet->q[3].d[1] = 0x47;
@@ -61,12 +62,11 @@ void func_00353108(Queue *queue) {
         }
     }
     if (queue->count > 0) {
-        /* Matching device: reuse s0 for the final packet. */
-        register Quad *p __asm__("$16") = func_001C87E8(0x13);
-        p[0].d[0] = 0x1000000000008001ULL;
-        p[0].d[1] = 0xE;
-        p[1].d[0] = 0x4000000001300000ULL;
-        p[1].d[1] = 6;
-        func_001C8658(p + 2, 1);
+        packet = (Packet *) func_001C87E8(0x13);
+        packet->q[0].d[0] = 0x1000000000008001ULL;
+        packet->q[0].d[1] = 0xE;
+        packet->q[1].d[0] = 0x4000000001300000ULL;
+        packet->q[1].d[1] = 6;
+        func_001C8658(&packet->q[2], 1);
     }
 }

@@ -1,66 +1,63 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
-#include "matrix_scale_from_float.h"
+#include "matrix_stack.h"
 #include "globals/D_005DF420.h"
 
-void func_0028FF80(s32 arg0, s32 arg1) {
-    s128 offset;
-    /* Named registers preserve the allocation around the VU0 operations. */
-    register s128 direction __asm__("$3");
-    s128 factors;
-    s128 position;
-    s32 index;
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0xA];
     s8 kind;
+    u8 unkB[4];
+    s8 mode;
+    u8 unk10[0x10];
+    s128 pos, from, speed;
+    u8 unk50[0x20];
+    f32 turn;
+    u8 unk74[4];
+    s32 timer;
+    s32 index;
+} Item;
 
-    position = M2C_MEMBER(arg0, s128 *, 0x20);
+/* The matrix of an item: it trembles in mode 1, and in mode 2 it is stretched along its way. */
+void func_0028FF80(Item *item, Matrix *out) {
+    s128 pos = item->pos;
+
     matrix_push();
     matrix_identity();
-    if (M2C_MEMBER(arg0, s8 *, 0xF) == 1) {
-        register f32 timer __asm__("$f4") = (f32) M2C_MEMBER(arg0, s32 *, 0x78);
-        timer = ((1.0f - (timer * 0.016666666f)) * 1.4999999f) + 0.1f;
-        position = vec_add(position, vec_scale(vec_random_box(), timer));
+    if (item->mode == 1) {
+        f32 size = item->timer * 0.016666666f;
+
+        size = (1.0f - size) * 1.4999999f + 0.1f;
+        pos = vec_add(pos, vec_scale(vec_random_box(), size));
     }
-    matrix_translate(position);
-    matrix_rotate_y(M2C_MEMBER(arg0, f32 *, 0x70));
-    if (M2C_MEMBER(arg0, s8 *, 0xF) == 2) {
-        direction = vec_sub(position, M2C_MEMBER(arg0, s128 *, 0x30));
-        {
-            register f32 length __asm__("$f1") = vec_x(vec_length(M2C_MEMBER(arg0, s128 *, 0x40)));
-            register f32 ratio __asm__("$f2") = length * 0.16666668f;
-            register f32 add __asm__("$f1") = 0.4f;
-            f32 size = ((1.0f - ratio) * 1.5f) + add;
-            matrix_scale_from_float(size);
-        }
-        if (vec_x(vec_length(direction)) != 0.0f) {
-            offset = vec_only_y(2.9999998f);
-            matrix_translate(offset);
-            offset = vec_normalize(direction);
-            matrix_align(offset);
+    matrix_translate(pos);
+    matrix_rotate_y(item->turn);
+    if (item->mode == 2) {
+        s128 way = vec_sub(pos, item->from);
+        f32 size = vec_x(vec_length(item->speed)) * 0.16666668f;
+
+        size = (1.0f - size) * 1.5f + 0.4f;
+        matrix_scale(size);
+        if (vec_x(vec_length(way)) != 0.0f) {
+            matrix_translate(vec_only_y(2.9999998f));
+            matrix_align(vec_normalize(way));
             matrix_rotate_x(-1.5707963f);
-            offset = vec_only_y(-2.9999998f);
-            matrix_translate(offset);
+            matrix_translate(vec_only_y(-2.9999998f));
         }
     }
-    kind = M2C_MEMBER(arg0, s8 *, 0xA);
-    if (kind < 3) {
+    if (item->kind < 3) {
         matrix_scale(D_005DF420.unk4 + 10.0f);
-        index = M2C_MEMBER(arg0, s32 *, 0x7C);
-        if (D_005DF420.unkC[index] > 0) {
-            factors = D_005DF420.unk20[index];
-            {
-                register s32 z __asm__("$4") = low_word(factors);
-                register s128 high __asm__("$2") = pcpyud(factors, factors);
-                factors = pcpyld(prot3w(pextlw(z, high)), factors);
-            }
-            matrix_scale_vec(factors);
+        if (D_005DF420.unkC[item->index] > 0) {
+            s128 factors = D_005DF420.unk20[item->index];
+
+            matrix_scale_vec(vec_with_z(factors, low_float(factors)));
         }
-    } else if (kind == 0xA) {
+    } else if (item->kind == 0xA) {
         matrix_scale(0.85f);
     } else {
         matrix_scale(0.6f);
     }
-    mat_copy((void *)arg1, matrix_top());
+    mat_copy(out, matrix_top());
     matrix_pop();
 }

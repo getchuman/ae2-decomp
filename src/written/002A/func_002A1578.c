@@ -1,20 +1,53 @@
 #include "common.h"
-#include "m2c_macros.h"
-#include "mmi.h"
-
 #include "float_minmax.h"
-#include "vu0.h"
+#include "mmi.h"
 #include "script_stack.h"
+#include "vu0.h"
+
+/* The names are guesses. */
+typedef struct {
+    u8 unk0[0x510];
+    s32 action, unk514, unk518;
+    u8 unk51C[8];
+    f32 frame;
+    u8 unk528[4];
+    f32 frames;
+    u8 unk530[4];
+    f32 unk534;
+    u8 unk538[2];
+    s8 unk53A;
+    u8 unk53B[0x255];
+    s128 matrix[4];
+    void *rope;
+    u8 unk7D4[0xCC];
+    s128 place;
+    u8 unk8B0[0x40];
+    VecUnion unk8F0;
+    u8 unk900[0xA0];
+    VecUnion unk9A0;
+    u8 unk9B0[0x28];
+    s8 at_end;
+    u8 unk9D9[0xB];
+    s32 unk9E4;
+    f32 length, along, speed;
+    u8 unk9F4[4];
+    f32 turn, turning, slide;
+    u8 unkA04[0x5DC];
+    f32 sway;
+} Player;
+typedef struct {
+    f32 x, unk4, y, unkC;
+} Stick;
+
 s32 func_001B79C0(s32);
-s32 func_001D3CE0(s128, s128, s32, s32, s32, u64);
-void func_0029B688(s32, s128, f32);
-void func_0029BC90(s32, s32, f32, s32);
+s32 func_001D3CE0(s128, s128, s128 *, s128 *, s32, u64);
+void func_0029B688(Player *, s128, f32);
+void func_0029BC90(Player *, s32, f32, s32);
 s32 func_002A11F0(s32, s32, f32, f32, f32, f32);
 
 extern s32 D_003E01C4[];
-typedef struct { f32 f0; u8 p0[0x4]; f32 f8; u8 p1[0x4]; } T004D5330;
-extern T004D5330 D_004D5330;
-extern M2C_UNK D_004D54A8[];
+extern Stick D_004D5330;
+extern f32 D_004D54A8[];
 extern f32 D_00535940;
 
 static inline s128 script_float(f32 value) {
@@ -25,263 +58,114 @@ static inline s128 script_float(f32 value) {
     return r;
 }
 
-void func_002A1578(s32 arg0) {
-    u8 sp[0x80];
-    VecUnion lower;
-    VecUnion upper;
-    s8 *offsets;
-    f32 temp_f0;
-    f32 frame;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f1;
-    f32 temp_f20;
-    f32 step;
-    f32 temp_f21;
-    f32 limit;
-    f32 temp_f23;
-    f32 temp_f2;
-    /* Matching devices: keep the two zero values separate and hold the
-       shifted object address across all five probes. The memory barrier
-       preserves the order of the two component stores before normalization. */
-    register f32 zero2 __asm__("$f21");
-    register f32 z __asm__("$f0");
-    register f32 fade __asm__("$f12");
-    s128 start;
-    s128 temp_a2_2;
-    s128 temp_a2_4;
-    s128 fraction;
-    s128 temp_v0_2;
-    s128 temp_v0_4;
-    s128 temp_v0_7;
-    s32 *results;
-    s32 matrix;
-    s32 temp_v0_3;
-    s32 mode;
-    s32 remaining;
-    s32 var_s1;
-    s8 var_v0;
-    void *temp_a0_2;
-    void *dst;
-    register u64 shiftedObject __asm__("$22");
-    s32 second;
-    void *temp_a3;
+static inline void rope_message_14(s32 who, s128 a, s32 b) {
+    script_begin();
+    script_push(a);
+    script_push(script_int(b));
+    SCRIPT_RECEIVER(who)(who, 14, (s128) 0);
+    script_end();
+}
 
+static inline void rope_message_15(s32 who, s128 along, f32 turn) {
+    script_begin();
+    script_push(along);
+    script_push(script_float(turn));
+    SCRIPT_RECEIVER(who)(who, 15, (s128) 0);
+    script_end();
+}
+
+/* Moves the player along a rope and around it, following the stick. */
+void func_002A1578(Player *p) {
+    VecUnion at, normal;
+    s32 hits[5];
+    s128 m[4];
+    VecUnion lower, upper;
     f32 zero = 0.0f;
-    var_s1 = arg0 + 0x790;
-    temp_a3 = M2C_MEMBER(arg0, void **, 0x7D0);
-    script_begin();
-    script_push(0);
-    script_push(script_int((s32) (sp + 0x40)));
-    temp_a2_2 = (s128) 0;
-    limit = 1.0f - (13.487498f / M2C_MEMBER(arg0, f32 *, 0x9E8));
-    SCRIPT_RECEIVER(temp_a3)(temp_a3, 0xE, temp_a2_2);
-    script_end();
-    dst = (void *)var_s1;
-    mat_copy(dst, (sp + 0x40));
-    offsets = (void *)D_004D54A8;
-    temp_f20 = 4.9999996f;
-    shiftedObject = (u64)arg0 << 32;
-    second = (s32)sp + 0x10;
-    M2C_MEMBER(arg0, VecUnion *, 0x8A0).v = M2C_MEMBER(sp, s128 *, 0x70);
-    temp_f23 = -2.9999998f;
-    matrix = arg0 + 0x790;
-    temp_f21 = 16.249999f;
-    results = (s32 *)(sp + 0x20);
-    remaining = 4;
-    do {
-        lower.v = vec_unit_w();
-        lower.f[1] = temp_f20;
-        lower.f[2] = temp_f23;
-        lower.f[0] = M2C_MEMBER(offsets, f32 *, 0) * temp_f20;
-        temp_v0_2 = lower.v;
-        upper.v = temp_v0_2;
-        upper.f[1] = temp_f21;
-        start = mat_apply((void *)var_s1, temp_v0_2);
-        __asm__("" : "+r"(shiftedObject));
-        var_s1 = matrix;
-        M2C_MEMBER(results, s32 *, 0) = func_001D3CE0(start, mat_apply((void *)matrix, upper.v), (s32) sp, second, 7, shiftedObject >> 32);
-        remaining -= 1;
-        results = (s32 *)((s8 *)results + 4);
-        offsets = (s8 *)((s8 *)offsets + 4);
-    } while (remaining >= 0);
-    if (0.2f < float_abs(D_004D5330.f8)) {
-        goto block_4;
-    }
-    goto block_25;
-block_4:
-    temp_f2 = M2C_MEMBER(arg0, f32 *, 0x9F0);
-    zero2 = 0.0f;
-    __asm__("" : "+f"(zero2));
-    step = temp_f2 * -D_004D5330.f8;
-    if (step > zero2) {
-        goto block_7;
-    }
-    goto block_19;
-block_7:
-    if (M2C_MEMBER(arg0, s32 *, 0x510) == 0x6C) {
-        goto block_10;
-    }
-    func_0029BC90(arg0, 0x6C, 0.5f, 8);
-block_10:
-    M2C_MEMBER(arg0, f32 *, 0x534) = (f32) (D_00535940 + 0.8f);
-    frame = M2C_MEMBER(arg0, f32 *, 0x524);
-    if (!(frame < 16.5f)) {
-        goto block_12;
-    }
-    step = step * ((frame / M2C_MEMBER(arg0, f32 *, 0x52C)) * 3.0f);
-    goto block_13;
-block_12:
-    step = zero2;
-block_13:
-    if (M2C_MEMBER(sp, s32 *, 0x24) != 0) {
-        goto block_27;
-    }
-    if (M2C_MEMBER(sp, s32 *, 0x28) != 0) {
-        goto block_27;
-    }
-    if (M2C_MEMBER(sp, s32 *, 0x2C) != 0) {
-        goto block_27;
-    }
-    M2C_MEMBER(arg0, f32 *, 0xA00) = 0.0f;
-    M2C_MEMBER(arg0, f32 *, 0x9EC) = (f32) (M2C_MEMBER(arg0, f32 *, 0x9EC) + step);
-    if (M2C_MEMBER(arg0, s8 *, 0x53A) == 0) {
-        goto block_27;
-    }
-    M2C_MEMBER(arg0, s8 *, 0x53A) = 0;
-    func_001B79C0(0xD1);
-    goto block_27;
-block_19:
-    temp_f0 = float_clamp(M2C_MEMBER(arg0, f32 *, 0xA00) + (step * 0.1f), -temp_f2, zero2);
-    M2C_MEMBER(arg0, f32 *, 0xA00) = temp_f0;
-    M2C_MEMBER(arg0, f32 *, 0x9EC) = (f32) (M2C_MEMBER(arg0, f32 *, 0x9EC) + temp_f0);
-    func_0029BC90(arg0, 0x6D, 0.5f, 0xC);
-    if (M2C_MEMBER(arg0, s8 *, 0x53A) == 0) {
-        if (!(M2C_MEMBER(arg0, f32 *, 0x9EC) <= zero)) {
-            goto block_29;
-        }
-        temp_v0_3 = M2C_MEMBER(arg0, s32 *, 0x9E4) + 1;
-        M2C_MEMBER(arg0, s32 *, 0x9E4) = temp_v0_3;
-        if (temp_v0_3 < 0xB) {
-            goto block_28;
-        }
-        func_001B79C0(0xB0);
-        fade = 0.0f;
-        mode = 2;
-        goto block_44;
-    }
-    if (M2C_MEMBER(arg0, s32 *, 0x518) < 6) {
-        if (!(M2C_MEMBER(arg0, f32 *, 0x9EC) <= zero)) {
-            goto block_29;
-        }
-        temp_v0_3 = M2C_MEMBER(arg0, s32 *, 0x9E4) + 1;
-        M2C_MEMBER(arg0, s32 *, 0x9E4) = temp_v0_3;
-        if (temp_v0_3 < 0xB) {
-            goto block_28;
-        }
-        func_001B79C0(0xB0);
-        fade = 0.0f;
-        mode = 2;
-        goto block_44;
-    }
-    M2C_MEMBER(arg0, s8 *, 0x53A) = 0;
-    func_001B79C0(0xD1);
+    f32 most, step;
+    s32 i;
 
-    if (!(M2C_MEMBER(arg0, f32 *, 0x9EC) <= zero)) {
-        goto block_29;
+    most = 1.0f - 13.487498f / p->length;
+    rope_message_14((s32) p->rope, 0, (s32) m);
+    mat_copy(p->matrix, m);
+    p->place = m[3];
+    for (i = 0; i < 5; i++) {
+        u64 who;
+
+        lower.v = vec_unit_w();
+        lower.f[0] = D_004D54A8[i] * 4.9999996f;
+        lower.f[1] = 4.9999996f;
+        lower.f[2] = -2.9999998f;
+        upper.v = lower.v;
+        upper.f[1] = 16.249999f;
+        who = (u32) p;
+        hits[i] = func_001D3CE0(mat_apply(p->matrix, lower.v), mat_apply(p->matrix, upper.v), &at.v, &normal.v, 7, who);
     }
-    temp_v0_3 = M2C_MEMBER(arg0, s32 *, 0x9E4) + 1;
-    M2C_MEMBER(arg0, s32 *, 0x9E4) = temp_v0_3;
-    if (temp_v0_3 < 0xB) {
-        goto block_28;
+    if (0.2f < float_abs(D_004D5330.y)) {
+        step = p->speed * -D_004D5330.y;
+        if (step > 0.0f) {
+            if (p->action != 0x6C) {
+                func_0029BC90(p, 0x6C, 0.5f, 8);
+            }
+            p->unk534 = D_00535940 + 0.8f;
+            if (p->frame < 16.5f) {
+                step *= p->frame / p->frames * 3.0f;
+            } else {
+                step = 0.0f;
+            }
+            if (hits[1] == 0 && hits[2] == 0 && hits[3] == 0) {
+                p->slide = 0.0f;
+                p->along += step;
+                if (p->unk53A != 0) {
+                    p->unk53A = 0;
+                    func_001B79C0(0xD1);
+                }
+            }
+            p->unk9E4 = 0;
+        } else {
+            p->slide = float_clamp(p->slide + step * 0.1f, -p->speed, 0.0f);
+            p->along += p->slide;
+            func_0029BC90(p, 0x6D, 0.5f, 12);
+            if (p->unk53A != 0 && p->unk518 >= 6) {
+                p->unk53A = 0;
+                func_001B79C0(0xD1);
+            }
+            if (p->along <= zero) {
+                if (++p->unk9E4 >= 11) {
+                    func_001B79C0(0xB0);
+                    func_002A11F0(2, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+                    return;
+                }
+            }
+        }
+    } else {
+        if (p->action != 0x6B) {
+            func_0029BC90(p, 0x6B, 0.5f, 8);
+        }
+        p->unk9E4 = 0;
     }
-    func_001B79C0(0xB0);
-    fade = 0.0f;
-    mode = 2;
-    goto block_44;
-block_25:
-    if (M2C_MEMBER(arg0, s32 *, 0x510) == 0x6B) {
-        goto block_27;
+    if (0.9f < float_abs(D_004D5330.x)) {
+        if ((D_004D5330.x > 0.0f && hits[0] == 0) || (D_004D5330.x < 0.0f && hits[4] == 0)) {
+            p->turn += p->turning * D_004D5330.x;
+        }
     }
-    func_0029BC90(arg0, 0x6B, 0.5f, 8);
-block_27:
-    M2C_MEMBER(arg0, s32 *, 0x9E4) = 0;
-block_28:
-block_29:
-    if (!(0.9f < float_abs(D_004D5330.f0))) {
-        goto block_35;
+    p->turn = float_mod(p->turn + 1.0f, 1.0f);
+    p->along = float_clamp(p->along, zero, most);
+    if (p->along > zero && p->along < most && D_004D5330.y != 0.0f) {
+        p->sway += D_004D5330.y * 0.01f;
+        p->sway = float_clamp(p->sway, -1.0f, 1.0f);
+    } else {
+        p->sway *= 0.95f;
     }
-    if (!(D_004D5330.f0 > 0.0f)) {
-        goto block_32;
+    p->at_end = p->along == most;
+    p->unk9A0.v = 0;
+    p->unk8F0.v = 0;
+    if (D_003E01C4[0] & 0xA00) {
+        func_001B79C0(0xB0);
+        func_002A11F0(0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+        return;
     }
-    if (M2C_MEMBER(sp, s32 *, 0x20) == 0) {
-        goto block_34;
-    }
-block_32:
-    if (!(D_004D5330.f0 < 0.0f)) {
-        goto block_35;
-    }
-    if (M2C_MEMBER(sp, s32 *, 0x30) != 0) {
-        goto block_35;
-    }
-block_34:
-    M2C_MEMBER(arg0, f32 *, 0x9F8) = (f32) (M2C_MEMBER(arg0, f32 *, 0x9F8) + (M2C_MEMBER(arg0, f32 *, 0x9FC) * D_004D5330.f0));
-block_35:
-    z = M2C_MEMBER(arg0, f32 *, 0x9F8) + 1.0f;
-    M2C_MEMBER(arg0, f32 *, 0x9F8) = float_mod(z, 1.0f);
-    temp_f0_3 = float_clamp(M2C_MEMBER(arg0, f32 *, 0x9EC), zero, limit);
-    M2C_MEMBER(arg0, f32 *, 0x9EC) = temp_f0_3;
-    if (!(temp_f0_3 > zero)) {
-        goto block_39;
-    }
-    if (!(temp_f0_3 < limit)) {
-        goto block_39;
-    }
-    if (D_004D5330.f8 == 0.0f) {
-        goto block_39;
-    }
-    temp_f1 = M2C_MEMBER(arg0, f32 *, 0xFE0) + (D_004D5330.f8 * 0.01f);
-    M2C_MEMBER(arg0, f32 *, 0xFE0) = temp_f1;
-    M2C_MEMBER(arg0, f32 *, 0xFE0) = float_clamp(temp_f1, -1.0f, 1.0f);
-    goto block_40;
-block_39:
-    M2C_MEMBER(arg0, f32 *, 0xFE0) = (f32) (M2C_MEMBER(arg0, f32 *, 0xFE0) * 0.95f);
-block_40:
-    temp_f0_4 = M2C_MEMBER(arg0, f32 *, 0x9EC);
-    var_v0 = 1;
-    if (temp_f0_4 == limit) {
-        goto block_42;
-    }
-    var_v0 = 0;
-block_42:
-    M2C_MEMBER(arg0, s8 *, 0x9D8) = var_v0;
-    temp_v0_4 = (s128) 0;
-    M2C_MEMBER(arg0, VecUnion *, 0x9A0).v = temp_v0_4;
-    M2C_MEMBER(arg0, VecUnion *, 0x8F0).v = temp_v0_4;
-    if (!(D_003E01C4[0] & 0xA00)) {
-        goto block_46;
-    }
-    func_001B79C0(0xB0);
-    fade = 0.0f;
-    mode = 0;
-block_44:
-    func_002A11F0(mode, 0, fade, fade, fade, fade);
-    return;
-block_46:
-    fraction = script_float(temp_f0_4);
-    temp_a0_2 = M2C_MEMBER(arg0, void **, 0x7D0);
-    script_begin();
-    script_push(fraction);
-    script_push(script_float(M2C_MEMBER(arg0, f32 *, 0x9F8)));
-    temp_a2_4 = (s128) 0;
-    SCRIPT_RECEIVER(temp_a0_2)(temp_a0_2, 0xF, temp_a2_4);
-    script_end();
-    temp_v0_7 = mat_apply((void *)matrix, vec_axis_z());
-    upper.v = temp_v0_7;
-    z = 0.0f;
-    upper.f[1] = z;
-    __asm__ volatile("" ::: "memory");
-    upper.f[3] = z;
-    func_0029B688(arg0, vec_normalize(upper.v), 1.5707961f);
-    return;
+    rope_message_15((s32) p->rope, script_float(p->along), p->turn);
+    upper.v = mat_apply(p->matrix, vec_axis_z());
+    upper.f[1] = upper.f[3] = 0.0f;
+    func_0029B688(p, vec_normalize(upper.v), 1.5707961f);
 }

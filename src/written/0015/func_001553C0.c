@@ -1,10 +1,31 @@
 #include "common.h"
-#include "m2c_macros.h"
-#include "mmi.h"
-
 #include "vu0.h"
-#include "packed_move.h"
-#include "scale_factor_a0.h"
+
+/* The names are guesses. */
+typedef struct {
+    s32 id;
+    u32 step;
+    s32 ticks;
+} Scene; /* func_0017CA68 starts the scene with the given number */
+typedef struct {
+    s32 actor;
+    Scene scene;
+    u8 unk10[0x34];
+    f32 speed;
+    u8 unk48[0x394];
+    s32 unk3DC;
+    u8 unk3E0[4];
+    s32 sound;
+    u8 unk3E8[0x50];
+    s32 partner;
+    u8 unk43C[0x14];
+    s32 unk450;
+} Work;
+typedef struct {
+    s32 actor;
+    u8 unk4[0x414];
+    s32 unk418;
+} Partner;
 
 void func_00137AE0(s32, s32);
 s32 func_00137DE8(s32);
@@ -25,95 +46,71 @@ s128 func_0028A338(void);
 f32 func_0028A348(void);
 s128 func_0017C3B0(s128, s128);
 
-/* Matching device: register bindings preserve argument setup around pick.
- * The game passes the selected ID through two packed registers before extracting the low word. */
-static inline s32 pick(s32 no, u64 first) {
-    u64 id = (u32) (no == 0);
-    register s128 arg __asm__("$5");
-    register s128 value __asm__("$8");
-    id += first;
-    arg = id;
-    packed_move(value, arg);
-    return (s32)(s64)value;
-}
+/* A scene with two actors, step by step: both turn to the point func_0028A338, the first one goes near it, and 180 ticks
+   after func_0028A348 has come down to 0 the next scene starts. */
+void func_001553C0(s32 arg0, Work *work) {
+    s128 motion; /* a number in a 128-bit variable, like the values of the script language */
+    s32 actor = work->actor;
+    Partner *partner = (Partner *) func_001DA910(work->partner, 0);
 
-void func_001553C0(s32 arg0, s32 arg1) {
-    s32 who = M2C_FIELD(arg1, s32 *, 0);
-    s32 boss = func_001DA910(M2C_FIELD(arg1, s32 *, 0x438), 0);
-
-    switch (M2C_FIELD(arg1, u32 *, 8)) {
+    switch (work->scene.step) {
     case 0:
-        func_00156708(arg1, 0x2B, 1, 0xA);
-        func_0013D2D8(who);
-        func_0013D2D8(M2C_FIELD(boss, s32 *, 0));
-        M2C_FIELD(arg1, s32 *, 8)++;
+        func_00156708((s32) work, 0x2B, 1, 10);
+        func_0013D2D8(actor);
+        func_0013D2D8(partner->actor);
+        work->scene.step++;
         break;
     case 1:
-        func_001397C8(who, func_0028A338(), 8.0f);
-        func_001397C8(M2C_FIELD(boss, s32 *, 0), func_0028A338(), 8.0f);
-        if (func_00137DE8(who) == 0) {
-            {
-                register s32 a0 __asm__("$4");
-                register s32 a2 __asm__("$6");
-                s32 id;
-                a0 = arg1;
-                a2 = 1;
-                id = pick(M2C_FIELD(arg1, s32 *, 0x450), 6);
-                func_00156708(a0, id, a2, 0xA);
-            }
-            M2C_FIELD(arg1, s32 *, 8)++;
+        func_001397C8(actor, func_0028A338(), 8.0f);
+        func_001397C8(partner->actor, func_0028A338(), 8.0f);
+        if (func_00137DE8(actor) == 0) {
+            motion = work->unk450 != 0 ? 6 : 7;
+            func_00156708((s32) work, (s32) motion, 1, 10);
+            work->scene.step++;
         }
         break;
     case 2: {
-        s128 dir = func_0017C3B0(func_0028A338(), func_001383B8(who));
-        s128 to = vec_add(func_0028A338(), scale_factor_a0(dir, 20.0f));
+        s128 dir = func_0017C3B0(func_0028A338(), func_001383B8(actor));
+        s128 to = vec_add(func_0028A338(), vec_scale(dir, 20.0f));
 
-        func_001397C8(who, to, 4.0f);
-        if (func_00137DE8(who) == 0) {
-            func_001398A8(who, to, M2C_FIELD(arg1, f32 *, 0x44), 0);
-            {
-                register s32 a2 __asm__("$6");
-                register s32 a3 __asm__("$7");
-                s32 id;
-                s32 no = M2C_FIELD(arg1, s32 *, 0x450);
-                a2 = -1;
-                a3 = 0;
-                id = pick(no, 8);
-                func_00156708(arg1, id, a2, a3);
-            }
-            func_00137AE0(who, M2C_FIELD(arg1, s32 *, 0x3DC));
-            func_00158BA8(boss);
-            M2C_FIELD(arg1, s32 *, 8)++;
+        func_001397C8(actor, to, 4.0f);
+        if (func_00137DE8(actor) == 0) {
+            func_001398A8(actor, to, work->speed, 0);
+            motion = work->unk450 != 0 ? 8 : 9;
+            func_00156708((s32) work, (s32) motion, -1, 0);
+            func_00137AE0(actor, work->unk3DC);
+            func_00158BA8((s32) partner);
+            work->scene.step++;
         }
         break;
     }
     case 3:
-        if (func_00137E30(who, 0xC) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x3E4));
+        if (func_00137E30(actor, 12) != 0) {
+            func_001B79C0(work->sound);
         }
-        if (func_00137E30(who, 0x32) != 0) {
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x3E4));
+        if (func_00137E30(actor, 50) != 0) {
+            func_001B79C0(work->sound);
         }
-        if (func_00139998(who) == 0) {
-            func_00156708(arg1, 0x2C, -1, 0xA);
-            func_001B79C0(M2C_FIELD(arg1, s32 *, 0x3E4));
-            M2C_FIELD(boss, s32 *, 0x418) = 0;
-            M2C_FIELD(arg1, s32 *, 8)++;
+        if (func_00139998(actor) == 0) {
+            func_00156708((s32) work, 0x2C, -1, 10);
+            func_001B79C0(work->sound);
+            partner->unk418 = 0;
+            work->scene.step++;
         }
         break;
     case 4:
-        func_00139740(who, func_0028A338());
-        func_00139740(M2C_FIELD(boss, s32 *, 0), func_0028A338());
+        func_00139740(actor, func_0028A338());
+        func_00139740(partner->actor, func_0028A338());
         if (func_0028A348() <= 0.0f) {
-            M2C_FIELD(arg1, s32 *, 0xC) = 0xB4;
-            M2C_FIELD(arg1, s32 *, 8)++;
+            work->scene.ticks = 180;
+            work->scene.step++;
         }
         break;
     case 5:
-        if (--M2C_FIELD(arg1, s32 *, 0xC) <= 0) {
-            M2C_FIELD(boss, s32 *, 0x418) = 1;
-            func_00158C10(boss);
-            func_0017CA68(arg1 + 4, 1);
+        if (--work->scene.ticks <= 0) {
+            partner->unk418 = 1;
+            func_00158C10((s32) partner);
+            func_0017CA68((s32) &work->scene, 1);
         }
         break;
     }

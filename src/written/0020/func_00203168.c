@@ -43,10 +43,9 @@ Bounds *func_00203168(List *list, Bounds *a, Bounds *b)
     func_00201818(result);
     second = b->bottom;
     first = a->bottom;
-    /* Matching device: keep the return pointer live across both stores. */
     out = result;
-    __asm__("" : : "r"(out));
-    __asm__("" : "+r"(out));
+    /* Matching device: the result goes to v0 in front of the two stores. */
+    __asm__ volatile("" : "+r"(out));
     result->bottom = float_max(second, first);
     result->top = float_min(b->top, a->top);
     return out;

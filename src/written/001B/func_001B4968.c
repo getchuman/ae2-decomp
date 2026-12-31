@@ -28,8 +28,7 @@ void func_00353398(s32);
 
 extern s64 D_003E01C0[];
 extern u8 D_003E0570[];
-typedef struct { s32 f0, f4, f8, fC; } Pair;
-extern Pair D_004FAF70[];
+extern s32 D_004FAF70[][4]; /* text numbers, one row for each kind */
 extern s128 D_004FB330;
 extern s128 D_004FB340;
 extern s32 D_0053643C;
@@ -40,12 +39,6 @@ extern T0053EE00 D_0053EE00;
 void func_001B4968(void) {
     s32 temp_a0;
     s32 temp_a0_2;
-    /* Matching device. Keep the address calculations for the two lookups
-       separate so the second pointer survives the first call. */
-    register Pair *base __asm__("$17");
-    u32 offset;
-    Pair *first;
-    Pair *second;
     s32 index;
     s32 temp_v0;
     Sprite *sprite;
@@ -82,14 +75,8 @@ void func_001B4968(void) {
     }
     if (D_0053EE00.f0 == D_0053EE00.f1C) {
         index = D_0053EE00.f54;
-        offset = index * 0x10;
-        base = D_004FAF70;
-        first = (Pair *)(offset + (u32)base);
-        __asm__("" : "+r"(base));
-        second = (Pair *)(offset + (u32)base);
-        __asm__("" : "+r"(first), "+r"(second));
-        func_0018F5F0(D_00536440, func_001A41B0(first->f0), 3);
-        func_0018F720(D_00536440, func_001A41B0(second->f8), 1.0f);
+        func_0018F5F0(D_00536440, func_001A41B0(D_004FAF70[index][0]), 3);
+        func_0018F720(D_00536440, func_001A41B0(D_004FAF70[index][2]), 1.0f);
         func_001B2C78(index, 0);
         func_001C6EF0(D_0053EE00.f58);
     }
@@ -118,5 +105,5 @@ void func_001B4968(void) {
             return;
         }
     }
-    D_0053EE00.f0 = (s32) (D_0053EE00.f0 + 1);
+    D_0053EE00.f0++;
 }

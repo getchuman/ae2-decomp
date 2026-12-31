@@ -20,12 +20,9 @@ extern f32 D_00535940;
 void func_0029EE40(s32 item) {
     VecUnion direction;
     f32 phase;
-
-    s128 zero;
-
+    s128 zero = 0;
     s32 remaining;
 
-    zero = (s128) 0;
     M2C_MEMBER(item, VecUnion *, 0x570).v = zero;
     M2C_MEMBER(item, s32 *, 0x97C) = 0;
     M2C_MEMBER(item, VecUnion *, 0x9A0).v = zero;
@@ -41,17 +38,23 @@ void func_0029EE40(s32 item) {
         mat_mul((void *)0x70003210, (void *)D_003DD380, (void *)0x70003250);
         direction.v = mat_apply((void *)0x70003250, M2C_MEMBER((void *)D_004D5330, VecUnion *, 0).v);
         {
-            /* Matching device: preserve the order of the X and Z products. */
-            register f32 speed __asm__("$f5") = 0x1.70a3d4p-4f;
+            /* Matching devices: the compiler numbers these three differently. */
+            register f32 factor __asm__("$f5") = 0x1.70a3d4p-4f;
             register f32 scale __asm__("$f6") = 0x1.fffffep-3f;
-            f32 vx = M2C_MEMBER(item, f32 *, 0x8E0) * speed;
-            register f32 dx __asm__("$f4") = direction.f[0] * scale;
-            f32 vz = M2C_MEMBER(item, f32 *, 0x8E8) * speed;
-            register f32 dz __asm__("$f2") = direction.f[2] * scale;
+            register f32 dz __asm__("$f2");
+            f32 dx;
+            f32 vx;
+            f32 vz;
+
+            dx = direction.f[0] * scale;
+            dz = direction.f[2] * scale;
+            vx = M2C_MEMBER(item, f32 *, 0x8E0) * factor;
+            vz = M2C_MEMBER(item, f32 *, 0x8E8) * factor;
             M2C_MEMBER(item, f32 *, 0xFD0) = vx - dx;
             M2C_MEMBER(item, f32 *, 0xFD8) = vz - dz;
+            factor = 0x1.999998p-4f;
+            M2C_MEMBER(item, f32 *, 0x534) = float_min(M2C_MEMBER(item, f32 *, 0x534) + factor, 2.0f);
         }
-        M2C_MEMBER(item, f32 *, 0x534) = float_min(M2C_MEMBER(item, f32 *, 0x534) + 0x1.999998p-4f, 2.0f);
     } else {
         M2C_MEMBER(item, f32 *, 0x534) = ((M2C_MEMBER(item, f32 *, 0x534) - 1.0f) * 0x1.ccccccp-1f) + 1.0f;
     }

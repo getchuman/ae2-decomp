@@ -1,107 +1,91 @@
-#include "packed_move.h"
 #include "common.h"
 #include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 #include "matrix_stack.h"
-#include "matrix_translate_v0.h"
+
+/* The names are guesses. */
+typedef struct Body Body;
+typedef struct { u8 unk0[0x50]; s128 offset; } Effect;
+typedef struct {
+    u8 unk0[0x14];
+    Body *model, *unk18, *unk1C;
+    s32 unk20;
+    u8 unk24[0xC];
+    s128 unk30;
+    u8 unk40[4];
+    s32 unk44;
+    u8 unk48[0x2C];
+    s32 state;
+    Effect *effect;
+} Self;
 
 void func_00191DB8(s128, s32);
 void func_00192490(s32);
 s32 func_001B79C0(s32);
 s32 func_001B7A88(s32, s128, f32);
 void func_001C99F0(Matrix *, const Matrix *);
-void func_001D8480(s32, s128, s128);
-s128 func_001D8688(s32);
+void func_001D8480(Effect *, s128, s128);
+s128 func_001D8688(Effect *);
 s32 func_00205698(void);
-void func_00207D68(s32, s128);
-void func_00208198(u8 *, void *);
-void func_00208668(s32);
-s32 func_002087A8(s32);
+void func_00207D68(Body *, s128);
+void func_00208198(Body *, Matrix *);
+void func_00208668(Body *);
+Matrix *func_002087A8(Body *);
 s32 func_00281290(s128, s128);
 s32 func_002919B0(s128, s128, s32, s32);
-
-extern M2C_UNK D_005129D0[];
+extern s128 D_005129D0[];
 extern s32 D_00554C30[];
 
-s32 func_00206220(s32 arg0, s32 step) {
-    register s32 arg1;
-    /* Matching device: set a0 before the packed copy into a1. */
-    register s32 first __asm__("$4");
-    s128 axis;
-    s128 payload;
-    s128 temp_s0;
-    s128 temp_s0_2;
-    s128 temp_v0_2;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    void *temp_a0;
-    void *temp_a1_2;
-    void *temp_s2;
-    void *temp_v0;
+/* One step of the state; a state that is finished goes on with the next one at once. */
+s32 func_00206220(Self *self, s32 step) {
+    Effect *effect = self->effect;
 
-    arg1 = step;
-loop_1:
-    temp_s2 = M2C_FIELD(arg0, void **, 0x78);
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x74) + arg1;
-    M2C_FIELD(arg0, s32 *, 0x74) = temp_a1;
-    if (temp_a1 != 0) {
-        goto block_4;
+    self->state += step;
+    if (self->state == 0) {
+        s128 at = mat_apply(func_002087A8(self->unk18), vec_unit_w());
+        Matrix *turned;
+
+        matrix_push();
+        turned = func_002087A8(self->unk1C);
+        *matrix_top() = *turned;
+        func_001C99F0(matrix_top(), matrix_top());
+        effect->offset = vec_negate(mat_apply(matrix_top(), at));
+        matrix_pop();
+        func_001D8480(effect, at, self->unk30);
+        func_001B79C0(0x2555);
+        if (self->unk20 != 0) {
+            func_00192490(self->unk20);
+            self->unk20 = 0;
+        }
+        return func_00206220(self, 1);
     }
-    temp_s0 = mat_apply((void *) func_002087A8(M2C_FIELD(arg0, s32 *, 0x18)), vec_unit_w());
-    matrix_push();
-    temp_v0 = (void *) func_002087A8((s32) M2C_FIELD(arg0, void **, 0x1C));
-    temp_a1_2 = matrix_top();
-    *(Matrix *) temp_a1_2 = *(Matrix *) temp_v0;
-    temp_a0 = matrix_top();
-    func_001C99F0(temp_a0, temp_a0);
-    M2C_FIELD(temp_s2, s128 *, 0x50) = vec_negate(mat_apply(matrix_top(), temp_s0));
-    first = (s32) temp_s2;
-    payload = M2C_FIELD(arg0, VecUnion *, 0x30).v;
-    matrix_pop();
-    packed_move(axis, temp_s0);
-    func_001D8480(first, axis, payload);
-    func_001B79C0(0x2555);
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x20);
-    if (temp_a0_2 == 0) {
-        arg1 = 1;
-        goto loop_1;
+    if (self->state == 1) {
+        s128 pos;
+
+        matrix_push();
+        matrix_identity();
+        pos = func_001D8688(effect);
+        if (vec_is_zero(pos)) {
+            matrix_pop();
+            return func_00206220(self, 1);
+        }
+        matrix_translate(effect->offset);
+        func_00207D68(self->model, pos);
+        func_00208198(self->model, matrix_top());
+        matrix_pop();
+        func_00208668(self->model);
+        return 0;
     }
-    func_00192490(temp_a0_2);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    arg1 = 1;
-    goto loop_1;
-block_4:
-    if (temp_a1 != 1) {
-        goto block_10;
+    {
+        s128 at = mat_apply(func_002087A8(self->unk18), vec_unit_w());
+
+        func_002919B0((s128) 0, at, self->unk44, 0);
+        func_00191DB8(at, D_00554C30[0]);
+        func_001B7A88(0x1C5, at, 5.0f);
+        if (vec_is_nonzero(D_005129D0[0])) {
+            func_00281290(D_005129D0[0], at);
+        }
     }
-    matrix_push();
-    matrix_identity();
-    temp_v0_2 = func_001D8688((s32) temp_s2);
-    if (vec_is_zero(temp_v0_2) != 0) {
-        goto block_7;
-    }
-    goto block_9;
-block_7:
-    matrix_pop();
-    arg1 = 1;
-    goto loop_1;
-block_9:
-    matrix_translate_v0(M2C_FIELD(temp_s2, s128 *, 0x50));
-    func_00207D68(M2C_FIELD(arg0, s32 *, 0x14), temp_v0_2);
-    func_00208198((u8 *) M2C_FIELD(arg0, s32 *, 0x14), matrix_top());
-    matrix_pop();
-    func_00208668((s32) M2C_FIELD(arg0, void **, 0x14));
-    return 0;
-block_10:
-    temp_s0_2 = mat_apply((void *) func_002087A8(M2C_FIELD(arg0, s32 *, 0x18)), vec_unit_w());
-    func_002919B0((s128) 0, temp_s0_2, M2C_FIELD(arg0, s32 *, 0x44), 0);
-    func_00191DB8(temp_s0_2, D_00554C30[0]);
-    func_001B7A88(0x1C5, temp_s0_2, 5.0f);
-    if (vec_is_nonzero(M2C_FIELD((void *)D_005129D0, s128 *, 0)) == 0) {
-        goto block_12;
-    }
-    func_00281290(M2C_FIELD((void *)D_005129D0, s128 *, 0), temp_s0_2);
-block_12:
     return (s32) func_00205698;
 }

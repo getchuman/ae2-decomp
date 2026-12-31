@@ -29,42 +29,33 @@ s32 func_0028EFC0(void);
 s32 func_00291970(s32);
 extern s128 D_0051EA10[], D_0051EA20[], D_0051EA30[], D_0051EA40[], D_0051EA50[];
 
-/* Matching devices: keep the packed parameters in v1 until extracting
-   the flag, and hold random range limits in the original FP registers.
-   The empty constraints keep the draws and scaling in retail order. */
 s128 func_0028F0B0(s128 arg0, s128 position, s128 arg2, s32 kind, s128 packed) {
     VecUnion hit;
     VecUnion normal;
-    f32 temp_f0;
-    register f32 low __asm__("$f0");
-    register f32 y __asm__("$f2");
+    f32 low;
+    f32 y;
     s128 direction;
     f32 height;
-    f32 var_f0;
-    register f32 magnitude __asm__("$f0");
-    f32 scale;
     s128 rotated;
     s128 temp_v0;
-    register s128 upper __asm__("$3");
     s128 temp_v1_2;
     s128 temp_v1_3;
-    register s128 key __asm__("$16");
-    s128 velocity;
+    s128 key;
     s32 object;
     s32 index;
     s32 result;
     void *state;
-
     s32 flags;
     s32 test;
-    upper = pcpyud_a0(packed);
-    index = low_word(upper);
-    upper = prot3w(upper);
-    flags = low_word(upper);
     key = arg0;
     rotated = prot3w(packed);
     object = low_word(rotated);
-    state = (void *)low_word(packed);
+    state = (void *) low_word(packed);
+    packed = pcpyud_a0(packed);
+    index = low_word(packed);
+    packed = prot3w(packed);
+    flags = low_word(packed);
+
     M2C_FIELD(state, s8 *, 0xC) = (s8) (flags & 1);
     test = vec_is_zero(key);
     if (test != 0) {
@@ -85,43 +76,37 @@ s128 func_0028F0B0(s128 arg0, s128 position, s128 arg2, s32 kind, s128 packed) {
             M2C_FIELD(state, VecUnion *, 0x40).v = vec_scale(vec_random_xz(), 0.33f);
             temp_v0 = vec_add(M2C_FIELD(state, VecUnion *, 0x40).v, M2C_FIELD(func_002C3208(), VecUnion *, 0x20).v);
             M2C_FIELD(state, VecUnion *, 0x40).v = temp_v0;
+
             y = 1.1f;
-
-            M2C_FIELD(state, VecUnion *, 0x40).v = vec_with_y(temp_v0, y + (random_unit() * 0.3000001f));
+            y += random_unit() * 0.3000001f;
+            M2C_FIELD(state, VecUnion *, 0x40).v = vec_with_y(temp_v0, y);
         } else {
-            if (vec_equal(key, M2C_FIELD((void *)D_0051E870, VecUnion *, 0).v) != 0) {
+            if (vec_equal(key, *(s128 *) D_0051E870)) {
                 M2C_FIELD(state, VecUnion *, 0x40).v = vec_scale(vec_random(), 0.1f);
-                temp_f0 = random_unit();
-                __asm__("" : "+f"(temp_f0));
+                low = random_unit();
                 M2C_FIELD(state, s32 *, 0x4C) = 0;
-                var_f0 = temp_f0 * 2.9999998f;
+                M2C_FIELD(state, f32 *, 0x44) = low * 2.9999998f;
+            } else if (vec_equal(key, *(s128 *) D_0051E880)) {
+                f32 speed;
+                direction = vec_random();
+                speed = 3.0f;
+                speed += random_unit() * 5.0f;
+                M2C_FIELD(state, VecUnion *, 0x40).v = vec_scale(direction, speed * 0.1f);
+                M2C_FIELD(state, f32 *, 0x44) = float_abs(M2C_FIELD(state, f32 *, 0x44)) * 3.4f + 0.49999998f;
+                M2C_FIELD(state, s32 *, 0x4C) = 0;
+            } else if (vec_equal(key, *(s128 *) D_0051E890)) {
+                f32 speed;
+                direction = vec_random();
+                speed = 3.0f;
+                speed += random_unit() * 9.0f;
+                M2C_FIELD(state, VecUnion *, 0x40).v = vec_scale(direction, speed * 0.1f);
+                M2C_FIELD(state, f32 *, 0x44) = float_abs(M2C_FIELD(state, f32 *, 0x44)) * 3.0f + 0.49999998f;
+                M2C_FIELD(state, s32 *, 0x4C) = 0;
             } else {
-                if (vec_equal(key, M2C_FIELD((void *)D_0051E880, VecUnion *, 0).v) != 0) {
-                    direction = vec_random();
-                    low = 3.0f;
-
-                    M2C_FIELD(state, VecUnion *, 0x40).v = vec_scale(direction, (low + (random_unit() * 5.0f)) * 0.1f);
-                    magnitude = float_abs(M2C_FIELD(state, f32 *, 0x44));
-                    scale = 3.4f;
-                } else {
-                    if (vec_equal(key, M2C_FIELD((void *)D_0051E890, VecUnion *, 0).v) != 0) {
-                        direction = vec_random();
-                        low = 3.0f;
-
-                        velocity = vec_scale(direction, (low + (random_unit() * 9.0f)) * 0.1f);
-                    } else {
-                        velocity = vec_scale(vec_random(), 0.49999998f);
-                    }
-                    M2C_FIELD(state, VecUnion *, 0x40).v = velocity;
-                    magnitude = float_abs(M2C_FIELD(state, f32 *, 0x44));
-                    scale = 3.0f;
-                }
+                M2C_FIELD(state, VecUnion *, 0x40).v = vec_scale(vec_random(), 0.49999998f);
+                M2C_FIELD(state, f32 *, 0x44) = float_abs(M2C_FIELD(state, f32 *, 0x44)) * 3.0f + 0.49999998f;
                 M2C_FIELD(state, s32 *, 0x4C) = 0;
-                __asm__("" : "+f"(scale));
-                y = 0.49999998f;
-                var_f0 = (magnitude * scale) + y;
             }
-            M2C_FIELD(state, f32 *, 0x44) = var_f0;
         }
         temp_v1_2 = vec_add(position, vec_set(0.0f, 0.99999995f, 0.0f, 0.0f));
         temp_v1_3 = vec_with_w(temp_v1_2, 1.0f);

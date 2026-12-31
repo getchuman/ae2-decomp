@@ -125,7 +125,8 @@ static inline void vu0_multiply_3(void) {
 
 static inline void matrix_translate(s128 v) {
     vu0_save_8();
-    __asm__ volatile("vmr32.xyzw $vf3,$vf0\n\tqmtc2 %0,$vf4\n\tvmr32.xyzw $vf2,$vf3\n\tvmove.w $vf4,$vf0\n\tvmr32.xyzw $vf1,$vf2" : : "r"(v));
+    __asm__ volatile("vmr32.xyzw $vf3,$vf0\n\tqmtc2 %0,$vf4\n\tvmr32.xyzw $vf2,$vf3\n\tvmove.w $vf4,$vf0" : : "r"(v));
+    __asm__ volatile("vmr32.xyzw $vf1,$vf2");
     matrix_load_top();
     vu0_multiply_4();
     matrix_store_top();
@@ -341,6 +342,32 @@ static inline s128 quat_mul(s128 a, s128 b) {
     __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
     __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
     return r;
+}
+
+/* The same, with the product in the variable of the first factor. */
+static inline s128 quat_mul_in_place(s128 a, s128 b) {
+
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf3,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf4,(--$vi14)");
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("qmtc2 %0,$vf2" : : "r"(b));
+    __asm__ volatile("vopmula.xyz ACC,$vf1,$vf2");
+    __asm__ volatile("vopmsub.xyz $vf3,$vf2,$vf1");
+    __asm__ volatile("vmul.xyzw $vf4,$vf1,$vf2");
+    __asm__ volatile("vmulaw.xyz ACC,$vf1,$vf2w");
+    __asm__ volatile("vmaddaw.xyz ACC,$vf2,$vf1w");
+    __asm__ volatile("vmaddw.xyz $vf1,$vf3,$vf0w");
+    __asm__ volatile("vsubaz.w ACC,$vf4,$vf4z");
+    __asm__ volatile("vmsubay.w ACC,$vf0,$vf4y");
+    __asm__ volatile("vmsubx.w $vf1,$vf0,$vf4x");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(a));
+    __asm__ volatile("vlqi.xyzw $vf4,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf3,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return a;
 }
 
 static inline s128 quat_normalize(s128 a) {

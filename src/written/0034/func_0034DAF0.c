@@ -20,14 +20,6 @@ typedef struct {
     u64 cld : 3;
 } Tex0;
 
-/* Matching device: volatile accesses preserve slot setup order. Pin the packed
-   leading-sign counts and use empty asm to separate them from exponent arithmetic. */
-static inline s32 leading_sign_bits(s32 word) {
-    register s128 leading __asm__("$2");
-    __asm__ volatile("plzcw %0,%1" : "=r"(leading) : "r"(word));
-    return low_word(leading);
-}
-
 s32 func_0034DAF0(void *file, s32 group, s32 args) {
     void *header = file + 0x10;
     u8 type = M2C_FIELD(header, u8 *, 0x11);
@@ -39,6 +31,8 @@ s32 func_0034DAF0(void *file, s32 group, s32 args) {
 
     s32 index;
     s32 tw;
+    s128 bits;
+    /* Matching device: without it width and th take the register of each other. */
     register s32 th __asm__("$10");
     u16 width, height;
     if (length < 0x10) return -1;
@@ -46,6 +40,7 @@ s32 func_0034DAF0(void *file, s32 group, s32 args) {
     if (func_0034BE20(*(s128 *)source)) return -1;
     index = func_0034DA38();
     slot = &D_005E7FB0[index];
+    /* Matching device: the volatile accesses keep the order of these stores. */
     M2C_FIELD(slot, void *volatile *, 0x40) = header;
     M2C_FIELD(slot, volatile s16 *, 0x62) = type;
     {
@@ -72,13 +67,18 @@ s32 func_0034DAF0(void *file, s32 group, s32 args) {
     M2C_FIELD(slot, u16 *, 0x4E) = height;
 
     /* Texture dimensions are positive. Round each base-two logarithm up. */
-    tw = leading_sign_bits(width);
-    th = leading_sign_bits(height);
-
-    th = 30 - th;
+    __asm__ volatile("plzcw %0,%1" : "=r"(bits) : "r"(width));
+    tw = low_word(bits);
+    __asm__ volatile("plzcw %0,%1" : "=r"(bits) : "r"(height));
+    th = low_word(bits);
     tw = 30 - tw;
-    if ((1 << tw) ^ width) tw++;
-    if ((1 << th) ^ height) th++;
+    th = 30 - th;
+    if ((1 << tw) != width) {
+        tw++;
+    }
+    if ((1 << th) != height) {
+        th++;
+    }
     switch (M2C_FIELD(header, u8 *, 0x13)) {
     case 3:
         M2C_MEMBER(slot, Tex0 *, 0x10).format = 0;

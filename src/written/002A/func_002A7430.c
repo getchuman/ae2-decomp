@@ -35,14 +35,11 @@ extern s128 D_0051F350;
 
 void func_002A7430(s32 arg0) {
     f32 temp_f0;
-    /* Matching devices: keep the height in f0 and the transition flag in a0.
-       The empty constraints separate vector setup and the global reloads. */
     f32 height;
     f32 temp_f0_2;
     f32 temp_f0_3;
     f32 temp_f2;
     f32 temp_f2_2;
-    s128 temp_a0;
     s128 temp_a1;
     s128 temp_s0;
     s128 temp_v0;
@@ -53,10 +50,9 @@ void func_002A7430(s32 arg0) {
     s32 special;
     s8 mode;
 
-    temp_a0 = (s128) 0;
     M2C_MEMBER(arg0, f32 *, 0x534) = 1.0f;
     mode = M2C_MEMBER(arg0, s8 *, 0x37B);
-    M2C_MEMBER(arg0, s128 *, 0x570) = temp_a0;
+    M2C_MEMBER(arg0, s128 *, 0x570) = (s128) 0;
     M2C_MEMBER(arg0, f32 *, 0x8F0) = 0.0f;
     M2C_MEMBER(arg0, s32 *, 0x8F8) = 0;
     switch (mode) {
@@ -66,7 +62,6 @@ void func_002A7430(s32 arg0) {
                 M2C_MEMBER(arg0, s32 *, 0x10C4) = (s32) (M2C_MEMBER(arg0, s32 *, 0x10C4) + 1);
                 if ((M2C_MEMBER(arg0, s8 *, 0x10C0) != 0) && (M2C_MEMBER(arg0, f32 *, 0x524) >= 66.5f)) {
                     temp_v0 = (s128) 0;
-                    __asm__("" : "+r"(temp_v0));
                     temp_s0 = vec_add(M2C_MEMBER(arg0, s128 *, 0x6A0), vec_with_y(temp_v0, -4.9999996f));
                     M2C_MEMBER(arg0, s8 *, 0x10C0) = 0;
                     func_00272058(0.5f, 12.0f, 0.0f, 0xD);

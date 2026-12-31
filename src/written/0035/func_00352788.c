@@ -28,8 +28,6 @@ void func_00352788(s128 eye) {
     f32 x = low_float(slopes);
     f32 y = low_float(prot3w(slopes));
     s32 i;
-    /* Matching device: keep the matrix address in v0 across the last normalization. */
-    register s128 *matrix __asm__("$2");
 
     /* Only xyz enter the normalization. The transform overwrites w. */
     planes[0].f[0] = 1.0f;
@@ -43,12 +41,8 @@ void func_00352788(s128 eye) {
     planes[2].v = planes[3].v = vec_normalize(planes[2].v);
     planes[3].f[1] = -planes[3].f[1];
 
-    matrix = D_003DD340;
-    __asm__ volatile(
-        "lqc2 $vf1,0(%0)\n\t"
-        "lqc2 $vf2,16(%0)\n\t"
-        "lqc2 $vf3,32(%0)\n\t"
-        "lqc2 $vf4,48(%0)" : : "r"(matrix) : "memory");
+    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3"
+                     : : "m"(D_003DD340[0]), "m"(D_003DD340[1]), "m"(D_003DD340[2]), "m"(D_003DD340[3]));
     __asm__ volatile("lqc2 $vf7,%0" : : "m"(pos));
     for (i = 0; i < 4; i++) {
         transform_plane(&planes[i]);

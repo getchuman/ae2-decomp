@@ -88,22 +88,9 @@ extern s128 D_004F4C50;
 extern s128 D_004F4C60;
 extern s128 D_004F4C70;
 
-/* Matching devices: construct the third vector argument in a2 on each call
-   and retain the mode across the update in s3. */
-static inline s128 axis_z(s128 zero, f32 z) {
-    s128 high;
-    packed_upper_to(high, zero);
-    high = pextlw(z, high);
-    high = prot3w(high);
-    return pcpyld(high, zero);
-}
-
 void func_0016C150(s32 arg0, s32 arg1) {
-    s32 current;
     s32 choice;
     s32 actor;
-    register s32 mode __asm__("$19");
-    s32 status;
     u32 phase;
 
     phase = M2C_FIELD(arg1, u32 *, 8);
@@ -134,49 +121,38 @@ void func_0016C150(s32 arg0, s32 arg1) {
             func_00137CF8(actor, M2C_FIELD(arg1, s128 *, 0x440), 1, 0xA);
             func_00137AE0(actor, M2C_FIELD(((random_below(4) * 4) + arg1), s32 *, 0x4DC));
         }
-        mode = M2C_FIELD(arg1, s32 *, 0x5C0);
-        if (mode != 1) {
-            goto advance;
+        if (M2C_FIELD(arg1, s32 *, 0x5C0) == 1) {
+            func_00171768(arg1);
         }
-        func_00171768(arg1);
-        current = M2C_FIELD(arg1, s32 *, 0x5C0);
-        if (current != mode) {
-            goto advance;
-        }
-        status = func_00138F50(actor);
-        if ((status == current) && (M2C_FIELD(arg1, s32 *, 0x1490) == 0)) {
-            M2C_FIELD(arg1, s32 *, 0x1490) = status;
+        if (M2C_FIELD(arg1, s32 *, 0x5C0) == 1 && func_00138F50(actor) == 1 && M2C_FIELD(arg1, s32 *, 0x1490) == 0) {
+            M2C_FIELD(arg1, s32 *, 0x1490) = 1;
             func_001377D8(actor, D_004F49B0);
             func_0013E6B8(func_0016FB80(arg1, 0), D_004F49C0);
             func_0013E6B8(func_0016FB80(arg1, 1), D_004F49D0);
             func_0013D440(actor, D_004F49E0, D_004F49F0, D_004F4A00, (random_unit() * 1.5f) + 0.4f);
             func_0013D440(actor, D_004F4A10, D_004F4A20, D_004F4A30, (random_unit() * 1.5f) + 0.4f);
             func_0013D440(actor, D_004F4A40, D_004F4A50, D_004F4A60, (random_unit() * 1.5f) + 0.4f);
-            func_002812C0(D_004F4A70, func_00138B18(actor, D_004F4A80), axis_z((s128) 0, 1.0f), 1.0f);
-            func_002812C0(D_004F4A90, func_00138B18(actor, D_004F4AA0), axis_z((s128) 0, 1.0f), 1.0f);
-            func_002812C0(D_004F4AB0, func_00138B18(actor, D_004F4AC0), axis_z((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4A70, func_00138B18(actor, D_004F4A80), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4A90, func_00138B18(actor, D_004F4AA0), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4AB0, func_00138B18(actor, D_004F4AC0), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
         }
-        if (M2C_FIELD(arg1, s32 *, 0x5C0) != 1) {
-            goto advance;
-        }
-        if ((func_00138F50(actor) == 2) && (M2C_FIELD(arg1, s32 *, 0x148C) == 0)) {
+        if ((M2C_FIELD(arg1, s32 *, 0x5C0) == 1) && (func_00138F50(actor) == 2) && (M2C_FIELD(arg1, s32 *, 0x148C) == 0)) {
             func_001377D8(actor, D_004F4AD0);
             func_0013E6B8(func_0016FB80(arg1, 0), D_004F4AE0);
             func_0013E6B8(func_0016FB80(arg1, 1), D_004F4AF0);
             func_0013D440(actor, D_004F4B00, D_004F4B10, D_004F4B20, (random_unit() * 1.5f) + 0.4f);
             func_0013D440(actor, D_004F4B30, D_004F4B40, D_004F4B50, (random_unit() * 1.5f) + 0.4f);
             func_0013D440(actor, D_004F4B60, D_004F4B70, D_004F4B80, (random_unit() * 1.5f) + 0.4f);
-            func_002812C0(D_004F4B90, func_00138B18(actor, D_004F4BA0), axis_z((s128) 0, 1.0f), 1.0f);
-            func_002812C0(D_004F4BB0, func_00138B18(actor, D_004F4BC0), axis_z((s128) 0, 1.0f), 1.0f);
-            func_002812C0(D_004F4BD0, func_00138B18(actor, D_004F4BE0), axis_z((s128) 0, 1.0f), 1.0f);
-            func_002812C0(D_004F4BF0, func_00138B18(actor, D_004F4C00), axis_z((s128) 0, 1.0f), 1.0f);
-            func_002812C0(D_004F4C10, func_00138B18(actor, D_004F4C20), axis_z((s128) 0, 1.0f), 1.0f);
-            func_002812C0(D_004F4C30, func_00138B18(actor, D_004F4C40), axis_z((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4B90, func_00138B18(actor, D_004F4BA0), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4BB0, func_00138B18(actor, D_004F4BC0), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4BD0, func_00138B18(actor, D_004F4BE0), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4BF0, func_00138B18(actor, D_004F4C00), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4C10, func_00138B18(actor, D_004F4C20), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
+            func_002812C0(D_004F4C30, func_00138B18(actor, D_004F4C40), vec_with_z_in_high((s128) 0, 1.0f), 1.0f);
         }
         if (M2C_FIELD(arg1, s32 *, 0x5C0) == 1) {
             M2C_FIELD(arg1, u32 *, 8) = 3U;
         } else {
-advance:
             M2C_FIELD(arg1, u32 *, 8)++;
         }
     default:

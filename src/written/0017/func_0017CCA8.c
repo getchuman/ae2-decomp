@@ -1,55 +1,21 @@
 #include "vu0.h"
+#include "direction.h"
 
-f32 func_001A2D50(f32);
 s128 func_0017CA78(s128, f32);
 s128 func_0017CAC8(s128, f32);
 
-static inline f32 direction_angle(f32 x, f32 y) {
-    f32 angle;
-    if (x == 0.0f) {
-        angle = 0x1.921fb4p+0f;
-        if (y < 0.0f) {
-            angle = -0x1.921fb4p+0f;
-        }
-    } else {
-        angle = func_001A2D50(y / x);
-        if (x < 0.0f) {
-            if (y < 0.0f) {
-                angle += -0x1.921fb4p+1f;
-            } else {
-                angle += 0x1.921fb4p+1f;
-            }
-        }
-    }
-    return angle;
+static inline f32 y_of(s128 v) {
+    return low_float(prot3w(v));
 }
-
-/* Matching devices for low_float: volatile forces fresh extractions when
-   testing the projected vectors. The separate nonvolatile spelling for
-   the source Z component lets GCC reuse only that test result for yaw. */
-static inline f32 component(s128 v) {
-    f32 r;
-    __asm__ volatile("sll %0,%1,0" : "=r"(r) : "r"(v));
-    return r;
-}
-
-static inline f32 lane(s128 v) {
-    f32 r;
-    __asm__("sll %0, %1, 0" : "=r"(r) : "r"(v));
-    return r;
+static inline f32 z_of(s128 v) {
+    return low_float(pcpyud_a0(v));
 }
 
 s128 func_0017CCA8(s128 from, s128 to, f32 step) {
-    f32 pitch, yaw;
-    f32 a, b;
-    s128 fromY = prot3w(from);
-    register s128 fromZ __asm__("$18") = pcpyud_a0(from);
-    s128 toY, toZ;
+    f32 pitch, yaw, a, b;
 
-    a = direction_angle(low_float(fromY), low_float(fromZ));
-    toY = prot3w(to);
-    toZ = pcpyud_a0(to);
-    b = direction_angle(low_float(toY), low_float(toZ));
+    a = direction(y_of(from), z_of(from));
+    b = direction(y_of(to), z_of(to));
     pitch = a - b;
     if (pitch > 0x1.921fb0p+1f) {
         pitch -= 0x1.921fb0p+2f;
@@ -57,15 +23,11 @@ s128 func_0017CCA8(s128 from, s128 to, f32 step) {
     if (pitch < -0x1.921fb0p+1f) {
         pitch += 0x1.921fb0p+2f;
     }
-    /* Keep Z in s2. Only the path that also tests the target vector
-       needs another extraction before the yaw calculation. */
-    if (component(fromY) + lane(fromZ) == 0.0f ||
-        ({
-component(toY) + component(toZ); }) == 0.0f) {
+    if (y_of(from) + z_of(from) == 0.0f || y_of(to) + z_of(to) == 0.0f) {
         pitch = 0;
     }
-    a = direction_angle(lane(fromZ), low_float(from));
-    b = direction_angle(component(toZ), low_float(to));
+    a = direction(z_of(from), low_float(from));
+    b = direction(z_of(to), low_float(to));
     yaw = a - b;
     if (yaw > 0x1.921fb0p+1f) {
         yaw -= 0x1.921fb0p+2f;
@@ -73,9 +35,8 @@ component(toY) + component(toZ); }) == 0.0f) {
     if (yaw < -0x1.921fb0p+1f) {
         yaw += 0x1.921fb0p+2f;
     }
-    if (component(fromZ) + low_float(from) == 0.0f || component(toZ) + low_float(to) == 0.0f) {
+    if (z_of(from) + low_float(from) == 0.0f || z_of(to) + low_float(to) == 0.0f) {
         yaw = 0;
     }
-    from = func_0017CA78(from, -pitch * step);
-    return vec_normalize(func_0017CAC8(from, -yaw * step));
+    return vec_normalize(func_0017CAC8(func_0017CA78(from, -pitch * step), -yaw * step));
 }

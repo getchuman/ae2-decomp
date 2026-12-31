@@ -1,140 +1,136 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
 #include "vu0.h"
 
-void func_00189E58(s32, s32);
+/* The names are guesses. */
+typedef struct {
+    s32 id;
+    s128 model, texture;
+    f32 size;
+    s128 scale;
+} Slot;
+typedef struct {
+    u8 unk0[0x20];
+    Slot slots[5];
+    s32 unk1B0;
+    s32 chosen;
+    u8 unk1B8[8];
+    VecUnion turn;
+    u8 unk1D0[0xA0];
+    s128 pos;
+    s32 time;
+    u8 unk284[0x2B4];
+    s32 count;
+} State;
+typedef struct {
+    u8 unk0[0x734];
+    State *state;
+    s32 unk738;
+    s32 mode;
+} Self;
+typedef struct {
+    s128 matrix[4];
+    s32 texture, model;
+    f32 size;
+    s32 flags;
+    u8 rest[0xF0];
+} Packet;
+
+/* matching device: the first parameter is a pointer; as a 64-bit number its register is not set in one group with the call before it. */
+void func_00189E58(s64, s32);
 f32 func_001A2C40(f32);
-void func_001C9108(s32, f32);
-void func_001C9178(s32, f32);
+void func_001C9108(s128 *, f32);
+void func_001C9178(s128 *, f32);
 s128 func_0020BE98(s128, s128, s128);
-void func_00301360(s32, s32);
-f32 func_00301588(s32);
-f32 func_00301590(s32);
-void func_003015C0(s32, s128, s32, s32, s32, f32);
+void func_00301360(Self *, s32);
+f32 func_00301588(Self *);
+f32 func_00301590(Self *);
+void func_003015C0(Self *, s128, s32, s32, s32, f32);
 void func_003332F0(f32, f32, s32, s32);
-s32 func_00342D70(s32);
+void func_00342D70(Packet *);
 s32 func_00342F38(s128);
 s32 func_003480D0(s128);
 
-extern M2C_UNK D_00520180[];
-extern M2C_UNK D_00520190[];
+extern s128 D_00520180[], D_00520190[];
 
-/* matching device: mat_scale with its multiplications in fewer statements than elsewhere. The compiler counts statements when it
-   decides what to move out of the loop; what the original has instead is not known. */
-static inline void mat_scale_joined(void *to, void *from, s128 a) {
-    __asm__ volatile("lqc2 $vf1,%0\n\tlqc2 $vf2,%1\n\tlqc2 $vf3,%2\n\tlqc2 $vf4,%3" : : "m"(((s128 *) from)[0]), "m"(((s128 *) from)[1]), "m"(((s128 *) from)[2]), "m"(((s128 *) from)[3]));
-    __asm__ volatile("qmtc2 %0,$vf5" : : "r"(a));
-    __asm__ volatile("vmulx.xyz $vf1,$vf1,$vf5x\n\tvmuly.xyz $vf2,$vf2,$vf5y\n\tvmulz.xyz $vf3,$vf3,$vf5z");
-    __asm__ volatile("sqc2 $vf1,%0\n\tsqc2 $vf2,%1\n\tsqc2 $vf3,%2\n\tsqc2 $vf4,%3" : "=m"(((s128 *) to)[0]), "=m"(((s128 *) to)[1]), "=m"(((s128 *) to)[2]), "=m"(((s128 *) to)[3]) : : "memory");
+/* Matrices in the scratchpad */
+#define PLACE ((s128 *) 0x70003210)
+#define TURN ((s128 *) 0x70003250)
+#define LOCAL ((s128 *) 0x70003290)
+#define WORLD ((s128 *) 0x700032D0)
+
+static inline f32 sine(f32 angle) {
+    return func_001A2C40(angle);
 }
-s32 func_002D05F8(s32 arg0) {
-    struct {
-        s128 matrix[4];
-        s32 first;
-        s32 second;
-        f32 size;
-        s32 kind;
-        u8 rest[0xF0];
-    } packet;
-    VecUnion origin;
-    VecUnion translation;
-    s32 slot;
-    void *scratch;
-    s32 show;
-    f32 radius;
-    f32 position;
-    f32 offsetX;
-    f32 ordinal;
-    f32 turn;
-    s128 point;
-    s128 scale;
-    void *matrix;
-    /* Matching device: a0 carries the rotation destination and later the packet. */
-    register void *output __asm__("$4");
-    s32 mode;
-    f32 scaleX;
-    f32 offsetZ;
-    s32 activeIndex;
-    void *state;
-    void *entry;
+static inline f32 cosine(f32 angle) {
+    return func_001A2C40(angle - 1.5707963f);
+}
 
-    show = 1;
-    state = M2C_FIELD(arg0, void **, 0x734);
-    position = func_00301588(arg0);
-    func_00301590(arg0);
-    func_00301360(arg0, 1);
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x538) != show) {
-        func_003015C0(arg0, vec_set(position + 0.0703125f, 0.075892851f, 1.0f, 1.0f), 0, 0x11, 2, 0.83203125f);
+/* The matrix that moves by a vector */
+static inline void place_at(s128 *m, s128 v) {
+    VecUnion at;
+
+    at.v = v;
+    mat_translation(m, &at);
+}
+
+/* Draws the things of a list in a circle. In mode 4 the chosen one blinks. */
+s32 func_002D05F8(Self *self) {
+    Packet packet;
+    State *state = self->state;
+    s32 i, n;
+    s32 show = 1;
+    f32 x = func_00301588(self);
+
+    func_00301590(self);
+    func_00301360(self, 1);
+    if (self->state->count != 1) {
+        func_003015C0(self, vec_set(x + 0.0703125f, 0.075892851f, 1.0f, 1.0f), 0, 0x11, 2, 0.83203125f);
     }
-    mode = M2C_FIELD(arg0, s32 *, 0x73C);
-    if (mode != 0) {
-        if (mode >= 0) {
-            if (mode < 5) {
-                if (mode >= 3) {
-                    point = func_0020BE98(M2C_FIELD((void *)D_00520180, s128 *, 0), M2C_FIELD((void *)D_00520190, s128 *, 0), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
-                    func_003332F0(low_float(point), low_float(prot3w(point)), 3, 0x100);
-                    /* Matching device: preserve the matrix setup and the subsequent
-                     * rotation parameter load on opposite sides of the VU stores. */
-                    matrix = (void *)0x70003210;
-                    __asm__("" : "+r"(matrix));
-                    origin.v = M2C_FIELD(state, s128 *, 0x270);
-                    mat_translation(matrix, &origin);
-                    __asm__ volatile("" : : "r"(matrix));
-                    output = (void *)0x70003250;
-                    __asm__ volatile("" ::: "memory");
-                    func_001C9178((s32)output, M2C_FIELD(state, f32 *, 0x1C0));
-                    func_001C9108(0x70003290, 0.3490658f);
-                    mat_mul((void *)0x70003250, (void *)0x70003290, (void *)0x70003250);
-                    mat_mul((void *)0x70003210, (void *)0x70003210, (void *)0x70003250);
-                    if (!(M2C_FIELD(state, s32 *, 0x280) & 2)) {
-                        show = M2C_FIELD(arg0, s32 *, 0x73C) != 4;
-                    }
-                    turn = 6.2831851f;
-                    activeIndex = 0;
-                    slot = 0;
-                    do {
-                        if (M2C_FIELD(state + slot * 0x50, s32 *, 0x20) != -1) {
-                            if (show != 0) {
-                                goto draw_entry;
-                            }
-                            if (activeIndex == M2C_FIELD(state, s32 *, 0x1B4)) {
-                                activeIndex++;
-                                goto advance;
-                            }
-                            {
-draw_entry:
-                                entry = state + 0x50 + (slot * 0x50);
-                                ordinal = (f32) activeIndex;
-                                offsetX = func_001A2C40(((turn / (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x538)) * ordinal) - 1.5707963f) * 30.0f;
-                                offsetZ = func_001A2C40((turn / (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x538)) * ordinal) * 30.0f;
-                                radius = M2C_FIELD(state, f32 *, 0x1C8);
-                                translation.v = vec_set(offsetX * radius, 0.0f, offsetZ * radius, 1.0f);
-                                mat_translation((void *)0x70003290, &translation);
-                                scratch = (void *)0x700032D0;
-                                scale = M2C_FIELD(state + slot * 0x50, s128 *, 0x60);
-                                scaleX = low_float(scale) * 5.0f;
-                                mat_scale_joined((void *)0x70003290, (void *)0x70003290, vec_set(scaleX, low_float(prot3w(scale)) * 5.0f, scaleX, 1.0f));
-                                func_001C9178(0x70003250, (turn / (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x734), s32 *, 0x538)) * (f32) activeIndex);
-                                mat_mul((void *)0x70003290, (void *)0x70003290, (void *)0x70003250);
-                                mat_mul(scratch, (void *)0x70003210, (void *)0x70003290);
-                                mat_copy(&packet, scratch);
-                                activeIndex += 1;
-                                packet.second = func_003480D0(M2C_FIELD(entry, s128 *, -0x20));
-                                packet.first = func_00342F38(M2C_FIELD(entry, s128 *, -0x10));
-                                packet.size = M2C_FIELD(entry, f32 *, 0);
-                                output = &packet;
-                                packet.kind = 7;
-                                func_00342D70((s32) output);
-                                func_00189E58((s32) &packet, 2);
-                            }
-                        }
-advance:
-                        slot += 1;
-                    } while (slot < 5);
-                }
+    switch (self->mode) {
+    case 0:
+        break;
+    case 3:
+    case 4: {
+        s128 at = func_0020BE98(D_00520180[0], D_00520190[0], vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+
+        func_003332F0(low_float(at), low_float(prot3w(at)), 3, 0x100);
+        place_at(PLACE, state->pos);
+        func_001C9178(TURN, state->turn.f[0]);
+        func_001C9108(LOCAL, 0.3490658f);
+        mat_mul(TURN, LOCAL, TURN);
+        mat_mul(PLACE, PLACE, TURN);
+        if (!(state->time & 2)) {
+            show = self->mode != 4;
+        }
+        n = 0;
+        for (i = 0; i < 5; i++) {
+            if (state->slots[i].id == -1) {
+                continue;
+            }
+            if (!show && n == state->chosen) {
+                n++;
+            } else {
+                f32 side = cosine(6.2831851f / self->state->count * n) * 30.0f;
+                f32 ahead = sine(6.2831851f / self->state->count * n) * 30.0f;
+
+                place_at(LOCAL, vec_set(side * state->turn.f[2], 0.0f, ahead * state->turn.f[2], 1.0f));
+                mat_scale(LOCAL, LOCAL, vec_set(low_float(state->slots[i].scale) * 5.0f, low_float(prot3w(state->slots[i].scale)) * 5.0f, low_float(state->slots[i].scale) * 5.0f, 1.0f));
+                func_001C9178(TURN, 6.2831851f / self->state->count * n);
+                mat_mul(LOCAL, LOCAL, TURN);
+                mat_mul(WORLD, PLACE, LOCAL);
+                mat_copy(&packet, WORLD);
+                n++;
+                packet.model = func_003480D0(state->slots[i].model);
+                packet.texture = func_00342F38(state->slots[i].texture);
+                packet.size = state->slots[i].size;
+                packet.flags = 7;
+                func_00342D70(&packet);
+                func_00189E58((s32) &packet, 2);
             }
         }
+        break;
+    }
     }
     return 1;
 }

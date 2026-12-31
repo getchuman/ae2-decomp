@@ -16,7 +16,6 @@ s32 func_002816E0(s32, s32, s32, s32, s128);
 s128 func_0016A200(s32 arg0, s128 arg1) {
     f32 temp_f12;
     s128 temp_a1;
-    /* Matching device: build the first Y vector in v1 and a0, then preserve the loop vector in s1. */
     s128 var_s1;
     s32 temp_v0;
     s32 var_fp;
@@ -26,8 +25,6 @@ s128 func_0016A200(s32 arg0, s128 arg1) {
     void *temp_a1_2;
     void *temp_a3;
     s128 low;
-    register s128 zero __asm__("$3");
-    s128 high;
     f32 *scales;
     s128 *positions;
     s32 *ids;
@@ -41,14 +38,11 @@ s128 func_0016A200(s32 arg0, s128 arg1) {
     }
     M2C_FIELD(var_s0, s128 *, 0) = func_001DA888(var_fp);
     M2C_FIELD(var_s0, s128 *, 0x10) = func_001DA898(var_fp);
-    zero = 0;
-    packed_upper_to(high, zero);
-    zero = pextlw(1.0f, zero);
-    packed_join_to(high, high, zero);
-    M2C_FIELD(var_s0, s128 *, 0x40) = vec_add(M2C_FIELD(var_s0, s128 *, 0), vec_scale(high, 10.0f));
+    M2C_FIELD(var_s0, s128 *, 0x40) = vec_add(M2C_FIELD(var_s0, s128 *, 0), vec_scale(vec_with_y(0, 1.0f), 10.0f));
     scales = (f32 *)(var_s0 + 0xF0);
     low = pextlw(1.0f, (s128) 0);
     positions = (s128 *)(var_s0 + 0x50);
+    /* matching device: the vector (0, 1, 0, 0) built in one variable. */
     var_s1 = 0;
     packed_upper_to(var_s1, var_s1);
     packed_join_to(var_s1, var_s1, low);

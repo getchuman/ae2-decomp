@@ -8,7 +8,7 @@ typedef struct {
     u8 pad34[0xBC];
 } Slot;
 s32 func_0035DA28(void);
-void func_0035A9F8(s32, s32);
+void func_0035A9F8(void *, void *);
 void func_003650F8(s32);
 extern Slot D_00601470[];
 
@@ -30,7 +30,7 @@ s32 func_0035E018(s32 *data, s128 name, s32 value) {
         slot->kind = 2;
         slot->unk14 = value;
         slot->used = 1;
-        func_0035A9F8((s32)&slot->data, (s32)data);
+        func_0035A9F8(&slot->data, data);
         return i;
     }
     return -1;

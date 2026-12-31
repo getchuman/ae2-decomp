@@ -64,7 +64,7 @@ s32 func_001BB1D8(s32);
 f32 func_001BD330(void);
 f32 func_001BD340(s32);
 s32 func_001BD358(s32, f32);
-s32 func_001BD3D0(s32, s32, f32);
+s32 func_001BD3D0(s32, f32, s32);
 void func_001BD458(s32, f32);
 Pair64 func_001BD4C0(void *, f32, f32, f32);
 s32 func_001C6808(s32);
@@ -73,11 +73,12 @@ void func_0026CBF0(void *, f32);
 void func_0026CAD8(void *, s128);
 s32 func_00270608(s32, f32, s32);
 
+static inline void set_place(Display *d, s16 x, s16 y) {
+    d->f34 = x;
+    d->f36 = y;
+}
+
 void func_001B3A70(void) {
-    /* Match the retail registers for the display writes and float argument. */
-    register Display *display __asm__("$2");
-    register f32 amountArg __asm__("$f12");
-    s32 id;
     s32 choice;
     f32 amount;
 
@@ -90,15 +91,10 @@ void func_001B3A70(void) {
         D_0053EE00.fC = 0;
     }
     if (D_0053EE00.fC == D_0053EE00.f10 && !func_001C6808(D_0053EE00.id)) {
-        display = &D_003E0570;
-        display->f36 = 0;
+        set_place(&D_003E0570, 0, 0);
     } else {
-        display = &D_003E0570;
-        display->f36 = 0x500;
+        set_place(&D_003E0570, 0, 0x500);
     }
-    display->f34 = 0;
-    /* Keep the display address live until both halfword stores. */
-    __asm__ volatile("" : : "r"(display));
     D_0053EE00.f1C = D_003E0570.f2C = D_0053EE00.fC * 10 + 0x5B;
     func_001C9F70();
     func_00279DF0();
@@ -113,11 +109,7 @@ void func_001B3A70(void) {
         D_0053EE00.f14 = func_001BD340(D_0053EE00.id);
         D_0053EE00.f18 = amount;
         D_0053EE00.f20 = func_001BD358(D_0053EE00.id, amount);
-        id = D_0053EE00.id;
-        amountArg = amount;
-        /* Match the argument setup before the call delay slot. */
-        __asm__ volatile("" : "+f"(amountArg));
-        D_0053EE00.f24 = func_001BD3D0(id, D_0053EE00.f20, amountArg);
+        D_0053EE00.f24 = func_001BD3D0(D_0053EE00.id, amount, D_0053EE00.f20);
     }
     if (D_003B20A0.check) {
         if (D_003B20A0.unkCC) {

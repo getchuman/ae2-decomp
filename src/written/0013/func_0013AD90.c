@@ -7,14 +7,14 @@ s128 func_0017ECC0(void);
 void func_0013AD48(s32, s128, s128, f32);
 
 void func_0013AD90(s32 arg0, s128 pos, f32 distance, f32 width) {
-    /* Matching device: preserve the width across both calls and the original distance in f1. */
-    register f32 length __asm__("$f21") = width;
     s128 dir = func_0017C3B0(pos, func_0017ECC0());
-    register f32 far __asm__("$f1") = distance;
+    f32 near = distance;
+    f32 far;
 
-    distance -= length;
-    if (distance < 0.0f) {
-        distance = 0.0f;
+    near -= width;
+    if (near < 0.0f) {
+        near = 0.0f;
     }
-    func_0013AD48(arg0, vec_add(pos, vec_scale(dir, distance)), vec_add(pos, vec_scale(dir, far)), 1.0f);
+    far = distance;
+    func_0013AD48(arg0, vec_add(pos, vec_scale(dir, near)), vec_add(pos, vec_scale(dir, far)), 1.0f);
 }

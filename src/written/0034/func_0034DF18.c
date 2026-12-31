@@ -1,12 +1,33 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-#include "texture_slot.h"
 
-s32 func_0034BE20(s128);
-s32 func_0034D830(s32, s32, s32);
-s32 func_0034DA38(void);
-void func_0034DAA0(Texture *);
+/* One level of a texture file, or its palette. The names here and below are guesses. */
+typedef struct {
+    u16 width;
+    u16 height;
+    u16 format;
+    u8 pad6[10];
+} Image; /* size 0x10 */
+
+typedef union {
+    u64 value;
+    u16 part[4];
+} RegisterData;
+
+typedef struct {
+    RegisterData data;
+    u64 address;
+} RegisterValue;
+
+typedef struct {
+    u8 unk0[0x10];
+    VecUnion name;     /* 0x10 */
+    u16 levels;        /* 0x20 */
+    u16 hasPalette;    /* 0x22 */
+    u16 registerCount; /* 0x24 */
+    u8 pad26[10];
+    Image images[1];   /* 0x30 */
+} TextureFile;
 
 typedef struct {
     u64 base : 14;
@@ -14,210 +35,218 @@ typedef struct {
     u64 format : 6;
     u64 tw : 4;
     u64 th : 4;
-    u64 alpha : 1;
-    u64 rest : 26;
-    u64 cld : 3;
+    u64 rest : 30;
 } Tex0;
 
 typedef struct {
-    u64 lcm:1, pad:1, mxl:3, mmag:1, mmin:3, mtba:1, reserved:9, l:2, unused:11, k:12, high:20;
+    u64 lcm : 1;
+    u64 pad1 : 1;
+    u64 mxl : 3;
+    u64 mmag : 1;
+    u64 mmin : 3;
+    u64 mtba : 1;
+    u64 pad10 : 9;
+    u64 l : 2;
+    u64 pad21 : 11;
+    u64 k : 12;
+    u64 pad44 : 20;
 } Tex1;
 
-typedef struct { s32 l, k; } Lod;
+typedef struct {
+    s32 l;
+    s32 k;
+} Lod;
+
+/* An entry of the texture table: Texture of texture_slot.h with the fields that the loader sets. */
+typedef struct {
+    VecUnion name;     /* 0x00 */
+    Tex0 tex0;         /* 0x10 */
+    Tex1 tex1;         /* 0x18 */
+    u64 unk20;
+    u64 unk28;
+    u64 unk30;
+    u64 unk38;
+    void *file;        /* 0x40 */
+    s16 state;         /* 0x44 */
+    s16 block;
+    s32 args;          /* 0x48 */
+    u16 width;         /* 0x4C */
+    u16 height;
+    u16 addr;
+    u8 type;           /* 0x52 */
+    u8 useOffset;
+    s16 interval;      /* 0x54 */
+    s16 timer;
+    s16 x;
+    s16 y;
+    s16 dx;            /* 0x5C */
+    s16 dy;
+    s16 group;         /* 0x60 */
+    u16 levels;        /* 0x62 */
+    u16 size;          /* 0x64 */
+    u16 palette;       /* 0x66 */
+    s16 offsets[13];   /* 0x68 */
+    s16 age;
+    s16 limit;
+    u8 pad86[10];
+} Texture; /* size 0x90 */
+
+extern Texture D_005E7FB0[];
+
+typedef struct {
+    u64 unk0 : 16;
+    u64 flag : 1;
+    u64 mode : 2;
+    u64 rest : 45;
+} Tex2;
+
+s32 func_0034BE20(s128);
+s32 func_0034D830(s32, s32, s32);
+s32 func_0034DA38(void);
+void func_0034DAA0(Texture *);
 extern Lod D_00534728;
 
-typedef struct { u16 width, height, format; u8 pad[10]; } Image;
-
-#define TEX1 M2C_MEMBER(slot, Tex1 *, 0x18)
-#define TEX0 M2C_MEMBER(slot, Tex0 *, 0x10)
-#define REG(off) M2C_FIELD(slot, u64 *, off)
-
-/* Load a mipmapped texture, applying register overrides after the image headers.
- * Matching devices: preserve the stack copy of the slot index and the two
- * parts of its 0x90-byte stride. Register pins, volatile field accesses and
- * empty constraints keep the header reloads and GS bitfield stores ordered.
- * The no-register path retains a separate test for multiple image levels. */
-s32 func_0034DF18(void *input, s32 groupId, s32 flags) {
-    register s32 group __asm__("$16") = groupId;
-    s32 args = flags;
-    void *file = input;
-    volatile s32 index;
+/* Loads a texture with several levels: the registers that the file gives, the places of the levels and the palette, and the
+   sizes as powers of two, rounded up. */
+s32 func_0034DF18(TextureFile *file, s32 group, s32 args) {
+    s32 index;
     Texture *slot;
-    register Image *images __asm__("$23");
+    Image *images;
+    RegisterValue *reg;
     s32 count;
+    s32 i;
     s32 offset;
-    register s32 total __asm__("$22");
+    s32 total;
+    s32 size;
     s32 palette;
-    register s32 palAddr __asm__("$2");
-    s32 raw;
-    s32 high;
-    s32 ceilWidth;
-    s32 powWidth;
-    s32 ceilHeight;
-    s32 type;
-    s32 one;
-    s32 format;
-    register s32 i __asm__("$20");
     u16 width;
+    /* Matching device: without it width and height take the register of each other. */
     register s32 height __asm__("$11");
     s32 tw;
-    register s32 th __asm__("$7");
+    s32 th;
+    s128 bits;
+    u32 format;
+    u64 type;
 
-    if (func_0034BE20(M2C_FIELD(file, s128 *, 0x10))) return -1;
-    raw = func_0034DA38();
-    type = 2;
-    index = raw;
-    raw *= 8;
-    __asm__ volatile("" : "+m"(index), "+r"(file));
-    {
-        s32 base = index;
-        register s32 levels __asm__("$3") = M2C_FIELD(file, u16 *, 0x20);
-        count = levels;
-        __asm__("" : "+r"(count));
-        slot = (Texture *)((void *)D_005E7FB0 + (raw + base) * 16);
-        M2C_FIELD(slot, volatile u16 *, 0x62) = levels;
+    if (func_0034BE20(file->name.v)) {
+        return -1;
     }
-    M2C_FIELD(slot, void *volatile *, 0x40) = file;
-    {
-        s128 name = M2C_FIELD(file, volatile VecUnion *, 0x10).v;
-        M2C_FIELD(slot, volatile s16 *, 0x60) = group;
-        M2C_FIELD(slot, VecUnion *, 0).v = name;
-    }
-    M2C_FIELD(slot, volatile s32 *, 0x48) = args;
-    slot->type = type;
+    index = func_0034DA38();
+    slot = &D_005E7FB0[index];
+    count = slot->levels = file->levels;
+    slot->file = file;
+    slot->name.v = file->name.v;
+    slot->group = group;
+    slot->args = args;
+    slot->type = 2;
     slot->state = 0;
     func_0034DAA0(slot);
-    __asm__ volatile("" : "+r"(file));
-    images = file + 0x30;
-    if (M2C_FIELD(file, volatile u16 *, 0x24)) {
-        void *reg;
-        register s32 nregs __asm__("$5");
-        void *start;
-        s32 bytes;
-        s32 imageCount = M2C_FIELD(file, u16 *, 0x20);
-        if (M2C_FIELD(file, u16 *, 0x22)) bytes = imageCount * 16 + 16;
-        else bytes = imageCount * 16;
-        {
-            start = (void *)images + bytes;
-            __asm__("" : "+r"(start) : : "memory");
-        }
-        i = 0;
-        nregs = M2C_FIELD(file, u16 *, 0x24);
-        if (!nregs) goto skip;
-        reg = start;
-        do {
-            switch (M2C_FIELD(reg, u64 *, 8)) {
-            case 0x47: REG(0x30) = *(u64 *)reg; break;
-            case 6: REG(0x10) = *(u64 *)reg; break;
-            case 0x14: REG(0x18) = *(u64 *)reg; break;
-            case 8: REG(0x20) = *(u64 *)reg; break;
-            case 0x42: REG(0x28) = *(u64 *)reg; break;
+    if (file->registerCount) {
+        reg = (RegisterValue *) &file->images[file->levels + (file->hasPalette ? 1 : 0)];
+        for (i = 0; i < file->registerCount; i++) {
+            switch (reg[i].address) {
+            case 0x47:
+                ((RegisterData *) &slot->unk30)->value = reg[i].data.value;
+                break;
+            case 6:
+                ((RegisterData *) &slot->tex0)->value = reg[i].data.value;
+                break;
+            case 0x14:
+                ((RegisterData *) &slot->tex1)->value = reg[i].data.value;
+                break;
+            case 8:
+                ((RegisterData *) &slot->unk20)->value = reg[i].data.value;
+                break;
+            case 0x42:
+                ((RegisterData *) &slot->unk28)->value = reg[i].data.value;
+                break;
             case 0x101:
                 slot->useOffset = 1;
-                slot->dx = M2C_FIELD(reg, u16 *, 0);
-                slot->dy = M2C_FIELD(reg, u16 *, 2);
-                slot->interval = M2C_FIELD(reg, u16 *, 4);
+                slot->dx = reg[i].data.part[0];
+                slot->dy = reg[i].data.part[1];
+                slot->interval = reg[i].data.part[2];
                 break;
-            default: goto advance;
             }
-            nregs = M2C_FIELD(file, volatile u16 *, 0x24);
-advance:
-            i++;
-            reg += 16;
-        } while (i < nregs);
-        goto check;
-    }
-skip:
-    __asm__("" : "+r"(count));
-check:
-    if (count >= 2) {
-        TEX1.lcm = 0;
-        if (TEX1.mmin >= 2) {
-            TEX1.mxl = count - 1;
-        } else {
-            TEX1.mxl = count - 1;
-            TEX1.mmag = 1;
-            TEX1.mmin = 5;
         }
-        TEX1.mtba = 0;
-        if (!TEX1.l && !TEX1.k) {
-            TEX1.l = D_00534728.l;
-            TEX1.k = D_00534728.k;
+    }
+    images = file->images;
+    if (count >= 2) {
+        slot->tex1.lcm = 0;
+        if (slot->tex1.mmin >= 2) {
+            slot->tex1.mxl = count - 1;
+        } else {
+            slot->tex1.mxl = count - 1;
+            slot->tex1.mmag = 1;
+            slot->tex1.mmin = 5;
+        }
+        slot->tex1.mtba = 0;
+        if (!slot->tex1.l && !slot->tex1.k) {
+            slot->tex1.l = D_00534728.l;
+            slot->tex1.k = D_00534728.k;
         }
     }
     offset = 0;
-    i = 0;
     total = 0;
-    if (count) {
-        s16 *address = (void *)slot + 0x68;
-        Image *image = images;
-        s32 remaining = count;
-        do {
-            s32 size = func_0034D830(image->format, image->width, image->height);
-            image++;
-            *address++ = offset;
-            total += size;
-            offset += size;
-        } while (--remaining);
-        i = count;
+    for (i = 0; i < count; i++) {
+        size = func_0034D830(images[i].format, images[i].width, images[i].height);
+        slot->offsets[i] = offset;
+        total += size;
+        offset += size;
     }
-    if (M2C_FIELD(file, u16 *, 0x22)) {
+    if (file->hasPalette) {
         palette = func_0034D830(images[i].format, images[i].width, images[i].height);
-
-        palAddr = i * 2;
-        palAddr += (s32)slot;
-        M2C_FIELD(palAddr, s16 *, 0x68) = offset;
-    } else palette = 0;
+        slot->offsets[i] = offset;
+    } else {
+        palette = 0;
+    }
     slot->size = total;
     slot->palette = palette;
-    width = M2C_FIELD(images, u16 *, 0);
-    height = M2C_FIELD(images, u16 *, 2);
-    M2C_FIELD(slot, u16 *, 0x4C) = width;
-    M2C_FIELD(slot, u16 *, 0x4E) = height;
-    /* Retail probes the indexed format here, but does not use the result.
-     * Keep both sides of that test before the two packed sign counts. */
-    {
-        register u32 below __asm__("$2") = 0x13;
-        u32 code = images->format;
-        if (code == below) {
-            __asm__("" : "+r"(below));
-        } else {
-            below = code < 0x14;
-        }
-        __asm__ volatile("" : : "r"(below));
-    }
-    {
-        register s128 leading __asm__("$2");
-        __asm__ volatile("plzcw %0,%1" : "=r"(leading) : "r"(width));
-        __asm__("sll %0,%1,0" : "=r"(tw) : "r"(leading));
-        __asm__ volatile("plzcw %0,%1" : "=r"(leading) : "r"(height));
-        __asm__("sll %0,%1,0" : "=r"(th) : "r"(leading));
-    }
-    __asm__("" : "+r"(tw), "+r"(th) : : "memory");
-    __asm__ volatile("");
-    /* For positive dimensions, round each logarithm up. */
-    high = 30;
-    format = ((volatile Image *)images)->format;
-    __asm__ volatile("");
-    one = 1;
-    tw = high - tw;
-    th = high - th;
-    powWidth = one << tw;
-    ceilWidth = tw + 1;
-    if (powWidth ^ width) tw = ceilWidth;
-    ceilHeight = th + 1;
-    if ((one << th) ^ height) th = ceilHeight;
-    TEX0.format = format;
-    TEX0.tw = tw;
-    TEX0.th = th;
-    __asm__("" : "+r"(images) : "m"(TEX0));
-    switch (M2C_FIELD(images, u16 *, 4)) {
+    width = images->width;
+    height = images->height;
+    slot->width = width;
+    slot->height = height;
+    /* Matching device: the game tests the format here and does nothing with the answer. That a size was chosen that is not used
+       is a guess. */
+    format = images->format;
+    switch (format) {
+    case 0:
+        size = 4;
+        break;
     case 0x13:
-    case 0x14: TEX0.stride = ((width + 127) >> 7) * 2; break;
-    default: TEX0.stride = (width + 63) >> 6; break;
+        size = 1;
+        break;
+    case 0x14:
+        size = 2;
+        break;
     }
-    if (!((s32)((REG(0x30) >> 16) & 1))) {
-        REG(0x30) = ((REG(0x30) | 0x10000) & ~0x60000ULL) | 0x20000;
+    /* The leading zeros of both sizes, each set by the instruction itself (low_word gives the height another register). */
+    __asm__ volatile("plzcw %0,%1" : "=r"(bits) : "r"(width));
+    __asm__("sll %0,%1,0" : "=r"(tw) : "r"(bits));
+    __asm__ volatile("plzcw %0,%1" : "=r"(bits) : "r"(height));
+    __asm__("sll %0,%1,0" : "=r"(th) : "r"(bits));
+    type = images->format;
+    tw = 30 - tw;
+    if ((1 << tw) != width) {
+        tw++;
+    }
+    slot->tex0.format = type;
+    th = 30 - th;
+    if ((1 << th) != height) {
+        th++;
+    }
+    slot->tex0.tw = tw;
+    slot->tex0.th = th;
+    switch (images->format) {
+    case 0x13:
+    case 0x14:
+        slot->tex0.stride = ((width + 127) >> 7) * 2;
+        break;
+    default:
+        slot->tex0.stride = (width + 63) >> 6;
+        break;
+    }
+    if (!((Tex2 *) &slot->unk30)->flag) {
+        slot->unk30 = ((slot->unk30 | 0x10000) & ~0x60000ULL) | 0x20000;
     }
     return index;
 }

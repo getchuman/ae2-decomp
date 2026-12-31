@@ -38,9 +38,7 @@ void func_002A1EB0(s32 arg0) {
     s128 dir, to, rotated;
     f32 time;
     f32 dy, f, x, z;
-    f32 threshold;
-    /* Matching device to load the horizontal scale before the vector components. */
-    register f32 dx __asm__("$f2");
+    f32 threshold, dx;
     s32 k, step, kind;
 
     if (M2C_FIELD(arg0, s32 *, 0x7D0) == 0) {
@@ -73,8 +71,8 @@ void func_002A1EB0(s32 arg0) {
         if (step >= 0) {
             f = float_clamp(func_001A2C40((time - (f32) step) * 0.033333332f * 3.1415926f - 1.5707963f), 0.2f, 1.0f);
             dx = M2C_FIELD(arg0, f32 *, 0x9F0);
-            z = v.f[2];
-            dx = dx * z * f;
+            dx *= (z = v.f[2]);
+            dx *= f;
             dy = M2C_FIELD(arg0, f32 *, 0x9FC) * -(x = v.f[0]) * f;
             M2C_FIELD(arg0, f32 *, 0x9EC) = float_clamp(M2C_FIELD(arg0, f32 *, 0x9EC) + dx, 0.0f, 1.0f);
             M2C_FIELD(arg0, f32 *, 0x9F8) = float_clamp(M2C_FIELD(arg0, f32 *, 0x9F8) + dy, 0.0f, 1.0f);

@@ -5,97 +5,95 @@ void func_00345B60(s32);
 s32 func_00345888(s128);
 void func_00345D00(s32);
 
+/* The names are guesses. */
 typedef struct {
     f32 weight;
     s32 handle;
     s32 index;
-    u8 pad[20];
+    s32 unkC[5];
 } Choice;
 
 typedef union {
-    struct { u32 first; u32 second; } words;
+    struct { u32 names, unk4; } words;
     u64 packed;
-} Pair;
+} Entry;
 
-extern Pair D_004D7670[];
+typedef struct {
+    u8 pad0[0x2E4];
+    s32 active;
+    u8 pad2E8[0x108];
+    s32 current;
+    u8 pad3F4[0x1C];
+    Choice choices[12];
+} Menu;
+
+extern Entry D_004D7670[];
 extern s128 D_004D7620[], D_004D75E0[], D_004D7600[];
 
-/* Matching device: pins reproduce the two-word table copy, including
- * the unused second word. Keep the low word live through the index load,
- * and separate the three handle updates with memory barriers. */
-void func_00303830(s32 arg0, s32 arg1)
+#define ENABLED(menu, offset) M2C_FIELD((offset) + (s32) (menu), s32 *, 0x5B8)
+#define MARK(menu, i) M2C_FIELD(menu, s32 *, 0x588 + (i) * 4)
+#define RELEASE(handle)              \
+    do {                             \
+        if (handle >= 0) {           \
+            func_00345B60(handle);   \
+            handle = -1;             \
+        }                            \
+    } while (0)
+
+void func_00303830(s32 arg0, Menu *menu)
 {
-    register s32 menu __asm__("$19") = arg1;
-    s32 old;
     s32 current = -1;
     s32 i;
-    s32 off;
-    Choice *c;
-    Pair *pair;
-    Pair entry;
+    Choice *choice;
+    Entry *entry;
+    Entry copy;
 
-    if (M2C_FIELD(menu, s32 *, 0x2E4)) current = M2C_FIELD(menu, s32 *, 0x3F0);
+    if (menu->active) current = menu->current;
 
-    for (i = 0, c = (Choice *)(menu + 0x410), pair = D_004D7670; i < 12; i++, pair++, c++) {
+    for (i = 0, choice = menu->choices, entry = D_004D7670; i < 12; i++, entry++, choice++) {
+        s32 offset;
+
         if (i == 9) continue;
         if (i == 10) continue;
-        off = i << 5;
+        offset = i << 5;
+        if (choice->handle >= 0) {
+            func_00345B60(choice->handle);
+            choice->handle = -1;
+        }
+        if (!ENABLED(menu, offset)) continue;
+        if (choice->handle < 0) {
+            u64 unused = entry->words.unk4;
+            u64 names = entry->words.names;
+            s32 name;
 
-        if (c->handle >= 0) {
-            func_00345B60(c->handle);
-            c->handle = -1;
-        }
-        {
-            s32 base = off + menu;
-            s32 enabled = M2C_FIELD(base, s32 *, 0x5B8);
-            if (!enabled) continue;
-        }
-        if (c->handle < 0) {
-            register s32 idx __asm__("$3");
-            u64 low;
-            u64 high;
-            high = pair->words.second;
-            low = pair->words.first;
-            entry.words.first = low;
-            entry.words.second = high;
-            idx = c->index;
-            idx -= 1;
-            __asm__("" : "+r"(idx) : "r"(low));
-            c->handle = func_00345888(*(s128 *)((idx * 16) + (s32)entry.words.first));
-            func_00345D00(c->handle);
+            copy.words.names = names;
+            copy.words.unk4 = unused;
+            name = choice->index;
+            name -= 1;
+            choice->handle = func_00345888(*(s128 *) (name * 16 + (s32) copy.words.names));
+            func_00345D00(choice->handle);
         }
         if (i == 1) continue;
-        if (i == current) c->weight += (1.0f - c->weight) * 0.25f;
-        else c->weight *= 0.75f;
+        if (i == current) choice->weight += (1.0f - choice->weight) * 0.25f;
+        else choice->weight *= 0.75f;
     }
-    old = M2C_FIELD(menu, s32 *, 0x588);
-    if (old >= 0) {
-        func_00345B60(old);
-        M2C_FIELD(menu, s32 *, 0x588) = -1;
-    }
-    {
-        s32 handle = func_00345888(current == 0 ? D_004D7620[0] : D_004D7620[1]);
-        M2C_FIELD(menu, s32 *, 0x588) = handle;
-        __asm__("" ::: "memory");
-    }
-    old = M2C_FIELD(menu, s32 *, 0x58C);
-    if (old >= 0) {
-        func_00345B60(old);
-        M2C_FIELD(menu, s32 *, 0x58C) = -1;
-    }
-    {
-        s32 handle = func_00345888(current == 1 ? D_004D75E0[0] : D_004D75E0[1]);
-        M2C_FIELD(menu, s32 *, 0x58C) = handle;
-        __asm__("" ::: "memory");
-    }
-    old = M2C_FIELD(menu, s32 *, 0x590);
-    if (old >= 0) {
-        func_00345B60(old);
-        M2C_FIELD(menu, s32 *, 0x590) = -1;
-    }
-    {
-        s32 handle = func_00345888(current == 1 ? D_004D7600[0] : D_004D7600[1]);
-        M2C_FIELD(menu, s32 *, 0x590) = handle;
 
+    RELEASE(MARK(menu, 0));
+    if (current == 0) {
+        MARK(menu, 0) = func_00345888(D_004D7620[0]);
+    } else {
+        MARK(menu, 0) = func_00345888(D_004D7620[1]);
+    }
+    RELEASE(MARK(menu, 1));
+    if (current == 1) {
+        MARK(menu, 1) = func_00345888(D_004D75E0[0]);
+    } else {
+        MARK(menu, 1) = func_00345888(D_004D75E0[1]);
+    }
+    RELEASE(MARK(menu, 2));
+    if (current == 1) {
+        MARK(menu, 2) = func_00345888(D_004D7600[0]);
+    } else {
+        MARK(menu, 2) = func_00345888(D_004D7600[1]);
     }
 }

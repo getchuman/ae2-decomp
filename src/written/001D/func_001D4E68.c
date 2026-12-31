@@ -23,6 +23,7 @@ extern s32 D_00536504;
 void func_001D4E68(void)
 {
     s32 sounds[32], spatial[32];
+    s32 count, size;
 
     D_005364FC = 0;
     D_00536504 = 0;
@@ -44,22 +45,17 @@ void func_001D4E68(void)
             spatial[D_00536504++] = handle;
         }
     }
-    /* Matching device: keep each count in a0 for the size calculation. */
-    {
-        register s32 count __asm__("$4") = D_005364FC;
-        if (count) {
-            s32 size = count * sizeof(s32);
-            D_005364F8 = func_001A3868(size, D_00534FA0, D_0053479C);
-            memcpy(D_005364F8, sounds, size);
-        }
+    if (D_005364FC) {
+        count = D_005364FC;
+        size = count * sizeof(s32);
+        D_005364F8 = func_001A3868(size, D_00534FA0, D_0053479C);
+        memcpy(D_005364F8, sounds, size);
     }
-    {
-        register s32 count __asm__("$4") = D_00536504;
-        if (count) {
-            s32 size = count * sizeof(s32);
-            D_00536500 = func_001A3868(size, D_00534FA0, D_0053479C);
-            memcpy(D_00536500, spatial, size);
-        }
+    if (D_00536504) {
+        count = D_00536504;
+        size = count * sizeof(s32);
+        D_00536500 = func_001A3868(size, D_00534FA0, D_0053479C);
+        memcpy(D_00536500, spatial, size);
     }
     func_0019F408();
 }

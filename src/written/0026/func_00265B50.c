@@ -57,35 +57,19 @@ extern M2C_UNK D_0051CD90[];
 extern s32 D_00535764;
 extern M2C_UNK D_00535768[];
 
+/* 1 while one of the buttons is held. The name is a guess. */
+static inline s32 is_pressed(void) {
+    return M2C_FIELD(func_00223810(0), s32 *, 0x60) == 1 || func_00223738(0) != 0 || func_00223660(0) != 0;
+}
+
 void func_00265B50(void *arg0) {
-    Pair64 c_0;
-    Pair64 c_10;
-    VecUnion sp20;
-    Pair64 c_30;
-    f32 temp_f20;
-    f32 temp_f21;
-    f32 temp_f21_2;
-    f32 temp_v1_2;
-    f32 temp_v1_3;
-    f32 temp_a0;
-    s32 temp_v0;
-    f32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v1;
+    s32 state, limit;
     register s32 timer __asm__("$3");
-    s32 limit;
-    s128 scale, low, high;
+    s32 obj;
     s32 keep;
-    register f32 zero __asm__("$3");
-    register s32 one __asm__("$4");
-    register s32 obj __asm__("$4");
-    s32 var_s0;
-    s64 var_v0_2;
-    register s64 var_v1 __asm__("$3");
 
     func_00224DB0(vec_set(0.0f, 0.0f, 0.0f, 255.0f));
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4);
-    switch (temp_v1) {
+    switch (M2C_FIELD(arg0, s32 *, 4)) {
     case 0x64:
         func_00350968(0x10000000);
         func_00192BD8(M2C_FIELD((void *)D_0051CC40, s128 *, 0));
@@ -93,8 +77,8 @@ void func_00265B50(void *arg0) {
         D_00535764 = D_003E0664[0] == 2;
         func_0019BBC0();
         M2C_FIELD(arg0, s8 *, 0x40) = 1;
-        obj = (s32) arg0;
-        goto start_99;
+        func_00265B40((s32) arg0, 0x99);
+        break;
     case 0x65:
         if (M2C_FIELD(arg0, s32 *, 8) == 0x1E) {
             func_0021D938(0, 1, 0);
@@ -102,9 +86,11 @@ void func_00265B50(void *arg0) {
         }
         break;
     case 0x67:
-        temp_v0 = func_0021DA88();
-        if (temp_v0 == 0) break;
-        switch (temp_v0) {
+        state = func_0021DA88();
+        if (state == 0) {
+            break;
+        }
+        switch (state) {
         case 2:
             func_00265B40((s32) arg0, 0x79);
             break;
@@ -118,8 +104,8 @@ void func_00265B50(void *arg0) {
         }
         func_0021DA30();
         break;
-    /* Matching devices: reserve s0 across the tests so only the taken
-     * branches restore it. Keep the timer and call arguments in order. */
+    /* Matching devices: "keep" is never set; it only makes two branches likely ones. The timer and the object
+     * are held in their registers up to the test and the call. */
     case 0x79:
         func_00223480((s32) (void *)D_00535768);
 
@@ -163,87 +149,72 @@ check_time:
     case 0x98:
         if (D_00535764 != 0) {
             M2C_FIELD(arg0, s8 *, 0x40) = 0;
-            obj = (s32) arg0;
-start_99:
-            func_00265B40(obj, 0x99);
+            func_00265B40((s32) arg0, 0x99);
             break;
         }
         func_00265B40((s32) arg0, 0xA1);
         break;
     case 0x99:
         if (M2C_FIELD(arg0, s8 *, 0x40) == 1) {
-            c_0 = func_0026AC68((s32) (void *)D_0051CC80, 0, 0, 0x200, 0x200);
-            var_v0_2 = c_0.a;
-            var_v1 = c_0.b;
+            M2C_FIELD(arg0, Pair64 *, 0x30) = func_0026AC68((s32) (void *)D_0051CC80, 0, 0, 0x200, 0x200);
         } else {
-            c_10 = func_0026AC68((s32) (void *)D_0051CC90, 0, 0, 0x200, 0x200);
-            var_v0_2 = c_10.a;
-            var_v1 = c_10.b;
+            M2C_FIELD(arg0, Pair64 *, 0x30) = func_0026AC68((s32) (void *)D_0051CC90, 0, 0, 0x200, 0x200);
         }
-        M2C_FIELD(arg0, s64 *, 0x30) = var_v0_2;
-        M2C_FIELD(arg0, s64 *, 0x38) = var_v1;
-        /* Pack (0.5, 0.5, 0, 0), retaining the zero pair for the next
-         * vector. Constraints keep the handle stores ahead of the pack. */
-        __asm__ volatile("" ::: "memory");
-        __asm__("ppacw %0,%1,%1" : "=&r"(low) : "r"(0x3F000000) : "$3");
-        zero = 0.0f;
-        __asm__("ppacw %0,%1,%1" : "=r"(high) : "r"(zero));
-        __asm__ volatile("nop");
-        __asm__("ppacw %0,%2,%1" : "=r"(scale) : "r"(low), "r"(high));
-
-        func_0026B3B8((s32) (arg0 + 0x30), scale);
-        __asm__ volatile("nop");
-        __asm__("ppacw %0,%1,%1" : "=r"(scale) : "r"(high));
-        func_0026A560(arg0 + 0x30, scale);
+        func_0026B3B8((s32) (arg0 + 0x30), vec_set(0.5f, 0.5f, 0.0f, 0.0f));
+        func_0026A560(arg0 + 0x30, vec_set(0.0f, 0.0f, 0.0f, 0.0f));
         func_0026B9C8((s32) (arg0 + 0x30), 0);
         func_0026B6B8((s32) (arg0 + 0x30), 0xA);
         func_00265B40((s32) arg0, 0x9A);
         break;
-    case 0x9A:
-        temp_f21 = (f32) M2C_FIELD(arg0, s32 *, 8);
-        temp_v1_2 = low_float(func_0020BE98(M2C_FIELD((void *)D_0051CCA0, s128 *, 0), M2C_FIELD((void *)D_0051CCB0, s128 *, 0), vec_unit_w()));
-        temp_v0_2 = (float_min(1.0f, temp_f21 / temp_v1_2) * 128.0f);
-        func_0026A560(arg0 + 0x30, vec_set(temp_v0_2, temp_v0_2, temp_v0_2, temp_v0_2));
+    case 0x9A: {
+        f32 time, limit, level;
+        s128 scale;
+
+        time = (f32) M2C_FIELD(arg0, s32 *, 8);
+        limit = low_float(func_0020BE98(M2C_FIELD((void *)D_0051CCA0, s128 *, 0), M2C_FIELD((void *)D_0051CCB0, s128 *, 0), vec_unit_w()));
+        level = (float_min(1.0f, time / limit) * 128.0f);
+        func_0026A560(arg0 + 0x30, vec_set(level, level, level, level));
         scale = func_0020BE98(M2C_FIELD((void *)D_0051CCC0, s128 *, 0), M2C_FIELD((void *)D_0051CCD0, s128 *, 0), vec_unit_w());
         func_0026B3B8((s32) (arg0 + 0x30), scale);
-        if (temp_v1_2 <= temp_f21) {
+        if (limit <= time) {
             func_00265B40((s32) arg0, 0x9B);
         }
         break;
-    case 0x9B:
-        temp_f20 = (f32) M2C_FIELD(arg0, s32 *, 8);
+    }
+    case 0x9B: {
+        VecUnion sp20;
+        f32 time;
+        s128 scale;
+
+        time = (f32) M2C_FIELD(arg0, s32 *, 8);
         sp20.v = func_0020BE98(M2C_FIELD((void *)D_0051CCE0, s128 *, 0), M2C_FIELD((void *)D_0051CCF0, s128 *, 0), vec_unit_w());
         func_0026A560(arg0 + 0x30, vec_set(128.0f, 128.0f, 128.0f, 128.0f));
         scale = func_0020BE98(M2C_FIELD((void *)D_0051CD00, s128 *, 0), M2C_FIELD((void *)D_0051CD10, s128 *, 0), vec_unit_w());
         func_0026B3B8((s32) (arg0 + 0x30), scale);
-        if ((M2C_FIELD(arg0, s8 *, 0x40) != 1) || !((sp20.f[3] - (sp20.f[0] + sp20.f[1])) <= temp_f20)) {
-            if (low_float(pcpyud_a0(func_0020BE98(M2C_FIELD((void *)D_0051CD20, s128 *, 0), M2C_FIELD((void *)D_0051CD30, s128 *, 0), vec_unit_w()))) < temp_f20) {
-                var_s0 = 0;
-                temp_v0 = func_00223810(0);
-                one = 1;
-                if ((M2C_FIELD(temp_v0, s32 *, 0x60) == one) || (func_00223738(0) != 0) || (func_00223660(0) != 0)) {
-                    var_s0 = 1;
-                }
-                if (var_s0 != 0) {
-                    func_00265B40((s32) arg0, 0x9C);
-                    break;
-                }
-            }
-        } else {
+        if (M2C_FIELD(arg0, s8 *, 0x40) == 1 && sp20.f[3] - (sp20.f[0] + sp20.f[1]) <= time) {
             func_00265B40((s32) arg0, 0x9C);
+        } else if (low_float(pcpyud_a0(func_0020BE98(M2C_FIELD((void *)D_0051CD20, s128 *, 0), M2C_FIELD((void *)D_0051CD30, s128 *, 0), vec_unit_w()))) < time) {
+            if (is_pressed()) {
+                func_00265B40((s32) arg0, 0x9C);
+            }
         }
         break;
-    case 0x9C:
-        temp_f21_2 = (f32) M2C_FIELD(arg0, s32 *, 8);
-        temp_v1_3 = low_float(prot3w(func_0020BE98(M2C_FIELD((void *)D_0051CD40, s128 *, 0), M2C_FIELD((void *)D_0051CD50, s128 *, 0), vec_unit_w())));
-        temp_a0 = (float_max(0, (1.0f - (temp_f21_2 / temp_v1_3)) * 128.0f));
-        func_0026A560(arg0 + 0x30, vec_set(temp_a0, temp_a0, temp_a0, temp_a0));
+    }
+    case 0x9C: {
+        f32 time, limit, level;
+        s128 scale;
+
+        time = (f32) M2C_FIELD(arg0, s32 *, 8);
+        limit = low_float(prot3w(func_0020BE98(M2C_FIELD((void *)D_0051CD40, s128 *, 0), M2C_FIELD((void *)D_0051CD50, s128 *, 0), vec_unit_w())));
+        level = (float_max(0, (1.0f - (time / limit)) * 128.0f));
+        func_0026A560(arg0 + 0x30, vec_set(level, level, level, level));
         scale = func_0020BE98(M2C_FIELD((void *)D_0051CD60, s128 *, 0), M2C_FIELD((void *)D_0051CD70, s128 *, 0), vec_unit_w());
         func_0026B3B8((s32) (arg0 + 0x30), scale);
-        if (temp_v1_3 <= temp_f21_2) {
+        if (limit <= time) {
             func_00265B40((s32) arg0, 0x9D);
         }
         break;
+    }
     case 0x9D:
         if (M2C_FIELD(arg0, s32 *, 8) >= 0x3D) {
             func_0026B328((s32) (arg0 + 0x30));
@@ -255,16 +226,15 @@ start_99:
         }
         break;
     case 0xA2:
-        c_30 = func_00248AC0(M2C_FIELD((void *)D_0051CD80, s128 *, 0));
-        M2C_FIELD(arg0, Pair64 *, 0x10) = c_30;
+        M2C_FIELD(arg0, Pair64 *, 0x10) = func_00248AC0(M2C_FIELD((void *)D_0051CD80, s128 *, 0));
         func_00249078((s32) (arg0 + 0x10), 1);
         func_002499A8((s32) (arg0 + 0x10), M2C_FIELD((void *)D_0051CD90, s128 *, 0));
         func_00265B40((s32) arg0, 0xA3);
         break;
     case 0xA3:
-        temp_v0_3 = func_002491A0((s32) (arg0 + 0x10));
-        if (temp_v0_3 != 0) {
-            if (temp_v0_3 == 1) {
+        state = func_002491A0((s32) (arg0 + 0x10));
+        if (state != 0) {
+            if (state == 1) {
             case 0xA1:
                 func_00265B40((s32) arg0, 0xA6);
                 break;

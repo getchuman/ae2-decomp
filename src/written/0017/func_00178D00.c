@@ -28,10 +28,6 @@ void func_00178D00(State *s, f32 amount) {
     } args;
 
     s32 obj;
-    s32 mode;
-    /* Match the two comparisons emitted by the three-way switch. */
-    register s32 belowTwo __asm__("$2");
-    s32 one;
 
     args.state = s;
     args.amount = amount;
@@ -39,31 +35,19 @@ void func_00178D00(State *s, f32 amount) {
     obj = s->owner;
     args.value = s->value;
     args.scale = s->scale;
-    mode = func_00138F50(obj);
-    /* func_00138F50 always returns 0, 1, or 2. */
-    belowTwo = mode < 2;
-    one = 1;
-    if (mode != one) {
-        if (belowTwo) {
-            if (mode != 0) goto submit;
-            goto modeZero;
-        }
-        if (mode != 2) goto submit;
-        goto modeTwo;
+    switch (func_00138F50(obj)) {
+    case 0:
+        args.count = s->count[0];
+        break;
+    case 1:
+        args.count = s->count[1];
+        break;
+    case 2:
+        args.count = s->count[2];
+        break;
     }
-    goto modeOne;
-
-modeZero:
-    args.count = s->count[0];
-    goto submit;
-modeOne:
-    args.count = s->count[1];
-    goto submit;
-modeTwo:
-    args.count = s->count[2];
-submit:
     script_begin();
     script_push(script_int((s32)&args));
-    func_001DABD0(D_004F6940[0], D_004F6950[0], 0, vec_with_z(0, 1.0f));
+    func_001DABD0(D_004F6940[0], D_004F6950[0], 0, vec_with_z_in_high(0, 1.0f));
     script_end();
 }

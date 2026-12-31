@@ -1,64 +1,48 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-extern void *D_005354D4;
+/* The names are guesses. */
+typedef struct {
+    u8 on;
+    u8 unk1;
+    u8 x;
+    u8 y;
+    f32 score;
+} Item;
 
-void func_00234618(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
-  u8 enabled;
-  f32 temp_f0;
-  f32 previous;
-  /* Matching device: retain the base in t1 and the second address in v0. */
-  register s32 base __asm__("$9") = arg0;
-  s32 index;
-  void *p;
-  f32 best;
-  s32 i;
-  register s32 address __asm__("$2");
-  best = 0.0f;
-  i = 0;
-  index = -1;
-  p = (void *)(arg0 + 0x24);
-  for (; i < 0x400; i++) {
-    if (M2C_FIELD(p, u8 *, -4) != 0) {
-      if (D_005354D4 != NULL) {
-        enabled = M2C_MEMBER((void *)(i + (s32)D_005354D4), u8 *, 0x22AC);
-        if (enabled == 0) {
-          goto next;
+typedef struct {
+    u8 unk0[0x20];
+    Item items[0x400];
+} List;
+
+typedef struct {
+    u8 unk0[0x74];
+    f32 last;
+    u8 unk78[0x2234];
+    u8 open[0x400];
+} State;
+
+extern State *D_005354D4;
+
+/* The open item with the highest score below the limit; 0 and 0 if there is none or if the score is the same as last time. */
+void func_00234618(List *list, u8 *outX, u8 *outY, f32 limit) {
+    f32 best = 0.0f;
+    s32 i = 0;
+    s32 index = -1;
+    Item *item;
+
+    for (; i < 0x400; i++) {
+        if (list->items[i].on != 0 && (D_005354D4 == NULL || D_005354D4->open[i] != 0) && list->items[i].score < limit && best < list->items[i].score) {
+            best = list->items[i].score;
+            index = i;
         }
-      }
-      temp_f0 = M2C_FIELD(p, f32 *, 0);
-
-      if (fparg0 > temp_f0) {
-        if (!(best < temp_f0)) {
-          goto next;
-        }
-        best = temp_f0;
-        index = i;
-      }
     }
-next:
-    p += 8;
-  }
-
-  if (index != (-1)) {
-    previous = M2C_FIELD(D_005354D4, f32 *, 0x74);
-    if (previous != best) {
-      M2C_FIELD(D_005354D4, f32 *, 0x74) = best;
-      goto found;
+    if (index == -1 || D_005354D4->last == best) {
+        *outY = 0;
+        *outX = 0;
+        return;
     }
-  }
-  M2C_FIELD(arg2, u8 *, 0) = 0U;
-  M2C_FIELD(arg1, u8 *, 0) = 0U;
-  return;
-found:
-  address = index * 8;
-
-  p = (void *)(base + address);
-  /* Keep the two equivalent address calculations separate as in retail. */
-  __asm__("" : "+r"(address));
-  address += base;
-  __asm__("" : "+r"(p));
-  M2C_FIELD(arg1, u8 *, 0) = (u8) M2C_MEMBER(p, u8 *, 0x22);
-  M2C_MEMBER(arg2, u8 *, 0) = (u8) M2C_MEMBER(address, u8 *, 0x23);
-  return;
+    D_005354D4->last = best;
+    item = &list->items[index];
+    *outX = item->x;
+    *outY = list->items[index].y;
 }

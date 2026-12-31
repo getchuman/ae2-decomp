@@ -47,209 +47,129 @@ static inline s32 start_sound(s128 name, s128 at) {
     return id;
 }
 
-void func_001F01D0(s32 arg0, s32 object, s32 state) {
-    /* Matching devices: pin the table result, quaternion operands and
-     * transformed vectors. Empty asm preserves load and store order, and
-     * keeps the effect scale separate from sound volume in f12. */
-    Matrix rot;
-    s8 *entry;
-    f32 intensity;
-    s128 effect;
-    s128 name;
-    s128 temp_a2_2;
-    s128 temp_s0;
-    s128 temp_s0_2;
-    s128 temp_s0_3;
-    register s128 temp_s2 __asm__("$18");
-    register s128 temp_s2_2 __asm__("$18");
-    s128 temp_s4;
-    s128 candidate;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 var_a0;
-    s32 index;
-    s32 match;
-    s32 var_v0_2;
-    void *data;
-    s32 counter;
-    register f32 scale __asm__("$f12");
+/* The names are guesses. */
+typedef struct {
+    VecUnion turn[2], step[2];
+    s32 effect, sound, frame;
+} Glow;
+#define GLOW ((Glow *) state)
 
-    data = func_001E7200(object);
-    entry = (void *)&D_00512050;
-    name = M2C_FIELD(data, VecUnion *, 0).v;
-    index = 0;
-    if (vec_is_nonzero(D_00512050)) {
+static inline void normalize(VecUnion *turn) {
+    turn->v = quat_normalize(turn->v);
+}
+static inline s128 normalize_in_place(s128 a) {
+    __asm__ volatile("vsqd.xyzw $vf1,(--$vi14)");
+    __asm__ volatile("vsqd.xyzw $vf2,(--$vi14)");
+    __asm__ volatile("qmtc2 %0,$vf1" : : "r"(a));
+    __asm__ volatile("vmul.xyzw $vf2,$vf1,$vf1");
+    __asm__ volatile("vmulax.w ACC,$vf0,$vf2x");
+    __asm__ volatile("vmadday.w ACC,$vf0,$vf2y");
+    __asm__ volatile("vmaddaz.w ACC,$vf0,$vf2z");
+    __asm__ volatile("vmaddw.w $vf2,$vf0,$vf2w");
+    __asm__ volatile("vrsqrt Q,$vf0w,$vf2w");
+    __asm__ volatile("vwaitq");
+    __asm__ volatile("vmulq.xyzw $vf1,$vf1,Q");
+    __asm__ volatile("qmfc2 %0,$vf1" : "=r"(a));
+    __asm__ volatile("vlqi.xyzw $vf2,($vi14++)");
+    __asm__ volatile("vlqi.xyzw $vf1,($vi14++)");
+    return a;
+}
+static inline s32 find_name(s128 name, s128 *names) {
+    s32 i = 0;
+
+    if (vec_is_nonzero(((VecUnion *) names)->v)) {
         do {
-            candidate = M2C_FIELD(entry, s128 *, 0);
-            entry = entry + 0x10;
-            if (vec_equal(name, candidate) != 0) {
-                match = index;
-                goto block_5;
+            s128 found = *names;
+
+            names++;
+            if (vec_equal(name, found) != 0) {
+                return i;
             }
-            index += 1;
-        } while (vec_is_nonzero(M2C_FIELD(entry, VecUnion *, 0).v));
+            i++;
+        } while (vec_is_nonzero(((VecUnion *) names)->v));
     }
-    match = -1;
-block_5:
-    if (~match == 0) {
-        goto block_9;
-    }
-    intensity = (func_001A2C40(((f32) M2C_FIELD(state, s32 *, 0x48) * 0.03125f * 3.1415926f) - 1.5707963f) * 0.4f) + 0.2f;
-    func_001E74C0(object, 0x80);
-    func_00207B88(func_001E7328(object), 0xFF, intensity);
-    if (M2C_FIELD(state, s32 *, 0x48) != 0) {
-        goto block_8;
-    }
-    func_002812C0(D_005120A0, vec_add(mat_apply(func_002087A8(M2C_FIELD(func_001E7330(object), s32 *, 4)), vec_unit_w()), vec_only_y((3.0f))), vec_axis_y(), M2C_FIELD(data, f32 *, 0x54));
-block_8:
-    var_v0_2 = M2C_FIELD(state, s32 *, 0x48) + 1;
-    M2C_FIELD(state, s32 *, 0x48) = (s32) (var_v0_2 & 0x1F);
-    goto block_32;
-block_9:
-    if (vec_equal(name, D_005120B0) == 0) {
-        goto block_16;
-    }
-    temp_s4 = mat_apply(func_002087A8(M2C_FIELD(func_001E7330(object), s32 *, 4)), vec_unit_w());
-    temp_a2_2 = temp_s4;
-    {
-        register s128 low __asm__("$5");
-        register s128 high __asm__("$4");
-        register s32 zero __asm__("$2") = 0;
-        register s128 packed __asm__("$2");
-        s32 one;
-        low = ppacw(4.0f, zero);
-        one = 0x3F800000;
-        high = ppacw(one, zero);
-        temp_s0 = ppacwn(high, low);
+    return -1;
+}
+static inline s32 start_effect(s128 name, s128 at) {
+    return func_00192278(
+        name, at, vec_axis_y(), 1.0f, (s128) 0);
+}
+void func_001F01D0(s32 arg0, s32 object, s32 state) {
+    Matrix rot;
+    s32 effect;
+    void *data = func_001E7200(object);
+    s128 name = *(s128 *) data;
 
-        packed = pextlw_a0(one);
-        temp_s2 = pcpyld_0b(packed);
-    }
+    if (~find_name(name, &D_00512050)) {
+        f32 light = func_001A2C40((f32) GLOW->frame * 0.03125f * 3.1415926f - 1.5707963f) * 0.4f + 0.2f;
 
-    {
-        register s128 lhs __asm__("$3") = M2C_FIELD(state, VecUnion *, 0).v;
-        __asm__("" : "+r"(lhs));
-        lhs = quat_mul(lhs, M2C_FIELD(state, VecUnion *, 0x20).v);
+        func_001E74C0(object, 0x80);
+        func_00207B88(func_001E7328(object), 0xFF, light);
+        if (GLOW->frame == 0) {
+            func_002812C0(D_005120A0, vec_add(mat_apply(func_002087A8(M2C_FIELD(func_001E7330(object), s32 *, 4)), vec_unit_w()), vec_only_y(3.0f)), vec_axis_y(), M2C_FIELD(data, f32 *, 0x54));
+        }
+        GLOW->frame = (GLOW->frame + 1) & 0x1F;
+    } else if (vec_equal(name, D_005120B0) != 0) {
+        s128 at = mat_apply(func_002087A8(M2C_FIELD(func_001E7330(object), s32 *, 4)), vec_unit_w()), to = at;
+        s128 place, way;
 
-        M2C_FIELD(state, VecUnion *, 0).v = lhs;
-    }
+        {
+            f32 zero = 0.0f;
+            s128 low = ppacw(4.0f, zero);
+            f32 one = 1.0f;
+            /* Matching device: the upper half stays in a0. */
+            register s128 high __asm__("$4");
+            s128 packed;
 
-    {
-        s128 rhs = M2C_FIELD(state, VecUnion *, 0x30).v;
-        __asm__("" : "+r"(rhs));
-        M2C_FIELD(state, VecUnion *, 0x10).v = quat_mul(M2C_FIELD(state, VecUnion *, 0x10).v, rhs);
-    }
-    {
-        s128 q = quat_normalize(M2C_FIELD(state, VecUnion *, 0).v);
-        M2C_FIELD(state, s128 *, 0) = q;
-    }
-    __asm__ volatile("" : : : "memory");
-    {
-        register s128 q __asm__("$3") = M2C_FIELD(state, VecUnion *, 0x10).v;
-        __asm__("" : "+r"(q));
-        M2C_FIELD(state, s128 *, 0x10) = quat_normalize(q);
-    }
-    matrix_push();
-    matrix_identity();
-    matrix_translate(temp_a2_2);
-    {
-        register s128 q __asm__("$4") = M2C_FIELD(state, VecUnion *, 0).v;
-        __asm__("" : "+r"(q));
-        func_001B2B10(quat_mul(q, M2C_FIELD(state, VecUnion *, 0x10).v));
-    }
-    mat_store_rotation(&rot);
-    matrix_multiply(&rot);
-    {
-        register s128 v __asm__("$3") = temp_s0;
-        __asm__("" : "+r"(v));
-        temp_s0_2 = mat_apply(matrix_top(), v);
-        v = temp_s2;
-        __asm__("" : "+r"(v));
-        temp_s2_2 = mat_apply(matrix_top(), v);
-        __asm__("" : "+r"(temp_s2_2));
-    }
-    temp_a0_2 = M2C_FIELD(state, s32 *, 0x40);
-    matrix_pop();
-    if (temp_a0_2 != 0) {
-        goto block_14;
-    }
-    effect = D_005120C0;
-    temp_a2_2 = vec_axis_y();
+            high = ppacw(one, zero);
+            place = ppacwn(high, low);
+            packed = pextlw_a0(one);
+            way = pcpyld_0b(packed);
+        }
+        GLOW->turn[0].v = quat_mul_in_place(GLOW->turn[0].v, GLOW->step[0].v);
+        GLOW->turn[1].v = quat_mul_in_place(GLOW->turn[1].v, GLOW->step[1].v);
+        GLOW->turn[0].v = quat_normalize(GLOW->turn[0].v);
+        *(s128 *) &GLOW->turn[1] = normalize_in_place(GLOW->turn[1].v);
+        matrix_push();
+        matrix_identity();
+        matrix_translate(to);
+        func_001B2B10(quat_mul_in_place(GLOW->turn[0].v, GLOW->turn[1].v));
+        mat_store_rotation(&rot);
+        matrix_multiply(&rot);
+        place = mat_apply(matrix_top(), place);
+        way = mat_apply(matrix_top(), way);
+        effect = GLOW->effect;
+        matrix_pop();
+        if (effect == 0) {
+            GLOW->effect = start_effect(D_005120C0, place);
+            GLOW->sound = start_sound(D_005120D0, place);
+        } else {
+            func_00192390(effect, place, way, 1.0f);
+        }
+        func_001E7520(object, at, (s128) 0);
+    } else if (vec_equal(name, D_005120E0) != 0) {
+        if (GLOW->effect != 0) {
+            func_00192320(GLOW->effect, 0);
+            func_00192490(GLOW->sound);
+            GLOW->effect = 0;
+            GLOW->sound = 0;
+        }
+    } else if (vec_equal(name, D_005120F0) != 0 || vec_equal(name, D_00512100) != 0) {
+        s128 at = mat_apply(func_002087A8(M2C_FIELD(func_001E7330(object), s32 *, 8)), vec_unit_w());
 
-    scale = 1.0f;
-    M2C_FIELD(state, s32 *, 0x40) = func_00192278(effect, temp_s0_2, temp_a2_2, scale, (s128) 0);
-    M2C_FIELD(state, s32 *, 0x44) = start_sound(D_005120D0, temp_s0_2);
-    goto block_15;
-block_14:
-    func_00192390(temp_a0_2, temp_s0_2, temp_s2_2, 1.0f);
-block_15:
-    func_001E7520(object, temp_s4, (s128) 0);
-    goto block_32;
-block_16:
-    if (vec_equal(name, D_005120E0) != 0) {
-        goto block_18;
+        if (GLOW->effect == 0) {
+            GLOW->effect = start_effect(D_00512110, at);
+        }
+        func_001923B0(GLOW->effect, at);
+        GLOW->frame = 0;
+    } else if (vec_equal(name, D_00512120) != 0 || vec_equal(name, D_00512130) != 0) {
+        if (GLOW->effect != 0) {
+            func_00192320(GLOW->effect, 0);
+            GLOW->effect = 0;
+        }
+        if (GLOW->frame++ >= 0xB5) {
+            func_001E75C8(object, (s32) func_001F1948);
+            GLOW->frame = 0;
+        }
     }
-    goto block_21;
-block_18:
-    temp_a0_3 = M2C_FIELD(state, s32 *, 0x40);
-    if (temp_a0_3 == 0) {
-        goto block_33;
-    }
-    func_00192320(temp_a0_3, 0);
-    func_00192490(M2C_FIELD(state, s32 *, 0x44));
-    M2C_FIELD(state, s32 *, 0x40) = 0;
-    M2C_FIELD(state, s32 *, 0x44) = 0;
-    goto block_32;
-block_21:
-    if (vec_equal(name, D_005120F0) != 0) {
-        goto block_23;
-    }
-    if (vec_equal(name, D_00512100) == 0) {
-        goto block_26;
-    }
-block_23:
-    temp_s0_3 = mat_apply(func_002087A8(M2C_FIELD(func_001E7330(object), s32 *, 8)), vec_unit_w());
-    temp_v0_5 = M2C_FIELD(state, s32 *, 0x40);
-    var_a0 = temp_v0_5;
-    if (temp_v0_5 != 0) {
-        goto block_25;
-    }
-    effect = D_00512110;
-
-    temp_v0_6 = func_00192278(effect, temp_s0_3, vec_axis_y(), 1.0f, (s128) 0);
-    M2C_FIELD(state, s32 *, 0x40) = temp_v0_6;
-    var_a0 = temp_v0_6;
-block_25:
-    func_001923B0(var_a0, temp_s0_3);
-    M2C_FIELD(state, s32 *, 0x48) = 0;
-    goto block_32;
-block_26:
-    if (vec_equal(name, D_00512120) != 0) {
-        goto block_28;
-    }
-    if (vec_equal(name, D_00512130) == 0) {
-        goto block_33;
-    }
-block_28:
-    temp_a0_4 = M2C_FIELD(state, s32 *, 0x40);
-    counter = state + 0x48;
-    if (temp_a0_4 == 0) {
-        goto block_30;
-    }
-    func_00192320(temp_a0_4, 0);
-    M2C_FIELD(state, s32 *, 0x40) = 0;
-    __asm__("" : "+r"(state));
-    counter = state + 0x48;
-block_30:
-    if (M2C_FIELD(counter, s32 *, 0)++ < 0xB5) {
-        goto block_32;
-    }
-    func_001E75C8(object, (s32) func_001F1948);
-    M2C_FIELD(counter, s32 *, 0) = 0;
-block_32:
-block_33:
-    return;
 }

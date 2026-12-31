@@ -1,5 +1,26 @@
 #include "script_stack.h"
-#include "m2c_macros.h"
+
+/* The names are guesses. */
+typedef struct {
+    s32 step, ticks, unk8;
+} Scene;
+typedef struct {
+    s32 actor;
+    Scene scene;
+    f32 unk10, unk14;
+    s32 unk18, unk1C, unk20;
+    s32 unk24, unk28, unk2C;
+    s128 unk30[10];
+    u8 unkD0[0x10];
+    s128 unkE0[6];
+    s32 unk140, unk144, unk148;
+    u8 unk14C[0x38];
+    s32 unk184;
+    s128 unk190;
+    s32 unk1A0;
+    u8 unk1A4[0x6C];
+    s32 unk210, unk214;
+} State;
 
 s32 func_001DA910(s32, s32);
 s32 func_001A3868(s32, s32, s32);
@@ -13,75 +34,57 @@ void func_0017CA68(s32, s32);
 void func_0013B2E8(s32, s32, s128, f32, f32, f32);
 
 extern s32 D_0053479C;
-extern s128 D_004F2D80;
-extern s128 D_004F2D90;
-extern s128 D_004F2DA0;
-extern s128 D_004F2DB0;
-extern s128 D_004F2DC0;
-extern s128 D_004F2DD0;
-extern s128 D_004F2DE0;
-extern s128 D_004F2DF0;
-extern s128 D_004F2E00;
-extern s128 D_004F2E10;
-extern s128 D_004F2E20;
-extern s128 D_004F2E30;
-extern s128 D_004F2E40;
-extern s128 D_004F2E50;
-extern s128 D_004F2E60;
-extern s128 D_004F2E70;
+extern ScriptValue D_004F2D80, D_004F2D90, D_004F2DA0, D_004F2DB0, D_004F2DC0, D_004F2DD0, D_004F2DE0, D_004F2DF0, D_004F2E00, D_004F2E10,
+    D_004F2E20, D_004F2E30, D_004F2E40, D_004F2E50, D_004F2E60, D_004F2E70, D_004F2E90, D_004F2EA0;
 extern char D_004F2E80[]; /* "boss_rex" */
-extern s128 D_004F2E90;
-extern s128 D_004F2EA0;
 
+/* Sets a "boss_rex" up from five arguments of the script. */
 s128 func_00161F58(s32 arg, s128 unused) {
-    s32 state = func_001DA910(arg, 0x220);
-    /* Preserve the resource argument in a2 during the vector copies. */
-    register s32 resource __asm__("$6");
-    ScriptStack *s = D_003B2140[0];
+    State *state = (State *) func_001DA910(arg, 0x220);
+    ScriptStack *s = D_003B20A0.script;
 
-    M2C_FIELD(state, f32 *, 0x10) = low_float(script_arg_of(s, 0));
-    M2C_FIELD(state, f32 *, 0x14) = low_float(script_arg_of(s, 1));
-    M2C_FIELD(state, s32 *, 0x18) = low_word(script_arg_of(s, 2));
-    M2C_FIELD(state, s32 *, 0x1C) = low_word(script_arg_of(s, 3));
-    M2C_FIELD(state, s32 *, 0x20) = low_word(script_arg_of(s, 4));
-    M2C_FIELD(state, s32 *, 0x24) = 300;
-    M2C_FIELD(state, s32 *, 0x28) = 10;
-    M2C_FIELD(state, s32 *, 0x2C) = 30;
-    M2C_FIELD(state, s128 *, 0x30) = D_004F2D80;
-    M2C_FIELD(state, s128 *, 0x40) = D_004F2D90;
-    M2C_FIELD(state, s128 *, 0x50) = D_004F2DA0;
-    M2C_FIELD(state, s128 *, 0x60) = D_004F2DB0;
-    M2C_FIELD(state, s128 *, 0x70) = D_004F2DC0;
-    M2C_FIELD(state, s128 *, 0x80) = D_004F2DD0;
-    M2C_FIELD(state, s128 *, 0x90) = D_004F2DE0;
-    resource = D_0053479C;
-    M2C_FIELD(state, s128 *, 0xA0) = D_004F2DF0;
-    M2C_FIELD(state, s128 *, 0xB0) = D_004F2E00;
-    M2C_FIELD(state, s128 *, 0xC0) = D_004F2E10;
-    M2C_FIELD(state, s128 *, 0xE0) = D_004F2E20;
-    M2C_FIELD(state, s128 *, 0xF0) = D_004F2E30;
-    M2C_FIELD(state, s128 *, 0x100) = D_004F2E40;
-    M2C_FIELD(state, s128 *, 0x110) = D_004F2E50;
-    M2C_FIELD(state, s128 *, 0x120) = D_004F2E60;
-    M2C_FIELD(state, s128 *, 0x130) = D_004F2E70;
+    state->unk10 = low_float(script_arg_of(s, 0));
+    state->unk14 = low_float(script_arg_of(s, 1));
+    state->unk18 = low_word(script_arg_of(s, 2));
+    state->unk1C = low_word(script_arg_of(s, 3));
+    state->unk20 = low_word(script_arg_of(s, 4));
+    state->unk24 = 300;
+    state->unk28 = 10;
+    state->unk2C = 30;
+    state->unk30[0] = D_004F2D80.q;
+    state->unk30[1] = D_004F2D90.q;
+    state->unk30[2] = D_004F2DA0.q;
+    state->unk30[3] = D_004F2DB0.q;
+    state->unk30[4] = D_004F2DC0.q;
+    state->unk30[5] = D_004F2DD0.q;
+    state->unk30[6] = D_004F2DE0.q;
+    state->unk30[7] = D_004F2DF0.q;
+    state->unk30[8] = D_004F2E00.q;
+    state->unk30[9] = D_004F2E10.q;
+    state->unkE0[0] = D_004F2E20.q;
+    state->unkE0[1] = D_004F2E30.q;
+    state->unkE0[2] = D_004F2E40.q;
+    state->unkE0[3] = D_004F2E50.q;
+    state->unkE0[4] = D_004F2E60.q;
+    state->unkE0[5] = D_004F2E70.q;
 
-    M2C_FIELD(state, s32 *, 0) = func_001A3868(0x21D0, (s32)D_004F2E80, resource);
-    func_00136ED8(M2C_FIELD(state, s32 *, 0), arg, D_004F2E90, M2C_FIELD(state, s128 *, 0x30));
-    func_001384F8(M2C_FIELD(state, s32 *, 0), vec_set(1.5f, 1.5f, 1.5f, 0.0f));
-    func_00138AE8(M2C_FIELD(state, s32 *, 0), 40.0f);
-    func_00139798(M2C_FIELD(state, s32 *, 0));
-    func_00139450(M2C_FIELD(state, s32 *, 0), 0, 0);
-    func_00138DD8(M2C_FIELD(state, s32 *, 0), D_004F2EA0);
-    func_0017CA68(state + 4, 0);
+    state->actor = func_001A3868(0x21D0, (s32) D_004F2E80, D_0053479C);
+    func_00136ED8(state->actor, arg, D_004F2E90.q, state->unk30[0]);
+    func_001384F8(state->actor, vec_set(1.5f, 1.5f, 1.5f, 0.0f));
+    func_00138AE8(state->actor, 40.0f);
+    func_00139798(state->actor);
+    func_00139450(state->actor, 0, 0);
+    func_00138DD8(state->actor, D_004F2EA0.q);
+    func_0017CA68((s32) &state->scene, 0);
 
-    M2C_FIELD(state, s32 *, 0x144) = 0;
-    M2C_FIELD(state, s32 *, 0x184) = M2C_FIELD(state, s32 *, 0x1C);
-    M2C_FIELD(state, s128 *, 0x190) = 0;
-    M2C_FIELD(state, s32 *, 0x148) = 0;
-    M2C_FIELD(state, s32 *, 0x1A0) = 0;
-    M2C_FIELD(state, s32 *, 0x140) = 0;
-    M2C_FIELD(state, s32 *, 0x210) = 0;
-    M2C_FIELD(state, s32 *, 0x214) = 0;
-    func_0013B2E8(M2C_FIELD(state, s32 *, 0), 3, vec_with_y(0, 30.0f), -0x1.921fb0p-1f, 100.0f, 40.0f);
+    state->unk144 = 0;
+    state->unk184 = state->unk1C;
+    state->unk190 = 0;
+    state->unk148 = 0;
+    state->unk1A0 = 0;
+    state->unk140 = 0;
+    state->unk210 = 0;
+    state->unk214 = 0;
+    func_0013B2E8(state->actor, 3, vec_with_y(0, 30.0f), -0x1.921fb0p-1f, 100.0f, 40.0f);
     return 0;
 }

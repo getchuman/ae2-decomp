@@ -310,6 +310,18 @@ static inline s128 vec_with_z_in_high(s128 v, f32 z) {
     return high;
 }
 
+/* matching device: vec_with_z in single instructions with the result in the variable of v. The game takes the upper half of the same
+   vector anew here, while vec_with_z shares it. func_001504C8, func_001791D8 */
+static inline s128 vec_with_z_in_place(s128 v, f32 z) {
+    s128 high;
+
+    __asm__("pcpyud %0,%1,%1" : "=r"(high) : "r"(v));
+    __asm__("pextlw %0,%2,%1" : "=r"(high) : "r"(high), "r"(z));
+    __asm__("prot3w %0,%1" : "=r"(high) : "r"(high));
+    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(v), "r"(high));
+    return v;
+}
+
 static inline s128 vec_with_w(s128 v, f32 w) {
     s128 high;
 
@@ -320,12 +332,12 @@ static inline s128 vec_with_w(s128 v, f32 w) {
 }
 
 static inline s128 vec_with_word_x(s128 v, s32 x) {
-    s128 low, high;
+    s128 low;
     __asm__("pextlw %0,%2,%1" : "=r"(low) : "r"(v), "r"(x));
-    low = prot3w(low);
-    high = pcpyud(v, v);
-    __asm__("pcpyld %0,%2,%1" : "=r"(v) : "r"(low), "r"(high));
-    return v;
+    __asm__("prot3w %0,%1" : "=r"(low) : "r"(low));
+    __asm__("pcpyud %0,%1,%1" : "=r"(v) : "r"(v));
+    __asm__("pcpyld %0,%1,%2" : "=r"(low) : "r"(v), "r"(low));
+    return low;
 }
 
 static inline s128 vec_with_word_y(s128 v, s32 y) {

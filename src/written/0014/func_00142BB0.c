@@ -10,87 +10,69 @@ s32 func_00142AB0(s32);
 s128 func_00142B30(s32);
 s32 func_001435E0(s32, s32);
 
-extern M2C_UNK D_003B23B0[];
-extern M2C_UNK D_003B24B0[];
-extern M2C_UNK D_003B25B0[];
-extern M2C_UNK D_003B25F0[];
+extern s32 D_003B23B0[][8];
+extern s32 D_003B24B0[][8];
+extern s32 D_003B25B0[][2];
+extern s32 D_003B25F0[][2];
 
-s32 func_00142BB0(s32 arg0, s128 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    f32 secondScore;
-    f32 firstScore;
-    s32 offset;
-    s32 index;
-    s32 current;
-    s32 actor;
-    s32 column;
+s32 func_00142BB0(s32 arg0, s128 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    s32 actor = M2C_FIELD(arg0, s32 *, 0);
+    s32 current = func_00142AB0(arg0);
+    s32 index = func_001429B0(arg0);
+    s32 column = func_001429D0(arg1);
     s32 override;
-    s32 side;
-    s32 odd;
-    /* Matching devices: pin the table base and result, and preserve both
-     * address calculations before the first lookup. */
     s32 result;
+    s32 side;
 
-    actor = M2C_FIELD(arg0, s32 *, 0);
-    current = func_00142AB0(arg0);
-    index = func_001429B0(arg0);
-    column = func_001429D0(arg1);
-    if (arg3 != 0) {
-        M2C_FIELD(arg3, s32 *, 0) = 0;
+    if (arg3 != NULL) {
+        *arg3 = 0;
     }
     if (arg4 != 0 || current == -1) {
-        side = *(s32 *)((void *)D_003B23B0 + ((index * 8 + column) * 4));
+        side = D_003B23B0[index][column];
     } else {
-        side = *(s32 *)((void *)D_003B24B0 + ((current * 8 + column) * 4));
+        side = D_003B24B0[current][column];
     }
     override = M2C_FIELD(arg0, s32 *, 0x3D4);
-    if (override != -1) {
-        side = ((side ^ 3) != 0) ? override : side;
+    if (override != -1 && side != 3) {
+        side = override;
     }
     if (side != 2) {
         if (side == 3) {
             return -1;
         }
-        goto check_side;
-    }
-    {
-        register s32 *base __asm__("$16");
-        s32 *pair;
-        s32 *first;
-        base = (s32 *)D_003B25B0;
-        offset = index * 8;
+    } else {
+        f32 first = func_00138500(actor, func_00142B30(D_003B25B0[index][0]));
+        f32 second = func_00138500(actor, func_00142B30(D_003B25B0[index][1]));
+
         side = 0;
-        first = (s32 *)(offset + (s32)base);
-        __asm__("" : "+r"(base));
-        pair = (s32 *)(offset + (s32)base);
-        __asm__("" : "+r"(first), "+r"(pair));
-        firstScore = func_00138500(actor, func_00142B30(*first));
-        secondScore = func_00138500(actor, func_00142B30(pair[1]));
-        if (!(firstScore < secondScore)) {
+        if (!(first < second)) {
             side = 1;
-            if (!(secondScore < firstScore)) {
+            if (!(second < first)) {
                 side = random_below(2);
             }
         }
     }
-check_side:
-    odd = index & 1;
-    if ((odd == 0) && (func_001435E0(arg0, *(s32 *)((void *)D_003B25F0 + (((index * 2) + side) * 4))) != 0)) {
+    if ((index & 1) == 0 && func_001435E0(arg0, D_003B25F0[index][side]) != 0) {
         side ^= 1;
-        if (arg3 != 0) {
-            M2C_FIELD(arg3, s32 *, 0) = 1;
+        if (arg3 != NULL) {
+            *arg3 = 1;
         }
     }
-    if (arg2 != 0) {
-        M2C_FIELD(arg2, s32 *, 0) = side;
+    if (arg2 != NULL) {
+        *arg2 = side;
     }
     if (current == -1) {
-        result = *(s32 *)((void *)D_003B25B0 + (((index * 2) + side) * 4));
+        result = D_003B25B0[index][side];
     } else {
         result = current + 1;
-        if (result >= 8) result = 0;
+        if (result >= 8) {
+            result = 0;
+        }
         if (side == 0) {
             result = current - 1;
-            if (result < 0) result = 7;
+            if (result < 0) {
+                result = 7;
+            }
         }
     }
     return result;

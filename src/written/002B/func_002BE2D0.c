@@ -1,16 +1,56 @@
 #include "common.h"
-#include "m2c_macros.h"
 #include "mmi.h"
-
 #include "vu0.h"
+
+/* The names are guesses. */
+typedef union {
+    s128 q;
+    f32 f[4];
+} Vec;
+typedef struct {
+    u8 unk0[0x364];
+    s32 unk364;
+    u8 unk368[0xA];
+    s8 unk372;
+    u8 unk373[0x19D];
+    s32 action;
+    u8 unk514[0x24];
+    s8 unk538;
+    u8 unk539[0x37];
+    f32 unk570[4];
+    u8 unk580[0x100];
+    s128 unk680;
+    u8 unk690[0x210];
+    Vec place;
+    u8 unk8B0[0x30];
+    Vec dir;
+    f32 speed[4];
+    u8 unk900[0x2E0];
+    s128 heading;
+    u8 unkBF0[0x190];
+    Vec target;
+    s8 unkD90, unkD91, unkD92;
+    f32 amount; /* the last value of D_00535944 that was followed */
+    s32 unkD98, unkD9C, unkDA0;
+    u8 unkDA4[4];
+    s8 unkDA8;
+    u8 unkDA9[0x23B];
+    s32 unkFE4;
+    u8 unkFE8[0xC];
+    s32 unkFF4;
+} Player;
+typedef struct {
+    s32 held, pressed;
+} Buttons;
+
 void func_00199648(s32, s32);
 s32 func_001B79C0(s32);
 s128 func_0026FAD0(void);
 s128 func_0026FB20(s32);
 s128 func_0026FB60(s32);
 s128 func_0026FC20(s32);
-void func_002707B0(s32, s32);
-s32 func_00270BE0(s32, s32);
+void func_002707B0(s32, Player *);
+s32 func_00270BE0(s32, Player *);
 void func_00271000(s32, s32, f32);
 s32 func_002711C0(void);
 s32 func_002711F0(void);
@@ -18,310 +58,184 @@ void func_002863F0(void);
 void func_00286500(s128, s128, f32, f32);
 void func_002890A0(s32, s128, s128);
 s128 func_0028ED58(s32);
-void func_0029B688(s32, s128, f32);
-s32 func_0029BBC8(s32, s32);
-void func_0029BC90(s32, s32, f32, s32);
-void func_0029BDD8(s32, s32, s32, s32, f32);
-s128 func_002AE690(s32, s32);
-s32 func_002AFAE8(s32, s32);
-void func_002BEBB8(s32, s32);
+void func_0029B688(Player *, s128, f32);
+s32 func_0029BBC8(Player *, s32);
+void func_0029BC90(Player *, s32, f32, s32);
+void func_0029BDD8(Player *, s32, s32, s32, f32);
+s128 func_002AE690(Player *, s32);
+s32 func_002AFAE8(Player *, s32);
+void func_002BEBB8(Player *, s32);
 
 extern s32 D_003B2104[];
-extern M2C_UNK D_003E01C0[];
+extern Buttons D_003E01C0[];
 extern s8 D_003E069A[];
-extern M2C_UNK D_004D5320[];
+extern s128 D_004D5320[];
 extern f32 D_00535944;
 extern s8 D_00535959;
 
-void func_002BE2D0(s32 arg0) {
-    /* Matching devices: keep the two action checks in a1 and finish
-     * writing the target height before computing the final coordinate. */
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 var_f0;
-    f32 targetY;
-    f32 amount;
-    s128 temp_s0;
-    s128 temp_v0;
-    s128 temp_v0_6;
-    s128 direction;
-    s128 origin;
-    s128 var_v0;
-    register s32 initialAction __asm__("$5");
-    s32 currentAction;
-    s32 endAction;
-    s32 action;
-    f32 y;
-    s32 temp_a2;
-    s32 temp_s3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v1;
-    s32 var_s4;
-    u32 actionIndex;
-    f32 zero;
+/* Actions 0xA6, 0xA7 and 0xA8 follow each other, and so do 0xA9, 0xAA and 0xAB, which are used in the state `other`. */
+void func_002BE2D0(Player *p) {
+    s128 origin, dir;
+    f32 amount = 0.0f;
+    f32 height;
+    s32 other = 0;
+    s32 held;
+    s32 aimed = func_002711C0();
 
-    var_s4 = 0;
-    temp_s3 = func_002711C0();
-    amount = 0.0f;
-    initialAction = M2C_MEMBER(arg0, s32 *, 0x510);
-    actionIndex = initialAction - 0xF;
-    if (!(actionIndex < 3U || initialAction == 0xA9 || initialAction == 0xAA)) {
-        if (initialAction != 0xAB) {
-            goto block_5;
-        }
+    if ((u32)(p->action - 0xF) < 3 || p->action == 0xA9 || p->action == 0xAA || p->action == 0xAB) {
+        other = 1;
     }
-    var_s4 = 1;
-block_5:
-    if (M2C_MEMBER(arg0, s8 *, 0x372) == 0) {
+    if (p->unk372 == 0) {
         func_00199648(-1, 1);
     }
-    temp_f1 = D_00535944;
-    if (temp_f1 > 0.0f && D_00535959 != 0) {
-        M2C_MEMBER(arg0, s8 *, 0xD92) = 1;
-        goto block_13;
+    if (D_00535944 > 0.0f && D_00535959 != 0) {
+        p->unkD92 = 1;
+    } else if (D_00535944 == 0.0f) {
+        p->unkD92 = 0;
     }
-    if (temp_f1 == 0.0f) {
-        M2C_MEMBER(arg0, s8 *, 0xD92) = 0;
-    }
-block_13:
-    if (M2C_MEMBER(arg0, s8 *, 0xD92) != 0) {
+    if (p->unkD92 != 0) {
         amount = D_00535944;
     }
-    temp_v1 = M2C_MEMBER(arg0, s32 *, 0x364);
-    if (temp_v1 != 9) {
-        if ((u32) (temp_v1 - 0x11) < 2U) {
-            if (func_002711C0() != 0) {
-                func_002707B0(0, arg0);
-            }
-            if (func_002711F0() == 0) {
-                return;
-            }
-            func_00270BE0(0, arg0);
-            return;
+    if (p->unk364 == 9) {
+        return;
+    }
+    if (p->unk364 == 0x11 || p->unk364 == 0x12) {
+        if (func_002711C0() != 0) {
+            func_002707B0(0, p);
         }
-        if (M2C_MEMBER((void *)D_003E01C0, s32 *, 0) & 2) {
-            initialAction = M2C_MEMBER(arg0, s32 *, 0x510);
-            if (initialAction == 0xA7) {
-                goto block_25;
-            }
-            var_v0 = (s128) 0;
-            if (initialAction != 0xAA) {
-                goto block_29;
+        if (func_002711F0() != 0) {
+            func_00270BE0(0, p);
+        }
+        return;
+    }
+    if (!(D_003E01C0->held & 2) || p->action == 0xA7 || p->action == 0xAA) {
+        if (D_003E01C0->pressed & 4) {
+            func_002BEBB8(p, -1);
+            if (p->unkDA8 == 2) {
+                func_002863F0();
             }
         }
-    block_25:
-        if (M2C_MEMBER((void *)D_003E01C0, s32 *, 4) & 4) {
-            func_002BEBB8(arg0, -1);
-            if (M2C_MEMBER(arg0, s8 *, 0xDA8) != 2) {
-                goto block_28;
-            }
-            func_002863F0();
+    }
+    p->unkD91 = 0;
+    p->target.q = 0;
+    p->unkD90 = 0;
+    origin = p->unk680;
+    dir = p->dir.q;
+    if (aimed != 0) {
+        s128 up;
+
+        dir = func_0026FC20(-1);
+        height = 3.9999998f;
+        up = 0;
+        if (other == 0) {
+            height = 12.9999991f;
         }
-    block_28:
-        var_v0 = (s128) 0;
-    block_29:
-        M2C_MEMBER(arg0, s8 *, 0xD91) = 0;
-        M2C_MEMBER(arg0, s128 *, 0xD80) = var_v0;
-        M2C_MEMBER(arg0, s8 *, 0xD90) = 0;
-        origin = M2C_MEMBER(arg0, s128 *, 0x680);
-        direction = M2C_MEMBER(arg0, s128 *, 0x8E0);
-        if (temp_s3 != 0) {
-            direction = func_0026FC20(-1);
-            var_f0 = 3.9999998f;
-            temp_v0 = (s128) 0;
-            if (var_s4 == 0) {
-                var_f0 = 12.9999991f;
-            }
-            origin = vec_add_xyz(vec_add_xyz(M2C_MEMBER(arg0, s128 *, 0x8A0), pcpyld(pcpyud(temp_v0, temp_v0), pextlw(var_f0, temp_v0))), vec_scale(direction, 2.9999998f));
-            M2C_MEMBER(arg0, s128 *, 0xD80) = vec_add_xyz(origin, vec_scale(direction, 100.0f));
-            if (amount == 0.0f) {
-                goto block_34;
-            }
-            M2C_MEMBER(arg0, s8 *, 0xD90) = 1;
+        origin = vec_add_xyz(vec_add_xyz(p->place.q, vec_with_y(up, height)), vec_scale(dir, 2.9999998f));
+        p->target.q = vec_add_xyz(origin, vec_scale(dir, 100.0f));
+        if (amount != 0.0f) {
+            p->unkD90 = 1;
         }
-    block_34:
-        zero = 0.0f;
-        currentAction = M2C_MEMBER(arg0, s32 *, 0x510);
-        if (!(amount == zero || currentAction == 0xA6 || currentAction == 0xA9 || currentAction == 0xA7 || currentAction == 0xAA || currentAction == 0xA8 || currentAction == 0xAB)) {
-            action = 0xA6;
-            if (var_s4) action = 0xA9;
-            func_0029BDD8(arg0, action, 1, 2, 2.0f);
-            func_0029BBC8(arg0, 0x1F);
-            M2C_MEMBER(arg0, f32 *, 0xD94) = zero;
-            if (temp_s3 == 0) {
-                M2C_MEMBER(arg0, s128 *, 0xBE0) = vec_normalize(vec_mul(M2C_MEMBER((void *)D_004D5320, s128 *, 0), vec_set(-1.0f, 1.0f, -1.0f, 1.0f)));
-            }
-            M2C_MEMBER(arg0, s32 *, 0xD98) = 0;
-            func_002863F0();
-            func_001B79C0(0x830);
+    }
+    if (amount != 0.0f && p->action != 0xA6 && p->action != 0xA9 && p->action != 0xA7 && p->action != 0xAA &&
+        p->action != 0xA8 && p->action != 0xAB) {
+        func_0029BDD8(p, other ? 0xA9 : 0xA6, 1, 2, 2.0f);
+        func_0029BBC8(p, 0x1F);
+        p->amount = 0.0f;
+        if (aimed == 0) {
+            p->heading = vec_normalize(vec_mul(D_004D5320[0], vec_set(-1.0f, 1.0f, -1.0f, 1.0f)));
         }
-        if (!((u32) (M2C_MEMBER(arg0, s32 *, 0x510) - 0xA6) < 2U || M2C_MEMBER(arg0, s32 *, 0x510) == 0xA9)) {
-            if (M2C_MEMBER(arg0, s32 *, 0x510) != 0xAA) {
-                goto block_86;
+        p->unkD98 = 0;
+        func_002863F0();
+        func_001B79C0(0x830);
+    }
+    if (p->action == 0xA6 || p->action == 0xA7 || p->action == 0xA9 || p->action == 0xAA) {
+        p->speed[0] *= 0.94f;
+        p->speed[2] *= 0.94f;
+        held = D_003E01C0->held & 2;
+        p->unk570[0] *= 0.8f;
+        p->unk570[2] *= 0.8f;
+        if (aimed == 0 && amount == p->amount) {
+            p->heading = vec_normalize(vec_mul(D_004D5320[0], vec_set(-1.0f, 1.0f, -1.0f, 1.0f)));
+        }
+        if (++p->unkD98 >= 13) {
+            if (p->action == 0xA6 || (!held && p->action == 0xAA)) {
+                func_0029BC90(p, 0xA7, 1.0f, 0);
+            } else if (p->action == 0xA9 || (held && p->action == 0xA7)) {
+                func_0029BC90(p, 0xAA, 1.0f, 0);
             }
         }
-        M2C_MEMBER(arg0, f32 *, 0x8F0) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8F0) * 0.94f);
-        M2C_MEMBER(arg0, f32 *, 0x8F8) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8F8) * 0.94f);
-        temp_a2 = M2C_MEMBER((void *)D_003E01C0, s32 *, 0) & 2;
-        M2C_MEMBER(arg0, f32 *, 0x570) = (f32) (M2C_MEMBER(arg0, f32 *, 0x570) * 0.8f);
-        M2C_MEMBER(arg0, f32 *, 0x578) = (f32) (M2C_MEMBER(arg0, f32 *, 0x578) * 0.8f);
-        if (!(temp_s3 != 0 || amount != M2C_MEMBER(arg0, f32 *, 0xD94))) {
-            M2C_MEMBER(arg0, s128 *, 0xBE0) = vec_normalize(vec_mul(M2C_MEMBER((void *)D_004D5320, s128 *, 0), vec_set(-1.0f, 1.0f, -1.0f, 1.0f)));
+        if (p->amount < amount) {
+            p->amount = amount;
+            p->unkD9C = 0;
+        } else if (amount < p->amount) {
+            p->unkD9C++;
         }
-        temp_v0_4 = M2C_MEMBER(arg0, s32 *, 0xD98) + 1;
-        M2C_MEMBER(arg0, s32 *, 0xD98) = temp_v0_4;
-        if (temp_v0_4 >= 0xD) {
-            if (M2C_MEMBER(arg0, s32 *, 0x510) != 0xA6) {
-                if (temp_a2 != 0 || M2C_MEMBER(arg0, s32 *, 0x510) != 0xAA) {
-                    goto block_56;
-                }
-            }
-            func_0029BC90(arg0, 0xA7, 1.0f, 0);
-            goto block_60;
-        block_56:
-            if (M2C_MEMBER(arg0, s32 *, 0x510) != 0xA9) {
-                if (temp_a2 == 0 || M2C_MEMBER(arg0, s32 *, 0x510) != 0xA7) {
-                    goto block_60;
-                }
-            }
-            func_0029BC90(arg0, 0xAA, 1.0f, 0);
-        }
-    block_60:
-        temp_f0 = M2C_MEMBER(arg0, f32 *, 0xD94);
-        if (temp_f0 < amount) {
-            M2C_MEMBER(arg0, f32 *, 0xD94) = amount;
-            M2C_MEMBER(arg0, s32 *, 0xD9C) = 0;
-            goto block_65;
-        }
-        if (amount < temp_f0) {
-            M2C_MEMBER(arg0, s32 *, 0xD9C) = (s32) (M2C_MEMBER(arg0, s32 *, 0xD9C) + 1);
-        }
-    block_65:
-        if (M2C_MEMBER(arg0, s8 *, 0xDA8) == 2 && D_003E069A[0] > 0) {
-            func_00286500(func_0026FAD0(), direction, 0.13962633f, 250.0f);
+        if (p->unkDA8 == 2 && D_003E069A[0] > 0) {
+            func_00286500(func_0026FAD0(), dir, 0.13962633f, 250.0f);
         }
         if (amount == 0.0f) {
-            if (M2C_MEMBER(arg0, s32 *, 0xD9C) >= 7) {
-                endAction = M2C_MEMBER(arg0, s32 *, 0x510);
-                if (endAction == 0xA7 || endAction == 0xAA) {
-                    goto block_76;
+            if ((p->unkD9C >= 7 && (p->action == 0xA7 || p->action == 0xAA)) || p->action == 0xA6 || p->action == 0xA9) {
+                if (p->action == 0xA9 || p->action == 0xAA) {
+                    func_002AFAE8(p, 0);
+                } else {
+                    func_002AE690(p, 5);
                 }
-                goto block_74;
-            }
-            endAction = M2C_MEMBER(arg0, s32 *, 0x510);
-        block_74:
-            if (endAction != 0xA6) {
-                if (endAction != 0xA9) {
-                    goto block_80;
+            } else {
+                if (p->action == 0xAA) {
+                    func_0029BDD8(p, 0xAB, 1, 0, 1.0f);
+                } else {
+                    func_0029BDD8(p, 0xA8, 1, 0, 1.0f);
                 }
+                func_0029BBC8(p, 0x20);
+                p->unkDA0 = 0;
             }
-        block_76:
-            actionIndex = endAction - 0xA9;
-            if (actionIndex < 2U) {
-                func_002AFAE8(arg0, 0);
-                goto block_84;
-            }
-            func_002AE690(arg0, 5);
-            goto block_84;
-        block_80:
-            if (endAction == 0xAA) {
-                func_0029BDD8(arg0, 0xAB, 1, 0, 1.0f);
-                goto block_83;
-            }
-            func_0029BDD8(arg0, 0xA8, 1, 0, 1.0f);
-        block_83:
-            func_0029BBC8(arg0, 0x20);
-            M2C_MEMBER(arg0, s32 *, 0xDA0) = 0;
         }
-    block_84:
-        if (temp_s3 == 0) {
-            func_0029B688(arg0, M2C_MEMBER(arg0, s128 *, 0xBE0), 0.05235987f);
-            goto block_90;
-        block_86:
-            M2C_MEMBER(arg0, s32 *, 0xD98) = 0;
-            if (M2C_MEMBER(arg0, s32 *, 0x510) == 0xA8) {
-                goto block_93;
-            }
-            if (M2C_MEMBER(arg0, s32 *, 0x510) == 0xAB) {
-                goto block_91;
-            }
-            if (vec_is_zero(func_0028ED58(2)) == 0) {
-                goto block_90;
-            }
+        if (aimed == 0) {
+            func_0029B688(p, p->heading, 0.05235987f);
+        }
+    } else {
+        p->unkD98 = 0;
+        if (p->action != 0xA8 && p->action != 0xAB && vec_is_zero(func_0028ED58(2))) {
             func_002863F0();
         }
-    block_90:
-    block_91:
-        if (M2C_MEMBER(arg0, s32 *, 0x510) != 0xA8) {
-            actionIndex = 0xAB;
-            if (M2C_MEMBER(arg0, s32 *, 0x510) != actionIndex) {
-                actionIndex = M2C_MEMBER(arg0, s32 *, 0x510) - 0xA6;
-                actionIndex = M2C_MEMBER(arg0, s32 *, 0x510) - 0xA6;
-                goto block_101;
-            }
-        }
-    block_93:
-        temp_v0_5 = M2C_MEMBER(arg0, s32 *, 0xDA0) + 1;
-        M2C_MEMBER(arg0, s32 *, 0xDA0) = temp_v0_5;
-        M2C_MEMBER(arg0, f32 *, 0x8F0) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8F0) * 0.94f);
-        M2C_MEMBER(arg0, f32 *, 0x8F8) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8F8) * 0.94f);
-        if (temp_v0_5 == 4) {
-            func_002890A0((s32) M2C_MEMBER(arg0, s8 *, 0xDA8), origin, direction);
+    }
+    if (p->action == 0xA8 || p->action == 0xAB) {
+        p->speed[0] *= 0.94f;
+        p->speed[2] *= 0.94f;
+        if (++p->unkDA0 == 4) {
+            func_002890A0(p->unkDA8, origin, dir);
             func_001B79C0(0x831);
         }
-        if (M2C_MEMBER(arg0, s8 *, 0x538) != 0) {
-            if (M2C_MEMBER(arg0, s32 *, 0x510) == 0xAB) {
-                func_002AFAE8(arg0, 4);
-                goto block_99;
-            }
-            func_002AE690(arg0, 4);
-            block_99: ;
-        }
-        actionIndex = M2C_MEMBER(arg0, s32 *, 0x510) - 0xA6;
-    block_101:
-        if (actionIndex < 6U) {
-            M2C_MEMBER(arg0, s32 *, 0xFE4) = 0;
-            if (temp_s3 != 0) {
-                goto block_109;
-            }
-            M2C_MEMBER(arg0, f32 *, 0xD80) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8A0) + (M2C_MEMBER(arg0, f32 *, 0x8E0) * 100.0f));
-            y = M2C_MEMBER(arg0, f32 *, 0x8A4);
-            if (var_s4 != 0) {
-                targetY = y + 1.9999999f;
-                goto block_107;
-            }
-            targetY = y + 10.0f;
-        block_107:
-            M2C_MEMBER(arg0, f32 *, 0xD84) = targetY;
-            __asm__ volatile("" : : : "memory");
-            M2C_MEMBER(arg0, f32 *, 0xD8C) = 1.0f;
-            M2C_MEMBER(arg0, f32 *, 0xD88) = (f32) (M2C_MEMBER(arg0, f32 *, 0x8A8) + (M2C_MEMBER(arg0, f32 *, 0x8E8) * 100.0f));
-        }
-        if (temp_s3 != 0) {
-        block_109:
-            temp_s0 = func_0026FB60(-1);
-            temp_v0_6 = vec_sub(temp_s0, func_0026FB20(-1));
-            func_0029B688(arg0, vec_normalize(pcpyld(pcpyud(temp_v0_6, temp_v0_6), pextlw(0.0f, temp_v0_6))), 0.3490658f);
-        }
-        if (D_003B2104[0] != 0) {
-            return;
-        }
-        if (!(func_002711C0() != 0 || !(M2C_MEMBER((void *)D_003E01C0, s32 *, 4) & 0x100))) {
-            if (amount == 0.0f) {
-                goto block_115;
+        if (p->unk538 != 0) {
+            if (p->action == 0xAB) {
+                func_002AFAE8(p, 4);
+            } else {
+                func_002AE690(p, 4);
             }
         }
-        if (M2C_MEMBER(arg0, s8 *, 0xD92) == 0) {
-            return;
-        }
-    block_115:
-        if (func_002711C0() != 0) {
-            return;
-        }
-        func_002707B0(1, arg0);
-        func_00271000(0, 0, 0.0f);
-        M2C_MEMBER(arg0, s32 *, 0xFF4) = 0;
     }
-    return;
+    if (p->action >= 0xA6 && p->action <= 0xAB) {
+        p->unkFE4 = 0;
+        if (aimed == 0) {
+            p->target.f[0] = p->place.f[0] + p->dir.f[0] * 100.0f;
+            p->target.f[1] = p->place.f[1] + (other ? 1.9999999f : 10.0f);
+            p->target.f[2] = p->place.f[2] + p->dir.f[2] * 100.0f;
+            p->target.f[3] = 1.0f;
+        }
+    }
+    if (aimed != 0) {
+        s128 to = func_0026FB60(-1);
+
+        func_0029B688(p, vec_normalize(vec_with_y(vec_sub(to, func_0026FB20(-1)), 0.0f)), 0.3490658f);
+    }
+    if (D_003B2104[0] != 0) {
+        return;
+    }
+    if ((func_002711C0() == 0 && (D_003E01C0->pressed & 0x100) && amount == 0.0f) || p->unkD92 != 0) {
+        if (func_002711C0() == 0) {
+            func_002707B0(1, p);
+            func_00271000(0, 0, 0.0f);
+            p->unkFF4 = 0;
+        }
+    }
 }

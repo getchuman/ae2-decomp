@@ -12,66 +12,26 @@ s32 func_001D3CE0(s128, s128, s32, s32, s32, s64);
 void func_00207D68(s32, s128);
 s32 func_00208480(s32, s128);
 
+/* The place on the ground below or above a point, in the field of 510 by 510 around the origin. The names are guesses. */
 static inline void update_position(s32 arg0) {
-    s128 at[1];
-    s128 pos;
-    s128 v;
-    /* Match the register allocation of the packed coordinates and cast endpoints. */
-    register s128 copy __asm__("$3");
-    s128 upper;
-    s128 updated;
-    f32 w;
-    s128 rotated;
-    register f32 one __asm__("$f1");
-    register f32 xOut __asm__("$f1");
-    s32 normal;
-    f32 x;
-    register f32 z __asm__("$f2");
-    f32 range;
-    register f32 period __asm__("$f0");
-    f32 rx;
-    f32 rz;
-    f32 y;
-    register s128 top __asm__("$4");
-    s128 bottom;
-    s128 high;
+    VecUnion hit;
+    s128 at = vec_add(M2C_FIELD(arg0, s128 *, 0x60), M2C_FIELD(arg0, s128 *, 0x90));
+    s32 normal = arg0 + 0x70;
+    f32 x, y, z;
 
-    pos = vec_add(M2C_FIELD(arg0, s128 *, 0x60), M2C_FIELD(arg0, s128 *, 0x90));
-    /* Keep X and Z in the original FPU registers while wrapping at 510. */
-    normal = arg0 + 0x70;
-    x = low_float(pos);
-    period = low_float(pcpyud_a0(pos));
-    __asm__("prot3w %0,%1" : "=r"(rotated) : "r"(pos));
-    y = low_float(rotated);
-
-    range = 255.0f;
-    z = period + range;
-    x += range;
-    period = 510.0f;
-    __asm__("" : "+f"(x), "+f"(z), "+f"(period));
-    rx = float_mod(x, period);
-    rz = float_mod(z, period);
-
-    z = rz;
-
-    one = 1.0f;
-    __asm__ volatile("" : "+f"(one));
-    w = one;
-
-    xOut = rx - range;
-    __asm__("" : "+f"(xOut));
-    v = vec_set(xOut, y, z - range, w);
-    at[0] = v;
-    high = pcpyud(v,v);
-    copy = high;
-    top = pcpyld(copy, pextlw(40.0f,v));
-    /* Reserve v1 so the lower endpoint uses the original upper lanes in t2. */
-    __asm__("pcpyld %0,%1,%2" : "=r"(bottom) : "r"(high), "r"(pextlw(-40.0f,v)) : "$3");
-    /* Keep the original position live across the segment test. */
-    func_001D3CE0(top, bottom, (s32) at, normal, 7, 0);
-    upper = pcpyud(pos, pos);
-    updated = pextlw(low_float(prot3w(at[0])), pos);
-    func_00207D68(M2C_FIELD(arg0, s32 *, 0x40), pcpyld(upper, updated));
+    x = low_float(at);
+    z = low_float(pcpyud_a0(at));
+    y = low_float(prot3w(at));
+    x += 255.0f;
+    z += 255.0f;
+    x = float_mod(x, 510.0f);
+    z = float_mod(z, 510.0f);
+    x -= 255.0f;
+    z -= 255.0f;
+    hit.v = vec_set(x, y, z, 1.0f);
+    func_001D3CE0(vec_with_y_in_high(hit.v, 40.0f), vec_with_y_in_high(hit.v, -40.0f), (s32) &hit, normal, 7, 0);
+    at = vec_with_y(at, low_float(prot3w(hit.v)));
+    func_00207D68(M2C_FIELD(arg0, s32 *, 0x40), at);
 }
 
 typedef struct {
@@ -105,33 +65,31 @@ s32 func_001C2E70(s32 arg0) {
     return 1;
 }
 
-void func_001C3350(Actor *a, s128 pos) {
+/* Runs the steps until one of them has nothing more to do in this frame. */
+static inline void advance(Actor *a, s128 pos) {
     s32 step;
+
+    for (;;) {
+        if (a->state == 0) {
+            step = func_001C2BC0(a, pos);
+        } else if (a->state == 1) {
+            step = func_001C2E70((s32) a);
+        } else {
+            step = func_001C3148(a, pos);
+        }
+        if (step != 0) {
+            a->frame = 0;
+            a->state += step;
+        } else {
+            a->frame++;
+            return;
+        }
+    }
+}
+
+void func_001C3350(Actor *a, s128 pos) {
     func_002096A8(a->model);
     func_001C2B20(a);
-    for (;;) {
-        /* Reuse the object argument across state dispatch. */
-        Actor *current = a;
-        if (a->state == 0) {
-            step = func_001C2BC0(current, pos);
-        } else if (a->state == 1) {
-            /* Preserve the separate middle state call. */
-            do {
-
-                step = func_001C2E70(a);
-            } while (0);
-        } else {
-            step = func_001C3148(current, pos);
-        }
-        if (!step) {
-            break;
-        }
-        a->frame = 0;
-        a->state += step;
-    }
-    /* Preserve the final frame update before the tail call. */
-    do {
-        a->frame++;
-    } while (0);
+    advance(a, pos);
     func_002096B0(a->model);
 }
